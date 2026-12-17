@@ -270,6 +270,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/learn/public-asset-mystery') {
+        return (
+          normalizedPath === '/learn/public-asset-mystery' ||
+          normalizedPath.startsWith('/learn/public-asset-mystery/')
+        );
+      }
+
       return normalizedPath === normalizedTarget;
     },
     [normalizedPath, isServiceDetail, normalizePath]
@@ -1135,6 +1142,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/surveys',
                 label: 'Civic Surveys',
                 icon: FileText
+              })}
+
+              {renderNavLink({
+                to: '/learn/public-asset-mystery',
+                activeTarget: '/learn/public-asset-mystery',
+                label: t('nav.publicAssetMystery', 'Public Asset Mystery'),
+                icon: Landmark
               })}
 
               {renderNavLink({
