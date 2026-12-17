@@ -66,6 +66,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Sanitized disaster reports drafted while offline'
   },
+  'civicbridge_rights_escape_v1': {
+    owner: 'Learn/CivicRightsEscapeRoom',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets room progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Fictional Civic Rights Escape Room progress snapshots (no personal data)'
+  },
   'civicbridge_impact_eval_v1': {
     owner: 'Learn/CivicImpactEvaluationLab',
     storageType: 'localStorage',

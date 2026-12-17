@@ -27,6 +27,7 @@
     "heatwaveRelief": "UP Heatwave & Cooling Map",
     "heatEquityDetective": "Heat Equity Detective",
     "streetlights": "Streetlight Outages",
+    "civicRightsEscapeRoom": "Civic Rights Escape Room",
     "impactEvaluationLab": "Impact Evaluation Lab",
     "dischargeContinuitySimulator": "Discharge Continuity Simulator",
     "translationTournament": "Translation Tournament",
@@ -111,6 +112,13 @@
     "title": "Citizen Emergency SOS & Rapid Helplines",
     "subtitle": "Verified 24x7 Government Emergency Call Centers",
     "dial_now": "Dial Now"
+  },
+  "escapeRoom": {
+    "badge": "Level 3 · Civic Rights Escape Room",
+    "title": "Civic Rights Escape Room: Identify the Correct Institution & Remedy",
+    "subtitle": "High-difficulty branching rooms spanning fictional service denial, records access, consumer disputes, and local infrastructure. Distinguish authorities and statutory remedies using verified references.",
+    "backToLearn": "All learning tools",
+    "backToRooms": "All Escape Rooms"
   },
   "impactEvalLab": {
     "badge": "Impact Evaluation Lab",

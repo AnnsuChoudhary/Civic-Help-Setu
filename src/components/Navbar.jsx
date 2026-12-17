@@ -263,6 +263,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/learn/civic-rights-escape-room') {
+        return (
+          normalizedPath === '/learn/civic-rights-escape-room' ||
+          normalizedPath.startsWith('/learn/civic-rights-escape-room/')
+        );
+      }
+
       if (normalizedTarget === '/learn/impact-evaluation-lab') {
         return (
           normalizedPath === '/learn/impact-evaluation-lab' ||
@@ -1214,6 +1221,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/provenance',
                 label: 'Data Lineage',
                 icon: GitFork
+              })}
+
+              {renderNavLink({
+                to: '/learn/civic-rights-escape-room',
+                activeTarget: '/learn/civic-rights-escape-room',
+                label: t('nav.civicRightsEscapeRoom', 'Civic Rights Escape Room'),
+                icon: KeyRound
               })}
 
               {renderNavLink({
