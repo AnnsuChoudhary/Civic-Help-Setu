@@ -65,6 +65,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Until network connectivity resumes or user explicitly clears',
     consentRequired: true,
     description: 'Sanitized disaster reports drafted while offline'
+  },
+  'chs_notice_deadline_planner_progress': {
+    owner: 'Learn/NoticeDeadlinePlanner',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit player consent; cleared on reset or consent withdrawal',
+    consentRequired: true,
+    description: 'Synthetic notice deadline planner challenge progress (scenario slug, stage, choices, checklist ticks)'
   }
 };
 

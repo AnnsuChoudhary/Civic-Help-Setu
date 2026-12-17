@@ -34,6 +34,7 @@
     "heatwaveRelief": "UP Heatwave & Cooling Map",
 
     "streetlights": "Streetlight Outages",
+    "noticeDeadlinePlanner": "Notice Deadline Planner",
 
 
     "signIn": "Sign In",
@@ -109,5 +110,14 @@
     "title": "Citizen Emergency SOS & Rapid Helplines",
     "subtitle": "Verified 24x7 Government Emergency Call Centers",
     "dial_now": "Dial Now"
+  },
+  "noticeDeadlinePlanner": {
+    "title": "Government Notice Deadline Planner Challenge",
+    "subtitle": "Practise reading fictional notices, identifying trigger dates, checking jurisdiction-verified rules, and building a reliable action timeline without time pressure.",
+    "offlineTitle": "Offline mode active:",
+    "offlineBody": "All synthetic scenarios and deterministic timeline calculations remain available offline.",
+    "syntheticLabel": "Synthetic practice only:",
+    "filterLevel": "Filter scenarios by challenge level",
+    "saveConsentLabel": "Save my synthetic practice progress on this device (consent required; off by default)"
   }
 }
