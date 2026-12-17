@@ -1,0 +1,525 @@
+/* Civic Data Bias Investigation Game (#3578) — integrated with Civic Help Setu design tokens */
+
+.bias-game {
+  color: var(--text-primary);
+}
+
+.bias-game__container {
+  max-width: 1040px;
+}
+
+.bias-game__title {
+  margin-top: 0.45rem;
+  font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+  line-height: 1.2;
+}
+
+.bias-game__back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent-main);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.bias-game__header-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.bias-game__controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.bias-game__actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.bias-game__btn-sm {
+  padding: 0.55rem 1rem;
+  font-size: 0.9rem;
+  min-height: 44px;
+}
+
+.bias-game__banner {
+  border: 1px solid var(--border-main);
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.05rem;
+  margin: 0.85rem 0;
+}
+
+.bias-game__banner--warn {
+  border-color: #d97706;
+  background: rgba(217, 119, 6, 0.12);
+}
+
+.bias-game__banner--offline {
+  border-color: #0284c7;
+  background: rgba(14, 165, 233, 0.12);
+}
+
+.bias-game__banner--error {
+  border-color: #dc2626;
+  background: rgba(220, 38, 38, 0.12);
+}
+
+.bias-game__card {
+  border: 1px solid var(--border-main);
+  background: var(--bg-card, var(--bg-secondary));
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.25rem;
+  margin: 0.95rem 0;
+}
+
+.bias-game__card--highlight {
+  border-color: var(--accent-main);
+}
+
+.bias-game__grid {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.bias-game__case-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.bias-game__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-main);
+  background: var(--bg-tag, var(--bg-secondary));
+  color: var(--text-primary);
+}
+
+.bias-game__badge--accent {
+  border-color: var(--accent-main);
+  background: var(--accent-light);
+}
+
+.bias-game__badge--verified {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.14);
+}
+
+.bias-game__badge--warn {
+  border-color: #d97706;
+  background: rgba(217, 119, 6, 0.14);
+}
+
+.bias-game__badge--unverified {
+  border-color: #dc2626;
+  background: rgba(220, 38, 38, 0.14);
+}
+
+.bias-game__section-title,
+.bias-game__card-title,
+.bias-game__stage-title {
+  font-size: 1.12rem;
+  margin: 0.2rem 0 0.4rem;
+}
+
+.bias-game__claim-headline {
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 0.35rem;
+}
+
+.bias-game__muted {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.bias-game__status-note {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--accent-main);
+  font-weight: 600;
+}
+
+.bias-game__input,
+.bias-game__textarea {
+  width: 100%;
+  max-width: 100%;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-main);
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.bias-game__input {
+  flex: 1 1 260px;
+  min-height: 44px;
+}
+
+.bias-game__progress-wrap {
+  margin-top: 0.85rem;
+}
+
+.bias-game__progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--bg-tertiary, var(--bg-secondary));
+  border: 1px solid var(--border-light);
+  overflow: hidden;
+  margin-top: 0.35rem;
+}
+
+.bias-game__progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--grad-start), var(--grad-middle));
+  transition: width 0.25s ease;
+}
+
+.bias-game__meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.75rem;
+  margin: 0.75rem 0;
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+}
+
+.bias-game__meta-grid dt {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.bias-game__meta-grid dd {
+  font-weight: 600;
+  margin-top: 0.15rem;
+}
+
+.bias-game__table-scroll {
+  overflow-x: auto;
+  margin-top: 0.75rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+}
+
+.bias-game__table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+  font-size: 0.92rem;
+}
+
+.bias-game__table th,
+.bias-game__table td {
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-light);
+  vertical-align: top;
+}
+
+.bias-game__table thead th {
+  background: var(--bg-secondary);
+  font-weight: 700;
+}
+
+.bias-game__bar-track {
+  display: block;
+  width: 100%;
+  max-width: 120px;
+  height: 6px;
+  margin-top: 0.25rem;
+  border-radius: var(--radius-full);
+  background: var(--bg-tertiary, rgba(148, 163, 184, 0.25));
+}
+
+.bias-game__bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--accent-main);
+  transition: width 0.3s ease;
+}
+
+.bias-game__bar-fill--static {
+  transition: none;
+}
+
+.bias-game__pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-main);
+}
+
+.bias-game__pill--under {
+  border-color: #d97706;
+  background: rgba(217, 119, 6, 0.14);
+}
+
+.bias-game__pill--over {
+  border-color: #0284c7;
+  background: rgba(14, 165, 233, 0.14);
+}
+
+.bias-game__pill--balanced {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.14);
+}
+
+.bias-game__prompt {
+  font-size: 1rem;
+  margin: 0.5rem 0 0.85rem;
+}
+
+.bias-game__hints {
+  margin: 0.75rem 0;
+}
+
+.bias-game__hint-list {
+  margin-top: 0.65rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+}
+
+.bias-game__subpanel {
+  margin: 0.9rem 0;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-light);
+  background: var(--bg-secondary);
+}
+
+.bias-game__subpanel-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.bias-game__fieldset {
+  border: none;
+  padding: 0;
+  margin: 0.75rem 0;
+}
+
+.bias-game__hyp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.6rem;
+}
+
+.bias-game__hyp-item {
+  border: 1px solid var(--border-main);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem;
+  background: var(--bg-card, var(--bg-main));
+}
+
+.bias-game__hyp-legend {
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+}
+
+.bias-game__radio-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.bias-game__radio-chip,
+.bias-game__check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  cursor: pointer;
+}
+
+.bias-game__check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.bias-game__note-box {
+  margin-top: 0.75rem;
+}
+
+.bias-game__note-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.bias-game__options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.bias-game__option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-main);
+  background: var(--bg-secondary);
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.bias-game__option--selected {
+  border-color: var(--accent-main);
+  background: var(--accent-light);
+}
+
+.bias-game__feedback {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-main);
+}
+
+.bias-game__feedback--good {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.bias-game__feedback--review {
+  border-color: #d97706;
+  background: rgba(217, 119, 6, 0.1);
+}
+
+.bias-game__feedback-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+
+.bias-game__citation-box {
+  margin-top: 0.65rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  display: grid;
+  gap: 0.45rem;
+}
+
+.bias-game__citation-box dt {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.bias-game__breakdown ul,
+.bias-game__subpanel ul {
+  padding-left: 1.25rem;
+  margin-top: 0.45rem;
+}
+
+.bias-game__debrief-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.9rem;
+  margin: 0.85rem 0;
+}
+
+.bias-game__ref-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bias-game__ref-item {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem;
+  background: var(--bg-secondary);
+}
+
+.bias-game__ext-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--accent-main);
+  text-decoration: underline;
+}
+
+.bias-game__warn-text {
+  color: #dc2626;
+  font-weight: 600;
+  margin-top: 0.45rem;
+}
+
+.bias-game :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent-main);
+  outline-offset: 2px;
+}
+
+.bias-game--reduced-motion *,
+.bias-game--reduced-motion *::before,
+.bias-game--reduced-motion *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bias-game *,
+  .bias-game *::before,
+  .bias-game *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .bias-game__card {
+    padding: 0.95rem;
+  }
+
+  .bias-game__controls-row,
+  .bias-game__actions-row {
+    width: 100%;
+  }
+}

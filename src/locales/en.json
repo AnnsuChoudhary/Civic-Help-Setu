@@ -17,27 +17,19 @@
     "roadSafety": "Road Safety Blackspots",
     "schoolZoneSafety": "School Zone Safety",
     "rentalChecklist": "Rental Checklist",
-
     "neighbourhoodResource": "Neighbourhood Resource Exchange",
-
     "transgenderCertificate": "Transgender Certificate & Welfare",
-
     "addressChange": "Address Change Planner",
-
     "formExplainer": "Form Field Explainer",
-
     "counterDemand": "Counter Demand & Staffing",
-
     "treeHealth": "Tree Health Inventory",
-
     "upJanSunwai": "UP Jan Sunwai & Hearings",
     "heatwaveRelief": "UP Heatwave & Cooling Map",
-
     "streetlights": "Streetlight Outages",
+    "biasInvestigation": "Data Bias Investigation",
     "noticeDeadlinePlanner": "Notice Deadline Planner",
     "forensicsLab": "Civic Data Forensics Lab",
     "emergencyRelayGame": "Emergency Relay Game",
-
     "signIn": "Sign In",
     "signOut": "Sign Out",
     "toggleTheme": "Toggle Theme"
@@ -111,6 +103,15 @@
     "title": "Citizen Emergency SOS & Rapid Helplines",
     "subtitle": "Verified 24x7 Government Emergency Call Centers",
     "dial_now": "Dial Now"
+  },
+  "biasGame": {
+    "backToLearn": "All Civic Learning Tools",
+    "badge": "Data Literacy · Untimed Practice",
+    "title": "Civic Data Bias Investigation: Find Who Is Underrepresented",
+    "subtitle": "Audit synthetic service usage datasets for sampling, coverage, and proxy bias. Test alternative explanations and document evidence limits.",
+    "syntheticLabel": "Synthetic Practice Only:",
+    "disclaimerLabel": "Non-Determination Policy:",
+    "consentHeading": "Consent-Gated Local Progress"
   },
   "noticeDeadlinePlanner": {
     "title": "Government Notice Deadline Planner Challenge",
