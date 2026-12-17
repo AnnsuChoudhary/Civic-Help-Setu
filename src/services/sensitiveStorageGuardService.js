@@ -66,6 +66,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Sanitized disaster reports drafted while offline'
   },
+  'civicbridge_translation_tournament_v1': {
+    owner: 'Learn/TranslationTournament',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Fictional Civic Translation Quality Tournament progress snapshots (no personal data)'
+  },
   'chs_notice_deadline_planner_progress': {
     owner: 'Learn/NoticeDeadlinePlanner',
     storageType: 'localStorage',

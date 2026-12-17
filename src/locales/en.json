@@ -26,6 +26,7 @@
     "upJanSunwai": "UP Jan Sunwai & Hearings",
     "heatwaveRelief": "UP Heatwave & Cooling Map",
     "streetlights": "Streetlight Outages",
+    "translationTournament": "Translation Tournament",
     "publicAssetMystery": "Public Asset Mystery",
     "pollutionEvidenceQuest": "Pollution Evidence Quest",
     "wardBoundarySimulator": "Ward Boundary Simulator",
@@ -107,6 +108,18 @@
     "title": "Citizen Emergency SOS & Rapid Helplines",
     "subtitle": "Verified 24x7 Government Emergency Call Centers",
     "dial_now": "Dial Now"
+  },
+  "translationTournament": {
+    "backToLearn": "All Civic Learning Tools",
+    "allScenarios": "All Translation Tournament Scenarios",
+    "badge": "Translation Review Game · Untimed Practice",
+    "title": "Civic Translation Quality Tournament: Detect Meaning Lost Across Languages",
+    "plainTitle": "Civic Translation Quality Check: Spot Meaning Lost Across Languages",
+    "subtitle": "Compare machine-translated fictional civic notices against approved source text, identify dangerous ambiguity or dropped negations, and compile cited corrections for human review.",
+    "plainSubtitle": "Compare official notices against computer-translated drafts to catch dangerous wording flips and send clear fixes for human review.",
+    "syntheticLabel": "Synthetic Practice Only:",
+    "disclaimerLabel": "Non-Determination Policy:",
+    "consentHeading": "Consent-Gated Local Progress"
   },
   "publicAssetMystery": {
     "backToLearn": "All Civic Learning Tools",
