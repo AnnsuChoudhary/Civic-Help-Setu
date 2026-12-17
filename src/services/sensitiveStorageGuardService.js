@@ -73,6 +73,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Until user resets or revokes consent',
     consentRequired: true,
     description: 'Consent-gated local practice progress for Public Facility Maintenance Prioritisation Game'
+  },
+  'civicbridge_forensics_lab_v1': {
+    owner: 'Learn/CivicDataForensicsLab',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Fictional Civic Data Forensics Lab progress snapshots (no personal data)'
   }
 };
 
