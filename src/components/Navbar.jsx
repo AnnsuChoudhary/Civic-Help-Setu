@@ -263,6 +263,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/learn/forensics-lab') {
+        return (
+          normalizedPath === '/learn/forensics-lab' ||
+          normalizedPath.startsWith('/learn/forensics-lab/')
+        );
+      }
+
       if (normalizedTarget === '/login') {
         return (
           normalizedPath === '/login' ||
@@ -1123,6 +1130,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/provenance',
                 label: 'Data Lineage',
                 icon: GitFork
+              })}
+
+              {renderNavLink({
+                to: '/learn/forensics-lab',
+                activeTarget: '/learn/forensics-lab',
+                label: t('nav.forensicsLab', 'Civic Data Forensics Lab'),
+                icon: Scale
               })}
 
               {renderNavLink({
