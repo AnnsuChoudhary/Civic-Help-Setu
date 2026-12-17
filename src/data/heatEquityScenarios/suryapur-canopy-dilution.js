@@ -1,0 +1,558 @@
+/**
+ * Synthetic Scenario 1: Ward 14 — Suryapur Tin-Roof & Canal Cluster
+ * Blind-spot mechanism: Ward-Mean Dilution (Foundational)
+ *
+ * All wards, grid cells, population counts, temperatures, and facilities are
+ * 100% synthetic training data. Never treat as real municipal records.
+ */
+
+export const suryapurCanopyDilutionScenario = {
+  slug: 'suryapur-canopy-dilution',
+  schemaVersion: '1.0.0',
+  dataVersion: '2026.12.1',
+  level: 'foundational',
+  levelNumber: 1,
+  primaryBlindSpotType: 'mean_dilution',
+  title: 'Ward 14: The Green Average That Hid a Tin-Roof Heat Pocket',
+  plainLanguageTitle: 'Ward 14: How One Park Hid Very Hot Neighbourhoods',
+  subtitle: 'Detect ward-mean canopy dilution across synthetic micro-zones and plan privacy-safe cooling outreach.',
+  plainLanguageSubtitle: 'Find the hot lanes hidden inside a "normal" ward average and send help without sharing private details.',
+  jurisdiction: 'Fictional Municipal Heat Equity Lab (Synthetic Training Dataset — Not Official City Data)',
+  sourceVersion: 'HAP-SYN-2026.1',
+  effectiveDate: '2026-04-01',
+  fictionalNotice:
+    'Synthetic scenario: Suryapur Ward 14, its six grid cells, temperatures, and resident counts are invented for learning. Do not use as real city telemetry.',
+  summary:
+    'Ward 14 shows an average daytime surface temperature of 39.1 °C and 22% tree canopy, keeping it off the emergency cooling list. Disaggregating the ward into 250m grid cells reveals extreme heat pockets along the eastern canal and brick-kiln fringe.',
+  plainLanguageSummary:
+    'On the city summary map, Ward 14 looks mild because a large leafy reserve pulls the average down. When you zoom into smaller grid blocks, families in eastern tin-roof lanes face dangerous heat and long walks to water.',
+  problemStatement:
+    'A municipal Heat Action Plan desk has budget for 2 priority outreach deployments in Ward 14. Why does the ward summary show "Moderate Risk", which micro-zones are actually missing from the map, and how do you deploy relief without exposing household identities?',
+  outreachBudgetZones: 2,
+  spatialGrid: {
+    gridLabel: 'Ward 14 Synthetic 250m Spatial Grid (3 × 2 micro-zones)',
+    plainLanguageGridLabel: 'Ward 14 Neighbourhood Grid (6 small blocks)',
+    columns: 3,
+    rows: 2,
+    aggregationNote:
+      'Minimum k-anonymity cell threshold: 25+ households per published cell. No individual dwellings or personal identifiers are plotted.',
+    zones: [
+      {
+        id: 'Z-A1',
+        code: 'A1',
+        row: 0,
+        col: 0,
+        name: 'Shastri Botanical Reserve & West Enclave',
+        plainLanguageName: 'Shastri Park & West Houses',
+        housingType: 'Concrete bungalows with shaded verandas',
+        plainLanguageHousingType: 'Brick and concrete houses with shade',
+        surfaceTempC: 34.8,
+        nightTempC: 27.4,
+        treeCanopyPct: 44,
+        vulnerableHousingPct: 12,
+        coolingWalkMinutes: 7,
+        estimatedResidents: 1400,
+        uncountedSharePct: 4,
+        registeredServiceSharePct: 46,
+        outreachPriorityTier: 'low',
+        accessNote: 'Hosts Ward 14 main AC community hall & shaded bus shelter.',
+        plainLanguageAccessNote: 'Already has the ward main cooling hall nearby.',
+        patternCode: 'low-canopy-rich',
+      },
+      {
+        id: 'Z-A2',
+        code: 'A2',
+        row: 0,
+        col: 1,
+        name: 'Bungalow Colony North-West',
+        plainLanguageName: 'North-West Colony',
+        housingType: 'Insulated multi-storey masonry',
+        plainLanguageHousingType: 'Concrete apartments with roof shade',
+        surfaceTempC: 36.2,
+        nightTempC: 28.6,
+        treeCanopyPct: 31,
+        vulnerableHousingPct: 18,
+        coolingWalkMinutes: 9,
+        estimatedResidents: 1800,
+        uncountedSharePct: 6,
+        registeredServiceSharePct: 34,
+        outreachPriorityTier: 'low',
+        accessNote: 'Connected by tree-lined avenue to West cooling hub.',
+        plainLanguageAccessNote: 'Short shaded walk to the main cooling hall.',
+        patternCode: 'low-canopy-rich',
+      },
+      {
+        id: 'Z-B2',
+        code: 'B2',
+        row: 0,
+        col: 2,
+        name: 'East Goods Yard Settlement',
+        plainLanguageName: 'East Goods Yard Lane',
+        housingType: 'Corrugated tin & tarpaulin shelters near freight siding',
+        plainLanguageHousingType: 'Tin and tarp roofs near the freight yard',
+        surfaceTempC: 44.6,
+        nightTempC: 34.9,
+        treeCanopyPct: 5,
+        vulnerableHousingPct: 76,
+        coolingWalkMinutes: 28,
+        estimatedResidents: 1650,
+        uncountedSharePct: 38,
+        registeredServiceSharePct: 7,
+        outreachPriorityTier: 'critical',
+        accessNote: 'Freight tracks block direct east-west pedestrian path to West cooling hall.',
+        plainLanguageAccessNote: 'Train tracks block the short path to water and shade.',
+        patternCode: 'critical-blindspot',
+      },
+      {
+        id: 'Z-B1',
+        code: 'B1',
+        row: 1,
+        col: 0,
+        name: 'Old Market Mixed Corridor',
+        plainLanguageName: 'Old Market Street',
+        housingType: 'Dense brick shop-houses with partial awnings',
+        plainLanguageHousingType: 'Busy brick market buildings',
+        surfaceTempC: 39.8,
+        nightTempC: 31.4,
+        treeCanopyPct: 14,
+        vulnerableHousingPct: 42,
+        coolingWalkMinutes: 16,
+        estimatedResidents: 2100,
+        uncountedSharePct: 15,
+        registeredServiceSharePct: 18,
+        outreachPriorityTier: 'moderate',
+        accessNote: 'Has two municipal water taps, limited indoor cooling.',
+        plainLanguageAccessNote: 'Has public water taps, moderate shade.',
+        patternCode: 'moderate-mixed',
+      },
+      {
+        id: 'Z-C1',
+        code: 'C1',
+        row: 1,
+        col: 1,
+        name: 'Canal-Side Tin Basti',
+        plainLanguageName: 'Canal-Side Tin-Roof Cluster',
+        housingType: 'Low-clearance tin & asbestos-sheet roofs, zero cross-ventilation',
+        plainLanguageHousingType: 'Tightly packed tin roofs that trap heat',
+        surfaceTempC: 46.4,
+        nightTempC: 36.2,
+        treeCanopyPct: 3,
+        vulnerableHousingPct: 86,
+        coolingWalkMinutes: 35,
+        estimatedResidents: 2400,
+        uncountedSharePct: 52,
+        registeredServiceSharePct: 3,
+        outreachPriorityTier: 'critical',
+        accessNote: 'Footbridge detour makes walking to West cooling shelter unsafe after 11:00 AM.',
+        plainLanguageAccessNote: 'Broken shortcut forces a 35-minute walk in full sun.',
+        patternCode: 'critical-blindspot',
+      },
+      {
+        id: 'Z-C2',
+        code: 'C2',
+        row: 1,
+        col: 2,
+        name: 'Brick Kiln Fringe East',
+        plainLanguageName: 'East Brick-Kiln Edge',
+        housingType: 'Temporary tin & mud-brick worker quarters',
+        plainLanguageHousingType: 'Temporary worker huts with tin roofs',
+        surfaceTempC: 45.5,
+        nightTempC: 35.1,
+        treeCanopyPct: 4,
+        vulnerableHousingPct: 81,
+        coolingWalkMinutes: 31,
+        estimatedResidents: 1550,
+        uncountedSharePct: 44,
+        registeredServiceSharePct: 4,
+        outreachPriorityTier: 'critical',
+        accessNote: 'No municipal drinking-water kiosk inside cell; seasonal workers missing from ward roll.',
+        plainLanguageAccessNote: 'No public water stand inside this block; seasonal families uncounted.',
+        patternCode: 'critical-blindspot',
+      },
+    ],
+  },
+  stages: [
+    {
+      id: 'stage-1-spatial-audit',
+      kind: 'spatial_scan',
+      title: 'Step 1: Spot the Aggregation Blind Spot',
+      plainLanguageTitle: 'Step 1: Find the Hidden Hot Blocks',
+      prompt:
+        'Compare the Ward 14 summary average against the 6 micro-zones in the spatial explorer. Which finding shows why vulnerable residents are missing from the ward-level priority map?',
+      plainLanguagePrompt:
+        'Look at the ward average and the 6 smaller blocks on the map. What explains why the hottest families do not show up on the ward map?',
+      hints: [
+        'Toggle between the Heat (°C) and Tree Canopy (%) layers and inspect cells Z-A1 versus Z-C1.',
+        'Notice that Z-A1 (44% canopy, 34.8 °C) pulls the ward average down even though eastern tin-roof cells exceed 44.5 °C with only 3–5% canopy.',
+      ],
+      plainLanguageHints: [
+        'Click Tree Canopy and Heat on the map and compare Shastri Park (A1) with Canal-Side (C1).',
+        'Shastri Park has 44% trees and pulls the average down, hiding Canal-Side at 46.4 °C with 3% trees.',
+      ],
+      options: [
+        {
+          id: 'opt-mean-dilution',
+          label: 'High canopy (44%) and lower heat in West blocks dilute 44.6–46.4 °C eastern tin-roof clusters into a mild ward mean (39.1 °C).',
+          plainLanguageLabel: 'Cool leafy west blocks pull down the average, hiding 45 °C+ eastern tin-roof blocks.',
+          isOptimal: true,
+          equityPoints: 30,
+          privacyPoints: 10,
+          nextStageId: 'stage-2-aggregation-diagnosis',
+          outcomeTitle: 'Blind spot detected: Ward-mean dilution',
+          plainLanguageOutcomeTitle: 'Good catch: The average hid the extreme blocks',
+          explanation:
+            'In Z-C1 (Canal-Side Tin Basti), surface temperature reaches 46.4 °C (+7.3 °C above the ward mean) with 86% tin/asbestos housing and 52% uncounted residents. Averaging across the Shastri Reserve masks this spatial inequality.',
+          plainLanguageExplanation:
+            'Canal-Side reaches 46.4 °C—over 7 °C hotter than the ward average—and more than half its residents are missing from ward lists.',
+          evidenceCitation: 'Spatial Grid Comparison: Z-A1 (34.8 °C, 44% canopy) vs Z-C1 (46.4 °C, 3% canopy, 52% uncounted).',
+        },
+        {
+          id: 'opt-blame-walk',
+          label: 'All blocks face similar heat, so low shelter visits in Z-C1 mean eastern residents simply prefer staying indoors.',
+          plainLanguageLabel: 'All blocks are equally hot; eastern families just prefer not to walk to the cooling hall.',
+          isOptimal: false,
+          equityPoints: 5,
+          privacyPoints: 5,
+          nextStageId: 'stage-2b-remedial-check',
+          outcomeTitle: 'Watch out: Travel barrier & heat gap overlooked',
+          plainLanguageOutcomeTitle: 'Check closer: The walk is unsafe and blocks are much hotter',
+          explanation:
+            'Z-C1 is 11.6 °C hotter than Z-A1 and requires a 35-minute sun-exposed detour over a footbridge to reach the western shelter. Low attendance reflects physical barriers, not preference.',
+          plainLanguageExplanation:
+            'Canal-Side is over 11 °C hotter than the park block and a 35-minute walk away in full sun. People cannot safely walk that far.',
+          evidenceCitation: 'Service-Access Layer: Z-C1 coolingWalkMinutes = 35 min vs Z-A1 = 7 min.',
+        },
+        {
+          id: 'opt-uniform-canopy',
+          label: 'Tree cover is evenly distributed across Ward 14 at roughly 22%, so heat risk is uniform.',
+          plainLanguageLabel: 'Trees are spread evenly across the whole ward at 22%, so risk is the same everywhere.',
+          isOptimal: false,
+          equityPoints: 0,
+          privacyPoints: 5,
+          nextStageId: 'stage-2b-remedial-check',
+          outcomeTitle: 'Misread average: 22% canopy is not uniform',
+          plainLanguageOutcomeTitle: 'Look at the tree layer again: 22% is only an average',
+          explanation:
+            'Tree canopy ranges from 44% in Z-A1 to just 3% in Z-C1 and 4% in Z-C2. Treating the ward mean as uniform hides severe shade deserts.',
+          plainLanguageExplanation:
+            'West blocks have 31–44% tree cover while east blocks have only 3–5%. The average hides the shade gap.',
+          evidenceCitation: 'Canopy Layer: Z-A1 (44%) vs Z-C1 (3%) and Z-C2 (4%).',
+        },
+      ],
+    },
+    {
+      id: 'stage-2b-remedial-check',
+      kind: 'remedial_check',
+      isRemedial: true,
+      title: 'Quick Spatial Check: Compare Disaggregated Cells',
+      plainLanguageTitle: 'Quick Check: Look at the Small Blocks Together',
+      prompt:
+        'Before planning outreach, verify what the disaggregated layers show when you combine Housing Vulnerability and Uncounted Residents. Which blocks hold the most uncounted residents in extreme heat?',
+      plainLanguagePrompt:
+        'Before sending help, check which small blocks have both very hot tin roofs and many uncounted families.',
+      hints: [
+        'Look at estimatedResidents × uncountedSharePct in Z-C1 and Z-C2 / Z-B2.',
+      ],
+      plainLanguageHints: [
+        'Check Canal-Side (C1), Brick Kiln Fringe (C2), and East Goods Yard (B2).',
+      ],
+      options: [
+        {
+          id: 'opt-remedial-east-cluster',
+          label: 'Eastern blocks Z-C1, Z-C2, and Z-B2 concentrate >2,500 uncounted residents in 76–86% tin-roof housing.',
+          plainLanguageLabel: 'The eastern blocks (C1, C2, B2) have over 2,500 uncounted people under tin roofs.',
+          isOptimal: true,
+          equityPoints: 20,
+          privacyPoints: 10,
+          nextStageId: 'stage-2-aggregation-diagnosis',
+          outcomeTitle: 'Verified: Eastern micro-zones hold the missing population',
+          plainLanguageOutcomeTitle: 'Correct: Most missing residents live in the eastern blocks',
+          explanation:
+            'Disaggregating uncovers ~1,248 uncounted residents in Z-C1, ~682 in Z-C2, and ~627 in Z-B2—invisible in ward totals.',
+          plainLanguageExplanation:
+            'Together, the three eastern blocks hold over 2,500 people missing from standard ward counts.',
+          evidenceCitation: 'Disaggregated Missing-Resident Estimate: Z-C1 (1,248) + Z-C2 (682) + Z-B2 (627).',
+        },
+        {
+          id: 'opt-remedial-west-only',
+          label: 'Western blocks Z-A1 and Z-A2 hold the majority of uncounted heat-exposed residents.',
+          plainLanguageLabel: 'Western blocks A1 and A2 hold most of the missing residents.',
+          isOptimal: false,
+          equityPoints: 5,
+          privacyPoints: 5,
+          nextStageId: 'stage-2-aggregation-diagnosis',
+          outcomeTitle: 'Not quite: West blocks have 4–6% uncounted share',
+          plainLanguageOutcomeTitle: 'Not quite: Only 4–6% are uncounted in the west blocks',
+          explanation:
+            'Z-A1 and Z-A2 have low uncounted shares (4–6%) and 31–44% canopy. Let us proceed to diagnose the mapping rule.',
+          plainLanguageExplanation:
+            'West blocks have more shade and fewer uncounted people. Let us check why the map rule missed the east.',
+          evidenceCitation: 'Uncounted Share: Z-A1 (4%), Z-A2 (6%) vs Z-C1 (52%).',
+        },
+      ],
+    },
+    {
+      id: 'stage-2-aggregation-diagnosis',
+      kind: 'aggregation_diagnosis',
+      title: 'Step 2: Diagnose the Mapping Rule Flaw',
+      plainLanguageTitle: 'Step 2: Why Did the City Map Miss Them?',
+      prompt:
+        'Why did the standard Heat Action Plan screening list fail to flag Canal-Side Tin Basti (Z-C1) despite 46.4 °C surface heat?',
+      plainLanguagePrompt:
+        'Why did the city heat plan fail to mark Canal-Side (C1) as high priority even though it reached 46.4 °C?',
+      hints: [
+        'Think about both spatial aggregation (ward-level averaging) and administrative denominators (registered property rolls).',
+      ],
+      plainLanguageHints: [
+        'Think about how averaging whole wards and counting only registered houses leaves out informal tin-roof lanes.',
+      ],
+      options: [
+        {
+          id: 'opt-combined-blindspot',
+          label: 'Ecological fallacy from ward-level averaging PLUS using formal property rolls as the population denominator excluded informal tin-roof settlements.',
+          plainLanguageLabel: 'Ward averages hid the hot blocks, and using only formal house lists left out informal tin-roof families.',
+          isOptimal: true,
+          equityPoints: 30,
+          privacyPoints: 10,
+          nextStageId: 'stage-3-outreach-prioritisation',
+          outcomeTitle: 'Root cause identified: Ecological fallacy + denominator exclusion',
+          plainLanguageOutcomeTitle: 'Spot on: Both the ward average and the house list left them out',
+          explanation:
+            'Combining ward-mean heat/canopy metrics with formal property-tax denominators creates a double blind spot: extreme micro-climates are smoothed away and unregistered tenants disappear.',
+          plainLanguageExplanation:
+            'When maps average a whole ward and count only formal tax-listed homes, informal settlements vanish twice.',
+          evidenceCitation: 'NDMA Heat Action Plan Guidance: Sub-ward vulnerability mapping must include informal & low-canopy pockets.',
+        },
+        {
+          id: 'opt-satellites-broken',
+          label: 'Thermal satellites cannot measure temperatures above 42 °C over tin roofs.',
+          plainLanguageLabel: 'Satellites cannot read temperatures above 42 °C on tin roofs.',
+          isOptimal: false,
+          equityPoints: 5,
+          privacyPoints: 5,
+          nextStageId: 'stage-3-outreach-prioritisation',
+          outcomeTitle: 'Incorrect diagnosis: Sensor data exists in the micro-grid',
+          plainLanguageOutcomeTitle: 'Not a sensor failure: The micro-grid data was already there',
+          explanation:
+            'The disaggregated grid already captures 44.6–46.4 °C over tin roofs. The failure occurred when those readings were averaged across the entire ward.',
+          plainLanguageExplanation:
+            'The heat readings were recorded properly—they were just buried inside the ward average.',
+          evidenceCitation: 'Spatial Grid Layer: Raw micro-zone surfaceTempC values 44.6–46.4 °C.',
+        },
+      ],
+    },
+    {
+      id: 'stage-3-outreach-prioritisation',
+      kind: 'outreach_prioritisation',
+      title: 'Step 3: Prioritise Outreach on the Map',
+      plainLanguageTitle: 'Step 3: Pick 2 Blocks for Cooling & Water Outreach',
+      prompt:
+        'Select up to 2 micro-zones on the Spatial Explorer for immediate mobile cooling, ORS hydration, and shaded water stations, then choose the outreach deployment model.',
+      plainLanguagePrompt:
+        'Select 2 blocks on the grid for cooling vans, ORS packets, and shade, then pick how to deliver help.',
+      hints: [
+        'Selecting Z-C1 (1,248 missing residents, 46.4 °C) and Z-C2 or Z-B2 reaches the largest uncounted extreme-heat populations.',
+        'Co-locating mobile cooling near the eastern canal bridge eliminates the 35-minute sun walk.',
+      ],
+      plainLanguageHints: [
+        'Pick the hottest eastern blocks with the most uncounted residents (such as C1 and C2 or B2).',
+        'Set up water and shade right inside the eastern lanes instead of asking people to walk 35 minutes.',
+      ],
+      options: [
+        {
+          id: 'opt-mobile-local-hubs',
+          label: 'Deploy shaded water kiosks, ORS packs, and midday misting vans directly inside the selected eastern micro-zones with local ASHA/volunteer noticeboards.',
+          plainLanguageLabel: 'Put shaded water stalls, ORS packets, and cooling vans directly inside the chosen eastern blocks with community health workers.',
+          isOptimal: true,
+          equityPoints: 30,
+          privacyPoints: 10,
+          nextStageId: 'stage-4-privacy-guardrail',
+          outcomeTitle: 'High-equity outreach plan selected',
+          plainLanguageOutcomeTitle: 'Strong choice: Help reaches families where they live',
+          explanation:
+            'Bringing mobile water/ORS and shade kiosks directly to eastern clusters removes the 28–35 minute travel barrier without requiring formal property registration.',
+          plainLanguageExplanation:
+            'Putting water and shade right in the eastern lanes removes the dangerous walk and helps unregistered families too.',
+          evidenceCitation: 'NDMA Heatwave Action Guidelines: Decentralised drinking water & mobile cooling points in high-exposure clusters.',
+        },
+        {
+          id: 'opt-west-hall-flyers',
+          label: 'Keep all cooling stalls inside Shastri Park (Z-A1) and print extra flyers in English.',
+          plainLanguageLabel: 'Keep all cooling stalls at Shastri Park (A1) and hand out English flyers.',
+          isOptimal: false,
+          equityPoints: 5,
+          privacyPoints: 5,
+          nextStageId: 'stage-4-privacy-guardrail',
+          outcomeTitle: 'Coverage gap remains for eastern residents',
+          plainLanguageOutcomeTitle: 'Barrier remains: Families still cannot safely reach Shastri Park',
+          explanation:
+            'Centralising stalls in Z-A1 leaves Z-C1 and Z-C2 residents facing a 31–35 minute walk across freight tracks in 45–46 °C heat.',
+          plainLanguageExplanation:
+            'Keeping stalls in the west leaves eastern families stranded in 45–46 °C heat.',
+          evidenceCitation: 'Service-Access Layer: Z-C1 35 min walk, Z-C2 31 min walk.',
+        },
+      ],
+    },
+    {
+      id: 'stage-4-privacy-guardrail',
+      kind: 'privacy_guardrail',
+      title: 'Step 4: Protect Resident Privacy During Outreach',
+      plainLanguageTitle: 'Step 4: Keep Residents Safe and Private',
+      prompt:
+        'Field volunteers want to track which blocks still need shade nets and ORS refills. Which reporting and outreach protocol protects resident privacy while keeping spatial equity visible?',
+      plainLanguagePrompt:
+        'Volunteers need to track where water and shade nets are needed next. Which rule protects people’s privacy?',
+      hints: [
+        'Never require Aadhaar, ration cards, or house-by-house public maps to receive emergency water or cooling.',
+        'Use 250m grid aggregation (k >= 25 households) and consent-based community worker referrals.',
+      ],
+      plainLanguageHints: [
+        'Do not ask for ID cards or publish exact home locations.',
+        'Report only whole block totals (25+ homes) and let local health workers support vulnerable residents privately.',
+      ],
+      options: [
+        {
+          id: 'opt-grid-k-anon',
+          label: 'Publish only 250m grid-aggregated heat & supply needs (minimum k >= 25 households), offer no-ID water/ORS access, and route home check-ins via consented ASHA workers.',
+          plainLanguageLabel: 'Share only block-level totals (25+ homes per block), give water/ORS with no ID checks, and let local health workers handle private home visits with consent.',
+          isOptimal: true,
+          equityPoints: 15,
+          privacyPoints: 35,
+          nextStageId: 'stage-5-evidence-limits',
+          outcomeTitle: 'Privacy-preserving outreach protocol applied',
+          plainLanguageOutcomeTitle: 'Great choice: Help arrives without exposing anyone',
+          explanation:
+            'Grid-level k-anonymity prevents singling out informal households or triggering eviction/harassment risk, while no-ID relief guarantees barrier-free access.',
+          plainLanguageExplanation:
+            'Block totals show where cooling is needed without pointing to individual homes, and no ID checks mean everyone can drink water safely.',
+          evidenceCitation: 'Data Minimization & k-Anonymity Rule (synthetic 250m grid threshold >= 25 households).',
+        },
+        {
+          id: 'opt-door-roster-aadhaar',
+          label: 'Publish a public door-by-door vulnerability map with household names and require Aadhaar OTP verification for ORS packets.',
+          plainLanguageLabel: 'Publish a public map of individual homes with names and ask for Aadhaar OTP before giving ORS water.',
+          isOptimal: false,
+          equityPoints: 0,
+          privacyPoints: 0,
+          nextStageId: 'stage-5-evidence-limits',
+          outcomeTitle: 'Severe privacy & exclusion risk',
+          plainLanguageOutcomeTitle: 'Unsafe choice: This exposes families and blocks emergency care',
+          explanation:
+            'Publishing household-level vulnerability rosters risks stigma or landlord/eviction retaliation, and ID/OTP gates exclude migrant and unregistered workers during heat emergencies.',
+          plainLanguageExplanation:
+            'Public home lists put informal tenants at risk, and asking for ID or OTP stops people from getting urgent water.',
+          evidenceCitation: 'Privacy & Emergency Relief Principle: Never gate heatwave hydration on identity documents or expose household PII.',
+        },
+      ],
+    },
+    {
+      id: 'stage-5-evidence-limits',
+      kind: 'evidence_limits',
+      title: 'Step 5: Document Evidence Limits & Non-Determination',
+      plainLanguageTitle: 'Step 5: Note What This Map Cannot Prove',
+      prompt:
+        'Select every true limitation of this synthetic Ward 14 spatial audit before saving your investigation brief.',
+      plainLanguagePrompt:
+        'Check every limit of this synthetic map before finishing your case file.',
+      hints: [
+        'Satellite surface temperature is not identical to indoor tin-roof heat.',
+        'Educational game scores are never official eligibility or legal risk determinations.',
+      ],
+      plainLanguageHints: [
+        'Roof temperature from above can differ from heat inside a room.',
+        'This game is practice only, not an official government eligibility check.',
+      ],
+      limitationChecklist: [
+        {
+          id: 'lim-indoor-heat',
+          label: 'Satellite land-surface temperature understates indoor radiant heat inside unventilated tin/asbestos rooms.',
+          plainLanguageLabel: 'Top-down heat maps miss how hot it gets inside closed tin rooms.',
+          isCorrect: true,
+        },
+        {
+          id: 'lim-synthetic-sample',
+          label: 'Uncounted resident figures are synthetic estimates and require local community-worker validation, not automated profiling.',
+          plainLanguageLabel: 'Numbers are practice estimates and need local worker checks, not automatic scoring.',
+          isCorrect: true,
+        },
+        {
+          id: 'lim-not-legal',
+          label: 'This investigation score is educational practice only and is not a legal eligibility or official vulnerability determination.',
+          plainLanguageLabel: 'This game score is only for learning, not an official government decision.',
+          isCorrect: true,
+        },
+        {
+          id: 'lim-replaces-field',
+          label: 'Grid averages replace the need for community consultation or field verification.',
+          plainLanguageLabel: 'Map numbers mean we do not need to talk to local residents.',
+          isCorrect: false,
+        },
+      ],
+      options: [
+        {
+          id: 'opt-complete-audit',
+          label: 'Complete investigation brief with cited limitations and privacy safeguards.',
+          plainLanguageLabel: 'Finish case brief with map limits and privacy notes.',
+          isOptimal: true,
+          equityPoints: 10,
+          privacyPoints: 10,
+          nextStageId: null,
+          outcomeTitle: 'Ward 14 investigation complete',
+          plainLanguageOutcomeTitle: 'Ward 14 case complete',
+          explanation:
+            'You traced ward-mean canopy dilution, prioritised uncounted extreme-heat pockets, protected household privacy, and documented evidence limits.',
+          plainLanguageExplanation:
+            'You found the hidden hot blocks, picked fair places for water and shade, protected privacy, and listed map limits.',
+          evidenceCitation: 'Suryapur Synthetic Audit Summary & NDMA Heat Action Plan Principles.',
+        },
+      ],
+    },
+  ],
+  debrief: {
+    summary:
+      'Ward 14 appeared moderate only because Shastri Botanical Reserve (34.8 °C, 44% canopy) diluted eastern tin-roof settlements (44.6–46.4 °C, 3–5% canopy, 38–52% uncounted). Disaggregated 250m grids paired with k-anonymous, no-ID mobile outreach reach missing residents safely.',
+    plainLanguageSummary:
+      'One green park pulled down Ward 14’s average, hiding eastern tin-roof blocks over 45 °C. Small-block maps plus local, no-ID water and shade stalls reach missed families safely.',
+    whoWasMissing: [
+      'Canal-Side Tin Basti (Z-C1): ~1,248 uncounted residents (52% of cell) living under 86% tin/asbestos roofs at 46.4 °C.',
+      'Brick Kiln Fringe East (Z-C2): ~682 uncounted seasonal workers (44% of cell) 31 minutes from the nearest cooling shelter.',
+      'East Goods Yard Settlement (Z-B2): ~627 uncounted residents (38% of cell) cut off by freight rail tracks.',
+    ],
+    plainLanguageWhoWasMissing: [
+      'Canal-Side Tin Basti (C1): about 1,248 uncounted people at 46.4 °C.',
+      'Brick Kiln Fringe (C2): about 682 uncounted worker families 31 minutes from cooling.',
+      'East Goods Yard (B2): about 627 uncounted residents blocked by train tracks.',
+    ],
+    safeOutreachTakeaways: [
+      'Screen heat vulnerability at sub-ward micro-grid resolution instead of relying solely on ward means.',
+      'Deliver water, ORS, and shade inside eastern clusters rather than expecting 30+ minute walks in peak sun.',
+      'Publish only grid-aggregated priority bands (k >= 25 households) and never require IDs or OTPs for heat relief.',
+    ],
+  },
+  officialReferences: [
+    {
+      id: 'ref-ndma-heat',
+      title: 'NDMA Guidelines for Preparation of Action Plan – Prevention and Management of Heat Wave',
+      sourceVersion: 'NDMA-HW-2019 (Rev. Practice Reference)',
+      jurisdiction: 'India (National Disaster Management Authority — Real Framework Cited for Learning)',
+      effectiveDate: '2019-10-01',
+      checkedOn: '2026-11-15',
+      verificationStatus: 'verified',
+      url: 'https://ndma.gov.in/Natural-Hazards/Heat-Wave',
+      note: 'Recommends identifying high-risk urban pockets, informal settlements, and accessible drinking-water/cooling shelters.',
+      plainLanguageNote: 'National guidance on finding high-heat areas and setting up safe water and cooling shelters.',
+    },
+    {
+      id: 'ref-mohua-greening',
+      title: 'MoHUA Urban Greening Guidelines (Canopy Equity Context)',
+      sourceVersion: 'MoHUA-UGG-2014',
+      jurisdiction: 'India (Ministry of Housing and Urban Affairs)',
+      effectiveDate: '2014-02-01',
+      checkedOn: '2026-02-10',
+      verificationStatus: 'stale',
+      url: 'https://mohua.gov.in/',
+      note: 'Reference check older than 180 days; verify latest municipal greening circulars before operational use.',
+      plainLanguageNote: 'Older reference check (over 180 days ago); double-check newer city rules before using.',
+    },
+  ],
+};
