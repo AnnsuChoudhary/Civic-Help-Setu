@@ -66,22 +66,29 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Sanitized disaster reports drafted while offline'
   },
-'chs_notice_deadline_planner_progress': {
-      owner: 'Learn/NoticeDeadlinePlanner',
-      storageType: 'localStorage',
-      classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
-      retention: 'Only stored with explicit player consent; cleared on reset or consent withdrawal',
-      consentRequired: true,
-      description: 'Synthetic notice deadline planner challenge progress (scenario slug, stage, choices, checklist ticks)'
-    },
-    'civicbridge_forensics_lab_v1': {
-      owner: 'Learn/CivicDataForensicsLab',
-      storageType: 'localStorage',
-      classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
-      retention: 'Until user resets progress or withdraws storage consent',
-      consentRequired: true,
-      description: 'Fictional Civic Data Forensics Lab progress snapshots (no personal data)'
-    }
+  'chs_notice_deadline_planner_progress': {
+    owner: 'Learn/NoticeDeadlinePlanner',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit player consent; cleared on reset or consent withdrawal',
+    consentRequired: true,
+    description: 'Synthetic notice deadline planner challenge progress (scenario slug, stage, choices, checklist ticks)'
+  },
+  'civicbridge_forensics_lab_v1': {
+    owner: 'Learn/CivicDataForensicsLab',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Fictional Civic Data Forensics Lab progress snapshots (no personal data)'
+  },
+  'chs_emergency_relay_game_progress': {
+    owner: 'Learn/EmergencyRelayGame',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit player consent; cleared on reset or consent withdrawal',
+    consentRequired: true,
+    description: 'Synthetic emergency communication relay simulation progress (scenario slug, stage, channel selections, no personal data)'
   }
 };
 

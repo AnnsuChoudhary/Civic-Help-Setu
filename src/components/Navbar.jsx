@@ -55,6 +55,7 @@ import {
   Landmark,
   Car,
   UtensilsCrossed,
+  Radio,
 } from 'lucide-react';
 
 import { useAuth } from '../context/AuthContext';
@@ -274,6 +275,13 @@ if (normalizedTarget === '/learn/notice-deadline-planner') {
       return (
         normalizedPath === '/learn/forensics-lab' ||
         normalizedPath.startsWith('/learn/forensics-lab/')
+      );
+    }
+
+    if (normalizedTarget === '/learn/emergency-communication-relay') {
+      return (
+        normalizedPath === '/learn/emergency-communication-relay' ||
+        normalizedPath.startsWith('/learn/emergency-communication-relay/')
       );
     }
 
@@ -1430,6 +1438,13 @@ if (normalizedTarget === '/learn/notice-deadline-planner') {
                 activeTarget: '/learn/notice-deadline-planner',
                 label: t('nav.noticeDeadlinePlanner', 'Notice Deadline Planner'),
                 icon: Calendar
+              })}
+
+              {renderNavLink({
+                to: '/learn/emergency-communication-relay',
+                activeTarget: '/learn/emergency-communication-relay',
+                label: t('nav.emergencyRelayGame', 'Emergency Relay Game'),
+                icon: Radio
               })}
             </div>
 
