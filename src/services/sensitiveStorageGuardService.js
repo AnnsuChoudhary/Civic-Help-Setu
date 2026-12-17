@@ -66,6 +66,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Sanitized disaster reports drafted while offline'
   },
+  'chs_facility_maintenance_progress': {
+    owner: 'Learn/FacilityMaintenanceGame',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.TRANSIENT_STATE,
+    retention: 'Until user resets or revokes consent',
+    consentRequired: true,
+    description: 'Consent-gated local practice progress for Public Facility Maintenance Prioritisation Game'
+  },
   'civicbridge_rights_escape_v1': {
     owner: 'Learn/CivicRightsEscapeRoom',
     storageType: 'localStorage',

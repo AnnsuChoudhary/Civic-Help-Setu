@@ -27,6 +27,7 @@
     "heatwaveRelief": "UP Heatwave & Cooling Map",
     "heatEquityDetective": "Heat Equity Detective",
     "streetlights": "Streetlight Outages",
+    "facilityMaintenanceGame": "Facility Maintenance Game",
     "civicRightsEscapeRoom": "Civic Rights Escape Room",
     "impactEvaluationLab": "Impact Evaluation Lab",
     "dischargeContinuitySimulator": "Discharge Continuity Simulator",
@@ -112,6 +113,10 @@
     "title": "Citizen Emergency SOS & Rapid Helplines",
     "subtitle": "Verified 24x7 Government Emergency Call Centers",
     "dial_now": "Dial Now"
+  },
+  "facility_maintenance_game": {
+    "title": "Public Facility Maintenance Prioritisation Game",
+    "subtitle": "Rank fictional road, drain, streetlight, and public building repairs by verified evidence and community need."
   },
   "escapeRoom": {
     "badge": "Level 3 · Civic Rights Escape Room",
