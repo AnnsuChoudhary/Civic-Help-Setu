@@ -34,6 +34,7 @@
     "heatwaveRelief": "UP Heatwave & Cooling Map",
 
     "streetlights": "Streetlight Outages",
+    "wardBoundarySimulator": "Ward Boundary Simulator",
 
 
     "signIn": "Sign In",
@@ -109,5 +110,18 @@
     "title": "Citizen Emergency SOS & Rapid Helplines",
     "subtitle": "Verified 24x7 Government Emergency Call Centers",
     "dial_now": "Dial Now"
+  },
+  "wardBoundarySimulator": {
+    "backToLearn": "All Civic Learning Tools",
+    "allScenarios": "All Ward Boundary Scenarios",
+    "breadcrumb": "Ward Boundary Simulator",
+    "badge": "Civic Learning Simulation · Untimed & Non-Competitive",
+    "title": "Municipal Boundary Change Impact Simulator: Track Services After Ward Reorganisation",
+    "plainTitle": "Ward Boundary Change Practice Game",
+    "subtitle": "Explore fictional ward splits, mergers, and peri-urban annexations with Before/After map comparisons, service mapping, branching handoff choices, and rule citations.",
+    "plainSubtitle": "Practise checking how fictional ward line changes affect offices, voting booths, garbage pickup, and open complaints.",
+    "syntheticLabel": "Synthetic Practice Only:",
+    "disclaimerLabel": "Non-Determination Policy:",
+    "consentHeading": "Consent-Gated Local Progress"
   }
 }
