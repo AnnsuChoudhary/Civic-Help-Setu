@@ -34,6 +34,7 @@
     "heatwaveRelief": "UP Heatwave & Cooling Map",
 
     "streetlights": "Streetlight Outages",
+    "biasInvestigation": "Data Bias Investigation",
 
 
     "signIn": "Sign In",
@@ -109,5 +110,14 @@
     "title": "Citizen Emergency SOS & Rapid Helplines",
     "subtitle": "Verified 24x7 Government Emergency Call Centers",
     "dial_now": "Dial Now"
+  },
+  "biasGame": {
+    "backToLearn": "All Civic Learning Tools",
+    "badge": "Data Literacy · Untimed Practice",
+    "title": "Civic Data Bias Investigation: Find Who Is Underrepresented",
+    "subtitle": "Audit synthetic service usage datasets for sampling, coverage, and proxy bias. Test alternative explanations and document evidence limits.",
+    "syntheticLabel": "Synthetic Practice Only:",
+    "disclaimerLabel": "Non-Determination Policy:",
+    "consentHeading": "Consent-Gated Local Progress"
   }
 }

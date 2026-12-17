@@ -263,6 +263,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/learn/bias-investigation') {
+        return (
+          normalizedPath === '/learn/bias-investigation' ||
+          normalizedPath.startsWith('/learn/bias-investigation/')
+        );
+      }
+
       if (normalizedTarget === '/login') {
         return (
           normalizedPath === '/login' ||
@@ -1129,6 +1136,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/counter-demand',
                 label: t('nav.counterDemand', 'Counter Demand & Staffing'),
                 icon: BarChart2
+              })}
+
+              {renderNavLink({
+                to: '/learn/bias-investigation',
+                activeTarget: '/learn/bias-investigation',
+                label: t('nav.biasInvestigation', 'Data Bias Investigation'),
+                icon: Database
               })}
 
               {renderNavLink({
