@@ -82,7 +82,6 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
       consentRequired: true,
       description: 'Fictional Civic Data Forensics Lab progress snapshots (no personal data)'
     }
-  }
 };
 
 export const PROHIBITED_STORAGE_PATTERNS = [
