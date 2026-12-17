@@ -40,6 +40,7 @@
     "biasInvestigation": "Data Bias Investigation",
     "noticeDeadlinePlanner": "Notice Deadline Planner",
     "forensicsLab": "Civic Data Forensics Lab",
+    "emergencyRelayGame": "Emergency Relay Game",
     "signIn": "Sign In",
     "signOut": "Sign Out",
     "toggleTheme": "Toggle Theme"
@@ -244,5 +245,13 @@
     "title": "Civic Data Forensics Lab",
     "subtitle": "Investigate fictional public claims by tracing them through gazette notices, municipal budgets, meeting minutes, and open datasets.",
     "backToLearn": "All learning tools"
+  },
+  "emergencyRelayGame": {
+    "title": "Civic Emergency Communication Relay Game",
+    "subtitle": "Practise delivering multilingual, accessible emergency alerts across SMS, audio, signage, and community networks without issuing any real alerts.",
+    "offlineTitle": "Offline mode active:",
+    "offlineBody": "All synthetic emergency scenarios and deterministic relay scoring work completely offline.",
+    "syntheticLabel": "Synthetic practice only:",
+    "filterLevel": "Filter scenarios by level"
   }
 }

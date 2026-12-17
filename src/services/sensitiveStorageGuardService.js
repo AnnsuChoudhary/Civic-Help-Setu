@@ -130,6 +130,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Fictional Civic Data Forensics Lab progress snapshots (no personal data)'
   },
+  'chs_emergency_relay_game_progress': {
+    owner: 'Learn/EmergencyRelayGame',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit player consent; cleared on reset or consent withdrawal',
+    consentRequired: true,
+    description: 'Synthetic emergency communication relay simulation progress (scenario slug, stage, channel selections, no personal data)'
+  },
   'civicbridge_pollution_evidence_quest_v1': {
     owner: 'Learn/PollutionEvidenceQuest',
     storageType: 'localStorage',
