@@ -66,6 +66,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Sanitized disaster reports drafted while offline'
   },
+  'civicbridge_heat_equity_v1': {
+    owner: 'Learn/UrbanHeatEquityDetective',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Synthetic Urban Heat Equity Detective progress snapshots (no personal data)'
+  },
   'civicbridge_translation_tournament_v1': {
     owner: 'Learn/TranslationTournament',
     storageType: 'localStorage',

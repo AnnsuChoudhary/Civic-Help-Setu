@@ -263,6 +263,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/learn/heat-equity-detective') {
+        return (
+          normalizedPath === '/learn/heat-equity-detective' ||
+          normalizedPath.startsWith('/learn/heat-equity-detective/')
+        );
+      }
+
       if (normalizedTarget === '/learn/ward-boundary-simulator') {
         return (
           normalizedPath === '/learn/ward-boundary-simulator' ||
@@ -1107,6 +1114,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/up-heatwave-relief',
                 label: t('nav.heatwaveRelief', 'UP Heatwave & Cooling Map'),
                 icon: Sun
+              })}
+
+              {renderNavLink({
+                to: '/learn/heat-equity-detective',
+                activeTarget: '/learn/heat-equity-detective',
+                label: t('nav.heatEquityDetective', 'Heat Equity Detective'),
+                icon: Trees
               })}
 
               {renderNavLink({
