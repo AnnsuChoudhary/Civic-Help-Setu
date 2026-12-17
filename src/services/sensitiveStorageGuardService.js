@@ -1,4 +1,88 @@
-'civicbridge_pollution_evidence_quest_v1': {
+/**
+ * Sensitive Browser-Storage Inventory and Automated Leak Guard Service
+ * 
+ * Defines:
+ * - Documented allowlist of authorized browser storage keys, data classifications, retention rules, and owners.
+ * - Runtime leak guard interceptor scanning proposed storage writes for prohibited sensitive data
+ *   (e.g. raw JWT tokens, passwords, 12-digit Aadhaar numbers, unencrypted document base64/bytes, private AI prompts).
+ * - Explicit prohibitions: No authentication tokens or sensitive identity numbers in unencrypted localStorage.
+ * - Export, clear-data, and consent withdrawal purge operations.
+ */
+
+export const STORAGE_DATA_CLASSIFICATIONS = {
+  PREFERENCE: 'PREFERENCE',
+  TRANSIENT_STATE: 'TRANSIENT_STATE',
+  CONSENT_RECORD: 'CONSENT_RECORD',
+  OFFLINE_DRAFT: 'OFFLINE_DRAFT',
+  CACHE_AGGREGATE: 'CACHE_AGGREGATE'
+};
+
+export const STORAGE_INVENTORY_ALLOWLIST = {
+  'civicbridge_theme': {
+    owner: 'UI/ThemeContext',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.PREFERENCE,
+    retention: 'Persistent until user changes',
+    consentRequired: false,
+    description: 'User UI theme preference (light/dark/system)'
+  },
+  'civicbridge_lang': {
+    owner: 'i18n/LanguageContext',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.PREFERENCE,
+    retention: 'Persistent',
+    consentRequired: false,
+    description: 'User preferred interface language code'
+  },
+  'civicbridge_privacy_consent': {
+    owner: 'Privacy/ConsentManager',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.CONSENT_RECORD,
+    retention: '1 year or until revoked',
+    consentRequired: true,
+    description: 'Cryptographically hashed or boolean consent timestamps'
+  },
+  'chs_post_auth_dest': {
+    owner: 'Auth/OAuthRedirectService',
+    storageType: 'sessionStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.TRANSIENT_STATE,
+    retention: 'Transient, cleared immediately upon post-login navigation',
+    consentRequired: false,
+    description: 'Sanitized relative URL for post-authentication return'
+  },
+  'civicbridge_location_denied': {
+    owner: 'Location/PermissionHelper',
+    storageType: 'sessionStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.TRANSIENT_STATE,
+    retention: 'Session duration',
+    consentRequired: false,
+    description: 'Flag indicating citizen denied GPS prompt to avoid re-prompting'
+  },
+  'chs_offline_report_drafts': {
+    owner: 'Emergency/OfflineReportQueue',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until network connectivity resumes or user explicitly clears',
+    consentRequired: true,
+    description: 'Sanitized disaster reports drafted while offline'
+  },
+  'chs_notice_deadline_planner_progress': {
+    owner: 'Learn/NoticeDeadlinePlanner',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit player consent; cleared on reset or consent withdrawal',
+    consentRequired: true,
+    description: 'Synthetic notice deadline planner challenge progress (scenario slug, stage, choices, checklist ticks)'
+  },
+  'civicbridge_forensics_lab_v1': {
+    owner: 'Learn/CivicDataForensicsLab',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Fictional Civic Data Forensics Lab progress snapshots (no personal data)'
+  },
+  'civicbridge_pollution_evidence_quest_v1': {
     owner: 'Learn/PollutionEvidenceQuest',
     storageType: 'localStorage',
     classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
@@ -37,22 +121,6 @@
     retention: 'Until user resets progress or withdraws storage consent',
     consentRequired: true,
     description: 'Fictional Civic Data Bias Investigation Game progress snapshots (no personal data)'
-  },
-  'chs_notice_deadline_planner_progress': {
-    owner: 'Learn/NoticeDeadlinePlanner',
-    storageType: 'localStorage',
-    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
-    retention: 'Only stored with explicit player consent; cleared on reset or consent withdrawal',
-    consentRequired: true,
-    description: 'Synthetic notice deadline planner challenge progress (scenario slug, stage, choices, checklist ticks)'
-  },
-  'civicbridge_forensics_lab_v1': {
-    owner: 'Learn/CivicDataForensicsLab',
-    storageType: 'localStorage',
-    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
-    retention: 'Until user resets progress or withdraws storage consent',
-    consentRequired: true,
-    description: 'Fictional Civic Data Forensics Lab progress snapshots (no personal data)'
   },
   'civicbridge_public_asset_mystery_v1': {
     owner: 'Learn/PublicAssetMystery',
@@ -169,6 +237,7 @@ export function purgeCitizenStorageOnConsentWithdrawal(storage = typeof localSto
   return purged;
 }
 
+
 export const STORAGE_EXPORT_POLICY = {
   ALLOW_EXPORT: true,
   EXCLUDED_KEY_PATTERNS: ['token', 'secret', 'password', 'key'],
@@ -209,4 +278,15 @@ export function exportSanitizedCitizenStorage(storage = typeof localStorage !== 
   }
 
   return JSON.stringify(exportPackage, null, 2);
+}
+
+/**
+ * Verifies that a storage module audit scan passes all CI assertions.
+ * @param {Object} auditReport 
+ * @returns {boolean}
+ */
+export function assertStorageCompliance(auditReport = {}) {
+  const unapprovedCount = Number(auditReport.unapprovedKeyCount) || 0;
+  const sensitiveLeaks = Number(auditReport.sensitiveLeakCount) || 0;
+  return unapprovedCount === 0 && sensitiveLeaks === 0;
 }
