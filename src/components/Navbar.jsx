@@ -263,6 +263,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/learn/impact-evaluation-lab') {
+        return (
+          normalizedPath === '/learn/impact-evaluation-lab' ||
+          normalizedPath.startsWith('/learn/impact-evaluation-lab/')
+        );
+      }
+
       if (normalizedTarget === '/login') {
         return (
           normalizedPath === '/login' ||
@@ -1123,6 +1130,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/provenance',
                 label: 'Data Lineage',
                 icon: GitFork
+              })}
+
+              {renderNavLink({
+                to: '/learn/impact-evaluation-lab',
+                activeTarget: '/learn/impact-evaluation-lab',
+                label: t('nav.impactEvaluationLab', 'Impact Evaluation Lab'),
+                icon: Scale
               })}
 
               {renderNavLink({

@@ -34,6 +34,7 @@
     "heatwaveRelief": "UP Heatwave & Cooling Map",
 
     "streetlights": "Streetlight Outages",
+    "impactEvaluationLab": "Impact Evaluation Lab",
 
 
     "signIn": "Sign In",
@@ -109,5 +110,11 @@
     "title": "Citizen Emergency SOS & Rapid Helplines",
     "subtitle": "Verified 24x7 Government Emergency Call Centers",
     "dial_now": "Dial Now"
+  },
+  "impactEvalLab": {
+    "badge": "Impact Evaluation Lab",
+    "title": "Civic Impact Evaluation Lab",
+    "subtitle": "Design before/after and comparison evaluations on synthetic civic datasets, spot confounders, audit reproducible math, and pass anti-overclaim checks.",
+    "backToLearn": "All learning tools"
   }
 }
