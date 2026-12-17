@@ -32,6 +32,7 @@
 
     "upJanSunwai": "UP Jan Sunwai & Hearings",
     "heatwaveRelief": "UP Heatwave & Cooling Map",
+    "heatEquityDetective": "Heat Equity Detective",
 
     "streetlights": "Streetlight Outages",
 
@@ -109,5 +110,14 @@
     "title": "Citizen Emergency SOS & Rapid Helplines",
     "subtitle": "Verified 24x7 Government Emergency Call Centers",
     "dial_now": "Dial Now"
+  },
+  "heatEquityGame": {
+    "backToLearn": "All Civic Learning Tools",
+    "backToCases": "All Heat Equity Cases",
+    "badge": "Spatial Heat Equity · Untimed Practice",
+    "title": "Urban Heat Equity Detective: Find the Residents Missing from the Map",
+    "subtitle": "Investigate synthetic heat, tree cover, housing, and cooling-access layers. Uncover aggregation blind spots and plan privacy-safe outreach.",
+    "syntheticLabel": "Synthetic Practice Only:",
+    "consentHeading": "Consent-Gated Local Progress"
   }
 }
