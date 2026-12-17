@@ -261,6 +261,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/learn/volunteer-dispatch') {
+        return (
+          normalizedPath === '/learn/volunteer-dispatch' ||
+          normalizedPath.startsWith('/learn/volunteer-dispatch/')
+        );
+      }
+
       if (normalizedTarget === '/learn/bias-investigation') {
         return (
           normalizedPath === '/learn/bias-investigation' ||
@@ -1321,6 +1328,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/volunteer',
                 label: t('nav.volunteer', 'Volunteer Coordination'),
                 icon: KeyRound
+              })}
+
+              {renderNavLink({
+                to: '/learn/volunteer-dispatch',
+                activeTarget: '/learn/volunteer-dispatch',
+                label: t('nav.volunteerDispatch', 'Volunteer Dispatch Game'),
+                icon: HeartHandshake
               })}
 
               {renderNavLink({

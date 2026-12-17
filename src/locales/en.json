@@ -26,6 +26,7 @@
     "upJanSunwai": "UP Jan Sunwai & Hearings",
     "heatwaveRelief": "UP Heatwave & Cooling Map",
     "streetlights": "Streetlight Outages",
+    "volunteerDispatch": "Volunteer Dispatch Game",
     "biasInvestigation": "Data Bias Investigation",
     "noticeDeadlinePlanner": "Notice Deadline Planner",
     "forensicsLab": "Civic Data Forensics Lab",
@@ -102,6 +103,18 @@
     "title": "Citizen Emergency SOS & Rapid Helplines",
     "subtitle": "Verified 24x7 Government Emergency Call Centers",
     "dial_now": "Dial Now"
+  },
+  "volunteerDispatch": {
+    "backToLearn": "All Civic Learning Tools",
+    "allScenarios": "All Volunteer Dispatch Scenarios",
+    "badge": "Civic Drive Practice · Untimed & Non-Competitive",
+    "title": "Community Volunteer Dispatch Simulation: Match Skills, Consent & Local Needs",
+    "plainTitle": "Community Volunteer Dispatch Practice Game",
+    "subtitle": "Allocate fictional community volunteers across non-emergency civic drives while upholding consent, safeguarding, workload fairness, and transparent audit trails.",
+    "plainSubtitle": "Practise placing fictional helpers at non-emergency community drives fairly, safely, and with clear consent.",
+    "syntheticLabel": "Synthetic Practice Only:",
+    "disclaimerLabel": "Non-Determination Policy:",
+    "consentHeading": "Consent-Gated Local Progress"
   },
   "biasGame": {
     "backToLearn": "All Civic Learning Tools",
