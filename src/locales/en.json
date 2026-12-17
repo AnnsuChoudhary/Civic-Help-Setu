@@ -34,6 +34,7 @@
     "heatwaveRelief": "UP Heatwave & Cooling Map",
 
     "streetlights": "Streetlight Outages",
+    "dischargeContinuitySimulator": "Discharge Continuity Simulator",
 
 
     "signIn": "Sign In",
@@ -109,5 +110,18 @@
     "title": "Citizen Emergency SOS & Rapid Helplines",
     "subtitle": "Verified 24x7 Government Emergency Call Centers",
     "dial_now": "Dial Now"
+  },
+  "dischargeContinuitySimulator": {
+    "backToLearn": "All Civic Learning Tools",
+    "allScenarios": "All Discharge Scenarios",
+    "breadcrumb": "Discharge Continuity Simulator",
+    "badge": "Fictional Civic Care Coordination · Untimed & Non-Competitive",
+    "title": "Public Hospital Discharge Continuity Simulator: Coordinate the Civic Side of Care",
+    "plainTitle": "Public Hospital Discharge Practice Game",
+    "subtitle": "Practise accessible transport, follow-up appointment logistics, public entitlements, and document handoffs across fictional public hospital scenarios.",
+    "plainSubtitle": "Practise arranging wheelchair rides, follow-up clinic visits, scheme passes, and signed papers using made-up examples.",
+    "syntheticLabel": "Synthetic Practice Only:",
+    "disclaimerLabel": "Non-Determination Policy:",
+    "consentHeading": "Consent-Gated Local Progress"
   }
 }

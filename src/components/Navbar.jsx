@@ -263,6 +263,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/learn/discharge-continuity-simulator') {
+        return (
+          normalizedPath === '/learn/discharge-continuity-simulator' ||
+          normalizedPath.startsWith('/learn/discharge-continuity-simulator/')
+        );
+      }
+
       if (normalizedTarget === '/login') {
         return (
           normalizedPath === '/login' ||
@@ -1202,6 +1209,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({
                 to: '/clinical-establishment-workspace',
                 label: 'Clinical Establishment & Patient Rights',
+                icon: HeartPulse
+              })}
+
+              {renderNavLink({
+                to: '/learn/discharge-continuity-simulator',
+                activeTarget: '/learn/discharge-continuity-simulator',
+                label: t('nav.dischargeContinuitySimulator', 'Discharge Continuity Simulator'),
                 icon: HeartPulse
               })}
 
