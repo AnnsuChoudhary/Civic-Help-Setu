@@ -65,6 +65,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Until network connectivity resumes or user explicitly clears',
     consentRequired: true,
     description: 'Sanitized disaster reports drafted while offline'
+  },
+  'civicbridge_pollution_evidence_quest_v1': {
+    owner: 'Learn/PollutionEvidenceQuest',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Fictional Citizen Science Pollution Evidence Quest progress snapshots (no personal data)'
   }
 };
 
