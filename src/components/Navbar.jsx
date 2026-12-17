@@ -55,6 +55,7 @@ import {
   Landmark,
   Car,
   UtensilsCrossed,
+  Languages,
 } from 'lucide-react';
 
 import { useAuth } from '../context/AuthContext';
@@ -267,6 +268,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         return (
           normalizedPath === '/login' ||
           normalizedPath.startsWith('/login/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/translation-quality-tournament') {
+        return (
+          normalizedPath === '/learn/translation-quality-tournament' ||
+          normalizedPath.startsWith('/learn/translation-quality-tournament/')
         );
       }
 
@@ -1135,6 +1143,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/surveys',
                 label: 'Civic Surveys',
                 icon: FileText
+              })}
+
+              {renderNavLink({
+                to: '/learn/translation-quality-tournament',
+                activeTarget: '/learn/translation-quality-tournament',
+                label: t('nav.translationTournament', 'Translation Tournament'),
+                icon: Languages
               })}
 
               {renderNavLink({
