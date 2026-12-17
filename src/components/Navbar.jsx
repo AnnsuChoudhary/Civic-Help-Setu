@@ -56,6 +56,9 @@ import {
   Car,
   UtensilsCrossed,
   Radio,
+  Wrench,
+  Languages,
+  MonitorCheck,
 } from 'lucide-react';
 
 import { useAuth } from '../context/AuthContext';
@@ -262,6 +265,55 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/learn/facility-maintenance-priority') {
+        return (
+          normalizedPath === '/learn/facility-maintenance-priority' ||
+          normalizedPath.startsWith('/learn/facility-maintenance-priority/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/civic-rights-escape-room') {
+        return (
+          normalizedPath === '/learn/civic-rights-escape-room' ||
+          normalizedPath.startsWith('/learn/civic-rights-escape-room/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/impact-evaluation-lab') {
+        return (
+          normalizedPath === '/learn/impact-evaluation-lab' ||
+          normalizedPath.startsWith('/learn/impact-evaluation-lab/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/discharge-continuity-simulator') {
+        return (
+          normalizedPath === '/learn/discharge-continuity-simulator' ||
+          normalizedPath.startsWith('/learn/discharge-continuity-simulator/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/heat-equity-detective') {
+        return (
+          normalizedPath === '/learn/heat-equity-detective' ||
+          normalizedPath.startsWith('/learn/heat-equity-detective/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/ward-boundary-simulator') {
+        return (
+          normalizedPath === '/learn/ward-boundary-simulator' ||
+          normalizedPath.startsWith('/learn/ward-boundary-simulator/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/volunteer-dispatch') {
+        return (
+          normalizedPath === '/learn/volunteer-dispatch' ||
+          normalizedPath.startsWith('/learn/volunteer-dispatch/')
+        );
+      }
+
       if (normalizedTarget === '/learn/bias-investigation') {
         return (
           normalizedPath === '/learn/bias-investigation' ||
@@ -283,17 +335,45 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
-    if (normalizedTarget === '/learn/emergency-communication-relay') {
-      return (
-        normalizedPath === '/learn/emergency-communication-relay' ||
-        normalizedPath.startsWith('/learn/emergency-communication-relay/')
-      );
-    }
+      if (normalizedTarget === '/learn/emergency-communication-relay') {
+        return (
+          normalizedPath === '/learn/emergency-communication-relay' ||
+          normalizedPath.startsWith('/learn/emergency-communication-relay/')
+        );
+      }
 
       if (normalizedTarget === '/login') {
         return (
           normalizedPath === '/login' ||
           normalizedPath.startsWith('/login/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/translation-quality-tournament') {
+        return (
+          normalizedPath === '/learn/translation-quality-tournament' ||
+          normalizedPath.startsWith('/learn/translation-quality-tournament/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/public-asset-mystery') {
+        return (
+          normalizedPath === '/learn/public-asset-mystery' ||
+          normalizedPath.startsWith('/learn/public-asset-mystery/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/pollution-evidence-quest') {
+        return (
+          normalizedPath === '/learn/pollution-evidence-quest' ||
+          normalizedPath.startsWith('/learn/pollution-evidence-quest/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/kiosk-usability') {
+        return (
+          normalizedPath === '/learn/kiosk-usability' ||
+          normalizedPath.startsWith('/learn/kiosk-usability/')
         );
       }
 
@@ -1074,6 +1154,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/learn/heat-equity-detective',
+                activeTarget: '/learn/heat-equity-detective',
+                label: t('nav.heatEquityDetective', 'Heat Equity Detective'),
+                icon: Trees
+              })}
+
+              {renderNavLink({
                 to: '/water-quality',
                 label: 'Water Quality Register',
                 icon: Droplets
@@ -1153,6 +1240,20 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/learn/civic-rights-escape-room',
+                activeTarget: '/learn/civic-rights-escape-room',
+                label: t('nav.civicRightsEscapeRoom', 'Civic Rights Escape Room'),
+                icon: KeyRound
+              })}
+
+              {renderNavLink({
+                to: '/learn/impact-evaluation-lab',
+                activeTarget: '/learn/impact-evaluation-lab',
+                label: t('nav.impactEvaluationLab', 'Impact Evaluation Lab'),
+                icon: Scale
+              })}
+
+              {renderNavLink({
                 to: '/learn/forensics-lab',
                 activeTarget: '/learn/forensics-lab',
                 label: t('nav.forensicsLab', 'Civic Data Forensics Lab'),
@@ -1176,6 +1277,34 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/surveys',
                 label: 'Civic Surveys',
                 icon: FileText
+              })}
+
+              {renderNavLink({
+                to: '/learn/translation-quality-tournament',
+                activeTarget: '/learn/translation-quality-tournament',
+                label: t('nav.translationTournament', 'Translation Tournament'),
+                icon: Languages
+              })}
+
+              {renderNavLink({
+                to: '/learn/public-asset-mystery',
+                activeTarget: '/learn/public-asset-mystery',
+                label: t('nav.publicAssetMystery', 'Public Asset Mystery'),
+                icon: Landmark
+              })}
+
+              {renderNavLink({
+                to: '/learn/pollution-evidence-quest',
+                activeTarget: '/learn/pollution-evidence-quest',
+                label: t('nav.pollutionEvidenceQuest', 'Pollution Evidence Quest'),
+                icon: Leaf
+              })}
+
+              {renderNavLink({
+                to: '/learn/kiosk-usability',
+                activeTarget: '/learn/kiosk-usability',
+                label: t('nav.kioskUsability', 'Kiosk Usability Lab'),
+                icon: MonitorCheck
               })}
 
               {renderNavLink({
@@ -1242,6 +1371,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({
                 to: '/clinical-establishment-workspace',
                 label: 'Clinical Establishment & Patient Rights',
+                icon: HeartPulse
+              })}
+
+              {renderNavLink({
+                to: '/learn/discharge-continuity-simulator',
+                activeTarget: '/learn/discharge-continuity-simulator',
+                label: t('nav.dischargeContinuitySimulator', 'Discharge Continuity Simulator'),
                 icon: HeartPulse
               })}
 
@@ -1332,9 +1468,23 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/learn/volunteer-dispatch',
+                activeTarget: '/learn/volunteer-dispatch',
+                label: t('nav.volunteerDispatch', 'Volunteer Dispatch Game'),
+                icon: HeartHandshake
+              })}
+
+              {renderNavLink({
                 to: '/ward-budget',
                 label: t('nav.wardBudget', 'Ward Budget & Deliberation'),
                 icon: Users
+              })}
+
+              {renderNavLink({
+                to: '/learn/ward-boundary-simulator',
+                activeTarget: '/learn/ward-boundary-simulator',
+                label: t('nav.wardBoundarySimulator', 'Ward Boundary Simulator'),
+                icon: GitCompare
               })}
 
               {renderNavLink({
@@ -1440,6 +1590,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/translation-workspace',
                 label: t('nav.translationWorkspace', 'Translation Workspace'),
                 icon: KeyRound
+              })}
+
+              {renderNavLink({
+                to: '/learn/facility-maintenance-priority',
+                activeTarget: '/learn/facility-maintenance-priority',
+                label: t('nav.facilityMaintenanceGame', 'Facility Maintenance Game'),
+                icon: Wrench
               })}
 
               {renderNavLink({
