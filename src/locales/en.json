@@ -26,6 +26,7 @@
     "upJanSunwai": "UP Jan Sunwai & Hearings",
     "heatwaveRelief": "UP Heatwave & Cooling Map",
     "streetlights": "Streetlight Outages",
+    "publicAssetMystery": "Public Asset Mystery",
     "pollutionEvidenceQuest": "Pollution Evidence Quest",
     "wardBoundarySimulator": "Ward Boundary Simulator",
     "kioskUsability": "Kiosk Usability Lab",
@@ -106,6 +107,18 @@
     "title": "Citizen Emergency SOS & Rapid Helplines",
     "subtitle": "Verified 24x7 Government Emergency Call Centers",
     "dial_now": "Dial Now"
+  },
+  "publicAssetMystery": {
+    "backToLearn": "All Civic Learning Tools",
+    "allMysteries": "All Public Asset Mysteries",
+    "badge": "Record-Linkage Puzzle · Untimed Practice",
+    "title": "Public Asset Ownership Mystery: Reconcile Land, Building & Maintenance Records",
+    "plainTitle": "Public Asset Mystery: Match Land, Building & Repair Records",
+    "subtitle": "Investigate synthetic public asset dossiers to reconcile deeds, building cards, handover memos, and maintenance registers—teaching provenance, uncertainty, and responsible referral.",
+    "plainSubtitle": "Practise spotting plot number mismatches, unsigned handover notes, and wrong repair tags—and choose the safest office to check them.",
+    "syntheticLabel": "Synthetic Practice Only:",
+    "disclaimerLabel": "Non-Determination Policy:",
+    "consentHeading": "Consent-Gated Local Progress"
   },
   "pollutionQuest": {
     "backToLearn": "All Civic Learning Tools",
