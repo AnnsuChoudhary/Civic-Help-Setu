@@ -173,7 +173,6 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
-
       if (normalizedTarget === '/federated-data') {
         return (
           normalizedPath === '/federated-data' ||
@@ -204,7 +203,6 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
           normalizedPath === '/open-contracting' ||
           normalizedPath === '/procurement-analytics' ||
           normalizedPath.startsWith('/open-contracting/')
-
         );
       }
 
@@ -261,6 +259,34 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         return (
           normalizedPath === '/synthetic-datasets' ||
           normalizedPath === '/dataset-generator'
+        );
+      }
+
+      if (normalizedTarget === '/learn/volunteer-dispatch') {
+        return (
+          normalizedPath === '/learn/volunteer-dispatch' ||
+          normalizedPath.startsWith('/learn/volunteer-dispatch/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/bias-investigation') {
+        return (
+          normalizedPath === '/learn/bias-investigation' ||
+          normalizedPath.startsWith('/learn/bias-investigation/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/notice-deadline-planner') {
+        return (
+          normalizedPath === '/learn/notice-deadline-planner' ||
+          normalizedPath.startsWith('/learn/notice-deadline-planner/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/forensics-lab') {
+        return (
+          normalizedPath === '/learn/forensics-lab' ||
+          normalizedPath.startsWith('/learn/forensics-lab/')
         );
       }
 
@@ -1134,9 +1160,23 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/learn/forensics-lab',
+                activeTarget: '/learn/forensics-lab',
+                label: t('nav.forensicsLab', 'Civic Data Forensics Lab'),
+                icon: Scale
+              })}
+
+              {renderNavLink({
                 to: '/counter-demand',
                 label: t('nav.counterDemand', 'Counter Demand & Staffing'),
                 icon: BarChart2
+              })}
+
+              {renderNavLink({
+                to: '/learn/bias-investigation',
+                activeTarget: '/learn/bias-investigation',
+                label: t('nav.biasInvestigation', 'Data Bias Investigation'),
+                icon: Database
               })}
 
               {renderNavLink({
@@ -1165,7 +1205,6 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
-
                 to: '/up-jan-sunwai',
                 label: t('nav.upJanSunwai', 'UP Jan Sunwai & Hearings'),
                 icon: Calendar
@@ -1272,11 +1311,9 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/civic-data-api',
                 label: 'Civic Data API',
                 icon: KeyRound
-
               })}
 
               {renderNavLink({
-
                 to: '/track',
                 label: t('nav.track', 'Track Status'),
                 icon: Settings
@@ -1306,6 +1343,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/volunteer',
                 label: t('nav.volunteer', 'Volunteer Coordination'),
                 icon: KeyRound
+              })}
+
+              {renderNavLink({
+                to: '/learn/volunteer-dispatch',
+                activeTarget: '/learn/volunteer-dispatch',
+                label: t('nav.volunteerDispatch', 'Volunteer Dispatch Game'),
+                icon: HeartHandshake
               })}
 
               {renderNavLink({
@@ -1417,6 +1461,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/translation-workspace',
                 label: t('nav.translationWorkspace', 'Translation Workspace'),
                 icon: KeyRound
+              })}
+
+              {renderNavLink({
+                to: '/learn/notice-deadline-planner',
+                activeTarget: '/learn/notice-deadline-planner',
+                label: t('nav.noticeDeadlinePlanner', 'Notice Deadline Planner'),
+                icon: Calendar
               })}
             </div>
 
