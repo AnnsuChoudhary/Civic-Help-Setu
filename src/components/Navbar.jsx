@@ -262,6 +262,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/learn/ward-boundary-simulator') {
+        return (
+          normalizedPath === '/learn/ward-boundary-simulator' ||
+          normalizedPath.startsWith('/learn/ward-boundary-simulator/')
+        );
+      }
+
       if (normalizedTarget === '/learn/volunteer-dispatch') {
         return (
           normalizedPath === '/learn/volunteer-dispatch' ||
@@ -1356,6 +1363,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/ward-budget',
                 label: t('nav.wardBudget', 'Ward Budget & Deliberation'),
                 icon: Users
+              })}
+
+              {renderNavLink({
+                to: '/learn/ward-boundary-simulator',
+                activeTarget: '/learn/ward-boundary-simulator',
+                label: t('nav.wardBoundarySimulator', 'Ward Boundary Simulator'),
+                icon: GitCompare
               })}
 
               {renderNavLink({
