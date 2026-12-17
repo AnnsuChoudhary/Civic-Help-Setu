@@ -66,6 +66,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Sanitized disaster reports drafted while offline'
   },
+  'civicbridge_discharge_continuity_sim_v1': {
+    owner: 'Learn/DischargeContinuitySimulator',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Fictional Public Hospital Discharge Continuity Simulator progress snapshots (no personal or clinical data)'
+  },
   'civicbridge_heat_equity_v1': {
     owner: 'Learn/UrbanHeatEquityDetective',
     storageType: 'localStorage',
