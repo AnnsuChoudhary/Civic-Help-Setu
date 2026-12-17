@@ -65,6 +65,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Until network connectivity resumes or user explicitly clears',
     consentRequired: true,
     description: 'Sanitized disaster reports drafted while offline'
+  },
+  'civicbridge_volunteer_dispatch_v1': {
+    owner: 'Learn/VolunteerDispatchSimulation',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Fictional Community Volunteer Dispatch Simulation progress snapshots (no personal data)'
   }
 };
 
