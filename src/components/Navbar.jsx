@@ -55,6 +55,7 @@ import {
   Landmark,
   Car,
   UtensilsCrossed,
+  Wrench,
 } from 'lucide-react';
 
 import { useAuth } from '../context/AuthContext';
@@ -260,6 +261,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         return (
           normalizedPath === '/synthetic-datasets' ||
           normalizedPath === '/dataset-generator'
+        );
+      }
+
+      if (normalizedTarget === '/learn/facility-maintenance-priority') {
+        return (
+          normalizedPath === '/learn/facility-maintenance-priority' ||
+          normalizedPath.startsWith('/learn/facility-maintenance-priority/')
         );
       }
 
@@ -1402,6 +1410,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/translation-workspace',
                 label: t('nav.translationWorkspace', 'Translation Workspace'),
                 icon: KeyRound
+              })}
+
+              {renderNavLink({
+                to: '/learn/facility-maintenance-priority',
+                activeTarget: '/learn/facility-maintenance-priority',
+                label: t('nav.facilityMaintenanceGame', 'Facility Maintenance Game'),
+                icon: Wrench
               })}
             </div>
 
