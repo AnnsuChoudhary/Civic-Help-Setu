@@ -172,7 +172,6 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
-
       if (normalizedTarget === '/federated-data') {
         return (
           normalizedPath === '/federated-data' ||
@@ -203,7 +202,6 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
           normalizedPath === '/open-contracting' ||
           normalizedPath === '/procurement-analytics' ||
           normalizedPath.startsWith('/open-contracting/')
-
         );
       }
 
@@ -263,19 +261,26 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
-if (normalizedTarget === '/learn/notice-deadline-planner') {
-      return (
-        normalizedPath === '/learn/notice-deadline-planner' ||
-        normalizedPath.startsWith('/learn/notice-deadline-planner/')
-      );
-    }
+      if (normalizedTarget === '/learn/bias-investigation') {
+        return (
+          normalizedPath === '/learn/bias-investigation' ||
+          normalizedPath.startsWith('/learn/bias-investigation/')
+        );
+      }
 
-    if (normalizedTarget === '/learn/forensics-lab') {
-      return (
-        normalizedPath === '/learn/forensics-lab' ||
-        normalizedPath.startsWith('/learn/forensics-lab/')
-      );
-    }
+      if (normalizedTarget === '/learn/notice-deadline-planner') {
+        return (
+          normalizedPath === '/learn/notice-deadline-planner' ||
+          normalizedPath.startsWith('/learn/notice-deadline-planner/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/forensics-lab') {
+        return (
+          normalizedPath === '/learn/forensics-lab' ||
+          normalizedPath.startsWith('/learn/forensics-lab/')
+        );
+      }
 
       if (normalizedTarget === '/login') {
         return (
@@ -1153,6 +1158,13 @@ if (normalizedTarget === '/learn/notice-deadline-planner') {
               })}
 
               {renderNavLink({
+                to: '/learn/bias-investigation',
+                activeTarget: '/learn/bias-investigation',
+                label: t('nav.biasInvestigation', 'Data Bias Investigation'),
+                icon: Database
+              })}
+
+              {renderNavLink({
                 to: '/surveys',
                 label: 'Civic Surveys',
                 icon: FileText
@@ -1171,7 +1183,6 @@ if (normalizedTarget === '/learn/notice-deadline-planner') {
               })}
 
               {renderNavLink({
-
                 to: '/up-jan-sunwai',
                 label: t('nav.upJanSunwai', 'UP Jan Sunwai & Hearings'),
                 icon: Calendar
@@ -1278,11 +1289,9 @@ if (normalizedTarget === '/learn/notice-deadline-planner') {
                 to: '/civic-data-api',
                 label: 'Civic Data API',
                 icon: KeyRound
-
               })}
 
               {renderNavLink({
-
                 to: '/track',
                 label: t('nav.track', 'Track Status'),
                 icon: Settings
