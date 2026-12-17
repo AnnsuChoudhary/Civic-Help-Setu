@@ -17,26 +17,25 @@
     "roadSafety": "Road Safety Blackspots",
     "schoolZoneSafety": "School Zone Safety",
     "rentalChecklist": "Rental Checklist",
-
     "neighbourhoodResource": "Neighbourhood Resource Exchange",
-
     "transgenderCertificate": "Transgender Certificate & Welfare",
-
     "addressChange": "Address Change Planner",
-
     "formExplainer": "Form Field Explainer",
-
     "counterDemand": "Counter Demand & Staffing",
-
     "treeHealth": "Tree Health Inventory",
-
     "upJanSunwai": "UP Jan Sunwai & Hearings",
     "heatwaveRelief": "UP Heatwave & Cooling Map",
     "heatEquityDetective": "Heat Equity Detective",
-
     "streetlights": "Streetlight Outages",
-
-
+    "translationTournament": "Translation Tournament",
+    "publicAssetMystery": "Public Asset Mystery",
+    "pollutionEvidenceQuest": "Pollution Evidence Quest",
+    "wardBoundarySimulator": "Ward Boundary Simulator",
+    "kioskUsability": "Kiosk Usability Lab",
+    "volunteerDispatch": "Volunteer Dispatch Game",
+    "biasInvestigation": "Data Bias Investigation",
+    "noticeDeadlinePlanner": "Notice Deadline Planner",
+    "forensicsLab": "Civic Data Forensics Lab",
     "signIn": "Sign In",
     "signOut": "Sign Out",
     "toggleTheme": "Toggle Theme"
@@ -119,5 +118,32 @@
     "subtitle": "Investigate synthetic heat, tree cover, housing, and cooling-access layers. Uncover aggregation blind spots and plan privacy-safe outreach.",
     "syntheticLabel": "Synthetic Practice Only:",
     "consentHeading": "Consent-Gated Local Progress"
-  }
-}
+  },
+  "translationTournament": {
+    "backToLearn": "All Civic Learning Tools",
+    "allScenarios": "All Translation Tournament Scenarios",
+    "badge": "Translation Review Game · Untimed Practice",
+    "title": "Civic Translation Quality Tournament: Detect Meaning Lost Across Languages",
+    "plainTitle": "Civic Translation Quality Check: Spot Meaning Lost Across Languages",
+    "subtitle": "Compare machine-translated fictional civic notices against approved source text, identify dangerous ambiguity or dropped negations, and compile cited corrections for human review.",
+    "plainSubtitle": "Compare official notices against computer-translated drafts to catch dangerous wording flips and send clear fixes for human review.",
+    "syntheticLabel": "Synthetic Practice Only:",
+    "disclaimerLabel": "Non-Determination Policy:",
+    "consentHeading": "Consent-Gated Local Progress"
+  },
+  "publicAssetMystery": {
+    "backToLearn": "All Civic Learning Tools",
+    "allMysteries": "All Public Asset Mysteries",
+    "badge": "Record-Linkage Puzzle · Untimed Practice",
+    "title": "Public Asset Ownership Mystery: Reconcile Land, Building & Maintenance Records",
+    "plainTitle": "Public Asset Mystery: Match Land, Building & Repair Records",
+    "subtitle": "Investigate synthetic public asset dossiers to reconcile deeds, building cards, handover memos, and maintenance registers—teaching provenance, uncertainty, and responsible referral.",
+    "plainSubtitle": "Practise spotting plot number mismatches, unsigned handover notes, and wrong repair tags—and choose the safest office to check them.",
+    "syntheticLabel": "Synthetic Practice Only:",
+    "disclaimerLabel": "Non-Determination Policy:",
+    "consentHeading": "Consent-Gated Local Progress"
+  },
+  "pollutionQuest": {
+    "backToLearn": "All Civic Learning Tools",
+    "allQuests": "All Pollution Evidence Quests",
+    "badge": "Citizen Science · Unt
