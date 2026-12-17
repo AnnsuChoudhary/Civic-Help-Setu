@@ -304,6 +304,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/learn/pollution-evidence-quest') {
+        return (
+          normalizedPath === '/learn/pollution-evidence-quest' ||
+          normalizedPath.startsWith('/learn/pollution-evidence-quest/')
+        );
+      }
+
       if (normalizedTarget === '/learn/kiosk-usability') {
         return (
           normalizedPath === '/learn/kiosk-usability' ||
@@ -1190,6 +1197,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/surveys',
                 label: 'Civic Surveys',
                 icon: FileText
+              })}
+
+              {renderNavLink({
+                to: '/learn/pollution-evidence-quest',
+                activeTarget: '/learn/pollution-evidence-quest',
+                label: t('nav.pollutionEvidenceQuest', 'Pollution Evidence Quest'),
+                icon: Leaf
               })}
 
               {renderNavLink({

@@ -26,6 +26,7 @@
     "upJanSunwai": "UP Jan Sunwai & Hearings",
     "heatwaveRelief": "UP Heatwave & Cooling Map",
     "streetlights": "Streetlight Outages",
+    "pollutionEvidenceQuest": "Pollution Evidence Quest",
     "wardBoundarySimulator": "Ward Boundary Simulator",
     "kioskUsability": "Kiosk Usability Lab",
     "volunteerDispatch": "Volunteer Dispatch Game",
@@ -105,6 +106,18 @@
     "title": "Citizen Emergency SOS & Rapid Helplines",
     "subtitle": "Verified 24x7 Government Emergency Call Centers",
     "dial_now": "Dial Now"
+  },
+  "pollutionQuest": {
+    "backToLearn": "All Civic Learning Tools",
+    "allQuests": "All Pollution Evidence Quests",
+    "badge": "Citizen Science · Untimed Practice",
+    "title": "Citizen Science Pollution Evidence Quest: Validate Observations Before Reporting",
+    "plainTitle": "Pollution Evidence Quest: Check Air, Water & Noise Clues Before Reporting",
+    "subtitle": "Inspect synthetic air, water, and noise observations to catch calibration gaps, sampling bias, and missing metadata—with zero unsupported health conclusions.",
+    "plainSubtitle": "Practise spotting uncalibrated meters, skewed sampling spots, missing details, and unproven health claims using fictional data.",
+    "syntheticLabel": "Synthetic Practice Only:",
+    "disclaimerLabel": "Non-Determination Policy:",
+    "consentHeading": "Consent-Gated Local Progress"
   },
   "wardBoundarySimulator": {
     "backToLearn": "All Civic Learning Tools",
