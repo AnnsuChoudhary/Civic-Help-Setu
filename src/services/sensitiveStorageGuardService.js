@@ -66,6 +66,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Sanitized disaster reports drafted while offline'
   },
+  'civicbridge_kiosk_usability_v1': {
+    owner: 'Learn/KioskUsabilityChallenge',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Fictional Public Digital Kiosk Usability Challenge progress snapshots (no personal data)'
+  },
   'civicbridge_volunteer_dispatch_v1': {
     owner: 'Learn/VolunteerDispatchSimulation',
     storageType: 'localStorage',

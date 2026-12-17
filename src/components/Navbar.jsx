@@ -55,6 +55,7 @@ import {
   Landmark,
   Car,
   UtensilsCrossed,
+  MonitorCheck,
 } from 'lucide-react';
 
 import { useAuth } from '../context/AuthContext';
@@ -293,6 +294,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         return (
           normalizedPath === '/login' ||
           normalizedPath.startsWith('/login/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/kiosk-usability') {
+        return (
+          normalizedPath === '/learn/kiosk-usability' ||
+          normalizedPath.startsWith('/learn/kiosk-usability/')
         );
       }
 
@@ -1175,6 +1183,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/surveys',
                 label: 'Civic Surveys',
                 icon: FileText
+              })}
+
+              {renderNavLink({
+                to: '/learn/kiosk-usability',
+                activeTarget: '/learn/kiosk-usability',
+                label: t('nav.kioskUsability', 'Kiosk Usability Lab'),
+                icon: MonitorCheck
               })}
 
               {renderNavLink({

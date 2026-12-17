@@ -26,6 +26,7 @@
     "upJanSunwai": "UP Jan Sunwai & Hearings",
     "heatwaveRelief": "UP Heatwave & Cooling Map",
     "streetlights": "Streetlight Outages",
+    "kioskUsability": "Kiosk Usability Lab",
     "volunteerDispatch": "Volunteer Dispatch Game",
     "biasInvestigation": "Data Bias Investigation",
     "noticeDeadlinePlanner": "Notice Deadline Planner",
@@ -103,6 +104,13 @@
     "title": "Citizen Emergency SOS & Rapid Helplines",
     "subtitle": "Verified 24x7 Government Emergency Call Centers",
     "dial_now": "Dial Now"
+  },
+  "kioskChallenge": {
+    "backToLearn": "All Civic Learning Tools",
+    "badge": "Test Lab · Untimed Practice",
+    "title": "Public Digital Kiosk Usability Challenge: Help Every Resident Complete a Task",
+    "subtitle": "Inspect fictional public kiosk screens for confusing labels, inaccessible controls, language barriers, and privacy risks, then propose measurable usability fixes.",
+    "consentHeading": "Consent-Gated Local Progress"
   },
   "volunteerDispatch": {
     "backToLearn": "All Civic Learning Tools",
