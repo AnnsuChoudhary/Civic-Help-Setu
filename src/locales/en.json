@@ -17,26 +17,24 @@
     "roadSafety": "Road Safety Blackspots",
     "schoolZoneSafety": "School Zone Safety",
     "rentalChecklist": "Rental Checklist",
-
     "neighbourhoodResource": "Neighbourhood Resource Exchange",
-
     "transgenderCertificate": "Transgender Certificate & Welfare",
-
     "addressChange": "Address Change Planner",
-
     "formExplainer": "Form Field Explainer",
-
     "counterDemand": "Counter Demand & Staffing",
-
     "treeHealth": "Tree Health Inventory",
-
     "upJanSunwai": "UP Jan Sunwai & Hearings",
     "heatwaveRelief": "UP Heatwave & Cooling Map",
-
     "streetlights": "Streetlight Outages",
     "translationTournament": "Translation Tournament",
-
-
+    "publicAssetMystery": "Public Asset Mystery",
+    "pollutionEvidenceQuest": "Pollution Evidence Quest",
+    "wardBoundarySimulator": "Ward Boundary Simulator",
+    "kioskUsability": "Kiosk Usability Lab",
+    "volunteerDispatch": "Volunteer Dispatch Game",
+    "biasInvestigation": "Data Bias Investigation",
+    "noticeDeadlinePlanner": "Notice Deadline Planner",
+    "forensicsLab": "Civic Data Forensics Lab",
     "signIn": "Sign In",
     "signOut": "Sign Out",
     "toggleTheme": "Toggle Theme"
@@ -122,5 +120,85 @@
     "syntheticLabel": "Synthetic Practice Only:",
     "disclaimerLabel": "Non-Determination Policy:",
     "consentHeading": "Consent-Gated Local Progress"
+  },
+  "publicAssetMystery": {
+    "backToLearn": "All Civic Learning Tools",
+    "allMysteries": "All Public Asset Mysteries",
+    "badge": "Record-Linkage Puzzle · Untimed Practice",
+    "title": "Public Asset Ownership Mystery: Reconcile Land, Building & Maintenance Records",
+    "plainTitle": "Public Asset Mystery: Match Land, Building & Repair Records",
+    "subtitle": "Investigate synthetic public asset dossiers to reconcile deeds, building cards, handover memos, and maintenance registers—teaching provenance, uncertainty, and responsible referral.",
+    "plainSubtitle": "Practise spotting plot number mismatches, unsigned handover notes, and wrong repair tags—and choose the safest office to check them.",
+    "syntheticLabel": "Synthetic Practice Only:",
+    "disclaimerLabel": "Non-Determination Policy:",
+    "consentHeading": "Consent-Gated Local Progress"
+  },
+  "pollutionQuest": {
+    "backToLearn": "All Civic Learning Tools",
+    "allQuests": "All Pollution Evidence Quests",
+    "badge": "Citizen Science · Untimed Practice",
+    "title": "Citizen Science Pollution Evidence Quest: Validate Observations Before Reporting",
+    "plainTitle": "Pollution Evidence Quest: Check Air, Water & Noise Clues Before Reporting",
+    "subtitle": "Inspect synthetic air, water, and noise observations to catch calibration gaps, sampling bias, and missing metadata—with zero unsupported health conclusions.",
+    "plainSubtitle": "Practise spotting uncalibrated meters, skewed sampling spots, missing details, and unproven health claims using fictional data.",
+    "syntheticLabel": "Synthetic Practice Only:",
+    "disclaimerLabel": "Non-Determination Policy:",
+    "consentHeading": "Consent-Gated Local Progress"
+  },
+  "wardBoundarySimulator": {
+    "backToLearn": "All Civic Learning Tools",
+    "allScenarios": "All Ward Boundary Scenarios",
+    "breadcrumb": "Ward Boundary Simulator",
+    "badge": "Civic Learning Simulation · Untimed & Non-Competitive",
+    "title": "Municipal Boundary Change Impact Simulator: Track Services After Ward Reorganisation",
+    "plainTitle": "Ward Boundary Change Practice Game",
+    "subtitle": "Explore fictional ward splits, mergers, and peri-urban annexations with Before/After map comparisons, service mapping, branching handoff choices, and rule citations.",
+    "plainSubtitle": "Practise checking how fictional ward line changes affect offices, voting booths, garbage pickup, and open complaints.",
+    "syntheticLabel": "Synthetic Practice Only:",
+    "disclaimerLabel": "Non-Determination Policy:",
+    "consentHeading": "Consent-Gated Local Progress"
+  },
+  "kioskChallenge": {
+    "backToLearn": "All Civic Learning Tools",
+    "badge": "Test Lab · Untimed Practice",
+    "title": "Public Digital Kiosk Usability Challenge: Help Every Resident Complete a Task",
+    "subtitle": "Inspect fictional public kiosk screens for confusing labels, inaccessible controls, language barriers, and privacy risks, then propose measurable usability fixes.",
+    "consentHeading": "Consent-Gated Local Progress"
+  },
+  "volunteerDispatch": {
+    "backToLearn": "All Civic Learning Tools",
+    "allScenarios": "All Volunteer Dispatch Scenarios",
+    "badge": "Civic Drive Practice · Untimed & Non-Competitive",
+    "title": "Community Volunteer Dispatch Simulation: Match Skills, Consent & Local Needs",
+    "plainTitle": "Community Volunteer Dispatch Practice Game",
+    "subtitle": "Allocate fictional community volunteers across non-emergency civic drives while upholding consent, safeguarding, workload fairness, and transparent audit trails.",
+    "plainSubtitle": "Practise placing fictional helpers at non-emergency community drives fairly, safely, and with clear consent.",
+    "syntheticLabel": "Synthetic Practice Only:",
+    "disclaimerLabel": "Non-Determination Policy:",
+    "consentHeading": "Consent-Gated Local Progress"
+  },
+  "biasGame": {
+    "backToLearn": "All Civic Learning Tools",
+    "badge": "Data Literacy · Untimed Practice",
+    "title": "Civic Data Bias Investigation: Find Who Is Underrepresented",
+    "subtitle": "Audit synthetic service usage datasets for sampling, coverage, and proxy bias. Test alternative explanations and document evidence limits.",
+    "syntheticLabel": "Synthetic Practice Only:",
+    "disclaimerLabel": "Non-Determination Policy:",
+    "consentHeading": "Consent-Gated Local Progress"
+  },
+  "noticeDeadlinePlanner": {
+    "title": "Government Notice Deadline Planner Challenge",
+    "subtitle": "Practise reading fictional notices, identifying trigger dates, checking jurisdiction-verified rules, and building a reliable action timeline without time pressure.",
+    "offlineTitle": "Offline mode active:",
+    "offlineBody": "All synthetic scenarios and deterministic timeline calculations remain available offline.",
+    "syntheticLabel": "Synthetic practice only:",
+    "filterLevel": "Filter scenarios by challenge level",
+    "saveConsentLabel": "Save my synthetic practice progress on this device (consent required; off by default)"
+  },
+  "forensicsLab": {
+    "badge": "Evidence-Literacy Simulation",
+    "title": "Civic Data Forensics Lab",
+    "subtitle": "Investigate fictional public claims by tracing them through gazette notices, municipal budgets, meeting minutes, and open datasets.",
+    "backToLearn": "All learning tools"
   }
 }

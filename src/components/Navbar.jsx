@@ -56,6 +56,7 @@ import {
   Car,
   UtensilsCrossed,
   Languages,
+  MonitorCheck,
 } from 'lucide-react';
 
 import { useAuth } from '../context/AuthContext';
@@ -173,7 +174,6 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
-
       if (normalizedTarget === '/federated-data') {
         return (
           normalizedPath === '/federated-data' ||
@@ -204,7 +204,6 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
           normalizedPath === '/open-contracting' ||
           normalizedPath === '/procurement-analytics' ||
           normalizedPath.startsWith('/open-contracting/')
-
         );
       }
 
@@ -264,6 +263,41 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/learn/ward-boundary-simulator') {
+        return (
+          normalizedPath === '/learn/ward-boundary-simulator' ||
+          normalizedPath.startsWith('/learn/ward-boundary-simulator/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/volunteer-dispatch') {
+        return (
+          normalizedPath === '/learn/volunteer-dispatch' ||
+          normalizedPath.startsWith('/learn/volunteer-dispatch/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/bias-investigation') {
+        return (
+          normalizedPath === '/learn/bias-investigation' ||
+          normalizedPath.startsWith('/learn/bias-investigation/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/notice-deadline-planner') {
+        return (
+          normalizedPath === '/learn/notice-deadline-planner' ||
+          normalizedPath.startsWith('/learn/notice-deadline-planner/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/forensics-lab') {
+        return (
+          normalizedPath === '/learn/forensics-lab' ||
+          normalizedPath.startsWith('/learn/forensics-lab/')
+        );
+      }
+
       if (normalizedTarget === '/login') {
         return (
           normalizedPath === '/login' ||
@@ -275,6 +309,27 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         return (
           normalizedPath === '/learn/translation-quality-tournament' ||
           normalizedPath.startsWith('/learn/translation-quality-tournament/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/public-asset-mystery') {
+        return (
+          normalizedPath === '/learn/public-asset-mystery' ||
+          normalizedPath.startsWith('/learn/public-asset-mystery/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/pollution-evidence-quest') {
+        return (
+          normalizedPath === '/learn/pollution-evidence-quest' ||
+          normalizedPath.startsWith('/learn/pollution-evidence-quest/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/kiosk-usability') {
+        return (
+          normalizedPath === '/learn/kiosk-usability' ||
+          normalizedPath.startsWith('/learn/kiosk-usability/')
         );
       }
 
@@ -1134,9 +1189,23 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/learn/forensics-lab',
+                activeTarget: '/learn/forensics-lab',
+                label: t('nav.forensicsLab', 'Civic Data Forensics Lab'),
+                icon: Scale
+              })}
+
+              {renderNavLink({
                 to: '/counter-demand',
                 label: t('nav.counterDemand', 'Counter Demand & Staffing'),
                 icon: BarChart2
+              })}
+
+              {renderNavLink({
+                to: '/learn/bias-investigation',
+                activeTarget: '/learn/bias-investigation',
+                label: t('nav.biasInvestigation', 'Data Bias Investigation'),
+                icon: Database
               })}
 
               {renderNavLink({
@@ -1153,6 +1222,27 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/learn/public-asset-mystery',
+                activeTarget: '/learn/public-asset-mystery',
+                label: t('nav.publicAssetMystery', 'Public Asset Mystery'),
+                icon: Landmark
+              })}
+
+              {renderNavLink({
+                to: '/learn/pollution-evidence-quest',
+                activeTarget: '/learn/pollution-evidence-quest',
+                label: t('nav.pollutionEvidenceQuest', 'Pollution Evidence Quest'),
+                icon: Leaf
+              })}
+
+              {renderNavLink({
+                to: '/learn/kiosk-usability',
+                activeTarget: '/learn/kiosk-usability',
+                label: t('nav.kioskUsability', 'Kiosk Usability Lab'),
+                icon: MonitorCheck
+              })}
+
+              {renderNavLink({
                 to: '/evidence-bundles',
                 label: 'Evidence Bundles',
                 icon: FolderLock
@@ -1165,7 +1255,6 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
-
                 to: '/up-jan-sunwai',
                 label: t('nav.upJanSunwai', 'UP Jan Sunwai & Hearings'),
                 icon: Calendar
@@ -1272,11 +1361,9 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/civic-data-api',
                 label: 'Civic Data API',
                 icon: KeyRound
-
               })}
 
               {renderNavLink({
-
                 to: '/track',
                 label: t('nav.track', 'Track Status'),
                 icon: Settings
@@ -1309,9 +1396,23 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/learn/volunteer-dispatch',
+                activeTarget: '/learn/volunteer-dispatch',
+                label: t('nav.volunteerDispatch', 'Volunteer Dispatch Game'),
+                icon: HeartHandshake
+              })}
+
+              {renderNavLink({
                 to: '/ward-budget',
                 label: t('nav.wardBudget', 'Ward Budget & Deliberation'),
                 icon: Users
+              })}
+
+              {renderNavLink({
+                to: '/learn/ward-boundary-simulator',
+                activeTarget: '/learn/ward-boundary-simulator',
+                label: t('nav.wardBoundarySimulator', 'Ward Boundary Simulator'),
+                icon: GitCompare
               })}
 
               {renderNavLink({
@@ -1417,6 +1518,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/translation-workspace',
                 label: t('nav.translationWorkspace', 'Translation Workspace'),
                 icon: KeyRound
+              })}
+
+              {renderNavLink({
+                to: '/learn/notice-deadline-planner',
+                activeTarget: '/learn/notice-deadline-planner',
+                label: t('nav.noticeDeadlinePlanner', 'Notice Deadline Planner'),
+                icon: Calendar
               })}
             </div>
 
