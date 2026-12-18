@@ -258,6 +258,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Fictional Public Scheme Change-Impact Simulator progress snapshots (no personal data)'
   },
+  'civicbridge_ethics_dilemma_v1': {
+    owner: 'Learn/CivicEthicsDilemmaSimulator',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Synthetic Civic Ethics Dilemma Simulator progress snapshots (decision IDs and redaction actions only; no personal data)'
+  },
   'chs_transit_disruption_game_progress': {
     owner: 'Learn/TransitDisruptionGame',
     storageType: 'localStorage',
