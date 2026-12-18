@@ -81,6 +81,8 @@ export const ROUTE_PATTERNS = [
   '/facility-directory',
   '/water-tanker',
   '/water-tankers',
+  '/water-standpost-repair',
+  '/standpost-repair',
   '/services/water-quality-register',
   '/water-quality',
   '/water-quality-register',

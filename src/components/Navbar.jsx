@@ -201,6 +201,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/water-standpost-repair') {
+        return (
+          normalizedPath === '/water-standpost-repair' ||
+          normalizedPath === '/standpost-repair'
+        );
+      }
+
       if (normalizedTarget === '/open-contracting') {
         return (
           normalizedPath === '/open-contracting' ||
@@ -1163,6 +1170,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({
                 to: '/water-quality',
                 label: 'Water Quality Register',
+                icon: Droplets
+              })}
+
+              {renderNavLink({
+                to: '/water-standpost-repair',
+                label: 'Water Standpost Repair',
                 icon: Droplets
               })}
 
