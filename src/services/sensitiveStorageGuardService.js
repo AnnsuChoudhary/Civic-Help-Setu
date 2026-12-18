@@ -194,6 +194,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Fictional Public Asset Ownership Mystery progress snapshots (no personal data)'
   },
+'chs_bulk_waste_booking_v1': {
+    owner: 'Services/BulkWastePickupGuide',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user clears saved checklist or withdraws storage consent',
+    consentRequired: true,
+    description: 'Sanitized local bulk waste pickup checklist, custom locality rules, and masked booking reference tracker (no personal data)'
+  },
   'chs_animal_carcass_removal_v1': {
     owner: 'Services/AnimalCarcassRemoval',
     storageType: 'localStorage',
