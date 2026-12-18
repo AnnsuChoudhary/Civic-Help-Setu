@@ -201,6 +201,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/water-standpost-repair') {
+        return (
+          normalizedPath === '/water-standpost-repair' ||
+          normalizedPath === '/standpost-repair'
+        );
+      }
+
       if (normalizedTarget === '/open-contracting') {
         return (
           normalizedPath === '/open-contracting' ||
@@ -346,6 +353,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         return (
           normalizedPath === '/learn/transit-disruption-game' ||
           normalizedPath.startsWith('/learn/transit-disruption-game/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/community-mediation-arena') {
+        return (
+          normalizedPath === '/learn/community-mediation-arena' ||
+          normalizedPath.startsWith('/learn/community-mediation-arena/')
         );
       }
 
@@ -771,7 +785,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
             ref={menuButtonRef}
             type="button"
             className="hamburger-toggle-btn"
-            onClick={() => setIsOpen(prev => !prev)}
+            onClick={() => setIsOpen((prev) => !prev)}
             aria-label={
               isOpen
                 ? 'Close navigation menu'
@@ -1174,6 +1188,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/water-standpost-repair',
+                label: 'Water Standpost Repair',
+                icon: Droplets
+              })}
+
+              {renderNavLink({
                 to: '/pds-shops',
                 label: 'Fair Price Shops (PDS)',
                 icon: Store
@@ -1545,6 +1565,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/park-equipment-repair',
+                activeTarget: '/park-equipment-repair',
+                label: t('nav.parkEquipmentRepair', 'Park Equipment Repair Board'),
+                icon: Trees
+              })}
+
+              {renderNavLink({
                 to: '/digital-twin',
                 activeTarget: '/digital-twin',
                 label: t('nav.digitalTwin', 'Digital Twin Simulator'),
@@ -1631,6 +1658,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 activeTarget: '/learn/transit-disruption-game',
                 label: t('nav.transitDisruptionGame', 'Transit Disruption Game'),
                 icon: Route
+              })}
+
+              {renderNavLink({
+                to: '/learn/community-mediation-arena',
+                activeTarget: '/learn/community-mediation-arena',
+                label: t('nav.communityMediationArena', 'Community Mediation Arena'),
+                icon: HeartHandshake
               })}
             </div>
 

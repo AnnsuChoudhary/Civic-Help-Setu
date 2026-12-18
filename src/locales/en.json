@@ -42,6 +42,7 @@
     "forensicsLab": "Civic Data Forensics Lab",
     "emergencyRelayGame": "Emergency Relay Game",
     "transitDisruptionGame": "Transit Disruption Game",
+    "communityMediationArena": "Community Mediation Arena",
     "womenDisabilitySupport": "Women & Disability Support",
     "signIn": "Sign In",
     "signOut": "Sign Out",
@@ -280,5 +281,16 @@
     "offlineTitle": "Offline fallback active:",
     "offlineBody": "All synthetic transit scenarios, fare calculations, and debriefs work completely offline. Live transit feeds and external reference links are unavailable.",
     "filterLevel": "Filter scenarios by challenge level"
+  },
+  "communityMediationArena": {
+    "backToLearn": "All learning tools",
+    "allScenarios": "All Mediation Levels",
+    "badge": "Level 3 · Community Mediation Practice Arena",
+    "title": "Community Mediation Practice Arena: Reach a Documented Local Agreement",
+    "plainTitle": "Community Mediation Practice: Help Neighbours Reach a Fair Local Plan",
+    "subtitle": "Structured fictional civic mediation exercises featuring ground rules, equitable turn-taking, accessibility accommodations, power-imbalance safeguards, and non-binding local agreement summaries.",
+    "plainSubtitle": "Practise setting ground rules, taking fair turns, making meetings accessible, stopping unfair pressure, and writing a non-binding community plan using made-up stories.",
+    "offlineTitle": "Offline Mode:",
+    "offlineBody": "Bundled synthetic mediation levels, scoring rubrics, and agreement builders work offline. External statutory links require connectivity."
   }
 }
