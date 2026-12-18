@@ -285,6 +285,7 @@ const AccessibilityBarrierSlaDashboard = lazy(() => import('./pages/Accessibilit
 const WaterbodyRestorationWorkspace = lazy(() => import('./pages/WaterbodyRestorationWorkspace'));
 const TreePlantationSurvivalWorkspace = lazy(() => import('./pages/TreePlantationSurvivalWorkspace'));
 const ParkMaintenanceScheduleWorkspace = lazy(() => import('./pages/ParkMaintenanceScheduleWorkspace'));
+const ParkEquipmentRepairBoard = lazy(() => import('./pages/ParkEquipmentRepairBoard'));
 const ComplaintStatusTimelineWorkspace = lazy(() => import('./pages/ComplaintStatusTimelineWorkspace'));
 const AttachmentSafeUploadWorkspace = lazy(() => import('./pages/AttachmentSafeUploadWorkspace'));
 const LibraryResourceDirectoryWorkspace = lazy(() => import('./pages/LibraryResourceDirectoryWorkspace'));
@@ -862,6 +863,8 @@ function AppRoot() {
                             <Route path="/green-asset-registry" element={<TreePlantationSurvivalWorkspace />} />
                             <Route path="/park-maintenance-schedule" element={<ParkMaintenanceScheduleWorkspace />} />
                             <Route path="/park-inspections" element={<ParkMaintenanceScheduleWorkspace />} />
+                            <Route path="/park-equipment-repair" element={<ParkEquipmentRepairBoard />} />
+                            <Route path="/park-equipment-board" element={<ParkEquipmentRepairBoard />} />
                             <Route path="/complaint-status" element={<ComplaintStatusTimelineWorkspace />} />
                             <Route path="/complaint-timeline" element={<ComplaintStatusTimelineWorkspace />} />
                             <Route path="/complaint-attachments" element={<AttachmentSafeUploadWorkspace />} />

@@ -1551,6 +1551,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/park-equipment-repair',
+                activeTarget: '/park-equipment-repair',
+                label: t('nav.parkEquipmentRepair', 'Park Equipment Repair Board'),
+                icon: Trees
+              })}
+
+              {renderNavLink({
                 to: '/digital-twin',
                 activeTarget: '/digital-twin',
                 label: t('nav.digitalTwin', 'Digital Twin Simulator'),
