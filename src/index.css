@@ -2363,3 +2363,419 @@ p, span, h1, h2, h3, h4, h5, h6, li, dt, dd, td, th {
   .civic-glossary-submit { width: 100%; }
 }
 
+/* Public Toilet Cleanliness & Essential-Amenities Reporter (#3586) */
+.toilet-reporter-page {
+  padding: 2rem 1rem;
+  overflow-x: hidden;
+}
+.toilet-reporter-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+.toilet-reporter-topbar {
+  margin-bottom: 1rem;
+}
+.toilet-reporter-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  text-decoration: none;
+}
+.toilet-reporter-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.toilet-reporter-banner-privacy {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-main);
+  color: var(--text-secondary);
+}
+.toilet-reporter-banner-warn {
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: var(--text-primary);
+}
+.toilet-reporter-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+.toilet-reporter-sidebar {
+  display: grid;
+  gap: 1.25rem;
+}
+.toilet-reporter-card {
+  padding: 1.25rem;
+  border-radius: 1rem;
+  box-sizing: border-box;
+  min-width: 0;
+}
+.toilet-reporter-section-title {
+  margin: 0 0 0.9rem;
+  font-size: 1.15rem;
+  color: var(--text-primary);
+}
+.toilet-reporter-fieldset {
+  border: 1px solid var(--border-main);
+  border-radius: 0.75rem;
+  padding: 0.9rem;
+  margin: 0 0 1rem;
+  min-width: 0;
+}
+.toilet-reporter-legend {
+  padding: 0 0.4rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+.toilet-reporter-mode-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 0.9rem;
+}
+.toilet-reporter-radio-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--border-main);
+  background: var(--bg-surface);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.toilet-reporter-radio-pill.is-selected {
+  border-color: var(--accent-main);
+  background: rgba(56, 189, 248, 0.12);
+}
+.toilet-reporter-stack {
+  display: grid;
+  gap: 0.85rem;
+}
+.toilet-reporter-manual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+.toilet-reporter-span-2 {
+  grid-column: 1 / -1;
+}
+.toilet-reporter-field {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 0.85rem;
+  min-width: 0;
+}
+.toilet-reporter-field label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.toilet-reporter-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--border-main);
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font: inherit;
+  box-sizing: border-box;
+}
+.toilet-reporter-textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+.toilet-reporter-file-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.4rem 0;
+  color: var(--text-primary);
+  font: inherit;
+}
+.toilet-reporter-input:focus-visible,
+.toilet-reporter-file-input:focus-visible,
+.toilet-reporter-btn:focus-visible,
+.toilet-reporter-radio-pill:focus-within,
+.toilet-reporter-issue-card:focus-within {
+  outline: 3px solid var(--accent-main);
+  outline-offset: 2px;
+}
+.toilet-reporter-issue-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+.toilet-reporter-issue-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.75rem;
+  min-height: 44px;
+  border-radius: 0.65rem;
+  border: 1px solid var(--border-main);
+  background: var(--bg-surface);
+  cursor: pointer;
+}
+.toilet-reporter-issue-card.is-selected {
+  border-color: var(--accent-main);
+  background: rgba(56, 189, 248, 0.12);
+}
+.toilet-reporter-issue-content {
+  display: grid;
+  gap: 0.2rem;
+}
+.toilet-reporter-issue-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.toilet-reporter-issue-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+.toilet-reporter-facility-note {
+  padding: 0.75rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-main);
+  font-size: 0.85rem;
+}
+.toilet-reporter-help {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.toilet-reporter-field-error {
+  margin: 0.2rem 0 0;
+  font-size: 0.82rem;
+  color: #ef4444;
+  font-weight: 600;
+}
+.toilet-reporter-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.6rem;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #ef4444;
+  font-size: 0.88rem;
+  margin-bottom: 1rem;
+}
+.toilet-reporter-photo-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.toilet-reporter-photo-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.75rem;
+  border-radius: 0.6rem;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.1);
+}
+.toilet-reporter-remove-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+}
+.toilet-reporter-btn {
+  min-height: 44px;
+}
+.toilet-reporter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+.toilet-reporter-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.6rem;
+}
+.toilet-reporter-badge {
+  display: inline-block;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.toilet-reporter-badge.is-ok {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: var(--success, #10b981);
+}
+.toilet-reporter-badge.is-warn {
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #f59e0b;
+}
+.toilet-reporter-badge.is-neutral {
+  background: var(--bg-main);
+  border: 1px solid var(--border-main);
+  color: var(--text-secondary);
+}
+.toilet-reporter-authority-name {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.toilet-reporter-contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+.toilet-reporter-contact-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+.toilet-reporter-inline-warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.5rem;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  font-size: 0.82rem;
+  margin-bottom: 0.75rem;
+}
+.toilet-reporter-inline-ok {
+  color: var(--success, #10b981);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+.toilet-reporter-receipt {
+  display: grid;
+  gap: 1rem;
+}
+.toilet-reporter-receipt-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.toilet-reporter-ref-box {
+  padding: 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-main);
+  background: var(--bg-main);
+  display: grid;
+  gap: 0.35rem;
+}
+.toilet-reporter-ref-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+.toilet-reporter-ref-code {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent-main);
+  overflow-wrap: anywhere;
+}
+.toilet-reporter-lookup-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+.toilet-reporter-recent-row {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 0.85rem;
+}
+.toilet-reporter-recent-row label {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.toilet-reporter-timeline {
+  list-style: decimal;
+  padding-left: 1.2rem;
+  margin: 0.85rem 0;
+  display: grid;
+  gap: 0.65rem;
+}
+.toilet-reporter-timeline-head {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+}
+.toilet-reporter-followup-form {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 0.85rem;
+  margin-top: 0.85rem;
+}
+.toilet-reporter-transparency {
+  margin-top: 1.25rem;
+}
+.toilet-reporter-disclosure-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.toilet-reporter-disclosure-grid h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+}
+.toilet-reporter-disclosure-grid p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+@media (max-width: 900px) {
+  .toilet-reporter-grid,
+  .toilet-reporter-disclosure-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .toilet-reporter-page {
+    padding: 1rem 0.65rem;
+  }
+  .toilet-reporter-mode-row,
+  .toilet-reporter-manual-grid,
+  .toilet-reporter-issue-grid,
+  .toilet-reporter-lookup-form {
+    grid-template-columns: 1fr;
+  }
+  .toilet-reporter-btn {
+    width: 100%;
+  }
+}
+
