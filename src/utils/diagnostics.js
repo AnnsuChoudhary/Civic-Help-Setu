@@ -130,6 +130,8 @@ export const ROUTE_PATTERNS = [
   '/stray-animal-workspace',
   '/rabies-pep-tracker',
   '/animal-birth-control',
+  '/animal-carcass-removal',
+  '/services/animal-carcass-removal',
   '/noise-pollution-workspace',
   '/decibel-logger',
   '/noise-curfew-auditor',

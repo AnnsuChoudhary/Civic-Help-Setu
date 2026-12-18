@@ -94,7 +94,7 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     owner: 'Learn/CivicImpactEvaluationLab',
     storageType: 'localStorage',
     classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
-    retention: 'Until user resets progress or withdraws storage consent',
+    retention: 'Until user resets room progress or withdraws storage consent',
     consentRequired: true,
     description: 'Fictional Civic Impact Evaluation Lab progress snapshots (no personal data)'
   },
@@ -193,6 +193,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Until user resets progress or withdraws storage consent',
     consentRequired: true,
     description: 'Fictional Public Asset Ownership Mystery progress snapshots (no personal data)'
+  },
+  'chs_animal_carcass_removal_v1': {
+    owner: 'Services/AnimalCarcassRemoval',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user deletes requests or withdraws storage consent',
+    consentRequired: true,
+    description: 'Sanitized approximate-location carcass removal requests, docket acknowledgements, and completion receipts (no personal data or precise reporter location)'
   },
   'civicbridge_data_interop_quest_v1': {
     owner: 'Learn/DataInteropQuest',

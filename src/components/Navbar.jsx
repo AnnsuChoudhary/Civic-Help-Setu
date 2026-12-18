@@ -1455,6 +1455,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/animal-carcass-removal',
+                label: 'Carcass Removal & Receipt',
+                icon: ShieldAlert
+              })}
+
+              {renderNavLink({
                 to: '/noise-pollution-workspace',
                 label: 'Noise Pollution & Curfew',
                 icon: Volume2
