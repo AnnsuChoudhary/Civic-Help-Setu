@@ -186,6 +186,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Fictional Public Asset Ownership Mystery progress snapshots (no personal data)'
   },
+  'chs_water_standpost_repairs_v1': {
+    owner: 'Civic/WaterStandpostRepair',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Consent-gated local device storage; user can correct, export, or delete any/all reports anytime',
+    consentRequired: true,
+    description: 'No-login public drinking-water standpost repair reports and repair milestone tracking (no personal or household consumption data)'
+  },
   'chs_cd_debris_records_v1': {
     owner: 'Civic/ConstructionDebrisFinder',
     storageType: 'localStorage',
