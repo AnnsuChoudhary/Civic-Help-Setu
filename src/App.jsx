@@ -244,6 +244,7 @@ const OfficeClosureCalendarPage = lazy(() => import('./pages/OfficeClosureCalend
 const CounterAppointmentWorkspace = lazy(() => import('./pages/CounterAppointmentWorkspace'));
 const OfficeServiceHoursWorkspace = lazy(() => import('./pages/OfficeServiceHoursWorkspace'));
 const OfficeQueueObservatoryWorkspace = lazy(() => import('./pages/OfficeQueueObservatoryWorkspace'));
+const QueueTokenFairnessFeedbackPage = lazy(() => import('./pages/QueueTokenFairnessFeedbackPage'));
 const TransportLostAndFoundWorkspace = lazy(() => import('./pages/TransportLostAndFoundWorkspace'));
 const BusStopAccessibilityAuditWorkspace = lazy(() => import('./pages/BusStopAccessibilityAuditWorkspace'));
 const BuildingAccessibilityAuditWorkspace = lazy(() => import('./pages/BuildingAccessibilityAuditWorkspace'));
@@ -578,6 +579,8 @@ function AppRoot() {
                             <Route path="/queue-staffing" element={<CounterDemandForecastingWorkspace />} />
                             <Route path="/office-queue-observatory" element={<OfficeQueueObservatoryWorkspace />} />
                             <Route path="/queue-observatory" element={<OfficeQueueObservatoryWorkspace />} />
+                            <Route path="/queue-feedback" element={<QueueTokenFairnessFeedbackPage />} />
+                            <Route path="/queue-token-fairness" element={<QueueTokenFairnessFeedbackPage />} />
                             <Route path="/transport-lost-and-found" element={<TransportLostAndFoundWorkspace />} />
                             <Route path="/lost-and-found" element={<TransportLostAndFoundWorkspace />} />
                             <Route path="/bus-stop-accessibility" element={<BusStopAccessibilityAuditWorkspace />} />
