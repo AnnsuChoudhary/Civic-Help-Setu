@@ -116,6 +116,7 @@ const RoadSafetyDashboard = lazy(() => import('./pages/RoadSafetyDashboard'));
 const RoadSignInspectionWorkspace = lazy(() => import('./pages/RoadSignInspectionWorkspace'));
 const UpSchoolZoneSafetyAudit = lazy(() => import('./pages/UpSchoolZoneSafetyAudit'));
 const LibraryDirectory = lazy(() => import('./pages/LibraryDirectory'));
+const LibraryFacilityFeedbackPage = lazy(() => import('./pages/LibraryFacilityFeedbackPage'));
 const PlainLanguageReviewPage = lazy(() => import('./pages/PlainLanguageReviewPage'));
 const MultilingualGlossaryPage = lazy(() => import('./pages/MultilingualGlossaryPage'));
 const CorrectionBannerWorkflowPage = lazy(() => import('./pages/CorrectionBannerWorkflowPage'));
@@ -501,6 +502,7 @@ function AppRoot() {
                             <Route path="/rental-transition" element={<RentalTransitionWorkspace />} />
                             <Route path="/rental-records" element={<RentalTransitionWorkspace />} />
                             <Route path="/library-directory" element={<LibraryDirectory />} />
+                            <Route path="/library-facility-feedback" element={<LibraryFacilityFeedbackPage />} />
                             <Route path="/transit-concessions" element={<TransitConcessionsDirectory />} />
                             <Route path="/services/transit-concessions" element={<TransitConcessionsDirectory />} />
                             <Route path="/women-disability-support" element={<WomenDisabilitySupportDirectory />} />

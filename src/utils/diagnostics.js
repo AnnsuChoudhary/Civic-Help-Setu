@@ -195,6 +195,7 @@ export const ROUTE_PATTERNS = [
   '/government-form-review',
   '/complaint-triage',
   '/report-complaint',
+  '/library-facility-feedback',
   '/office-signage-reporter',
 ];
 
