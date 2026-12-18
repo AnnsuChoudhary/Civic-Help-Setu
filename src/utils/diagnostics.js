@@ -196,6 +196,7 @@ export const ROUTE_PATTERNS = [
   '/complaint-triage',
   '/report-complaint',
   '/library-facility-feedback',
+  '/office-signage-reporter',
 ];
 
 export const UNKNOWN_ROUTE = '/[other]';
