@@ -1197,6 +1197,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/inclusive-education-locator',
+                label: 'Inclusive Education Locator',
+                icon: GraduationCap
+              })}
+
+              {renderNavLink({
                 to: '/tenders',
                 label: t('nav.tenders', 'Tender Readiness'),
                 icon: FileText
