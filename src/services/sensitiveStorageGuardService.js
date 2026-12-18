@@ -210,7 +210,15 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Minimised C&D waste disposal & receipt logs (non-personal site label, ward, stream, masked challan ref)'
   },
-'civicbridge_community_mediation_v1': {
+  'chs_transit_disruption_game_progress': {
+    owner: 'Learn/TransitDisruptionGame',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit player consent; cleared on reset or consent withdrawal',
+    consentRequired: true,
+    description: 'Synthetic public transport disruption response game progress (scenario slug, stage, reroute choices, no personal data)'
+  },
+  'civicbridge_community_mediation_v1': {
     owner: 'Learn/CommunityMediationArena',
     storageType: 'localStorage',
     classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,

@@ -349,6 +349,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/learn/transit-disruption-game') {
+        return (
+          normalizedPath === '/learn/transit-disruption-game' ||
+          normalizedPath.startsWith('/learn/transit-disruption-game/')
+        );
+      }
+
       if (normalizedTarget === '/learn/community-mediation-arena') {
         return (
           normalizedPath === '/learn/community-mediation-arena' ||
@@ -778,7 +785,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
             ref={menuButtonRef}
             type="button"
             className="hamburger-toggle-btn"
-            onClick={() => setIsOpen(prev => !prev)}
+            onClick={() => setIsOpen((prev) => !prev)}
             aria-label={
               isOpen
                 ? 'Close navigation menu'
@@ -1644,6 +1651,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 activeTarget: '/learn/emergency-communication-relay',
                 label: t('nav.emergencyRelayGame', 'Emergency Relay Game'),
                 icon: Radio
+              })}
+
+              {renderNavLink({
+                to: '/learn/transit-disruption-game',
+                activeTarget: '/learn/transit-disruption-game',
+                label: t('nav.transitDisruptionGame', 'Transit Disruption Game'),
+                icon: Route
               })}
 
               {renderNavLink({

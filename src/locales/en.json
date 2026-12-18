@@ -41,6 +41,7 @@
     "noticeDeadlinePlanner": "Notice Deadline Planner",
     "forensicsLab": "Civic Data Forensics Lab",
     "emergencyRelayGame": "Emergency Relay Game",
+    "transitDisruptionGame": "Transit Disruption Game",
     "communityMediationArena": "Community Mediation Arena",
     "womenDisabilitySupport": "Women & Disability Support",
     "signIn": "Sign In",
@@ -270,6 +271,16 @@
     "searchLabel": "Keyword search",
     "stateLabel": "State / Union Territory",
     "domainLabel": "Support domain"
+  },
+  "transitDisruptionGame": {
+    "backToLearn": "All learning tools",
+    "title": "Public Transport Disruption Response Game: Reroute Vulnerable Passengers",
+    "plainTitle": "Public Transport Disruption Game: Help Vulnerable Riders Reroute",
+    "subtitle": "Untimed simulation featuring fictional service alerts, step-free accessible alternatives, fare/concession impacts, and missed-connection recovery.",
+    "plainSubtitle": "Practise helping wheelchair users, older adults, deaf riders, and pregnant commuters during made-up bus, metro, and train breakdowns.",
+    "offlineTitle": "Offline fallback active:",
+    "offlineBody": "All synthetic transit scenarios, fare calculations, and debriefs work completely offline. Live transit feeds and external reference links are unavailable.",
+    "filterLevel": "Filter scenarios by challenge level"
   },
   "communityMediationArena": {
     "backToLearn": "All learning tools",
