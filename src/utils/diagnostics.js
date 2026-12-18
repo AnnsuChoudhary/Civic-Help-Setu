@@ -121,6 +121,8 @@ export const ROUTE_PATTERNS = [
   '/pedestrian-barrier-map',
   '/accessible-routes',
   '/pedestrian-routes',
+  '/bench-inventory',
+  '/rest-points',
   '/building-accessibility-audits',
   '/public-building-accessibility-audit',
   '/stray-animal-workspace',
@@ -181,6 +183,8 @@ export const ROUTE_PATTERNS = [
   '/rte-screening-redressal',
   '/public-asset-damage',
   '/report-damaged-bench',
+  '/bus-stop-defect-reporter',
+  '/bus-stop-amenity-defects',
   '/signal-outage-reports',
   '/traffic-signal-outages',
   '/saved',
@@ -197,6 +201,10 @@ export const ROUTE_PATTERNS = [
   '/government-form-review',
   '/complaint-triage',
   '/report-complaint',
+  '/weighbridge-measurement-guide',
+  '/market-measurement-complaint-guide',
+  '/library-facility-feedback',
+  '/office-signage-reporter',
 ];
 
 export const UNKNOWN_ROUTE = '/[other]';
