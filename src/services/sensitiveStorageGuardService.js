@@ -185,6 +185,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Until user resets progress or withdraws storage consent',
     consentRequired: true,
     description: 'Fictional Public Asset Ownership Mystery progress snapshots (no personal data)'
+  },
+  'chs_library_facility_feedback_v1': {
+    owner: 'Civic/LibraryFacilityFeedback',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent; supports individual correction/deletion and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Privacy-minimised public library facility & accessibility feedback logs (no personal identifiers, borrowing history, or reading preferences)'
   }
 };
 
