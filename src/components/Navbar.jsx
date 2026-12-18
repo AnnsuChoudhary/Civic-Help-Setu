@@ -131,6 +131,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/early-intervention-directory') {
+        return (
+          normalizedPath === '/early-intervention-directory' ||
+          normalizedPath === '/services/early-intervention-directory'
+        );
+      }
+
       if (normalizedTarget === '/tenders') {
         return (
           normalizedPath === '/tenders' ||
@@ -1258,6 +1265,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/library-directory',
                 label: 'Public Libraries',
                 icon: BookOpen
+              })}
+
+              {renderNavLink({
+                to: '/early-intervention-directory',
+                activeTarget: '/early-intervention-directory',
+                label: t('nav.earlyInterventionDirectory', 'Early Intervention & Support'),
+                icon: HeartPulse
               })}
 
               {renderNavLink({
