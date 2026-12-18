@@ -74,6 +74,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated local practice progress for Public Facility Maintenance Prioritisation Game'
   },
+  'chs_community_budget_game_progress': {
+    owner: 'Learn/CommunityBudgetAssemblyGame',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit player consent; cleared on reset or consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated synthetic practice progress for Community Budget Assembly Game (no personal identifiers or ballot linkage)'
+  },
   'civicbridge_rights_escape_v1': {
     owner: 'Learn/CivicRightsEscapeRoom',
     storageType: 'localStorage',

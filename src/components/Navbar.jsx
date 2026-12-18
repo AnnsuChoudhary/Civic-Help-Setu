@@ -57,6 +57,7 @@ import {
   UtensilsCrossed,
   Radio,
   Wrench,
+  Vote,
   Languages,
   MonitorCheck,
   EyeOff,
@@ -354,6 +355,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         return (
           normalizedPath === '/learn/emergency-communication-relay' ||
           normalizedPath.startsWith('/learn/emergency-communication-relay/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/community-budget-assembly') {
+        return (
+          normalizedPath === '/learn/community-budget-assembly' ||
+          normalizedPath.startsWith('/learn/community-budget-assembly/')
         );
       }
 
@@ -1694,6 +1702,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 activeTarget: '/learn/emergency-communication-relay',
                 label: t('nav.emergencyRelayGame', 'Emergency Relay Game'),
                 icon: Radio
+              })}
+
+              {renderNavLink({
+                to: '/learn/community-budget-assembly',
+                activeTarget: '/learn/community-budget-assembly',
+                label: t('nav.communityBudgetGame', 'Budget Assembly Game'),
+                icon: Vote
               })}
 
               {renderNavLink({

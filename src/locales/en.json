@@ -46,6 +46,7 @@
     "transitDisruptionGame": "Transit Disruption Game",
     "communityMediationArena": "Community Mediation Arena",
     "womenDisabilitySupport": "Women & Disability Support",
+    "communityBudgetGame": "Budget Assembly Game",
     "schemeChangeImpactSimulator": "Scheme Change-Impact Simulator",
     "signIn": "Sign In",
     "signOut": "Sign Out",
@@ -274,6 +275,10 @@
     "searchLabel": "Keyword search",
     "stateLabel": "State / Union Territory",
     "domainLabel": "Support domain"
+  },
+  "communityBudgetGame": {
+    "title": "Community Budget Assembly Game: Build a Participatory Ward Budget",
+    "subtitle": "Scrutinise fictional proposals, balance cost estimates and equity impact within limited ward funds, cast an anonymous practice ballot, and review transparent decision logs."
   },
   "schemeChangeImpactSimulator": {
     "backToLearn": "All Civic Learning Tools",
