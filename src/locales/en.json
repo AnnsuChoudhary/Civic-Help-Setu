@@ -2,6 +2,7 @@
   "nav": {
     "brand": "Civic Help Setu",
     "services": "Services",
+    "caregiverBenefits": "Caregiver Benefit Directory",
     "translationWorkspace": "Translation Workspace",
     "nearby": "Nearby Centers",
     "track": "Track Status",
@@ -40,8 +41,14 @@
     "biasInvestigation": "Data Bias Investigation",
     "noticeDeadlinePlanner": "Notice Deadline Planner",
     "forensicsLab": "Civic Data Forensics Lab",
+    "evidenceRedactionPuzzle": "Evidence Redaction Puzzle",
     "emergencyRelayGame": "Emergency Relay Game",
+    "dataInteroperabilityQuest": "Data Interoperability Quest",
+    "transitDisruptionGame": "Transit Disruption Game",
+    "communityMediationArena": "Community Mediation Arena",
     "womenDisabilitySupport": "Women & Disability Support",
+    "communityBudgetGame": "Budget Assembly Game",
+    "schemeChangeImpactSimulator": "Scheme Change-Impact Simulator",
     "signIn": "Sign In",
     "signOut": "Sign Out",
     "toggleTheme": "Toggle Theme"
@@ -255,6 +262,24 @@
     "syntheticLabel": "Synthetic practice only:",
     "filterLevel": "Filter scenarios by level"
   },
+  "caregiverBenefits": {
+    "eyebrow": "Disability & High-Support Welfare",
+    "badge": "State-by-State Evidence",
+    "title": "State-Wise Caregiver & Personal Assistance Benefit Directory",
+    "subtitle": "Compare verified state and UT caregiver allowances, attendant support, and high-support financial assistance from official orders without assuming a universal national allowance.",
+    "noUniversalHeading": "Important Reality Check:",
+    "filterHeading": "Filter by State, UT, or Verification Status",
+    "searchLabel": "Search State, UT, or Scheme",
+    "jurisdictionTypeLabel": "Jurisdiction Type",
+    "statusLabel": "Verification Status",
+    "categoryLabel": "Support Type",
+    "resetFilters": "Reset Filters",
+    "copyShareLink": "Copy Shareable Filter Link",
+    "compareHeading": "Side-by-Side State / UT Comparison",
+    "directoryHeading": "Jurisdiction Benefit Records",
+    "prepHeading": "Indicative Preparedness Check (No Personal Data)",
+    "notesHeading": "Private Application Notes (Device-Only)"
+  },
   "womenDisabilityDirectory": {
     "eyebrow": "Verified Welfare & Protection Guidance",
     "badge": "Disability & Women Support",
@@ -269,5 +294,66 @@
     "searchLabel": "Keyword search",
     "stateLabel": "State / Union Territory",
     "domainLabel": "Support domain"
+  },
+  "communityBudgetGame": {
+    "title": "Community Budget Assembly Game: Build a Participatory Ward Budget",
+    "subtitle": "Scrutinise fictional proposals, balance cost estimates and equity impact within limited ward funds, cast an anonymous practice ballot, and review transparent decision logs."
+  },
+  "schemeChangeImpactSimulator": {
+    "backToLearn": "All Civic Learning Tools",
+    "allScenarios": "All Scheme Amendment Scenarios",
+    "breadcrumb": "Scheme Change-Impact Simulator",
+    "badge": "Civic Learning Simulation · Untimed & Non-Competitive",
+    "title": "Public Scheme Change-Impact Simulator: What Happens When Rules Are Updated?",
+    "plainTitle": "Scheme Rule Update Practice Simulator",
+    "subtitle": "Explore versioned fictional scheme amendments while preserving prior rules and effective dates across eligibility, documents, deadlines, and pending applications.",
+    "plainSubtitle": "Practise checking how fictional rule updates change who qualifies, which papers are needed, deadlines, and waiting applications.",
+    "syntheticLabel": "Synthetic Practice Only:",
+    "disclaimerLabel": "Non-Determination Policy:",
+    "consentHeading": "Consent-Gated Local Progress"
+  },
+  "dataInteropQuest": {
+    "badge": "Data Interoperability · Untimed Practice",
+    "title": "Local Government Data Interoperability Quest: Match Records Across Departments",
+    "plainTitle": "Match City Records Across Departments Without Personal Data",
+    "subtitle": "Match synthetic, non-personal identifiers for municipal assets, public works projects, and service requests across department systems. Learn schema mapping, provenance, and safe duplicate resolution.",
+    "plainSubtitle": "Practise matching fictional asset, project, and water-repair records across city offices, fixing mismatched columns, and checking trusted sources.",
+    "backToLearn": "All Civic Learning Tools",
+    "allLevels": "All Interoperability Levels",
+    "syntheticLabel": "Synthetic Non-Personal Data:",
+    "disclaimerLabel": "Non-Determination Policy:",
+    "consentHeading": "Consent-Gated Local Progress"
+  },
+  "evidenceRedactionPuzzle": {
+    "badge": "Privacy & Public Records · Untimed Practice",
+    "title": "Civic Evidence Redaction Puzzle: Publish Useful Records Without Exposing People",
+    "plainTitle": "Hide Private Info in Public Records Without Hiding Important Facts",
+    "subtitle": "Redact synthetic civic records while preserving dates, official decisions, and public-interest details—with PII detection, irreversible export checks, and human review.",
+    "plainSubtitle": "Practise hiding phone numbers, addresses, and personal IDs from fictional records while keeping dates, fines, and official orders clear.",
+    "backToLearn": "All Civic Learning Tools",
+    "allLevels": "All Redaction Levels",
+    "syntheticLabel": "Synthetic Non-Personal Data:",
+    "consentHeading": "Consent-Gated Local Progress"
+  },
+  "transitDisruptionGame": {
+    "backToLearn": "All learning tools",
+    "title": "Public Transport Disruption Response Game: Reroute Vulnerable Passengers",
+    "plainTitle": "Public Transport Disruption Game: Help Vulnerable Riders Reroute",
+    "subtitle": "Untimed simulation featuring fictional service alerts, step-free accessible alternatives, fare/concession impacts, and missed-connection recovery.",
+    "plainSubtitle": "Practise helping wheelchair users, older adults, deaf riders, and pregnant commuters during made-up bus, metro, and train breakdowns.",
+    "offlineTitle": "Offline fallback active:",
+    "offlineBody": "All synthetic transit scenarios, fare calculations, and debriefs work completely offline. Live transit feeds and external reference links are unavailable.",
+    "filterLevel": "Filter scenarios by challenge level"
+  },
+  "communityMediationArena": {
+    "backToLearn": "All learning tools",
+    "allScenarios": "All Mediation Levels",
+    "badge": "Level 3 · Community Mediation Practice Arena",
+    "title": "Community Mediation Practice Arena: Reach a Documented Local Agreement",
+    "plainTitle": "Community Mediation Practice: Help Neighbours Reach a Fair Local Plan",
+    "subtitle": "Structured fictional civic mediation exercises featuring ground rules, equitable turn-taking, accessibility accommodations, power-imbalance safeguards, and non-binding local agreement summaries.",
+    "plainSubtitle": "Practise setting ground rules, taking fair turns, making meetings accessible, stopping unfair pressure, and writing a non-binding community plan using made-up stories.",
+    "offlineTitle": "Offline Mode:",
+    "offlineBody": "Bundled synthetic mediation levels, scoring rubrics, and agreement builders work offline. External statutory links require connectivity."
   }
 }

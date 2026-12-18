@@ -57,8 +57,10 @@ import {
   UtensilsCrossed,
   Radio,
   Wrench,
+  Vote,
   Languages,
   MonitorCheck,
+  EyeOff,
 } from 'lucide-react';
 
 import { useAuth } from '../context/AuthContext';
@@ -126,6 +128,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         return (
           normalizedPath === '/nearby' ||
           normalizedPath === '/nearby-offices'
+        );
+      }
+
+      if (normalizedTarget === '/early-intervention-directory') {
+        return (
+          normalizedPath === '/early-intervention-directory' ||
+          normalizedPath === '/services/early-intervention-directory'
         );
       }
 
@@ -314,6 +323,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/learn/scheme-change-impact-simulator') {
+        return (
+          normalizedPath === '/learn/scheme-change-impact-simulator' ||
+          normalizedPath.startsWith('/learn/scheme-change-impact-simulator/')
+        );
+      }
+
       if (normalizedTarget === '/learn/volunteer-dispatch') {
         return (
           normalizedPath === '/learn/volunteer-dispatch' ||
@@ -349,6 +365,27 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/learn/community-budget-assembly') {
+        return (
+          normalizedPath === '/learn/community-budget-assembly' ||
+          normalizedPath.startsWith('/learn/community-budget-assembly/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/transit-disruption-game') {
+        return (
+          normalizedPath === '/learn/transit-disruption-game' ||
+          normalizedPath.startsWith('/learn/transit-disruption-game/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/community-mediation-arena') {
+        return (
+          normalizedPath === '/learn/community-mediation-arena' ||
+          normalizedPath.startsWith('/learn/community-mediation-arena/')
+        );
+      }
+
       if (normalizedTarget === '/login') {
         return (
           normalizedPath === '/login' ||
@@ -381,6 +418,20 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         return (
           normalizedPath === '/learn/kiosk-usability' ||
           normalizedPath.startsWith('/learn/kiosk-usability/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/data-interoperability-quest') {
+        return (
+          normalizedPath === '/learn/data-interoperability-quest' ||
+          normalizedPath.startsWith('/learn/data-interoperability-quest/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/civic-evidence-redaction-puzzle') {
+        return (
+          normalizedPath === '/learn/civic-evidence-redaction-puzzle' ||
+          normalizedPath.startsWith('/learn/civic-evidence-redaction-puzzle/')
         );
       }
 
@@ -771,7 +822,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
             ref={menuButtonRef}
             type="button"
             className="hamburger-toggle-btn"
-            onClick={() => setIsOpen(prev => !prev)}
+            onClick={() => setIsOpen((prev) => !prev)}
             aria-label={
               isOpen
                 ? 'Close navigation menu'
@@ -1117,6 +1168,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/caregiver-benefits',
+                activeTarget: '/caregiver-benefits',
+                label: t('nav.caregiverBenefits', 'Caregiver Benefit Directory'),
+                icon: HeartHandshake
+              })}
+
+              {renderNavLink({
                 to: '/offline-emergency-card',
                 activeTarget: '/offline-emergency-card',
                 label: t('nav.offlineEmergencyCard', 'Offline Emergency Card'),
@@ -1210,9 +1268,22 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/early-intervention-directory',
+                activeTarget: '/early-intervention-directory',
+                label: t('nav.earlyInterventionDirectory', 'Early Intervention & Support'),
+                icon: HeartPulse
+              })}
+
+              {renderNavLink({
+                to: '/inclusive-education-locator',
+                label: 'Inclusive Education Locator',
+                icon: GraduationCap,
+              })}
+
+              {renderNavLink({
                 to: '/women-disability-support',
                 label: t('nav.womenDisabilitySupport', 'Women & Disability Support'),
-                icon: HeartHandshake
+                icon: HeartHandshake,
               })}
 
               {renderNavLink({
@@ -1280,6 +1351,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/learn/civic-evidence-redaction-puzzle',
+                activeTarget: '/learn/civic-evidence-redaction-puzzle',
+                label: t('nav.evidenceRedactionPuzzle', 'Evidence Redaction Puzzle'),
+                icon: EyeOff
+              })}
+
+              {renderNavLink({
                 to: '/counter-demand',
                 label: t('nav.counterDemand', 'Counter Demand & Staffing'),
                 icon: BarChart2
@@ -1317,6 +1395,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 activeTarget: '/learn/pollution-evidence-quest',
                 label: t('nav.pollutionEvidenceQuest', 'Pollution Evidence Quest'),
                 icon: Leaf
+              })}
+
+              {renderNavLink({
+                to: '/learn/data-interoperability-quest',
+                activeTarget: '/learn/data-interoperability-quest',
+                label: t('nav.dataInteroperabilityQuest', 'Data Interoperability Quest'),
+                icon: GitCompare
               })}
 
               {renderNavLink({
@@ -1367,6 +1452,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/stray-animal-workspace',
                 label: 'Stray Animal & Rabies PEP',
                 icon: HeartHandshake
+              })}
+
+              {renderNavLink({
+                to: '/animal-carcass-removal',
+                label: 'Carcass Removal & Receipt',
+                icon: ShieldAlert
               })}
 
               {renderNavLink({
@@ -1507,6 +1598,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/learn/scheme-change-impact-simulator',
+                activeTarget: '/learn/scheme-change-impact-simulator',
+                label: t('nav.schemeChangeImpactSimulator', 'Scheme Change-Impact Simulator'),
+                icon: FileBadge
+              })}
+
+              {renderNavLink({
                 to: '/federated-data',
                 activeTarget: '/federated-data',
                 label: t('nav.federatedData', 'Federated Civic Data'),
@@ -1637,6 +1735,27 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 activeTarget: '/learn/emergency-communication-relay',
                 label: t('nav.emergencyRelayGame', 'Emergency Relay Game'),
                 icon: Radio
+              })}
+
+              {renderNavLink({
+                to: '/learn/community-budget-assembly',
+                activeTarget: '/learn/community-budget-assembly',
+                label: t('nav.communityBudgetGame', 'Budget Assembly Game'),
+                icon: Vote
+              })}
+
+              {renderNavLink({
+                to: '/learn/transit-disruption-game',
+                activeTarget: '/learn/transit-disruption-game',
+                label: t('nav.transitDisruptionGame', 'Transit Disruption Game'),
+                icon: Route
+              })}
+
+              {renderNavLink({
+                to: '/learn/community-mediation-arena',
+                activeTarget: '/learn/community-mediation-arena',
+                label: t('nav.communityMediationArena', 'Community Mediation Arena'),
+                icon: HeartHandshake
               })}
             </div>
 

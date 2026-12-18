@@ -121,6 +121,8 @@ const PlainLanguageReviewPage = lazy(() => import('./pages/PlainLanguageReviewPa
 const MultilingualGlossaryPage = lazy(() => import('./pages/MultilingualGlossaryPage'));
 const CorrectionBannerWorkflowPage = lazy(() => import('./pages/CorrectionBannerWorkflowPage'));
 const TransitConcessionsDirectory = lazy(() => import('./pages/TransitConcessionsDirectory'));
+const EarlyInterventionDirectoryPage = lazy(() => import('./pages/EarlyInterventionDirectoryPage'));
+const InclusiveEducationLocator = lazy(() => import('./pages/InclusiveEducationLocator'));
 const WomenDisabilitySupportDirectory = lazy(() => import('./pages/WomenDisabilitySupportDirectory'));
 const WaterTankerTracker = lazy(() => import('./pages/WaterTankerTracker'));
 const RoadworkNoticeboard = lazy(() => import('./pages/RoadworkNoticeboard'));
@@ -144,6 +146,7 @@ const FormFieldExplainerAssistant = lazy(() => import('./pages/FormFieldExplaine
 const FormFieldTranslationMemoryWorkspace = lazy(() => import('./pages/FormFieldTranslationMemoryWorkspace'));
 const NoticeOrderExplainerWorkspace = lazy(() => import('./pages/NoticeOrderExplainerWorkspace'));
 const CaregiverChecklistWorkspace = lazy(() => import('./pages/CaregiverChecklistWorkspace'));
+const CaregiverBenefitsDirectory = lazy(() => import('./pages/CaregiverBenefitsDirectory'));
 const SeniorProxyAssistanceWorkspace = lazy(() => import('./pages/SeniorProxyAssistanceWorkspace'));
 const MgnregaEvidenceWorkspace = lazy(() => import('./pages/MgnregaEvidenceWorkspace'));
 const GuidedChecklistBuilderPage = lazy(() => import('./pages/GuidedChecklistBuilderPage'));
@@ -180,6 +183,7 @@ const ComparisonWorkspace = lazy(() => import('./pages/ComparisonWorkspace'));
 const OfficeComparisonDetail = lazy(() => import('./pages/OfficeComparisonDetail'));
 const OfficeVerificationCampaignWorkspace = lazy(() => import('./pages/OfficeVerificationCampaignWorkspace'));
 const PublicToiletDirectory = lazy(() => import('./pages/PublicToiletDirectory'));
+const PublicToiletReporterWorkspace = lazy(() => import('./pages/PublicToiletReporterWorkspace'));
 const AccessibleRouteBarrierWorkspace = lazy(() => import('./pages/AccessibleRouteBarrierWorkspace'));
 const BenchRestPointInventoryWorkspace = lazy(() => import('./pages/BenchRestPointInventoryWorkspace'));
 const StreetlightOutageWorkspace = lazy(() => import('./pages/StreetlightOutageWorkspace'));
@@ -197,6 +201,7 @@ const ContinuityPlannerWorkspace = lazy(() => import('./pages/ContinuityPlannerW
 const SeniorCitizenTribunalWorkspace = lazy(() => import('./pages/SeniorCitizenTribunalWorkspace'));
 const ReraDisputeWorkspace = lazy(() => import('./pages/ReraDisputeWorkspace'));
 const StrayAnimalAbcWorkspace = lazy(() => import('./pages/StrayAnimalAbcWorkspace'));
+const AnimalCarcassRemovalWorkspace = lazy(() => import('./pages/AnimalCarcassRemovalWorkspace'));
 const NoisePollutionWorkspace = lazy(() => import('./pages/NoisePollutionWorkspace'));
 const SolidWasteAuditWorkspace = lazy(() => import('./pages/SolidWasteAuditWorkspace'));
 const RoutePlanningWorkspace = lazy(() => import('./pages/RoutePlanningWorkspace'));
@@ -253,6 +258,7 @@ const OfficeClosureCalendarPage = lazy(() => import('./pages/OfficeClosureCalend
 const CounterAppointmentWorkspace = lazy(() => import('./pages/CounterAppointmentWorkspace'));
 const OfficeServiceHoursWorkspace = lazy(() => import('./pages/OfficeServiceHoursWorkspace'));
 const OfficeQueueObservatoryWorkspace = lazy(() => import('./pages/OfficeQueueObservatoryWorkspace'));
+const QueueTokenFairnessFeedbackPage = lazy(() => import('./pages/QueueTokenFairnessFeedbackPage'));
 const TransportLostAndFoundWorkspace = lazy(() => import('./pages/TransportLostAndFoundWorkspace'));
 const BusStopAccessibilityAuditWorkspace = lazy(() => import('./pages/BusStopAccessibilityAuditWorkspace'));
 const BusStopAmenityDefectWorkspace = lazy(() => import('./pages/BusStopAmenityDefectWorkspace'));
@@ -519,6 +525,10 @@ function AppRoot() {
                             <Route path="/library-facility-feedback" element={<LibraryFacilityFeedbackPage />} />
                             <Route path="/transit-concessions" element={<TransitConcessionsDirectory />} />
                             <Route path="/services/transit-concessions" element={<TransitConcessionsDirectory />} />
+                            <Route path="/early-intervention-directory" element={<EarlyInterventionDirectoryPage />} />
+                            <Route path="/services/early-intervention-directory" element={<EarlyInterventionDirectoryPage />} />
+                            <Route path="/inclusive-education-locator" element={<InclusiveEducationLocator />} />
+                            <Route path="/services/inclusive-education-locator" element={<InclusiveEducationLocator />} />
                             <Route path="/women-disability-support" element={<WomenDisabilitySupportDirectory />} />
                             <Route path="/services/women-disability-support" element={<WomenDisabilitySupportDirectory />} />
                             <Route path="/libraries" element={<LibraryDirectory />} />
@@ -536,6 +546,9 @@ function AppRoot() {
                             <Route path="/notice-explainer" element={<NoticeOrderExplainerWorkspace />} />
                             <Route path="/order-explainer" element={<NoticeOrderExplainerWorkspace />} />
                             <Route path="/caregiver-checklist" element={<CaregiverChecklistWorkspace />} />
+                            <Route path="/caregiver-benefits" element={<CaregiverBenefitsDirectory />} />
+                            <Route path="/services/caregiver-benefits" element={<CaregiverBenefitsDirectory />} />
+                            <Route path="/caregiver-allowance-directory" element={<CaregiverBenefitsDirectory />} />
                             <Route path="/status" element={<ServiceAvailabilityStatusPage />} />
                             <Route path="/service-status" element={<ServiceAvailabilityStatusPage />} />
                             <Route path="/draft-retention" element={<DraftRetentionCleanupWorkspace />} />
@@ -602,6 +615,8 @@ function AppRoot() {
                             <Route path="/queue-staffing" element={<CounterDemandForecastingWorkspace />} />
                             <Route path="/office-queue-observatory" element={<OfficeQueueObservatoryWorkspace />} />
                             <Route path="/queue-observatory" element={<OfficeQueueObservatoryWorkspace />} />
+                            <Route path="/queue-feedback" element={<QueueTokenFairnessFeedbackPage />} />
+                            <Route path="/queue-token-fairness" element={<QueueTokenFairnessFeedbackPage />} />
                             <Route path="/transport-lost-and-found" element={<TransportLostAndFoundWorkspace />} />
                             <Route path="/lost-and-found" element={<TransportLostAndFoundWorkspace />} />
                             <Route path="/bus-stop-accessibility" element={<BusStopAccessibilityAuditWorkspace />} />
@@ -652,6 +667,8 @@ function AppRoot() {
                             <Route path="/toilets" element={<PublicToiletDirectory />} />
                             <Route path="/toilet-status-board" element={<PublicToiletDirectory />} />
                             <Route path="/public-toilet-status-board" element={<PublicToiletDirectory />} />
+                            <Route path="/public-toilet-reporter" element={<PublicToiletReporterWorkspace />} />
+                            <Route path="/report-public-toilet" element={<PublicToiletReporterWorkspace />} />
                             <Route path="/pedestrian-barrier-map" element={<AccessibleRouteBarrierWorkspace />} />
                             <Route path="/accessible-routes" element={<AccessibleRouteBarrierWorkspace />} />
                             <Route path="/pedestrian-routes" element={<AccessibleRouteBarrierWorkspace />} />
@@ -667,6 +684,8 @@ function AppRoot() {
                             <Route path="/stray-animal-workspace" element={<StrayAnimalAbcWorkspace />} />
                             <Route path="/rabies-pep-tracker" element={<StrayAnimalAbcWorkspace />} />
                             <Route path="/animal-birth-control" element={<StrayAnimalAbcWorkspace />} />
+                            <Route path="/animal-carcass-removal" element={<AnimalCarcassRemovalWorkspace />} />
+                            <Route path="/services/animal-carcass-removal" element={<AnimalCarcassRemovalWorkspace />} />
                             <Route path="/noise-pollution-workspace" element={<NoisePollutionWorkspace />} />
                             <Route path="/decibel-logger" element={<NoisePollutionWorkspace />} />
                             <Route path="/noise-curfew-auditor" element={<NoisePollutionWorkspace />} />
