@@ -186,6 +186,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Fictional Public Asset Ownership Mystery progress snapshots (no personal data)'
   },
+  'chs_cd_debris_records_v1': {
+    owner: 'Civic/ConstructionDebrisFinder',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent; supports individual correction/deletion and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Minimised C&D waste disposal & receipt logs (non-personal site label, ward, stream, masked challan ref)'
+  },
   'civicbridge_scheme_change_impact_v1': {
     owner: 'Learn/SchemeChangeImpactSimulator',
     storageType: 'localStorage',

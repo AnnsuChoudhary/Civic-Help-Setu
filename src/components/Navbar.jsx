@@ -1204,6 +1204,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/women-disability-support',
+                label: t('nav.womenDisabilitySupport', 'Women & Disability Support'),
+                icon: HeartHandshake
+              })}
+
+              {renderNavLink({
                 to: '/tenders',
                 label: t('nav.tenders', 'Tender Readiness'),
                 icon: FileText
