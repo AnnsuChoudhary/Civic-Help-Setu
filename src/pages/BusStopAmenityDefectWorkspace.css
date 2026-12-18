@@ -1,0 +1,267 @@
+/* Public Bus Stop Amenity Defect Reporter (#3607). Mobile-first & accessible. */
+
+.bsad-workspace {
+  padding-block: 2rem 4rem;
+}
+
+.bsad-workspace .container {
+  max-width: 1060px;
+}
+
+.bsad-panel {
+  margin-top: 1.25rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--border-main);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.bsad-panel h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.35rem, 4vw, 1.8rem);
+}
+
+.bsad-panel h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.2rem;
+}
+
+.bsad-panel h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.bsad-panel p {
+  color: var(--text-secondary);
+  margin: 0.35rem 0;
+}
+
+.bsad-privacy-banner,
+.bsad-status-banner,
+.bsad-error-banner,
+.bsad-empty-box {
+  margin-top: 0.85rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border-main);
+  border-radius: var(--radius-sm);
+  background: var(--bg-main);
+  color: var(--text-primary);
+}
+
+.bsad-error-banner {
+  border-color: var(--danger-main, #b91c1c);
+}
+
+.bsad-error-text {
+  color: var(--danger-main, #b91c1c);
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-top: 0.35rem;
+}
+
+.bsad-hint {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.bsad-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.bsad-tab,
+.bsad-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--border-main);
+  border-radius: var(--radius-sm);
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.bsad-tab[aria-pressed='true'],
+.bsad-btn-primary {
+  border-color: var(--accent-main);
+  background: var(--accent-main);
+  color: #fff;
+  font-weight: 600;
+}
+
+.bsad-btn-danger {
+  border-color: var(--danger-main, #b91c1c);
+  color: var(--danger-main, #b91c1c);
+}
+
+.bsad-tab:focus-visible,
+.bsad-btn:focus-visible,
+.bsad-panel input:focus-visible,
+.bsad-panel select:focus-visible,
+.bsad-panel textarea:focus-visible,
+.bsad-panel a:focus-visible {
+  outline: 2px solid var(--accent-main);
+  outline-offset: 2px;
+}
+
+.bsad-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 760px) {
+  .bsad-grid-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.bsad-field {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.9rem;
+}
+
+.bsad-field label,
+.bsad-fieldset legend {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.bsad-panel input:not([type='checkbox']):not([type='radio']):not([type='file']),
+.bsad-panel select,
+.bsad-panel textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border-main);
+  border-radius: var(--radius-sm);
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.bsad-stop-list,
+.bsad-report-list {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+
+.bsad-card {
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--border-main);
+  border-radius: var(--radius-sm);
+  background: var(--bg-main);
+}
+
+.bsad-card[data-selected='true'] {
+  border-color: var(--accent-main);
+  box-shadow: 0 0 0 1px var(--accent-main);
+}
+
+.bsad-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.bsad-badge {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-main);
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.bsad-badge-unverified {
+  border-style: dashed;
+}
+
+.bsad-meta-list {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.65rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.bsad-fieldset {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--border-main);
+  border-radius: var(--radius-sm);
+}
+
+.bsad-amenity-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--border-main);
+}
+
+.bsad-amenity-row:last-child {
+  border-bottom: 0;
+}
+
+.bsad-checkbox-label {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding-top: 0.4rem;
+  cursor: pointer;
+}
+
+.bsad-checkbox-label input[type='checkbox'],
+.bsad-checkbox-label input[type='radio'] {
+  width: 20px;
+  height: 20px;
+  margin-top: 0.1rem;
+  flex-shrink: 0;
+}
+
+.bsad-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.bsad-photo-preview {
+  max-width: 220px;
+  max-height: 160px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-main);
+  margin-top: 0.5rem;
+  object-fit: cover;
+}
+
+.bsad-result-focus:focus {
+  outline: 2px solid var(--accent-main);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bsad-workspace * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

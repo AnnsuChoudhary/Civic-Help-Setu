@@ -113,6 +113,7 @@ export const USER_DATA_STORES = [
   { key: 'civicbridge_up_heat_observations_v1', category: 'activity', exportAs: null }, // upHeatwaveReliefService.js
   { key: 'civicbridge_up_heat_draft_queue_v1', category: 'drafts', exportAs: null }, // upHeatwaveReliefService.js
   { key: 'civic_toilet_inspection_queue_v1', category: 'drafts', exportAs: null, empty: [] }, // ToiletInspectionWorkspace.jsx: unsent staff inspections (#2746)
+  { key: 'civic_bench_inventory_user_data_v1', category: 'activity', exportAs: 'benchInventoryReports', empty: { version: 1, observations: [], defectReports: [] } }, // benchRestPointService.js (#3610)
 
   { key: 'civicbridge_citizen_drafts_v1', category: 'drafts', exportAs: 'citizenDrafts', empty: {} }, // citizenDraftSyncEngine.js
   { key: 'civicbridge_offline_operations_v1', category: 'drafts', exportAs: null, empty: {} }, // citizenDraftSyncEngine.js
