@@ -225,6 +225,7 @@ const DocumentChecklistPrintView = lazy(() => import('./pages/DocumentChecklistP
 const BiharBalikaProtsahanPage = lazy(() => import('./pages/BiharBalikaProtsahanPage'));
 const WbKanyashreePathwaysPage = lazy(() => import('./pages/WbKanyashreePathwaysPage'));
 const MpBirthCorrectionGuidePage = lazy(() => import('./pages/MpBirthCorrectionGuidePage'));
+const WeighbridgeMeasurementGuidePage = lazy(() => import('./pages/WeighbridgeMeasurementGuidePage'));
 const CivicTechIntegrationSandboxWorkspace = lazy(() => import('./pages/CivicTechIntegrationSandboxWorkspace'));
 const DigitalEvidenceLockerWorkspace = lazy(() => import('./pages/DigitalEvidenceLockerWorkspace'));
 const RedactedSharingRoomWorkspace = lazy(() => import('./pages/RedactedSharingRoomWorkspace'));
@@ -374,6 +375,8 @@ function AppRoot() {
                             <Route path="/kanyashree-pathways" element={<WbKanyashreePathwaysPage />} />
                             <Route path="/madhya-pradesh-birth-correction" element={<MpBirthCorrectionGuidePage />} />
                             <Route path="/mp-birth-correction" element={<MpBirthCorrectionGuidePage />} />
+                            <Route path="/weighbridge-measurement-guide" element={<WeighbridgeMeasurementGuidePage />} />
+                            <Route path="/market-measurement-complaint-guide" element={<WeighbridgeMeasurementGuidePage />} />
                             <Route path="/tree-permission-guide" element={<TreePermissionGuidePage />} />
                             <Route path="/services/ward-issue-heatmap" element={<WardIssueHeatmapWorkspace />} />
                             <Route path="/ward-issue-heatmap" element={<WardIssueHeatmapWorkspace />} />
