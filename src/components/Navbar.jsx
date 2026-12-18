@@ -1261,9 +1261,15 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/inclusive-education-locator',
+                label: 'Inclusive Education Locator',
+                icon: GraduationCap,
+              })}
+
+              {renderNavLink({
                 to: '/women-disability-support',
                 label: t('nav.womenDisabilitySupport', 'Women & Disability Support'),
-                icon: HeartHandshake
+                icon: HeartHandshake,
               })}
 
               {renderNavLink({
