@@ -349,6 +349,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/learn/community-mediation-arena') {
+        return (
+          normalizedPath === '/learn/community-mediation-arena' ||
+          normalizedPath.startsWith('/learn/community-mediation-arena/')
+        );
+      }
+
       if (normalizedTarget === '/login') {
         return (
           normalizedPath === '/login' ||
@@ -1637,6 +1644,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 activeTarget: '/learn/emergency-communication-relay',
                 label: t('nav.emergencyRelayGame', 'Emergency Relay Game'),
                 icon: Radio
+              })}
+
+              {renderNavLink({
+                to: '/learn/community-mediation-arena',
+                activeTarget: '/learn/community-mediation-arena',
+                label: t('nav.communityMediationArena', 'Community Mediation Arena'),
+                icon: HeartHandshake
               })}
             </div>
 
