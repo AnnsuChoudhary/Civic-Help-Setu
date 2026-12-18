@@ -185,6 +185,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Until user resets progress or withdraws storage consent',
     consentRequired: true,
     description: 'Fictional Public Asset Ownership Mystery progress snapshots (no personal data)'
+  },
+  'chs_animal_carcass_removal_v1': {
+    owner: 'Services/AnimalCarcassRemoval',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user deletes requests or withdraws storage consent',
+    consentRequired: true,
+    description: 'Sanitized approximate-location carcass removal requests, docket acknowledgements, and completion receipts (no personal data or precise reporter location)'
   }
 };
 
