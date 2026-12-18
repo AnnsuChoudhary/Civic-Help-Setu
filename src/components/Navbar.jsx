@@ -1110,6 +1110,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/caregiver-benefits',
+                activeTarget: '/caregiver-benefits',
+                label: t('nav.caregiverBenefits', 'Caregiver Benefit Directory'),
+                icon: HeartHandshake
+              })}
+
+              {renderNavLink({
                 to: '/offline-emergency-card',
                 activeTarget: '/offline-emergency-card',
                 label: t('nav.offlineEmergencyCard', 'Offline Emergency Card'),
