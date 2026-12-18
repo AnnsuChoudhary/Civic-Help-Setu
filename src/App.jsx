@@ -178,6 +178,7 @@ const OfficeComparisonDetail = lazy(() => import('./pages/OfficeComparisonDetail
 const OfficeVerificationCampaignWorkspace = lazy(() => import('./pages/OfficeVerificationCampaignWorkspace'));
 const PublicToiletDirectory = lazy(() => import('./pages/PublicToiletDirectory'));
 const AccessibleRouteBarrierWorkspace = lazy(() => import('./pages/AccessibleRouteBarrierWorkspace'));
+const BenchRestPointInventoryWorkspace = lazy(() => import('./pages/BenchRestPointInventoryWorkspace'));
 const StreetlightOutageWorkspace = lazy(() => import('./pages/StreetlightOutageWorkspace'));
 const StreetlightOutageReportingWorkspace = lazy(() => import('./pages/StreetlightOutageReportingWorkspace'));
 const ReliefOperationsWorkspace = lazy(() => import('./pages/ReliefOperationsWorkspace'));
@@ -642,6 +643,8 @@ function AppRoot() {
                             <Route path="/pedestrian-barrier-map" element={<AccessibleRouteBarrierWorkspace />} />
                             <Route path="/accessible-routes" element={<AccessibleRouteBarrierWorkspace />} />
                             <Route path="/pedestrian-routes" element={<AccessibleRouteBarrierWorkspace />} />
+                            <Route path="/bench-inventory" element={<BenchRestPointInventoryWorkspace />} />
+                            <Route path="/rest-points" element={<BenchRestPointInventoryWorkspace />} />
                             <Route path="/continuity-planner" element={<ContinuityPlannerWorkspace />} />
                             <Route path="/continuity-planner/:id" element={<ContinuityPlannerWorkspace />} />
                             <Route path="/incident-drills" element={<ContinuityPlannerWorkspace />} />
