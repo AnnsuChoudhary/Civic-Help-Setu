@@ -41,6 +41,7 @@
     "noticeDeadlinePlanner": "Notice Deadline Planner",
     "forensicsLab": "Civic Data Forensics Lab",
     "emergencyRelayGame": "Emergency Relay Game",
+    "schemeChangeImpactSimulator": "Scheme Change-Impact Simulator",
     "signIn": "Sign In",
     "signOut": "Sign Out",
     "toggleTheme": "Toggle Theme"
@@ -253,5 +254,18 @@
     "offlineBody": "All synthetic emergency scenarios and deterministic relay scoring work completely offline.",
     "syntheticLabel": "Synthetic practice only:",
     "filterLevel": "Filter scenarios by level"
+  },
+  "schemeChangeImpactSimulator": {
+    "backToLearn": "All Civic Learning Tools",
+    "allScenarios": "All Scheme Amendment Scenarios",
+    "breadcrumb": "Scheme Change-Impact Simulator",
+    "badge": "Civic Learning Simulation · Untimed & Non-Competitive",
+    "title": "Public Scheme Change-Impact Simulator: What Happens When Rules Are Updated?",
+    "plainTitle": "Scheme Rule Update Practice Simulator",
+    "subtitle": "Explore versioned fictional scheme amendments while preserving prior rules and effective dates across eligibility, documents, deadlines, and pending applications.",
+    "plainSubtitle": "Practise checking how fictional rule updates change who qualifies, which papers are needed, deadlines, and waiting applications.",
+    "syntheticLabel": "Synthetic Practice Only:",
+    "disclaimerLabel": "Non-Determination Policy:",
+    "consentHeading": "Consent-Gated Local Progress"
   }
 }
