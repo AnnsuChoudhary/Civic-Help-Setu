@@ -185,6 +185,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Until user resets progress or withdraws storage consent',
     consentRequired: true,
     description: 'Fictional Public Asset Ownership Mystery progress snapshots (no personal data)'
+  },
+  'civicbridge_park_equipment_repair_v1': {
+    owner: 'Parks/EquipmentRepairBoard',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets local board data or withdraws storage consent',
+    consentRequired: true,
+    description: 'Non-identifying park equipment defect reports, corrections, and authority inspection logs (zero PII, zero images)'
   }
 };
 
