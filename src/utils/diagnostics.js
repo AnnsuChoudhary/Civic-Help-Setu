@@ -129,6 +129,8 @@ export const ROUTE_PATTERNS = [
   '/noise-curfew-auditor',
   '/solid-waste-workspace',
   '/bulk-waste-audit',
+  '/bulk-waste-pickup',
+  '/services/bulk-waste-pickup',
   '/ngt-compensation',
   '/clinical-establishment-workspace',
   '/patient-rights-charter',
