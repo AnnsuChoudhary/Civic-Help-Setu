@@ -197,6 +197,8 @@ export const ROUTE_PATTERNS = [
   '/report-complaint',
   '/weighbridge-measurement-guide',
   '/market-measurement-complaint-guide',
+  '/library-facility-feedback',
+  '/office-signage-reporter',
 ];
 
 export const UNKNOWN_ROUTE = '/[other]';
