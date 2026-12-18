@@ -41,6 +41,7 @@
     "noticeDeadlinePlanner": "Notice Deadline Planner",
     "forensicsLab": "Civic Data Forensics Lab",
     "emergencyRelayGame": "Emergency Relay Game",
+    "communityBudgetGame": "Budget Assembly Game",
     "signIn": "Sign In",
     "signOut": "Sign Out",
     "toggleTheme": "Toggle Theme"
@@ -253,5 +254,9 @@
     "offlineBody": "All synthetic emergency scenarios and deterministic relay scoring work completely offline.",
     "syntheticLabel": "Synthetic practice only:",
     "filterLevel": "Filter scenarios by level"
+  },
+  "communityBudgetGame": {
+    "title": "Community Budget Assembly Game: Build a Participatory Ward Budget",
+    "subtitle": "Scrutinise fictional proposals, balance cost estimates and equity impact within limited ward funds, cast an anonymous practice ballot, and review transparent decision logs."
   }
 }
