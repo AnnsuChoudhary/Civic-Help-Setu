@@ -399,6 +399,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/learn/data-interoperability-quest') {
+        return (
+          normalizedPath === '/learn/data-interoperability-quest' ||
+          normalizedPath.startsWith('/learn/data-interoperability-quest/')
+        );
+      }
+
       if (normalizedTarget === '/learn/civic-evidence-redaction-puzzle') {
         return (
           normalizedPath === '/learn/civic-evidence-redaction-puzzle' ||
@@ -1346,6 +1353,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 activeTarget: '/learn/pollution-evidence-quest',
                 label: t('nav.pollutionEvidenceQuest', 'Pollution Evidence Quest'),
                 icon: Leaf
+              })}
+
+              {renderNavLink({
+                to: '/learn/data-interoperability-quest',
+                activeTarget: '/learn/data-interoperability-quest',
+                label: t('nav.dataInteroperabilityQuest', 'Data Interoperability Quest'),
+                icon: GitCompare
               })}
 
               {renderNavLink({

@@ -186,6 +186,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Fictional Public Asset Ownership Mystery progress snapshots (no personal data)'
   },
+  'civicbridge_data_interop_quest_v1': {
+    owner: 'Learn/DataInteropQuest',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Synthetic Local Government Data Interoperability Quest progress snapshots (no personal data)'
+  },
   'civicbridge_evidence_redaction_v1': {
     owner: 'Learn/CivicEvidenceRedactionPuzzle',
     storageType: 'localStorage',
