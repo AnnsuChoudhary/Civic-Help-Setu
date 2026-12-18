@@ -2,6 +2,7 @@
   "nav": {
     "brand": "Civic Help Setu",
     "services": "Services",
+    "caregiverBenefits": "Caregiver Benefit Directory",
     "translationWorkspace": "Translation Workspace",
     "nearby": "Nearby Centers",
     "track": "Track Status",
@@ -260,6 +261,24 @@
     "offlineBody": "All synthetic emergency scenarios and deterministic relay scoring work completely offline.",
     "syntheticLabel": "Synthetic practice only:",
     "filterLevel": "Filter scenarios by level"
+  },
+  "caregiverBenefits": {
+    "eyebrow": "Disability & High-Support Welfare",
+    "badge": "State-by-State Evidence",
+    "title": "State-Wise Caregiver & Personal Assistance Benefit Directory",
+    "subtitle": "Compare verified state and UT caregiver allowances, attendant support, and high-support financial assistance from official orders without assuming a universal national allowance.",
+    "noUniversalHeading": "Important Reality Check:",
+    "filterHeading": "Filter by State, UT, or Verification Status",
+    "searchLabel": "Search State, UT, or Scheme",
+    "jurisdictionTypeLabel": "Jurisdiction Type",
+    "statusLabel": "Verification Status",
+    "categoryLabel": "Support Type",
+    "resetFilters": "Reset Filters",
+    "copyShareLink": "Copy Shareable Filter Link",
+    "compareHeading": "Side-by-Side State / UT Comparison",
+    "directoryHeading": "Jurisdiction Benefit Records",
+    "prepHeading": "Indicative Preparedness Check (No Personal Data)",
+    "notesHeading": "Private Application Notes (Device-Only)"
   },
   "womenDisabilityDirectory": {
     "eyebrow": "Verified Welfare & Protection Guidance",
