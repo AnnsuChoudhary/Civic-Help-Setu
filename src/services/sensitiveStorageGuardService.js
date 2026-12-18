@@ -193,6 +193,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Only stored with explicit user consent; supports individual correction/deletion and full purge on consent withdrawal',
     consentRequired: true,
     description: 'Minimised C&D waste disposal & receipt logs (non-personal site label, ward, stream, masked challan ref)'
+  },
+  'chs_transit_disruption_game_progress': {
+    owner: 'Learn/TransitDisruptionGame',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit player consent; cleared on reset or consent withdrawal',
+    consentRequired: true,
+    description: 'Synthetic public transport disruption response game progress (scenario slug, stage, reroute choices, no personal data)'
   }
 };
 
