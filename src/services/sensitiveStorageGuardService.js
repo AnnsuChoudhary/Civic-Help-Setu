@@ -1,6 +1,6 @@
 /**
  * Sensitive Browser-Storage Inventory and Automated Leak Guard Service
- * 
+ *
  * Defines:
  * - Documented allowlist of authorized browser storage keys, data classifications, retention rules, and owners.
  * - Runtime leak guard interceptor scanning proposed storage writes for prohibited sensitive data
@@ -186,6 +186,38 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Fictional Public Asset Ownership Mystery progress snapshots (no personal data)'
   },
+  'civicbridge_data_interop_quest_v1': {
+    owner: 'Learn/DataInteropQuest',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Synthetic Local Government Data Interoperability Quest progress snapshots (no personal data)'
+  },
+  'civicbridge_evidence_redaction_v1': {
+    owner: 'Learn/CivicEvidenceRedactionPuzzle',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Synthetic Civic Evidence Redaction Puzzle progress snapshots (segment action IDs and stage choices only; no personal data)'
+  },
+  'civicbridge_park_equipment_repair_v1': {
+    owner: 'Parks/EquipmentRepairBoard',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets local board data or withdraws storage consent',
+    consentRequired: true,
+    description: 'Non-identifying park equipment defect reports, corrections, and authority inspection logs (zero PII, zero images)'
+  },
+  'chs_water_standpost_repairs_v1': {
+    owner: 'Civic/WaterStandpostRepair',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Consent-gated local device storage; user can correct, export, or delete any/all reports anytime',
+    consentRequired: true,
+    description: 'No-login public drinking-water standpost repair reports and repair milestone tracking (no personal or household consumption data)'
+  },
   'chs_cd_debris_records_v1': {
     owner: 'Civic/ConstructionDebrisFinder',
     storageType: 'localStorage',
@@ -201,6 +233,30 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Until user resets progress or withdraws storage consent',
     consentRequired: true,
     description: 'Fictional Public Scheme Change-Impact Simulator progress snapshots (no personal data)'
+  },
+  'chs_transit_disruption_game_progress': {
+    owner: 'Learn/TransitDisruptionGame',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit player consent; cleared on reset or consent withdrawal',
+    consentRequired: true,
+    description: 'Synthetic public transport disruption response game progress (scenario slug, stage, reroute choices, no personal data)'
+  },
+  'civicbridge_community_mediation_v1': {
+    owner: 'Learn/CommunityMediationArena',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets exercise progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Fictional Community Mediation Practice Arena progress & non-binding draft clauses (no personal data)'
+  },
+  'chs_library_facility_feedback_v1': {
+    owner: 'Civic/LibraryFacilityFeedback',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent; supports individual correction/deletion and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Privacy-minimised public library facility & accessibility feedback logs (no personal identifiers, borrowing history, or reading preferences)'
   }
 };
 
@@ -214,8 +270,8 @@ export const PROHIBITED_STORAGE_PATTERNS = [
 
 /**
  * Validates a storage write attempt against allowlist and sensitive leak patterns.
- * @param {string} key 
- * @param {any} value 
+ * @param {string} key
+ * @param {any} value
  * @param {'localStorage'|'sessionStorage'} [targetStorage='localStorage']
  * @returns {Object} validation result
  */
@@ -260,8 +316,8 @@ export function inspectStorageWrite(key, value, targetStorage = 'localStorage') 
 
 /**
  * Executes safe storage write guarded against sensitive leaks and unapproved keys.
- * @param {string} key 
- * @param {any} value 
+ * @param {string} key
+ * @param {any} value
  * @param {Storage} [storage=localStorage]
  * @returns {boolean} success
  */
@@ -309,7 +365,6 @@ export function purgeCitizenStorageOnConsentWithdrawal(storage = typeof localSto
   return purged;
 }
 
-
 export const STORAGE_EXPORT_POLICY = {
   ALLOW_EXPORT: true,
   EXCLUDED_KEY_PATTERNS: ['token', 'secret', 'password', 'key'],
@@ -334,7 +389,6 @@ export function exportSanitizedCitizenStorage(storage = typeof localStorage !== 
     try {
       const val = storage.getItem(key);
       if (val !== null) {
-        // Double check against prohibited patterns before export
         const check = inspectStorageWrite(key, val, itemDef.storageType);
         if (check.allowed) {
           exportPackage.entries[key] = {
@@ -354,7 +408,7 @@ export function exportSanitizedCitizenStorage(storage = typeof localStorage !== 
 
 /**
  * Verifies that a storage module audit scan passes all CI assertions.
- * @param {Object} auditReport 
+ * @param {Object} auditReport
  * @returns {boolean}
  */
 export function assertStorageCompliance(auditReport = {}) {
