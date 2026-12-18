@@ -182,6 +182,7 @@ const ComparisonWorkspace = lazy(() => import('./pages/ComparisonWorkspace'));
 const OfficeComparisonDetail = lazy(() => import('./pages/OfficeComparisonDetail'));
 const OfficeVerificationCampaignWorkspace = lazy(() => import('./pages/OfficeVerificationCampaignWorkspace'));
 const PublicToiletDirectory = lazy(() => import('./pages/PublicToiletDirectory'));
+const PublicToiletReporterWorkspace = lazy(() => import('./pages/PublicToiletReporterWorkspace'));
 const AccessibleRouteBarrierWorkspace = lazy(() => import('./pages/AccessibleRouteBarrierWorkspace'));
 const BenchRestPointInventoryWorkspace = lazy(() => import('./pages/BenchRestPointInventoryWorkspace'));
 const StreetlightOutageWorkspace = lazy(() => import('./pages/StreetlightOutageWorkspace'));
@@ -659,6 +660,8 @@ function AppRoot() {
                             <Route path="/toilets" element={<PublicToiletDirectory />} />
                             <Route path="/toilet-status-board" element={<PublicToiletDirectory />} />
                             <Route path="/public-toilet-status-board" element={<PublicToiletDirectory />} />
+                            <Route path="/public-toilet-reporter" element={<PublicToiletReporterWorkspace />} />
+                            <Route path="/report-public-toilet" element={<PublicToiletReporterWorkspace />} />
                             <Route path="/pedestrian-barrier-map" element={<AccessibleRouteBarrierWorkspace />} />
                             <Route path="/accessible-routes" element={<AccessibleRouteBarrierWorkspace />} />
                             <Route path="/pedestrian-routes" element={<AccessibleRouteBarrierWorkspace />} />

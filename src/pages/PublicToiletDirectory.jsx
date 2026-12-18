@@ -250,6 +250,13 @@ export default function PublicToiletDirectory() {
             >
               <RefreshCw size={13} className={isLoading ? 'animate-spin' : ''} /> Refresh
             </button>
+            <a
+              href="/public-toilet-reporter"
+              className="btn btn-primary"
+              style={{ fontSize: '0.8rem', padding: '0.4rem 0.75rem', textDecoration: 'none' }}
+            >
+              Quick Report Issue
+            </a>
           </div>
         </div>
 
