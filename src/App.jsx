@@ -104,6 +104,7 @@ const DataPortabilityPage = lazy(() => import('./pages/DataPortabilityPage'));
 const TransgenderCertificateWelfarePage = lazy(() => import('./pages/TransgenderCertificateWelfarePage'));
 const CivicWorksBoard = lazy(() => import('./pages/CivicWorksBoard'));
 const AccessibleOfficeDirectoryPage = lazy(() => import('./pages/AccessibleOfficeDirectoryPage'));
+const SignageClarityReporterPage = lazy(() => import('./pages/SignageClarityReporterPage'));
 const MicroVolunteerTaskBoard = lazy(() => import('./pages/MicroVolunteerTaskBoard'));
 const TreeHealthInventory = lazy(() => import('./pages/TreeHealthInventory'));
 const TreeHealthReportingWorkspace = lazy(() => import('./pages/TreeHealthReportingWorkspace'));
@@ -504,6 +505,7 @@ function AppRoot() {
                             <Route path="/deadline-calculator" element={<ApplicationDeadlineRulesPage />} />
                             <Route path="/move-planner" element={<AddressChangePlanner />} />
                             <Route path="/office-directory" element={<AccessibleOfficeDirectoryPage />} />
+                            <Route path="/office-signage-reporter" element={<SignageClarityReporterPage />} />
                             <Route path="/form-field-explainer" element={<FormFieldExplainerAssistant />} />
                             <Route path="/up-form-explainer" element={<FormFieldExplainerAssistant />} />
                             <Route path="/form-explainer" element={<FormFieldExplainerAssistant />} />
