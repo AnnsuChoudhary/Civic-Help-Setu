@@ -40,6 +40,7 @@
     "biasInvestigation": "Data Bias Investigation",
     "noticeDeadlinePlanner": "Notice Deadline Planner",
     "forensicsLab": "Civic Data Forensics Lab",
+    "evidenceRedactionPuzzle": "Evidence Redaction Puzzle",
     "emergencyRelayGame": "Emergency Relay Game",
     "womenDisabilitySupport": "Women & Disability Support",
     "signIn": "Sign In",
@@ -269,5 +270,16 @@
     "searchLabel": "Keyword search",
     "stateLabel": "State / Union Territory",
     "domainLabel": "Support domain"
+  },
+  "evidenceRedactionPuzzle": {
+    "badge": "Privacy & Public Records · Untimed Practice",
+    "title": "Civic Evidence Redaction Puzzle: Publish Useful Records Without Exposing People",
+    "plainTitle": "Hide Private Info in Public Records Without Hiding Important Facts",
+    "subtitle": "Redact synthetic civic records while preserving dates, official decisions, and public-interest details—with PII detection, irreversible export checks, and human review.",
+    "plainSubtitle": "Practise hiding phone numbers, addresses, and personal IDs from fictional records while keeping dates, fines, and official orders clear.",
+    "backToLearn": "All Civic Learning Tools",
+    "allLevels": "All Redaction Levels",
+    "syntheticLabel": "Synthetic Non-Personal Data:",
+    "consentHeading": "Consent-Gated Local Progress"
   }
 }

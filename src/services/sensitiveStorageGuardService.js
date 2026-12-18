@@ -186,6 +186,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Fictional Public Asset Ownership Mystery progress snapshots (no personal data)'
   },
+  'civicbridge_evidence_redaction_v1': {
+    owner: 'Learn/CivicEvidenceRedactionPuzzle',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Synthetic Civic Evidence Redaction Puzzle progress snapshots (segment action IDs and stage choices only; no personal data)'
+  },
   'chs_cd_debris_records_v1': {
     owner: 'Civic/ConstructionDebrisFinder',
     storageType: 'localStorage',
