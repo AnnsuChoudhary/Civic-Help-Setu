@@ -71,6 +71,7 @@ import transitConcessions from "./_lib/handlers/transit-concessions.js";
 import inclusiveEducationLocator from "./_lib/handlers/inclusive-education-locator.js";
 import transportLostAndFound from "./_lib/handlers/transport-lost-and-found.js";
 import busStopAccessibilityAudit from "./_lib/handlers/bus-stop-accessibility-audit.js";
+import busStopAmenityDefects from "./_lib/handlers/bus-stop-amenity-defects.js";
 import buildingAccessibilityAudits from "./_lib/handlers/building-accessibility-audits.js";
 import openContractingAnalytics from "./_lib/handlers/open-contracting-analytics.js";
 import wardBudgetProposals from "./_lib/handlers/ward-budget-proposals.js";
@@ -346,6 +347,7 @@ const baseHandlers = {
   "inclusive-education-locator": inclusiveEducationLocator,
   "transport-lost-and-found": transportLostAndFound,
   "bus-stop-accessibility-audit": busStopAccessibilityAudit,
+  "bus-stop-amenity-defects": busStopAmenityDefects,
   "building-accessibility-audits": buildingAccessibilityAudits,
   "ward-budget-proposals": wardBudgetProposals,
   "water-quality-register": waterQualityRegister,
@@ -683,6 +685,7 @@ export function createApiDispatcher({
       "office-queue-observatory",
       "transport-lost-and-found",
       "bus-stop-accessibility-audit",
+      "bus-stop-amenity-defects",
       "building-accessibility-audits",
       "waste-collection-reliability",
       "water-meter-dispute",
