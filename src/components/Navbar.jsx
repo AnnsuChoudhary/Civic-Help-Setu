@@ -59,6 +59,7 @@ import {
   Wrench,
   Languages,
   MonitorCheck,
+  EyeOff,
 } from 'lucide-react';
 
 import { useAuth } from '../context/AuthContext';
@@ -395,6 +396,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         return (
           normalizedPath === '/learn/kiosk-usability' ||
           normalizedPath.startsWith('/learn/kiosk-usability/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/civic-evidence-redaction-puzzle') {
+        return (
+          normalizedPath === '/learn/civic-evidence-redaction-puzzle' ||
+          normalizedPath.startsWith('/learn/civic-evidence-redaction-puzzle/')
         );
       }
 
@@ -1291,6 +1299,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 activeTarget: '/learn/forensics-lab',
                 label: t('nav.forensicsLab', 'Civic Data Forensics Lab'),
                 icon: Scale
+              })}
+
+              {renderNavLink({
+                to: '/learn/civic-evidence-redaction-puzzle',
+                activeTarget: '/learn/civic-evidence-redaction-puzzle',
+                label: t('nav.evidenceRedactionPuzzle', 'Evidence Redaction Puzzle'),
+                icon: EyeOff
               })}
 
               {renderNavLink({
