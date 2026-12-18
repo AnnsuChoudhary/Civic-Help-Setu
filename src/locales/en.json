@@ -41,6 +41,7 @@
     "noticeDeadlinePlanner": "Notice Deadline Planner",
     "forensicsLab": "Civic Data Forensics Lab",
     "emergencyRelayGame": "Emergency Relay Game",
+    "dataInteroperabilityQuest": "Data Interoperability Quest",
     "womenDisabilitySupport": "Women & Disability Support",
     "signIn": "Sign In",
     "signOut": "Sign Out",
@@ -269,5 +270,17 @@
     "searchLabel": "Keyword search",
     "stateLabel": "State / Union Territory",
     "domainLabel": "Support domain"
+  },
+  "dataInteropQuest": {
+    "badge": "Data Interoperability · Untimed Practice",
+    "title": "Local Government Data Interoperability Quest: Match Records Across Departments",
+    "plainTitle": "Match City Records Across Departments Without Personal Data",
+    "subtitle": "Match synthetic, non-personal identifiers for municipal assets, public works projects, and service requests across department systems. Learn schema mapping, provenance, and safe duplicate resolution.",
+    "plainSubtitle": "Practise matching fictional asset, project, and water-repair records across city offices, fixing mismatched columns, and checking trusted sources.",
+    "backToLearn": "All Civic Learning Tools",
+    "allLevels": "All Interoperability Levels",
+    "syntheticLabel": "Synthetic Non-Personal Data:",
+    "disclaimerLabel": "Non-Determination Policy:",
+    "consentHeading": "Consent-Gated Local Progress"
   }
 }
