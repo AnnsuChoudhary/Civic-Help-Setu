@@ -226,6 +226,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Minimised C&D waste disposal & receipt logs (non-personal site label, ward, stream, masked challan ref)'
   },
+  'civicbridge_scheme_change_impact_v1': {
+    owner: 'Learn/SchemeChangeImpactSimulator',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Fictional Public Scheme Change-Impact Simulator progress snapshots (no personal data)'
+  },
   'chs_transit_disruption_game_progress': {
     owner: 'Learn/TransitDisruptionGame',
     storageType: 'localStorage',

@@ -315,6 +315,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/learn/scheme-change-impact-simulator') {
+        return (
+          normalizedPath === '/learn/scheme-change-impact-simulator' ||
+          normalizedPath.startsWith('/learn/scheme-change-impact-simulator/')
+        );
+      }
+
       if (normalizedTarget === '/learn/volunteer-dispatch') {
         return (
           normalizedPath === '/learn/volunteer-dispatch' ||
@@ -1547,6 +1554,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 activeTarget: '/learn/ward-boundary-simulator',
                 label: t('nav.wardBoundarySimulator', 'Ward Boundary Simulator'),
                 icon: GitCompare
+              })}
+
+              {renderNavLink({
+                to: '/learn/scheme-change-impact-simulator',
+                activeTarget: '/learn/scheme-change-impact-simulator',
+                label: t('nav.schemeChangeImpactSimulator', 'Scheme Change-Impact Simulator'),
+                icon: FileBadge
               })}
 
               {renderNavLink({
