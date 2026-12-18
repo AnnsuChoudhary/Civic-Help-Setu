@@ -201,6 +201,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/water-standpost-repair') {
+        return (
+          normalizedPath === '/water-standpost-repair' ||
+          normalizedPath === '/standpost-repair'
+        );
+      }
+
       if (normalizedTarget === '/open-contracting') {
         return (
           normalizedPath === '/open-contracting' ||
@@ -1167,6 +1174,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/water-standpost-repair',
+                label: 'Water Standpost Repair',
+                icon: Droplets
+              })}
+
+              {renderNavLink({
                 to: '/pds-shops',
                 label: 'Fair Price Shops (PDS)',
                 icon: Store
@@ -1194,6 +1207,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/library-directory',
                 label: 'Public Libraries',
                 icon: BookOpen
+              })}
+
+              {renderNavLink({
+                to: '/women-disability-support',
+                label: t('nav.womenDisabilitySupport', 'Women & Disability Support'),
+                icon: HeartHandshake
               })}
 
               {renderNavLink({
@@ -1528,6 +1547,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/tree-health',
                 activeTarget: '/tree-health',
                 label: t('nav.treeHealth', 'Tree Health Inventory'),
+                icon: Trees
+              })}
+
+              {renderNavLink({
+                to: '/park-equipment-repair',
+                activeTarget: '/park-equipment-repair',
+                label: t('nav.parkEquipmentRepair', 'Park Equipment Repair Board'),
                 icon: Trees
               })}
 
