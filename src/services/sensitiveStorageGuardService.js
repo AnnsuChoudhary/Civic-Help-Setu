@@ -193,6 +193,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Only stored with explicit user consent; supports individual correction/deletion and full purge on consent withdrawal',
     consentRequired: true,
     description: 'Minimised C&D waste disposal & receipt logs (non-personal site label, ward, stream, masked challan ref)'
+  },
+  'civicbridge_community_mediation_v1': {
+    owner: 'Learn/CommunityMediationArena',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets exercise progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Fictional Community Mediation Practice Arena progress & non-binding draft clauses (no personal data)'
   }
 };
 
