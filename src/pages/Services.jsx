@@ -362,6 +362,22 @@ const Services = () => {
               Public transport concessions
             </Link>
             <Link
+              to="/fare-revision-explainer"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Public transport fare revisions
+            </Link>
+            <Link
               to="/early-intervention-directory"
               style={{
                 padding: '0.55rem 1.25rem',
@@ -410,6 +426,38 @@ const Services = () => {
               Inclusive Education Locator
             </Link>
             <Link
+              to="/school-transfer-guide"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              School Transfer &amp; Equivalence Guide
+            </Link>
+            <Link
+              to="/exam-accommodation-planner"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Exam Accommodation Planner
+            </Link>
+            <Link
               to="/caregiver-benefits"
               style={{
                 padding: '0.55rem 1.25rem',
@@ -440,6 +488,38 @@ const Services = () => {
               }}
             >
               Girls &amp; women with disabilities support
+            </Link>
+            <Link
+              to="/public-works-tracker"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Public Works Milestone Tracker
+            </Link>
+            <Link
+              to="/scholarship-reconciliation"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Scholarship reconciliation &amp; verification
             </Link>
             <DirectoryKeyboardHelp />
             <SelectedServicesCsvExportControl services={filteredServices} />
