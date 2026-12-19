@@ -28,6 +28,7 @@
     "heatwaveRelief": "UP Heatwave & Cooling Map",
     "heatEquityDetective": "Heat Equity Detective",
     "streetlights": "Streetlight Outages",
+    "disabilitySimulator": "Disability Benefit Simulator",
     "facilityMaintenanceGame": "Facility Maintenance Game",
     "civicRightsEscapeRoom": "Civic Rights Escape Room",
     "impactEvaluationLab": "Impact Evaluation Lab",
@@ -124,6 +125,24 @@
     "title": "Citizen Emergency SOS & Rapid Helplines",
     "subtitle": "Verified 24x7 Government Emergency Call Centers",
     "dial_now": "Dial Now"
+  },
+  "disabilitySimulator": {
+    "eyebrow": "Process Barrier Practice",
+    "badge": "Synthetic & Untimed",
+    "pageTitle": "Disability Benefit Journey Simulator",
+    "pageSubtitle": "Practise finding and fixing certificate, accommodation, application status, and appeal process barriers using configurable state rules and synthetic sample cases.",
+    "packTitle": "Disability Benefit Journey Simulator: Find & Fix Process Barriers",
+    "privacyHeading": "Synthetic Practice Data & Consent Controls",
+    "configHeading": "Configure State Rules & Practice Mode",
+    "summaryHeading": "Learning Reflection (Non-Competitive)",
+    "provenanceHeading": "Jurisdiction, Effective Date & Source Provenance",
+    "loadingTitle": "Loading Disability Benefit Journey Simulator…",
+    "loadingMessage": "Preparing synthetic scenarios, state rules, and verified provenance references.",
+    "errorTitle": "Unable to start simulator",
+    "emptyTitle": "No simulator scenarios available",
+    "emptyMessage": "There are currently no levels configured in this scenario pack.",
+    "offlineTitle": "You are offline",
+    "offlineMessage": "Offline mode active: practice scenarios run locally from bundled rules, while external government portal links require an internet connection."
   },
   "facility_maintenance_game": {
     "title": "Public Facility Maintenance Prioritisation Game",
