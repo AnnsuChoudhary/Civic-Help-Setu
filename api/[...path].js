@@ -70,6 +70,9 @@ import tenderCorrections from "./_lib/handlers/tender-corrections.js";
 import transitConcessions from "./_lib/handlers/transit-concessions.js";
 import fareRevisionExplainer from "./_lib/handlers/fare-revision-explainer.js";
 import inclusiveEducationLocator from "./_lib/handlers/inclusive-education-locator.js";
+import tradeLicenceNocPlanner from "./_lib/handlers/trade-licence-noc-planner.js";
+import schoolTransferEquivalence from "./_lib/handlers/school-transfer-equivalence.js";
+import examAccommodationPlanner from "./_lib/handlers/exam-accommodation-planner.js";
 import transportLostAndFound from "./_lib/handlers/transport-lost-and-found.js";
 import busStopAccessibilityAudit from "./_lib/handlers/bus-stop-accessibility-audit.js";
 import busStopAmenityDefects from "./_lib/handlers/bus-stop-amenity-defects.js";
@@ -337,6 +340,7 @@ const baseHandlers = {
   "tree-health-reports": treeHealthReports,
   "utility-outage-assistance": utilityOutageAssistance,
   "udid-journey-navigator": udidJourneyNavigator,
+  "trade-licence-noc-planner": tradeLicenceNocPlanner,
   "portal-change-monitor": portalChangeMonitor,
   "notice-order-explainer": noticeOrderExplainer,
   "tender-corrections": tenderCorrections,
@@ -347,6 +351,8 @@ const baseHandlers = {
   "transit-concessions": transitConcessions,
   "fare-revision-explainer": fareRevisionExplainer,
   "inclusive-education-locator": inclusiveEducationLocator,
+  "school-transfer-equivalence": schoolTransferEquivalence,
+  "exam-accommodation-planner": examAccommodationPlanner,
   "transport-lost-and-found": transportLostAndFound,
   "bus-stop-accessibility-audit": busStopAccessibilityAudit,
   "bus-stop-amenity-defects": busStopAmenityDefects,
@@ -700,6 +706,9 @@ export function createApiDispatcher({
       "udid-journey-navigator",
       "inclusive-education-locator",
       "fare-revision-explainer",
+      "trade-licence-noc-planner",
+      "school-transfer-equivalence",
+      "exam-accommodation-planner",
       "scholarship-delay-tracker",
       "civic-agent-policy",
       "civic-contract-test-marketplace",
