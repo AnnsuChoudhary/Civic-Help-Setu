@@ -49,6 +49,7 @@ import {
   GraduationCap,
   FolderLock,
   ClipboardList,
+  Compass,
 
 } from 'lucide-react';
 
@@ -140,6 +141,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
           normalizedPath === '/address-change-planner' ||
           normalizedPath === '/address-change' ||
           normalizedPath === '/move-planner'
+        );
+      }
+
+      if (normalizedTarget === '/safe-migration-game') {
+        return (
+          normalizedPath === '/safe-migration-game' ||
+          normalizedPath === '/safe-migration-planner' ||
+          normalizedPath === '/migration-safety-game'
         );
       }
 
@@ -1093,6 +1102,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/address-change-planner',
                 label: t('nav.addressChange', 'Address Change Planner'),
                 icon: Navigation
+              })}
+
+              {renderNavLink({
+                to: '/safe-migration-game',
+                label: t('nav.safeMigrationGame', 'Safe Migration Planning Game'),
+                icon: Compass
               })}
 
               {renderNavLink({

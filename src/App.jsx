@@ -142,6 +142,7 @@ const PolicyEngineWorkspacePage = lazy(() => import('./pages/PolicyEngineWorkspa
 const ContractTestMarketplaceWorkspacePage = lazy(() => import('./pages/ContractTestMarketplaceWorkspace'));
 const FreshnessPredictionWorkspacePage = lazy(() => import('./pages/FreshnessPredictionWorkspace'));
 const RecommendationExperimentationWorkspacePage = lazy(() => import('./pages/RecommendationExperimentationWorkspace'));
+const SafeMigrationGamePage = lazy(() => import('./pages/SafeMigrationGamePage'));
 
 const ServicesFallback = () => (
   <div className="section">
@@ -287,6 +288,9 @@ function AppRoot() {
                             <Route path="/address-change-planner" element={<AddressChangePlanner />} />
                             <Route path="/address-change" element={<AddressChangePlanner />} />
                             <Route path="/move-planner" element={<AddressChangePlanner />} />
+                            <Route path="/safe-migration-game" element={<SafeMigrationGamePage />} />
+                            <Route path="/safe-migration-planner" element={<SafeMigrationGamePage />} />
+                            <Route path="/migration-safety-game" element={<SafeMigrationGamePage />} />
                             <Route path="/form-field-explainer" element={<FormFieldExplainerAssistant />} />
                             <Route path="/up-form-explainer" element={<FormFieldExplainerAssistant />} />
                             <Route path="/form-explainer" element={<FormFieldExplainerAssistant />} />
