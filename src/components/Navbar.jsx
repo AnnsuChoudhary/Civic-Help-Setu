@@ -1349,6 +1349,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/public-works-tracker',
+                label: t('nav.publicWorksTracker', 'Public Works Milestones'),
+                icon: ClipboardList
+              })}
+
+              {renderNavLink({
                 to: '/trade-licence-noc-planner',
                 label: t('nav.tradeLicenceNocPlanner', 'Trade Licence & NOC Planner'),
                 icon: Store

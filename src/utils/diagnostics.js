@@ -69,6 +69,8 @@ export const ROUTE_PATTERNS = [
   '/fair-price-shops',
   '/tenders',
   '/tender-readiness',
+  '/public-works-tracker',
+  '/tender-milestone-tracker',
 
   '/services/ward-budget-proposal',
   '/ward-budget',

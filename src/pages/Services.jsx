@@ -458,6 +458,22 @@ const Services = () => {
               Girls &amp; women with disabilities support
             </Link>
             <Link
+              to="/public-works-tracker"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Public Works Milestone Tracker
+            </Link>
+            <Link
               to="/scholarship-reconciliation"
               style={{
                 padding: '0.55rem 1.25rem',
