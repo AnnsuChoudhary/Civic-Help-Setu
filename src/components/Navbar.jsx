@@ -61,6 +61,7 @@ import {
   Languages,
   MonitorCheck,
   EyeOff,
+  Package,
 } from 'lucide-react';
 
 import { useAuth } from '../context/AuthContext';
@@ -372,10 +373,24 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/learn/neighbourhood-noise-evidence-lab') {
+        return (
+          normalizedPath === '/learn/neighbourhood-noise-evidence-lab' ||
+          normalizedPath.startsWith('/learn/neighbourhood-noise-evidence-lab/')
+        );
+      }
+
       if (normalizedTarget === '/learn/transit-disruption-game') {
         return (
           normalizedPath === '/learn/transit-disruption-game' ||
           normalizedPath.startsWith('/learn/transit-disruption-game/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/supply-chain-resilience-game') {
+        return (
+          normalizedPath === '/learn/supply-chain-resilience-game' ||
+          normalizedPath.startsWith('/learn/supply-chain-resilience-game/')
         );
       }
 
@@ -1752,10 +1767,24 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/learn/supply-chain-resilience-game',
+                activeTarget: '/learn/supply-chain-resilience-game',
+                label: t('nav.supplyChainResilienceGame', 'Supply Chain Resilience Game'),
+                icon: Package
+              })}
+
+              {renderNavLink({
                 to: '/learn/community-mediation-arena',
                 activeTarget: '/learn/community-mediation-arena',
                 label: t('nav.communityMediationArena', 'Community Mediation Arena'),
                 icon: HeartHandshake
+              })}
+
+              {renderNavLink({
+                to: '/learn/neighbourhood-noise-evidence-lab',
+                activeTarget: '/learn/neighbourhood-noise-evidence-lab',
+                label: t('nav.neighbourhoodNoiseLab', 'Noise Evidence Lab'),
+                icon: Volume2
               })}
             </div>
 
