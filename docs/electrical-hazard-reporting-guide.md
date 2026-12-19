@@ -136,3 +136,11 @@ records. A source page change should not silently alter published guidance.
 Fixture contacts must be visibly labelled and cannot be mistaken for an
 operator's live support route. Search results should support filtering by
 region and jurisdiction and sorting by verification/review date.
+
+## Release evidence
+
+The pull request should list targeted test commands and their results.
+Maintainers should include build output, lint output and the manual QA
+matrix. Screenshots should exclude precise incident locations and resident
+identifiers. Any future live-status claim requires a verified feed and an
+explicit freshness timestamp.
