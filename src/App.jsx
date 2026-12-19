@@ -190,6 +190,7 @@ const LineageExplorerWorkspace = lazy(() => import('./pages/LineageExplorerWorks
 const CivicSurveyWorkspace = lazy(() => import('./pages/CivicSurveyWorkspace'));
 const UpJanSunwaiWorkspace = lazy(() => import('./pages/UpJanSunwaiWorkspace'));
 const UpHeatwaveReliefMap = lazy(() => import('./pages/UpHeatwaveReliefMap'));
+const HeatwaveActionDashboardPage = lazy(() => import('./pages/HeatwaveActionDashboardPage'));
 const ComparisonWorkspace = lazy(() => import('./pages/ComparisonWorkspace'));
 const OfficeComparisonDetail = lazy(() => import('./pages/OfficeComparisonDetail'));
 const OfficeVerificationCampaignWorkspace = lazy(() => import('./pages/OfficeVerificationCampaignWorkspace'));
@@ -707,6 +708,7 @@ function AppRoot() {
                             <Route path="/jan-sunwai-workspace" element={<UpJanSunwaiWorkspace />} />
                             <Route path="/public-hearings" element={<UpJanSunwaiWorkspace />} />
                             <Route path="/up-heatwave-relief" element={<UpHeatwaveReliefMap />} />
+                            <Route path="/heatwave-action-dashboard" element={<HeatwaveActionDashboardPage />} />
                             <Route path="/heatwave-relief" element={<UpHeatwaveReliefMap />} />
                             <Route path="/cooling-relief" element={<UpHeatwaveReliefMap />} />
                             <Route path="/heatwave-cooling-directory" element={<UpHeatwaveReliefMap />} />

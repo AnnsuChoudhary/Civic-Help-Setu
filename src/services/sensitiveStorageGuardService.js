@@ -210,6 +210,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Fictional Public Asset Ownership Mystery progress snapshots (no personal data)'
   },
+  'chs_heatwave_action_dashboard_v1': {
+    owner: 'HeatwaveAction/Dashboard',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Stored only with explicit user consent; cleared on reset or consent withdrawal',
+    consentRequired: true,
+    description: 'Private heatwave case milestones, non-PII facility correction drafts, and review queue audit log'
+  },
   'chs_bulk_waste_booking_v1': {
     owner: 'Services/BulkWastePickupGuide',
     storageType: 'localStorage',
