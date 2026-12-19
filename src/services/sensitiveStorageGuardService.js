@@ -297,6 +297,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Only stored with explicit learner consent; supports per-level reset, full delete, and consent revocation purge',
     consentRequired: true,
     description: 'Consent-gated synthetic practice progress for Digital Public Service Reliability Quest (level, stage, clue IDs, choices; no personal data)'
+  },
+  'chs_product_recall_aggregator_v1': {
+    owner: 'Civic/ProductRecallAggregator',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Device-local only; supports per-notice delete, clear-all, JSON export, and consent withdrawal purge',
+    consentRequired: true,
+    description: 'Device-local recall action checklists, privacy-screened evidence notes, separated unverified observations, and human-review audit log'
   }
 };
 
