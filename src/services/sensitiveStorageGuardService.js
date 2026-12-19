@@ -297,6 +297,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Only stored with explicit learner consent; supports per-level reset, full delete, and consent revocation purge',
     consentRequired: true,
     description: 'Consent-gated synthetic practice progress for Digital Public Service Reliability Quest (level, stage, clue IDs, choices; no personal data)'
+  },
+  'chs_unclaimed_property_notes_v1': {
+    owner: 'Civic/UnclaimedPropertyGuide',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Consent-gated device-only notes and checklists; user can export, delete individual entries, or purge all anytime',
+    consentRequired: true,
+    description: 'Non-identifying local preparation notes and checklist progress for Abandoned & Unclaimed Property Guide (zero credentials or PII)'
   }
 };
 
