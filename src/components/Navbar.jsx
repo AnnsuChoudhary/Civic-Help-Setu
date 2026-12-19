@@ -1281,6 +1281,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/school-transfer-guide',
+                label: 'School Transfer & Equivalence',
+                icon: GraduationCap,
+              })}
+
+              {renderNavLink({
                 to: '/women-disability-support',
                 label: t('nav.womenDisabilitySupport', 'Women & Disability Support'),
                 icon: HeartHandshake,
