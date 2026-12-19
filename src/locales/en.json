@@ -45,6 +45,7 @@
     "emergencyRelayGame": "Emergency Relay Game",
     "dataInteroperabilityQuest": "Data Interoperability Quest",
     "transitDisruptionGame": "Transit Disruption Game",
+    "supplyChainResilienceGame": "Supply Chain Resilience Game",
     "communityMediationArena": "Community Mediation Arena",
     "neighbourhoodNoiseLab": "Noise Evidence Lab",
     "womenDisabilitySupport": "Women & Disability Support",
@@ -356,6 +357,14 @@
     "plainSubtitle": "Practise setting ground rules, taking fair turns, making meetings accessible, stopping unfair pressure, and writing a non-binding community plan using made-up stories.",
     "offlineTitle": "Offline Mode:",
     "offlineBody": "Bundled synthetic mediation levels, scoring rubrics, and agreement builders work offline. External statutory links require connectivity."
+  },
+  "supplyChainResilienceGame": {
+    "backToLearn": "All learning tools",
+    "title": "Civic Supply Chain Resilience Game: Keep Essential Services Running",
+    "plainTitle": "Supply Chain Resilience Game: Keep Water, Medicine & Sanitation Moving",
+    "subtitle": "Untimed systems simulation modeling medicine cold-chain buffers, potable water continuity, and sanitation consumables across disruptions—using fictional data with zero clinical recommendations.",
+    "plainSubtitle": "Untimed practice using made-up towns to share drinking water, clinic cold-box kits, and flood sanitation supplies fairly without medical advice.",
+    "consentHeading": "Consent-Gated Local Progress"
   },
   "noiseEvidenceLab": {
     "title": "Neighbourhood Noise Evidence Lab: Build a Responsible Complaint Timeline",
