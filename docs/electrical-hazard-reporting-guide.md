@@ -144,3 +144,6 @@ Maintainers should include build output, lint output and the manual QA
 matrix. Screenshots should exclude precise incident locations and resident
 identifiers. Any future live-status claim requires a verified feed and an
 explicit freshness timestamp.
+
+Documentation-only maintenance records need no build when there is no code
+change. Content changes require the same source-freshness and privacy review.
