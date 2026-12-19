@@ -1430,6 +1430,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/environmental-consultation-builder',
+                label: t('nav.environmentalConsultationBuilder', 'EIA Consultation Builder'),
+                icon: Leaf
+              })}
+
+              {renderNavLink({
                 to: '/continuity-planner',
                 activeTarget: '/continuity-planner',
                 label: t('nav.continuityPlanner', 'Continuity & Drills'),

@@ -297,6 +297,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Only stored with explicit learner consent; supports per-level reset, full delete, and consent revocation purge',
     consentRequired: true,
     description: 'Consent-gated synthetic practice progress for Digital Public Service Reliability Quest (level, stage, clue IDs, choices; no personal data)'
+  },
+  'chs_environmental_consultation_builder_v1': {
+    owner: 'Services/EnvironmentalConsultationBuilder',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent; supports clearing observations, comment drafts, milestones, and consent revocation purge',
+    consentRequired: true,
+    description: 'Private environmental consultation impact comment drafts, community observations, case milestones, and review queue audit entries (zero credentials or unnecessary PII)'
   }
 };
 
