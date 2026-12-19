@@ -355,5 +355,21 @@
     "plainSubtitle": "Practise setting ground rules, taking fair turns, making meetings accessible, stopping unfair pressure, and writing a non-binding community plan using made-up stories.",
     "offlineTitle": "Offline Mode:",
     "offlineBody": "Bundled synthetic mediation levels, scoring rubrics, and agreement builders work offline. External statutory links require connectivity."
+  },
+  "busContractPortal": {
+    "eyebrow": "Public Transport Accountability",
+    "badge": "Official Sources Separate from Observations",
+    "title": "Public Bus Service Contract Performance & Missed-Trip Evidence Portal",
+    "plainTitle": "Check Bus Schedules & Log Missed Buses",
+    "subtitle": "Jurisdiction-aware workflow comparing dated official bus schedules against duplicate-resistant citizen observations, with human review and anonymised reporting.",
+    "plainSubtitle": "Compare official bus timetables with rider observations, avoid duplicate logs, and print an anonymised report without sharing personal details.",
+    "glossaryBtn": "Contextual Glossary",
+    "langNoticeTitle": "Multilingual interface note:",
+    "langNoticeBody": "Interface labels follow your selected language. Official transport circulars and timetable titles stay in their original published language so wording is never altered.",
+    "stepJurisdiction": "1. Jurisdiction & Official Source",
+    "stepChecklist": "2. Rules, Checklist & Notes",
+    "stepObserve": "3. Log Missed Trip",
+    "stepSummary": "4. Anonymised Gap Summary & Print",
+    "stepReview": "5. Human Review & Audit"
   }
 }
