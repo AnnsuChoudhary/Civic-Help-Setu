@@ -61,6 +61,8 @@ export const ROUTE_PATTERNS = [
   '/nearby-offices',
   '/crematorium-directory',
   '/crematoriums',
+  '/cremation-booking-fee-audit',
+  '/services/cremation-booking-fee-audit',
   '/pds-shops',
   '/fair-price-shops',
   '/tenders',
