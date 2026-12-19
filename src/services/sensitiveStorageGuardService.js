@@ -314,6 +314,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated synthetic practice progress for Digital Public Service Reliability Quest (level, stage, clue IDs, choices; no personal data)'
   },
+  'chs_bus_contract_evidence_v1': {
+    owner: 'Services/BusContractPerformancePortal',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent; supports checklist/private-note editing, redacted JSON export, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated public bus missed-trip observations, checklists, private non-PII notes, review queue, and audit logs (no personal identifiers or credentials)'
+  },
   'chs_public_works_tracker_v1': {
     owner: 'Civic/PublicWorksMilestoneTracker',
     storageType: 'localStorage',
