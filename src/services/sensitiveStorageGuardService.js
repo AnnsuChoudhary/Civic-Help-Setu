@@ -202,7 +202,7 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Fictional Public Asset Ownership Mystery progress snapshots (no personal data)'
   },
-'chs_bulk_waste_booking_v1': {
+  'chs_bulk_waste_booking_v1': {
     owner: 'Services/BulkWastePickupGuide',
     storageType: 'localStorage',
     classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
@@ -305,7 +305,15 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Only stored with explicit learner consent; supports per-level reset, full delete, and consent revocation purge',
     consentRequired: true,
     description: 'Consent-gated synthetic practice progress for Digital Public Service Reliability Quest (level, stage, clue IDs, choices; no personal data)'
- },
+  },
+  'chs_scholarship_reconciliation_v1': {
+    owner: 'Civic/ScholarshipReconciliationWorkspace',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit applicant consent; supports export, reset, and consent withdrawal purge',
+    consentRequired: true,
+    description: 'Privacy-minimised local scholarship progress, checklist completion, masked-ref chronology, user reports, and correction history (no Aadhaar, PAN, IFSC, bank account, phone, email, OTP, or passwords)'
+  },
   'chs_exam_accommodation_tracker_v1': {
     owner: 'Civic/ExamAccommodationPlanner',
     storageType: 'localStorage',

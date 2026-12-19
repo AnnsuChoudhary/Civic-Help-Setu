@@ -276,6 +276,7 @@ const CertificateReadinessWorkspace = lazy(() => import('./pages/CertificateRead
 const FormOcrReviewWorkspace = lazy(() => import('./pages/FormOcrReviewWorkspace'));
 const UdidJourneyNavigatorWorkspace = lazy(() => import('./pages/UdidJourneyNavigatorWorkspace'));
 const ScholarshipDelayTrackerWorkspace = lazy(() => import('./pages/ScholarshipDelayTrackerWorkspace'));
+const ScholarshipReconciliationWorkspace = lazy(() => import('./pages/ScholarshipReconciliationWorkspace'));
 const RetentionVerificationPage = lazy(() => import('./pages/RetentionVerificationPage'));
 const PolicyEngineWorkspacePage = lazy(() => import('./pages/PolicyEngineWorkspace'));
 const ContractTestMarketplaceWorkspacePage = lazy(() => import('./pages/ContractTestMarketplaceWorkspace'));
@@ -651,6 +652,8 @@ function AppRoot() {
                             <Route path="/disability-certificate" element={<UdidJourneyNavigatorWorkspace />} />
                             <Route path="/scholarship-delay-tracker" element={<ScholarshipDelayTrackerWorkspace />} />
                             <Route path="/scholarship-appeal" element={<ScholarshipDelayTrackerWorkspace />} />
+                            <Route path="/scholarship-reconciliation" element={<ScholarshipReconciliationWorkspace />} />
+                            <Route path="/scholarship-verification" element={<ScholarshipReconciliationWorkspace />} />
                             <Route path="/grievance-sla" element={<GrievanceSlaForecastingWorkspace />} />
                             <Route path="/grievance-sla-forecasting" element={<GrievanceSlaForecastingWorkspace />} />
                             <Route path="/bottleneck-analytics" element={<GrievanceSlaForecastingWorkspace />} />
