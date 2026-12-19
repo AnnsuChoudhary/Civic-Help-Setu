@@ -82,6 +82,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated synthetic practice progress for Community Budget Assembly Game (no personal identifiers or ballot linkage)'
   },
+  'chs_noise_evidence_lab_progress': {
+    owner: 'Learn/NeighbourhoodNoiseEvidenceLab',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit player consent; cleared on reset or consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated synthetic practice progress for Neighbourhood Noise Evidence Lab (no personal identifiers or covert media)'
+  },
   'civicbridge_rights_escape_v1': {
     owner: 'Learn/CivicRightsEscapeRoom',
     storageType: 'localStorage',
@@ -194,7 +202,7 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Fictional Public Asset Ownership Mystery progress snapshots (no personal data)'
   },
-'chs_bulk_waste_booking_v1': {
+  'chs_bulk_waste_booking_v1': {
     owner: 'Services/BulkWastePickupGuide',
     storageType: 'localStorage',
     classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
@@ -305,6 +313,62 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Only stored with explicit user consent; user can clear saved notes, cases, and human review drafts anytime',
     consentRequired: true,
     description: 'Sanitized local property tax objection checklist, masked case tracker, redacted private notes, and review drafts (zero credentials or PII)'
+  },
+  'chs_trade_licence_noc_planner_v1': {
+    owner: 'Services/TradeLicenceNocPlanner',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent; supports export, clear, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated device-only trade licence renewal & NOC checklist progress, non-PII shop label, and local verification queue draft audit log (zero OTPs, passwords, Aadhaar, PAN, or docs)'
+  },
+  'chs_cremation_booking_fee_audit_v1': {
+    owner: 'Civic/CremationBookingFeeAudit',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent; supports individual deletion, JSON export, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Privacy-minimised cremation/burial checklist progress, fee discrepancy reports, and auditable correction history (no PII, OTPs, passwords, or deceased records)'
+  },
+  'chs_school_transfer_guide_v1': {
+    owner: 'Services/SchoolTransferEquivalenceGuide',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent; supports clear, JSON export, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated device-local school transfer checklist progress and sanitized preparation notes (zero OTPs, passwords, Aadhaar, or student PII)'
+  },
+  'chs_scholarship_reconciliation_v1': {
+    owner: 'Civic/ScholarshipReconciliationWorkspace',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit applicant consent; supports export, reset, and consent withdrawal purge',
+    consentRequired: true,
+    description: 'Privacy-minimised local scholarship progress, checklist completion, masked-ref chronology, user reports, and correction history (no Aadhaar, PAN, IFSC, bank account, phone, email, OTP, or passwords)'
+  },
+  'chs_exam_accommodation_tracker_v1': {
+    owner: 'Civic/ExamAccommodationPlanner',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Consent-gated device-only storage; supports per-case delete, JSON export, and full consent revocation purge',
+    consentRequired: true,
+    description: 'Privacy-minimised exam accommodation request, decision, and appeal progress tracker (no OTPs, passwords, Aadhaar, roll numbers, or clinical diagnoses)'
+  },
+  'chs_meeting_minutes_game_v1': {
+    owner: 'Learn/MeetingMinutesReconstructionGame',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit learner consent; supports per-level reset, full delete, and consent revocation purge',
+    consentRequired: true,
+    description: 'Consent-gated synthetic practice progress for Public Meeting Minutes Reconstruction Game (level, stage, record IDs, choices; no personal data)'
+  },
+  'chs_supply_chain_resilience_progress': {
+    owner: 'Learn/SupplyChainResilienceGame',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit player consent; cleared on reset or consent withdrawal',
+    consentRequired: true,
+    description: 'Synthetic civic supply chain resilience game progress (scenario slug, stage, zone allocations, escalation choice, no personal or clinical data)'
   }
 };
 
