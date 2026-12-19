@@ -297,6 +297,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Only stored with explicit learner consent; supports per-level reset, full delete, and consent revocation purge',
     consentRequired: true,
     description: 'Consent-gated synthetic practice progress for Digital Public Service Reliability Quest (level, stage, clue IDs, choices; no personal data)'
+  },
+  'chs_exam_accommodation_tracker_v1': {
+    owner: 'Civic/ExamAccommodationPlanner',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Consent-gated device-only storage; supports per-case delete, JSON export, and full consent revocation purge',
+    consentRequired: true,
+    description: 'Privacy-minimised exam accommodation request, decision, and appeal progress tracker (no OTPs, passwords, Aadhaar, roll numbers, or clinical diagnoses)'
   }
 };
 

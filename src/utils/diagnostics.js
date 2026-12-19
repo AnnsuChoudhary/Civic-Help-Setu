@@ -211,6 +211,8 @@ export const ROUTE_PATTERNS = [
   '/market-measurement-complaint-guide',
   '/library-facility-feedback',
   '/office-signage-reporter',
+  '/exam-accommodation-planner',
+  '/services/exam-accommodation-planner',
 ];
 
 export const UNKNOWN_ROUTE = '/[other]';

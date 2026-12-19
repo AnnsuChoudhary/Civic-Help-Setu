@@ -1281,6 +1281,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/exam-accommodation-planner',
+                label: 'Exam Accommodation Planner',
+                icon: FileText,
+              })}
+
+              {renderNavLink({
                 to: '/women-disability-support',
                 label: t('nav.womenDisabilitySupport', 'Women & Disability Support'),
                 icon: HeartHandshake,
