@@ -1,0 +1,362 @@
+.iel-page {
+  padding-block: 2rem 4rem;
+}
+
+.iel-page .container {
+  max-width: 1120px;
+}
+
+.iel-panel {
+  margin-top: 1.25rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--border-main);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.iel-panel h2,
+.iel-panel h3 {
+  color: var(--text-primary);
+  margin-bottom: 0.45rem;
+}
+
+.iel-panel p {
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.iel-banner {
+  margin-top: 1rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-main);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.iel-banner--privacy {
+  background: rgba(14, 165, 233, 0.08);
+  border-color: rgba(14, 165, 233, 0.35);
+}
+
+.iel-banner--warning {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+.iel-banner--error {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.45);
+}
+
+.iel-banner--success {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.iel-grid-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+
+.iel-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.iel-field label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.iel-field input:not([type='checkbox']),
+.iel-field select,
+.iel-field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border-main);
+  border-radius: var(--radius-sm);
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.iel-field textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.iel-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.iel-checkbox-label input[type='checkbox'] {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.iel-page :focus-visible {
+  outline: 3px solid var(--accent-main);
+  outline-offset: 2px;
+}
+
+.iel-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.iel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-main);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.iel-btn--primary,
+.iel-btn[aria-pressed='true'] {
+  background: var(--accent-main);
+  border-color: var(--accent-main);
+  color: #06121a;
+  font-weight: 700;
+}
+
+.iel-btn--danger {
+  border-color: rgba(239, 68, 68, 0.5);
+  color: var(--text-primary);
+}
+
+.iel-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.iel-facility-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 1.1rem;
+  margin-top: 1rem;
+}
+
+.iel-card {
+  padding: 1.15rem;
+  border: 1px solid var(--border-main);
+  border-radius: var(--radius-md);
+  background: var(--bg-main);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.iel-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.iel-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 1px solid var(--border-main);
+}
+
+.iel-status-badge--active {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.iel-status-badge--expired,
+.iel-status-badge--unavailable {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.45);
+}
+
+.iel-status-badge--paused,
+.iel-status-badge--awaiting_verification {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+.iel-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.iel-chip {
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-main);
+  background: var(--bg-surface);
+  font-size: 0.82rem;
+  color: var(--text-primary);
+}
+
+.iel-meta-list {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+}
+
+.iel-meta-list div {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.iel-meta-list dt {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-tertiary);
+}
+
+.iel-meta-list dd {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+
+.iel-a11y-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.86rem;
+}
+
+.iel-a11y-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-main);
+  background: var(--bg-surface);
+}
+
+.iel-schematic-map {
+  position: relative;
+  width: 100%;
+  min-height: 300px;
+  margin-top: 1rem;
+  border: 2px dashed var(--border-main);
+  border-radius: var(--radius-md);
+  background: var(--bg-main);
+  overflow: hidden;
+}
+
+.iel-schematic-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  border: 2px solid var(--text-primary);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.iel-schematic-pin[aria-pressed='true'] {
+  background: var(--accent-main);
+  color: #06121a;
+  border-color: var(--text-primary);
+}
+
+.iel-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.iel-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+}
+
+.iel-stat-card {
+  padding: 0.8rem;
+  border: 1px solid var(--border-main);
+  border-radius: var(--radius-sm);
+  background: var(--bg-main);
+}
+
+.iel-stat-card strong {
+  display: block;
+  font-size: 1.35rem;
+  color: var(--text-primary);
+}
+
+.iel-export-preview {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border-main);
+  border-radius: var(--radius-sm);
+  background: var(--bg-main);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+[data-high-contrast='true'] .iel-panel,
+[data-high-contrast='true'] .iel-card,
+[data-high-contrast='true'] .iel-banner {
+  border-width: 2px;
+}
+
+@media (prefers-contrast: more) {
+  .iel-panel,
+  .iel-card,
+  .iel-banner,
+  .iel-btn {
+    border-width: 2px;
+  }
+}
