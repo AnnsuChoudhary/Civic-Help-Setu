@@ -293,6 +293,7 @@ const ContractTestMarketplaceWorkspacePage = lazy(() => import('./pages/Contract
 const FreshnessPredictionWorkspacePage = lazy(() => import('./pages/FreshnessPredictionWorkspace'));
 const RbiOmbudsmanWorkspace = lazy(() => import('./pages/RbiOmbudsmanWorkspace'));
 const RecommendationExperimentationWorkspacePage = lazy(() => import('./pages/RecommendationExperimentationWorkspace'));
+const SiteDiaryInvestigatorPage = lazy(() => import('./pages/SiteDiaryInvestigatorPage'));
 const SafeMigrationGamePage = lazy(() => import('./pages/SafeMigrationGamePage'));
 const CivicWorkflowDigitalTwinWorkspace = lazy(() => import('./pages/CivicWorkflowDigitalTwinWorkspace'));
 const RecommendationFairnessAuditWorkspace = lazy(() => import('./pages/RecommendationFairnessAuditWorkspace'));
@@ -841,6 +842,9 @@ function AppRoot() {
                             <Route path="/public-projects" element={<PublicProjectsWorkspace />} />
                             <Route path="/projects" element={<PublicProjectsWorkspace />} />
                             <Route path="/public-projects/:id" element={<PublicProjectsWorkspace />} />
+                            <Route path="/site-diary-investigator" element={<SiteDiaryInvestigatorPage />} />
+                            <Route path="/public-works-investigator" element={<SiteDiaryInvestigatorPage />} />
+                            <Route path="/site-diary-game" element={<SiteDiaryInvestigatorPage />} />
                             <Route path="/road-safety" element={<RoadSafetyDashboard />} />
                             <Route path="/blackspots" element={<RoadSafetyDashboard />} />
                             <Route path="/road-sign-inspections" element={<RoadSignInspectionWorkspace />} />

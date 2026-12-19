@@ -202,6 +202,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/site-diary-investigator') {
+        return (
+          normalizedPath === '/site-diary-investigator' ||
+          normalizedPath === '/public-works-investigator' ||
+          normalizedPath === '/site-diary-game'
+        );
+      }
+
       if (normalizedTarget === '/federated-data') {
         return (
           normalizedPath === '/federated-data' ||
@@ -1633,7 +1641,74 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: 'Legal Source Review',
                 icon: Scale
               })}
+              {renderNavLink({
+                to: '/tenants',
+                label: 'Authority Workspaces',
+                icon: Building2
+              })}
 
+              {renderNavLink({
+                to: '/synthetic-datasets',
+                label: 'Synthetic Dataset Generator',
+                icon: Database
+              })}
+
+              {renderNavLink({
+                to: '/civic-data-api',
+                label: 'Civic Data API',
+                icon: KeyRound
+              })}
+
+              {renderNavLink({
+                to: '/track',
+                label: t('nav.track', 'Track Status'),
+                icon: Settings
+              })}
+
+              {renderNavLink({
+                to: '/civic-works',
+                label: t('nav.civicWorks', 'Ward Public Works'),
+                icon: Users
+              })}
+
+              {renderNavLink({
+                to: '/micro-volunteer-board',
+                activeTarget: '/micro-volunteer',
+                label: t('nav.microVolunteer', 'Micro-Volunteer Board'),
+                icon: ClipboardList
+              })}
+
+              {renderNavLink({
+                to: '/public-projects',
+                activeTarget: '/public-projects',
+                label: 'Public Project Timeline',
+                icon: Building2
+              })}
+
+              {renderNavLink({
+                to: '/site-diary-investigator',
+                label: t('nav.siteDiaryInvestigator', 'Site Diary Investigator'),
+                icon: ClipboardList
+              })}
+
+              {renderNavLink({
+                to: '/volunteer',
+                label: t('nav.volunteer', 'Volunteer Coordination'),
+                icon: KeyRound
+              })}
+
+              {renderNavLink({
+                to: '/ward-budget',
+                label: t('nav.wardBudget', 'Ward Budget & Deliberation'),
+                icon: Users
+              })}
+
+              {renderNavLink({
+                to: '/federated-data',
+                activeTarget: '/federated-data',
+                label: t('nav.federatedData', 'Federated Civic Data'),
+                icon: Database
+              })}
             </div>
           </div>
         </>
