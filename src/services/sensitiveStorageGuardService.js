@@ -297,6 +297,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Only stored with explicit learner consent; supports per-level reset, full delete, and consent revocation purge',
     consentRequired: true,
     description: 'Consent-gated synthetic practice progress for Digital Public Service Reliability Quest (level, stage, clue IDs, choices; no personal data)'
+  },
+  'chs_legal_aid_guide_v1': {
+    owner: 'Civic/LegalServicesAuthorityGuide',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent; supports individual deletion and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated private legal aid case milestones and role-checklist progress (zero credentials or sensitive PII)'
   }
 };
 
