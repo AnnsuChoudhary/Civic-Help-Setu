@@ -1339,6 +1339,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/unclaimed-property-guide',
+                label: 'Unclaimed Property Guide',
+                icon: Landmark,
+              })}
+
+              {renderNavLink({
                 to: '/fare-revision-explainer',
                 label: t('nav.fareRevisionExplainer', 'Transit Fare Revision Explainer'),
                 icon: MapPin,

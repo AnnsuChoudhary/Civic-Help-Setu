@@ -70,6 +70,7 @@ import tenderCorrections from "./_lib/handlers/tender-corrections.js";
 import transitConcessions from "./_lib/handlers/transit-concessions.js";
 import fareRevisionExplainer from "./_lib/handlers/fare-revision-explainer.js";
 import inclusiveEducationLocator from "./_lib/handlers/inclusive-education-locator.js";
+import unclaimedPropertyGuide from "./_lib/handlers/unclaimed-property-guide.js";
 import tradeLicenceNocPlanner from "./_lib/handlers/trade-licence-noc-planner.js";
 import schoolTransferEquivalence from "./_lib/handlers/school-transfer-equivalence.js";
 import examAccommodationPlanner from "./_lib/handlers/exam-accommodation-planner.js";
@@ -351,6 +352,7 @@ const baseHandlers = {
   "transit-concessions": transitConcessions,
   "fare-revision-explainer": fareRevisionExplainer,
   "inclusive-education-locator": inclusiveEducationLocator,
+  "unclaimed-property-guide": unclaimedPropertyGuide,
   "school-transfer-equivalence": schoolTransferEquivalence,
   "exam-accommodation-planner": examAccommodationPlanner,
   "transport-lost-and-found": transportLostAndFound,
@@ -705,6 +707,7 @@ export function createApiDispatcher({
       "document-verification",
       "udid-journey-navigator",
       "inclusive-education-locator",
+      "unclaimed-property-guide",
       "fare-revision-explainer",
       "trade-licence-noc-planner",
       "school-transfer-equivalence",
