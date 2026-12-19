@@ -258,6 +258,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Fictional Public Scheme Change-Impact Simulator progress snapshots (no personal data)'
   },
+  'civicbridge_ethics_dilemma_v1': {
+    owner: 'Learn/CivicEthicsDilemmaSimulator',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Synthetic Civic Ethics Dilemma Simulator progress snapshots (decision IDs and redaction actions only; no personal data)'
+  },
   'chs_transit_disruption_game_progress': {
     owner: 'Learn/TransitDisruptionGame',
     storageType: 'localStorage',
@@ -281,6 +289,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Only stored with explicit user consent; supports individual correction/deletion and full purge on consent withdrawal',
     consentRequired: true,
     description: 'Privacy-minimised public library facility & accessibility feedback logs (no personal identifiers, borrowing history, or reading preferences)'
+  },
+  'chs_service_reliability_quest_v1': {
+    owner: 'Learn/ServiceReliabilityQuest',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit learner consent; supports per-level reset, full delete, and consent revocation purge',
+    consentRequired: true,
+    description: 'Consent-gated synthetic practice progress for Digital Public Service Reliability Quest (level, stage, clue IDs, choices; no personal data)'
   },
   'chs_supply_chain_resilience_progress': {
     owner: 'Learn/SupplyChainResilienceGame',
