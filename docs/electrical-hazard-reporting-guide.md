@@ -1,0 +1,91 @@
+# Public electrical hazard reporting guide
+
+Issue: #3135
+
+## Safety purpose
+
+This guide prepares a privacy-minimized report description from a safe
+distance. It does not dispatch responders and must not imply that Civic Help
+Setu has inspected or verified an asset.
+
+## Citizen flow
+
+1. The urgent safety warning appears before report fields.
+2. The citizen selects a hazard category.
+3. Keep-away and do-not-touch instructions are attached to every category.
+4. The citizen enters an approximate location and optional safe-distance
+   description. No photograph is required.
+5. The app produces a summary and directs the citizen to verified
+   emergency/utility channels.
+
+The app must never ask users to approach, touch or inspect the asset for a
+better report. It must not request dangerous close-up evidence.
+
+## Jurisdiction metadata
+
+Every published regional route requires issuing authority, jurisdiction,
+official utility/local-authority source URL, source publication date,
+verification date, effective and expiry/review dates, and an emergency
+guidance review date. Also publish freshness/status (missing, stale,
+conflicting, expired or unverified).
+
+Utility ownership and emergency channels vary. If authority ownership or
+contacts cannot be verified, show a jurisdiction fallback and emergency
+services instead of guessing.
+
+## Accessibility and testing
+
+Test urgent-state prominence, radio keyboard operation, focus order,
+screen-reader announcements, 200%/400% zoom, mobile layout, offline or
+partial source availability, unknown jurisdiction and interrupted journeys.
+
+## Privacy
+
+Do not collect photos or precise tracking values as a requirement. Avoid full
+addresses, resident names, phone numbers and other identifying details. Do not
+place incident text or precise locations in URLs, logs or analytics.
+
+## Test fixtures
+
+The hazard categories are interaction fixtures, not claims about a particular
+operator or region. No public utility contact is published unless officially
+verified and dated.
+
+## Manual QA
+
+1. Open `/electrical-hazard-guide`.
+2. Verify that the urgent do-not-approach warning is prominent.
+3. Select each hazard and verify category-specific keep-away instructions.
+4. Submit without a location and verify a useful error.
+5. Prepare a summary and confirm it says responders are not dispatched.
+6. Verify no photograph or close-evidence prompt exists.
+7. Test keyboard and screen-reader operation.
+8. Test narrow viewport, 200% zoom and offline/reduced-source fallback.
+
+## Source review procedure
+
+Maintainers should record which official source was used, who issued it,
+the jurisdiction and region it covers, and how recently it was checked.
+Emergency guidance should be reviewed on a shorter cadence and treated as
+expired or stale when review dates are not available.
+
+When utility ownership is uncertain, publish no definitive responsible
+authority. Show the jurisdiction fallback and require a manual check. Search
+and directory features should mark missing, stale, conflicting, expired and
+unverified records separately.
+
+## Integration expectations
+
+The reporting preparation flow is separate from dispatch and case management.
+A future API integration should use server-side validation and sanitization,
+role-scoped moderation, duplicate-safe writes and retry-safe operations.
+The privacy-safe audit trail should record status/source changes without
+incident location text or citizen identifiers.
+
+## Offline and recoverable error states
+
+Show a clear offline state when official contact verification cannot run.
+Keep safety instructions and emergency guidance available locally. Retry
+official source or jurisdiction lookup without discarding entered text.
+Partial jurisdiction matches should prompt for a region/authority check rather
+than selecting a fallback automatically.
