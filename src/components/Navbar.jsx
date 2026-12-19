@@ -1236,6 +1236,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/cremation-booking-fee-audit',
+                label: 'Cremation Fee & Receipt Audit',
+                icon: ReceiptText
+              })}
+
+              {renderNavLink({
                 to: '/water-tanker',
                 label: 'Water Tanker Tracker',
                 icon: Droplets

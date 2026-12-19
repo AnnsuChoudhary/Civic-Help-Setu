@@ -109,6 +109,7 @@ const MicroVolunteerTaskBoard = lazy(() => import('./pages/MicroVolunteerTaskBoa
 const TreeHealthInventory = lazy(() => import('./pages/TreeHealthInventory'));
 const TreeHealthReportingWorkspace = lazy(() => import('./pages/TreeHealthReportingWorkspace'));
 const CrematoriumDirectory = lazy(() => import('./pages/CrematoriumDirectory'));
+const CremationBookingFeeAuditWorkspace = lazy(() => import('./pages/CremationBookingFeeAuditWorkspace'));
 const FairPriceShopBoard = lazy(() => import('./pages/FairPriceShopBoard'));
 const TenderReadinessWorkspace = lazy(() => import('./pages/TenderReadinessWorkspace'));
 const CommunityFacilityDirectory = lazy(() => import('./pages/CommunityFacilityDirectory'));
@@ -455,6 +456,8 @@ function AppRoot() {
                             <Route path="/office-campaigns" element={<OfficeVerificationCampaignWorkspace />} />
                             <Route path="/crematorium-directory" element={<CrematoriumDirectory />} />
                             <Route path="/crematoriums" element={<CrematoriumDirectory />} />
+                            <Route path="/cremation-booking-fee-audit" element={<CremationBookingFeeAuditWorkspace />} />
+                            <Route path="/services/cremation-booking-fee-audit" element={<CremationBookingFeeAuditWorkspace />} />
                             <Route path="/pds-shops" element={<FairPriceShopBoard />} />
                             <Route path="/fair-price-shops" element={<FairPriceShopBoard />} />
                             <Route path="/tenders" element={<TenderReadinessWorkspace />} />

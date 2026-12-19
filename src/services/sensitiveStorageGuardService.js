@@ -306,6 +306,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated synthetic practice progress for Digital Public Service Reliability Quest (level, stage, clue IDs, choices; no personal data)'
   },
+  'chs_cremation_booking_fee_audit_v1': {
+    owner: 'Civic/CremationBookingFeeAudit',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent; supports individual deletion, JSON export, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Privacy-minimised cremation/burial checklist progress, fee discrepancy reports, and auditable correction history (no PII, OTPs, passwords, or deceased records)'
+  },
   'chs_school_transfer_guide_v1': {
     owner: 'Services/SchoolTransferEquivalenceGuide',
     storageType: 'localStorage',
