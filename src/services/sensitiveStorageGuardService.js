@@ -82,6 +82,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated synthetic practice progress for Community Budget Assembly Game (no personal identifiers or ballot linkage)'
   },
+  'chs_noise_evidence_lab_progress': {
+    owner: 'Learn/NeighbourhoodNoiseEvidenceLab',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit player consent; cleared on reset or consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated synthetic practice progress for Neighbourhood Noise Evidence Lab (no personal identifiers or covert media)'
+  },
   'civicbridge_rights_escape_v1': {
     owner: 'Learn/CivicRightsEscapeRoom',
     storageType: 'localStorage',
@@ -297,6 +305,30 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Only stored with explicit learner consent; supports per-level reset, full delete, and consent revocation purge',
     consentRequired: true,
     description: 'Consent-gated synthetic practice progress for Digital Public Service Reliability Quest (level, stage, clue IDs, choices; no personal data)'
+  },
+  'chs_exam_accommodation_tracker_v1': {
+    owner: 'Civic/ExamAccommodationPlanner',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Consent-gated device-only storage; supports per-case delete, JSON export, and full consent revocation purge',
+    consentRequired: true,
+    description: 'Privacy-minimised exam accommodation request, decision, and appeal progress tracker (no OTPs, passwords, Aadhaar, roll numbers, or clinical diagnoses)'
+  },
+  'chs_meeting_minutes_game_v1': {
+    owner: 'Learn/MeetingMinutesReconstructionGame',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit learner consent; supports per-level reset, full delete, and consent revocation purge',
+    consentRequired: true,
+    description: 'Consent-gated synthetic practice progress for Public Meeting Minutes Reconstruction Game (level, stage, record IDs, choices; no personal data)'
+  },
+  'chs_supply_chain_resilience_progress': {
+    owner: 'Learn/SupplyChainResilienceGame',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit player consent; cleared on reset or consent withdrawal',
+    consentRequired: true,
+    description: 'Synthetic civic supply chain resilience game progress (scenario slug, stage, zone allocations, escalation choice, no personal or clinical data)'
   },
   'chs_legal_aid_guide_v1': {
     owner: 'Civic/LegalServicesAuthorityGuide',
