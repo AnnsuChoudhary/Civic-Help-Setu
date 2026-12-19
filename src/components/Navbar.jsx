@@ -1293,6 +1293,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/public-works-tracker',
+                label: t('nav.publicWorksTracker', 'Public Works Milestones'),
+                icon: ClipboardList
+              })}
+
+              {renderNavLink({
                 to: '/fee-evidence',
                 activeTarget: '/fee-evidence',
                 label: 'Fee Evidence Assistant',

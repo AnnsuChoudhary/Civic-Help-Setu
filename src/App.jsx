@@ -111,6 +111,7 @@ const TreeHealthReportingWorkspace = lazy(() => import('./pages/TreeHealthReport
 const CrematoriumDirectory = lazy(() => import('./pages/CrematoriumDirectory'));
 const FairPriceShopBoard = lazy(() => import('./pages/FairPriceShopBoard'));
 const TenderReadinessWorkspace = lazy(() => import('./pages/TenderReadinessWorkspace'));
+const PublicWorksMilestoneTrackerPage = lazy(() => import('./pages/PublicWorksMilestoneTrackerPage'));
 const CommunityFacilityDirectory = lazy(() => import('./pages/CommunityFacilityDirectory'));
 const RoadSafetyDashboard = lazy(() => import('./pages/RoadSafetyDashboard'));
 const RoadSignInspectionWorkspace = lazy(() => import('./pages/RoadSignInspectionWorkspace'));
@@ -455,6 +456,8 @@ function AppRoot() {
                             <Route path="/fair-price-shops" element={<FairPriceShopBoard />} />
                             <Route path="/tenders" element={<TenderReadinessWorkspace />} />
                             <Route path="/tender-readiness" element={<TenderReadinessWorkspace />} />
+                            <Route path="/public-works-tracker" element={<PublicWorksMilestoneTrackerPage />} />
+                            <Route path="/tender-milestone-tracker" element={<PublicWorksMilestoneTrackerPage />} />
                             <Route path="/open-contracting" element={<OpenContractingWorkspace />} />
                             <Route path="/procurement-analytics" element={<OpenContractingWorkspace />} />
                             <Route path="/open-contracting/:id" element={<OpenContractingWorkspace />} />
