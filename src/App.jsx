@@ -124,6 +124,7 @@ const CorrectionBannerWorkflowPage = lazy(() => import('./pages/CorrectionBanner
 const TransitConcessionsDirectory = lazy(() => import('./pages/TransitConcessionsDirectory'));
 const EarlyInterventionDirectoryPage = lazy(() => import('./pages/EarlyInterventionDirectoryPage'));
 const InclusiveEducationLocator = lazy(() => import('./pages/InclusiveEducationLocator'));
+const ExamAccommodationPlannerPage = lazy(() => import('./pages/ExamAccommodationPlannerPage'));
 const WomenDisabilitySupportDirectory = lazy(() => import('./pages/WomenDisabilitySupportDirectory'));
 const WaterTankerTracker = lazy(() => import('./pages/WaterTankerTracker'));
 const RoadworkNoticeboard = lazy(() => import('./pages/RoadworkNoticeboard'));
@@ -214,6 +215,7 @@ const StreetVendorWorkspace = lazy(() => import('./pages/StreetVendorWorkspace')
 const DarkPatternsWorkspace = lazy(() => import('./pages/DarkPatternsWorkspace'));
 const AccessibilityAuditWorkspace = lazy(() => import('./pages/AccessibilityAuditWorkspace'));
 const AccessibilityComplaintTrackerWorkspace = lazy(() => import('./pages/AccessibilityComplaintTrackerWorkspace'));
+const DisabilityBenefitSimulatorPage = lazy(() => import('./pages/DisabilityBenefitSimulatorPage'));
 const AccessibilityConformanceTrackerPage = lazy(() => import('./pages/AccessibilityConformanceTrackerPage'));
 const LegalSourceReviewWorkspace = lazy(() => import('./pages/LegalSourceReviewWorkspace'));
 const CivicContributionPipelineWorkspace = lazy(() => import('./pages/CivicContributionPipelineWorkspace'));
@@ -530,6 +532,8 @@ function AppRoot() {
                             <Route path="/services/early-intervention-directory" element={<EarlyInterventionDirectoryPage />} />
                             <Route path="/inclusive-education-locator" element={<InclusiveEducationLocator />} />
                             <Route path="/services/inclusive-education-locator" element={<InclusiveEducationLocator />} />
+                            <Route path="/exam-accommodation-planner" element={<ExamAccommodationPlannerPage />} />
+                            <Route path="/services/exam-accommodation-planner" element={<ExamAccommodationPlannerPage />} />
                             <Route path="/women-disability-support" element={<WomenDisabilitySupportDirectory />} />
                             <Route path="/services/women-disability-support" element={<WomenDisabilitySupportDirectory />} />
                             <Route path="/libraries" element={<LibraryDirectory />} />
@@ -706,6 +710,8 @@ function AppRoot() {
                             <Route path="/accessibility-complaint-tracker" element={<AccessibilityComplaintTrackerWorkspace />} />
                             <Route path="/accessibility-escalation" element={<AccessibilityComplaintTrackerWorkspace />} />
                             <Route path="/services/accessibility-tracker" element={<AccessibilityComplaintTrackerWorkspace />} />
+                            <Route path="/disability-benefit-simulator" element={<DisabilityBenefitSimulatorPage />} />
+                            <Route path="/disability-journey-simulator" element={<DisabilityBenefitSimulatorPage />} />
                             <Route path="/accessibility-conformance" element={<AccessibilityConformanceTrackerPage />} />
                             <Route path="/dark-patterns-workspace" element={<DarkPatternsWorkspace />} />
                             <Route path="/drip-pricing-audit" element={<DarkPatternsWorkspace />} />
