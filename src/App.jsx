@@ -121,6 +121,7 @@ const DarkPatternsWorkspace = lazy(() => import('./pages/DarkPatternsWorkspace')
 const AccessibilityAuditWorkspace = lazy(() => import('./pages/AccessibilityAuditWorkspace'));
 const AccessibilityComplaintTrackerWorkspace = lazy(() => import('./pages/AccessibilityComplaintTrackerWorkspace'));
 const LegalSourceReviewWorkspace = lazy(() => import('./pages/LegalSourceReviewWorkspace'));
+const RtiRequestDesignStudioPage = lazy(() => import('./pages/RtiRequestDesignStudioPage'));
 const RteAdmissionWorkspace = lazy(() => import('./pages/RteAdmissionWorkspace'));
 const EvidenceDossierWorkspace = lazy(() => import('./pages/EvidenceDossierWorkspace'));
 const ChangeFeedPage = lazy(() => import('./pages/ChangeFeedPage'));
@@ -364,6 +365,9 @@ function AppRoot() {
                             <Route path="/legal-sources" element={<LegalSourceReviewWorkspace />} />
                             <Route path="/legal-source-review" element={<LegalSourceReviewWorkspace />} />
                             <Route path="/workspace-template-sources" element={<LegalSourceReviewWorkspace />} />
+                            <Route path="/rti-request-design-studio" element={<RtiRequestDesignStudioPage />} />
+                            <Route path="/rti-design-studio" element={<RtiRequestDesignStudioPage />} />
+                            <Route path="/rti-studio" element={<RtiRequestDesignStudioPage />} />
                             <Route path="/evidence-dossier" element={<EvidenceDossierWorkspace />} />
                             <Route path="/verify-evidence" element={<EvidenceDossierWorkspace />} />
                             <Route path="/evidence-manifest" element={<EvidenceDossierWorkspace />} />
