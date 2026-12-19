@@ -46,6 +46,7 @@
     "dataInteroperabilityQuest": "Data Interoperability Quest",
     "transitDisruptionGame": "Transit Disruption Game",
     "communityMediationArena": "Community Mediation Arena",
+    "neighbourhoodNoiseLab": "Noise Evidence Lab",
     "womenDisabilitySupport": "Women & Disability Support",
     "communityBudgetGame": "Budget Assembly Game",
     "schemeChangeImpactSimulator": "Scheme Change-Impact Simulator",
@@ -355,5 +356,9 @@
     "plainSubtitle": "Practise setting ground rules, taking fair turns, making meetings accessible, stopping unfair pressure, and writing a non-binding community plan using made-up stories.",
     "offlineTitle": "Offline Mode:",
     "offlineBody": "Bundled synthetic mediation levels, scoring rubrics, and agreement builders work offline. External statutory links require connectivity."
+  },
+  "noiseEvidenceLab": {
+    "title": "Neighbourhood Noise Evidence Lab: Build a Responsible Complaint Timeline",
+    "subtitle": "Practice lawful, safe, and privacy-respecting noise documentation using fictional time logs, location context, Noise Rules 2000 lookups, and chronological timelines."
   }
 }

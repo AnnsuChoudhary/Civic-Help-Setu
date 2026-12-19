@@ -82,6 +82,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated synthetic practice progress for Community Budget Assembly Game (no personal identifiers or ballot linkage)'
   },
+  'chs_noise_evidence_lab_progress': {
+    owner: 'Learn/NeighbourhoodNoiseEvidenceLab',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit player consent; cleared on reset or consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated synthetic practice progress for Neighbourhood Noise Evidence Lab (no personal identifiers or covert media)'
+  },
   'civicbridge_rights_escape_v1': {
     owner: 'Learn/CivicRightsEscapeRoom',
     storageType: 'localStorage',
