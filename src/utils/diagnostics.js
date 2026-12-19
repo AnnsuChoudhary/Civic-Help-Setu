@@ -35,6 +35,8 @@ export const ROUTE_PATTERNS = [
   '/property-tax-no-dues',
   '/services/business-licence-checklist',
   '/business-licence-checklist',
+  '/services/trade-licence-noc-planner',
+  '/trade-licence-noc-planner',
   '/services/fire-noc-guide',
   '/fire-noc-guide',
   '/services/transgender-certificate-welcome',
@@ -61,12 +63,16 @@ export const ROUTE_PATTERNS = [
   '/nearby-offices',
   '/crematorium-directory',
   '/crematoriums',
+  '/cremation-booking-fee-audit',
+  '/services/cremation-booking-fee-audit',
   '/pds-shops',
   '/fair-price-shops',
   '/tenders',
   '/tender-readiness',
   '/procurement-monitor',
   '/tender-accessibility-monitor',
+  '/public-works-tracker',
+  '/tender-milestone-tracker',
 
   '/services/ward-budget-proposal',
   '/ward-budget',
@@ -213,6 +219,12 @@ export const ROUTE_PATTERNS = [
   '/market-measurement-complaint-guide',
   '/library-facility-feedback',
   '/office-signage-reporter',
+  '/property-tax-reassessment-planner',
+  '/services/property-tax-reassessment-planner',
+  '/scholarship-reconciliation',
+  '/scholarship-verification',
+  '/exam-accommodation-planner',
+  '/services/exam-accommodation-planner',
 ];
 
 export const UNKNOWN_ROUTE = '/[other]';
