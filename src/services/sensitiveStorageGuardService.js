@@ -162,6 +162,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Fictional Citizen Science Pollution Evidence Quest progress snapshots (no personal data)'
   },
+  'civicbridge_samarth_care_notes_v1': {
+    owner: 'Services/SamarthNavigator',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user deletes state or all notes',
+    consentRequired: false,
+    description: 'PII-blocked local family/care enquiry notes for National Trust Samarth Navigator (no Aadhaar, PAN, phone, email, or medical IDs)'
+  },
   'civicbridge_ward_boundary_sim_v1': {
     owner: 'Learn/WardBoundarySimulator',
     storageType: 'localStorage',
@@ -202,7 +210,15 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Fictional Public Asset Ownership Mystery progress snapshots (no personal data)'
   },
-'chs_bulk_waste_booking_v1': {
+  'chs_heatwave_action_dashboard_v1': {
+    owner: 'HeatwaveAction/Dashboard',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Stored only with explicit user consent; cleared on reset or consent withdrawal',
+    consentRequired: true,
+    description: 'Private heatwave case milestones, non-PII facility correction drafts, and review queue audit log'
+  },
+  'chs_bulk_waste_booking_v1': {
     owner: 'Services/BulkWastePickupGuide',
     storageType: 'localStorage',
     classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
@@ -217,6 +233,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Until user deletes requests or withdraws storage consent',
     consentRequired: true,
     description: 'Sanitized approximate-location carcass removal requests, docket acknowledgements, and completion receipts (no personal data or precise reporter location)'
+  },
+  'chs_procurement_monitor_v1': {
+    owner: 'Procurement/TenderAccessibilityMonitor',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets notice notes or withdraws storage consent',
+    consentRequired: true,
+    description: 'Consent-gated local small-supplier tender readiness checklists, redacted evidence notes, and low-bandwidth preference (no credentials or PII)'
   },
   'civicbridge_data_interop_quest_v1': {
     owner: 'Learn/DataInteropQuest',
@@ -306,6 +330,102 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated synthetic practice progress for Digital Public Service Reliability Quest (level, stage, clue IDs, choices; no personal data)'
   },
+  'chs_public_hearing_objection_v1': {
+    owner: 'Civic/PublicHearingObjectionHub',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Consent-gated local device storage; supports deletion and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Private citizen objection drafts, masked submission proofs, case milestones, checklist ticks, and private-by-default observations (zero credentials or sensitive PII)'
+  },
+  'chs_environmental_consultation_builder_v1': {
+    owner: 'Services/EnvironmentalConsultationBuilder',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent; supports clearing observations, comment drafts, milestones, and consent revocation purge',
+    consentRequired: true,
+    description: 'Private environmental consultation impact comment drafts, community observations, case milestones, and review queue audit entries (zero credentials or unnecessary PII)'
+  },
+  'chs_unclaimed_property_notes_v1': {
+    owner: 'Civic/UnclaimedPropertyGuide',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Consent-gated device-only notes and checklists; user can export, delete individual entries, or purge all anytime',
+    consentRequired: true,
+    description: 'Non-identifying local preparation notes and checklist progress for Abandoned & Unclaimed Property Guide (zero credentials or PII)'
+  },
+  'chs_product_recall_aggregator_v1': {
+    owner: 'Civic/ProductRecallAggregator',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Device-local only; supports per-notice delete, clear-all, JSON export, and consent withdrawal purge',
+    consentRequired: true,
+    description: 'Device-local recall action checklists, privacy-screened evidence notes, separated unverified observations, and human-review audit log'
+  },
+  'civic_fare_revision_notes_v1': {
+    owner: 'Civic/FareRevisionExplainer',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent; supports per-record delete, JSON export, and consent revocation purge',
+    consentRequired: true,
+    description: 'Device-local passenger verification checklist and privacy-minimised evidence notes for Fare Revision Explainer (no credentials or PII)'
+  },
+  'chs_bus_contract_evidence_v1': {
+    owner: 'Services/BusContractPerformancePortal',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent; supports checklist/private-note editing, redacted JSON export, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated public bus missed-trip observations, checklists, private non-PII notes, review queue, and audit logs (no personal identifiers or credentials)'
+  },
+  'chs_public_works_tracker_v1': {
+    owner: 'Civic/PublicWorksMilestoneTracker',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent; supports item deletion, JSON export, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Device-only public works verification checklists, private non-PII field notes, citizen observations, and local human-review audit log'
+  },
+  'chs_property_tax_reassessment_planner_v1': {
+    owner: 'Services/PropertyTaxReassessmentPlanner',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent; user can clear saved notes, cases, and human review drafts anytime',
+    consentRequired: true,
+    description: 'Sanitized local property tax objection checklist, masked case tracker, redacted private notes, and review drafts (zero credentials or PII)'
+  },
+  'chs_trade_licence_noc_planner_v1': {
+    owner: 'Services/TradeLicenceNocPlanner',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent; supports export, clear, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated device-only trade licence renewal & NOC checklist progress, non-PII shop label, and local verification queue draft audit log (zero OTPs, passwords, Aadhaar, PAN, or docs)'
+  },
+  'chs_cremation_booking_fee_audit_v1': {
+    owner: 'Civic/CremationBookingFeeAudit',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent; supports individual deletion, JSON export, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Privacy-minimised cremation/burial checklist progress, fee discrepancy reports, and auditable correction history (no PII, OTPs, passwords, or deceased records)'
+  },
+  'chs_school_transfer_guide_v1': {
+    owner: 'Services/SchoolTransferEquivalenceGuide',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent; supports clear, JSON export, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated device-local school transfer checklist progress and sanitized preparation notes (zero OTPs, passwords, Aadhaar, or student PII)'
+  },
+  'chs_scholarship_reconciliation_v1': {
+    owner: 'Civic/ScholarshipReconciliationWorkspace',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit applicant consent; supports export, reset, and consent withdrawal purge',
+    consentRequired: true,
+    description: 'Privacy-minimised local scholarship progress, checklist completion, masked-ref chronology, user reports, and correction history (no Aadhaar, PAN, IFSC, bank account, phone, email, OTP, or passwords)'
+  },
   'chs_exam_accommodation_tracker_v1': {
     owner: 'Civic/ExamAccommodationPlanner',
     storageType: 'localStorage',
@@ -337,6 +457,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Only stored with explicit user consent; supports individual deletion and full purge on consent withdrawal',
     consentRequired: true,
     description: 'Consent-gated private RTI case milestones, checklist progress, and private observations (zero credentials or sensitive PII)'
+  },
+  'chs_legal_aid_guide_v1': {
+    owner: 'Civic/LegalServicesAuthorityGuide',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent; supports individual deletion and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated private legal aid case milestones and role-checklist progress (zero credentials or sensitive PII)'
   }
 };
 
