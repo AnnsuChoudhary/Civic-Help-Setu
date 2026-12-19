@@ -120,6 +120,7 @@ const StreetVendorWorkspace = lazy(() => import('./pages/StreetVendorWorkspace')
 const DarkPatternsWorkspace = lazy(() => import('./pages/DarkPatternsWorkspace'));
 const AccessibilityAuditWorkspace = lazy(() => import('./pages/AccessibilityAuditWorkspace'));
 const AccessibilityComplaintTrackerWorkspace = lazy(() => import('./pages/AccessibilityComplaintTrackerWorkspace'));
+const CivicCaptionQuestPage = lazy(() => import('./pages/CivicCaptionQuestPage'));
 const LegalSourceReviewWorkspace = lazy(() => import('./pages/LegalSourceReviewWorkspace'));
 const RteAdmissionWorkspace = lazy(() => import('./pages/RteAdmissionWorkspace'));
 const EvidenceDossierWorkspace = lazy(() => import('./pages/EvidenceDossierWorkspace'));
@@ -352,6 +353,9 @@ function AppRoot() {
                             <Route path="/accessibility-complaint-tracker" element={<AccessibilityComplaintTrackerWorkspace />} />
                             <Route path="/accessibility-escalation" element={<AccessibilityComplaintTrackerWorkspace />} />
                             <Route path="/services/accessibility-tracker" element={<AccessibilityComplaintTrackerWorkspace />} />
+                            <Route path="/accessibility-caption-quest" element={<CivicCaptionQuestPage />} />
+                            <Route path="/notice-accessibility-quest" element={<CivicCaptionQuestPage />} />
+                            <Route path="/caption-quest" element={<CivicCaptionQuestPage />} />
                             <Route path="/dark-patterns-workspace" element={<DarkPatternsWorkspace />} />
                             <Route path="/drip-pricing-audit" element={<DarkPatternsWorkspace />} />
                             <Route path="/ccpa-redressal" element={<DarkPatternsWorkspace />} />
