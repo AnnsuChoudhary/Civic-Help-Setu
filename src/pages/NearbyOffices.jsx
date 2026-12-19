@@ -46,6 +46,7 @@ const NearbyOffices = () => {
   // Search & Filter State
   const initialParams = useMemo(() => new URLSearchParams(routerLocation.search), [routerLocation.search]);
   const [searchQuery, setSearchQuery] = useState('');
+  const [manualLocalityQuery, setManualLocalityQuery] = useState('');
   const [selectedState, setSelectedState] = useState('');
   const [selectedDistrict, setSelectedDistrict] = useState('');
   const [selectedChannel, setSelectedChannel] = useState('all');
@@ -197,13 +198,14 @@ const NearbyOffices = () => {
       offices: baseOffices,
       requiredFacilities: selectedFacilities,
       requiredLanguages: selectedLanguages,
-      localityQuery: searchQuery,
+      localityQuery: manualLocalityQuery || searchQuery,
       state: selectedState,
       district: selectedDistrict,
     });
   }, [
     userCoords,
     searchQuery,
+    manualLocalityQuery,
     selectedState,
     selectedDistrict,
     selectedChannel,
@@ -274,6 +276,11 @@ const NearbyOffices = () => {
                 Service: {serviceFilter}
               </span>
             )}
+            {manualLocalityQuery && (
+              <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginLeft: '0.5rem' }}>
+                • Searching: {manualLocalityQuery}
+              </span>
+            )}
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
@@ -310,74 +317,158 @@ const NearbyOffices = () => {
 
             {/* View Mode Buttons */}
             <div
+              role="group"
+              aria-label="Office display view switcher"
+              className="nearby-offices-view-switcher"
               style={{
                 display: 'inline-flex',
+                alignItems: 'center',
                 flexWrap: 'wrap',
-              maxWidth: '100%',
-              background: 'var(--glass-bg)',
-              borderRadius: '0.6rem',
-              padding: '0.25rem',
-              border: '1px solid var(--border-light)',
+                maxWidth: '100%',
+                background: 'var(--glass-bg)',
+                borderRadius: '0.6rem',
+                padding: '0.25rem',
+                border: '1px solid var(--border-light)',
+                gap: '0.25rem',
+                boxShadow: 'inset 0 1px 2px rgba(0, 0, 0, 0.05)',
+              }}
+            >
+              <button
+                type="button"
+                id="view-mode-split"
+                aria-pressed={viewMode === 'split'}
+                aria-label="Split view showing both map and directory list"
+                onClick={() => setViewMode('split')}
+                style={{
+                  padding: '0.45rem 0.85rem',
+                  borderRadius: '0.45rem',
+                  fontSize: '0.85rem',
+                  fontWeight: viewMode === 'split' ? '700' : '600',
+                  border: 'none',
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.4rem',
+                  transition: 'background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease',
+                  background: viewMode === 'split' ? 'var(--accent-main)' : 'transparent',
+                  color: viewMode === 'split' ? '#ffffff' : 'var(--text-secondary)',
+                  boxShadow: viewMode === 'split' ? '0 1px 3px rgba(0, 0, 0, 0.2)' : 'none',
+                }}
+              >
+                <Layers size={15} aria-hidden="true" />
+                <span>Split View</span>
+              </button>
+              <button
+                type="button"
+                id="view-mode-map"
+                aria-pressed={viewMode === 'map'}
+                aria-label="Map only view"
+                onClick={() => setViewMode('map')}
+                style={{
+                  padding: '0.45rem 0.85rem',
+                  borderRadius: '0.45rem',
+                  fontSize: '0.85rem',
+                  fontWeight: viewMode === 'map' ? '700' : '600',
+                  border: 'none',
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.4rem',
+                  transition: 'background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease',
+                  background: viewMode === 'map' ? 'var(--accent-main)' : 'transparent',
+                  color: viewMode === 'map' ? '#ffffff' : 'var(--text-secondary)',
+                  boxShadow: viewMode === 'map' ? '0 1px 3px rgba(0, 0, 0, 0.2)' : 'none',
+                }}
+              >
+                <MapIcon size={15} aria-hidden="true" />
+                <span>Map Only</span>
+              </button>
+              <button
+                type="button"
+                id="view-mode-list"
+                aria-pressed={viewMode === 'list'}
+                aria-label="Directory list only view"
+                onClick={() => setViewMode('list')}
+                style={{
+                  padding: '0.45rem 0.85rem',
+                  borderRadius: '0.45rem',
+                  fontSize: '0.85rem',
+                  fontWeight: viewMode === 'list' ? '700' : '600',
+                  border: 'none',
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.4rem',
+                  transition: 'background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease',
+                  background: viewMode === 'list' ? 'var(--accent-main)' : 'transparent',
+                  color: viewMode === 'list' ? '#ffffff' : 'var(--text-secondary)',
+                  boxShadow: viewMode === 'list' ? '0 1px 3px rgba(0, 0, 0, 0.2)' : 'none',
+                }}
+              >
+                <List size={15} aria-hidden="true" />
+                <span>Directory List</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Manual Locality / PIN Search */}
+        <div
+          style={{
+            marginBottom: '1rem',
+            padding: '0.5rem',
+            background: 'var(--bg-main)',
+            borderRadius: '0.6rem',
+            border: '1px solid var(--border-light)',
+            fontSize: '0.9rem',
+          }}
+        >
+          <label
+            style={{
+              fontSize: '0.85rem',
+              fontWeight: '700',
+              color: 'var(--text-tertiary)',
+              textTransform: 'uppercase',
+              marginBottom: '0.35rem',
+              display: 'block',
             }}
           >
+            Search by locality, area, or PIN code
+          </label>
+          <div style={{ display: 'flex', gap: '0.5rem' }}>
+            <input
+              type="text"
+              id="office-locality-manual-search"
+              aria-label="Search offices by locality, area, or PIN code"
+              placeholder="e.g. 'Janakpuri', '110058', 'Vasant Vihar'"
+              value={manualLocalityQuery}
+              onChange={(e) => setManualLocalityQuery(e.target.value)}
+              style={{
+                flex: '1',
+                borderRadius: '0.5rem',
+                padding: '0.5rem 0.75rem',
+                background: 'var(--bg-subtle)',
+                border: '1px solid var(--border-light)',
+                fontSize: '0.95rem',
+                color: 'var(--text-primary)',
+              }}
+            />
             <button
               type="button"
-              onClick={() => setViewMode('split')}
+              onClick={() => setManualLocalityQuery('')}
               style={{
-                padding: '0.45rem 0.85rem',
-                borderRadius: '0.45rem',
-                fontSize: '0.85rem',
-                fontWeight: '600',
+                borderRadius: '0.5rem',
+                padding: '0.5rem 0.75rem',
+                background: 'var(--accent-main)',
                 border: 'none',
+                color: '#ffffff',
+                fontSize: '0.9rem',
+                fontWeight: '600',
                 cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.4rem',
-                background: viewMode === 'split' ? 'var(--accent-main)' : 'transparent',
-                color: viewMode === 'split' ? '#ffffff' : 'var(--text-secondary)',
               }}
             >
-              <Layers size={15} /> Split View
+              Go
             </button>
-            <button
-              type="button"
-              onClick={() => setViewMode('map')}
-              style={{
-                padding: '0.45rem 0.85rem',
-                borderRadius: '0.45rem',
-                fontSize: '0.85rem',
-                fontWeight: '600',
-                border: 'none',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.4rem',
-                background: viewMode === 'map' ? 'var(--accent-main)' : 'transparent',
-                color: viewMode === 'map' ? '#ffffff' : 'var(--text-secondary)',
-              }}
-            >
-              <MapIcon size={15} /> Map Only
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode('list')}
-              style={{
-                padding: '0.45rem 0.85rem',
-                borderRadius: '0.45rem',
-                fontSize: '0.85rem',
-                fontWeight: '600',
-                border: 'none',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.4rem',
-                background: viewMode === 'list' ? 'var(--accent-main)' : 'transparent',
-                color: viewMode === 'list' ? '#ffffff' : 'var(--text-secondary)',
-              }}
-            >
-              <List size={15} /> Directory List
-            </button>
-          </div>
           </div>
         </div>
 
@@ -432,7 +523,10 @@ const NearbyOffices = () => {
 
         {/* Dynamic Layout Based on View Mode */}
         {viewMode === 'map' && (
-          <div style={{ marginBottom: '2rem' }}>
+          <div
+            className="nearby-offices-map-view"
+            style={{ marginBottom: '2rem', width: '100%', minWidth: 0, overflowX: 'hidden' }}
+          >
             <InteractiveOfficeMap
               offices={filteredOffices}
               userCoords={userCoords}
@@ -444,7 +538,10 @@ const NearbyOffices = () => {
         )}
 
         {viewMode === 'list' && (
-          <div>
+          <div
+            className="nearby-offices-list-view"
+            style={{ width: '100%', minWidth: 0, overflowX: 'hidden' }}
+          >
             {filteredOffices.length === 0 ? (
               <NearbyOfficesEmptyState
                 searchQuery={searchQuery}
@@ -469,6 +566,7 @@ const NearbyOffices = () => {
                   display: 'grid',
                   gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 360px), 1fr))',
                   gap: '1.5rem',
+                  width: '100%',
                 }}
               >
                 {filteredOffices.map((office) => (
@@ -491,15 +589,28 @@ const NearbyOffices = () => {
 
         {viewMode === 'split' && (
           <div
+            className="nearby-offices-split-view"
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))',
               gap: '1.75rem',
               alignItems: 'start',
+              width: '100%',
+              minWidth: 0,
+              overflowX: 'hidden',
             }}
           >
             {/* Left: Sticky Visual Map */}
-            <div style={{ position: 'sticky', top: '1.5rem', minWidth: 0 }}>
+            <div
+              style={{
+                position: 'sticky',
+                top: '1.5rem',
+                minWidth: 0,
+                width: '100%',
+                maxHeight: 'calc(100vh - 3rem)',
+                overflowY: 'auto',
+              }}
+            >
               <InteractiveOfficeMap
                 offices={filteredOffices}
                 userCoords={userCoords}
@@ -510,7 +621,15 @@ const NearbyOffices = () => {
             </div>
 
             {/* Right: Scrollable Office Directory Cards */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '1.25rem',
+                minWidth: 0,
+                width: '100%',
+              }}
+            >
               {filteredOffices.length === 0 ? (
                 <NearbyOfficesEmptyState
                   searchQuery={searchQuery}

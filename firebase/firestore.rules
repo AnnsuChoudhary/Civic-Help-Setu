@@ -335,6 +335,27 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // Durable event-sourced agent workflows: server-write-only via firebase-admin;
+    // owners and admins may read materialized state and event logs.
+    match /agentWorkflows/{workflowId} {
+      allow read: if isAdmin() || (isMember() && resource.data.ownerId == request.auth.uid);
+      allow write: if false;
+
+      match /events/{sequenceId} {
+        allow read: if isAdmin() || (isMember() && get(/databases/$(database)/documents/agentWorkflows/$(workflowId)).data.ownerId == request.auth.uid);
+        allow write: if false;
+      }
+
+      match /idempotency/{keyId} {
+        allow read, write: if false;
+      }
+    }
+
+    match /agentWorkflowDeadLetters/{dlqId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
     match /sourceConflicts/{conflictId} {
       allow read, delete: if isAdmin();
       allow create, update: if isAdmin() && incoming().keys().size() <= 40;
@@ -506,7 +527,7 @@ service cloud.firestore {
         && enum('status', ['PENDING', 'PASSED', 'FAILED'])
         && maybeText('checkedBy', 100)
         && text('notes', 500)
-      && maybeEnum('rating', [1, 2, 3, 4, 5])
+        && maybeEnum('rating', [1, 2, 3, 4, 5])
         && maybeText('reviewerId', 100);
       allow update, delete: if false;
     }
@@ -612,6 +633,188 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // Document transparency log (#2757): server API only (Clerk log roles, Admin SDK transactions).
+    // The log is public through /api/document-verification read endpoints, never through direct reads.
+    match /documentLogEntries/{entryId} {
+      allow read, write: if false;
+    }
+    match /documentLogCheckpoints/{checkpointId} {
+      allow read, write: if false;
+    }
+    match /documentLogMeta/{metaId} {
+      allow read, write: if false;
+    }
+    match /documentLogAudit/{eventId} {
+      allow read, write: if false;
+    }
+
+    // Duplicate grievance workflow (#2753): server API only. Complaints, candidate pairs,
+    // notifications and the audit chain are written in Admin SDK transactions after the
+    // API has checked the Clerk role and ward jurisdiction.
+    match /duplicateGrievanceComplaints/{complaintId} {
+      allow read, write: if false;
+    }
+    match /duplicateGrievancePairs/{pairId} {
+      allow read, write: if false;
+    }
+    match /duplicateGrievanceNotifications/{notificationId} {
+      allow read, write: if false;
+    }
+    match /duplicateGrievanceAudit/{entryId} {
+      allow read, write: if false;
+    }
+    match /duplicateGrievanceMeta/{metaId} {
+      allow read, write: if false;
+    }
+
+    // Toilet inspection workflow (#2746): server API only (Clerk staff roles, Admin SDK transactions).
+    match /toiletInspections/{inspectionId} {
+      allow read, write: if false;
+    }
+    match /toiletMaintenanceTickets/{ticketId} {
+      allow read, write: if false;
+    }
+    match /toiletInspectionNotifications/{notificationId} {
+      allow read, write: if false;
+    }
+    match /toiletInspectionAudit/{entryId} {
+      allow read, write: if false;
+    }
+    match /toiletInspectionMeta/{metaId} {
+      allow read, write: if false;
+    }
+
+    // Government-form OCR review (#2755): server API only (Clerk roles, Admin SDK transactions).
+    // Submissions hold sealed (AES-256-GCM) values and expire through the `expiresAt` TTL.
+    match /formOcrSubmissions/{submissionId} {
+      allow read, write: if false;
+    }
+    match /formOcrReviewAudit/{entryId} {
+      allow read, write: if false;
+    }
+    match /formOcrReviewMeta/{metaId} {
+      allow read, write: if false;
+    }
+
+    // Handwritten counter intake (#2756): server API only. Records hold applicant details typed
+    // from paper forms; the audit chain and its head are value-free. Admin SDK transactions only.
+    match /handwrittenIntakeRecords/{intakeId} {
+      allow read, write: if false;
+    }
+    match /handwrittenIntakeAudit/{entryId} {
+      allow read, write: if false;
+    }
+    match /handwrittenIntakeMeta/{docId} {
+      allow read, write: if false;
+    }
+
+    // Public-building accessibility audits (#2751): server API only (Clerk staff roles, Admin SDK transactions).
+    match /buildingAccessibilityAudits/{auditId} {
+      allow read, write: if false;
+    }
+    match /buildingAccessibilityAuditNotifications/{notificationId} {
+      allow read, write: if false;
+    }
+    match /buildingAccessibilityAuditLog/{entryId} {
+      allow read, write: if false;
+    }
+    match /buildingAccessibilityAuditMeta/{metaId} {
+      allow read, write: if false;
+    }
+
+    // Governed Agent Tool Registry (#1146): server-only audit & revocation records.
+    match /agent_tool_registry_revocations/{revocationId} {
+      allow read, write: if false;
+    }
+    match /agent_tool_registry_audit/{auditId} {
+      allow read, write: if false;
+    }
+
+    // Complaint triage workflow (#2752): server API only. Complaints, receipts,
+    // notifications and the audit chain are written in Admin SDK transactions after
+    // the Clerk session, role and area are checked; no client reads or writes them.
+    match /complaintTriageComplaints/{complaintId} {
+      allow read, write: if false;
+    }
+    match /complaintTriageReceipts/{receiptId} {
+      allow read, write: if false;
+    }
+    match /complaintTriageNotifications/{notificationId} {
+      allow read, write: if false;
+    }
+    match /complaintTriageAuditEntries/{entryId} {
+      allow read, write: if false;
+    }
+    match /complaintTriageAuditHeads/{jurisdictionId} {
+      allow read, write: if false;
+    }
+
+    // Road-sign inspection workflow (#2750): server API only (Admin SDK transactions).
+    match /roadSignInspectionReports/{reportId} {
+      allow read, write: if false;
+    }
+    match /roadSignInspectionTasks/{taskId} {
+      allow read, write: if false;
+    }
+    match /roadSignInventoryChanges/{changeId} {
+      allow read, write: if false;
+    }
+    match /roadSignInventoryAssets/{assetId} {
+      allow read, write: if false;
+    }
+    match /roadSignInspectionNotifications/{notificationId} {
+      allow read, write: if false;
+    }
+
+    // Public-asset damage reports (#2749): server API only (Admin SDK transactions).
+    match /publicAssetDamageReports/{reportId} {
+      allow read, write: if false;
+    }
+    match /publicAssetDamageIntakeKeys/{keyId} {
+      allow read, write: if false;
+    }
+    match /publicAssetDamageNotifications/{notificationId} {
+      allow read, write: if false;
+    }
+    match /publicAssetDamageAudit/{auditId} {
+      allow read, write: if false;
+    }
+
+    // Tree health reporting (#2747): server API only. Cases hold pseudonymous reporter
+    // references and precise locations; the audit chain must not be writable by clients.
+    match /treeHealthCases/{caseId} {
+      allow read, write: if false;
+    }
+    match /treeHealthAudit/{entryId} {
+      allow read, write: if false;
+    }
+    match /treeHealthAuditHead/{headId} {
+      allow read, write: if false;
+    }
+    match /treeHealthWeatherAlerts/{alertId} {
+      allow read, write: if false;
+    }
+
+    // Eligibility policy workflow (#2754): server API only (Admin SDK transactions).
+    // Policies, versions, citizen requests, notifications and the hash-chained audit log.
+    match /eligibilityPolicyServices/{service} {
+      allow read, write: if false;
+    }
+    match /eligibilityPolicyVersions/{versionId} {
+      allow read, write: if false;
+    }
+    match /eligibilityPolicyCases/{caseId} {
+      allow read, write: if false;
+    }
+    match /eligibilityPolicyNotifications/{notificationId} {
+      allow read, write: if false;
+    }
+    match /eligibilityPolicyAudit/{entryId} {
+      allow read, write: if false;
+    }
+    match /eligibilityPolicyMeta/{docId} {
+      allow read, write: if false;
+    }
 
     // ---------- everything else ----------
     match /{document=**} {
