@@ -57,7 +57,9 @@ export const USER_DATA_STORES = [
   { key: 'civicbridge_office_tokens', category: 'tracking', exportAs: 'officeAppointments', empty: [] }, // locationService.js
   { key: 'civic_service_reviews', category: 'activity', exportAs: 'serviceReviews', empty: [] }, // reviewStorage.js
   { key: 'civicbridge_reminders', category: 'tracking', exportAs: 'activeReminders', empty: [] }, // reminderNotificationService.js
+  { key: 'civic_appointment_prep_reminders_v1', category: 'tracking', exportAs: null, empty: [] }, // appointmentPrepReminderService.js (#1941)
   { key: 'civicbridge_notification_settings', category: 'tracking', exportAs: 'notificationSettings', empty: {} }, // reminderNotificationService.js
+  { key: 'civic_records_requests_v1', category: 'tracking', exportAs: 'recordsRequests', empty: [] }, // recordsRequestService.js (#1907)
   { key: 'civicbridge_chat_history', category: 'assistant', exportAs: 'chatHistorySummary', empty: [], transform: (msgs) => ({ totalMessages: msgs.length }) }, // chatStorage.js
   { key: 'civicbridge_eligibility_assessments', category: 'drafts', exportAs: 'eligibilityAssessments', empty: [] }, // assessmentStorage.js
   { key: 'civic_grievance_tickets', category: 'tracking', exportAs: 'grievanceTickets', empty: [] }, // grievanceService.js
@@ -73,6 +75,8 @@ export const USER_DATA_STORES = [
   { key: 'civic_evidence_bundles_v1', category: 'drafts', exportAs: 'verifiableEvidenceBundles', empty: [] }, // verifiableEvidenceBundleStorage.js
   { key: 'civic_evidence_bundle_files_v1', category: 'drafts', exportAs: 'verifiableEvidenceBundleFiles', empty: {} }, // verifiableEvidenceBundleStorage.js
   { key: 'civic_evidence_bundle_audits_v1', category: 'drafts', exportAs: 'verifiableEvidenceBundleAudits', empty: [] }, // verifiableEvidenceBundleStorage.js
+  { key: 'civic_evidence_custody_ledgers_v1', category: 'drafts', exportAs: 'evidenceCustodyLedgers', empty: {} }, // evidenceCustodyLedgerExtension.js (#1425, #2766)
+  { key: 'civic_evidence_custody_deletions_v1', category: 'drafts', exportAs: 'evidenceCustodyDeletionRecords', empty: [] }, // evidenceCustodyLedgerExtension.js (#2766)
   { key: 'civic_glossary_suggestions', category: 'activity', exportAs: 'glossarySuggestions', empty: [] }, // civicGlossaryService.js
   { key: 'civic_life_event_journeys', category: 'drafts', exportAs: 'lifeEventJourneys', empty: {} }, // lifeEventNavigatorService.js
   { key: 'civicbridge_community_audits', category: 'activity', exportAs: null }, // communityAuditService.js
@@ -108,6 +112,8 @@ export const USER_DATA_STORES = [
   // Heatwave relief community observations and offline drafts (#983)
   { key: 'civicbridge_up_heat_observations_v1', category: 'activity', exportAs: null }, // upHeatwaveReliefService.js
   { key: 'civicbridge_up_heat_draft_queue_v1', category: 'drafts', exportAs: null }, // upHeatwaveReliefService.js
+  { key: 'civic_toilet_inspection_queue_v1', category: 'drafts', exportAs: null, empty: [] }, // ToiletInspectionWorkspace.jsx: unsent staff inspections (#2746)
+  { key: 'civic_bench_inventory_user_data_v1', category: 'activity', exportAs: 'benchInventoryReports', empty: { version: 1, observations: [], defectReports: [] } }, // benchRestPointService.js (#3610)
 
   { key: 'civicbridge_citizen_drafts_v1', category: 'drafts', exportAs: 'citizenDrafts', empty: {} }, // citizenDraftSyncEngine.js
   { key: 'civicbridge_offline_operations_v1', category: 'drafts', exportAs: null, empty: {} }, // citizenDraftSyncEngine.js
@@ -153,6 +159,14 @@ export const USER_DATA_STORES = [
   { key: 'civicbridge_legal_draft_snapshots_v1', category: 'drafts', exportAs: 'legalDraftSnapshots', empty: [] }, // legalSourceStorage.js
   { key: 'civicbridge_legal_sources_audit_v1', category: 'drafts', exportAs: 'legalSourcesAuditLogs', empty: [] }, // legalSourceStorage.js
   { key: 'civicbridge_evidence_dossiers_v1', category: 'drafts', exportAs: 'evidenceDossiers', empty: [] }, // evidenceDossierStorage.js
+  { key: 'civicbridge_rbi_banking_vault', category: 'drafts', exportAs: 'rbiBankingCases', empty: [] }, // rbiOmbudsmanStorage.js (#1341)
+  { key: 'civicbridge_rbi_banking_settings', category: 'drafts', exportAs: null, empty: {} }, // rbiOmbudsmanStorage.js (#1341)
+  { key: 'civicbridge_echallan_dispute_vault', category: 'drafts', exportAs: 'trafficChallanDisputes', empty: [] }, // trafficChallanStorage.js (#1340)
+  { key: 'civicbridge_echallan_settings', category: 'drafts', exportAs: null, empty: {} }, // trafficChallanStorage.js (#1340)
+  { key: 'civicbridge_food_safety_vault', category: 'drafts', exportAs: 'foodSafetyCases', empty: [] }, // foodSafetyStorage.js (#1339)
+  { key: 'civicbridge_food_safety_settings', category: 'drafts', exportAs: null, empty: {} }, // foodSafetyStorage.js (#1339)
+  { key: 'civicbridge_nfsa_ration_vault', category: 'drafts', exportAs: 'nfsaRationVault', empty: [] }, // nfsaRationStorage.js (#1342)
+  { key: 'civicbridge_nfsa_ration_settings', category: 'drafts', exportAs: 'nfsaRationSettings', empty: {} }, // nfsaRationStorage.js (#1342)
 
 ];
 
@@ -229,12 +243,14 @@ export const RETAINED_STORAGE_KEYS = [
   'civicbridge_a11y_prefs',
   'civicbridge_focus_mode',
   'civicbridge_reader_preferences',
+  'civicbridge_directory_keyboard_help_v1',
   'civicbridge_active_applicant_profile_id_v1',
   'civicbridge_comparison_stale_dismissed',
   // Demo sign-in session, signing out is its own action
   'civicbridge_demo_user',
   // Admin portal data and the shared review queue for outdated-info reports
   'civicbridge_custom_services',
+  'civicbridge_custom_glossary_v1',
   'civicbridge_error_reports',
   'civicbridge_audit_logs',
   'civicbridge_rbac_users',
@@ -244,6 +260,7 @@ export const RETAINED_STORAGE_KEYS = [
   'civicbridge_link_health_v1',
   'civicbridge_service_drafts_v1',
   'civicbridge_catalogue_snapshots_v1',
+  'civicbridge_catalog_bulk_edits_v1',
   'civicbridge_eligibility_test_cases_v1',
   'civicbridge_service_ownership_v1',
   'civicbridge_dismissed_recommendations',
@@ -299,6 +316,10 @@ export const RETAINED_STORAGE_KEYS = [
   'civicbridge_tree_rate_limit_v1',
   'civicbridge_tree_migration_backup_v1',
   'civicbridge_trees_v1',
+  // Civic Workflow Digital Twin simulation twin and maintainer audit logs (#1157)
+  'civicbridge_digital_twin_workflows_v1',
+  'civicbridge_digital_twin_simulations_v1',
+  'civicbridge_digital_twin_audit_logs_v1',
 
   // Municipal heatwave cooling-relief register and rate-limit guard (#983)
   'civicbridge_up_heat_relief_facilities_v1',
@@ -345,7 +366,6 @@ export const RETAINED_STORAGE_KEYS = [
   'civic_relief_audit_logs_v1',
   'civic_relief_archive_v1',
   'civic_relief_meta_v1',
-
   // Handled by purge itself: consents are reset, the audit log keeps the deletion receipt
   CONSENT_STORAGE_KEY,
   AUDIT_STORAGE_KEY,

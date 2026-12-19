@@ -27,6 +27,8 @@ import {
   KeyRound,
   Store,
   Trees,
+  FileBadge,
+  GitCompare,
   Calendar,
   HelpCircle,
   School,
@@ -38,6 +40,7 @@ import {
   Lightbulb,
   Leaf,
   ShieldAlert,
+  ShieldCheck,
   GitFork,
   Scale,
   BarChart2,
@@ -50,7 +53,17 @@ import {
   FolderLock,
   ClipboardList,
   Captions,
-
+  Compass,
+  Landmark,
+  Car,
+  UtensilsCrossed,
+  Radio,
+  Wrench,
+  Vote,
+  Languages,
+  MonitorCheck,
+  EyeOff,
+  Package,
 } from 'lucide-react';
 
 import { useAuth } from '../context/AuthContext';
@@ -121,6 +134,20 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/early-intervention-directory') {
+        return (
+          normalizedPath === '/early-intervention-directory' ||
+          normalizedPath === '/services/early-intervention-directory'
+        );
+      }
+
+      if (normalizedTarget === '/product-recalls') {
+        return (
+          normalizedPath === '/product-recalls' ||
+          normalizedPath === '/services/product-recalls'
+        );
+      }
+
       if (normalizedTarget === '/tenders') {
         return (
           normalizedPath === '/tenders' ||
@@ -152,6 +179,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/safe-migration-game') {
+        return (
+          normalizedPath === '/safe-migration-game' ||
+          normalizedPath === '/safe-migration-planner' ||
+          normalizedPath === '/migration-safety-game'
+        );
+      }
+
       if (normalizedTarget === '/continuity-planner') {
         return (
           normalizedPath === '/continuity-planner' ||
@@ -176,6 +211,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/site-diary-investigator') {
+        return (
+          normalizedPath === '/site-diary-investigator' ||
+          normalizedPath === '/public-works-investigator' ||
+          normalizedPath === '/site-diary-game'
+        );
+      }
 
       if (normalizedTarget === '/federated-data') {
         return (
@@ -202,12 +244,18 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/water-standpost-repair') {
+        return (
+          normalizedPath === '/water-standpost-repair' ||
+          normalizedPath === '/standpost-repair'
+        );
+      }
+
       if (normalizedTarget === '/open-contracting') {
         return (
           normalizedPath === '/open-contracting' ||
           normalizedPath === '/procurement-analytics' ||
           normalizedPath.startsWith('/open-contracting/')
-
         );
       }
 
@@ -267,10 +315,178 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/disability-benefit-simulator') {
+        return (
+          normalizedPath === '/disability-benefit-simulator' ||
+          normalizedPath === '/disability-journey-simulator'
+        );
+      }
+
+      if (normalizedTarget === '/learn/facility-maintenance-priority') {
+        return (
+          normalizedPath === '/learn/facility-maintenance-priority' ||
+          normalizedPath.startsWith('/learn/facility-maintenance-priority/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/civic-rights-escape-room') {
+        return (
+          normalizedPath === '/learn/civic-rights-escape-room' ||
+          normalizedPath.startsWith('/learn/civic-rights-escape-room/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/impact-evaluation-lab') {
+        return (
+          normalizedPath === '/learn/impact-evaluation-lab' ||
+          normalizedPath.startsWith('/learn/impact-evaluation-lab/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/discharge-continuity-simulator') {
+        return (
+          normalizedPath === '/learn/discharge-continuity-simulator' ||
+          normalizedPath.startsWith('/learn/discharge-continuity-simulator/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/heat-equity-detective') {
+        return (
+          normalizedPath === '/learn/heat-equity-detective' ||
+          normalizedPath.startsWith('/learn/heat-equity-detective/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/ward-boundary-simulator') {
+        return (
+          normalizedPath === '/learn/ward-boundary-simulator' ||
+          normalizedPath.startsWith('/learn/ward-boundary-simulator/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/scheme-change-impact-simulator') {
+        return (
+          normalizedPath === '/learn/scheme-change-impact-simulator' ||
+          normalizedPath.startsWith('/learn/scheme-change-impact-simulator/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/volunteer-dispatch') {
+        return (
+          normalizedPath === '/learn/volunteer-dispatch' ||
+          normalizedPath.startsWith('/learn/volunteer-dispatch/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/bias-investigation') {
+        return (
+          normalizedPath === '/learn/bias-investigation' ||
+          normalizedPath.startsWith('/learn/bias-investigation/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/notice-deadline-planner') {
+        return (
+          normalizedPath === '/learn/notice-deadline-planner' ||
+          normalizedPath.startsWith('/learn/notice-deadline-planner/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/forensics-lab') {
+        return (
+          normalizedPath === '/learn/forensics-lab' ||
+          normalizedPath.startsWith('/learn/forensics-lab/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/emergency-communication-relay') {
+        return (
+          normalizedPath === '/learn/emergency-communication-relay' ||
+          normalizedPath.startsWith('/learn/emergency-communication-relay/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/community-budget-assembly') {
+        return (
+          normalizedPath === '/learn/community-budget-assembly' ||
+          normalizedPath.startsWith('/learn/community-budget-assembly/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/neighbourhood-noise-evidence-lab') {
+        return (
+          normalizedPath === '/learn/neighbourhood-noise-evidence-lab' ||
+          normalizedPath.startsWith('/learn/neighbourhood-noise-evidence-lab/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/transit-disruption-game') {
+        return (
+          normalizedPath === '/learn/transit-disruption-game' ||
+          normalizedPath.startsWith('/learn/transit-disruption-game/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/supply-chain-resilience-game') {
+        return (
+          normalizedPath === '/learn/supply-chain-resilience-game' ||
+          normalizedPath.startsWith('/learn/supply-chain-resilience-game/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/community-mediation-arena') {
+        return (
+          normalizedPath === '/learn/community-mediation-arena' ||
+          normalizedPath.startsWith('/learn/community-mediation-arena/')
+        );
+      }
+
       if (normalizedTarget === '/login') {
         return (
           normalizedPath === '/login' ||
           normalizedPath.startsWith('/login/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/translation-quality-tournament') {
+        return (
+          normalizedPath === '/learn/translation-quality-tournament' ||
+          normalizedPath.startsWith('/learn/translation-quality-tournament/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/public-asset-mystery') {
+        return (
+          normalizedPath === '/learn/public-asset-mystery' ||
+          normalizedPath.startsWith('/learn/public-asset-mystery/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/pollution-evidence-quest') {
+        return (
+          normalizedPath === '/learn/pollution-evidence-quest' ||
+          normalizedPath.startsWith('/learn/pollution-evidence-quest/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/kiosk-usability') {
+        return (
+          normalizedPath === '/learn/kiosk-usability' ||
+          normalizedPath.startsWith('/learn/kiosk-usability/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/data-interoperability-quest') {
+        return (
+          normalizedPath === '/learn/data-interoperability-quest' ||
+          normalizedPath.startsWith('/learn/data-interoperability-quest/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/civic-evidence-redaction-puzzle') {
+        return (
+          normalizedPath === '/learn/civic-evidence-redaction-puzzle' ||
+          normalizedPath.startsWith('/learn/civic-evidence-redaction-puzzle/')
         );
       }
 
@@ -661,7 +877,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
             ref={menuButtonRef}
             type="button"
             className="hamburger-toggle-btn"
-            onClick={() => setIsOpen(prev => !prev)}
+            onClick={() => setIsOpen((prev) => !prev)}
             aria-label={
               isOpen
                 ? 'Close navigation menu'
@@ -1007,6 +1223,34 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/caregiver-benefits',
+                activeTarget: '/caregiver-benefits',
+                label: t('nav.caregiverBenefits', 'Caregiver Benefit Directory'),
+                icon: HeartHandshake
+              })}
+
+              {renderNavLink({
+                to: '/samarth-navigator',
+                activeTarget: '/samarth-navigator',
+                label: t('nav.samarthNavigator', 'Samarth Respite-Care Navigator'),
+                icon: Home
+              })}
+
+              {renderNavLink({
+                to: '/scholarship-reconciliation',
+                activeTarget: '/scholarship-reconciliation',
+                label: t('nav.scholarshipReconciliation', 'Scholarship Reconciliation'),
+                icon: GraduationCap
+              })}
+
+              {renderNavLink({
+                to: '/offline-emergency-card',
+                activeTarget: '/offline-emergency-card',
+                label: t('nav.offlineEmergencyCard', 'Offline Emergency Card'),
+                icon: ShieldCheck
+              })}
+
+              {renderNavLink({
                 to: '/acronyms',
                 label: 'Acronyms',
                 icon: FileText
@@ -1032,6 +1276,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/cremation-booking-fee-audit',
+                label: 'Cremation Fee & Receipt Audit',
+                icon: ReceiptText
+              })}
+
+              {renderNavLink({
                 to: '/water-tanker',
                 label: 'Water Tanker Tracker',
                 icon: Droplets
@@ -1044,8 +1294,27 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/heatwave-action-dashboard',
+                label: t('nav.heatwaveActionDashboard', 'Heatwave Action Dashboard'),
+                icon: Sun
+              })}
+
+              {renderNavLink({
+                to: '/learn/heat-equity-detective',
+                activeTarget: '/learn/heat-equity-detective',
+                label: t('nav.heatEquityDetective', 'Heat Equity Detective'),
+                icon: Trees
+              })}
+
+              {renderNavLink({
                 to: '/water-quality',
                 label: 'Water Quality Register',
+                icon: Droplets
+              })}
+
+              {renderNavLink({
+                to: '/water-standpost-repair',
+                label: 'Water Standpost Repair',
                 icon: Droplets
               })}
 
@@ -1080,9 +1349,77 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/early-intervention-directory',
+                activeTarget: '/early-intervention-directory',
+                label: t('nav.earlyInterventionDirectory', 'Early Intervention & Support'),
+                icon: HeartPulse
+              })}
+
+              {renderNavLink({
+                to: '/product-recalls',
+                activeTarget: '/product-recalls',
+                label: t('nav.productRecalls', 'Product Recalls & Alerts'),
+                icon: ShieldAlert
+              })}
+
+              {renderNavLink({
+                to: '/inclusive-education-locator',
+                label: 'Inclusive Education Locator',
+                icon: GraduationCap,
+              })}
+
+              {renderNavLink({
+                to: '/unclaimed-property-guide',
+                label: 'Unclaimed Property Guide',
+                icon: Landmark,
+              })}
+
+              {renderNavLink({
+                to: '/fare-revision-explainer',
+                label: t('nav.fareRevisionExplainer', 'Transit Fare Revision Explainer'),
+                icon: MapPin,
+              })}
+
+              {renderNavLink({
+                to: '/school-transfer-guide',
+                label: 'School Transfer & Equivalence',
+                icon: GraduationCap,
+              })}
+
+              {renderNavLink({
+                to: '/exam-accommodation-planner',
+                label: 'Exam Accommodation Planner',
+                icon: FileText,
+              })}
+
+              {renderNavLink({
+                to: '/women-disability-support',
+                label: t('nav.womenDisabilitySupport', 'Women & Disability Support'),
+                icon: HeartHandshake,
+              })}
+
+              {renderNavLink({
+                to: '/niramaya-guide',
+                label: t('nav.niramayaGuide', 'Niramaya Health Insurance'),
+                icon: HeartPulse,
+              })}
+
+              {renderNavLink({
                 to: '/tenders',
                 label: t('nav.tenders', 'Tender Readiness'),
                 icon: FileText
+              })}
+
+              {renderNavLink({
+                to: '/public-works-tracker',
+                label: t('nav.publicWorksTracker', 'Public Works Milestones'),
+                icon: ClipboardList
+              })}
+
+              {renderNavLink({
+                to: '/trade-licence-noc-planner',
+                label: t('nav.tradeLicenceNocPlanner', 'Trade Licence & NOC Planner'),
+                icon: Store
               })}
 
               {renderNavLink({
@@ -1105,6 +1442,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/safe-migration-game',
+                label: t('nav.safeMigrationGame', 'Safe Migration Planning Game'),
+                icon: Compass
+              })}
+
+              {renderNavLink({
                 to: '/form-field-explainer',
                 label: t('nav.formExplainer', 'Form Field Explainer'),
                 icon: HelpCircle
@@ -1123,9 +1466,44 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/learn/civic-rights-escape-room',
+                activeTarget: '/learn/civic-rights-escape-room',
+                label: t('nav.civicRightsEscapeRoom', 'Civic Rights Escape Room'),
+                icon: KeyRound
+              })}
+
+              {renderNavLink({
+                to: '/learn/impact-evaluation-lab',
+                activeTarget: '/learn/impact-evaluation-lab',
+                label: t('nav.impactEvaluationLab', 'Impact Evaluation Lab'),
+                icon: Scale
+              })}
+
+              {renderNavLink({
+                to: '/learn/forensics-lab',
+                activeTarget: '/learn/forensics-lab',
+                label: t('nav.forensicsLab', 'Civic Data Forensics Lab'),
+                icon: Scale
+              })}
+
+              {renderNavLink({
+                to: '/learn/civic-evidence-redaction-puzzle',
+                activeTarget: '/learn/civic-evidence-redaction-puzzle',
+                label: t('nav.evidenceRedactionPuzzle', 'Evidence Redaction Puzzle'),
+                icon: EyeOff
+              })}
+
+              {renderNavLink({
                 to: '/counter-demand',
                 label: t('nav.counterDemand', 'Counter Demand & Staffing'),
                 icon: BarChart2
+              })}
+
+              {renderNavLink({
+                to: '/learn/bias-investigation',
+                activeTarget: '/learn/bias-investigation',
+                label: t('nav.biasInvestigation', 'Data Bias Investigation'),
+                icon: Database
               })}
 
               {renderNavLink({
@@ -1135,22 +1513,62 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/learn/translation-quality-tournament',
+                activeTarget: '/learn/translation-quality-tournament',
+                label: t('nav.translationTournament', 'Translation Tournament'),
+                icon: Languages
+              })}
 
+              {renderNavLink({
+                to: '/learn/public-asset-mystery',
+                activeTarget: '/learn/public-asset-mystery',
+                label: t('nav.publicAssetMystery', 'Public Asset Mystery'),
+                icon: Landmark
+              })}
+
+              {renderNavLink({
+                to: '/learn/pollution-evidence-quest',
+                activeTarget: '/learn/pollution-evidence-quest',
+                label: t('nav.pollutionEvidenceQuest', 'Pollution Evidence Quest'),
+                icon: Leaf
+              })}
+
+              {renderNavLink({
+                to: '/learn/data-interoperability-quest',
+                activeTarget: '/learn/data-interoperability-quest',
+                label: t('nav.dataInteroperabilityQuest', 'Data Interoperability Quest'),
+                icon: GitCompare
+              })}
+
+              {renderNavLink({
+                to: '/learn/kiosk-usability',
+                activeTarget: '/learn/kiosk-usability',
+                label: t('nav.kioskUsability', 'Kiosk Usability Lab'),
+                icon: MonitorCheck
+              })}
+
+              {renderNavLink({
                 to: '/evidence-bundles',
                 label: 'Evidence Bundles',
+                icon: FolderLock
+              })}
 
-
+              {renderNavLink({
                 to: '/data-clean-room',
                 label: 'Data Clean Room',
-
                 icon: Shield
               })}
 
               {renderNavLink({
-
                 to: '/up-jan-sunwai',
                 label: t('nav.upJanSunwai', 'UP Jan Sunwai & Hearings'),
                 icon: Calendar
+              })}
+
+              {renderNavLink({
+                to: '/environmental-consultation-builder',
+                label: t('nav.environmentalConsultationBuilder', 'EIA Consultation Builder'),
+                icon: Leaf
               })}
 
               {renderNavLink({
@@ -1179,6 +1597,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/animal-carcass-removal',
+                label: 'Carcass Removal & Receipt',
+                icon: ShieldAlert
+              })}
+
+              {renderNavLink({
                 to: '/noise-pollution-workspace',
                 label: 'Noise Pollution & Curfew',
                 icon: Volume2
@@ -1197,8 +1621,21 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/bus-contract-performance',
+                label: t('nav.busContractPortal', 'Bus Contract & Missed Trips'),
+                icon: Route
+              })}
+
+              {renderNavLink({
                 to: '/clinical-establishment-workspace',
                 label: 'Clinical Establishment & Patient Rights',
+                icon: HeartPulse
+              })}
+
+              {renderNavLink({
+                to: '/learn/discharge-continuity-simulator',
+                activeTarget: '/learn/discharge-continuity-simulator',
+                label: t('nav.dischargeContinuitySimulator', 'Discharge Continuity Simulator'),
                 icon: HeartPulse
               })}
 
@@ -1213,6 +1650,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/accessibility-caption-quest',
                 label: t('nav.captionQuest', 'Accessibility Caption Quest'),
                 icon: Captions
+              })}
+              {renderNavLink({
+                to: '/disability-benefit-simulator',
+                activeTarget: '/disability-benefit-simulator',
+                label: t('nav.disabilitySimulator', 'Disability Benefit Simulator'),
+                icon: HeartHandshake
               })}
               {renderNavLink({ to: '/dark-patterns-workspace', label: 'Dark Patterns & Consumer Redressal', icon: Scale })}
               {renderNavLink({
@@ -1253,11 +1696,9 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/civic-data-api',
                 label: 'Civic Data API',
                 icon: KeyRound
-
               })}
 
               {renderNavLink({
-
                 to: '/track',
                 label: t('nav.track', 'Track Status'),
                 icon: Settings
@@ -1284,6 +1725,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/site-diary-investigator',
+                label: t('nav.siteDiaryInvestigator', 'Site Diary Investigator'),
+                icon: ClipboardList
+              })}
+
+              {renderNavLink({
                 to: '/volunteer',
                 label: t('nav.volunteer', 'Volunteer Coordination'),
                 icon: KeyRound
@@ -1301,249 +1748,32 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: t('nav.federatedData', 'Federated Civic Data'),
                 icon: Database
               })}
-
-              {renderNavLink({
-                to: '/open-contracting',
-                label: t('nav.openContracting', 'Procurement Red Flags'),
-                icon: ShieldAlert
-              })}
-
-              {renderNavLink({
-                to: '/road-safety',
-                label: t('nav.roadSafety', 'Road Safety Blackspots'),
-                icon: AlertTriangle
-              })}
-
-              {renderNavLink({
-                to: '/flood-board',
-                label: t('nav.floodBoard', 'UP Flood & Drain Response'),
-                icon: Droplets
-              })}
-
-              {renderNavLink({
-                to: '/school-zone-safety',
-                label: t('nav.schoolZoneSafety', 'School Zone Safety'),
-                icon: School
-              })}
-
-              {renderNavLink({
-                to: '/pedestrian-barrier-map',
-                label: t('nav.pedestrianBarriers', 'Pedestrian Barrier Map'),
-                icon: Navigation
-              })}
-
-              {renderNavLink({
-                to: '/tree-health',
-                activeTarget: '/tree-health',
-                label: t('nav.treeHealth', 'Tree Health Inventory'),
-                icon: Trees
-              })}
-
-              {renderNavLink({
-                to: '/streetlights',
-                activeTarget: '/streetlights',
-                label: t('nav.streetlights', 'Streetlight Outages'),
-                icon: Lightbulb
-              })}
-
-              {renderNavLink({
-                to: '/relief-operations',
-                activeTarget: '/relief-operations',
-                label: t('nav.reliefOperations', 'Disaster Relief Operations'),
-                icon: HeartHandshake
-              })}
-
-              {renderNavLink({
-                to: '/ghg-inventory',
-                activeTarget: '/ghg-inventory',
-                label: t('nav.ghgInventory', 'GHG Inventory'),
-                icon: Leaf
-              })}
-
-              {renderNavLink({
-                to: '/assistant',
-                label: t('nav.assistant', 'AI Assistant'),
-                icon: Bot
-              })}
-
-              {renderNavLink({
-                to: '/translation-workspace',
-                label: t('nav.translationWorkspace', 'Translation Workspace'),
-                icon: KeyRound
-              })}
-            </div>
-
-            {/* PERSONAL ACCOUNT */}
-            {user && (
-              <div
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '0.25rem',
-                  paddingTop: '0.85rem',
-                  borderTop: '1px solid var(--border-main)'
-                }}
-              >
-                <p
-                  style={{
-                    fontSize: '0.75rem',
-                    fontWeight: '700',
-                    color: 'var(--text-tertiary)',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.06em',
-                    margin: '0 0 0.4rem',
-                    padding: '0 0.85rem'
-                  }}
-                >
-                  My Account
-                </p>
-
-                {renderNavLink({
-                  to: '/vault',
-                  label: t('nav.vault', 'Document Vault'),
-                  icon: Shield
-                })}
-
-                {renderNavLink({
-                  to: '/saved',
-                  label: t('nav.saved', 'Saved Guides'),
-                  icon: Bookmark
-                })}
-
-                {renderNavLink({
-                  to: '/change-feed',
-                  label: t('nav.changeFeed', 'Change Feed'),
-                  icon: ShieldAlert
-                })}
-
-                {renderNavLink({
-                  to: '/citizen-drafts',
-                  label: 'Drafts & Offline Sync',
-                  icon: FileText
-                })}
-
-                {renderNavLink({
-                  to: '/tenants',
-                  label: 'Authority Workspaces',
-                  icon: Building2
-                })}
-
-                {renderNavLink({
-                  to: '/profile',
-                  label: t('nav.profile', 'My Profile'),
-                  icon: UserCircle
-                })}
-
-                {user && can('users.read', user) && (
-                  renderNavLink({
-                    to: '/admin',
-                    label: t('nav.admin', 'Admin Portal'),
-                    icon: Settings,
-                    admin: true,
-                    className: 'nav-drawer-link--admin'
-                  })
-                )}
-              </div>
-            )}
-
-            {/* AUTHENTICATION */}
-            {!user ? (
-              <Link
-                to="/login"
-                onClick={() => setIsOpen(false)}
-                className="btn btn-primary nav-drawer-link"
-                aria-current={
-                  isNavActive('/login') ? 'page' : undefined
-                }
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '0.5rem',
-                  padding: '0.8rem 1rem',
-                  fontSize: '0.95rem',
-                  fontWeight: '700',
-                  borderRadius: '0.65rem',
-                  textDecoration: 'none',
-                  width: '100%',
-                  background: 'var(--text-primary)',
-                  color: 'var(--bg-main)'
-                }}
-              >
-                <User size={18} />
-                {t('nav.signIn', 'Sign In')}
-              </Link>
-            ) : (
-              <button
-                type="button"
-                onClick={handleLogout}
-                disabled={isLoggingOut}
-                style={{
-                  fontSize: '0.95rem',
-                  fontWeight: '700',
-                  color: 'var(--error)',
-                  background: 'rgba(239, 68, 68, 0.08)',
-                  border: '1px solid rgba(239, 68, 68, 0.2)',
-                  borderRadius: '0.65rem',
-                  padding: '0.8rem 1rem',
-                  cursor: isLoggingOut ? 'wait' : 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '0.5rem',
-                  width: '100%',
-                  opacity: isLoggingOut ? 0.6 : 1
-                }}
-              >
-                <LogOut size={18} />
-                {isLoggingOut
-                  ? 'Signing Out...'
-                  : t('nav.signOut', 'Sign Out')}
-              </button>
-            )}
-
-            {/* FOOTER */}
-            <div
-              style={{
-                textAlign: 'center',
-                paddingTop: '0.5rem',
-                borderTop: '1px solid var(--border-main)'
-              }}
-            >
-              <p
-                style={{
-                  fontSize: '0.72rem',
-                  color: 'var(--text-tertiary)',
-                  margin: 0
-                }}
-              >
-                {t(
-                  'nav.footer',
-                  'Civic Help Setu • Your Digital Civic Companion'
-                )}
-              </p>
             </div>
           </div>
         </>
       )}
 
-      {/* OFFLINE CACHE MODAL */}
-      <OfflineCacheStatusModal
-        isOpen={showOfflineModal}
-        onClose={() => setShowOfflineModal(false)}
-      />
+      {/* MODALS */}
+      {showOfflineModal && (
+        <OfflineCacheStatusModal
+          isOpen={showOfflineModal}
+          onClose={() => setShowOfflineModal(false)}
+        />
+      )}
 
-      {/* MULTILINGUAL VOICE NAVIGATION MODAL */}
-      <MultilingualVoiceNavigationModal
-        isOpen={showVoiceNavModal}
-        onClose={() => setShowVoiceNavModal(false)}
-      />
+      {showSosModal && (
+        <EmergencyHelplineModal
+          isOpen={showSosModal}
+          onClose={() => setShowSosModal(false)}
+        />
+      )}
 
-      {/* EMERGENCY HELPLINE MODAL */}
-      <EmergencyHelplineModal
-        isOpen={showSosModal}
-        onClose={() => setShowSosModal(false)}
-      />
+      {showVoiceNavModal && (
+        <MultilingualVoiceNavigationModal
+          isOpen={showVoiceNavModal}
+          onClose={() => setShowVoiceNavModal(false)}
+        />
+      )}
     </nav>
   );
 };

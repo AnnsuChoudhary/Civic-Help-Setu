@@ -33,13 +33,28 @@ import {
   createNewBundle,
   listBundles,
   getBundle,
-  deleteExistingBundle,
   addEvidenceEntry,
   verifyExistingBundle,
-  exportBundleAsJson,
   exportBundleAsMarkdownDossier,
-  importBundleArchive,
 } from '../services/verifiableEvidenceBundleService.js';
+import {
+  CUSTODY_EVENT_TYPES,
+  recordCustodyEvent,
+  getCustodyLedger,
+  verifyCustodyLedger,
+  applySelectiveRedaction,
+  exportBundleWithCustody,
+  importBundleWithCustodyVerification,
+  deleteBundleWithCustodyRecord,
+  verifyCustodyGovernance,
+} from '../services/evidenceCustodyLedgerExtension.js';
+import CustodyGovernancePanel from '../components/evidenceBundle/CustodyGovernancePanel.jsx';
+
+const REVIEW_BADGE_LABELS = {
+  APPROVED: 'Reviewed: approved',
+  REJECTED: 'Reviewed: rejected',
+  CORRECTION_REQUESTED: 'Reviewed: correction requested',
+};
 
 export default function VerifiableEvidenceBundleWorkspace() {
   let user;
@@ -69,6 +84,10 @@ export default function VerifiableEvidenceBundleWorkspace() {
   });
   const [verificationReport, setVerificationReport] = useState(null);
   const [isVerifying, setIsVerifying] = useState(false);
+  const [custodyLedger, setCustodyLedger] = useState([]);
+  const [custodyVerification, setCustodyVerification] = useState(null);
+  const [redactingEntryId, setRedactingEntryId] = useState(null);
+  const [actionError, setActionError] = useState('');
 
   // Modals & Panels
   const [showCreateModal, setShowCreateModal] = useState(false);
@@ -121,6 +140,16 @@ export default function VerifiableEvidenceBundleWorkspace() {
     return getBundle(selectedBundleId, userId) || bundles.find((b) => b.bundleId === selectedBundleId) || null;
   }, [selectedBundleId, userId, bundles]);
 
+  // Review status and corrections per entry (#2766), replayed from the custody ledger
+  const governanceSummary = useMemo(() => {
+    if (!activeBundle) return null;
+    try {
+      return verifyCustodyGovernance(activeBundle, custodyLedger);
+    } catch {
+      return null;
+    }
+  }, [activeBundle, custodyLedger]);
+
   // Run integrity verification on active bundle
   const runVerification = useCallback(async (bundleIdToVerify) => {
     const targetId = bundleIdToVerify || selectedBundleId;
@@ -130,6 +159,11 @@ export default function VerifiableEvidenceBundleWorkspace() {
     try {
       const rep = await verifyExistingBundle(targetId, userId);
       setVerificationReport(rep);
+      const ledger = getCustodyLedger(targetId);
+      setCustodyLedger(ledger);
+      const bundleObj = getBundle(targetId, userId);
+      const custVer = await verifyCustodyLedger(bundleObj, ledger);
+      setCustodyVerification(custVer);
       setAnnouncement(`Integrity verification complete: status is ${rep.status}`);
     } catch (err) {
       setVerificationReport({
@@ -148,8 +182,14 @@ export default function VerifiableEvidenceBundleWorkspace() {
     let isMounted = true;
     if (selectedBundleId) {
       verifyExistingBundle(selectedBundleId, userId)
-        .then((rep) => {
-          if (isMounted) setVerificationReport(rep);
+        .then(async (rep) => {
+          if (!isMounted) return;
+          setVerificationReport(rep);
+          const ledger = getCustodyLedger(selectedBundleId);
+          const custVer = await verifyCustodyLedger(getBundle(selectedBundleId, userId), ledger);
+          if (!isMounted) return;
+          setCustodyLedger(ledger);
+          setCustodyVerification(custVer);
         })
         .catch(() => {});
     }
@@ -245,7 +285,19 @@ export default function VerifiableEvidenceBundleWorkspace() {
           : null,
       };
 
-      await addEvidenceEntry(activeBundle.bundleId, entryData, userId, entryFilePayload);
+      const added = await addEvidenceEntry(activeBundle.bundleId, entryData, userId, entryFilePayload);
+      await recordCustodyEvent({
+        bundleId: activeBundle.bundleId,
+        entryId: added.addedEntry.entryId,
+        eventType: CUSTODY_EVENT_TYPES.CAPTURED,
+        actorId: userId,
+        rationale: `Captured ${entryData.source} evidence item`,
+        originalHash: added.addedEntry.entryHash,
+        resultingHash: added.addedEntry.entryHash,
+        metadata: {
+          originalAttachmentSha256: added.addedEntry.attachment?.sha256 || null,
+        },
+      });
 
       // Reset form
       setEntryTitle('');
@@ -265,20 +317,36 @@ export default function VerifiableEvidenceBundleWorkspace() {
   };
 
   // Handle Delete Bundle
-  const handleDeleteBundle = (bundleId) => {
+  // Deletes the bundle, its files, audits and custody ledger, and keeps a deletion record (#2766)
+  const handleDeleteBundle = async (bundleId) => {
     if (!window.confirm('Are you sure you want to delete this evidence bundle and all local files?')) {
       return;
     }
 
-    deleteExistingBundle(bundleId, userId);
-    refreshBundles();
-    setAnnouncement('Evidence bundle deleted.');
+    try {
+      await deleteBundleWithCustodyRecord({ bundleId, actorId: userId });
+      setActionError('');
+      setCustodyLedger([]);
+      setCustodyVerification(null);
+      if (bundleId === selectedBundleId) setSelectedBundleId(listBundles(userId)[0]?.bundleId || null);
+      refreshBundles();
+      setAnnouncement('Evidence bundle deleted. A deletion record with its final custody hash was kept.');
+    } catch (err) {
+      setActionError(err.message || 'The bundle could not be deleted.');
+      setAnnouncement('Evidence bundle was not deleted.');
+    }
   };
 
-  // Handle Export JSON
-  const handleExportJson = () => {
+  const handleGovernanceChange = async (text) => {
+    refreshBundles();
+    if (selectedBundleId) await runVerification(selectedBundleId);
+    if (text) setAnnouncement(text);
+  };
+
+  // Handle Export JSON (with Chain-of-Custody Ledger)
+  const handleExportJson = async () => {
     if (!activeBundle) return;
-    const { jsonString, fileName } = exportBundleAsJson(activeBundle.bundleId, userId, true);
+    const { jsonString, fileName } = await exportBundleWithCustody(activeBundle.bundleId, userId, true);
 
     const blob = new Blob([jsonString], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -287,7 +355,8 @@ export default function VerifiableEvidenceBundleWorkspace() {
     link.download = fileName;
     link.click();
     URL.revokeObjectURL(url);
-    setAnnouncement(`Exported JSON archive ${fileName}.`);
+    await runVerification(activeBundle.bundleId);
+    setAnnouncement(`Exported JSON archive ${fileName} with Chain-of-Custody ledger.`);
   };
 
   // Handle Export Markdown Dossier
@@ -314,19 +383,51 @@ export default function VerifiableEvidenceBundleWorkspace() {
     }
 
     try {
-      const res = await importBundleArchive(importJsonText.trim(), userId);
+      const res = await importBundleWithCustodyVerification(importJsonText.trim(), userId, null, {
+        rejectLedgerConflicts: true,
+      });
       if (res.success && res.bundle) {
         setImportJsonText('');
         setShowImportModal(false);
         setImportError('');
         refreshBundles();
         setSelectedBundleId(res.bundle.bundleId);
-        setAnnouncement('Bundle archive imported and verified successfully.');
+        setAnnouncement('Bundle archive and custody ledger imported and verified successfully.');
+      } else if (res.reason === 'LEDGER_CONFLICT') {
+        setImportError(
+          res.ledgerComparison?.relation === 'FORKED'
+            ? 'Not imported: this archive and this device disagree about earlier custody events. Keep both copies and ask a reviewer.'
+            : 'Not imported: this device already has newer custody events for this bundle. Export from this device instead.'
+        );
       } else {
-        setImportError(`Verification Failed: ${res.verification.errors.join('; ')}`);
+        const custErrors = res.custodyVerification?.errors || [];
+        const allErrors = [...(res.verification?.errors || []), ...custErrors];
+        setImportError(`Verification Failed: ${allErrors.join('; ')}`);
       }
     } catch (err) {
       setImportError(`Import error: ${err.message}`);
+    }
+  };
+
+  // Handle Selective Redaction (preserves original hash)
+  const handleSelectiveRedaction = async (entryId, redactFields = ['pii_auto', 'userAnnotation']) => {
+    if (!activeBundle) return;
+    setRedactingEntryId(entryId);
+    try {
+      await applySelectiveRedaction({
+        bundleId: activeBundle.bundleId,
+        entryId,
+        redactFields,
+        redactionReason: 'Selective privacy redaction prior to external sharing',
+        actorId: userId,
+      });
+      refreshBundles();
+      await runVerification(activeBundle.bundleId);
+      setAnnouncement(`Selective redaction recorded for entry ${entryId}; original hash preserved.`);
+    } catch (err) {
+      setFormError(err.message || 'Selective redaction failed.');
+    } finally {
+      setRedactingEntryId(null);
     }
   };
 
@@ -600,6 +701,12 @@ export default function VerifiableEvidenceBundleWorkspace() {
                   </div>
                 </div>
 
+                {actionError && (
+                  <p role="alert" style={{ margin: '0.75rem 0 0', color: '#b91c1c', fontSize: '0.85rem', fontWeight: 600 }}>
+                    {actionError}
+                  </p>
+                )}
+
                 {/* Integrity Banner */}
                 {verificationReport && (
                   <div
@@ -701,6 +808,10 @@ export default function VerifiableEvidenceBundleWorkspace() {
                     {activeBundle.entries.map((entry, idx) => {
                       const isAssertion = entry.provenanceTier === PROVENANCE_TIERS.CITIZEN_ASSERTION;
                       const sourceLabel = EVIDENCE_SOURCE_LABELS[entry.source] || entry.source;
+                      const reviewState = governanceSummary?.reviewStates?.[entry.entryId];
+                      const replacedBy = reviewState?.supersededBy
+                        ? activeBundle.entries.find((e) => e.entryId === reviewState.supersededBy)
+                        : null;
 
                       return (
                         <div
@@ -747,6 +858,27 @@ export default function VerifiableEvidenceBundleWorkspace() {
                               {isAssertion ? 'Citizen Assertion' : 'Independently Verified Record'}
                             </span>
                           </div>
+
+                          {(replacedBy || REVIEW_BADGE_LABELS[reviewState?.status] || entry.metadata?.correctionOf) && (
+                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', fontSize: '0.74rem', fontWeight: 600 }}>
+                              {replacedBy && (
+                                <span style={{ padding: '0.15rem 0.55rem', borderRadius: '99px', background: 'rgba(100,116,139,0.15)' }}>
+                                  Replaced by correction #{replacedBy.sequence} (kept for the record)
+                                </span>
+                              )}
+                              {entry.metadata?.correctionOf && (
+                                <span style={{ padding: '0.15rem 0.55rem', borderRadius: '99px', background: 'rgba(59,130,246,0.1)' }}>
+                                  Correction, version {entry.metadata.correctionVersion || 2}
+                                </span>
+                              )}
+                              {REVIEW_BADGE_LABELS[reviewState?.status] && (
+                                <span style={{ padding: '0.15rem 0.55rem', borderRadius: '99px', background: 'rgba(234,179,8,0.15)' }}>
+                                  {REVIEW_BADGE_LABELS[reviewState.status]}
+                                  {reviewState.appeal?.status === 'PENDING' ? ', appeal pending' : ''}
+                                </span>
+                              )}
+                            </div>
+                          )}
 
                           <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
                             <strong>Source:</strong> {sourceLabel} &bull; <strong>Timestamp:</strong> {new Date(entry.timestamp).toLocaleString()}
@@ -807,6 +939,27 @@ export default function VerifiableEvidenceBundleWorkspace() {
                           >
                             <span>Prev: {entry.previousEntryHash?.slice(0, 12)}...</span>
                             <span>Entry Hash: {entry.entryHash?.slice(0, 16)}...</span>
+                            <button
+                              type="button"
+                              onClick={() => handleSelectiveRedaction(entry.entryId, ['pii_auto', 'userAnnotation'])}
+                              disabled={redactingEntryId === entry.entryId}
+                              style={{
+                                background: 'none',
+                                border: '1px solid var(--border-light, #cbd5e1)',
+                                borderRadius: '0.25rem',
+                                padding: '0.1rem 0.45rem',
+                                fontSize: '0.7rem',
+                                cursor: 'pointer',
+                                color: 'var(--text-secondary)',
+                              }}
+                              title="Apply selective redaction while preserving original hash"
+                            >
+                              {redactingEntryId === entry.entryId
+                                ? 'Redacting...'
+                                : activeBundle.redactedViews?.[entry.entryId]
+                                  ? 'Redacted (Original Preserved)'
+                                  : 'Selective Redact'}
+                            </button>
                           </div>
                         </div>
                       );
@@ -814,6 +967,81 @@ export default function VerifiableEvidenceBundleWorkspace() {
                   </div>
                 )}
               </div>
+
+              {/* Chain-of-Custody Ledger Panel (#1425) */}
+              <div
+                style={{
+                  padding: '1.25rem',
+                  borderRadius: '0.75rem',
+                  background: 'var(--bg-card, #fff)',
+                  border: '1px solid var(--border-light, #e2e8f0)',
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.75rem' }}>
+                  <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700 }}>
+                    Chain-of-Custody Ledger ({custodyLedger.length} events)
+                  </h3>
+                  <span
+                    style={{
+                      fontSize: '0.75rem',
+                      fontWeight: 600,
+                      padding: '0.2rem 0.6rem',
+                      borderRadius: '999px',
+                      background: custodyVerification?.isValid ? 'rgba(34,197,94,0.12)' : 'rgba(239,68,68,0.12)',
+                      color: custodyVerification?.isValid ? '#15803d' : '#b91c1c',
+                    }}
+                  >
+                    {custodyVerification?.status || 'CUSTODY_UNINITIALIZED'}
+                  </span>
+                </div>
+                <p style={{ margin: '0 0 0.75rem 0', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+                  Every capture, transformation, selective redaction, import, and export is hash-chained while preserving original digests. Integrity logs do not constitute legal authenticity certification.
+                </p>
+                {custodyLedger.length === 0 ? (
+                  <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--text-tertiary)' }}>
+                    No custody events recorded yet. Add an entry, redact a field, or export an archive to append to the ledger.
+                  </p>
+                ) : (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                    {custodyLedger.map((ev) => (
+                      <div
+                        key={ev.custodyEventId}
+                        style={{
+                          padding: '0.6rem 0.85rem',
+                          borderRadius: '0.5rem',
+                          border: '1px solid var(--border-light, #e2e8f0)',
+                          fontSize: '0.78rem',
+                        }}
+                      >
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 600 }}>
+                          <span>#{ev.sequence} &bull; {ev.eventType}</span>
+                          <span style={{ color: 'var(--text-secondary)' }}>{new Date(ev.timestamp).toLocaleString()}</span>
+                        </div>
+                        {ev.rationale && <div style={{ color: 'var(--text-secondary)', marginTop: '0.2rem' }}>{ev.rationale}</div>}
+                        {(ev.metadata?.governance || ev.signature || ev.metadata?.manualFallback) && (
+                          <div style={{ color: 'var(--text-secondary)', marginTop: '0.2rem' }}>
+                            {ev.metadata?.governance?.actorRole ? `By ${ev.actorId} as ${ev.metadata.governance.actorRole.toLowerCase().replace('_', ' ')}` : `By ${ev.actorId}`}
+                            {ev.signature ? ` | Signed with key ${ev.signature.keyId} v${ev.signature.keyVersion}` : ' | Not signed'}
+                            {ev.metadata?.manualFallback ? ` | Copied from paper form ${ev.metadata.manualFallback.paperReference}` : ''}
+                          </div>
+                        )}
+                        <div style={{ fontFamily: 'monospace', fontSize: '0.7rem', color: 'var(--text-tertiary)', marginTop: '0.25rem' }}>
+                          Event Hash: {ev.custodyEventHash?.slice(0, 16)}...
+                          {ev.originalHash ? ` | Original Preserved: ${ev.originalHash.slice(0, 12)}...` : ''}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Consent, review, corrections, deletion and recovery (#2766) */}
+              <CustodyGovernancePanel
+                bundle={activeBundle}
+                ledger={custodyLedger}
+                userId={userId}
+                onChanged={handleGovernanceChange}
+              />
 
               {/* Redressal Filing Guidance */}
               <div
