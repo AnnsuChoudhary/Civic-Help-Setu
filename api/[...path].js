@@ -68,6 +68,7 @@ import sendEmail from "./_lib/handlers/send-email.js";
 import shareByEmail from "./_lib/handlers/share-by-email.js";
 import tenderCorrections from "./_lib/handlers/tender-corrections.js";
 import transitConcessions from "./_lib/handlers/transit-concessions.js";
+import fareRevisionExplainer from "./_lib/handlers/fare-revision-explainer.js";
 import inclusiveEducationLocator from "./_lib/handlers/inclusive-education-locator.js";
 import tradeLicenceNocPlanner from "./_lib/handlers/trade-licence-noc-planner.js";
 import schoolTransferEquivalence from "./_lib/handlers/school-transfer-equivalence.js";
@@ -348,6 +349,7 @@ const baseHandlers = {
   "verifiable-evidence-bundles": verifiableEvidenceBundles,
   "ward-analytics": wardAnalytics,
   "transit-concessions": transitConcessions,
+  "fare-revision-explainer": fareRevisionExplainer,
   "inclusive-education-locator": inclusiveEducationLocator,
   "school-transfer-equivalence": schoolTransferEquivalence,
   "exam-accommodation-planner": examAccommodationPlanner,
@@ -703,6 +705,7 @@ export function createApiDispatcher({
       "document-verification",
       "udid-journey-navigator",
       "inclusive-education-locator",
+      "fare-revision-explainer",
       "trade-licence-noc-planner",
       "school-transfer-equivalence",
       "exam-accommodation-planner",

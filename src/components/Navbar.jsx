@@ -1325,6 +1325,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/fare-revision-explainer',
+                label: t('nav.fareRevisionExplainer', 'Transit Fare Revision Explainer'),
+                icon: MapPin,
+              })}
+
+              {renderNavLink({
                 to: '/school-transfer-guide',
                 label: 'School Transfer & Equivalence',
                 icon: GraduationCap,
@@ -1613,6 +1619,27 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         </>
       )}
 
+      {/* MODALS */}
+      {showOfflineModal && (
+        <OfflineCacheStatusModal
+          isOpen={showOfflineModal}
+          onClose={() => setShowOfflineModal(false)}
+        />
+      )}
+
+      {showSosModal && (
+        <EmergencyHelplineModal
+          isOpen={showSosModal}
+          onClose={() => setShowSosModal(false)}
+        />
+      )}
+
+      {showVoiceNavModal && (
+        <MultilingualVoiceNavigationModal
+          isOpen={showVoiceNavModal}
+          onClose={() => setShowVoiceNavModal(false)}
+        />
+      )}
     </nav>
   );
 };
