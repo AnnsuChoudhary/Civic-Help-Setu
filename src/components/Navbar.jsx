@@ -1175,6 +1175,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/samarth-navigator',
+                activeTarget: '/samarth-navigator',
+                label: t('nav.samarthNavigator', 'Samarth Respite-Care Navigator'),
+                icon: Home
+              })}
+
+              {renderNavLink({
                 to: '/offline-emergency-card',
                 activeTarget: '/offline-emergency-card',
                 label: t('nav.offlineEmergencyCard', 'Offline Emergency Card'),
