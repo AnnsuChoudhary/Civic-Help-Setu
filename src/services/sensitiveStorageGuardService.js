@@ -450,6 +450,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Synthetic civic supply chain resilience game progress (scenario slug, stage, zone allocations, escalation choice, no personal or clinical data)'
   },
+  'chs_rti_prep_engine_v1': {
+    owner: 'Civic/RtiPreparationEngine',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent; supports individual deletion and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated private RTI case milestones, checklist progress, and private observations (zero credentials or sensitive PII)'
+  },
   'chs_legal_aid_guide_v1': {
     owner: 'Civic/LegalServicesAuthorityGuide',
     storageType: 'localStorage',

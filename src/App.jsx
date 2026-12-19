@@ -61,6 +61,7 @@ const DepartmentEscalationGuideWorkspace = lazy(() => import('./pages/Department
 const ComplaintAcknowledgementSlipWorkspace = lazy(() => import('./pages/ComplaintAcknowledgementSlipWorkspace'));
 const GrievanceSlaPlannerWorkspace = lazy(() => import('./pages/GrievanceSlaPlannerWorkspace'));
 const RtiCaseManagerWorkspace = lazy(() => import('./pages/RtiCaseManagerWorkspace'));
+const RtiPreparationEnginePage = lazy(() => import('./pages/RtiPreparationEnginePage'));
 const TenderWatchlistWorkspace = lazy(() => import('./pages/TenderWatchlistWorkspace'));
 const WardWorksExplorerWorkspace = lazy(() => import('./pages/WardWorksExplorerWorkspace'));
 const StructuredFeedbackWorkspace = lazy(() => import('./pages/StructuredFeedbackWorkspace'));
@@ -816,6 +817,9 @@ function AppRoot() {
                             <Route path="/grievance-escalation-planner" element={<GrievanceSlaPlannerWorkspace />} />
                             <Route path="/rti-case-manager" element={<RtiCaseManagerWorkspace />} />
                             <Route path="/rti-deadlines" element={<RtiCaseManagerWorkspace />} />
+                            <Route path="/rti-preparation-engine" element={<RtiPreparationEnginePage />} />
+                            <Route path="/rti-first-appeal" element={<RtiPreparationEnginePage />} />
+                            <Route path="/rti-workflow" element={<RtiPreparationEnginePage />} />
                             <Route path="/tender-watchlist" element={<TenderWatchlistWorkspace />} />
                             <Route path="/procurement-watchlist" element={<TenderWatchlistWorkspace />} />
                             <Route path="/ward-works-explorer" element={<WardWorksExplorerWorkspace />} />
