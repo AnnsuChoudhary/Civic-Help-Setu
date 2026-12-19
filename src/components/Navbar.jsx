@@ -1219,6 +1219,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/heatwave-action-dashboard',
+                label: t('nav.heatwaveActionDashboard', 'Heatwave Action Dashboard'),
+                icon: Sun
+              })}
+
+              {renderNavLink({
                 to: '/learn/heat-equity-detective',
                 activeTarget: '/learn/heat-equity-detective',
                 label: t('nav.heatEquityDetective', 'Heat Equity Detective'),

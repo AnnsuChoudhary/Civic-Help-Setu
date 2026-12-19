@@ -107,6 +107,7 @@ export const ROUTE_PATTERNS = [
   '/surveys',
   '/survey-builder',
   '/civic-surveys',
+  '/heatwave-action-dashboard',
   '/document-verification',
   '/document-verification/issuers',
   '/verify-document',
