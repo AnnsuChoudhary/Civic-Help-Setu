@@ -362,6 +362,22 @@ const Services = () => {
               Public transport concessions
             </Link>
             <Link
+              to="/fare-revision-explainer"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Public transport fare revisions
+            </Link>
+            <Link
               to="/early-intervention-directory"
               style={{
                 padding: '0.55rem 1.25rem',
@@ -378,6 +394,22 @@ const Services = () => {
               Early intervention &amp; disability support
             </Link>
             <Link
+              to="/product-recalls"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Consumer product recalls &amp; alerts
+            </Link>
+            <Link
               to="/inclusive-education-locator"
               style={{
                 padding: '0.55rem 1.25rem',
@@ -392,6 +424,38 @@ const Services = () => {
               }}
             >
               Inclusive Education Locator
+            </Link>
+            <Link
+              to="/unclaimed-property-guide"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Unclaimed Property Notice Guide
+            </Link>
+            <Link
+              to="/school-transfer-guide"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              School Transfer &amp; Equivalence Guide
             </Link>
             <Link
               to="/exam-accommodation-planner"
@@ -426,6 +490,22 @@ const Services = () => {
               Caregiver &amp; high-support benefits
             </Link>
             <Link
+              to="/samarth-navigator"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Samarth residential &amp; respite care
+            </Link>
+            <Link
               to="/women-disability-support"
               style={{
                 padding: '0.55rem 1.25rem',
@@ -440,6 +520,54 @@ const Services = () => {
               }}
             >
               Girls &amp; women with disabilities support
+            </Link>
+            <Link
+              to="/niramaya-guide"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Niramaya Health Insurance Guide
+            </Link>
+            <Link
+              to="/public-works-tracker"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Public Works Milestone Tracker
+            </Link>
+            <Link
+              to="/scholarship-reconciliation"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Scholarship reconciliation &amp; verification
             </Link>
             <DirectoryKeyboardHelp />
             <SelectedServicesCsvExportControl services={filteredServices} />
