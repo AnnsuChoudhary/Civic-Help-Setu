@@ -225,6 +225,8 @@ export const ROUTE_PATTERNS = [
   '/market-measurement-complaint-guide',
   '/library-facility-feedback',
   '/office-signage-reporter',
+  '/environmental-consultation-builder',
+  '/services/environmental-consultation-builder',
   '/unclaimed-property-guide',
   '/services/unclaimed-property-guide',
   '/fare-revision-explainer',
