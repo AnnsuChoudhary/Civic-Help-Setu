@@ -372,6 +372,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/learn/neighbourhood-noise-evidence-lab') {
+        return (
+          normalizedPath === '/learn/neighbourhood-noise-evidence-lab' ||
+          normalizedPath.startsWith('/learn/neighbourhood-noise-evidence-lab/')
+        );
+      }
+
       if (normalizedTarget === '/learn/transit-disruption-game') {
         return (
           normalizedPath === '/learn/transit-disruption-game' ||
@@ -1756,6 +1763,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 activeTarget: '/learn/community-mediation-arena',
                 label: t('nav.communityMediationArena', 'Community Mediation Arena'),
                 icon: HeartHandshake
+              })}
+
+              {renderNavLink({
+                to: '/learn/neighbourhood-noise-evidence-lab',
+                activeTarget: '/learn/neighbourhood-noise-evidence-lab',
+                label: t('nav.neighbourhoodNoiseLab', 'Noise Evidence Lab'),
+                icon: Volume2
               })}
             </div>
 
