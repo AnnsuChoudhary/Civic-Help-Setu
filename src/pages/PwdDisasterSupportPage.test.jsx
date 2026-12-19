@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { createRoot } from 'react-dom/client';
 import { act } from 'react';
 import { MemoryRouter } from 'react-router-dom';
@@ -187,10 +187,16 @@ describe('PwdDisasterSupportPage (#3744)', () => {
     expect(container.textContent).toContain('1 of 6 ready');
 
     const spokenToggle = container.querySelector('#pwd-alert-spoken_readout');
+    const reducedSensoryToggle = container.querySelector('#pwd-alert-reduced_sensory');
     await act(async () => {
       spokenToggle.click();
+      reducedSensoryToggle.click();
     });
-    expect(container.querySelector('.pwd-alert-preview')?.textContent).toContain('Screen-reader / speech synthesis button');
+    const preview = container.querySelector('.pwd-alert-preview');
+    expect(preview?.textContent).toContain('Screen-reader / speech synthesis button');
+    expect(preview?.getAttribute('data-alert-high-contrast')).toBe('true');
+    expect(preview?.getAttribute('data-reduced-sensory')).toBe('true');
+    expect(container.querySelector('.pwd-disaster-page')?.getAttribute('data-reduced-sensory')).toBe('true');
 
     const textarea = container.querySelector('#pwd-private-note');
     const notesForm = container.querySelector('#pwd-checklist-section form');
@@ -225,5 +231,30 @@ describe('PwdDisasterSupportPage (#3744)', () => {
       deleteBtn.click();
     });
     expect(container.textContent).toContain('Deleted all saved PwD disaster preparedness data');
+  });
+
+  it('recovers from async snapshot failure on Retry sync and filters invalid URL params', async () => {
+    const loader = vi
+      .fn()
+      .mockRejectedValueOnce(new Error('Portal timeout'))
+      .mockResolvedValueOnce({});
+
+    await renderPage(
+      { loadProvisionsSnapshot: loader },
+      '/pwd-disaster-support?state=Delhi&category=bogus&q=9876543210'
+    );
+
+    expect(container.querySelector('#pwd-filter-state')?.value).toBe('Delhi');
+    expect(container.querySelector('#pwd-filter-query')?.value).toBe('');
+    expect(container.textContent).toContain('Live portal sync unavailable:');
+
+    const retryBtn = Array.from(container.querySelectorAll('button')).find((b) =>
+      b.textContent.includes('Retry sync')
+    );
+    await act(async () => {
+      retryBtn.click();
+    });
+    expect(loader).toHaveBeenCalledTimes(2);
+    expect(container.textContent).not.toContain('Live portal sync unavailable:');
   });
 });

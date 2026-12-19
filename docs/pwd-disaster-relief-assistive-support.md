@@ -20,7 +20,7 @@ Rather than duplicating parallel workflows, `pwdDisasterSupportService.js` and `
 
 - **Jurisdiction Validation:** Imports `INDIAN_STATES_AND_UTS` (`src/data/jurisdictions.js`) and `matchesJurisdiction()` / `validateJurisdiction()` (`src/services/jurisdictionService.js`).
 - **Lost-Document Disaster Exemptions:** Integrates `evaluateLostDocumentPrerequisites()` and `SUPPORTED_DOCUMENTS_CATALOG` (`src/services/lostDocumentRecoveryNavigatorService.js`) using `LOSS_REASON.FLOOD_NATURAL_CALAMITY`, plus links to `/udid-journey-navigator`.
-- **ADIP Assistive-Device Rules & Cycle Checks:** Integrates `ADIP_PROCESS_RECORDS`, `ROUTES`, and `evaluateSchemePeriod()` (`src/services/issue2486AdipProcessService.js`) to transparently flag the 15th Finance Commission period ending `2026-03-31` and paused/unavailable sub-routes.
+- **ADIP Assistive-Device Rules & Cycle Checks:** Integrates `ADIP_PROCESS_RECORDS`, `ROUTES`, and `evaluateSchemePeriod()` (`src/services/issue2486AdipProcessService.js`) plus `MOTORISED_RULE` (`src/services/issue2555MobilityDevicesService.js`) to transparently flag the 15th Finance Commission period ending `2026-03-31` and paused/unavailable sub-routes.
 - **Official Helplines & Relief Camps:** Imports `getOfflineBoardEssentials()` (`src/services/disasterReliefBoardService.js`) and links directly to `/disaster-relief-board`, `/relief-readiness`, `/accessible-routes`, and `/offline-emergency-card`.
 - **Accessibility & Multilingual Contexts:** Connects directly to `AccessibilityContext` (high contrast, scalable text, speech synthesis) and `LanguageContext` (plain-language mode, `hi`/`bn`/`ta` fallback with `UntranslatedBadge` and `FALLBACK_NOTE`).
 
@@ -76,7 +76,7 @@ Materializes all 36 States and Union Territories in `INDIAN_STATES_AND_UTS`. Eac
   - Registered in `STORAGE_INVENTORY_ALLOWLIST` (`src/services/sensitiveStorageGuardService.js`) with `consentRequired: true`.
   - Checklist ticks and alert preferences stay strictly in memory until the user opts in or clicks **Save locally**.
   - Provides **Export JSON** (`exportPwdPreparednessJson`, redacting unsafe text) and **Delete all local data** (`deletePwdPreparednessData`) as well as instant purge on consent withdrawal (`setPwdStorageConsent(false)`).
-- **Share URL & Analytics Isolation:** `buildSafeShareUrl()` and `buildSafeAnalyticsEvent()` allowlist only coarse filter keys (`category`, `state`, `status`, `need`, non-PII `q`, `locale`), omitting private checklists, alert preferences, notes, home locations, and medical information.
+- **Share URL & Analytics Isolation:** `parseSafeFilterParams()`, `buildSafeShareUrl()`, and `buildSafeAnalyticsEvent()` allowlist only validated coarse filter keys (`category`, `state`, `status`, `need`, non-PII `q`, `locale`), omitting private checklists, alert preferences, notes, home locations, and medical information.
 
 ---
 

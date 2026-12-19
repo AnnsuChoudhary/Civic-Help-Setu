@@ -16,6 +16,7 @@ import {
   getLocalizedRuleContent,
   hasSensitiveOrMedicalData,
   isSourceStale,
+  parseSafeFilterParams,
   validateRuleProvenance,
 } from './pwdDisasterSupportService';
 
@@ -106,6 +107,7 @@ describe('pwdDisasterSupportService (#3744)', () => {
     expect(unverifiedKerala.integratedLostDocGuidance?.udidRecovery).toContain('swavlambancard.gov.in');
     expect(unverifiedKerala.integratedLostDocGuidance?.documentCheck?.requiresPoliceReport).toBe(false);
     expect(unverifiedKerala.integratedAdipStatus?.schemePeriod?.state).toBe('ended');
+    expect(unverifiedKerala.integratedAdipStatus?.motorisedRule?.subsidyRs).toBe(50000);
     expect(unverifiedKerala.warnings.some((w) => w.includes('UNVERIFIED'))).toBe(true);
     expect(unverifiedKerala.warnings.some((w) => w.includes('2026-03-31'))).toBe(true);
 
@@ -152,13 +154,20 @@ describe('pwdDisasterSupportService (#3744)', () => {
   it('blocks PII, home addresses, GPS coordinates, and medical details in search, share links, and analytics', () => {
     expect(hasSensitiveOrMedicalData('9876543210')).toBe(true);
     expect(hasSensitiveOrMedicalData('House No 42, Pin Code 226001')).toBe(true);
+    expect(hasSensitiveOrMedicalData('42 Main Street')).toBe(true);
     expect(hasSensitiveOrMedicalData('28.6139, 77.2090')).toBe(true);
     expect(hasSensitiveOrMedicalData('Diagnosis: epilepsy, insulin dosage')).toBe(true);
     expect(hasSensitiveOrMedicalData('wheelchair ramp ADIP')).toBe(false);
+    expect(hasSensitiveOrMedicalData('street access')).toBe(false);
+    expect(hasSensitiveOrMedicalData('bus lane')).toBe(false);
 
     const blockedSearch = filterPwdDisasterRules({ query: 'House No 12 Sector 4 226001' });
     expect(blockedSearch.items).toEqual([]);
     expect(blockedSearch.validationError).toContain('blocked for privacy');
+
+    const blockedContacts = filterOfficialContacts({ query: 'House No 12 Sector 4 226001' });
+    expect(blockedContacts.items).toEqual([]);
+    expect(blockedContacts.validationError).toContain('blocked for privacy');
 
     const share = buildSafeShareUrl('/pwd-disaster-support', {
       category: 'assistive_device_replacement',
@@ -172,6 +181,29 @@ describe('pwdDisasterSupportService (#3744)', () => {
     expect(share.omitted).toEqual(
       expect.arrayContaining(['q', 'privateNote', 'completedChecklist', 'alertPreferences'])
     );
+
+    const invalidShare = buildSafeShareUrl('/pwd-disaster-support', {
+      category: 'bad_cat',
+      state: 'House No 12 226001',
+      status: 'invented',
+      need: 'medical_diagnosis',
+    });
+    expect(invalidShare.path).toBe('/pwd-disaster-support');
+    expect(invalidShare.omitted).toEqual(
+      expect.arrayContaining(['category', 'state', 'status', 'need'])
+    );
+
+    const parsedParams = parseSafeFilterParams(
+      new URLSearchParams('category=invalid&state=Delhi&status=expired&need=unknown&q=9876543210')
+    );
+    expect(parsedParams).toEqual({
+      category: 'all',
+      state: 'Delhi',
+      status: 'expired',
+      need: 'all',
+      q: '',
+      queryBlockedForPrivacy: true,
+    });
 
     const analytics = buildSafeAnalyticsEvent('pwd_filter', {
       category: 'evacuation_support',

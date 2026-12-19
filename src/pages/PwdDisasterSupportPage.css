@@ -171,6 +171,15 @@
 .pwd-btn[aria-pressed="true"] {
   background: var(--accent-main);
   border-color: var(--accent-main);
+  color: #09090b;
+  font-weight: 700;
+}
+
+[data-theme="light"] .pwd-tab[aria-selected="true"],
+[data-theme="light"] .pwd-btn[aria-pressed="true"],
+[data-theme="light"] .pwd-btn--primary {
+  background: #0369a1;
+  border-color: #0369a1;
   color: #ffffff;
 }
 
@@ -202,7 +211,8 @@
 .pwd-btn--primary {
   background: var(--accent-main);
   border-color: var(--accent-main);
-  color: #ffffff;
+  color: #09090b;
+  font-weight: 700;
 }
 
 .pwd-btn--danger {
@@ -261,24 +271,39 @@
 }
 
 .pwd-badge--active {
-  background: rgba(22, 163, 74, 0.14);
-  border-color: #16a34a;
-  color: #15803d;
+  background: rgba(22, 163, 74, 0.16);
+  border-color: #22c55e;
+  color: #4ade80;
 }
 
 .pwd-badge--paused,
 .pwd-badge--unverified,
 .pwd-badge--needs_reverification {
-  background: rgba(217, 119, 6, 0.14);
-  border-color: #d97706;
-  color: #b45309;
+  background: rgba(217, 119, 6, 0.18);
+  border-color: #f59e0b;
+  color: #fbbf24;
 }
 
 .pwd-badge--expired,
 .pwd-badge--unavailable {
-  background: rgba(220, 38, 38, 0.12);
-  border-color: #dc2626;
-  color: #b91c1c;
+  background: rgba(220, 38, 38, 0.16);
+  border-color: #ef4444;
+  color: #fca5a5;
+}
+
+[data-theme="light"] .pwd-badge--active {
+  color: #166534;
+}
+
+[data-theme="light"] .pwd-badge--paused,
+[data-theme="light"] .pwd-badge--unverified,
+[data-theme="light"] .pwd-badge--needs_reverification {
+  color: #92400e;
+}
+
+[data-theme="light"] .pwd-badge--expired,
+[data-theme="light"] .pwd-badge--unavailable {
+  color: #991b1b;
 }
 
 .pwd-meta {
@@ -357,12 +382,18 @@
 .pwd-alert {
   border-radius: 0.65rem;
   padding: 0.75rem 0.9rem;
-  border: 1px solid #dc2626;
-  background: rgba(220, 38, 38, 0.08);
-  color: #b91c1c;
+  border: 1px solid #ef4444;
+  background: rgba(220, 38, 38, 0.12);
+  color: #fecaca;
   font-size: 0.9rem;
   font-weight: 600;
   margin-top: 0.75rem;
+}
+
+[data-theme="light"] .pwd-alert {
+  color: #991b1b;
+  background: rgba(220, 38, 38, 0.08);
+  border-color: #dc2626;
 }
 
 .pwd-result-box {
@@ -384,6 +415,26 @@
   line-height: 1.5;
 }
 
+.pwd-alert-preview--high-contrast {
+  border: 3px solid #facc15;
+  background: #09090b;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.pwd-alert-preview--reduced-sensory {
+  transition: none !important;
+  animation: none !important;
+  box-shadow: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pwd-disaster-page * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
 .pwd-step-list {
   margin: 0.75rem 0;
   padding-left: 1.25rem;
@@ -399,7 +450,7 @@
   margin-top: 0.75rem;
 }
 
-/* High contrast mode compliance */
+/* High contrast mode compliance (safe across both dark and light base themes) */
 html[data-high-contrast="true"] .pwd-section,
 html[data-high-contrast="true"] .pwd-card,
 html[data-high-contrast="true"] .pwd-a11y-bar,
@@ -407,7 +458,15 @@ html[data-high-contrast="true"] .pwd-banner,
 html[data-high-contrast="true"] .pwd-checklist-item,
 html[data-high-contrast="true"] .pwd-result-box,
 html[data-high-contrast="true"] .pwd-alert-preview,
-html[data-high-contrast="true"] .pwd-badge {
+html[data-high-contrast="true"] .pwd-badge,
+html[data-high-contrast="true"] .pwd-skip-link,
+html[data-high-contrast="true"] .pwd-tab,
+html[data-high-contrast="true"] .pwd-btn,
+html[data-high-contrast="true"] .pwd-input,
+html[data-high-contrast="true"] .pwd-select,
+html[data-high-contrast="true"] .pwd-textarea,
+html[data-high-contrast="true"] .pwd-table th,
+html[data-high-contrast="true"] .pwd-table td {
   border: 2px solid #ffffff !important;
   background: #000000 !important;
   color: #ffffff !important;

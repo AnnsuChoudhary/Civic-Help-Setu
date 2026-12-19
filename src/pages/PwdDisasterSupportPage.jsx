@@ -1,4 +1,4 @@
-import { useContext, useMemo, useRef, useState } from 'react';
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   AlertTriangle,
@@ -44,6 +44,7 @@ import {
   getEffectiveRuleState,
   getLocalizedRuleContent,
   hasSensitiveOrMedicalData,
+  parseSafeFilterParams,
 } from '../services/pwdDisasterSupportService';
 import {
   DEFAULT_ALERT_PREFERENCES,
@@ -84,9 +85,11 @@ export default function PwdDisasterSupportPage({
   loadingOverride = false,
   offlineOverride,
   serviceUnavailableOverride = false,
+  loadProvisionsSnapshot,
   referenceDate,
 } = {}) {
   const [searchParams, setSearchParams] = useSearchParams();
+  const initialUrlFilters = useMemo(() => parseSafeFilterParams(searchParams), [searchParams]);
   const langCtx = useContext(LanguageContext);
   const language = langCtx?.language || 'en';
   const contextPlainLang = langCtx?.isPlainLanguage || false;
@@ -95,32 +98,35 @@ export default function PwdDisasterSupportPage({
 
   const a11y = useAccessibility();
   const network = useNetwork();
+  const [browserOffline, setBrowserOffline] = useState(
+    () => typeof navigator !== 'undefined' && navigator.onLine === false
+  );
   const isOffline =
     typeof offlineOverride === 'boolean'
       ? offlineOverride
       : network
         ? network.isOnline === false
-        : false;
+        : browserOffline;
 
   const [defaultToday] = useState(() => new Date().toISOString().slice(0, 10));
   const effectiveRefDate = referenceDate || defaultToday;
 
-  const [isLoading, setIsLoading] = useState(Boolean(loadingOverride));
+  const [rulesData, setRulesData] = useState(() => PWD_DISASTER_RULES);
+  const [stateProvisionsData, setStateProvisionsData] = useState(() => PWD_STATE_PROVISIONS);
+  const [contactsData, setContactsData] = useState(() => PWD_OFFICIAL_CONTACTS);
+  const [isLoading, setIsLoading] = useState(Boolean(loadingOverride || loadProvisionsSnapshot));
   const [serviceUnavailable, setServiceUnavailable] = useState(Boolean(serviceUnavailableOverride));
   const [plainLanguageLocal, setPlainLanguageLocal] = useState(false);
   const plainLanguageMode = contextPlainLang || plainLanguageLocal;
   const [lowBandwidthMode, setLowBandwidthMode] = useState(false);
 
   // Filters synced to safe URL query parameters (never private notes, medical details, or locations)
-  const [categoryFilter, setCategoryFilter] = useState(() => searchParams.get('category') || 'all');
-  const [stateFilter, setStateFilter] = useState(() => searchParams.get('state') || 'all');
-  const [statusFilter, setStatusFilter] = useState(() => searchParams.get('status') || 'all');
-  const [needFilter, setNeedFilter] = useState(() => searchParams.get('need') || 'all');
+  const [categoryFilter, setCategoryFilter] = useState(() => initialUrlFilters.category);
+  const [stateFilter, setStateFilter] = useState(() => initialUrlFilters.state);
+  const [statusFilter, setStatusFilter] = useState(() => initialUrlFilters.status);
+  const [needFilter, setNeedFilter] = useState(() => initialUrlFilters.need);
   const [hideStale, setHideStale] = useState(false);
-  const [queryFilter, setQueryFilter] = useState(() => {
-    const raw = searchParams.get('q') || '';
-    return hasSensitiveOrMedicalData(raw) ? '' : raw;
-  });
+  const [queryFilter, setQueryFilter] = useState(() => initialUrlFilters.q);
 
   // Assistance Guide form state
   const [guideState, setGuideState] = useState('All India');
@@ -146,15 +152,98 @@ export default function PwdDisasterSupportPage({
   const [storageStatus, setStorageStatus] = useState('');
   const [shareFeedback, setShareFeedback] = useState('');
   const [alertCopied, setAlertCopied] = useState(false);
-  const [liveAnnouncement, setLiveAnnouncement] = useState('');
+  const [liveAnnouncement, setLiveAnnouncement] = useState(() =>
+    initialUrlFilters.queryBlockedForPrivacy
+      ? 'Text resembling personal details was removed from the search parameter.'
+      : ''
+  );
   const [exportPreview, setExportPreview] = useState('');
 
   const tabRefs = useRef([]);
 
+  const applySnapshot = useCallback((snapshot) => {
+    if (!snapshot || typeof snapshot !== 'object') {
+      throw new Error('Empty snapshot');
+    }
+    if (Array.isArray(snapshot.rules) && snapshot.rules.length > 0) {
+      setRulesData(snapshot.rules);
+    }
+    if (Array.isArray(snapshot.provisions) && snapshot.provisions.length > 0) {
+      setStateProvisionsData(snapshot.provisions);
+    }
+    if (Array.isArray(snapshot.contacts) && snapshot.contacts.length > 0) {
+      setContactsData(snapshot.contacts);
+    }
+    setServiceUnavailable(false);
+    setLiveAnnouncement('Disaster relief and assistive-device records loaded.');
+  }, []);
+
+  const syncProvisions = useCallback(async () => {
+    if (!loadProvisionsSnapshot) {
+      setRulesData(PWD_DISASTER_RULES);
+      setStateProvisionsData(PWD_STATE_PROVISIONS);
+      setContactsData(PWD_OFFICIAL_CONTACTS);
+      setIsLoading(false);
+      setServiceUnavailable(false);
+      setLiveAnnouncement('Showing verified offline and local records.');
+      return;
+    }
+    setIsLoading(true);
+    setServiceUnavailable(false);
+    try {
+      const snapshot = await loadProvisionsSnapshot();
+      applySnapshot(snapshot);
+    } catch {
+      setRulesData(PWD_DISASTER_RULES);
+      setStateProvisionsData(PWD_STATE_PROVISIONS);
+      setContactsData(PWD_OFFICIAL_CONTACTS);
+      setServiceUnavailable(true);
+      setLiveAnnouncement('Live portal sync unavailable. Bundled verified and unverified records shown.');
+    } finally {
+      setIsLoading(false);
+    }
+  }, [loadProvisionsSnapshot, applySnapshot]);
+
+  useEffect(() => {
+    if (!loadProvisionsSnapshot) return undefined;
+    let active = true;
+    Promise.resolve()
+      .then(() => loadProvisionsSnapshot())
+      .then((snapshot) => {
+        if (!active) return;
+        applySnapshot(snapshot);
+        setIsLoading(false);
+      })
+      .catch(() => {
+        if (!active) return;
+        setRulesData(PWD_DISASTER_RULES);
+        setStateProvisionsData(PWD_STATE_PROVISIONS);
+        setContactsData(PWD_OFFICIAL_CONTACTS);
+        setServiceUnavailable(true);
+        setLiveAnnouncement('Live portal sync unavailable. Bundled verified and unverified records shown.');
+        setIsLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [loadProvisionsSnapshot, applySnapshot]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const onOnline = () => setBrowserOffline(false);
+    const onOffline = () => setBrowserOffline(true);
+    window.addEventListener('online', onOnline);
+    window.addEventListener('offline', onOffline);
+    return () => {
+      window.removeEventListener('online', onOnline);
+      window.removeEventListener('offline', onOffline);
+    };
+  }, []);
+
   const rulesFiltered = useMemo(
     () =>
       filterPwdDisasterRules({
-        rules: PWD_DISASTER_RULES,
+        rules: rulesData,
         category: categoryFilter,
         status: statusFilter,
         state: stateFilter,
@@ -163,30 +252,30 @@ export default function PwdDisasterSupportPage({
         hideStale,
         referenceDate: effectiveRefDate,
       }),
-    [categoryFilter, statusFilter, stateFilter, needFilter, queryFilter, hideStale, effectiveRefDate]
+    [rulesData, categoryFilter, statusFilter, stateFilter, needFilter, queryFilter, hideStale, effectiveRefDate]
   );
 
   const statesFiltered = useMemo(
     () =>
       filterStateProvisions({
-        provisions: PWD_STATE_PROVISIONS,
+        provisions: stateProvisionsData,
         state: stateFilter,
         status: statusFilter,
         query: queryFilter,
         referenceDate: effectiveRefDate,
       }),
-    [stateFilter, statusFilter, queryFilter, effectiveRefDate]
+    [stateProvisionsData, stateFilter, statusFilter, queryFilter, effectiveRefDate]
   );
 
   const contactsFiltered = useMemo(
     () =>
       filterOfficialContacts({
-        contacts: PWD_OFFICIAL_CONTACTS,
+        contacts: contactsData,
         state: stateFilter,
         query: queryFilter,
         referenceDate: effectiveRefDate,
       }),
-    [stateFilter, queryFilter, effectiveRefDate]
+    [contactsData, stateFilter, queryFilter, effectiveRefDate]
   );
 
   const checklistCompletedCount = useMemo(
@@ -216,9 +305,7 @@ export default function PwdDisasterSupportPage({
   };
 
   const handleRetrySync = () => {
-    setIsLoading(false);
-    setServiceUnavailable(false);
-    setLiveAnnouncement('Showing verified offline and local records.');
+    syncProvisions();
   };
 
   const handleGuideSubmit = (event) => {
@@ -448,8 +535,14 @@ export default function PwdDisasterSupportPage({
     }
   };
 
+  const isHighContrastAlertPreferred = alertPreferences.channels.includes('visual_high_contrast');
+  const isReducedSensoryPreferred = alertPreferences.channels.includes('reduced_sensory');
+
   return (
-    <div className="section pwd-disaster-page">
+    <div
+      className="section pwd-disaster-page"
+      data-reduced-sensory={isReducedSensoryPreferred ? 'true' : undefined}
+    >
       <div className="container">
         <nav className="pwd-skip-links" aria-label="Section skip links">
           <a className="pwd-skip-link" href="#pwd-guide-form">
@@ -1082,49 +1175,65 @@ export default function PwdDisasterSupportPage({
             Only verified public institutional helplines are listed. Confirm office working hours on the official portal when calling state or agency desks.
           </p>
 
-          <div className="pwd-cards">
-            {contactsFiltered.items.map((contact) => (
-              <article key={contact.id} className="pwd-card">
-                <div className="pwd-card-header">
-                  <h3 className="pwd-card-title">{contact.label}</h3>
-                  <span className={`pwd-badge pwd-badge--${contact.effectiveState.effectiveLabel}`}>
-                    {STATUS_LABELS[contact.effectiveState.effectiveLabel]}
-                  </span>
-                </div>
-                <p style={{ margin: 0 }}>{contact.scope}</p>
-                <div className="pwd-meta">
-                  <span>
-                    <strong>Authority:</strong> {contact.issuingAuthority}
-                  </span>
-                  <span>
-                    <strong>Hours:</strong> {contact.hours}
-                  </span>
-                  <span>
-                    <strong>Last verified:</strong> {contact.lastVerifiedAt}
-                  </span>
-                </div>
-                <div className="pwd-actions">
-                  {safeTelHref(contact.number) && (
-                    <a className="pwd-btn pwd-btn--primary" href={safeTelHref(contact.number)}>
-                      <Phone size={15} aria-hidden="true" />
-                      <span>Call {contact.displayNumber || contact.number}</span>
-                    </a>
-                  )}
-                  {safeHttpUrl(contact.officialSourceUrl) && (
-                    <a
-                      className="pwd-link"
-                      href={safeHttpUrl(contact.officialSourceUrl)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <span>Verify on source</span>
-                      <ExternalLink size={14} aria-hidden="true" />
-                    </a>
-                  )}
-                </div>
-              </article>
+          {contactsFiltered.validationError && (
+            <div className="pwd-alert" role="alert">
+              {contactsFiltered.validationError}
+            </div>
+          )}
+
+          {!contactsFiltered.validationError &&
+            (contactsFiltered.items.length === 0 ? (
+              <div className="pwd-result-box" role="status">
+                <p>No official relief contacts match your current filters.</p>
+                <button type="button" className="pwd-btn" onClick={handleResetFilters}>
+                  Reset all filters
+                </button>
+              </div>
+            ) : (
+              <div className="pwd-cards">
+                {contactsFiltered.items.map((contact) => (
+                  <article key={contact.id} className="pwd-card">
+                    <div className="pwd-card-header">
+                      <h3 className="pwd-card-title">{contact.label}</h3>
+                      <span className={`pwd-badge pwd-badge--${contact.effectiveState.effectiveLabel}`}>
+                        {STATUS_LABELS[contact.effectiveState.effectiveLabel]}
+                      </span>
+                    </div>
+                    <p style={{ margin: 0 }}>{contact.scope}</p>
+                    <div className="pwd-meta">
+                      <span>
+                        <strong>Authority:</strong> {contact.issuingAuthority}
+                      </span>
+                      <span>
+                        <strong>Hours:</strong> {contact.hours}
+                      </span>
+                      <span>
+                        <strong>Last verified:</strong> {contact.lastVerifiedAt}
+                      </span>
+                    </div>
+                    <div className="pwd-actions">
+                      {safeTelHref(contact.number) && (
+                        <a className="pwd-btn pwd-btn--primary" href={safeTelHref(contact.number)}>
+                          <Phone size={15} aria-hidden="true" />
+                          <span>Call {contact.displayNumber || contact.number}</span>
+                        </a>
+                      )}
+                      {safeHttpUrl(contact.officialSourceUrl) && (
+                        <a
+                          className="pwd-link"
+                          href={safeHttpUrl(contact.officialSourceUrl)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <span>Verify on source</span>
+                          <ExternalLink size={14} aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </div>
             ))}
-          </div>
         </section>
 
         {/* Section 5: Optional Personal Preparedness Checklist, Alert Preferences & Local-Only Notes */}
@@ -1205,7 +1314,19 @@ export default function PwdDisasterSupportPage({
               ))}
             </div>
 
-            <div className="pwd-alert-preview" role="region" aria-label="Accessible emergency alert preview">
+            <div
+              className={[
+                'pwd-alert-preview',
+                isHighContrastAlertPreferred ? 'pwd-alert-preview--high-contrast' : '',
+                isReducedSensoryPreferred ? 'pwd-alert-preview--reduced-sensory' : '',
+              ]
+                .filter(Boolean)
+                .join(' ')}
+              data-alert-high-contrast={isHighContrastAlertPreferred ? 'true' : 'false'}
+              data-reduced-sensory={isReducedSensoryPreferred ? 'true' : 'false'}
+              role="region"
+              aria-label="Accessible emergency alert preview"
+            >
               {alertSummaryText}
             </div>
             <div className="pwd-actions">

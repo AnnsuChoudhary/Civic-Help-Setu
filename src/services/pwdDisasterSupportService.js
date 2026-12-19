@@ -30,6 +30,7 @@ import {
   ROUTES as ADIP_ROUTES,
   evaluateSchemePeriod,
 } from './issue2486AdipProcessService.js';
+import { MOTORISED_RULE } from './issue2555MobilityDevicesService.js';
 import { matchesJurisdiction, validateJurisdiction } from './jurisdictionService.js';
 import {
   LOSS_REASON,
@@ -37,7 +38,7 @@ import {
   evaluateLostDocumentPrerequisites,
 } from './lostDocumentRecoveryNavigatorService.js';
 import { safeHttpUrl, safeTelHref, sanitizePlainText } from '../utils/safeContent.js';
-import { isSensitiveShareText, normalizeSearchQuery } from '../utils/searchParams.js';
+import { isSensitiveShareText, normalizeSearchQuery, pickAllowed } from '../utils/searchParams.js';
 
 export {
   ACCESSIBLE_ALERT_CHANNELS,
@@ -63,7 +64,9 @@ const SENSITIVE_OR_MEDICAL_PATTERNS = [
   /\b[A-Z]{2}\d{14,18}\b/i, // UDID-like number
   /\b(?:udid|aadhaar|aadhar|ifsc|account|bank|passbook|ration|epic)\s*[:#=-]?\s*[A-Z0-9-]{4,}/i,
   /\b\d{1,3}\.\d{4,}\s*,\s*-?\d{1,3}\.\d{4,}\b/, // GPS lat,lng coordinates
-  /\b(?:house\s*no\.?|flat\s*no\.?|door\s*no\.?|street|lane|sector\s*\d+|pin\s*code|pincode)\b\s*[:#=-]?\s*[A-Za-z0-9-]{1,}/i,
+  /\b(?:house\s*no\.?|flat\s*no\.?|door\s*no\.?|plot\s*no\.?|sector\s*\d+|pin\s*code|pincode)\b\s*[:#=-]?\s*[A-Za-z0-9-]{1,}/i,
+  /\b\d{1,5}(?:st|nd|rd|th)?\s+(?:[A-Za-z]+\s+){0,2}(?:street|lane|cross|road|block)\b/i,
+  /\b(?:street|lane|road)\s*(?:no\.?|number|#|:|=)\s*[A-Za-z0-9-]{1,}/i,
   /\b[1-9]\d{5}\b/, // 6-digit Indian PIN code
   /\b(?:diagnosis|diagnosed|prescription|prescribed|medication|dosage|insulin|epilepsy|schizophrenia|hiv|blood\s*group|icd-?\d+)\b/i,
 ];
@@ -331,8 +334,18 @@ export function filterOfficialContacts({
   query = '',
   referenceDate = new Date(),
 } = {}) {
-  const q = normalizeSearchQuery(query).trim().toLowerCase();
   const boardEssentials = getOfflineBoardEssentials();
+  const rawQuery = typeof query === 'string' ? query : '';
+  if (hasSensitiveOrMedicalData(rawQuery)) {
+    return {
+      items: [],
+      nationalEmergencyBaseline: boardEssentials.helplines,
+      validationError:
+        'Search blocked for privacy: remove Aadhaar, phone numbers, emails, home addresses, PIN codes, or medical details.',
+    };
+  }
+
+  const q = normalizeSearchQuery(rawQuery).trim().toLowerCase();
 
   const items = (Array.isArray(contacts) ? contacts : [])
     .filter((contact) => {
@@ -353,6 +366,7 @@ export function filterOfficialContacts({
   return {
     items,
     nationalEmergencyBaseline: boardEssentials.helplines,
+    validationError: '',
   };
 }
 
@@ -449,6 +463,7 @@ export function evaluatePwdAssistanceGuide({
     const period = adipRecord ? evaluateSchemePeriod(adipRecord, referenceDate) : null;
     integratedAdipStatus = {
       schemePeriod: period,
+      motorisedRule: MOTORISED_RULE,
       routes: ADIP_ROUTES.map((r) => ({
         id: r.id,
         label: r.label,
@@ -456,11 +471,15 @@ export function evaluatePwdAssistanceGuide({
       })),
     };
 
+    const motorisedDetail =
+      supportNeed === 'mobility_wheelchair'
+        ? ` For motorised tricycles/wheelchairs, the 2024 ADIP text lists up to Rs ${MOTORISED_RULE.subsidyRs.toLocaleString('en-IN')} subsidy once in ${MOTORISED_RULE.repeatYears} years (80%+ disability, age ${MOTORISED_RULE.minAgeYears}+, or ${MOTORISED_RULE.studentMinDisabilityPercent}% for Class IX–XII students).`
+        : '';
+
     steps.push({
       pillar: 'assistive_device_replacement',
       title: 'Seek assistive-device repair or replacement via DDRC / CRC / ALIMCO',
-      detail:
-        'Call ALIMCO helpline 1800 180 5129 or approach your District Disability Rehabilitation Centre (DDRC). Note: ADIP 2024 scheme text covered the 15th FC cycle ending 31 March 2026; confirm active 2026–27 replacement rules with the agency.',
+      detail: `Call ALIMCO helpline 1800 180 5129 or approach your District Disability Rehabilitation Centre (DDRC). Note: ADIP 2024 scheme text covered the 15th FC cycle ending 31 March 2026; confirm active 2026–27 replacement rules with the agency.${motorisedDetail}`,
       linkedRoute: null,
       linkedLabel: '',
     });
@@ -533,23 +552,59 @@ export function formatAlertSummaryText({
   return lines.join('\n');
 }
 
+const ALLOWED_CATEGORIES = Object.freeze(PWD_DISASTER_CATEGORIES.map((c) => c.id));
+const ALLOWED_NEEDS = Object.freeze(PWD_SUPPORT_NEEDS.map((n) => n.id));
+
+/**
+ * Parses and allowlist-validates shareable URL query parameters so unrecognized or
+ * sensitive/medical text is never accepted into filter state.
+ */
+export function parseSafeFilterParams(params) {
+  if (!params || typeof params.get !== 'function') {
+    return {
+      category: 'all',
+      state: 'all',
+      status: 'all',
+      need: 'all',
+      q: '',
+      queryBlockedForPrivacy: false,
+    };
+  }
+  const rawQ = params.get('q') || '';
+  const blocked = hasSensitiveOrMedicalData(rawQ);
+  return {
+    category: pickAllowed(params.get('category'), ALLOWED_CATEGORIES, 'all'),
+    state: pickAllowed(params.get('state'), INDIAN_STATES_AND_UTS, 'all'),
+    status: pickAllowed(params.get('status'), PWD_DISASTER_STATUSES, 'all'),
+    need: pickAllowed(params.get('need'), ALLOWED_NEEDS, 'all'),
+    q: blocked ? '' : normalizeSearchQuery(rawQ).trim(),
+    queryBlockedForPrivacy: blocked,
+  };
+}
+
 export function buildSafeShareUrl(basePath = '/pwd-disaster-support', filters = {}) {
   const allowedKeys = ['category', 'state', 'status', 'need', 'q'];
   const params = new URLSearchParams();
   const omitted = [];
 
-  if (filters?.category && filters.category !== 'all') {
-    params.set('category', String(filters.category));
+  const allowlistChecks = [
+    ['category', ALLOWED_CATEGORIES],
+    ['state', INDIAN_STATES_AND_UTS],
+    ['status', PWD_DISASTER_STATUSES],
+    ['need', ALLOWED_NEEDS],
+  ];
+
+  for (const [key, allowedList] of allowlistChecks) {
+    const rawVal = filters?.[key];
+    if (!rawVal || rawVal === 'all') continue;
+    const valid = pickAllowed(String(rawVal), allowedList, null);
+    if (valid) {
+      params.set(key, valid);
+    } else {
+      omitted.push(key);
+    }
   }
-  if (filters?.state && filters.state !== 'all') {
-    params.set('state', String(filters.state));
-  }
-  if (filters?.status && filters.status !== 'all') {
-    params.set('status', String(filters.status));
-  }
-  if (filters?.need && filters.need !== 'all') {
-    params.set('need', String(filters.need));
-  }
+
   if (filters?.q) {
     const q = normalizeSearchQuery(filters.q).trim();
     if (hasSensitiveOrMedicalData(q)) {
