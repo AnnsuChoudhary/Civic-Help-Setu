@@ -68,7 +68,11 @@ import sendEmail from "./_lib/handlers/send-email.js";
 import shareByEmail from "./_lib/handlers/share-by-email.js";
 import tenderCorrections from "./_lib/handlers/tender-corrections.js";
 import transitConcessions from "./_lib/handlers/transit-concessions.js";
+import fareRevisionExplainer from "./_lib/handlers/fare-revision-explainer.js";
 import inclusiveEducationLocator from "./_lib/handlers/inclusive-education-locator.js";
+import unclaimedPropertyGuide from "./_lib/handlers/unclaimed-property-guide.js";
+import tradeLicenceNocPlanner from "./_lib/handlers/trade-licence-noc-planner.js";
+import schoolTransferEquivalence from "./_lib/handlers/school-transfer-equivalence.js";
 import examAccommodationPlanner from "./_lib/handlers/exam-accommodation-planner.js";
 import transportLostAndFound from "./_lib/handlers/transport-lost-and-found.js";
 import busStopAccessibilityAudit from "./_lib/handlers/bus-stop-accessibility-audit.js";
@@ -337,6 +341,7 @@ const baseHandlers = {
   "tree-health-reports": treeHealthReports,
   "utility-outage-assistance": utilityOutageAssistance,
   "udid-journey-navigator": udidJourneyNavigator,
+  "trade-licence-noc-planner": tradeLicenceNocPlanner,
   "portal-change-monitor": portalChangeMonitor,
   "notice-order-explainer": noticeOrderExplainer,
   "tender-corrections": tenderCorrections,
@@ -345,7 +350,10 @@ const baseHandlers = {
   "verifiable-evidence-bundles": verifiableEvidenceBundles,
   "ward-analytics": wardAnalytics,
   "transit-concessions": transitConcessions,
+  "fare-revision-explainer": fareRevisionExplainer,
   "inclusive-education-locator": inclusiveEducationLocator,
+  "unclaimed-property-guide": unclaimedPropertyGuide,
+  "school-transfer-equivalence": schoolTransferEquivalence,
   "exam-accommodation-planner": examAccommodationPlanner,
   "transport-lost-and-found": transportLostAndFound,
   "bus-stop-accessibility-audit": busStopAccessibilityAudit,
@@ -699,6 +707,10 @@ export function createApiDispatcher({
       "document-verification",
       "udid-journey-navigator",
       "inclusive-education-locator",
+      "unclaimed-property-guide",
+      "fare-revision-explainer",
+      "trade-licence-noc-planner",
+      "school-transfer-equivalence",
       "exam-accommodation-planner",
       "scholarship-delay-tracker",
       "civic-agent-policy",

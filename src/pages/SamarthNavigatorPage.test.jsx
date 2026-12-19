@@ -1,0 +1,187 @@
+// @vitest-environment jsdom
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { act } from 'react';
+import { createRoot } from 'react-dom/client';
+import { MemoryRouter } from 'react-router-dom';
+import { LanguageProvider } from '../context/LanguageContext';
+import SamarthNavigatorPage from './SamarthNavigatorPage';
+
+globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+
+const FRESH_NOW = new Date('2026-12-19T12:00:00Z');
+
+let host;
+let root;
+
+function mountPage(props = {}, initialEntry = '/samarth-navigator') {
+  host = document.createElement('div');
+  document.body.append(host);
+  root = createRoot(host);
+  act(() => {
+    root.render(
+      <MemoryRouter initialEntries={[initialEntry]}>
+        <LanguageProvider>
+          <SamarthNavigatorPage nowDate={FRESH_NOW} {...props} />
+        </LanguageProvider>
+      </MemoryRouter>
+    );
+  });
+}
+
+function setInputValue(el, value) {
+  const proto =
+    el.tagName === 'TEXTAREA'
+      ? HTMLTextAreaElement.prototype
+      : el.tagName === 'SELECT'
+      ? HTMLSelectElement.prototype
+      : HTMLInputElement.prototype;
+  const setter = Object.getOwnPropertyDescriptor(proto, 'value')?.set;
+  setter.call(el, value);
+  el.dispatchEvent(new Event(el.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true }));
+}
+
+describe('SamarthNavigatorPage UI & Accessibility (#3705)', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  afterEach(() => {
+    if (root) {
+      act(() => {
+        root.unmount();
+      });
+    }
+    if (host) {
+      host.remove();
+    }
+    vi.restoreAllMocks();
+  });
+
+  it('renders scheme rules, no-vacancy disclaimer, capacity disclosure, and accessible landmarks', () => {
+    mountPage();
+    expect(host.textContent).toContain('National Trust Samarth Residential & Respite-Care Navigator');
+    expect(host.textContent).toContain('No Vacancy or Admission Guarantee');
+    expect(host.textContent).toContain('30 PwDs');
+    expect(host.textContent).toContain('39 PwDs');
+    expect(host.querySelectorAll('[role="tab"]').length).toBeGreaterThanOrEqual(7);
+    expect(host.querySelector('[aria-live="polite"]')).not.toBeNull();
+  });
+
+  it('filters rules via category tabs and handles empty directory state with Reset Filters', () => {
+    mountPage();
+    const capacityTab = Array.from(host.querySelectorAll('[role="tab"]')).find((el) =>
+      el.textContent.includes('Centre Capacity Disclosure')
+    );
+    act(() => {
+      capacityTab.click();
+    });
+    expect(capacityTab.getAttribute('aria-selected')).toBe('true');
+    expect(host.textContent).toContain('Centre Capacity Cap & Seat Ratio Disclosure');
+
+    const searchInput = host.querySelector('input[type="search"]');
+    act(() => {
+      setInputValue(searchInput, 'zzznonexistentjurisdiction');
+    });
+    expect(host.textContent).toContain('No matching jurisdiction records found');
+
+    const resetBtn = Array.from(host.querySelectorAll('button')).find((b) =>
+      b.textContent.includes('Reset Filters')
+    );
+    act(() => {
+      resetBtn.click();
+    });
+    expect(host.textContent).toContain('IN-CENTRAL');
+  });
+
+  it('shows offline banner and recovers from failed live snapshot sync', async () => {
+    const failingLoader = vi.fn().mockRejectedValue(new Error('Network down'));
+    mountPage({ loadDirectorySnapshot: failingLoader, initialOffline: true });
+
+    expect(host.textContent).toContain('You are offline.');
+
+    await act(async () => {
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    expect(host.textContent).toContain('Live directory sync is unavailable');
+    expect(host.textContent).toContain('Retry Sync');
+  });
+
+  it('blocks PII in search & private notes, and supports export/delete without leaking into share URL', () => {
+    mountPage();
+
+    const searchInput = host.querySelector('input[type="search"]');
+    act(() => {
+      setInputValue(searchInput, '9876543210');
+    });
+    expect(host.textContent).toContain('Search blocked');
+
+    const textarea = host.querySelector('textarea');
+    const saveBtn = Array.from(host.querySelectorAll('button')).find((b) =>
+      b.textContent.includes('Save Local Note')
+    );
+
+    act(() => {
+      setInputValue(textarea, 'Call 9876543210 for slot');
+    });
+    act(() => {
+      saveBtn.click();
+    });
+    expect(host.textContent).toContain('Blocked for family privacy');
+
+    act(() => {
+      setInputValue(textarea, 'Ask centre about respite stay duration');
+    });
+    act(() => {
+      saveBtn.click();
+    });
+    expect(host.textContent).toContain('Saved local enquiry note');
+
+    const shareBtn = Array.from(host.querySelectorAll('button')).find((b) =>
+      b.textContent.includes('Copy Shareable Filter Link')
+    );
+    act(() => {
+      shareBtn.click();
+    });
+    const shareStatus = Array.from(host.querySelectorAll('[role="status"]')).find((el) =>
+      el.textContent.includes('private notes excluded')
+    );
+    expect(shareStatus).toBeDefined();
+    expect(shareStatus.textContent).not.toContain('Ask centre about respite stay duration');
+
+    const exportBtn = Array.from(host.querySelectorAll('button')).find((b) =>
+      b.textContent.includes('Export Notes (JSON)')
+    );
+    act(() => {
+      exportBtn.click();
+    });
+    const pre = host.querySelector('pre');
+    expect(pre?.textContent).toContain('Ask centre about respite stay duration');
+
+    const deleteAllBtn = Array.from(host.querySelectorAll('button')).find((b) =>
+      b.textContent.includes('Delete All Notes')
+    );
+    act(() => {
+      deleteAllBtn.click();
+    });
+    expect(localStorage.getItem('civicbridge_samarth_care_notes_v1')).toBeNull();
+  });
+
+  it('supports Hindi UI labels and shows UntranslatedBadge fallback for Tamil', () => {
+    localStorage.setItem('civicbridge_lang', 'hi');
+    mountPage();
+    expect(host.textContent).toContain('नेशनल ट्रस्ट समर्थ आवासीय एवं विश्राम-देखभाल नेविगेटर');
+    expect(host.textContent).toContain('Only interface labels are translated.');
+
+    act(() => {
+      root.unmount();
+    });
+    host.remove();
+
+    localStorage.setItem('civicbridge_lang', 'ta');
+    mountPage();
+    expect(host.textContent).toContain('National Trust Samarth Residential & Respite-Care Navigator');
+    expect(host.textContent).toContain('Only interface labels are translated.');
+  });
+});
