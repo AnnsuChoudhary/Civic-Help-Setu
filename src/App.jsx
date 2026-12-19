@@ -189,6 +189,7 @@ const WardBudgetWorkspace = lazy(() => import('./pages/WardBudgetWorkspace'));
 const LineageExplorerWorkspace = lazy(() => import('./pages/LineageExplorerWorkspace'));
 const CivicSurveyWorkspace = lazy(() => import('./pages/CivicSurveyWorkspace'));
 const UpJanSunwaiWorkspace = lazy(() => import('./pages/UpJanSunwaiWorkspace'));
+const PublicHearingObjectionHubPage = lazy(() => import('./pages/PublicHearingObjectionHubPage'));
 const EnvironmentalConsultationBuilderPage = lazy(() => import('./pages/EnvironmentalConsultationBuilderPage'));
 const UpHeatwaveReliefMap = lazy(() => import('./pages/UpHeatwaveReliefMap'));
 const HeatwaveActionDashboardPage = lazy(() => import('./pages/HeatwaveActionDashboardPage'));
@@ -708,6 +709,8 @@ function AppRoot() {
                             <Route path="/jan-sunwai" element={<UpJanSunwaiWorkspace />} />
                             <Route path="/jan-sunwai-workspace" element={<UpJanSunwaiWorkspace />} />
                             <Route path="/public-hearings" element={<UpJanSunwaiWorkspace />} />
+                            <Route path="/public-hearing-objection-hub" element={<PublicHearingObjectionHubPage />} />
+                            <Route path="/objection-readiness-hub" element={<PublicHearingObjectionHubPage />} />
                             <Route path="/environmental-consultation-builder" element={<EnvironmentalConsultationBuilderPage />} />
                             <Route path="/services/environmental-consultation-builder" element={<EnvironmentalConsultationBuilderPage />} />
                             <Route path="/up-heatwave-relief" element={<UpHeatwaveReliefMap />} />

@@ -330,6 +330,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated synthetic practice progress for Digital Public Service Reliability Quest (level, stage, clue IDs, choices; no personal data)'
   },
+  'chs_public_hearing_objection_v1': {
+    owner: 'Civic/PublicHearingObjectionHub',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Consent-gated local device storage; supports deletion and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Private citizen objection drafts, masked submission proofs, case milestones, checklist ticks, and private-by-default observations (zero credentials or sensitive PII)'
+  },
   'chs_environmental_consultation_builder_v1': {
     owner: 'Services/EnvironmentalConsultationBuilder',
     storageType: 'localStorage',
