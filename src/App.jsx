@@ -230,6 +230,7 @@ const AccessibilityComplaintTrackerWorkspace = lazy(() => import('./pages/Access
 const DisabilityBenefitSimulatorPage = lazy(() => import('./pages/DisabilityBenefitSimulatorPage'));
 const AccessibilityConformanceTrackerPage = lazy(() => import('./pages/AccessibilityConformanceTrackerPage'));
 const LegalSourceReviewWorkspace = lazy(() => import('./pages/LegalSourceReviewWorkspace'));
+const LegalServicesAuthorityPage = lazy(() => import('./pages/LegalServicesAuthorityPage'));
 const CivicContributionPipelineWorkspace = lazy(() => import('./pages/CivicContributionPipelineWorkspace'));
 const RteAdmissionWorkspace = lazy(() => import('./pages/RteAdmissionWorkspace'));
 const EvidenceDossierWorkspace = lazy(() => import('./pages/EvidenceDossierWorkspace'));
@@ -776,6 +777,9 @@ function AppRoot() {
                             <Route path="/rte-screening-redressal" element={<RteAdmissionWorkspace />} />
                             <Route path="/legal-sources" element={<LegalSourceReviewWorkspace />} />
                             <Route path="/legal-source-review" element={<LegalSourceReviewWorkspace />} />
+                            <Route path="/legal-aid-guide" element={<LegalServicesAuthorityPage />} />
+                            <Route path="/legal-services-authority" element={<LegalServicesAuthorityPage />} />
+                            <Route path="/free-legal-aid" element={<LegalServicesAuthorityPage />} />
                             <Route path="/civic-contributions" element={<CivicContributionPipelineWorkspace />} />
                             <Route path="/contribution-pipeline" element={<CivicContributionPipelineWorkspace />} />
                             <Route path="/workspace-template-sources" element={<LegalSourceReviewWorkspace />} />

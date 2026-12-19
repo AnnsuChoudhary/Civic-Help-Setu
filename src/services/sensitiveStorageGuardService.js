@@ -449,6 +449,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Only stored with explicit player consent; cleared on reset or consent withdrawal',
     consentRequired: true,
     description: 'Synthetic civic supply chain resilience game progress (scenario slug, stage, zone allocations, escalation choice, no personal or clinical data)'
+  },
+  'chs_legal_aid_guide_v1': {
+    owner: 'Civic/LegalServicesAuthorityGuide',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent; supports individual deletion and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated private legal aid case milestones and role-checklist progress (zero credentials or sensitive PII)'
   }
 };
 

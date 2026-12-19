@@ -237,6 +237,9 @@ export const ROUTE_PATTERNS = [
   '/scholarship-verification',
   '/exam-accommodation-planner',
   '/services/exam-accommodation-planner',
+  '/legal-aid-guide',
+  '/legal-services-authority',
+  '/free-legal-aid',
 ];
 
 export const UNKNOWN_ROUTE = '/[other]';
