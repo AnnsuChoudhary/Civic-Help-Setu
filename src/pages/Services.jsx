@@ -425,6 +425,22 @@ const Services = () => {
             >
               Girls &amp; women with disabilities support
             </Link>
+            <Link
+              to="/scholarship-reconciliation"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Scholarship reconciliation &amp; verification
+            </Link>
             <DirectoryKeyboardHelp />
             <SelectedServicesCsvExportControl services={filteredServices} />
           </div>

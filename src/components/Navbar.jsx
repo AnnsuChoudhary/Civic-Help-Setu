@@ -1175,6 +1175,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/scholarship-reconciliation',
+                activeTarget: '/scholarship-reconciliation',
+                label: t('nav.scholarshipReconciliation', 'Scholarship Reconciliation'),
+                icon: GraduationCap
+              })}
+
+              {renderNavLink({
                 to: '/offline-emergency-card',
                 activeTarget: '/offline-emergency-card',
                 label: t('nav.offlineEmergencyCard', 'Offline Emergency Card'),

@@ -3,6 +3,7 @@
     "brand": "Civic Help Setu",
     "services": "Services",
     "caregiverBenefits": "Caregiver Benefit Directory",
+    "scholarshipReconciliation": "Scholarship Reconciliation",
     "translationWorkspace": "Translation Workspace",
     "nearby": "Nearby Centers",
     "track": "Track Status",
@@ -355,5 +356,27 @@
     "plainSubtitle": "Practise setting ground rules, taking fair turns, making meetings accessible, stopping unfair pressure, and writing a non-binding community plan using made-up stories.",
     "offlineTitle": "Offline Mode:",
     "offlineBody": "Bundled synthetic mediation levels, scoring rubrics, and agreement builders work offline. External statutory links require connectivity."
+  },
+  "scholarshipReconciliation": {
+    "pageLabel": "Scholarship Disbursement Reconciliation and Institution Verification Workflow",
+    "eyebrow": "Scheme-Year Civic Workflow",
+    "badge": "Source-Verified & Privacy-First",
+    "title": "Scholarship Disbursement Reconciliation & Institution Verification",
+    "subtitle": "Track scheme-year scholarship stages, institution KYC/INO verification, PFMS vs bank credit mismatches, and dated grievance chronology without sharing OTPs, passwords, or Aadhaar.",
+    "plainOn": "Plain Language: ON",
+    "plainOff": "Plain Language: OFF",
+    "lowBandwidthOn": "Low-Bandwidth Mode: ON",
+    "lowBandwidthOff": "Low-Bandwidth Mode: OFF",
+    "noGuaranteeLabel": "No Outcome Guaranteed:",
+    "privacyLabel": "Privacy-by-Default:",
+    "directoryHeading": "1. Select Jurisdiction, Scheme Year & Official Source Record",
+    "jurisdictionLabel": "Jurisdiction (State / UT / All India)",
+    "schemeYearLabel": "Scheme / Exam Year",
+    "tabs": {
+      "stages": "1. Stages & Checklist",
+      "institution": "2. Institution Verification",
+      "payment": "3. Payment vs Bank Credit",
+      "grievance": "4. Grievance Chronology & Print"
+    }
   }
 }
