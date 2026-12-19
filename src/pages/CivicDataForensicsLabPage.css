@@ -1,0 +1,275 @@
+/* Civic Data Forensics Lab (#3529) — integrated with Civic Help Setu design tokens */
+
+.forensics-lab {
+  color: var(--text-primary);
+}
+
+.forensics-lab__container {
+  max-width: 1020px;
+}
+
+.forensics-lab__skip-note {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.forensics-lab__banner {
+  border: 1px solid var(--border-main);
+  background: var(--bg-secondary);
+  border-radius: 0.85rem;
+  padding: 0.9rem 1.1rem;
+  margin: 0.85rem 0;
+}
+
+.forensics-lab__banner--warn {
+  border-color: #d97706;
+  background: rgba(217, 119, 6, 0.1);
+}
+
+.forensics-lab__banner--offline {
+  border-color: #0284c7;
+  background: rgba(14, 165, 233, 0.1);
+}
+
+.forensics-lab__banner--error {
+  border-color: #dc2626;
+  background: rgba(220, 38, 38, 0.1);
+}
+
+.forensics-lab__card {
+  border: 1px solid var(--border-main);
+  background: var(--bg-card, var(--bg-secondary));
+  border-radius: 1rem;
+  padding: 1.15rem 1.25rem;
+  margin: 0.9rem 0;
+}
+
+.forensics-lab__card--highlight {
+  border-color: var(--accent-main);
+}
+
+.forensics-lab__header-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.forensics-lab__controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin: 0.75rem 0;
+}
+
+.forensics-lab__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-main);
+  background: var(--bg-tag, var(--bg-secondary));
+  color: var(--text-primary);
+}
+
+.forensics-lab__badge--verified {
+  border-color: #059669;
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.forensics-lab__badge--stale,
+.forensics-lab__badge--superseded {
+  border-color: #d97706;
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.forensics-lab__badge--unverified {
+  border-color: #dc2626;
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.12);
+}
+
+[data-theme="light"] .forensics-lab__badge--verified {
+  color: #047857;
+}
+
+[data-theme="light"] .forensics-lab__badge--stale,
+[data-theme="light"] .forensics-lab__badge--superseded {
+  color: #b45309;
+}
+
+[data-theme="light"] .forensics-lab__badge--unverified {
+  color: #b91c1c;
+}
+
+.forensics-lab__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 1rem;
+  margin-top: 0.85rem;
+}
+
+.forensics-lab__workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+  margin-top: 1rem;
+}
+
+.forensics-lab__stepper {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.forensics-lab__step-pill {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-main);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.forensics-lab__step-pill--active {
+  border-color: var(--accent-main);
+  color: var(--text-primary);
+  font-weight: 700;
+  background: var(--accent-light);
+}
+
+.forensics-lab__step-pill--done {
+  border-color: #059669;
+  color: var(--text-primary);
+}
+
+.forensics-lab__option-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-main);
+  margin: 0.55rem 0;
+  cursor: pointer;
+  background: var(--bg-secondary);
+  min-height: 44px;
+}
+
+.forensics-lab__option-label input {
+  margin-top: 0.25rem;
+  flex-shrink: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.forensics-lab__confidence-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.5rem 0 0.9rem;
+}
+
+.forensics-lab__confidence-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-main);
+  background: var(--bg-secondary);
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.forensics-lab__btn {
+  min-height: 44px;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.95rem;
+  border-radius: 0.65rem;
+}
+
+.forensics-lab__btn-sm {
+  min-height: 44px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.875rem;
+  border-radius: 0.55rem;
+}
+
+.forensics-lab__input {
+  width: 100%;
+  max-width: 360px;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--border-main);
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+.forensics-lab__compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.forensics-lab__excerpt {
+  padding: 0.65rem 0.85rem;
+  border-left: 3px solid var(--accent-main);
+  background: var(--bg-main);
+  border-radius: 0.35rem;
+  margin: 0.5rem 0;
+  font-size: 0.92rem;
+}
+
+.forensics-lab__skeleton {
+  height: 5.5rem;
+  border-radius: 0.85rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-main);
+  margin: 0.75rem 0;
+  animation: forensics-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes forensics-pulse {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+
+/* Keyboard visible focus */
+.forensics-lab a:focus-visible,
+.forensics-lab button:focus-visible,
+.forensics-lab input:focus-visible,
+.forensics-lab select:focus-visible,
+.forensics-lab [tabindex]:focus-visible {
+  outline: 3px solid var(--accent-main);
+  outline-offset: 2px;
+}
+
+@media (max-width: 860px) {
+  .forensics-lab__workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forensics-lab *,
+  .forensics-lab *::before,
+  .forensics-lab *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

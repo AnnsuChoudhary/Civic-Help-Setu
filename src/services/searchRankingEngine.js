@@ -255,6 +255,55 @@ export const calculateServiceRelevance = (service, query) => {
   return score;
 };
 
+export const getServiceVerifiedTimestamp = (service) => {
+  if (!service || typeof service !== 'object') return null;
+  const candidates = [];
+  if (typeof service.lastReviewedAt === 'string' && service.lastReviewedAt.trim()) {
+    candidates.push(service.lastReviewedAt.trim());
+  }
+  if (typeof service.reviewDate === 'string' && service.reviewDate.trim()) {
+    candidates.push(service.reviewDate.trim());
+  }
+  if (typeof service.lastVerified === 'string' && service.lastVerified.trim()) {
+    candidates.push(service.lastVerified.trim());
+  }
+  if (Array.isArray(service.officialSources)) {
+    for (const src of service.officialSources) {
+      if (src && typeof src.lastVerified === 'string' && src.lastVerified.trim()) {
+        candidates.push(src.lastVerified.trim());
+      }
+    }
+  }
+
+  let latestMs = null;
+  for (const raw of candidates) {
+    const ms = Date.parse(raw);
+    if (!Number.isNaN(ms) && (latestMs === null || ms > latestMs)) {
+      latestMs = ms;
+    }
+  }
+  return latestMs;
+};
+
+export const compareServicesByVerifiedDate = (a, b, direction = 'desc') => {
+  const tsA = getServiceVerifiedTimestamp(a);
+  const tsB = getServiceVerifiedTimestamp(b);
+
+  // Records without review dates are always ordered last.
+  if (tsA === null && tsB === null) {
+    return (a?.name || '').localeCompare(b?.name || '') || (a?.id || '').localeCompare(b?.id || '');
+  }
+  if (tsA === null) return 1;
+  if (tsB === null) return -1;
+
+  if (tsA !== tsB) {
+    return direction === 'asc' ? tsA - tsB : tsB - tsA;
+  }
+
+  // Deterministic tie-breaker for identical review dates
+  return (a?.name || '').localeCompare(b?.name || '') || (a?.id || '').localeCompare(b?.id || '');
+};
+
 export const rankAndFilterServices = (
   services,
   {
@@ -262,15 +311,16 @@ export const rankAndFilterServices = (
     category = 'All',
     department = 'All',
     mode = 'All',
+    eligibility = '',
     difficulty = 'All',
     feeType = 'All',
     speedFilter = 'All',
     state = 'All',
     district = 'All',
     sortBy = 'relevance',
-  }
+  } = {}
 ) => {
-  let result = [...services];
+  let result = Array.isArray(services) ? [...services].filter(Boolean) : [];
 
   // 1. Category Filter
   if (category && category !== 'All') {
@@ -291,6 +341,17 @@ export const rankAndFilterServices = (
       if (mode === 'Hybrid') return type.includes('hybrid') || (type.includes('online') && type.includes('offline'));
       return true;
     });
+  }
+
+  // 3b. Eligibility: every typed word must appear in one of the published eligibility lines
+  const eligibilityWords = eligibility.toLowerCase().split(/\s+/).filter(Boolean);
+  if (eligibilityWords.length > 0) {
+    result = result.filter((s) =>
+      (Array.isArray(s.eligibility) ? s.eligibility : []).some((line) => {
+        const text = String(line).toLowerCase();
+        return eligibilityWords.every((word) => text.includes(word));
+      })
+    );
   }
 
   // 4. Difficulty Filter
@@ -348,6 +409,10 @@ export const rankAndFilterServices = (
   } else if (sortBy === 'difficulty-asc') {
     const rank = { easy: 1, medium: 2, hard: 3 };
     result.sort((a, b) => (rank[a.difficulty?.toLowerCase()] || 2) - (rank[b.difficulty?.toLowerCase()] || 2));
+  } else if (sortBy === 'verified-desc') {
+    result.sort((a, b) => compareServicesByVerifiedDate(a, b, 'desc'));
+  } else if (sortBy === 'verified-asc') {
+    result.sort((a, b) => compareServicesByVerifiedDate(a, b, 'asc'));
   }
 
   return result;
