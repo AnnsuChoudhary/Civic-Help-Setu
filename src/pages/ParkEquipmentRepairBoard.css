@@ -1,0 +1,320 @@
+/* Public Park Equipment Repair & Inspection History Board (#3599). Mobile-first & responsive. */
+
+.per-board {
+  padding-block: 1.5rem 4rem;
+}
+
+.per-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-inline: 1rem;
+}
+
+.per-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-main);
+  border-radius: var(--radius-md);
+  padding: clamp(1rem, 3vw, 1.5rem);
+  margin-bottom: 1.25rem;
+  color: var(--text-primary);
+}
+
+.per-header-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.per-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 3.5vw, 1.85rem);
+  line-height: 1.25;
+}
+
+.per-subtitle {
+  margin: 0.45rem 0 0;
+  color: var(--text-secondary);
+  max-width: 68ch;
+}
+
+.per-safety-banner {
+  margin-top: 1rem;
+  padding: 0.95rem 1.1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(245, 158, 11, 0.55);
+  border-left: 5px solid #f59e0b;
+  background: rgba(245, 158, 11, 0.12);
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.per-privacy-banner {
+  margin-top: 0.75rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-main);
+  background: var(--bg-main);
+  color: var(--text-secondary);
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+  font-size: 0.94rem;
+}
+
+.per-alert {
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  border: 1px solid var(--border-main);
+  background: var(--bg-surface);
+}
+
+.per-alert-error {
+  border-color: rgba(239, 68, 68, 0.6);
+  border-left: 5px solid #ef4444;
+}
+
+.per-alert-success {
+  border-color: rgba(16, 185, 129, 0.6);
+  border-left: 5px solid #10b981;
+}
+
+.per-alert-warning {
+  border-color: rgba(245, 158, 11, 0.6);
+  border-left: 5px solid #f59e0b;
+}
+
+.per-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.per-stat-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-main);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1rem;
+}
+
+.per-stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.per-stat-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+
+.per-layout-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.per-form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+.per-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.per-field label {
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+
+.per-board input:not([type='checkbox']):not([type='radio']),
+.per-board select,
+.per-board textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border-main);
+  border-radius: var(--radius-sm);
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.per-board textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.per-btn {
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-main);
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.per-btn-primary {
+  background: var(--accent-main);
+  border-color: var(--accent-main);
+  color: #04121d;
+}
+
+.per-btn-secondary {
+  background: var(--bg-tag);
+}
+
+.per-btn:focus-visible,
+.per-board input:focus-visible,
+.per-board select:focus-visible,
+.per-board textarea:focus-visible,
+.per-board a:focus-visible {
+  outline: 2px solid var(--accent-main);
+  outline-offset: 2px;
+}
+
+.per-filters {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.per-report-list,
+.per-inspection-list,
+.per-park-cards {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.per-card {
+  border: 1px solid var(--border-main);
+  border-radius: var(--radius-sm);
+  background: var(--bg-main);
+  padding: 1rem;
+}
+
+.per-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+
+.per-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  font-size: 0.82rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.per-status-reported {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.5);
+  color: #f59e0b;
+}
+
+.per-status-acknowledged {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.5);
+  color: var(--accent-main);
+}
+
+.per-status-verified_repaired {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(16, 185, 129, 0.5);
+  color: #10b981;
+}
+
+.per-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin: 0.4rem 0;
+}
+
+.per-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+
+.per-subpanel {
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.per-timeline {
+  margin: 0.5rem 0 0;
+  padding-left: 1.15rem;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.per-timeline li + li {
+  margin-top: 0.35rem;
+}
+
+.per-link {
+  color: var(--accent-main);
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+.per-empty {
+  padding: 1.25rem;
+  border: 1px dashed var(--border-main);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 768px) {
+  .per-form-grid-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .per-filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .per-park-cards {
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .per-layout-grid {
+    grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
+    align-items: start;
+  }
+}

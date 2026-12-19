@@ -1,0 +1,413 @@
+/* Municipal Animal Carcass Removal Request and Completion Receipt (#3592) */
+
+.acr-workspace {
+  padding: 2rem 1rem 3.5rem;
+}
+
+.acr-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.acr-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem 1.2rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-main);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.acr-banner--danger {
+  border-left: 5px solid #dc2626;
+  background: rgba(220, 38, 38, 0.08);
+}
+
+.acr-banner--privacy {
+  border-left: 4px solid var(--accent-main, #2563eb);
+}
+
+.acr-banner--consent {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.acr-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.acr-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem;
+}
+
+.acr-stat-card {
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-main);
+  background: var(--bg-surface);
+}
+
+.acr-stat-card__label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.acr-stat-card__value {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 0.15rem;
+}
+
+.acr-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--border-main);
+  padding-bottom: 0.75rem;
+}
+
+.acr-tab {
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border-radius: 0.65rem;
+  border: 1px solid var(--border-main);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.acr-tab[aria-selected='true'] {
+  background: var(--accent-main, #2563eb);
+  border-color: var(--accent-main, #2563eb);
+  color: #ffffff;
+}
+
+.acr-grid-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.acr-card {
+  padding: 1.25rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border-main);
+  background: var(--bg-surface);
+  display: grid;
+  gap: 1rem;
+}
+
+.acr-card h2,
+.acr-card h3 {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.acr-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.acr-field {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.acr-field--full {
+  grid-column: 1 / -1;
+}
+
+.acr-field label {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.acr-field input,
+.acr-field select,
+.acr-field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--border-main);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.acr-field textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+.acr-help {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.acr-checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.85rem;
+  border-radius: 0.65rem;
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  background: rgba(220, 38, 38, 0.06);
+}
+
+.acr-checkbox-row input[type='checkbox'] {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  margin-top: 2px;
+  cursor: pointer;
+}
+
+.acr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--border-main);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.acr-btn--primary {
+  background: var(--accent-main, #2563eb);
+  border-color: var(--accent-main, #2563eb);
+  color: #ffffff;
+}
+
+.acr-btn--danger {
+  border-color: rgba(220, 38, 38, 0.5);
+  color: #dc2626;
+}
+
+.acr-btn:focus-visible,
+.acr-tab:focus-visible,
+.acr-field input:focus-visible,
+.acr-field select:focus-visible,
+.acr-field textarea:focus-visible,
+.acr-checkbox-row input:focus-visible,
+.acr-link:focus-visible {
+  outline: 3px solid var(--accent-main, #2563eb);
+  outline-offset: 2px;
+}
+
+.acr-alert {
+  padding: 0.85rem 1rem;
+  border-radius: 0.65rem;
+  border-left: 4px solid #dc2626;
+  background: rgba(220, 38, 38, 0.1);
+  color: var(--text-primary);
+}
+
+.acr-alert ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.acr-status-notice {
+  padding: 0.75rem 1rem;
+  border-radius: 0.65rem;
+  border: 1px solid var(--border-main);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.acr-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.acr-badge--verified {
+  background: rgba(16, 185, 129, 0.15);
+  color: #047857;
+}
+
+.acr-badge--warn {
+  background: rgba(245, 158, 11, 0.18);
+  color: #b45309;
+}
+
+.acr-badge--unverified {
+  background: rgba(239, 68, 68, 0.14);
+  color: #b91c1c;
+}
+
+.acr-badge--critical {
+  background: rgba(220, 38, 38, 0.16);
+  color: #b91c1c;
+}
+
+.acr-badge--stage {
+  background: rgba(37, 99, 235, 0.14);
+  color: #1d4ed8;
+}
+
+.acr-channel-list,
+.acr-precaution-list,
+.acr-report-list,
+.acr-timeline {
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.acr-channel-item,
+.acr-precaution-item {
+  padding: 0.85rem;
+  border-radius: 0.65rem;
+  border: 1px solid var(--border-main);
+  background: var(--bg-secondary);
+  display: grid;
+  gap: 0.35rem;
+}
+
+.acr-channel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.acr-filter-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.acr-milestone-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.acr-milestone {
+  padding: 0.65rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--border-main);
+  background: var(--bg-secondary);
+  font-size: 0.82rem;
+}
+
+.acr-milestone--done {
+  border-color: rgba(16, 185, 129, 0.5);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.acr-receipt-box {
+  padding: 1rem;
+  border-radius: 0.75rem;
+  border: 2px dashed rgba(16, 185, 129, 0.55);
+  background: rgba(16, 185, 129, 0.06);
+  display: grid;
+  gap: 0.6rem;
+}
+
+.acr-receipt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 1rem;
+  font-size: 0.88rem;
+}
+
+.acr-inline-panel {
+  padding: 0.9rem;
+  border-radius: 0.65rem;
+  border: 1px solid var(--border-main);
+  background: var(--bg-secondary);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.acr-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.acr-printable-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem;
+  padding: 0.85rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--border-main);
+  background: var(--bg-secondary);
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .acr-grid-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .acr-milestone-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .acr-workspace {
+    padding: 1.25rem 0.75rem 2.5rem;
+  }
+
+  .acr-form-grid,
+  .acr-filter-bar,
+  .acr-receipt-grid,
+  .acr-milestone-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .acr-tab,
+  .acr-btn {
+    width: 100%;
+  }
+}
+
+@media print {
+  .acr-tablist,
+  .acr-banner--consent,
+  .acr-actions-row {
+    display: none;
+  }
+}
