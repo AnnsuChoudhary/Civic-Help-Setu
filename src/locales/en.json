@@ -24,6 +24,8 @@
 
     "addressChange": "Address Change Planner",
 
+    "dataVizChallenge": "Data Visualisation Challenge",
+
     "formExplainer": "Form Field Explainer",
 
     "counterDemand": "Counter Demand & Staffing",
@@ -109,5 +111,29 @@
     "title": "Citizen Emergency SOS & Rapid Helplines",
     "subtitle": "Verified 24x7 Government Emergency Call Centers",
     "dial_now": "Dial Now"
+  },
+  "dataVizChallenge": {
+    "eyebrow": "Civic Statistical Literacy Lab",
+    "badge": "Synthetic • Untimed • Interpretability & Honesty",
+    "pageTitle": "Public Data Visualisation Challenge",
+    "pageSubtitle": "Practise choosing honest chart types, zero-baseline scales, population denominators, subgroup disaggregation, and missing-data caveats for synthetic civic datasets—without misleading readers.",
+    "untimedBadge": "Untimed Practice Mode — Learn at your pace",
+    "restartLevel": "Restart Level",
+    "restartAll": "Restart All",
+    "consentCheckbox": "Save my data visualisation practice progress locally in this browser (optional, explicit consent required).",
+    "resetProgress": "Reset Progress",
+    "deleteAllData": "Delete Saved Data",
+    "provenanceTitle": "Source Provenance, Jurisdiction & Review Status",
+    "staleOrUnverifiedFlag": "Stale or Unverified Material Flagged",
+    "verifiedSourcesHeading": "Verified Official Data Standards & Laws",
+    "unverifiedSourcesHeading": "Stale or Unverified References (Flagged)",
+    "level1Title": "Level 1: Chart Types & Zero-Baseline Scale Integrity",
+    "level1Title_plain": "Level 1: Pick the Right Chart & Start Number Lines Fairly",
+    "level2Title": "Level 2: Denominators & Per-Capita Normalisation",
+    "level2Title_plain": "Level 2: Compare Fairly Using Population Size (Denominators)",
+    "level3Title": "Level 3: Aggregation Bias & Subgroup Disaggregation",
+    "level3Title_plain": "Level 3: Spot Hidden Group Differences (Aggregation Bias)",
+    "level4Title": "Level 4: Time Windows, Dual Axes & Missing-Data Caveats",
+    "level4Title_plain": "Level 4: Full Timelines, Fair Axes & Missing-Data Notes"
   }
 }

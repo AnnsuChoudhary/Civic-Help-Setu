@@ -121,6 +121,7 @@ const DarkPatternsWorkspace = lazy(() => import('./pages/DarkPatternsWorkspace')
 const AccessibilityAuditWorkspace = lazy(() => import('./pages/AccessibilityAuditWorkspace'));
 const AccessibilityComplaintTrackerWorkspace = lazy(() => import('./pages/AccessibilityComplaintTrackerWorkspace'));
 const LegalSourceReviewWorkspace = lazy(() => import('./pages/LegalSourceReviewWorkspace'));
+const PublicDataVizChallengePage = lazy(() => import('./pages/PublicDataVizChallengePage'));
 const RteAdmissionWorkspace = lazy(() => import('./pages/RteAdmissionWorkspace'));
 const EvidenceDossierWorkspace = lazy(() => import('./pages/EvidenceDossierWorkspace'));
 const ChangeFeedPage = lazy(() => import('./pages/ChangeFeedPage'));
@@ -364,6 +365,9 @@ function AppRoot() {
                             <Route path="/legal-sources" element={<LegalSourceReviewWorkspace />} />
                             <Route path="/legal-source-review" element={<LegalSourceReviewWorkspace />} />
                             <Route path="/workspace-template-sources" element={<LegalSourceReviewWorkspace />} />
+                            <Route path="/public-data-viz-challenge" element={<PublicDataVizChallengePage />} />
+                            <Route path="/data-visualisation-challenge" element={<PublicDataVizChallengePage />} />
+                            <Route path="/data-viz-challenge" element={<PublicDataVizChallengePage />} />
                             <Route path="/evidence-dossier" element={<EvidenceDossierWorkspace />} />
                             <Route path="/verify-evidence" element={<EvidenceDossierWorkspace />} />
                             <Route path="/evidence-manifest" element={<EvidenceDossierWorkspace />} />

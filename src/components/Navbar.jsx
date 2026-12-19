@@ -143,6 +143,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/public-data-viz-challenge') {
+        return (
+          normalizedPath === '/public-data-viz-challenge' ||
+          normalizedPath === '/data-visualisation-challenge' ||
+          normalizedPath === '/data-viz-challenge'
+        );
+      }
+
       if (normalizedTarget === '/continuity-planner') {
         return (
           normalizedPath === '/continuity-planner' ||
@@ -1222,6 +1230,11 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/legal-sources',
                 label: 'Legal Source Review',
                 icon: Scale
+              })}
+              {renderNavLink({
+                to: '/public-data-viz-challenge',
+                label: t('nav.dataVizChallenge', 'Data Visualisation Challenge'),
+                icon: BarChart2
               })}
               {renderNavLink({
                 to: '/tenants',
