@@ -1,6 +1,6 @@
 /**
  * Sensitive Browser-Storage Inventory and Automated Leak Guard Service
- * 
+ *
  * Defines:
  * - Documented allowlist of authorized browser storage keys, data classifications, retention rules, and owners.
  * - Runtime leak guard interceptor scanning proposed storage writes for prohibited sensitive data
@@ -65,6 +65,262 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Until network connectivity resumes or user explicitly clears',
     consentRequired: true,
     description: 'Sanitized disaster reports drafted while offline'
+  },
+  'chs_facility_maintenance_progress': {
+    owner: 'Learn/FacilityMaintenanceGame',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.TRANSIENT_STATE,
+    retention: 'Until user resets or revokes consent',
+    consentRequired: true,
+    description: 'Consent-gated local practice progress for Public Facility Maintenance Prioritisation Game'
+  },
+  'chs_community_budget_game_progress': {
+    owner: 'Learn/CommunityBudgetAssemblyGame',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit player consent; cleared on reset or consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated synthetic practice progress for Community Budget Assembly Game (no personal identifiers or ballot linkage)'
+  },
+  'chs_noise_evidence_lab_progress': {
+    owner: 'Learn/NeighbourhoodNoiseEvidenceLab',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit player consent; cleared on reset or consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated synthetic practice progress for Neighbourhood Noise Evidence Lab (no personal identifiers or covert media)'
+  },
+  'civicbridge_rights_escape_v1': {
+    owner: 'Learn/CivicRightsEscapeRoom',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets room progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Fictional Civic Rights Escape Room progress snapshots (no personal data)'
+  },
+  'civicbridge_impact_eval_v1': {
+    owner: 'Learn/CivicImpactEvaluationLab',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets room progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Fictional Civic Impact Evaluation Lab progress snapshots (no personal data)'
+  },
+  'civicbridge_discharge_continuity_sim_v1': {
+    owner: 'Learn/DischargeContinuitySimulator',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Fictional Public Hospital Discharge Continuity Simulator progress snapshots (no personal or clinical data)'
+  },
+  'civicbridge_heat_equity_v1': {
+    owner: 'Learn/UrbanHeatEquityDetective',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Synthetic Urban Heat Equity Detective progress snapshots (no personal data)'
+  },
+  'civicbridge_translation_tournament_v1': {
+    owner: 'Learn/TranslationTournament',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Fictional Civic Translation Quality Tournament progress snapshots (no personal data)'
+  },
+  'chs_notice_deadline_planner_progress': {
+    owner: 'Learn/NoticeDeadlinePlanner',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit player consent; cleared on reset or consent withdrawal',
+    consentRequired: true,
+    description: 'Synthetic notice deadline planner challenge progress (scenario slug, stage, choices, checklist ticks)'
+  },
+  'civicbridge_forensics_lab_v1': {
+    owner: 'Learn/CivicDataForensicsLab',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Fictional Civic Data Forensics Lab progress snapshots (no personal data)'
+  },
+  'chs_emergency_relay_game_progress': {
+    owner: 'Learn/EmergencyRelayGame',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit player consent; cleared on reset or consent withdrawal',
+    consentRequired: true,
+    description: 'Synthetic emergency communication relay simulation progress (scenario slug, stage, channel selections, no personal data)'
+  },
+  'civicbridge_pollution_evidence_quest_v1': {
+    owner: 'Learn/PollutionEvidenceQuest',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Fictional Citizen Science Pollution Evidence Quest progress snapshots (no personal data)'
+  },
+  'civicbridge_ward_boundary_sim_v1': {
+    owner: 'Learn/WardBoundarySimulator',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Fictional Municipal Boundary Change Impact Simulator progress snapshots (no personal data)'
+  },
+  'civicbridge_kiosk_usability_v1': {
+    owner: 'Learn/KioskUsabilityChallenge',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Fictional Public Digital Kiosk Usability Challenge progress snapshots (no personal data)'
+  },
+  'civicbridge_volunteer_dispatch_v1': {
+    owner: 'Learn/VolunteerDispatchSimulation',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Fictional Community Volunteer Dispatch Simulation progress snapshots (no personal data)'
+  },
+  'civicbridge_bias_investigation_v1': {
+    owner: 'Learn/CivicDataBiasInvestigationGame',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Fictional Civic Data Bias Investigation Game progress snapshots (no personal data)'
+  },
+  'civicbridge_public_asset_mystery_v1': {
+    owner: 'Learn/PublicAssetMystery',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Fictional Public Asset Ownership Mystery progress snapshots (no personal data)'
+  },
+'chs_bulk_waste_booking_v1': {
+    owner: 'Services/BulkWastePickupGuide',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user clears saved checklist or withdraws storage consent',
+    consentRequired: true,
+    description: 'Sanitized local bulk waste pickup checklist, custom locality rules, and masked booking reference tracker (no personal data)'
+  },
+  'chs_animal_carcass_removal_v1': {
+    owner: 'Services/AnimalCarcassRemoval',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user deletes requests or withdraws storage consent',
+    consentRequired: true,
+    description: 'Sanitized approximate-location carcass removal requests, docket acknowledgements, and completion receipts (no personal data or precise reporter location)'
+  },
+  'civicbridge_data_interop_quest_v1': {
+    owner: 'Learn/DataInteropQuest',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Synthetic Local Government Data Interoperability Quest progress snapshots (no personal data)'
+  },
+  'civicbridge_evidence_redaction_v1': {
+    owner: 'Learn/CivicEvidenceRedactionPuzzle',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Synthetic Civic Evidence Redaction Puzzle progress snapshots (segment action IDs and stage choices only; no personal data)'
+  },
+  'civicbridge_park_equipment_repair_v1': {
+    owner: 'Parks/EquipmentRepairBoard',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets local board data or withdraws storage consent',
+    consentRequired: true,
+    description: 'Non-identifying park equipment defect reports, corrections, and authority inspection logs (zero PII, zero images)'
+  },
+  'chs_water_standpost_repairs_v1': {
+    owner: 'Civic/WaterStandpostRepair',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Consent-gated local device storage; user can correct, export, or delete any/all reports anytime',
+    consentRequired: true,
+    description: 'No-login public drinking-water standpost repair reports and repair milestone tracking (no personal or household consumption data)'
+  },
+  'chs_cd_debris_records_v1': {
+    owner: 'Civic/ConstructionDebrisFinder',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent; supports individual correction/deletion and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Minimised C&D waste disposal & receipt logs (non-personal site label, ward, stream, masked challan ref)'
+  },
+  'civicbridge_scheme_change_impact_v1': {
+    owner: 'Learn/SchemeChangeImpactSimulator',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Fictional Public Scheme Change-Impact Simulator progress snapshots (no personal data)'
+  },
+  'civicbridge_ethics_dilemma_v1': {
+    owner: 'Learn/CivicEthicsDilemmaSimulator',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Synthetic Civic Ethics Dilemma Simulator progress snapshots (decision IDs and redaction actions only; no personal data)'
+  },
+  'chs_transit_disruption_game_progress': {
+    owner: 'Learn/TransitDisruptionGame',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit player consent; cleared on reset or consent withdrawal',
+    consentRequired: true,
+    description: 'Synthetic public transport disruption response game progress (scenario slug, stage, reroute choices, no personal data)'
+  },
+  'civicbridge_community_mediation_v1': {
+    owner: 'Learn/CommunityMediationArena',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets exercise progress or withdraws storage consent',
+    consentRequired: true,
+    description: 'Fictional Community Mediation Practice Arena progress & non-binding draft clauses (no personal data)'
+  },
+  'chs_library_facility_feedback_v1': {
+    owner: 'Civic/LibraryFacilityFeedback',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent; supports individual correction/deletion and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Privacy-minimised public library facility & accessibility feedback logs (no personal identifiers, borrowing history, or reading preferences)'
+  },
+  'chs_service_reliability_quest_v1': {
+    owner: 'Learn/ServiceReliabilityQuest',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit learner consent; supports per-level reset, full delete, and consent revocation purge',
+    consentRequired: true,
+    description: 'Consent-gated synthetic practice progress for Digital Public Service Reliability Quest (level, stage, clue IDs, choices; no personal data)'
+  },
+'chs_meeting_minutes_game_v1': {
+    owner: 'Learn/MeetingMinutesReconstructionGame',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit learner consent; supports per-level reset, full delete, and consent revocation purge',
+    consentRequired: true,
+    description: 'Consent-gated synthetic practice progress for Public Meeting Minutes Reconstruction Game (level, stage, record IDs, choices; no personal data)'
+  },
+  'chs_supply_chain_resilience_progress': {
+    owner: 'Learn/SupplyChainResilienceGame',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit player consent; cleared on reset or consent withdrawal',
+    consentRequired: true,
+    description: 'Synthetic civic supply chain resilience game progress (scenario slug, stage, zone allocations, escalation choice, no personal or clinical data)'
   }
 };
 
@@ -78,8 +334,8 @@ export const PROHIBITED_STORAGE_PATTERNS = [
 
 /**
  * Validates a storage write attempt against allowlist and sensitive leak patterns.
- * @param {string} key 
- * @param {any} value 
+ * @param {string} key
+ * @param {any} value
  * @param {'localStorage'|'sessionStorage'} [targetStorage='localStorage']
  * @returns {Object} validation result
  */
@@ -124,8 +380,8 @@ export function inspectStorageWrite(key, value, targetStorage = 'localStorage') 
 
 /**
  * Executes safe storage write guarded against sensitive leaks and unapproved keys.
- * @param {string} key 
- * @param {any} value 
+ * @param {string} key
+ * @param {any} value
  * @param {Storage} [storage=localStorage]
  * @returns {boolean} success
  */
@@ -173,7 +429,6 @@ export function purgeCitizenStorageOnConsentWithdrawal(storage = typeof localSto
   return purged;
 }
 
-
 export const STORAGE_EXPORT_POLICY = {
   ALLOW_EXPORT: true,
   EXCLUDED_KEY_PATTERNS: ['token', 'secret', 'password', 'key'],
@@ -198,7 +453,6 @@ export function exportSanitizedCitizenStorage(storage = typeof localStorage !== 
     try {
       const val = storage.getItem(key);
       if (val !== null) {
-        // Double check against prohibited patterns before export
         const check = inspectStorageWrite(key, val, itemDef.storageType);
         if (check.allowed) {
           exportPackage.entries[key] = {
@@ -218,7 +472,7 @@ export function exportSanitizedCitizenStorage(storage = typeof localStorage !== 
 
 /**
  * Verifies that a storage module audit scan passes all CI assertions.
- * @param {Object} auditReport 
+ * @param {Object} auditReport
  * @returns {boolean}
  */
 export function assertStorageCompliance(auditReport = {}) {
