@@ -64,6 +64,7 @@ const RtiCaseManagerWorkspace = lazy(() => import('./pages/RtiCaseManagerWorkspa
 const RtiPreparationEnginePage = lazy(() => import('./pages/RtiPreparationEnginePage'));
 const TenderWatchlistWorkspace = lazy(() => import('./pages/TenderWatchlistWorkspace'));
 const WardWorksExplorerWorkspace = lazy(() => import('./pages/WardWorksExplorerWorkspace'));
+const WardBoundaryLookupPage = lazy(() => import('./pages/WardBoundaryLookupPage'));
 const StructuredFeedbackWorkspace = lazy(() => import('./pages/StructuredFeedbackWorkspace'));
 const OfflineDirectoryCacheWorkspace = lazy(() => import('./pages/OfflineDirectoryCacheWorkspace'));
 const SubmissionReceiptsWorkspace = lazy(() => import('./pages/SubmissionReceiptsWorkspace'));
@@ -837,6 +838,7 @@ function AppRoot() {
                             <Route path="/procurement-watchlist" element={<TenderWatchlistWorkspace />} />
                             <Route path="/ward-works-explorer" element={<WardWorksExplorerWorkspace />} />
                             <Route path="/ward-budget-outcome" element={<WardWorksExplorerWorkspace />} />
+                            <Route path="/ward-boundary-lookup" element={<WardBoundaryLookupPage />} />
                             <Route path="/structured-feedback" element={<StructuredFeedbackWorkspace />} />
                             <Route path="/feedback-categories" element={<StructuredFeedbackWorkspace />} />
                             <Route path="/offline-directory" element={<OfflineDirectoryCacheWorkspace />} />
