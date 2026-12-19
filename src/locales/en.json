@@ -23,6 +23,7 @@
     "neighbourhoodResource": "Neighbourhood Resource Exchange",
     "transgenderCertificate": "Transgender Certificate & Welfare",
     "addressChange": "Address Change Planner",
+    "captionQuest": "Accessibility Caption Quest",
     "safeMigrationGame": "Safe Migration Planning Game",
     "formExplainer": "Form Field Explainer",
     "counterDemand": "Counter Demand & Staffing",
@@ -130,6 +131,29 @@
     "title": "Citizen Emergency SOS & Rapid Helplines",
     "subtitle": "Verified 24x7 Government Emergency Call Centers",
     "dial_now": "Dial Now"
+  },
+  "captionQuest": {
+    "eyebrow": "Accessible Public Notice Editing Lab",
+    "badge": "Synthetic • Untimed • Auto + Human Review",
+    "pageTitle": "Civic Accessibility Caption Quest",
+    "pageSubtitle": "Practise repairing missing headings, reading order, alt text, video captions, plain language, and multilingual equivalents in synthetic public notices using automated checks plus human review.",
+    "untimedBadge": "Untimed Practice Mode — Learn at your pace",
+    "restartLevel": "Restart Level",
+    "consentCheckbox": "Save my practice progress locally in this browser (optional, explicit consent required).",
+    "resetProgress": "Reset Progress",
+    "deleteAllData": "Delete Saved Data",
+    "provenanceTitle": "Source Provenance, Jurisdiction & Review Status",
+    "staleOrUnverifiedFlag": "Stale or Unverified Material Flagged",
+    "verifiedSourcesHeading": "Verified Official Standards & Statutes",
+    "unverifiedSourcesHeading": "Stale or Unverified References (Flagged)",
+    "level1Title": "Level 1: Meaningful Headings & Reading Order",
+    "level1Title_plain": "Level 1: Clear Headings & Reading Order",
+    "level2Title": "Level 2: Alt Text & Complex Visuals",
+    "level2Title_plain": "Level 2: Image Descriptions (Alt Text)",
+    "level3Title": "Level 3: Captions, Transcripts & Audio/Video Briefings",
+    "level3Title_plain": "Level 3: Video Captions & Text Transcripts",
+    "level4Title": "Level 4: Plain Language & Multilingual Equivalents",
+    "level4Title_plain": "Level 4: Simple Words & Accurate Translations"
   },
   "siteDiary": {
     "eyebrow": "Civic Audit & Evidence Literacy",
@@ -430,7 +454,7 @@
     "offlineTitle": "Offline Mode:",
     "offlineBody": "Bundled synthetic mediation levels, scoring rubrics, and agreement builders work offline. External statutory links require connectivity."
   },
-"samarthNavigator": {
+  "samarthNavigator": {
     "title": "National Trust Samarth Residential & Respite-Care Navigator",
     "subtitle": "Official scheme rules, centre capacity & safety standards, jurisdiction directory, enquiry checklist, and privacy-safe family notes.",
     "badge": "Statutory Scheme Guide",

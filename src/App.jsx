@@ -228,6 +228,7 @@ const StreetVendorWorkspace = lazy(() => import('./pages/StreetVendorWorkspace')
 const DarkPatternsWorkspace = lazy(() => import('./pages/DarkPatternsWorkspace'));
 const AccessibilityAuditWorkspace = lazy(() => import('./pages/AccessibilityAuditWorkspace'));
 const AccessibilityComplaintTrackerWorkspace = lazy(() => import('./pages/AccessibilityComplaintTrackerWorkspace'));
+const CivicCaptionQuestPage = lazy(() => import('./pages/CivicCaptionQuestPage'));
 const DisabilityBenefitSimulatorPage = lazy(() => import('./pages/DisabilityBenefitSimulatorPage'));
 const AccessibilityConformanceTrackerPage = lazy(() => import('./pages/AccessibilityConformanceTrackerPage'));
 const LegalSourceReviewWorkspace = lazy(() => import('./pages/LegalSourceReviewWorkspace'));
@@ -765,6 +766,9 @@ function AppRoot() {
                             <Route path="/accessibility-complaint-tracker" element={<AccessibilityComplaintTrackerWorkspace />} />
                             <Route path="/accessibility-escalation" element={<AccessibilityComplaintTrackerWorkspace />} />
                             <Route path="/services/accessibility-tracker" element={<AccessibilityComplaintTrackerWorkspace />} />
+                            <Route path="/accessibility-caption-quest" element={<CivicCaptionQuestPage />} />
+                            <Route path="/notice-accessibility-quest" element={<CivicCaptionQuestPage />} />
+                            <Route path="/caption-quest" element={<CivicCaptionQuestPage />} />
                             <Route path="/disability-benefit-simulator" element={<DisabilityBenefitSimulatorPage />} />
                             <Route path="/disability-journey-simulator" element={<DisabilityBenefitSimulatorPage />} />
                             <Route path="/accessibility-conformance" element={<AccessibilityConformanceTrackerPage />} />

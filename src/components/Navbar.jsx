@@ -52,6 +52,7 @@ import {
   GraduationCap,
   FolderLock,
   ClipboardList,
+  Captions,
   Compass,
   Landmark,
   Car,
@@ -167,6 +168,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
           normalizedPath === '/address-change-planner' ||
           normalizedPath === '/address-change' ||
           normalizedPath === '/move-planner'
+        );
+      }
+
+      if (normalizedTarget === '/accessibility-caption-quest') {
+        return (
+          normalizedPath === '/accessibility-caption-quest' ||
+          normalizedPath === '/notice-accessibility-quest' ||
+          normalizedPath === '/caption-quest'
         );
       }
 
@@ -1220,7 +1229,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: HeartHandshake
               })}
 
-{renderNavLink({
+              {renderNavLink({
                 to: '/samarth-navigator',
                 activeTarget: '/samarth-navigator',
                 label: t('nav.samarthNavigator', 'Samarth Respite-Care Navigator'),
@@ -1637,6 +1646,11 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
               {renderNavLink({ to: '/accessibility-audit-workspace', label: 'Universal Accessibility Audit', icon: Scale })}
               {renderNavLink({ to: '/accessibility-tracker', label: 'Accessibility Complaint Tracker', icon: Scale })}
+              {renderNavLink({
+                to: '/accessibility-caption-quest',
+                label: t('nav.captionQuest', 'Accessibility Caption Quest'),
+                icon: Captions
+              })}
               {renderNavLink({
                 to: '/disability-benefit-simulator',
                 activeTarget: '/disability-benefit-simulator',
