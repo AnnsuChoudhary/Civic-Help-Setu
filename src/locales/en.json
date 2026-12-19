@@ -47,6 +47,7 @@
     "transitDisruptionGame": "Transit Disruption Game",
     "supplyChainResilienceGame": "Supply Chain Resilience Game",
     "communityMediationArena": "Community Mediation Arena",
+    "neighbourhoodNoiseLab": "Noise Evidence Lab",
     "womenDisabilitySupport": "Women & Disability Support",
     "communityBudgetGame": "Budget Assembly Game",
     "schemeChangeImpactSimulator": "Scheme Change-Impact Simulator",
@@ -364,5 +365,9 @@
     "subtitle": "Untimed systems simulation modeling medicine cold-chain buffers, potable water continuity, and sanitation consumables across disruptions—using fictional data with zero clinical recommendations.",
     "plainSubtitle": "Untimed practice using made-up towns to share drinking water, clinic cold-box kits, and flood sanitation supplies fairly without medical advice.",
     "consentHeading": "Consent-Gated Local Progress"
+  },
+  "noiseEvidenceLab": {
+    "title": "Neighbourhood Noise Evidence Lab: Build a Responsible Complaint Timeline",
+    "subtitle": "Practice lawful, safe, and privacy-respecting noise documentation using fictional time logs, location context, Noise Rules 2000 lookups, and chronological timelines."
   }
 }
