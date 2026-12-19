@@ -306,6 +306,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated synthetic practice progress for Digital Public Service Reliability Quest (level, stage, clue IDs, choices; no personal data)'
   },
+  'chs_trade_licence_noc_planner_v1': {
+    owner: 'Services/TradeLicenceNocPlanner',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent; supports export, clear, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated device-only trade licence renewal & NOC checklist progress, non-PII shop label, and local verification queue draft audit log (zero OTPs, passwords, Aadhaar, PAN, or docs)'
+  },
   'chs_cremation_booking_fee_audit_v1': {
     owner: 'Civic/CremationBookingFeeAudit',
     storageType: 'localStorage',

@@ -1340,6 +1340,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/trade-licence-noc-planner',
+                label: t('nav.tradeLicenceNocPlanner', 'Trade Licence & NOC Planner'),
+                icon: Store
+              })}
+
+              {renderNavLink({
                 to: '/fee-evidence',
                 activeTarget: '/fee-evidence',
                 label: 'Fee Evidence Assistant',
