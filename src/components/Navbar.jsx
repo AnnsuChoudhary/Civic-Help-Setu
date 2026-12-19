@@ -1310,6 +1310,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/school-transfer-guide',
+                label: 'School Transfer & Equivalence',
+                icon: GraduationCap,
+              })}
+
+              {renderNavLink({
                 to: '/exam-accommodation-planner',
                 label: 'Exam Accommodation Planner',
                 icon: FileText,

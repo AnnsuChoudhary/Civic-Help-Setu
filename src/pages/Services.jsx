@@ -394,6 +394,22 @@ const Services = () => {
               Inclusive Education Locator
             </Link>
             <Link
+              to="/school-transfer-guide"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              School Transfer &amp; Equivalence Guide
+            </Link>
+            <Link
               to="/exam-accommodation-planner"
               style={{
                 padding: '0.55rem 1.25rem',
