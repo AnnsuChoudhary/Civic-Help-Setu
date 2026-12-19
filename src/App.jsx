@@ -124,6 +124,7 @@ const TransitConcessionsDirectory = lazy(() => import('./pages/TransitConcession
 const EarlyInterventionDirectoryPage = lazy(() => import('./pages/EarlyInterventionDirectoryPage'));
 const InclusiveEducationLocator = lazy(() => import('./pages/InclusiveEducationLocator'));
 const WomenDisabilitySupportDirectory = lazy(() => import('./pages/WomenDisabilitySupportDirectory'));
+const NiramayaHealthInsuranceGuide = lazy(() => import('./pages/NiramayaHealthInsuranceGuide'));
 const WaterTankerTracker = lazy(() => import('./pages/WaterTankerTracker'));
 const RoadworkNoticeboard = lazy(() => import('./pages/RoadworkNoticeboard'));
 const WaterPointLocator = lazy(() => import('./pages/WaterPointLocator'));
@@ -531,6 +532,8 @@ function AppRoot() {
                             <Route path="/services/inclusive-education-locator" element={<InclusiveEducationLocator />} />
                             <Route path="/women-disability-support" element={<WomenDisabilitySupportDirectory />} />
                             <Route path="/services/women-disability-support" element={<WomenDisabilitySupportDirectory />} />
+                            <Route path="/niramaya-guide" element={<NiramayaHealthInsuranceGuide />} />
+                            <Route path="/services/niramaya-guide" element={<NiramayaHealthInsuranceGuide />} />
                             <Route path="/libraries" element={<LibraryDirectory />} />
                             <Route path="/address-change-planner" element={<AddressChangePlanner />} />
                             <Route path="/address-change" element={<AddressChangePlanner />} />
