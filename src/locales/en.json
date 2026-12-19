@@ -34,6 +34,7 @@
     "heatwaveRelief": "UP Heatwave & Cooling Map",
 
     "streetlights": "Streetlight Outages",
+    "siteDiaryInvestigator": "Site Diary Investigator",
 
 
     "signIn": "Sign In",
@@ -109,5 +110,25 @@
     "title": "Citizen Emergency SOS & Rapid Helplines",
     "subtitle": "Verified 24x7 Government Emergency Call Centers",
     "dial_now": "Dial Now"
+  },
+  "siteDiary": {
+    "eyebrow": "Civic Audit & Evidence Literacy",
+    "badge": "Synthetic • Untimed • Non-Competitive",
+    "pageTitle": "Public Works Site Diary Investigator",
+    "pageSubtitle": "Compare dated site photos, measurement sheets, contractor updates, and citizen observations to build an accurate chronology and flag gaps without making unsupported allegations.",
+    "syntheticBannerTitle": "Synthetic Training Exercise • Zero Sensitive Data Required • Non-Inference",
+    "syntheticBannerText": "All site photos, measurement sheets, contractor logs, and citizen observations here are fictional sample data. Never enter Aadhaar, bank details, passwords, OTPs, or private documents. Practice scores reflect learning feedback only and never infer eligibility, credibility, legal outcomes, or contractor risk.",
+    "consentCheckbox": "Save my practice progress locally in this browser (optional, explicit consent required).",
+    "resetProgress": "Reset Progress",
+    "deleteAllData": "Delete Saved Data",
+    "resumeSaved": "Resume Saved Session",
+    "provenanceTitle": "Source Provenance, Jurisdiction & Review Status",
+    "staleOrUnverifiedFlag": "Unverified or Stale Material Flagged",
+    "verifiedSourcesHeading": "Verified Official & Measurement Sources",
+    "unverifiedSourcesHeading": "Unverified Contractor & Citizen Observations",
+    "level1Title": "Level 1: Dated Site Photos vs. Contractor Daily Diary",
+    "level2Title": "Level 2: Measurement Sheets (MB) vs. Promised Work Order",
+    "level3Title": "Level 3: Citizen Observations & Corroboration Standards",
+    "level4Title": "Level 4: Build the Chronology & Choose Responsible Escalation"
   }
 }

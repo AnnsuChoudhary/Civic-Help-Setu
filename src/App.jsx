@@ -142,6 +142,7 @@ const PolicyEngineWorkspacePage = lazy(() => import('./pages/PolicyEngineWorkspa
 const ContractTestMarketplaceWorkspacePage = lazy(() => import('./pages/ContractTestMarketplaceWorkspace'));
 const FreshnessPredictionWorkspacePage = lazy(() => import('./pages/FreshnessPredictionWorkspace'));
 const RecommendationExperimentationWorkspacePage = lazy(() => import('./pages/RecommendationExperimentationWorkspace'));
+const SiteDiaryInvestigatorPage = lazy(() => import('./pages/SiteDiaryInvestigatorPage'));
 
 const ServicesFallback = () => (
   <div className="section">
@@ -379,6 +380,9 @@ function AppRoot() {
                             <Route path="/public-projects" element={<PublicProjectsWorkspace />} />
                             <Route path="/projects" element={<PublicProjectsWorkspace />} />
                             <Route path="/public-projects/:id" element={<PublicProjectsWorkspace />} />
+                            <Route path="/site-diary-investigator" element={<SiteDiaryInvestigatorPage />} />
+                            <Route path="/public-works-investigator" element={<SiteDiaryInvestigatorPage />} />
+                            <Route path="/site-diary-game" element={<SiteDiaryInvestigatorPage />} />
                             <Route path="/road-safety" element={<RoadSafetyDashboard />} />
                             <Route path="/blackspots" element={<RoadSafetyDashboard />} />
                             <Route path="/school-zone-safety" element={<UpSchoolZoneSafetyAudit />} />

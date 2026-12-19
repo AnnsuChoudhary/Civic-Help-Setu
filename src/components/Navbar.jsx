@@ -167,6 +167,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/site-diary-investigator') {
+        return (
+          normalizedPath === '/site-diary-investigator' ||
+          normalizedPath === '/public-works-investigator' ||
+          normalizedPath === '/site-diary-game'
+        );
+      }
+
 
       if (normalizedTarget === '/federated-data') {
         return (
@@ -1267,6 +1275,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 activeTarget: '/public-projects',
                 label: 'Public Project Timeline',
                 icon: Building2
+              })}
+
+              {renderNavLink({
+                to: '/site-diary-investigator',
+                label: t('nav.siteDiaryInvestigator', 'Site Diary Investigator'),
+                icon: ClipboardList
               })}
 
               {renderNavLink({
