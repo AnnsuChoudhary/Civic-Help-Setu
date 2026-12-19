@@ -63,6 +63,8 @@ export const ROUTE_PATTERNS = [
   '/nearby-offices',
   '/crematorium-directory',
   '/crematoriums',
+  '/cremation-booking-fee-audit',
+  '/services/cremation-booking-fee-audit',
   '/pds-shops',
   '/fair-price-shops',
   '/tenders',
@@ -213,6 +215,10 @@ export const ROUTE_PATTERNS = [
   '/market-measurement-complaint-guide',
   '/library-facility-feedback',
   '/office-signage-reporter',
+  '/scholarship-reconciliation',
+  '/scholarship-verification',
+  '/exam-accommodation-planner',
+  '/services/exam-accommodation-planner',
 ];
 
 export const UNKNOWN_ROUTE = '/[other]';
