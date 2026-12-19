@@ -215,6 +215,8 @@ export const ROUTE_PATTERNS = [
   '/market-measurement-complaint-guide',
   '/library-facility-feedback',
   '/office-signage-reporter',
+  '/property-tax-reassessment-planner',
+  '/services/property-tax-reassessment-planner',
   '/scholarship-reconciliation',
   '/scholarship-verification',
   '/exam-accommodation-planner',

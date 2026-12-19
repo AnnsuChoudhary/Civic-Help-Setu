@@ -306,6 +306,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated synthetic practice progress for Digital Public Service Reliability Quest (level, stage, clue IDs, choices; no personal data)'
   },
+  'chs_property_tax_reassessment_planner_v1': {
+    owner: 'Services/PropertyTaxReassessmentPlanner',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent; user can clear saved notes, cases, and human review drafts anytime',
+    consentRequired: true,
+    description: 'Sanitized local property tax objection checklist, masked case tracker, redacted private notes, and review drafts (zero credentials or PII)'
+  },
   'chs_trade_licence_noc_planner_v1': {
     owner: 'Services/TradeLicenceNocPlanner',
     storageType: 'localStorage',
