@@ -1384,6 +1384,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/niramaya-guide',
+                label: t('nav.niramayaGuide', 'Niramaya Health Insurance'),
+                icon: HeartPulse,
+              })}
+
+              {renderNavLink({
                 to: '/tenders',
                 label: t('nav.tenders', 'Tender Readiness'),
                 icon: FileText
