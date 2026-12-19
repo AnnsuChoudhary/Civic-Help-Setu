@@ -128,3 +128,11 @@ the audit record.
 Retry-safe writes need an idempotency key, and repeated submissions should
 not create duplicate authority records. Duplicate and conflicting records
 should enter a review queue rather than overwrite source history.
+
+## Source-change tests
+
+Test changed official pages, unavailable dependencies and malformed regional
+records. A source page change should not silently alter published guidance.
+Fixture contacts must be visibly labelled and cannot be mistaken for an
+operator's live support route. Search results should support filtering by
+region and jurisdiction and sorting by verification/review date.
