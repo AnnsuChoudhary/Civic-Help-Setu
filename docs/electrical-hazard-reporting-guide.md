@@ -89,3 +89,30 @@ Keep safety instructions and emergency guidance available locally. Retry
 official source or jurisdiction lookup without discarding entered text.
 Partial jurisdiction matches should prompt for a region/authority check rather
 than selecting a fallback automatically.
+
+## Official contact verification record
+
+Before enabling a regional contact, maintainers should retain the official
+page title, issuing organization, canonical URL, page/publication date,
+verification date, next-review date and a record of how ownership was checked.
+Do not publish scraped phone numbers or emergency numbers unless the official
+source explicitly and recently verifies them.
+
+## Boundary and fallback states
+
+- **Missing:** no verified regional record is available.
+- **Stale:** verification or review date exceeds the maintainer policy.
+- **Conflicting:** official sources disagree on authority or routing.
+- **Expired:** process guidance or contact record has passed its effective period.
+- **Unverified:** source exists but ownership/accuracy has not been checked.
+
+Fallback copy should remain actionable: keep away, contact emergency services
+for immediate danger, and use official utility/local authority directories
+without claiming that the result is current.
+
+## Interrupted journey
+
+Preserve entered approximate location and description in memory for retry
+within the current visit. If offline or source lookup fails, do not silently
+submit as current or route to an unverified authority. Offer retry and manual
+regional verification. For urgent danger, safety instructions remain visible.
