@@ -1555,5 +1555,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: 'Legal Source Review',
                 icon: Scale
               })}
-              {renderNavLink({
-                to
+
+            </div>
+          </div>
+        </>
+      )}
+
+    </nav>
+  );
+};
+
+export default Navbar;
