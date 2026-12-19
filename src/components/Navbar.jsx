@@ -61,6 +61,7 @@ import {
   Languages,
   MonitorCheck,
   EyeOff,
+  Package,
 } from 'lucide-react';
 
 import { useAuth } from '../context/AuthContext';
@@ -376,6 +377,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         return (
           normalizedPath === '/learn/transit-disruption-game' ||
           normalizedPath.startsWith('/learn/transit-disruption-game/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/supply-chain-resilience-game') {
+        return (
+          normalizedPath === '/learn/supply-chain-resilience-game' ||
+          normalizedPath.startsWith('/learn/supply-chain-resilience-game/')
         );
       }
 
@@ -1749,6 +1757,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 activeTarget: '/learn/transit-disruption-game',
                 label: t('nav.transitDisruptionGame', 'Transit Disruption Game'),
                 icon: Route
+              })}
+
+              {renderNavLink({
+                to: '/learn/supply-chain-resilience-game',
+                activeTarget: '/learn/supply-chain-resilience-game',
+                label: t('nav.supplyChainResilienceGame', 'Supply Chain Resilience Game'),
+                icon: Package
               })}
 
               {renderNavLink({
