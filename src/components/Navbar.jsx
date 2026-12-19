@@ -143,6 +143,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/community-energy-simulator') {
+        return (
+          normalizedPath === '/community-energy-simulator' ||
+          normalizedPath === '/energy-transition-simulator' ||
+          normalizedPath === '/local-power-mix'
+        );
+      }
+
       if (normalizedTarget === '/continuity-planner') {
         return (
           normalizedPath === '/continuity-planner' ||
@@ -1197,6 +1205,11 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/electricity-consumer-workspace',
                 label: 'Electricity & Consumer Rights',
                 icon: Zap
+              })}
+              {renderNavLink({
+                to: '/community-energy-simulator',
+                label: t('nav.energySimulator', 'Community Energy Simulator'),
+                icon: Sun
               })}
               {renderNavLink({ to: '/accessibility-audit-workspace', label: 'Universal Accessibility Audit', icon: Scale })}
               {renderNavLink({ to: '/accessibility-tracker', label: 'Accessibility Complaint Tracker', icon: Scale })}
