@@ -232,6 +232,7 @@ const CivicCaptionQuestPage = lazy(() => import('./pages/CivicCaptionQuestPage')
 const DisabilityBenefitSimulatorPage = lazy(() => import('./pages/DisabilityBenefitSimulatorPage'));
 const AccessibilityConformanceTrackerPage = lazy(() => import('./pages/AccessibilityConformanceTrackerPage'));
 const LegalSourceReviewWorkspace = lazy(() => import('./pages/LegalSourceReviewWorkspace'));
+const PublicDataVizChallengePage = lazy(() => import('./pages/PublicDataVizChallengePage'));
 const RtiRequestDesignStudioPage = lazy(() => import('./pages/RtiRequestDesignStudioPage'));
 const LegalServicesAuthorityPage = lazy(() => import('./pages/LegalServicesAuthorityPage'));
 const CivicContributionPipelineWorkspace = lazy(() => import('./pages/CivicContributionPipelineWorkspace'));
@@ -790,6 +791,9 @@ function AppRoot() {
                             <Route path="/civic-contributions" element={<CivicContributionPipelineWorkspace />} />
                             <Route path="/contribution-pipeline" element={<CivicContributionPipelineWorkspace />} />
                             <Route path="/workspace-template-sources" element={<LegalSourceReviewWorkspace />} />
+                            <Route path="/public-data-viz-challenge" element={<PublicDataVizChallengePage />} />
+                            <Route path="/data-visualisation-challenge" element={<PublicDataVizChallengePage />} />
+                            <Route path="/data-viz-challenge" element={<PublicDataVizChallengePage />} />
                             <Route path="/rti-request-design-studio" element={<RtiRequestDesignStudioPage />} />
                             <Route path="/rti-design-studio" element={<RtiRequestDesignStudioPage />} />
                             <Route path="/rti-studio" element={<RtiRequestDesignStudioPage />} />
