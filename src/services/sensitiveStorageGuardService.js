@@ -297,6 +297,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Only stored with explicit learner consent; supports per-level reset, full delete, and consent revocation purge',
     consentRequired: true,
     description: 'Consent-gated synthetic practice progress for Digital Public Service Reliability Quest (level, stage, clue IDs, choices; no personal data)'
+  },
+  'civic_fare_revision_notes_v1': {
+    owner: 'Civic/FareRevisionExplainer',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent; supports per-record delete, JSON export, and consent revocation purge',
+    consentRequired: true,
+    description: 'Device-local passenger verification checklist and privacy-minimised evidence notes for Fare Revision Explainer (no credentials or PII)'
   }
 };
 

@@ -1281,6 +1281,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/fare-revision-explainer',
+                label: t('nav.fareRevisionExplainer', 'Transit Fare Revision Explainer'),
+                icon: MapPin,
+              })}
+
+              {renderNavLink({
                 to: '/women-disability-support',
                 label: t('nav.womenDisabilitySupport', 'Women & Disability Support'),
                 icon: HeartHandshake,
