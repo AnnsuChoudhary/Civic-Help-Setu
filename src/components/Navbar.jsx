@@ -52,6 +52,7 @@ import {
   GraduationCap,
   FolderLock,
   ClipboardList,
+  FileSearch,
   Captions,
   Compass,
   Landmark,
@@ -192,6 +193,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
           normalizedPath === '/continuity-planner' ||
           normalizedPath.startsWith('/continuity-planner/') ||
           normalizedPath === '/incident-drills'
+        );
+      }
+
+      if (normalizedTarget === '/rti-request-design-studio') {
+        return (
+          normalizedPath === '/rti-request-design-studio' ||
+          normalizedPath === '/rti-design-studio' ||
+          normalizedPath === '/rti-studio'
         );
       }
 
@@ -1679,6 +1688,11 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/legal-sources',
                 label: 'Legal Source Review',
                 icon: Scale
+              })}
+              {renderNavLink({
+                to: '/rti-request-design-studio',
+                label: t('nav.rtiDesignStudio', 'RTI Request Design Studio'),
+                icon: FileSearch
               })}
               {renderNavLink({
                 to: '/tenants',

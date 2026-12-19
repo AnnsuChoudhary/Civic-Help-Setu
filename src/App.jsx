@@ -232,6 +232,7 @@ const CivicCaptionQuestPage = lazy(() => import('./pages/CivicCaptionQuestPage')
 const DisabilityBenefitSimulatorPage = lazy(() => import('./pages/DisabilityBenefitSimulatorPage'));
 const AccessibilityConformanceTrackerPage = lazy(() => import('./pages/AccessibilityConformanceTrackerPage'));
 const LegalSourceReviewWorkspace = lazy(() => import('./pages/LegalSourceReviewWorkspace'));
+const RtiRequestDesignStudioPage = lazy(() => import('./pages/RtiRequestDesignStudioPage'));
 const LegalServicesAuthorityPage = lazy(() => import('./pages/LegalServicesAuthorityPage'));
 const CivicContributionPipelineWorkspace = lazy(() => import('./pages/CivicContributionPipelineWorkspace'));
 const RteAdmissionWorkspace = lazy(() => import('./pages/RteAdmissionWorkspace'));
@@ -789,6 +790,9 @@ function AppRoot() {
                             <Route path="/civic-contributions" element={<CivicContributionPipelineWorkspace />} />
                             <Route path="/contribution-pipeline" element={<CivicContributionPipelineWorkspace />} />
                             <Route path="/workspace-template-sources" element={<LegalSourceReviewWorkspace />} />
+                            <Route path="/rti-request-design-studio" element={<RtiRequestDesignStudioPage />} />
+                            <Route path="/rti-design-studio" element={<RtiRequestDesignStudioPage />} />
+                            <Route path="/rti-studio" element={<RtiRequestDesignStudioPage />} />
                             <Route path="/evidence-bundles" element={<VerifiableEvidenceBundleWorkspace />} />
                             <Route path="/verifiable-evidence-bundles" element={<VerifiableEvidenceBundleWorkspace />} />
                             <Route path="/evidence-dossier" element={<EvidenceDossierWorkspace />} />
