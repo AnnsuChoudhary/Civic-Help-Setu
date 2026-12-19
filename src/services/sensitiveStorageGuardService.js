@@ -314,6 +314,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated synthetic practice progress for Digital Public Service Reliability Quest (level, stage, clue IDs, choices; no personal data)'
   },
+  'chs_product_recall_aggregator_v1': {
+    owner: 'Civic/ProductRecallAggregator',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Device-local only; supports per-notice delete, clear-all, JSON export, and consent withdrawal purge',
+    consentRequired: true,
+    description: 'Device-local recall action checklists, privacy-screened evidence notes, separated unverified observations, and human-review audit log'
+  },
   'civic_fare_revision_notes_v1': {
     owner: 'Civic/FareRevisionExplainer',
     storageType: 'localStorage',

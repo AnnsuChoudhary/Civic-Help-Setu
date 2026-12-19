@@ -140,6 +140,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/product-recalls') {
+        return (
+          normalizedPath === '/product-recalls' ||
+          normalizedPath === '/services/product-recalls'
+        );
+      }
+
       if (normalizedTarget === '/tenders') {
         return (
           normalizedPath === '/tenders' ||
@@ -1316,6 +1323,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 activeTarget: '/early-intervention-directory',
                 label: t('nav.earlyInterventionDirectory', 'Early Intervention & Support'),
                 icon: HeartPulse
+              })}
+
+              {renderNavLink({
+                to: '/product-recalls',
+                activeTarget: '/product-recalls',
+                label: t('nav.productRecalls', 'Product Recalls & Alerts'),
+                icon: ShieldAlert
               })}
 
               {renderNavLink({
