@@ -156,6 +156,7 @@ const FormFieldTranslationMemoryWorkspace = lazy(() => import('./pages/FormField
 const NoticeOrderExplainerWorkspace = lazy(() => import('./pages/NoticeOrderExplainerWorkspace'));
 const CaregiverChecklistWorkspace = lazy(() => import('./pages/CaregiverChecklistWorkspace'));
 const CaregiverBenefitsDirectory = lazy(() => import('./pages/CaregiverBenefitsDirectory'));
+const SamarthNavigatorPage = lazy(() => import('./pages/SamarthNavigatorPage'));
 const SeniorProxyAssistanceWorkspace = lazy(() => import('./pages/SeniorProxyAssistanceWorkspace'));
 const MgnregaEvidenceWorkspace = lazy(() => import('./pages/MgnregaEvidenceWorkspace'));
 const GuidedChecklistBuilderPage = lazy(() => import('./pages/GuidedChecklistBuilderPage'));
@@ -585,6 +586,8 @@ function AppRoot() {
                             <Route path="/caregiver-benefits" element={<CaregiverBenefitsDirectory />} />
                             <Route path="/services/caregiver-benefits" element={<CaregiverBenefitsDirectory />} />
                             <Route path="/caregiver-allowance-directory" element={<CaregiverBenefitsDirectory />} />
+                            <Route path="/samarth-navigator" element={<SamarthNavigatorPage />} />
+                            <Route path="/services/samarth-navigator" element={<SamarthNavigatorPage />} />
                             <Route path="/status" element={<ServiceAvailabilityStatusPage />} />
                             <Route path="/service-status" element={<ServiceAvailabilityStatusPage />} />
                             <Route path="/draft-retention" element={<DraftRetentionCleanupWorkspace />} />

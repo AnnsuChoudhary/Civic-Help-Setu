@@ -1220,6 +1220,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: HeartHandshake
               })}
 
+{renderNavLink({
+                to: '/samarth-navigator',
+                activeTarget: '/samarth-navigator',
+                label: t('nav.samarthNavigator', 'Samarth Respite-Care Navigator'),
+                icon: Home
+              })}
+
               {renderNavLink({
                 to: '/scholarship-reconciliation',
                 activeTarget: '/scholarship-reconciliation',

@@ -146,6 +146,8 @@ export const ROUTE_PATTERNS = [
   '/solid-waste-workspace',
   '/bulk-waste-audit',
   '/bulk-waste-pickup',
+  '/samarth-navigator',
+  '/services/samarth-navigator',
   '/services/bulk-waste-pickup',
   '/ngt-compensation',
   '/clinical-establishment-workspace',

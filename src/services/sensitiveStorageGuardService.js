@@ -162,6 +162,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Fictional Citizen Science Pollution Evidence Quest progress snapshots (no personal data)'
   },
+  'civicbridge_samarth_care_notes_v1': {
+    owner: 'Services/SamarthNavigator',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user deletes state or all notes',
+    consentRequired: false,
+    description: 'PII-blocked local family/care enquiry notes for National Trust Samarth Navigator (no Aadhaar, PAN, phone, email, or medical IDs)'
+  },
   'civicbridge_ward_boundary_sim_v1': {
     owner: 'Learn/WardBoundarySimulator',
     storageType: 'localStorage',
