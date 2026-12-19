@@ -147,3 +147,4 @@ explicit freshness timestamp.
 
 Documentation-only maintenance records need no build when there is no code
 change. Content changes require the same source-freshness and privacy review.
+Source changes should be reviewed as civic data updates.
