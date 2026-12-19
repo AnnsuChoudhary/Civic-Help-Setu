@@ -329,6 +329,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Only stored with explicit player consent; cleared on reset or consent withdrawal',
     consentRequired: true,
     description: 'Synthetic civic supply chain resilience game progress (scenario slug, stage, zone allocations, escalation choice, no personal or clinical data)'
+  },
+  'chs_land_mutation_planner_v1': {
+    owner: 'Civic/LandMutationCasePlanner',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Consent-gated local device storage; supports deletion and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Private local land mutation case notes, masked application references, notice/hearing/appeal milestones, and checklist progress (zero OTPs, passwords, Aadhaar, PAN, or personal contact info)'
   }
 };
 
