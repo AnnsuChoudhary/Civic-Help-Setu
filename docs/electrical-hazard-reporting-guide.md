@@ -116,3 +116,15 @@ Preserve entered approximate location and description in memory for retry
 within the current visit. If offline or source lookup fails, do not silently
 submit as current or route to an unverified authority. Offer retry and manual
 regional verification. For urgent danger, safety instructions remain visible.
+
+## Moderation and audit
+
+Publishing or changing a regional authority record should require the
+appropriate reviewer role. Corrections should retain who proposed the change,
+when it was proposed, source evidence, review rationale and publication
+status. Avoid storing precise incident locations or personal identifiers in
+the audit record.
+
+Retry-safe writes need an idempotency key, and repeated submissions should
+not create duplicate authority records. Duplicate and conflicting records
+should enter a review queue rather than overwrite source history.
