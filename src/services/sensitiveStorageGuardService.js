@@ -297,6 +297,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Only stored with explicit learner consent; supports per-level reset, full delete, and consent revocation purge',
     consentRequired: true,
     description: 'Consent-gated synthetic practice progress for Digital Public Service Reliability Quest (level, stage, clue IDs, choices; no personal data)'
+  },
+  'chs_meeting_minutes_game_v1': {
+    owner: 'Learn/MeetingMinutesReconstructionGame',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit learner consent; supports per-level reset, full delete, and consent revocation purge',
+    consentRequired: true,
+    description: 'Consent-gated synthetic practice progress for Public Meeting Minutes Reconstruction Game (level, stage, record IDs, choices; no personal data)'
   }
 };
 
