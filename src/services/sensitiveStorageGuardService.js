@@ -218,6 +218,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Sanitized approximate-location carcass removal requests, docket acknowledgements, and completion receipts (no personal data or precise reporter location)'
   },
+  'chs_procurement_monitor_v1': {
+    owner: 'Procurement/TenderAccessibilityMonitor',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user resets notice notes or withdraws storage consent',
+    consentRequired: true,
+    description: 'Consent-gated local small-supplier tender readiness checklists, redacted evidence notes, and low-bandwidth preference (no credentials or PII)'
+  },
   'civicbridge_data_interop_quest_v1': {
     owner: 'Learn/DataInteropQuest',
     storageType: 'localStorage',
