@@ -97,6 +97,7 @@ const AccommodationRequestGuidePage = lazy(() => import('./pages/AccommodationRe
 const LearnRoutes = lazy(() => import('./learn/LearnRoutes'));
 const PropertyTaxNoDuesGuidePage = lazy(() => import('./pages/PropertyTaxNoDuesGuidePage'));
 const SmallBusinessLicencePage = lazy(() => import('./pages/SmallBusinessLicencePage'));
+const TradeLicenceNocPlannerPage = lazy(() => import('./pages/TradeLicenceNocPlannerPage'));
 const FireSafetyGuidePage = lazy(() => import('./pages/FireSafetyGuidePage'));
 const ReliefDocumentReadinessPage = lazy(() => import('./pages/ReliefDocumentReadinessPage'));
 const TreePermissionGuidePage = lazy(() => import('./pages/TreePermissionGuidePage'));
@@ -374,6 +375,8 @@ function AppRoot() {
                             } />
                             <Route path="/services/business-licence-checklist" element={<SmallBusinessLicencePage />} />
                             <Route path="/business-licence-checklist" element={<SmallBusinessLicencePage />} />
+                            <Route path="/services/trade-licence-noc-planner" element={<TradeLicenceNocPlannerPage />} />
+                            <Route path="/trade-licence-noc-planner" element={<TradeLicenceNocPlannerPage />} />
                             <Route path="/services/fire-noc-guide" element={<FireSafetyGuidePage />} />
                             <Route path="/fire-noc-guide" element={<FireSafetyGuidePage />} />
                             <Route path="/services/transgender-certificate-welcome" element={<TransgenderCertificateWelfarePage />} />

@@ -35,6 +35,8 @@ export const ROUTE_PATTERNS = [
   '/property-tax-no-dues',
   '/services/business-licence-checklist',
   '/business-licence-checklist',
+  '/services/trade-licence-noc-planner',
+  '/trade-licence-noc-planner',
   '/services/fire-noc-guide',
   '/fire-noc-guide',
   '/services/transgender-certificate-welcome',
