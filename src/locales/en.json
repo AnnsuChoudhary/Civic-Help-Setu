@@ -29,6 +29,7 @@
     "heatwaveRelief": "UP Heatwave & Cooling Map",
     "heatEquityDetective": "Heat Equity Detective",
     "streetlights": "Streetlight Outages",
+    "disabilitySimulator": "Disability Benefit Simulator",
     "facilityMaintenanceGame": "Facility Maintenance Game",
     "civicRightsEscapeRoom": "Civic Rights Escape Room",
     "impactEvaluationLab": "Impact Evaluation Lab",
@@ -46,7 +47,9 @@
     "emergencyRelayGame": "Emergency Relay Game",
     "dataInteroperabilityQuest": "Data Interoperability Quest",
     "transitDisruptionGame": "Transit Disruption Game",
+    "supplyChainResilienceGame": "Supply Chain Resilience Game",
     "communityMediationArena": "Community Mediation Arena",
+    "neighbourhoodNoiseLab": "Noise Evidence Lab",
     "womenDisabilitySupport": "Women & Disability Support",
     "communityBudgetGame": "Budget Assembly Game",
     "schemeChangeImpactSimulator": "Scheme Change-Impact Simulator",
@@ -123,6 +126,24 @@
     "title": "Citizen Emergency SOS & Rapid Helplines",
     "subtitle": "Verified 24x7 Government Emergency Call Centers",
     "dial_now": "Dial Now"
+  },
+  "disabilitySimulator": {
+    "eyebrow": "Process Barrier Practice",
+    "badge": "Synthetic & Untimed",
+    "pageTitle": "Disability Benefit Journey Simulator",
+    "pageSubtitle": "Practise finding and fixing certificate, accommodation, application status, and appeal process barriers using configurable state rules and synthetic sample cases.",
+    "packTitle": "Disability Benefit Journey Simulator: Find & Fix Process Barriers",
+    "privacyHeading": "Synthetic Practice Data & Consent Controls",
+    "configHeading": "Configure State Rules & Practice Mode",
+    "summaryHeading": "Learning Reflection (Non-Competitive)",
+    "provenanceHeading": "Jurisdiction, Effective Date & Source Provenance",
+    "loadingTitle": "Loading Disability Benefit Journey Simulator…",
+    "loadingMessage": "Preparing synthetic scenarios, state rules, and verified provenance references.",
+    "errorTitle": "Unable to start simulator",
+    "emptyTitle": "No simulator scenarios available",
+    "emptyMessage": "There are currently no levels configured in this scenario pack.",
+    "offlineTitle": "You are offline",
+    "offlineMessage": "Offline mode active: practice scenarios run locally from bundled rules, while external government portal links require an internet connection."
   },
   "facility_maintenance_game": {
     "title": "Public Facility Maintenance Prioritisation Game",
@@ -378,5 +399,17 @@
       "payment": "3. Payment vs Bank Credit",
       "grievance": "4. Grievance Chronology & Print"
     }
+  },
+  "supplyChainResilienceGame": {
+    "backToLearn": "All learning tools",
+    "title": "Civic Supply Chain Resilience Game: Keep Essential Services Running",
+    "plainTitle": "Supply Chain Resilience Game: Keep Water, Medicine & Sanitation Moving",
+    "subtitle": "Untimed systems simulation modeling medicine cold-chain buffers, potable water continuity, and sanitation consumables across disruptions—using fictional data with zero clinical recommendations.",
+    "plainSubtitle": "Untimed practice using made-up towns to share drinking water, clinic cold-box kits, and flood sanitation supplies fairly without medical advice.",
+    "consentHeading": "Consent-Gated Local Progress"
+  },
+  "noiseEvidenceLab": {
+    "title": "Neighbourhood Noise Evidence Lab: Build a Responsible Complaint Timeline",
+    "subtitle": "Practice lawful, safe, and privacy-respecting noise documentation using fictional time logs, location context, Noise Rules 2000 lookups, and chronological timelines."
   }
 }

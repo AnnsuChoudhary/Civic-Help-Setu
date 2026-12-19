@@ -213,6 +213,8 @@ export const ROUTE_PATTERNS = [
   '/office-signage-reporter',
   '/scholarship-reconciliation',
   '/scholarship-verification',
+  '/exam-accommodation-planner',
+  '/services/exam-accommodation-planner',
 ];
 
 export const UNKNOWN_ROUTE = '/[other]';
