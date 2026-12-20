@@ -27,16 +27,14 @@
     "heatwaveRelief": "UP Heatwave & Cooling Map",
     "streetlights": "Streetlight Outages",
     "energySimulator": "Community Energy Simulator",
-
     "waterCommonsSimulator": "Local Water Commons Simulation",
-
+    "cyberSafetyEscapeRoom": "Cyber-Safety Escape Room",
     "outbreakSimulator": "Outbreak Info Simulator",
     "schoolAuditQuest": "School Audit Quest",
     "streetVendorSimulator": "Street Vendor Livelihood Simulator",
     "forestCommonsGame": "Forest Commons Game",
     "transitRescueGame": "Transit Network Rescue",
     "civicLanguageDecoder": "Civic Language Decoder",
-
     "municipalContractMonitor": "Municipal Contract Monitor",
     "disabilityGrievanceNavigator": "Disability Grievance & Commissioner Navigator",
     "pwdDisasterSupport": "PwD Disaster & Device Support",
@@ -132,7 +130,6 @@
     "stage4Title": "Stage 4: Affordability, Energy Access & Citizen Redressal",
     "stage4Title_plain": "Stage 4: Fair Bills & Helping Every Home Stay Powered"
   },
-
   "waterCommons": {
     "eyebrow": "Watershed Stewardship & Water Equity",
     "badge": "Synthetic • Explicit Assumptions • Untimed",
@@ -147,7 +144,24 @@
     "stage3Title_plain": "Stage 3: Spotting Dirty Water & Warning Neighbours",
     "stage4Title": "Stage 4: Household Demand & Equitable Access",
     "stage4Title_plain": "Stage 4: Balancing Home Demand & Fair Access"
-
+  },
+  "cyberEscape": {
+    "eyebrow": "Citizen Cyber-Safety & Scam Defense",
+    "badge": "Mock Screens Only • Zero Personal Data • Untimed",
+    "pageTitle": "Civic Cyber-Safety Escape Room: Defend a Fictional Service Account",
+    "pageSubtitle": "Navigate five interactive defense rooms covering phishing, OTP theft, fake portals, impersonation, and safe reporting using synthetic mock screens and verified official guidance.",
+    "syntheticBadge": "FICTIONAL MOCK SCREENS ONLY",
+    "room1Title": "Room 1: Phishing Alert — Urgent Subsidy Suspension",
+    "room1Title_plain": "Room 1: Spotting a Fake Urgent Message",
+    "room2Title": "Room 2: OTP Theft & Screen-Share Trap",
+    "room2Title_plain": "Room 2: Stopping OTP & Screen-Share Scams",
+    "room3Title": "Room 3: Fake Portals & Lookalike Domains",
+    "room3Title_plain": "Room 3: Spotting Fake Lookalike Websites",
+    "room4Title": "Room 4: Impersonation & Coercion Defense",
+    "room4Title_plain": "Room 4: Spotting Fake Officers & Scare Calls",
+    "room5Title": "Room 5: Containment, Evidence & Safe Reporting",
+    "room5Title_plain": "Room 5: Locking Down & Reporting Safely"
+  },
   "schoolAudit": {
     "eyebrow": "Public School Evidence & Grievance Literacy",
     "badge": "Fictional Schools • Child-Safe • Untimed",
@@ -191,7 +205,6 @@
     "stage3Title_plain": "Stage 3: Renewing Permits & Protecting Fresh Stock",
     "stage4Title": "Stage 4: Section 18 Relocation Notice, Livelihood Impact & Redressal",
     "stage4Title_plain": "Stage 4: Checking a Move Notice & Protecting Your Income"
-
   },
   "contractMonitor": {
     "eyebrow": "Public Works Oversight & Audit Literacy",

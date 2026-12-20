@@ -1,4 +1,3 @@
-
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
@@ -28,7 +27,6 @@ import {
   KeyRound,
   Store,
   Trees,
-  FileBadge,
   GitCompare,
   Calendar,
   HelpCircle,
@@ -57,15 +55,10 @@ import {
   Captions,
   Compass,
   Landmark,
-  Car,
-  UtensilsCrossed,
   Radio,
-  Wrench,
-  Vote,
   Languages,
   MonitorCheck,
   EyeOff,
-  Package,
 } from 'lucide-react';
 
 import { useAuth } from '../context/AuthContext';
@@ -193,6 +186,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
           normalizedPath === '/water-commons-simulator' ||
           normalizedPath === '/water-commons' ||
           normalizedPath === '/watershed-simulation'
+        );
+      }
+
+      if (normalizedTarget === '/cyber-safety-escape-room') {
+        return (
+          normalizedPath === '/cyber-safety-escape-room' ||
+          normalizedPath === '/defend-service-account' ||
+          normalizedPath === '/cyber-escape-room'
         );
       }
 
@@ -491,9 +492,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
       }
 
       if (normalizedTarget === '/learn/community-mediation-arena') {
+        return (
+          normalizedPath === '/learn/community-mediation-arena' ||
+          normalizedPath.startsWith('/learn/community-mediation-arena/')
+        );
+      }
 
-if (normalizedTarget === '/outbreak-info-simulator') {
-
+      if (normalizedTarget === '/outbreak-info-simulator') {
         return (
           normalizedPath === '/outbreak-info-simulator' ||
           normalizedPath === '/public-health-outbreak-simulator' ||
@@ -523,7 +528,6 @@ if (normalizedTarget === '/outbreak-info-simulator') {
           normalizedPath === '/language-decoder' ||
           normalizedPath === '/notice-decoder'
         );
-
       }
 
       if (normalizedTarget === '/learn/pollution-evidence-quest') {
@@ -1564,6 +1568,12 @@ if (normalizedTarget === '/outbreak-info-simulator') {
               })}
 
               {renderNavLink({
+                to: '/cyber-safety-escape-room',
+                label: t('nav.cyberSafetyEscapeRoom', 'Cyber-Safety Escape Room'),
+                icon: ShieldAlert
+              })}
+
+              {renderNavLink({
                 to: '/learn/impact-evaluation-lab',
                 activeTarget: '/learn/impact-evaluation-lab',
                 label: t('nav.impactEvaluationLab', 'Impact Evaluation Lab'),
@@ -1731,6 +1741,12 @@ if (normalizedTarget === '/outbreak-info-simulator') {
               })}
 
               {renderNavLink({
+                to: '/outbreak-info-simulator',
+                label: t('nav.outbreakSimulator', 'Outbreak Info Simulator'),
+                icon: Radio
+              })}
+
+              {renderNavLink({
                 to: '/electricity-consumer-workspace',
                 label: 'Electricity & Consumer Rights',
                 icon: Zap
@@ -1739,6 +1755,21 @@ if (normalizedTarget === '/outbreak-info-simulator') {
                 to: '/community-energy-simulator',
                 label: t('nav.energySimulator', 'Community Energy Simulator'),
                 icon: Sun
+              })}
+              {renderNavLink({
+                to: '/forest-commons-game',
+                label: t('nav.forestCommonsGame', 'Forest Commons Game'),
+                icon: Trees
+              })}
+              {renderNavLink({
+                to: '/transit-rescue-game',
+                label: t('nav.transitRescueGame', 'Transit Network Rescue'),
+                icon: Route
+              })}
+              {renderNavLink({
+                to: '/civic-language-decoder',
+                label: t('nav.civicLanguageDecoder', 'Civic Language Decoder'),
+                icon: Languages
               })}
               {renderNavLink({ to: '/accessibility-audit-workspace', label: 'Universal Accessibility Audit', icon: Scale })}
               {renderNavLink({ to: '/accessibility-tracker', label: 'Accessibility Complaint Tracker', icon: Scale })}
@@ -2117,6 +2148,3 @@ if (normalizedTarget === '/outbreak-info-simulator') {
 };
 
 export default Navbar;
-
-      }
-
