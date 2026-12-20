@@ -554,6 +554,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated overseas service checklist progress, non-PII preparation notes, and revocable share grant metadata (zero passwords, OTPs, Aadhaar, PAN, passport/visa numbers, phone, emails, or document scans)'
   },
+'chs_family_emergency_vault_v1': {
+    owner: 'Civic/FamilyEmergencyVault',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Opt-in consent-gated local AES-256-GCM encrypted emergency profile with bounded retention (7/30/90 days), auto-expiry purge, revocable share grants, and sanitized access logs (zero passport scans, passwords, OTPs, or financial credentials)',
+    consentRequired: true,
+    description: 'Encrypted Indian family emergency contact hints, policy references, document-location hints, revocable family share grants, and sanitized access logs'
+  },
   'chs_cross_border_scam_guide_v1': {
     owner: 'Civic/CrossBorderScamReportingGuide',
     storageType: 'localStorage',
