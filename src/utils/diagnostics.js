@@ -249,6 +249,9 @@ export const ROUTE_PATTERNS = [
   '/international-services',
   '/international-services-access',
   '/overseas-services-guide',
+  '/overseas-rule-verification',
+  '/overseas-source-registry',
+  '/international-rule-changes',
 ];
 
 export const UNKNOWN_ROUTE = '/[other]';
