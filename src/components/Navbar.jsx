@@ -187,6 +187,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/civic-language-decoder') {
+        return (
+          normalizedPath === '/civic-language-decoder' ||
+          normalizedPath === '/language-decoder' ||
+          normalizedPath === '/notice-decoder'
+        );
+      }
+
       if (normalizedTarget === '/public-data-viz-challenge') {
         return (
           normalizedPath === '/public-data-viz-challenge' ||
@@ -1584,6 +1592,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/learn/translation-quality-tournament',
                 activeTarget: '/learn/translation-quality-tournament',
                 label: t('nav.translationTournament', 'Translation Tournament'),
+                icon: Languages
+              })}
+
+              {renderNavLink({
+                to: '/civic-language-decoder',
+                label: t('nav.civicLanguageDecoder', 'Civic Language Decoder'),
                 icon: Languages
               })}
 
