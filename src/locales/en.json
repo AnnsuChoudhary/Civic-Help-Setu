@@ -26,6 +26,7 @@
     "upJanSunwai": "UP Jan Sunwai & Hearings",
     "heatwaveRelief": "UP Heatwave & Cooling Map",
     "streetlights": "Streetlight Outages",
+    "energySimulator": "Community Energy Simulator",
     "municipalContractMonitor": "Municipal Contract Monitor",
     "disabilityGrievanceNavigator": "Disability Grievance & Commissioner Navigator",
     "pwdDisasterSupport": "PwD Disaster & Device Support",
@@ -104,6 +105,21 @@
     "title": "Citizen Emergency SOS & Rapid Helplines",
     "subtitle": "Verified 24x7 Government Emergency Call Centers",
     "dial_now": "Dial Now"
+  },
+  "energySim": {
+    "eyebrow": "Local Clean Energy & Tariff Equity",
+    "badge": "Synthetic • Explicit Assumptions • Untimed",
+    "pageTitle": "Community Energy Transition Simulator",
+    "pageSubtitle": "Plan a fair local power mix balancing rooftop solar, grid reliability, affordability, land use, and energy access using transparent synthetic scenarios.",
+    "syntheticBadge": "SYNTHETIC SCENARIO DATA",
+    "stage1Title": "Stage 1: Rooftop Solar & Fair Metering Design",
+    "stage1Title_plain": "Stage 1: Putting Solar on Roofs & Fair Billing",
+    "stage2Title": "Stage 2: Grid Reliability, Storage & Peak Shifting",
+    "stage2Title_plain": "Stage 2: Keeping Power Steady After Sunset",
+    "stage3Title": "Stage 3: Land Use, Agrivoltaics & Local Siting",
+    "stage3Title_plain": "Stage 3: Placing Shared Solar Without Harming Farmland",
+    "stage4Title": "Stage 4: Affordability, Energy Access & Citizen Redressal",
+    "stage4Title_plain": "Stage 4: Fair Bills & Helping Every Home Stay Powered"
   },
   "contractMonitor": {
     "eyebrow": "Public Works Oversight & Audit Literacy",
