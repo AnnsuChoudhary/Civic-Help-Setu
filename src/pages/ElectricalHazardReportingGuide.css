@@ -1,0 +1,15 @@
+.hazard-guide { max-width: 920px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+.hazard-guide__kicker { color: #b91c1c; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+.hazard-guide__emergency { border: 3px solid #b91c1c; background: #fff1f2; padding: 1rem; margin: 1rem 0; }
+.hazard-guide form { display: grid; gap: .75rem; border: 1px solid #cbd5e1; border-radius: 12px; padding: 1.25rem; }
+.hazard-guide fieldset { display: grid; gap: .5rem; border: 0; }
+.hazard-guide__option { display: grid; grid-template-columns: auto 1fr; gap: .65rem; border: 1px solid #cbd5e1; padding: .75rem; border-radius: 8px; }
+.hazard-guide__option small { display: block; margin-top: .25rem; }
+.hazard-guide input[type="text"], .hazard-guide input:not([type]), .hazard-guide textarea { width: 100%; min-height: 44px; box-sizing: border-box; }
+.hazard-guide textarea { min-height: 100px; }
+.hazard-guide__urgent { background: #fee2e2; padding: .75rem; font-weight: 700; }
+.hazard-guide__hint { margin: 0; color: #475569; }
+.hazard-guide button { min-height: 44px; background: #991b1b; color: white; border: 0; border-radius: 8px; }
+.hazard-guide__summary, .hazard-guide__sources { border: 1px solid #cbd5e1; border-radius: 12px; padding: 1.25rem; margin-top: 1.25rem; }
+.hazard-guide pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 680px) { .hazard-guide { padding-inline: .75rem; } }

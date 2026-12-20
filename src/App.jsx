@@ -64,6 +64,8 @@ const RtiCaseManagerWorkspace = lazy(() => import('./pages/RtiCaseManagerWorkspa
 const RtiPreparationEnginePage = lazy(() => import('./pages/RtiPreparationEnginePage'));
 const TenderWatchlistWorkspace = lazy(() => import('./pages/TenderWatchlistWorkspace'));
 const WardWorksExplorerWorkspace = lazy(() => import('./pages/WardWorksExplorerWorkspace'));
+const WardBoundaryLookupPage = lazy(() => import('./pages/WardBoundaryLookupPage'));
+const ElectricalHazardReportingGuide = lazy(() => import('./pages/ElectricalHazardReportingGuide'));
 const StructuredFeedbackWorkspace = lazy(() => import('./pages/StructuredFeedbackWorkspace'));
 const OfflineDirectoryCacheWorkspace = lazy(() => import('./pages/OfflineDirectoryCacheWorkspace'));
 const SubmissionReceiptsWorkspace = lazy(() => import('./pages/SubmissionReceiptsWorkspace'));
@@ -333,6 +335,8 @@ const PublicAssetDamageWorkspace = lazy(() => import('./pages/PublicAssetDamageW
 const ToiletInspectionWorkspace = lazy(() => import('./pages/ToiletInspectionWorkspace'));
 const HandwrittenIntakeWorkspace = lazy(() => import('./pages/HandwrittenIntakeWorkspace'));
 const LandMutationCasePlannerPage = lazy(() => import('./pages/LandMutationCasePlannerPage'));
+const InternationalServicesAccessPage = lazy(() => import('./pages/InternationalServicesAccessPage'));
+const OverseasRuleVerificationPage = lazy(() => import('./pages/OverseasRuleVerificationPage'));
 
 const ServicesFallback = () => (
   <div className="section">
@@ -840,6 +844,8 @@ function AppRoot() {
                             <Route path="/procurement-watchlist" element={<TenderWatchlistWorkspace />} />
                             <Route path="/ward-works-explorer" element={<WardWorksExplorerWorkspace />} />
                             <Route path="/ward-budget-outcome" element={<WardWorksExplorerWorkspace />} />
+                            <Route path="/ward-boundary-lookup" element={<WardBoundaryLookupPage />} />
+                            <Route path="/electrical-hazard-guide" element={<ElectricalHazardReportingGuide />} />
                             <Route path="/structured-feedback" element={<StructuredFeedbackWorkspace />} />
                             <Route path="/feedback-categories" element={<StructuredFeedbackWorkspace />} />
                             <Route path="/offline-directory" element={<OfflineDirectoryCacheWorkspace />} />
@@ -1044,6 +1050,13 @@ function AppRoot() {
                             <Route path="/land-mutation-planner" element={<LandMutationCasePlannerPage />} />
                             <Route path="/mutation-case-planner" element={<LandMutationCasePlannerPage />} />
                             <Route path="/revenue-record-correction" element={<LandMutationCasePlannerPage />} />
+
+                            <Route path="/international-services" element={<InternationalServicesAccessPage />} />
+                            <Route path="/international-services-access" element={<InternationalServicesAccessPage />} />
+                            <Route path="/overseas-services-guide" element={<InternationalServicesAccessPage />} />
+                            <Route path="/overseas-rule-verification" element={<OverseasRuleVerificationPage />} />
+                            <Route path="/overseas-source-registry" element={<OverseasRuleVerificationPage />} />
+                            <Route path="/international-rule-changes" element={<OverseasRuleVerificationPage />} />
 
                             <Route path="*" element={<NotFound />} />
                           </Routes>
