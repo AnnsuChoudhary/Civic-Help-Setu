@@ -26,3 +26,15 @@ Recheck the venue, local time zone, arrival instructions and permitted items. Ve
 Record the date, error message, exam name and candidate reference without sharing passwords or full identity numbers. Contact official support and request written confirmation. Use the published complaints process if unresolved.
 
 **Note:** General information only. The examining body controls current rules and eligibility.
+
+
+## Interactive implementation
+
+- Route: `/international-journey/professional-exam-registration`
+- React workspace: `src/pages/InternationalJourneyWorkspace.jsx`
+- Guide configuration: `src/data/international-journey-guides/professional-exam-registration.js`
+- The workspace provides a searchable checklist, completion progress, official starting-point links, private session-only notes and a copyable preparation summary.
+- Checklist progress and notes remain in component state; they are not uploaded or persisted. Do not enter sensitive identity, health or financial data.
+- Source links are starting points, not endorsements. Confirm current jurisdiction-specific requirements with the issuing authority.
+
+Run the focused test with: `npx vitest run src/pages/InternationalJourneyWorkspace.test.jsx`.
