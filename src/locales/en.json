@@ -1,4 +1,125 @@
 {
+  "nav": {
+    "brand": "Civic Help Setu",
+    "services": "Services",
+    "translationWorkspace": "Translation Workspace",
+    "nearby": "Nearby Centers",
+    "track": "Track Status",
+    "assistant": "AI Assistant",
+    "vault": "Doc Vault",
+    "saved": "Saved Guides",
+    "changeFeed": "Change Feed",
+    "profile": "My Profile",
+    "admin": "Admin Portal",
+    "tenders": "Tender Readiness",
+    "civicWorks": "Ward Public Works",
+    "volunteer": "Volunteer Coordination",
+    "roadSafety": "Road Safety Blackspots",
+    "schoolZoneSafety": "School Zone Safety",
+    "rentalChecklist": "Rental Checklist",
+    "neighbourhoodResource": "Neighbourhood Resource Exchange",
+    "transgenderCertificate": "Transgender Certificate & Welfare",
+    "addressChange": "Address Change Planner",
+    "formExplainer": "Form Field Explainer",
+    "counterDemand": "Counter Demand & Staffing",
+    "treeHealth": "Tree Health Inventory",
+    "upJanSunwai": "UP Jan Sunwai & Hearings",
+    "heatwaveRelief": "UP Heatwave & Cooling Map",
+    "streetlights": "Streetlight Outages",
+    "municipalContractMonitor": "Municipal Contract Monitor",
+    "disabilityGrievanceNavigator": "Disability Grievance & Commissioner Navigator",
+    "pwdDisasterSupport": "PwD Disaster & Device Support",
+    "publicHealthEntitlementGuide": "Disability Public Health Coverage",
+    "migrantWelfarePortability": "Migrant Welfare Portability",
+    "signIn": "Sign In",
+    "signOut": "Sign Out",
+    "toggleTheme": "Toggle Theme"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "message": "The page you are looking for does not exist or may have been moved.",
+    "home": "Go to Home",
+    "services": "Browse Services"
+  },
+  "common": {
+    "backToTop": "Back to top",
+    "citizen": "Citizen",
+    "admin": "Admin",
+    "search": "Search",
+    "loading": "Loading...",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "verified": "Govt. Verified",
+    "official": "Official",
+    "all": "All"
+  },
+  "hero": {
+    "tagline": "The New Standard for Civic Assistance",
+    "title": "Simplify Complex Public Systems",
+    "subtitle": "Civic Help Setu translates bureaucratic procedures into clear, actionable steps using verified official sources. No jargon, just direct answers.",
+    "exploreBtn": "Explore All Guides",
+    "tryAiBtn": "Try AI Assistant"
+  },
+  "service": {
+    "apply_online": "Apply on Official Portal",
+    "view_roadmap": "View Step-by-Step Roadmap",
+    "estimated_time": "Estimated Time",
+    "official_fee": "Official Fees",
+    "required_documents": "Prerequisite Documents",
+    "steps_to_apply": "Standard Operating Procedure",
+    "save_service": "Bookmark Service",
+    "saved": "Bookmarked"
+  },
+  "plain_language": {
+    "toggle_label": "Plain Language Mode",
+    "toggle_description": "Translate legal & administrative terms into plain, simple citizen language",
+    "glossary_title": "Civic Jargon Dictionary",
+    "search_terms": "Search legal and municipal terminology..."
+  },
+  "footer": {
+    "tagline": "A civic-tech bridge helping citizens navigate public services with clarity, dignity, and verified official guidance.",
+    "navigation": "Navigation",
+    "categories": "Categories",
+    "community": "Community & Legal",
+    "privacy": "Privacy Policy",
+    "openSource": "Open Source",
+    "disclaimer": "Civic Help Setu is an independent, non-governmental civic tech platform. We provide guidance and direct citizens to official government portals."
+  },
+  "rejection_guide": {
+    "title": "Rejection Prevention Guide",
+    "subtitle": "Avoid the top reasons government offices reject civic applications",
+    "pre_submit_audit": "Pre-Submission Audit",
+    "verified": "Verified"
+  },
+  "faqs": {
+    "title": "Frequently Asked Questions",
+    "subtitle": "Verified official answers for citizen procedures",
+    "was_helpful": "Was this answer helpful?",
+    "search_placeholder": "Search questions..."
+  },
+  "emergency": {
+    "sos": "Emergency SOS",
+    "title": "Citizen Emergency SOS & Rapid Helplines",
+    "subtitle": "Verified 24x7 Government Emergency Call Centers",
+    "dial_now": "Dial Now"
+  },
+  "contractMonitor": {
+    "eyebrow": "Public Works Oversight & Audit Literacy",
+    "badge": "Synthetic • Evidence-Backed • Untimed",
+    "pageTitle": "Municipal Contract Monitor: Delays & Scope Changes",
+    "pageSubtitle": "Compare synthetic project estimates, milestones, change orders, site reports, and payment releases to flag discrepancies and prepare a neutral, evidence-backed follow-up.",
+    "syntheticBadge": "SYNTHETIC SCENARIO DATA",
+    "stage1Title": "Stage 1: Estimates & Baseline Schedule Review",
+    "stage1Title_plain": "Stage 1: Checking Approved Costs & Planned Dates",
+    "stage2Title": "Stage 2: Milestones & Site Inspection Reports",
+    "stage2Title_plain": "Stage 2: Checking Site Reports & Quality Tests",
+    "stage3Title": "Stage 3: Change Orders & Payment Releases",
+    "stage3Title_plain": "Stage 3: Checking Scope Changes & Payments",
+    "stage4Title": "Stage 4: Evidence Synthesis & Neutral Follow-Up",
+    "stage4Title_plain": "Stage 4: Preparing a Fair, Evidence-Backed Follow-Up"
+  },
   "disabilityGrievanceNavigator": {
     "eyebrow": "RPwD Act 2016 Redressal Channels",
     "badge": "Source-Verified & Privacy-First",

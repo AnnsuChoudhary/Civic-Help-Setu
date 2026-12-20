@@ -309,6 +309,7 @@ const ContractTestMarketplaceWorkspacePage = lazy(() => import('./pages/Contract
 const FreshnessPredictionWorkspacePage = lazy(() => import('./pages/FreshnessPredictionWorkspace'));
 const RbiOmbudsmanWorkspace = lazy(() => import('./pages/RbiOmbudsmanWorkspace'));
 const RecommendationExperimentationWorkspacePage = lazy(() => import('./pages/RecommendationExperimentationWorkspace'));
+const MunicipalContractMonitorPage = lazy(() => import('./pages/MunicipalContractMonitorPage'));
 const SiteDiaryInvestigatorPage = lazy(() => import('./pages/SiteDiaryInvestigatorPage'));
 const SafeMigrationGamePage = lazy(() => import('./pages/SafeMigrationGamePage'));
 const CivicWorkflowDigitalTwinWorkspace = lazy(() => import('./pages/CivicWorkflowDigitalTwinWorkspace'));
@@ -504,6 +505,9 @@ function AppRoot() {
                             <Route path="/open-contracting" element={<OpenContractingWorkspace />} />
                             <Route path="/procurement-analytics" element={<OpenContractingWorkspace />} />
                             <Route path="/open-contracting/:id" element={<OpenContractingWorkspace />} />
+                            <Route path="/municipal-contract-monitor" element={<MunicipalContractMonitorPage />} />
+                            <Route path="/contract-monitor" element={<MunicipalContractMonitorPage />} />
+                            <Route path="/contract-anomaly-simulator" element={<MunicipalContractMonitorPage />} />
                             <Route path="/community-facilities" element={<CommunityFacilityDirectory />} />
                             <Route path="/senior-pathway" element={<SeniorCitizenPathwayPage />} />
                             <Route path="/document-authenticity" element={<DocumentAuthenticityPage />} />

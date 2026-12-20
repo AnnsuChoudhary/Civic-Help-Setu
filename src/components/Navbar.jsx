@@ -283,6 +283,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/municipal-contract-monitor') {
+        return (
+          normalizedPath === '/municipal-contract-monitor' ||
+          normalizedPath === '/contract-monitor' ||
+          normalizedPath === '/contract-anomaly-simulator'
+        );
+      }
+
       if (normalizedTarget === '/road-safety') {
         return (
           normalizedPath === '/road-safety' ||
@@ -1435,7 +1443,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: HeartPulse,
               })}
 
-  {renderNavLink({
+              {renderNavLink({
                 to: '/public-health-insurance-guide',
                 activeTarget: '/public-health-insurance-guide',
                 label: t('nav.publicHealthEntitlementGuide', 'Disability Public Health Coverage'),
@@ -1815,6 +1823,233 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: t('nav.federatedData', 'Federated Civic Data'),
                 icon: Database
               })}
+
+              {renderNavLink({
+                to: '/open-contracting',
+                label: t('nav.openContracting', 'Procurement Red Flags'),
+                icon: ShieldAlert
+              })}
+
+              {renderNavLink({
+                to: '/municipal-contract-monitor',
+                label: t('nav.municipalContractMonitor', 'Municipal Contract Monitor'),
+                icon: FileText
+              })}
+
+              {renderNavLink({
+                to: '/road-safety',
+                label: t('nav.roadSafety', 'Road Safety Blackspots'),
+                icon: AlertTriangle
+              })}
+
+              {renderNavLink({
+                to: '/flood-board',
+                label: t('nav.floodBoard', 'UP Flood & Drain Response'),
+                icon: Droplets
+              })}
+
+              {renderNavLink({
+                to: '/school-zone-safety',
+                label: t('nav.schoolZoneSafety', 'School Zone Safety'),
+                icon: School
+              })}
+
+              {renderNavLink({
+                to: '/pedestrian-barrier-map',
+                label: t('nav.pedestrianBarriers', 'Pedestrian Barrier Map'),
+                icon: Navigation
+              })}
+
+              {renderNavLink({
+                to: '/tree-health',
+                activeTarget: '/tree-health',
+                label: t('nav.treeHealth', 'Tree Health Inventory'),
+                icon: Trees
+              })}
+
+              {renderNavLink({
+                to: '/streetlights',
+                activeTarget: '/streetlights',
+                label: t('nav.streetlights', 'Streetlight Outages'),
+                icon: Lightbulb
+              })}
+
+              {renderNavLink({
+                to: '/relief-operations',
+                activeTarget: '/relief-operations',
+                label: t('nav.reliefOperations', 'Disaster Relief Operations'),
+                icon: HeartHandshake
+              })}
+
+              {renderNavLink({
+                to: '/ghg-inventory',
+                activeTarget: '/ghg-inventory',
+                label: t('nav.ghgInventory', 'GHG Inventory'),
+                icon: Leaf
+              })}
+
+              {renderNavLink({
+                to: '/assistant',
+                label: t('nav.assistant', 'AI Assistant'),
+                icon: Bot
+              })}
+
+              {renderNavLink({
+                to: '/translation-workspace',
+                label: t('nav.translationWorkspace', 'Translation Workspace'),
+                icon: KeyRound
+              })}
+            </div>
+
+            {/* PERSONAL ACCOUNT */}
+            {user && (
+              <div
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '0.25rem',
+                  paddingTop: '0.85rem',
+                  borderTop: '1px solid var(--border-main)'
+                }}
+              >
+                <p
+                  style={{
+                    fontSize: '0.75rem',
+                    fontWeight: '700',
+                    color: 'var(--text-tertiary)',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.06em',
+                    margin: '0 0 0.4rem',
+                    padding: '0 0.85rem'
+                  }}
+                >
+                  My Account
+                </p>
+
+                {renderNavLink({
+                  to: '/vault',
+                  label: t('nav.vault', 'Document Vault'),
+                  icon: Shield
+                })}
+
+                {renderNavLink({
+                  to: '/saved',
+                  label: t('nav.saved', 'Saved Guides'),
+                  icon: Bookmark
+                })}
+
+                {renderNavLink({
+                  to: '/change-feed',
+                  label: t('nav.changeFeed', 'Change Feed'),
+                  icon: ShieldAlert
+                })}
+
+                {renderNavLink({
+                  to: '/citizen-drafts',
+                  label: 'Drafts & Offline Sync',
+                  icon: FileText
+                })}
+
+                {renderNavLink({
+                  to: '/tenants',
+                  label: 'Authority Workspaces',
+                  icon: Building2
+                })}
+
+                {renderNavLink({
+                  to: '/profile',
+                  label: t('nav.profile', 'My Profile'),
+                  icon: UserCircle
+                })}
+
+                {user && can('users.read', user) && (
+                  renderNavLink({
+                    to: '/admin',
+                    label: t('nav.admin', 'Admin Portal'),
+                    icon: Settings,
+                    admin: true,
+                    className: 'nav-drawer-link--admin'
+                  })
+                )}
+              </div>
+            )}
+
+            {/* AUTHENTICATION */}
+            {!user ? (
+              <Link
+                to="/login"
+                onClick={() => setIsOpen(false)}
+                className="btn btn-primary nav-drawer-link"
+                aria-current={
+                  isNavActive('/login') ? 'page' : undefined
+                }
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '0.5rem',
+                  padding: '0.8rem 1rem',
+                  fontSize: '0.95rem',
+                  fontWeight: '700',
+                  borderRadius: '0.65rem',
+                  textDecoration: 'none',
+                  width: '100%',
+                  background: 'var(--text-primary)',
+                  color: 'var(--bg-main)'
+                }}
+              >
+                <User size={18} />
+                {t('nav.signIn', 'Sign In')}
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={handleLogout}
+                disabled={isLoggingOut}
+                style={{
+                  fontSize: '0.95rem',
+                  fontWeight: '700',
+                  color: 'var(--error)',
+                  background: 'rgba(239, 68, 68, 0.08)',
+                  border: '1px solid rgba(239, 68, 68, 0.2)',
+                  borderRadius: '0.65rem',
+                  padding: '0.8rem 1rem',
+                  cursor: isLoggingOut ? 'wait' : 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '0.5rem',
+                  width: '100%',
+                  opacity: isLoggingOut ? 0.6 : 1
+                }}
+              >
+                <LogOut size={18} />
+                {isLoggingOut
+                  ? 'Signing Out...'
+                  : t('nav.signOut', 'Sign Out')}
+              </button>
+            )}
+
+            {/* FOOTER */}
+            <div
+              style={{
+                textAlign: 'center',
+                paddingTop: '0.5rem',
+                borderTop: '1px solid var(--border-main)'
+              }}
+            >
+              <p
+                style={{
+                  fontSize: '0.72rem',
+                  color: 'var(--text-tertiary)',
+                  margin: 0
+                }}
+              >
+                {t(
+                  'nav.footer',
+                  'Civic Help Setu • Your Digital Civic Companion'
+                )}
+              </p>
             </div>
           </div>
         </>
