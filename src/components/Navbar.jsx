@@ -187,6 +187,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/transit-rescue-game') {
+        return (
+          normalizedPath === '/transit-rescue-game' ||
+          normalizedPath === '/public-transit-rescue' ||
+          normalizedPath === '/last-mile-journey-puzzle'
+        );
+      }
+
       if (normalizedTarget === '/civic-language-decoder') {
         return (
           normalizedPath === '/civic-language-decoder' ||
@@ -1705,6 +1713,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({
                 to: '/bus-contract-performance',
                 label: t('nav.busContractPortal', 'Bus Contract & Missed Trips'),
+                icon: Route
+              })}
+
+              {renderNavLink({
+                to: '/transit-rescue-game',
+                label: t('nav.transitRescueGame', 'Transit Network Rescue'),
                 icon: Route
               })}
 

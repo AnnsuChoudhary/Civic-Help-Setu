@@ -27,6 +27,7 @@
     "heatwaveRelief": "UP Heatwave & Cooling Map",
     "streetlights": "Streetlight Outages",
     "energySimulator": "Community Energy Simulator",
+    "transitRescueGame": "Transit Network Rescue",
     "civicLanguageDecoder": "Civic Language Decoder",
     "municipalContractMonitor": "Municipal Contract Monitor",
     "disabilityGrievanceNavigator": "Disability Grievance & Commissioner Navigator",
@@ -189,12 +190,24 @@
     "exportMarkdownBtn": "Download Markdown Summary",
     "exportJsonBtn": "Download JSON Summary"
   },
+  "transitRescue": {
+    "eyebrow": "Equitable Mobility & Last-Mile Access",
+    "badge": "Fictional Routes • Untimed Practice • Accessibility First",
+    "pageTitle": "Public Transit Network Rescue: Design an Equitable Last-Mile Journey",
+    "pageSubtitle": "Connect fictional buses, metro links, fares, and transfer windows while protecting affordability, reliability, and step-free inclusion—and learn official service-complaint routes.",
+    "nonForecastNotice": "Synthetic Puzzle Only: Bus routes, metro links, fares (₹), headways, and transfer windows are fictional educational models. They do not represent live transit schedules or determine concession eligibility.",
+    "nonForecastNotice_plain": "Practice Game Only: These buses, metro times, and fares are pretend examples to help you learn about fair transit planning and complaint steps.",
+    "entryHeading": "Choose a Fictional Corridor & Untimed Mode",
+    "startJourneyBtn": "Start Last-Mile Route Rescue",
+    "resumeJourneyBtn": "Resume Saved Journey",
+    "debriefTitle": "Last-Mile Equity & Complaint Readiness Reflection"
+  },
   "languageDecoder": {
     "eyebrow": "Notice Literacy & Plain Language",
     "badge": "Fictional Notices • Untimed Practice • Reviewed Guide",
     "pageTitle": "Civic Language Decoder",
     "pageTitle_plain": "Read Official Notices in Plain Language",
-    "pageSubtitle": "Decode fictional bureaucratic notices to pinpoint deadlines, safe required actions, and appeal routes—then compare your answers against a reviewed plain-language explanation.",
+    "subtitle": "Decode fictional bureaucratic notices to pinpoint deadlines, safe required actions, and appeal routes—then compare your answers against a reviewed plain-language explanation.",
     "pageSubtitle_plain": "Practice reading pretend government letters to find due dates, safe steps, and where to appeal—then compare with a clear guide.",
     "fictionalBadge": "FICTIONAL SAMPLE NOTICES",
     "startDecodingBtn": "Start Decoding Notice",
