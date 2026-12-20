@@ -75,6 +75,8 @@ Retention for all of these: until deleted by the person (no automatic expiry).
 | `civic_evidence_bundles_v1` | `verifiableEvidenceBundleStorage.js` | Append-only verifiable evidence bundle manifests with Merkle roots and hash chains | Drafts and in-progress work |
 | `civic_evidence_bundle_files_v1` | `verifiableEvidenceBundleStorage.js` | Local raw file payloads and byte representations for evidence items | Drafts and in-progress work |
 | `civic_evidence_bundle_audits_v1` | `verifiableEvidenceBundleStorage.js` | Verification audit history and cryptographic check logs | Drafts and in-progress work |
+| `civic_evidence_custody_ledgers_v1` | `evidenceCustodyLedgerExtension.js` | Hash-chained custody events per evidence bundle, including consent versions, review and appeal decisions, corrections and deletions (#2766). Pseudonymous actor ids and reasons only; personal data is refused | Drafts and in-progress work |
+| `civic_evidence_custody_deletions_v1` | `evidenceCustodyLedgerExtension.js` | Deletion records (tombstones) for deleted evidence bundles: bundle id, time, actor id, reason, counts and final custody hash (#2766) | Drafts and in-progress work |
 | `civic_grievance_drafts_v1` | `civicGrievanceDraftingService.js` | User-controlled formal civic grievance drafts and facts | Drafts and in-progress work |
 | `civic_life_event_journeys` | `lifeEventNavigatorService.js` | Saved life-event roadmap progress, hidden tasks and regional selections | Drafts and in-progress work |
 | `civicbridge_eligibility_assessments` | `assessmentStorage.js` | Answers and results of eligibility checks | Drafts and in-progress work |
@@ -85,7 +87,9 @@ Retention for all of these: until deleted by the person (no automatic expiry).
 | `civicbridge_office_tokens` | `locationService.js` | Office visit tokens and appointments | Tracking records |
 | `civic_grievance_tickets` | `grievanceService.js` | Grievance tickets raised from the app | Tracking records |
 | `civicbridge_reminders` | `reminderNotificationService.js` | Renewal, submission and document expiry reminders | Tracking records |
+| `civic_appointment_prep_reminders_v1` | `appointmentPrepReminderService.js` | Local appointment preparation reminders (date, optional time, timezone, preparation notes) saved on this device only (#1941) | Tracking records |
 | `civicbridge_notification_settings` | `reminderNotificationService.js` | Reminder lead time settings | Tracking records |
+| `civic_records_requests_v1` | `recordsRequestService.js` | Records (RTI) requests: authority, reference number, optional short label, filing, reply and appeal dates, and the reminder lead time if one is on. Not the text of the request (#1907) | Tracking records |
 | `civicbridge_email_verification_pending` | `emailVerificationService.js` | Pending email verification tokens (single-use, 24h expiry) | Account security |
 | `civicbridge_verified_emails` | `emailVerificationService.js` | List of verified email addresses | Account security |
 | `civicbridge_email_resend_attempts` | `emailVerificationService.js` | Rate limiting state for resend attempts | Account security |
@@ -113,6 +117,8 @@ Retention for all of these: until deleted by the person (no automatic expiry).
 | `civicbridge_form_drafts` | `dataPortabilityService.js` | Form drafts prepared by citizen | Drafts and in-progress work |
 | `civicbridge_citizen_drafts_v1` | `citizenDraftSyncEngine.js` | Citizen draft workflows (checklists, applications, saved notes) | Drafts and in-progress work |
 | `civicbridge_offline_operations_v1` | `citizenDraftSyncEngine.js` | Local queue of sync mutations staged offline | Drafts and in-progress work |
+| `civic_toilet_inspection_queue_v1` | `ToiletInspectionWorkspace.jsx` | Staff toilet inspections (facility id, checklist states, optional note) waiting to be sent while offline; removed once the API accepts them (#2746) | Drafts and in-progress work |
+| `civic_bench_inventory_user_data_v1` | `benchRestPointService.js` | Locally recorded public walking-corridor bench observations and anonymous defect reports (no personal identifiers; user-editable and deletable) (#3610) | Reviews, votes and reports |
 | `civicbridge_sync_sessions_v1` | `citizenDraftSyncEngine.js` | Offline synchronization session telemetry and logs | Drafts and in-progress work |
 | `civicbridge_record_revisions_v1` | `citizenDraftSyncEngine.js` | Local revision snapshot cache for 3-way conflict diffing | Drafts and in-progress work |
 | `civicbridge_conflict_records_v1` | `citizenDraftSyncEngine.js` | Local conflict records waiting for user merge resolution | Drafts and in-progress work |
@@ -130,6 +136,12 @@ Retention for all of these: until deleted by the person (no automatic expiry).
 | `civicbridge_tree_reports_v1` | `treeInventoryMigrations.js` | Legacy citizen tree reports read once during migration | Reviews, votes and reports |
 | `civicbridge_tree_reporter_key` | `TreeHealthInventory.jsx` | Random local key used only to rate-limit and deduplicate citizen tree reports | Reviews, votes and reports |
 | `civicbridge_civic_works_reports_v1` | `civicWorksBoardService.js` | Ward civic works reports and moderation state | Reviews, votes and reports |
+| `civicbridge_rbi_banking_vault` | `rbiOmbudsmanStorage.js` | Banking deficiency dispute records, zero liability audits, TAT compensation calculations, and SHA-256 seals (#1341) | Drafts and in-progress work |
+| `civicbridge_rbi_banking_settings` | `rbiOmbudsmanStorage.js` | User preferences for RBI Banking Ombudsman workspace (#1341) | Drafts and in-progress work |
+| `civicbridge_echallan_dispute_vault` | `trafficChallanStorage.js` | Traffic e-challan dispute records, Rule 167A evidentiary audits, alibis, and SHA-256 integrity digests (#1340) | Drafts and in-progress work |
+| `civicbridge_echallan_settings` | `trafficChallanStorage.js` | User settings for traffic challan workspace (#1340) | Drafts and in-progress work |
+| `civicbridge_food_safety_vault` | `foodSafetyStorage.js` | Food safety case records, Schedule 4 hygiene audit checklists, and SHA-256 integrity digests (#1339) | Drafts and in-progress work |
+| `civicbridge_food_safety_settings` | `foodSafetyStorage.js` | User preferences for food safety workspace (#1339) | Drafts and in-progress work |
 
 | `civicbridge_npsc_fee_history_v1` | `nationalPublicServiceCentreService.js` | Locally recorded fee versions, sources, verification dates, and audit trails for receipt comparisons | Saved items |
 | `civicbridge_npsc_fee_observations_v1` | `nationalPublicServiceCentreService.js` | Community fee observations and their moderation state | Reviews, votes and reports |
@@ -192,7 +204,7 @@ After clearing, the sample reviews, sample audit reports and the sample vault do
 
 | Key | What it holds | Why it stays |
 |---|---|---|
-| `civicbridge_theme`, `civicbridge_lang`, `civicbridge_plain_lang`, `civicbridge_a11y_prefs`, `civicbridge_focus_mode`, `civicbridge_reader_preferences`, `civicbridge_active_applicant_profile_id_v1` | Theme, language, plain language, accessibility, and active applicant profile selection settings | Display preferences, not records. Removing them would reset the page the person is looking at |
+| `civicbridge_theme`, `civicbridge_lang`, `civicbridge_plain_lang`, `civicbridge_a11y_prefs`, `civicbridge_focus_mode`, `civicbridge_reader_preferences`, `civicbridge_directory_keyboard_help_v1`, `civicbridge_active_applicant_profile_id_v1` | Theme, language, plain language, accessibility (including whether the ? key opens the service directory keyboard help), and active applicant profile selection settings | Display preferences, not records. Removing them would reset the page the person is looking at |
 | `civicbridge_demo_user` | Demo sign-in session (only when Clerk is not configured) | Signing out is its own action |
 | `civicbridge_consent_preferences` | Privacy choices | Reset by the Full Account Purge only |
 | `civicbridge_privacy_audit_log` | Last 100 privacy events (consent change, export, clear). It holds ids, category names and counts, never record contents | Receipt that a deletion happened |
@@ -200,15 +212,17 @@ After clearing, the sample reviews, sample audit reports and the sample vault do
 | `civicbridge_eligibility_test_cases_v1` | Fictional test cases a maintainer saved in the admin eligibility test bench. Holds made-up answers only, never a citizen's | Admin portal data |
 | `civicbridge_service_drafts_v1` | Unpublished drafts of service guide edits, private to the admin's browser. Hold guide content only, never a citizen's data | Admin portal data |
 | `civicbridge_catalogue_snapshots_v1` | The last 5 backups of the saved service catalogue, taken before a data migration or rollback. Guide content only, never a citizen's data | Admin portal data |
+| `civicbridge_catalog_bulk_edits_v1` | The newest 20 bulk edits of service guides: the edit, before and after per guide, saved copies for rollback, reasons and admin display names. Guide content only, never a citizen's data | Admin portal data |
 | `civicbridge_reader_preferences` | User reading mode preferences (font size, contrast, spacing) | Display preference |
 | `civicbridge_catalogue_enrichment_queue_v1` | Proposed AI service enrichments pending admin review | Admin review queue |
 | `civicbridge_dismissed_recommendations`, `civicbridge_catalogue_completeness_dismissals` | Dismissed recommendation IDs and admin catalogue completeness quality check dismissals | UI dismissals and admin review state |
-| `civicbridge_custom_services`, `civicbridge_audit_logs`, `civicbridge_rbac_users`, `civicbridge_service_submissions`, `civicbridge_change_events`, `civicbridge_review_approvals` | Admin portal data and versioned civic service change events | Not citizen data |
+| `civicbridge_custom_services`, `civicbridge_custom_glossary_v1`, `civicbridge_audit_logs`, `civicbridge_rbac_users`, `civicbridge_service_submissions`, `civicbridge_change_events`, `civicbridge_review_approvals` | Admin portal data, maintainer-published glossary terms, and versioned civic service change events | Not citizen data |
 | `civicbridge_barrier_audit_logs`, `civicbridge_freshness_trust_reviews_v1`, `civicbridge_link_health_v1`, `civicbridge_public_notices_digest_v1`, `civicbridge_source_conflicts`, `civicbridge_conflict_audit_logs`, `civicbridge_duplicate_review_states` | Admin barrier moderation, freshness reviews, official link check results, public gazette digest cache, and source conflict audit queues | Admin portal moderation and public digest cache |
 | `civicbridge_barrier_audit_logs`, `civicbridge_freshness_trust_reviews_v1`, `civicbridge_public_notices_digest_v1`, `civicbridge_service_availability_notices_v1`, `civicbridge_source_conflicts`, `civicbridge_conflict_audit_logs` | Admin barrier moderation, freshness reviews, public gazette digest cache, and source conflict audit queues | Admin portal moderation and public digest cache |
 | `civicbridge_barrier_audit_logs`, `civicbridge_freshness_trust_reviews_v1`, `civicbridge_service_ownership_v1`, `civicbridge_public_notices_digest_v1`, `civicbridge_source_conflicts`, `civicbridge_conflict_audit_logs` | Admin barrier moderation, freshness reviews, service reviewer assignments, public gazette digest cache, and source conflict audit queues | Admin portal moderation and public digest cache |
 | `civicbridge_location_denied` (sessionStorage) | A flag that the location permission was refused in this tab | No personal data, gone when the tab closes |
 | `civicbridge_comparison_stale_dismissed` (sessionStorage) | A flag that the comparison stale-data warning was dismissed in this tab | No personal data, gone when the tab closes |
+| `civicbridge_voice_consent` (sessionStorage) | A flag that voice permission disclosure was acknowledged in this tab | No audio or personal data, gone when the tab closes |
 | `civicbridge_app_status_qr_tokens` | QR tokens for application status sharing | Shared feature data |
 | `civicbridge_app_status_qr_rate_limits` | Rate limits for application status QR generation | Shared feature data |
 | `civicbridge_catalogue_auditor_dismissals_v2` | Dismissed catalogue auditor review items | Admin moderation state |
@@ -239,6 +253,7 @@ After clearing, the sample reviews, sample audit reports and the sample vault do
 | `civicbridge_tenant_migration_backup_v1` | Snapshot backup for tenant schema migration rollback | Multi-tenant isolation feature (#779) |
 | `civicbridge_counter_aggregates_v1`, `civicbridge_capacity_plans_v1`, `civicbridge_forecast_runs_v1`, `civicbridge_capacity_audit_logs_v1` | Historical footfall aggregates (Zero-PII), Erlang-C capacity plans, forecast runs, and append-only staffing override audit logs (#764) | Operations and capacity management |
 | `civicbridge_tree_inventory_meta_v1`, `civicbridge_tree_assets_v1`, `civicbridge_tree_species_v1`, `civicbridge_tree_inspections_v1`, `civicbridge_tree_maintenance_orders_v1`, `civicbridge_tree_pruning_events_v1`, `civicbridge_tree_planting_sites_v1`, `civicbridge_tree_triage_suggestions_v1`, `civicbridge_tree_audit_events_v1`, `civicbridge_tree_idempotency_v1`, `civicbridge_tree_rate_limit_v1`, `civicbridge_tree_migration_backup_v1`, `civicbridge_trees_v1` | Municipal tree register, inspection history, maintenance orders, pruning history, planting sites, triage suggestions, append-only audit chain, idempotency/rate-limit state, schema metadata and rollback backup | Public-authority operating records, not a citizen profile. Kept so clearing a citizen's data cannot erase the public register or audit trail. The tree module applies its own 365-day retention to closed citizen reports |
+| `civicbridge_digital_twin_workflows_v1`, `civicbridge_digital_twin_simulations_v1`, `civicbridge_digital_twin_audit_logs_v1` | Candidate and baseline workflow graphs, synthetic journey simulation runs and maintainer publishing audit decisions | Admin simulation twin and pre-publishing audit trail. Holds synthetic records only, never a real citizen's data |
 | `civicbridge_ward_issue_events_v1`, `civicbridge_ward_geometries_v1`, `civicbridge_ward_metrics_v1`, `civicbridge_aggregation_runs_v1`, `civicbridge_privacy_rules_v1`, `civicbridge_ward_recommendations_v1`, `civicbridge_ward_issue_audit_logs_v1`, `civicbridge_ward_issue_rate_limit_v1`, `civicbridge_ward_heatmap_migration_backup_v1` | Anonymized ward-level civic issue heatmap, coarse events, published metrics, k-anonymity privacy thresholds, explainable recommendations, and audit logs | Municipal aggregate analytics and operating records. Coarse ward-level centroids only, zero citizen PII stored. Kept under retained operational records. |
 | `civic_ghg_inventory_v1` | Municipal greenhouse-gas inventory bundle: emission sources, department activity records, versioned factors, reporting periods, calculation runs, human estimate decisions and the append-only audit trail | Public-authority environmental reporting records, not a citizen profile. Only approved aggregates are exposed publicly; internal notes and document metadata stay in the municipal workspace. The module applies its own retention and rollback policy (`applyGhgRetentionPolicy`) |
 | `civicbridge_knowledge_sources_v1`, `civicbridge_source_snapshots_v1`, `civicbridge_transformation_runs_v1`, `civicbridge_provenance_edges_v1`, `civicbridge_editorial_reviews_v1`, `civicbridge_supersession_links_v1`, `civicbridge_provenance_audit_v1` | Public knowledge sources, snapshots, transformations, provenance DAG edges, editorial reviews, supersession links, and audit logs (#777) | Statutory provenance records, not citizen personal data |
@@ -273,3 +288,31 @@ The **Clear my data** screen says this next to the button:
 - **In-Memory Lifecycle**: Query responses exist strictly in React memory state and are discarded upon navigating away or closing the browser tab.
 - **Differential Privacy & Anonymity**: Cohorts with fewer than 10 events ($k < 10$) are automatically suppressed before being displayed to prevent inference or re-identification.
 
+
+## National Food Security (NFSA 2013) Ration Entitlement & Biometric Redressal Vault (#1342)
+
+- **`civicbridge_nfsa_ration_vault`**: Stores local ration entitlement audits, weighment deficit records, biometric refusal logs, and Food Security Allowance (FSA) calculations under Section 8 and Section 15 of NFSA 2013. Sealed with client-side SHA-256 integrity hash. Categorized as `'drafts'` in `privacyConsentService.js` and wiped on "Clear my data".
+- **`civicbridge_nfsa_ration_settings`**: Beneficiary card settings (card category, family members count, district, and Fair Price Shop dealer information). Masked in compliance with Digital Personal Data Protection (DPDP) Act. Categorized as `'drafts'` and wiped on "Clear my data".
+
+## Government-form OCR review (#2755)
+
+This feature has a server side, unlike most of the app. Details: [form-ocr-review-workflow.md](form-ocr-review-workflow.md).
+
+- **Browser**: the review session lives in memory only (30-minute limit) and is wiped after submit, on cancel, on expiry and when the page is left. The page writes no `localStorage` or `sessionStorage` key. The one exception is opt-in: in live mode the applicant can tick "Also add it to my application tracker on this device", which adds the reference number and service name (no form values, no name) to the existing application tracker listed above, through `trackingService.addManualApplication`.
+- **No document is kept**: no image, scan or file is uploaded. An OCR result file is read in the browser and only the text values the applicant confirmed are sent.
+- **Server**: `/api/form-ocr-review` stores submissions in the Firestore collection `formOcrSubmissions` (server-only rules). Form values are sealed with AES-256-GCM using `FORM_OCR_REVIEW_SECRET`; identity numbers and registration numbers are stored as their last four characters only. Status, field keys, OCR bands and issue codes are stored in clear so staff can work without opening the values.
+- **Retention**: each submission has `expiresAtMs` and an `expiresAt` Firestore TTL, `FORM_OCR_RETENTION_DAYS` days (1-90, default 30) after the last submit. Expired submissions are deleted when lists are loaded, when the record is read, by `POST /api/form-ocr-review/retention/purge` (officer or auditor), and by the TTL policy once it is enabled on the project.
+- **Erasure on completion**: when an officer marks a submission completed, its sealed values are erased at once; only value-free metadata stays until the retention deadline.
+- **Deletion by the person**: the applicant can delete a submission at any time from "My submissions"; a help-desk submission can be deleted by whoever holds its receipt code. Deletion removes the whole record immediately.
+- **Audit**: `formOcrReviewAudit` keeps a hash-chained, value-free log (event type, time, form id, area key, role, status, field keys, counts). It is not deleted with the submission, so deletions remain accountable; it holds no form values, names or receipt codes.
+- **Not covered by Clear my data**: server-side submissions are not deleted by the browser's **Clear my data** screen. They are deleted as described above.
+## Handwritten counter intake (#2756)
+
+Staff data, not a citizen's own device data, so it is not part of the "Clear my data" screen and is not in the `localStorage` key list. Details: [Handwritten intake workflow](handwritten-intake-workflow.md).
+
+| Where | Name | What it holds | How long |
+|---|---|---|---|
+| IndexedDB (counter device) | `civic_handwritten_intake_v1` | Completed records waiting to be sent, encrypted with AES-256-GCM under a non-extractable device key (store `keys`); queue status, attempt counts and short error codes (store `items`); the staff reference that owns the queue and the cached role and office (store `meta`) | An unsent record is flagged for a person after 14 days and deleted from the device after 30 days. A sent record keeps only a status line, removed after 14 days. Sign-out locks the queue and deletes the whole database (key included) when nothing is unsent. Staff can delete one flagged record; a supervisor can delete all intake data on the device |
+| IndexedDB (counter device) | `civic_handwritten_intake_demo_v1` | The same, for demo mode with made-up records | Same rules |
+| Firestore (server) | `handwrittenIntakeRecords` | Received records: the typed values, form layout, counter and office, counts, value-free correction analytics, pseudonymous staff reference, payload hash | Values deleted after `HANDWRITTEN_INTAKE_RETENTION_DAYS` (default 90) by the supervisor retention run, or earlier by a supervisor with a reason; a value-free tombstone stays until the `expireAt` TTL removes the document |
+| Firestore (server) | `handwrittenIntakeAudit`, `handwrittenIntakeMeta` | Value-free, hash-chained audit entries and the chain head | Kept as the audit trail; no values or Clerk ids |

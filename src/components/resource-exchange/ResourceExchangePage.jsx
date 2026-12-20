@@ -11,29 +11,24 @@
  */
 
 import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
 import { useToast } from '../../context/ToastContext';
 import { useResourceExchange } from '../../hooks/useResourceExchange';
 import { useAuth } from '../../context/AuthContext';
-import { ITEM_CATEGORIES, AVAILABILITY_WINDOWS, RESOURCE_LISTING_STATES } from '../../data/resourceContract';
+import { ITEM_CATEGORIES, ITEM_CONDITIONS, AVAILABILITY_WINDOWS, RESOURCE_LISTING_STATES } from '../../data/resourceContract.js';
 import ListingCard from './ListingCard';
-import RequestForm from './RequestForm';
-import { checkPermission, can } from '../../services/accessControl';
+import { can } from '../../services/accessControl';
 
 const ResourceExchangePage = () => {
   const { t } = useLanguage();
-  const navigate = useNavigate();
-  const { user, role } = useAuth();
+  const { user } = useAuth();
   const { toast } = useToast() || {};
-  const { listings, loadListings, loadMoreListings, hasMore, loading, error, refetch } = useResourceExchange(
-    'listings'
-  );
+  const { data, loading, error, refetch } = useResourceExchange('listings');
+  const listings = data?.listings || [];
   const [filterCategory, setFilterCategory] = useState('');
   const [filterState, setFilterState] = useState('');
   const [filterAvailability, setFilterAvailability] = useState('');
   const [creating, setCreating] = useState(false);
-  const [creatingRequest, setCreatingRequest] = useState(false);
   const [newListing, setNewListing] = useState({
     title: '',
     category: '',
@@ -57,14 +52,17 @@ const ResourceExchangePage = () => {
   const canRequest = can('resources.request', user);
 
   useEffect(() => {
-    refetch();
-    loadListings();
-  }, [refetch]);
+    refetch({
+      category: filterCategory || undefined,
+      state: filterState || undefined,
+      availabilityWindow: filterAvailability || undefined,
+    });
+  }, [refetch, filterCategory, filterState, filterAvailability]);
 
   const handleCreateListing = async (e) => {
     e.preventDefault();
     if (!canCreate) {
-      useToast()(('error', t('errors.permission_denied')));
+      toast?.error(t('errors.permission_denied'));
       return;
     }
     setCreating(true);
@@ -79,11 +77,10 @@ const ResourceExchangePage = () => {
           availabilityWindow: newListing.availabilityWindow,
           pickupArea: newListing.pickupArea,
           expiresAt: newListing.expiresAt,
-          createdBy: user?.uid,
-          ip: routeStatus.ip,
+          createdBy: user?.id || user?.uid,
         });
       if (result.success) {
-        useToast()(('success', t('listing_created', { listingTitle: newListing.title })));
+        toast?.success(t('listing_created', { listingTitle: newListing.title }));
         setNewListing({
           title: '',
           category: '',
@@ -95,10 +92,10 @@ const ResourceExchangePage = () => {
         });
         refetch();
       } else {
-        useToast()(('error', result.errors?.[0]?.reason || t('errors.submission_failed')));
+        toast?.error(result.errors?.[0]?.reason || t('errors.submission_failed'));
       }
-    } catch (err) {
-      useToast()(('error', t('errors.submission_failed')));
+    } catch {
+      toast?.error(t('errors.submission_failed'));
     } finally {
       setCreating(false);
     }
@@ -107,14 +104,13 @@ const ResourceExchangePage = () => {
   const handleCreateRequest = async (e) => {
     e.preventDefault();
     if (!canRequest) {
-      useToast()(('error', t('errors.permission_denied')));
+      toast?.error(t('errors.permission_denied'));
       return;
     }
     if (!newRequest.listingId) {
-      useToast()(('error', t('errors.select_listing')));
+      toast?.error(t('errors.select_listing'));
       return;
     }
-    setCreatingRequest(true);
     try {
       const result = await window.api
         .post('/neighbourhood-resource-exchange', {
@@ -127,7 +123,7 @@ const ResourceExchangePage = () => {
           statusMessage: newRequest.statusMessage,
         });
       if (result.success) {
-        useToast()(('success', t('request_submitted')));
+        toast?.success(t('request_submitted'));
         setNewRequest({
           listingId: '',
           handoverLocation: '',
@@ -141,7 +137,6 @@ const ResourceExchangePage = () => {
     } catch (err) {
       toast?.error(t('errors.submission_failed'));
     } finally {
-      setCreatingRequest(false);
     }
   };
 
