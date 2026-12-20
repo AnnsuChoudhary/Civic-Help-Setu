@@ -31,6 +31,11 @@ vi.mock('../src/context/AuthContext', () => ({
   useAuth: () => ({ user: { id: 'citizen-transit-1', role: 'citizen' }, logout: vi.fn() }),
   AuthProvider: ({ children }) => children,
 }));
+vi.mock('../src/components/common/PlainLanguageToggle', () => ({ default: () => null }));
+vi.mock('../src/components/common/OfflineCacheStatusModal', () => ({ default: () => null }));
+vi.mock('../src/components/emergency/EmergencyHelplineModal', () => ({ default: () => null }));
+vi.mock('../src/components/common/VoiceSearchInput', () => ({ default: () => null }));
+vi.mock('../src/components/navigation/MultilingualVoiceNavigationModal', () => ({ default: () => null }));
 
 function createMemoryStorage() {
   const store = new Map();
@@ -147,6 +152,12 @@ describe('Public Transit Network Rescue — Integration & Accessibility Tests (#
     });
 
     session = revealTransitHint({ session, hintId: 'hint-s1-1' });
+    const hintPlayingHtml = renderPage({
+      initialScreenPhase: 'playing',
+      initialSession: session,
+    });
+    expect(hintPlayingHtml).toContain('Practice Hint (Zero Penalty):');
+
     session = applyTransitDecision({
       pack: TRANSIT_RESCUE_SCENARIO_PACK,
       session,
@@ -161,7 +172,6 @@ describe('Public Transit Network Rescue — Integration & Accessibility Tests (#
     expect(playingHtml).toContain('Stage 1 of 4');
     expect(playingHtml).toContain('role="progressbar"');
     expect(playingHtml).toContain('aria-current="step"');
-    expect(playingHtml).toContain('Practice Hint (Zero Penalty):');
     expect(playingHtml).toContain('Why This Outcome Occurred');
     expect(playingHtml).toContain('Evidence Supporting Your Preferred Choice');
     expect(playingHtml).toContain('Affordability');
