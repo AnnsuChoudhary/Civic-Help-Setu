@@ -64,6 +64,8 @@ const RtiCaseManagerWorkspace = lazy(() => import('./pages/RtiCaseManagerWorkspa
 const RtiPreparationEnginePage = lazy(() => import('./pages/RtiPreparationEnginePage'));
 const TenderWatchlistWorkspace = lazy(() => import('./pages/TenderWatchlistWorkspace'));
 const WardWorksExplorerWorkspace = lazy(() => import('./pages/WardWorksExplorerWorkspace'));
+const WardBoundaryLookupPage = lazy(() => import('./pages/WardBoundaryLookupPage'));
+const ElectricalHazardReportingGuide = lazy(() => import('./pages/ElectricalHazardReportingGuide'));
 const StructuredFeedbackWorkspace = lazy(() => import('./pages/StructuredFeedbackWorkspace'));
 const OfflineDirectoryCacheWorkspace = lazy(() => import('./pages/OfflineDirectoryCacheWorkspace'));
 const SubmissionReceiptsWorkspace = lazy(() => import('./pages/SubmissionReceiptsWorkspace'));
@@ -136,6 +138,8 @@ const ExamAccommodationPlannerPage = lazy(() => import('./pages/ExamAccommodatio
 const WomenDisabilitySupportDirectory = lazy(() => import('./pages/WomenDisabilitySupportDirectory'));
 const DisabilityGrievanceNavigatorPage = lazy(() => import('./pages/DisabilityGrievanceNavigatorPage'));
 const NiramayaHealthInsuranceGuide = lazy(() => import('./pages/NiramayaHealthInsuranceGuide'));
+const PublicHealthEntitlementGuidePage = lazy(() => import('./pages/PublicHealthEntitlementGuidePage'));
+const DisabilityTaxDeductionPage = lazy(() => import('./pages/DisabilityTaxDeductionPage'));
 const WaterTankerTracker = lazy(() => import('./pages/WaterTankerTracker'));
 const RoadworkNoticeboard = lazy(() => import('./pages/RoadworkNoticeboard'));
 const WaterPointLocator = lazy(() => import('./pages/WaterPointLocator'));
@@ -154,6 +158,7 @@ const ComplaintDraftsPage = lazy(() => import('./pages/ComplaintDraftsPage'));
 const RecordsRequestTrackerPage = lazy(() => import('./pages/RecordsRequestTrackerPage'));
 const AddressChangePlanner = lazy(() => import('./pages/AddressChangePlanner'));
 const FloodPreparednessChecklistPage = lazy(() => import('./pages/FloodPreparednessChecklistPage'));
+const PwdDisasterSupportPage = lazy(() => import('./pages/PwdDisasterSupportPage'));
 const FormFieldExplainerAssistant = lazy(() => import('./pages/FormFieldExplainerAssistant'));
 const FormFieldTranslationMemoryWorkspace = lazy(() => import('./pages/FormFieldTranslationMemoryWorkspace'));
 const NoticeOrderExplainerWorkspace = lazy(() => import('./pages/NoticeOrderExplainerWorkspace'));
@@ -333,6 +338,12 @@ const PublicAssetDamageWorkspace = lazy(() => import('./pages/PublicAssetDamageW
 const ToiletInspectionWorkspace = lazy(() => import('./pages/ToiletInspectionWorkspace'));
 const HandwrittenIntakeWorkspace = lazy(() => import('./pages/HandwrittenIntakeWorkspace'));
 const LandMutationCasePlannerPage = lazy(() => import('./pages/LandMutationCasePlannerPage'));
+const MigrantWelfarePortabilityPage = lazy(() => import('./pages/MigrantWelfarePortabilityPage'));
+const GigWorkerJourneyPage = lazy(() => import('./pages/GigWorkerJourneyPage'));
+const BocwBenefitReconciliationPage = lazy(() => import('./pages/BocwBenefitReconciliationPage'));
+const ForestRightsWorkspacePage = lazy(() => import('./pages/ForestRightsWorkspacePage'));
+const InternationalServicesAccessPage = lazy(() => import('./pages/InternationalServicesAccessPage'));
+const OverseasRuleVerificationPage = lazy(() => import('./pages/OverseasRuleVerificationPage'));
 
 const ServicesFallback = () => (
   <div className="section">
@@ -580,6 +591,12 @@ function AppRoot() {
                             <Route path="/services/disability-grievance-navigator" element={<DisabilityGrievanceNavigatorPage />} />
                             <Route path="/niramaya-guide" element={<NiramayaHealthInsuranceGuide />} />
                             <Route path="/services/niramaya-guide" element={<NiramayaHealthInsuranceGuide />} />
+                            <Route path="/pwd-disaster-support" element={<PwdDisasterSupportPage />} />
+                            <Route path="/services/pwd-disaster-support" element={<PwdDisasterSupportPage />} />
+                            <Route path="/public-health-insurance-guide" element={<PublicHealthEntitlementGuidePage />} />
+                            <Route path="/services/public-health-insurance-guide" element={<PublicHealthEntitlementGuidePage />} />
+                            <Route path="/disability-tax-deduction" element={<DisabilityTaxDeductionPage />} />
+                            <Route path="/services/disability-tax-deduction" element={<DisabilityTaxDeductionPage />} />
                             <Route path="/libraries" element={<LibraryDirectory />} />
                             <Route path="/address-change-planner" element={<AddressChangePlanner />} />
                             <Route path="/address-change" element={<AddressChangePlanner />} />
@@ -840,6 +857,8 @@ function AppRoot() {
                             <Route path="/procurement-watchlist" element={<TenderWatchlistWorkspace />} />
                             <Route path="/ward-works-explorer" element={<WardWorksExplorerWorkspace />} />
                             <Route path="/ward-budget-outcome" element={<WardWorksExplorerWorkspace />} />
+                            <Route path="/ward-boundary-lookup" element={<WardBoundaryLookupPage />} />
+                            <Route path="/electrical-hazard-guide" element={<ElectricalHazardReportingGuide />} />
                             <Route path="/structured-feedback" element={<StructuredFeedbackWorkspace />} />
                             <Route path="/feedback-categories" element={<StructuredFeedbackWorkspace />} />
                             <Route path="/offline-directory" element={<OfflineDirectoryCacheWorkspace />} />
@@ -1044,6 +1063,25 @@ function AppRoot() {
                             <Route path="/land-mutation-planner" element={<LandMutationCasePlannerPage />} />
                             <Route path="/mutation-case-planner" element={<LandMutationCasePlannerPage />} />
                             <Route path="/revenue-record-correction" element={<LandMutationCasePlannerPage />} />
+
+                            <Route path="/migrant-welfare-portability" element={<MigrantWelfarePortabilityPage />} />
+                            <Route path="/interstate-welfare-handover" element={<MigrantWelfarePortabilityPage />} />
+                            <Route path="/migrant-case-handover" element={<MigrantWelfarePortabilityPage />} />
+                            <Route path="/gig-worker-registration-journey" element={<GigWorkerJourneyPage />} />
+                            <Route path="/gig-platform-worker-journey" element={<GigWorkerJourneyPage />} />
+                            <Route path="/platform-worker-social-security" element={<GigWorkerJourneyPage />} />
+                            <Route path="/bocw-benefit-reconciliation" element={<BocwBenefitReconciliationPage />} />
+                            <Route path="/bocw-reconciliation" element={<BocwBenefitReconciliationPage />} />
+                            <Route path="/construction-worker-benefits" element={<BocwBenefitReconciliationPage />} />
+                            <Route path="/forest-rights-workspace" element={<ForestRightsWorkspacePage />} />
+                            <Route path="/fra-claim-workspace" element={<ForestRightsWorkspacePage />} />
+                            <Route path="/gram-sabha-resolution-workspace" element={<ForestRightsWorkspacePage />} />
+                            <Route path="/international-services" element={<InternationalServicesAccessPage />} />
+                            <Route path="/international-services-access" element={<InternationalServicesAccessPage />} />
+                            <Route path="/overseas-services-guide" element={<InternationalServicesAccessPage />} />
+                            <Route path="/overseas-rule-verification" element={<OverseasRuleVerificationPage />} />
+                            <Route path="/overseas-source-registry" element={<OverseasRuleVerificationPage />} />
+                            <Route path="/international-rule-changes" element={<OverseasRuleVerificationPage />} />
 
                             <Route path="*" element={<NotFound />} />
                           </Routes>
