@@ -187,6 +187,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/cyber-safety-escape-room') {
+        return (
+          normalizedPath === '/cyber-safety-escape-room' ||
+          normalizedPath === '/defend-service-account' ||
+          normalizedPath === '/cyber-escape-room'
+        );
+      }
+
       if (normalizedTarget === '/public-data-viz-challenge') {
         return (
           normalizedPath === '/public-data-viz-challenge' ||
@@ -1538,6 +1546,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 activeTarget: '/learn/civic-rights-escape-room',
                 label: t('nav.civicRightsEscapeRoom', 'Civic Rights Escape Room'),
                 icon: KeyRound
+              })}
+
+              {renderNavLink({
+                to: '/cyber-safety-escape-room',
+                label: t('nav.cyberSafetyEscapeRoom', 'Cyber-Safety Escape Room'),
+                icon: ShieldAlert
               })}
 
               {renderNavLink({

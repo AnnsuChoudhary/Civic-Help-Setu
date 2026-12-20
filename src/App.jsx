@@ -310,6 +310,7 @@ const FreshnessPredictionWorkspacePage = lazy(() => import('./pages/FreshnessPre
 const RbiOmbudsmanWorkspace = lazy(() => import('./pages/RbiOmbudsmanWorkspace'));
 const RecommendationExperimentationWorkspacePage = lazy(() => import('./pages/RecommendationExperimentationWorkspace'));
 const CommunityEnergySimulatorPage = lazy(() => import('./pages/CommunityEnergySimulatorPage'));
+const CyberSafetyEscapeRoomPage = lazy(() => import('./pages/CyberSafetyEscapeRoomPage'));
 const MunicipalContractMonitorPage = lazy(() => import('./pages/MunicipalContractMonitorPage'));
 const SiteDiaryInvestigatorPage = lazy(() => import('./pages/SiteDiaryInvestigatorPage'));
 const SafeMigrationGamePage = lazy(() => import('./pages/SafeMigrationGamePage'));
@@ -791,6 +792,9 @@ function AppRoot() {
                             <Route path="/community-energy-simulator" element={<CommunityEnergySimulatorPage />} />
                             <Route path="/energy-transition-simulator" element={<CommunityEnergySimulatorPage />} />
                             <Route path="/local-power-mix" element={<CommunityEnergySimulatorPage />} />
+                            <Route path="/cyber-safety-escape-room" element={<CyberSafetyEscapeRoomPage />} />
+                            <Route path="/defend-service-account" element={<CyberSafetyEscapeRoomPage />} />
+                            <Route path="/cyber-escape-room" element={<CyberSafetyEscapeRoomPage />} />
                             <Route path="/accessibility-audit-workspace" element={<AccessibilityAuditWorkspace />} />
                             <Route path="/accessibility-tracker" element={<AccessibilityComplaintTrackerWorkspace />} />
                             <Route path="/accessibility-complaint-tracker" element={<AccessibilityComplaintTrackerWorkspace />} />
