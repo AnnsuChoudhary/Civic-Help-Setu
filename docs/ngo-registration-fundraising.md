@@ -21,3 +21,15 @@ Verify solicitation registration, permits, tax disclosures and platform checks i
 Document approvals and unusual transactions, maintain independent accounts and meet filing and audit requirements. Never describe a pending application as approved charitable status.
 
 **Caution:** Requirements vary by jurisdiction. Confirm current rules before accepting donations or making public claims.
+
+
+## Interactive implementation
+
+- Route: `/international-journey/ngo-registration-fundraising`
+- React workspace: `src/pages/InternationalJourneyWorkspace.jsx`
+- Guide configuration: `src/data/international-journey-guides/ngo-registration-fundraising.js`
+- Includes a searchable preparation checklist, progress indicator, official starting-point links, session-only notes and a copyable summary.
+- Progress and notes stay in component state and are not uploaded or persisted. Do not enter sensitive identity, health or financial data.
+- Verify current jurisdiction-specific requirements with the issuing authority; links are starting points, not endorsements.
+
+Run: `npx vitest run src/pages/InternationalJourneyWorkspace.test.jsx`.
