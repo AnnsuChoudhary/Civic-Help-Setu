@@ -360,6 +360,7 @@ const GigWorkerJourneyPage = lazy(() => import('./pages/GigWorkerJourneyPage'));
 const BocwBenefitReconciliationPage = lazy(() => import('./pages/BocwBenefitReconciliationPage'));
 const ForestRightsWorkspacePage = lazy(() => import('./pages/ForestRightsWorkspacePage'));
 const InternationalServicesAccessPage = lazy(() => import('./pages/InternationalServicesAccessPage'));
+const InternationalJourneyWorkspace = lazy(() => import('./pages/InternationalJourneyWorkspace'));
 const OverseasRuleVerificationPage = lazy(() => import('./pages/OverseasRuleVerificationPage'));
 
 const ServicesFallback = () => (
@@ -1139,6 +1140,7 @@ function AppRoot() {
                             <Route path="/international-services-access" element={<InternationalServicesAccessPage />} />
                             <Route path="/overseas-services-guide" element={<InternationalServicesAccessPage />} />
                             <Route path="/overseas-rule-verification" element={<OverseasRuleVerificationPage />} />
+                            <Route path="/international-journey/:guideId" element={<InternationalJourneyWorkspace />} />
                             <Route path="/overseas-source-registry" element={<OverseasRuleVerificationPage />} />
                             <Route path="/international-rule-changes" element={<OverseasRuleVerificationPage />} />
                             <Route path="/international-document-courier" element={<InternationalDocumentCourierWorkspace />} />
