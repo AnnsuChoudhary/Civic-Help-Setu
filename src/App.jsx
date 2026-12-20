@@ -360,6 +360,7 @@ const BocwBenefitReconciliationPage = lazy(() => import('./pages/BocwBenefitReco
 const ForestRightsWorkspacePage = lazy(() => import('./pages/ForestRightsWorkspacePage'));
 const InternationalServicesAccessPage = lazy(() => import('./pages/InternationalServicesAccessPage'));
 const OverseasRuleVerificationPage = lazy(() => import('./pages/OverseasRuleVerificationPage'));
+const CrossBorderScamGuidePage = lazy(() => import('./pages/CrossBorderScamGuidePage'));
 
 const ServicesFallback = () => (
   <div className="section">
@@ -1140,6 +1141,9 @@ function AppRoot() {
                             <Route path="/overseas-rule-verification" element={<OverseasRuleVerificationPage />} />
                             <Route path="/overseas-source-registry" element={<OverseasRuleVerificationPage />} />
                             <Route path="/international-rule-changes" element={<OverseasRuleVerificationPage />} />
+                            <Route path="/cross-border-scam-guide" element={<CrossBorderScamGuidePage />} />
+                            <Route path="/overseas-scam-reporting" element={<CrossBorderScamGuidePage />} />
+                            <Route path="/services/cross-border-scam-guide" element={<CrossBorderScamGuidePage />} />
 
                             <Route path="*" element={<NotFound />} />
                           </Routes>

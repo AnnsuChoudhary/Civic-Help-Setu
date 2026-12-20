@@ -272,6 +272,9 @@ export const ROUTE_PATTERNS = [
   '/overseas-rule-verification',
   '/overseas-source-registry',
   '/international-rule-changes',
+  '/cross-border-scam-guide',
+  '/overseas-scam-reporting',
+  '/services/cross-border-scam-guide',
 ];
 
 export const UNKNOWN_ROUTE = '/[other]';
