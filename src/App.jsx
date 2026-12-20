@@ -70,6 +70,7 @@ const StructuredFeedbackWorkspace = lazy(() => import('./pages/StructuredFeedbac
 const OfflineDirectoryCacheWorkspace = lazy(() => import('./pages/OfflineDirectoryCacheWorkspace'));
 const SubmissionReceiptsWorkspace = lazy(() => import('./pages/SubmissionReceiptsWorkspace'));
 const InternationalDocumentCourierWorkspace = lazy(() => import('./pages/InternationalDocumentCourierWorkspace'));
+const InternationalServicesGuidesWorkspace = lazy(() => import('./pages/InternationalServicesGuidesWorkspace'));
 const ApplicationStatusAuditWorkspace = lazy(() => import('./pages/ApplicationStatusAuditWorkspace'));
 const BulkEditPreviewWorkspace = lazy(() => import('./pages/BulkEditPreviewWorkspace'));
 const ScheduledPublicationWorkspace = lazy(() => import('./pages/ScheduledPublicationWorkspace'));
@@ -1143,6 +1144,7 @@ function AppRoot() {
                             <Route path="/international-rule-changes" element={<OverseasRuleVerificationPage />} />
                             <Route path="/international-document-courier" element={<InternationalDocumentCourierWorkspace />} />
                             <Route path="/document-courier-checklist" element={<InternationalDocumentCourierWorkspace />} />
+                            <Route path="/international-services-guides" element={<InternationalServicesGuidesWorkspace />} />
 
                             <Route path="*" element={<NotFound />} />
                           </Routes>
