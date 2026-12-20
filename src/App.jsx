@@ -312,6 +312,7 @@ const RecommendationExperimentationWorkspacePage = lazy(() => import('./pages/Re
 const CommunityEnergySimulatorPage = lazy(() => import('./pages/CommunityEnergySimulatorPage'));
 const PublicTransitRescuePage = lazy(() => import('./pages/PublicTransitRescuePage'));
 const MunicipalContractMonitorPage = lazy(() => import('./pages/MunicipalContractMonitorPage'));
+const CivicLanguageDecoderPage = lazy(() => import('./pages/CivicLanguageDecoderPage'));
 const SiteDiaryInvestigatorPage = lazy(() => import('./pages/SiteDiaryInvestigatorPage'));
 const SafeMigrationGamePage = lazy(() => import('./pages/SafeMigrationGamePage'));
 const CivicWorkflowDigitalTwinWorkspace = lazy(() => import('./pages/CivicWorkflowDigitalTwinWorkspace'));
@@ -620,6 +621,9 @@ function AppRoot() {
                             <Route path="/translation-memory" element={<FormFieldTranslationMemoryWorkspace />} />
                             <Route path="/notice-explainer" element={<NoticeOrderExplainerWorkspace />} />
                             <Route path="/order-explainer" element={<NoticeOrderExplainerWorkspace />} />
+                            <Route path="/civic-language-decoder" element={<CivicLanguageDecoderPage />} />
+                            <Route path="/language-decoder" element={<CivicLanguageDecoderPage />} />
+                            <Route path="/notice-decoder" element={<CivicLanguageDecoderPage />} />
                             <Route path="/caregiver-checklist" element={<CaregiverChecklistWorkspace />} />
                             <Route path="/caregiver-benefits" element={<CaregiverBenefitsDirectory />} />
                             <Route path="/services/caregiver-benefits" element={<CaregiverBenefitsDirectory />} />
