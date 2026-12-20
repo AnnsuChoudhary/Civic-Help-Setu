@@ -2,10 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import InternationalJourneyWorkspace from './InternationalJourneyWorkspace';
-import guide from '../data/international-journey-guides/scholarship-stipend-delay';
+
+const guideModules = import.meta.glob('../data/international-journey-guides/*.js', { eager: true });
+const guides = Object.values(guideModules).map((module) => module.default).filter(Boolean);
 
 describe('InternationalJourneyWorkspace', () => {
-  it('renders the guide, official source links and actionable checklist', () => {
+  it.each(guides)('renders the $title guide, official sources and checklist', (guide) => {
     const html = renderToStaticMarkup(
       <MemoryRouter initialEntries={[`/international-journey/${guide.id}`]}>
         <Routes>
