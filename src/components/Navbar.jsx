@@ -65,6 +65,7 @@ import {
   MonitorCheck,
   EyeOff,
   Package,
+  Briefcase,
 } from 'lucide-react';
 
 import { useAuth } from '../context/AuthContext';
@@ -187,6 +188,30 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/forest-commons-game') {
+        return (
+          normalizedPath === '/forest-commons-game' ||
+          normalizedPath === '/forest-commons-stewardship' ||
+          normalizedPath === '/forest-rights-map-game'
+        );
+      }
+
+      if (normalizedTarget === '/transit-rescue-game') {
+        return (
+          normalizedPath === '/transit-rescue-game' ||
+          normalizedPath === '/public-transit-rescue' ||
+          normalizedPath === '/last-mile-journey-puzzle'
+        );
+      }
+
+      if (normalizedTarget === '/civic-language-decoder') {
+        return (
+          normalizedPath === '/civic-language-decoder' ||
+          normalizedPath === '/language-decoder' ||
+          normalizedPath === '/notice-decoder'
+        );
+      }
+
       if (normalizedTarget === '/public-data-viz-challenge') {
         return (
           normalizedPath === '/public-data-viz-challenge' ||
@@ -208,6 +233,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
           normalizedPath === '/safe-migration-game' ||
           normalizedPath === '/safe-migration-planner' ||
           normalizedPath === '/migration-safety-game'
+        );
+      }
+
+      if (normalizedTarget === '/labour-rights-scenario') {
+        return (
+          normalizedPath === '/labour-rights-scenario' ||
+          normalizedPath === '/labour-rights-game' ||
+          normalizedPath === '/workplace-rights-simulator'
         );
       }
 
@@ -367,6 +400,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         return (
           normalizedPath === '/disability-benefit-simulator' ||
           normalizedPath === '/disability-journey-simulator'
+        );
+      }
+
+      if (normalizedTarget === '/street-vendor-simulator') {
+        return (
+          normalizedPath === '/street-vendor-simulator' ||
+          normalizedPath === '/street-vendor-livelihood-simulator' ||
+          normalizedPath === '/vendor-permits-simulator'
         );
       }
 
@@ -1524,6 +1565,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/labour-rights-scenario',
+                label: t('nav.labourRightsScenario', 'Labour Rights Scenario Engine'),
+                icon: Briefcase
+              })}
+
+              {renderNavLink({
                 to: '/form-field-explainer',
                 label: t('nav.formExplainer', 'Form Field Explainer'),
                 icon: HelpCircle
@@ -1592,6 +1639,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/learn/translation-quality-tournament',
                 activeTarget: '/learn/translation-quality-tournament',
                 label: t('nav.translationTournament', 'Translation Tournament'),
+                icon: Languages
+              })}
+
+              {renderNavLink({
+                to: '/civic-language-decoder',
+                label: t('nav.civicLanguageDecoder', 'Civic Language Decoder'),
                 icon: Languages
               })}
 
@@ -1703,6 +1756,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/transit-rescue-game',
+                label: t('nav.transitRescueGame', 'Transit Network Rescue'),
+                icon: Route
+              })}
+
+              {renderNavLink({
                 to: '/clinical-establishment-workspace',
                 label: 'Clinical Establishment & Patient Rights',
                 icon: HeartPulse
@@ -1724,6 +1783,11 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/community-energy-simulator',
                 label: t('nav.energySimulator', 'Community Energy Simulator'),
                 icon: Sun
+              })}
+              {renderNavLink({
+                to: '/forest-commons-game',
+                label: t('nav.forestCommonsGame', 'Forest Commons Game'),
+                icon: Trees
               })}
               {renderNavLink({ to: '/accessibility-audit-workspace', label: 'Universal Accessibility Audit', icon: Scale })}
               {renderNavLink({ to: '/accessibility-tracker', label: 'Accessibility Complaint Tracker', icon: Scale })}
@@ -1747,6 +1811,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({
                 to: '/street-vendor-workspace',
                 label: 'Street Vendor Rights & TVC',
+                icon: Store
+              })}
+              {renderNavLink({
+                to: '/street-vendor-simulator',
+                activeTarget: '/street-vendor-simulator',
+                label: t('nav.streetVendorSimulator', 'Street Vendor Livelihood Simulator'),
                 icon: Store
               })}
 
