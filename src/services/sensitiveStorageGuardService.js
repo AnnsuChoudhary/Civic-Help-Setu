@@ -473,6 +473,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Only stored with explicit user consent; supports individual deletion and full purge on consent withdrawal',
     consentRequired: true,
     description: 'Consent-gated private legal aid case milestones and role-checklist progress (zero credentials or sensitive PII)'
+  },
+  'chs_family_emergency_vault_v1': {
+    owner: 'Civic/FamilyEmergencyVault',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Opt-in consent-gated local AES-256-GCM encrypted emergency profile with bounded retention (7/30/90 days), auto-expiry purge, revocable share grants, and sanitized access logs (zero passport scans, passwords, OTPs, or financial credentials)',
+    consentRequired: true,
+    description: 'Encrypted Indian family emergency contact hints, policy references, document-location hints, revocable family share grants, and sanitized access logs'
   }
 };
 
