@@ -34,6 +34,7 @@
     "heatwaveRelief": "UP Heatwave & Cooling Map",
 
     "streetlights": "Streetlight Outages",
+    "municipalContractMonitor": "Municipal Contract Monitor",
 
 
     "signIn": "Sign In",
@@ -109,5 +110,20 @@
     "title": "Citizen Emergency SOS & Rapid Helplines",
     "subtitle": "Verified 24x7 Government Emergency Call Centers",
     "dial_now": "Dial Now"
+  },
+  "contractMonitor": {
+    "eyebrow": "Public Works Oversight & Audit Literacy",
+    "badge": "Synthetic • Evidence-Backed • Untimed",
+    "pageTitle": "Municipal Contract Monitor: Delays & Scope Changes",
+    "pageSubtitle": "Compare synthetic project estimates, milestones, change orders, site reports, and payment releases to flag discrepancies and prepare a neutral, evidence-backed follow-up.",
+    "syntheticBadge": "SYNTHETIC SCENARIO DATA",
+    "stage1Title": "Stage 1: Estimates & Baseline Schedule Review",
+    "stage1Title_plain": "Stage 1: Checking Approved Costs & Planned Dates",
+    "stage2Title": "Stage 2: Milestones & Site Inspection Reports",
+    "stage2Title_plain": "Stage 2: Checking Site Reports & Quality Tests",
+    "stage3Title": "Stage 3: Change Orders & Payment Releases",
+    "stage3Title_plain": "Stage 3: Checking Scope Changes & Payments",
+    "stage4Title": "Stage 4: Evidence Synthesis & Neutral Follow-Up",
+    "stage4Title_plain": "Stage 4: Preparing a Fair, Evidence-Backed Follow-Up"
   }
 }

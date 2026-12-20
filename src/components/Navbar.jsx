@@ -202,6 +202,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/municipal-contract-monitor') {
+        return (
+          normalizedPath === '/municipal-contract-monitor' ||
+          normalizedPath === '/contract-monitor' ||
+          normalizedPath === '/contract-anomaly-simulator'
+        );
+      }
+
       if (normalizedTarget === '/road-safety') {
         return (
           normalizedPath === '/road-safety' ||
@@ -1292,6 +1300,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/open-contracting',
                 label: t('nav.openContracting', 'Procurement Red Flags'),
                 icon: ShieldAlert
+              })}
+
+              {renderNavLink({
+                to: '/municipal-contract-monitor',
+                label: t('nav.municipalContractMonitor', 'Municipal Contract Monitor'),
+                icon: FileText
               })}
 
               {renderNavLink({

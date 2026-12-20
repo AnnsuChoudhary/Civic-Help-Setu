@@ -142,6 +142,7 @@ const PolicyEngineWorkspacePage = lazy(() => import('./pages/PolicyEngineWorkspa
 const ContractTestMarketplaceWorkspacePage = lazy(() => import('./pages/ContractTestMarketplaceWorkspace'));
 const FreshnessPredictionWorkspacePage = lazy(() => import('./pages/FreshnessPredictionWorkspace'));
 const RecommendationExperimentationWorkspacePage = lazy(() => import('./pages/RecommendationExperimentationWorkspace'));
+const MunicipalContractMonitorPage = lazy(() => import('./pages/MunicipalContractMonitorPage'));
 
 const ServicesFallback = () => (
   <div className="section">
@@ -239,6 +240,9 @@ function AppRoot() {
                             <Route path="/open-contracting" element={<OpenContractingWorkspace />} />
                             <Route path="/procurement-analytics" element={<OpenContractingWorkspace />} />
                             <Route path="/open-contracting/:id" element={<OpenContractingWorkspace />} />
+                            <Route path="/municipal-contract-monitor" element={<MunicipalContractMonitorPage />} />
+                            <Route path="/contract-monitor" element={<MunicipalContractMonitorPage />} />
+                            <Route path="/contract-anomaly-simulator" element={<MunicipalContractMonitorPage />} />
                             <Route path="/community-facilities" element={<CommunityFacilityDirectory />} />
                             <Route path="/facility-directory" element={<CommunityFacilityDirectory />} />
                             <Route path="/neighbourhood-resource-exchange" element={<ResourceExchangePage />} />
