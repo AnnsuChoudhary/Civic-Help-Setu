@@ -27,6 +27,7 @@
     "heatwaveRelief": "UP Heatwave & Cooling Map",
     "streetlights": "Streetlight Outages",
     "energySimulator": "Community Energy Simulator",
+    "streetVendorSimulator": "Street Vendor Livelihood Simulator",
     "municipalContractMonitor": "Municipal Contract Monitor",
     "disabilityGrievanceNavigator": "Disability Grievance & Commissioner Navigator",
     "pwdDisasterSupport": "PwD Disaster & Device Support",
@@ -120,6 +121,21 @@
     "stage3Title_plain": "Stage 3: Placing Shared Solar Without Harming Farmland",
     "stage4Title": "Stage 4: Affordability, Energy Access & Citizen Redressal",
     "stage4Title_plain": "Stage 4: Fair Bills & Helping Every Home Stay Powered"
+  },
+  "vendorSim": {
+    "eyebrow": "Street Vending Permits & Public Space",
+    "badge": "Synthetic • State/ULB Configurable • Untimed",
+    "pageTitle": "Street Vendor Livelihood Simulator",
+    "pageSubtitle": "Practise navigating vendor certificates, vending zones, permit renewals, and relocation notices through evidence gathering, stakeholder dialogue, and State/ULB rules—using fictional scenarios.",
+    "syntheticBadge": "SYNTHETIC SCENARIO DATA",
+    "stage1Title": "Stage 1: TVC Survey, Certificate of Vending (CoV) & Scheme Separation",
+    "stage1Title_plain": "Stage 1: Vendor Survey, Vending Certificate & Loan Difference",
+    "stage2Title": "Stage 2: Vending Zones, Natural Markets & Public Space Balance",
+    "stage2Title_plain": "Stage 2: Market Zones & Sharing Walkway Space",
+    "stage3Title": "Stage 3: CoV Renewal, Official Fee Challans & Section 19 Safeguards",
+    "stage3Title_plain": "Stage 3: Renewing Permits & Protecting Fresh Stock",
+    "stage4Title": "Stage 4: Section 18 Relocation Notice, Livelihood Impact & Redressal",
+    "stage4Title_plain": "Stage 4: Checking a Move Notice & Protecting Your Income"
   },
   "contractMonitor": {
     "eyebrow": "Public Works Oversight & Audit Literacy",

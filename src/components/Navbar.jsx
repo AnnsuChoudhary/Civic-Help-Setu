@@ -362,6 +362,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/street-vendor-simulator') {
+        return (
+          normalizedPath === '/street-vendor-simulator' ||
+          normalizedPath === '/street-vendor-livelihood-simulator' ||
+          normalizedPath === '/vendor-permits-simulator'
+        );
+      }
+
       if (normalizedTarget === '/disability-tax-deduction') {
         return (
           normalizedPath === '/disability-tax-deduction' ||
@@ -1739,6 +1747,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({
                 to: '/street-vendor-workspace',
                 label: 'Street Vendor Rights & TVC',
+                icon: Store
+              })}
+              {renderNavLink({
+                to: '/street-vendor-simulator',
+                activeTarget: '/street-vendor-simulator',
+                label: t('nav.streetVendorSimulator', 'Street Vendor Livelihood Simulator'),
                 icon: Store
               })}
 
