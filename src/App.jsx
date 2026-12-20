@@ -335,6 +335,7 @@ const PublicAssetDamageWorkspace = lazy(() => import('./pages/PublicAssetDamageW
 const ToiletInspectionWorkspace = lazy(() => import('./pages/ToiletInspectionWorkspace'));
 const HandwrittenIntakeWorkspace = lazy(() => import('./pages/HandwrittenIntakeWorkspace'));
 const LandMutationCasePlannerPage = lazy(() => import('./pages/LandMutationCasePlannerPage'));
+const GigWorkerJourneyPage = lazy(() => import('./pages/GigWorkerJourneyPage'));
 const BocwBenefitReconciliationPage = lazy(() => import('./pages/BocwBenefitReconciliationPage'));
 const ForestRightsWorkspacePage = lazy(() => import('./pages/ForestRightsWorkspacePage'));
 const InternationalServicesAccessPage = lazy(() => import('./pages/InternationalServicesAccessPage'));
@@ -1053,6 +1054,9 @@ function AppRoot() {
                             <Route path="/mutation-case-planner" element={<LandMutationCasePlannerPage />} />
                             <Route path="/revenue-record-correction" element={<LandMutationCasePlannerPage />} />
 
+                            <Route path="/gig-worker-registration-journey" element={<GigWorkerJourneyPage />} />
+                            <Route path="/gig-platform-worker-journey" element={<GigWorkerJourneyPage />} />
+                            <Route path="/platform-worker-social-security" element={<GigWorkerJourneyPage />} />
                             <Route path="/bocw-benefit-reconciliation" element={<BocwBenefitReconciliationPage />} />
                             <Route path="/bocw-reconciliation" element={<BocwBenefitReconciliationPage />} />
                             <Route path="/construction-worker-benefits" element={<BocwBenefitReconciliationPage />} />
