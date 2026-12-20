@@ -231,6 +231,7 @@ const ClinicalEstablishmentWorkspace = lazy(() => import('./pages/ClinicalEstabl
 const ElectricityConsumerWorkspace = lazy(() => import('./pages/ElectricityConsumerWorkspace'));
 const CatalogueVisualQaWorkspace = lazy(() => import('./pages/CatalogueVisualQaWorkspace'));
 const StreetVendorWorkspace = lazy(() => import('./pages/StreetVendorWorkspace'));
+const StreetVendorSimulatorPage = lazy(() => import('./pages/StreetVendorSimulatorPage'));
 const DarkPatternsWorkspace = lazy(() => import('./pages/DarkPatternsWorkspace'));
 const AccessibilityAuditWorkspace = lazy(() => import('./pages/AccessibilityAuditWorkspace'));
 const AccessibilityComplaintTrackerWorkspace = lazy(() => import('./pages/AccessibilityComplaintTrackerWorkspace'));
@@ -817,6 +818,9 @@ function AppRoot() {
                             <Route path="/street-vendor-workspace" element={<StreetVendorWorkspace />} />
                             <Route path="/vendor-eviction-immunity" element={<StreetVendorWorkspace />} />
                             <Route path="/goods-seizure-reconciler" element={<StreetVendorWorkspace />} />
+                            <Route path="/street-vendor-simulator" element={<StreetVendorSimulatorPage />} />
+                            <Route path="/street-vendor-livelihood-simulator" element={<StreetVendorSimulatorPage />} />
+                            <Route path="/vendor-permits-simulator" element={<StreetVendorSimulatorPage />} />
                             <Route path="/rte-quota-workspace" element={<RteAdmissionWorkspace />} />
                             <Route path="/rte-admission-audit" element={<RteAdmissionWorkspace />} />
                             <Route path="/rte-screening-redressal" element={<RteAdmissionWorkspace />} />
