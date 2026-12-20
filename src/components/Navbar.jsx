@@ -65,6 +65,7 @@ import {
   MonitorCheck,
   EyeOff,
   Package,
+  Briefcase,
 } from 'lucide-react';
 
 import { useAuth } from '../context/AuthContext';
@@ -208,6 +209,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
           normalizedPath === '/safe-migration-game' ||
           normalizedPath === '/safe-migration-planner' ||
           normalizedPath === '/migration-safety-game'
+        );
+      }
+
+      if (normalizedTarget === '/labour-rights-scenario') {
+        return (
+          normalizedPath === '/labour-rights-scenario' ||
+          normalizedPath === '/labour-rights-game' ||
+          normalizedPath === '/workplace-rights-simulator'
         );
       }
 
@@ -1513,6 +1522,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/safe-migration-game',
                 label: t('nav.safeMigrationGame', 'Safe Migration Planning Game'),
                 icon: Compass
+              })}
+
+              {renderNavLink({
+                to: '/labour-rights-scenario',
+                label: t('nav.labourRightsScenario', 'Labour Rights Scenario Engine'),
+                icon: Briefcase
               })}
 
               {renderNavLink({

@@ -32,6 +32,7 @@
     "pwdDisasterSupport": "PwD Disaster & Device Support",
     "publicHealthEntitlementGuide": "Disability Public Health Coverage",
     "migrantWelfarePortability": "Migrant Welfare Portability",
+    "labourRightsScenario": "Labour Rights Scenario Engine",
     "signIn": "Sign In",
     "signOut": "Sign Out",
     "toggleTheme": "Toggle Theme"
@@ -187,5 +188,22 @@
     "printSummaryBtn": "Print Case Summary",
     "exportMarkdownBtn": "Download Markdown Summary",
     "exportJsonBtn": "Download JSON Summary"
+  },
+  "labourRights": {
+    "eyebrow": "Workplace Rights & Safe Redressal",
+    "badge": "Educational • Fictional Scenarios • Untimed",
+    "pageTitle": "Labour Rights Workplace Scenario Engine",
+    "pageSubtitle": "Choose safe next steps across fictional workplace scenarios covering delayed wages, unsafe conditions, contract ambiguity, and grievance documentation — with jurisdiction-aware official links.",
+    "syntheticBadge": "SYNTHETIC FICTIONAL WORKPLACE DATA",
+    "educationalDisclaimer": "Fictional workplace scenarios for educational practice only—not legal advice. Official links are jurisdiction-tagged and dated; stale or unverified references are explicitly flagged.",
+    "educationalDisclaimer_plain": "These are pretend workplace stories for learning only—not legal advice. Never enter real Aadhaar, bank, or password details.",
+    "stage1Title": "Stage 1: Delayed Wages & Unexplained Deductions",
+    "stage1Title_plain": "Step 1: Late Pay & Surprise Cuts",
+    "stage2Title": "Stage 2: Unsafe Equipment & Blocked Emergency Exits",
+    "stage2Title_plain": "Step 2: Broken Machine Guards & Blocked Exits",
+    "stage3Title": "Stage 3: Ambiguous Contracts & Verbal Overtime Terms",
+    "stage3Title_plain": "Step 3: Unclear Job Letters & Overtime Promises",
+    "stage4Title": "Stage 4: Grievance Documentation & Safe Escalation",
+    "stage4Title_plain": "Step 4: Organizing Proof & Filing Safely"
   }
 }
