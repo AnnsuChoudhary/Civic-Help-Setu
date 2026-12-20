@@ -27,6 +27,7 @@
     "heatwaveRelief": "UP Heatwave & Cooling Map",
     "streetlights": "Streetlight Outages",
     "energySimulator": "Community Energy Simulator",
+    "forestCommonsGame": "Forest Commons Game",
     "transitRescueGame": "Transit Network Rescue",
     "civicLanguageDecoder": "Civic Language Decoder",
     "municipalContractMonitor": "Municipal Contract Monitor",
@@ -190,6 +191,21 @@
     "exportMarkdownBtn": "Download Markdown Summary",
     "exportJsonBtn": "Download JSON Summary"
   },
+  "forestGame": {
+    "eyebrow": "Forest Commons & Ecological Stewardship",
+    "badge": "Fictional Villages • Rights vs. Duties • Untimed",
+    "pageTitle": "Forest Commons Stewardship Game: Map Rights, Duties and Ecology",
+    "pageSubtitle": "Collaborate across fictional forest villages to distinguish individual and community forest rights from Section 5 conservation duties using dated official references.",
+    "syntheticBadge": "FICTIONAL VILLAGE SCENARIOS",
+    "stage1Title": "Stage 1: Mapping Individual vs. Community Rights",
+    "stage1Title_plain": "Stage 1: Telling Family Plots Apart from Shared Forest Rights",
+    "stage2Title": "Stage 2: Ecological Safeguards & Wildlife Corridors",
+    "stage2Title_plain": "Stage 2: Caring for Streams, Bamboo & Wildlife Paths",
+    "stage3Title": "Stage 3: Gram Sabha Governance, Quorum & Inclusive Equity",
+    "stage3Title_plain": "Stage 3: Fair Village Meetings & Sharing Decisions",
+    "stage4Title": "Stage 4: Dispute Resolution, Reasoned Appeals & Adaptive Monitoring",
+    "stage4Title_plain": "Stage 4: Solving Boundary Disputes & Long-Term Forest Care"
+  },
   "transitRescue": {
     "eyebrow": "Equitable Mobility & Last-Mile Access",
     "badge": "Fictional Routes • Untimed Practice • Accessibility First",
@@ -207,7 +223,7 @@
     "badge": "Fictional Notices • Untimed Practice • Reviewed Guide",
     "pageTitle": "Civic Language Decoder",
     "pageTitle_plain": "Read Official Notices in Plain Language",
-    "subtitle": "Decode fictional bureaucratic notices to pinpoint deadlines, safe required actions, and appeal routes—then compare your answers against a reviewed plain-language explanation.",
+    "pageSubtitle": "Decode fictional bureaucratic notices to pinpoint deadlines, safe required actions, and appeal routes—then compare your answers against a reviewed plain-language explanation.",
     "pageSubtitle_plain": "Practice reading pretend government letters to find due dates, safe steps, and where to appeal—then compare with a clear guide.",
     "fictionalBadge": "FICTIONAL SAMPLE NOTICES",
     "startDecodingBtn": "Start Decoding Notice",

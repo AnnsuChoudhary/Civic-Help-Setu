@@ -187,6 +187,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/forest-commons-game') {
+        return (
+          normalizedPath === '/forest-commons-game' ||
+          normalizedPath === '/forest-commons-stewardship' ||
+          normalizedPath === '/forest-rights-map-game'
+        );
+      }
+
       if (normalizedTarget === '/transit-rescue-game') {
         return (
           normalizedPath === '/transit-rescue-game' ||
@@ -1744,6 +1752,11 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/community-energy-simulator',
                 label: t('nav.energySimulator', 'Community Energy Simulator'),
                 icon: Sun
+              })}
+              {renderNavLink({
+                to: '/forest-commons-game',
+                label: t('nav.forestCommonsGame', 'Forest Commons Game'),
+                icon: Trees
               })}
               {renderNavLink({ to: '/accessibility-audit-workspace', label: 'Universal Accessibility Audit', icon: Scale })}
               {renderNavLink({ to: '/accessibility-tracker', label: 'Accessibility Complaint Tracker', icon: Scale })}
