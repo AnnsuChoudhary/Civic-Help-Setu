@@ -213,6 +213,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/accessibility-route-builder') {
+        return (
+          normalizedPath === '/accessibility-route-builder' ||
+          normalizedPath === '/accessibility-route-challenge' ||
+          normalizedPath === '/repair-public-journey'
+        );
+      }
+
       if (normalizedTarget === '/safe-migration-game') {
         return (
           normalizedPath === '/safe-migration-game' ||
@@ -1782,6 +1790,11 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/accessibility-caption-quest',
                 label: t('nav.captionQuest', 'Accessibility Caption Quest'),
                 icon: Captions
+              })}
+              {renderNavLink({
+                to: '/accessibility-route-builder',
+                label: t('nav.accessibilityRouteBuilder', 'Accessibility Route Builder'),
+                icon: Route
               })}
               {renderNavLink({
                 to: '/disability-benefit-simulator',
