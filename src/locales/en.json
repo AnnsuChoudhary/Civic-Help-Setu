@@ -27,6 +27,7 @@
     "heatwaveRelief": "UP Heatwave & Cooling Map",
     "streetlights": "Streetlight Outages",
     "energySimulator": "Community Energy Simulator",
+    "civicLanguageDecoder": "Civic Language Decoder",
     "municipalContractMonitor": "Municipal Contract Monitor",
     "disabilityGrievanceNavigator": "Disability Grievance & Commissioner Navigator",
     "pwdDisasterSupport": "PwD Disaster & Device Support",
@@ -187,5 +188,30 @@
     "printSummaryBtn": "Print Case Summary",
     "exportMarkdownBtn": "Download Markdown Summary",
     "exportJsonBtn": "Download JSON Summary"
+  },
+  "languageDecoder": {
+    "eyebrow": "Notice Literacy & Plain Language",
+    "badge": "Fictional Notices • Untimed Practice • Reviewed Guide",
+    "pageTitle": "Civic Language Decoder",
+    "pageTitle_plain": "Read Official Notices in Plain Language",
+    "pageSubtitle": "Decode fictional bureaucratic notices to pinpoint deadlines, safe required actions, and appeal routes—then compare your answers against a reviewed plain-language explanation.",
+    "pageSubtitle_plain": "Practice reading pretend government letters to find due dates, safe steps, and where to appeal—then compare with a clear guide.",
+    "fictionalBadge": "FICTIONAL SAMPLE NOTICES",
+    "startDecodingBtn": "Start Decoding Notice",
+    "startDecodingBtn_plain": "Start Reading Notice",
+    "scenario": {
+      "taxTitle": "Notice 1: Provisional Property Tax Revision & Show-Cause Intimation",
+      "taxTitle_plain": "Notice 1: City Tax Increase & How to Reply Notice",
+      "taxSummary": "Decode a fictional municipal tax revision notice filled with legal Latin and statutory cross-references to find the real deadline, safe reply steps, and appeal authority.",
+      "taxSummary_plain": "Practice reading a pretend city tax letter to find the last date to reply, what papers are safe to share, and who hears your appeal.",
+      "discomTitle": "Notice 2: Disputed Electricity Arrears & Disconnection Intimation",
+      "discomTitle_plain": "Notice 2: Power Bill Disputed Dues & Cut-Off Warning",
+      "discomSummary": "Decode a fictional power-utility disconnection intimation to distinguish the 15-day statutory protection window, protest-payment safeguard, and CGRF/Ombudsman appeal chain.",
+      "discomSummary_plain": "Read a pretend electricity cut-off warning to find the 15-day safety window, what to pay under protest, and how to complain to CGRF.",
+      "pdsTitle": "Notice 3: Fictional Ration Card Verification & Temporary Suspension Notice",
+      "pdsTitle_plain": "Notice 3: Ration Card Check Notice (Temporarily Unavailable)",
+      "pdsSummary": "Scenario temporarily paused while state Food & Civil Supplies grievance notification timelines undergo source-date verification.",
+      "pdsSummary_plain": "This practice notice is paused while reviewers confirm the latest official timelines."
+    }
   }
 }
