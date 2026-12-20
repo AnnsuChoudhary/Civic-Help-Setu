@@ -246,6 +246,8 @@ export const ROUTE_PATTERNS = [
   '/legal-aid-guide',
   '/legal-services-authority',
   '/free-legal-aid',
+  '/disability-tax-deduction',
+  '/services/disability-tax-deduction',
   '/international-services',
   '/international-services-access',
   '/overseas-services-guide',
