@@ -22,3 +22,15 @@ Obtain written ethics determinations and required local permissions. Use approve
 Report adverse events, deviations and amendments through required channels. Store records for the approved retention period and follow approved cross-border transfer procedures.
 
 **Important:** This checklist is not legal advice or ethics approval. Relevant committees and authorities determine requirements for each study.
+
+
+## Interactive implementation
+
+- Route: `/international-journey/overseas-research-ethics`
+- React workspace: `src/pages/InternationalJourneyWorkspace.jsx`
+- Guide configuration: `src/data/international-journey-guides/overseas-research-ethics.js`
+- Includes a searchable preparation checklist, progress indicator, official starting-point links, session-only notes and a copyable summary.
+- Progress and notes stay in component state and are not uploaded or persisted. Do not enter sensitive identity, health or financial data.
+- Verify current jurisdiction-specific requirements with the issuing authority; links are starting points, not endorsements.
+
+Run: `npx vitest run src/pages/InternationalJourneyWorkspace.test.jsx`.
