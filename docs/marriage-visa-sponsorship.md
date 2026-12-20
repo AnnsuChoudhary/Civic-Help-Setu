@@ -20,3 +20,15 @@ Use current official forms, answer accurately, upload documents in the required 
 Note the deadline, provide relevant evidence and keep proof of submission. Seek qualified advice for complex circumstances or refusals.
 
 **Caution:** General preparation information only; requirements vary and change.
+
+
+## Interactive implementation
+
+- Route: `/international-journey/marriage-visa-sponsorship`
+- React workspace: `src/pages/InternationalJourneyWorkspace.jsx`
+- Guide configuration: `src/data/international-journey-guides/marriage-visa-sponsorship.js`
+- Includes a searchable preparation checklist, progress indicator, official starting-point links, session-only notes and a copyable summary.
+- Progress and notes stay in component state and are not uploaded or persisted. Do not enter sensitive identity, health or financial data.
+- Visa requirements and outcomes must be confirmed with the relevant destination-country immigration authority.
+
+Run: `npx vitest run src/pages/InternationalJourneyWorkspace.test.jsx`.
