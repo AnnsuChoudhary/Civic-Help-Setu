@@ -27,6 +27,7 @@
     "heatwaveRelief": "UP Heatwave & Cooling Map",
     "streetlights": "Streetlight Outages",
     "energySimulator": "Community Energy Simulator",
+    "outbreakSimulator": "Outbreak Info Simulator",
     "municipalContractMonitor": "Municipal Contract Monitor",
     "disabilityGrievanceNavigator": "Disability Grievance & Commissioner Navigator",
     "pwdDisasterSupport": "PwD Disaster & Device Support",
@@ -187,5 +188,31 @@
     "printSummaryBtn": "Print Case Summary",
     "exportMarkdownBtn": "Download Markdown Summary",
     "exportJsonBtn": "Download JSON Summary"
+  },
+  "outbreakSim": {
+    "eyebrow": "Public Health Literacy & Rumour Verification",
+    "badge": "Fictional • Non-Clinical • Untimed",
+    "pageTitle": "Public Health Outbreak Information Simulator: Separate Signal from Rumour",
+    "pageTitle_plain": "Health News Practice Game: Spot Real Updates vs Rumours",
+    "pageSubtitle": "Practice interpreting anonymised reports, scientific uncertainty, and dated official health advisories—without diagnosis, treatment advice, or real personal data.",
+    "pageSubtitle_plain": "Practice reading anonymous health updates, pending lab tests, and dated official notices—without medical advice or private IDs.",
+    "nonClinicalNotice": "Fictional & Non-Clinical Educational Simulator: All outbreak alerts, ward names, counts, and forwards are 100% synthetic. This tool teaches source verification and risk communication only—it never provides medical diagnosis, treatment, or prescription advice. For personal symptoms, consult a qualified clinician or call 104 / local PHC.",
+    "nonClinicalNotice_plain": "Practice Game Only (No Real Cases, No Medical Advice): All neighbourhoods, counts, and rumours here are made up. This tool never diagnoses illnesses or suggests medicines. If someone feels sick, please see a doctor or call Helpline 104.",
+    "nonInferenceNotice": "Educational Score Only: Never enter real Aadhaar, bank details, OTPs, passwords, or medical files. Simulator scores never infer health risk, legal eligibility, credibility, or welfare entitlement.",
+    "nonInferenceNotice_plain": "Learning Score Only: Never type real Aadhaar, bank details, OTPs, passwords, or documents. Your score only shows how you practiced checking sources.",
+    "scenario": {
+      "nandipur": {
+        "title": "Nandipur Ward Anonymised Fever & Water Cluster (Fictional)",
+        "title_plain": "Nandipur Ward Practice Drill: Fever Rumour vs Health Update (Fictional)",
+        "summary": "A viral voice note claims 300 hidden hospitalisations near an overhead water tank in fictional Nandipur Ward while the district unit awaits lab results for 14 anonymised fever reports.",
+        "summary_plain": "A scary voice note says 300 people are secretly in hospital in fake Nandipur Ward, while the local clinic is checking 14 anonymous fever reports."
+      },
+      "kaveri": {
+        "title": "Kaveri Nagar Post-Monsoon Vector Advisory Drill (Fictional)",
+        "title_plain": "Kaveri Nagar Practice Drill: Monsoon Mosquito Rumour Check (Fictional)",
+        "summary": "Conflicting screenshots circulate after seasonal rains in fictional Kaveri Nagar, mixing a 2023 archived circular with unverified home remedies and partial lab counts.",
+        "summary_plain": "After heavy rain in fake Kaveri Nagar, people share mixed screenshots—one old 2023 notice and an unverified home-cure forward."
+      }
+    }
   }
 }

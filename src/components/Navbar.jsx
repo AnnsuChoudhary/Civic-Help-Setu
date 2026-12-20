@@ -187,6 +187,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/outbreak-info-simulator') {
+        return (
+          normalizedPath === '/outbreak-info-simulator' ||
+          normalizedPath === '/public-health-outbreak-simulator' ||
+          normalizedPath === '/signal-vs-rumour'
+        );
+      }
+
       if (normalizedTarget === '/public-data-viz-challenge') {
         return (
           normalizedPath === '/public-data-viz-challenge' ||
@@ -1705,6 +1713,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 activeTarget: '/learn/discharge-continuity-simulator',
                 label: t('nav.dischargeContinuitySimulator', 'Discharge Continuity Simulator'),
                 icon: HeartPulse
+              })}
+
+              {renderNavLink({
+                to: '/outbreak-info-simulator',
+                label: t('nav.outbreakSimulator', 'Outbreak Info Simulator'),
+                icon: Radio
               })}
 
               {renderNavLink({
