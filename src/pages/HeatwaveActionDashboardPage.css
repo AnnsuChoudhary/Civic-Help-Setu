@@ -1,0 +1,238 @@
+.heatwave-dashboard {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  color: var(--text-primary, #0f172a);
+}
+
+.heatwave-dashboard--low-bw {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.heatwave-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 0.5rem 0.85rem;
+  z-index: 100;
+  border-radius: 0.35rem;
+}
+
+.heatwave-skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+.heatwave-header {
+  border: 1px solid var(--border-light, #cbd5e1);
+  background: var(--bg-card, #ffffff);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.heatwave-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-main, #b45309);
+  margin-bottom: 0.35rem;
+}
+
+.heatwave-title {
+  font-size: 1.5rem;
+  margin: 0 0 0.4rem;
+}
+
+.heatwave-subtitle {
+  margin: 0;
+  color: var(--text-secondary, #475569);
+  font-size: 0.92rem;
+}
+
+.heatwave-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.85rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-light, #e2e8f0);
+}
+
+.heatwave-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.heatwave-field label {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.heatwave-field select,
+.heatwave-field input,
+.heatwave-field textarea {
+  padding: 0.5rem 0.65rem;
+  border-radius: 0.45rem;
+  border: 1px solid var(--border-light, #94a3b8);
+  background: var(--bg-main, #ffffff);
+  color: var(--text-primary, #0f172a);
+  font-size: 0.88rem;
+}
+
+.heatwave-toggle-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: center;
+  margin-top: 0.85rem;
+}
+
+.heatwave-banner {
+  border-radius: 0.65rem;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid;
+  font-size: 0.88rem;
+}
+
+.heatwave-banner--warn {
+  background: rgba(234, 179, 8, 0.12);
+  border-color: rgba(217, 119, 6, 0.5);
+}
+
+.heatwave-banner--danger {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(220, 38, 38, 0.5);
+}
+
+.heatwave-banner--info {
+  background: rgba(59, 130, 246, 0.08);
+  border-color: rgba(37, 99, 235, 0.35);
+}
+
+.heatwave-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid var(--border-light, #cbd5e1);
+  padding-bottom: 0.6rem;
+}
+
+.heatwave-tab {
+  padding: 0.5rem 0.85rem;
+  border-radius: 0.45rem;
+  border: 1px solid var(--border-light, #cbd5e1);
+  background: var(--bg-card, #f8fafc);
+  color: var(--text-primary, #0f172a);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.heatwave-tab[aria-selected='true'] {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+.heatwave-tab:focus-visible,
+.heatwave-btn:focus-visible,
+.heatwave-field select:focus-visible,
+.heatwave-field input:focus-visible,
+.heatwave-field textarea:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.heatwave-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.heatwave-card {
+  border: 1px solid var(--border-light, #cbd5e1);
+  background: var(--bg-card, #ffffff);
+  border-radius: 0.65rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.heatwave-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.heatwave-badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+}
+
+.heatwave-badge--official {
+  color: #065f46;
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.heatwave-badge--community {
+  color: #1d4ed8;
+  background: rgba(59, 130, 246, 0.12);
+}
+
+.heatwave-badge--stale,
+.heatwave-badge--expired,
+.heatwave-badge--incomplete,
+.heatwave-badge--conflicting {
+  color: #b91c1c;
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.heatwave-badge--unknown,
+.heatwave-badge--unavailable {
+  color: #475569;
+  background: rgba(100, 116, 139, 0.15);
+}
+
+.heatwave-meta {
+  font-size: 0.8rem;
+  color: var(--text-secondary, #475569);
+  margin: 0;
+}
+
+.heatwave-btn {
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.45rem;
+  border: 1px solid #0f172a;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.heatwave-btn--secondary {
+  background: var(--bg-card, #ffffff);
+  color: var(--text-primary, #0f172a);
+  border-color: var(--border-light, #94a3b8);
+}
+
+.heatwave-checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--border-light, #e2e8f0);
+}

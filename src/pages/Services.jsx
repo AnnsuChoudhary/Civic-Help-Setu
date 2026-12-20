@@ -1,22 +1,34 @@
-import { useState, useMemo } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { getAllServices } from '../services/serviceCatalog';
+import { loadDirectoryServices, retryAnnouncement } from '../services/directoryLoadService';
 import ServiceCard from '../components/ServiceCard';
 import RegionalDirectoryStatus from '../components/services/RegionalDirectoryStatus';
 import FilterToolbar from '../components/services/FilterToolbar';
-import QuickFilterPresets, { QUICK_PRESETS } from '../components/services/QuickFilterPresets';
-import DirectoryEmptyState from '../components/services/DirectoryEmptyState';
+import QuickFilterPresets from '../components/services/QuickFilterPresets';
+import { QUICK_PRESETS } from '../components/services/quickPresets';
+import DirectoryStatePanel from '../components/services/DirectoryStatePanel';
 import SearchAnalyticsBar from '../components/services/SearchAnalyticsBar';
 import ServiceComparisonModal from '../components/services/ServiceComparisonModal';
 import ComparisonFloatingTray from '../components/services/ComparisonFloatingTray';
 import { comparisonService, MAX_COMPARE_LIMIT } from '../services/comparisonService';
 import { getSearchSuggestions, rankAndFilterServices } from '../services/searchRankingEngine';
 import StandardPageHeader from '../components/common/StandardPageHeader';
-import { Layers, Scale, Building2, HelpCircle } from 'lucide-react';
-import { parseServiceFilters, normalizeSearchQuery } from '../utils/searchParams';
+import { Layers, Scale, Building2 } from 'lucide-react';
+import {
+  parseServiceFilters,
+  normalizeSearchQuery,
+  buildShareableDirectoryUrl,
+  isSensitiveShareText,
+  listOmittedShareFilters,
+} from '../utils/searchParams';
 import { parseJurisdictionFilters } from '../services/jurisdictionService';
 import RtiBuilderModal from '../components/services/RtiBuilderModal';
 import GrievanceClassificationRouterModal from '../components/grievance/GrievanceClassificationRouterModal';
+import DirectoryKeyboardHelp from '../components/services/DirectoryKeyboardHelp';
+import SelectedServicesCsvExportControl from '../components/services/SelectedServicesCsvExportControl';
+import CategoryBreadcrumbs from '../components/services/CategoryBreadcrumbs';
+import DirectoryShareLink from '../components/services/DirectoryShareLink';
+import { PERSONAL_DETAILS_NOTICE } from '../services/directoryShareLinkService';
 
 const Services = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -54,8 +66,30 @@ const Services = () => {
     setCompareNotice('Comparison cleared.');
   };
 
-  // Built-in guides plus the ones the admin saved, read once when the page opens.
-  const [allServices] = useState(getAllServices);
+  // Built-in guides plus the ones the admin saved, read safely with retry support. The error text
+  // shown is DirectoryStatePanel's plain wording, never the exception's message (#1965).
+  const [directoryState, setDirectoryState] = useState(loadDirectoryServices);
+  const [directoryAnnouncement, setDirectoryAnnouncement] = useState('');
+  const allServices = directoryState.services;
+
+  // After a successful retry the Retry button is gone, so focus moves to the results instead of
+  // falling back to the top of the page (#1965).
+  const resultsRef = useRef(null);
+  const failedRetries = useRef(0);
+  const [focusResultsRequest, setFocusResultsRequest] = useState(0);
+  useEffect(() => {
+    if (focusResultsRequest > 0) resultsRef.current?.focus();
+  }, [focusResultsRequest]);
+
+  // The catalogue is read synchronously, so there is no loading state to paint between the click and
+  // the result; DirectoryStatePanel's status="loading" is there for an asynchronous source.
+  const handleRetryLoad = () => {
+    const result = loadDirectoryServices();
+    failedRetries.current = result.status === 'ready' ? 0 : failedRetries.current + 1;
+    setDirectoryState(result);
+    setDirectoryAnnouncement(retryAnnouncement(result, failedRetries.current));
+    if (result.status === 'ready') setFocusResultsRequest((n) => n + 1);
+  };
 
   const categories = useMemo(() => {
     return ['All', ...new Set(allServices.map((s) => s.category))];
@@ -72,6 +106,7 @@ const Services = () => {
     category: activeCategory,
     department: selectedDepartment,
     mode: selectedMode,
+    eligibility: eligibilityQuery,
     difficulty: selectedDifficulty,
     fee: selectedFee,
     speed: selectedSpeed,
@@ -92,19 +127,33 @@ const Services = () => {
     [allServices, searchQuery]
   );
 
-  const updateParam = (key, value, defaultValue = 'All') => {
+  const updateParam = (key, value, defaultValue = 'All', { replace = false } = {}) => {
     const nextParams = new URLSearchParams(searchParams);
     if (!value || value === defaultValue || value === '') {
       nextParams.delete(key);
     } else {
       nextParams.set(key, value);
     }
-    setSearchParams(nextParams, { replace: true });
+    setSearchParams(nextParams, { replace });
+  };
+
+  // The search and eligibility boxes write into the address bar, which ends up in browser history
+  // and in any copied link. Text that looks like an ID, phone or case number, email or secret is
+  // refused instead of being written there (#1964).
+  const [personalDetailsNotice, setPersonalDetailsNotice] = useState('');
+  const updateFreeTextParam = (key, value) => {
+    if (isSensitiveShareText(value)) {
+      setPersonalDetailsNotice(PERSONAL_DETAILS_NOTICE);
+      return;
+    }
+    setPersonalDetailsNotice('');
+    updateParam(key, value, '', { replace: true });
   };
 
   const handleCategoryChange = (cat) => updateParam('cat', cat, 'All');
-  const handleSearchChange = (query) => updateParam('q', normalizeSearchQuery(query), '');
+  const handleSearchChange = (query) => updateFreeTextParam('q', normalizeSearchQuery(query));
   const handleModeChange = (mode) => updateParam('mode', mode, 'All');
+  const handleEligibilityChange = (value) => updateFreeTextParam('elig', value);
   const handleDifficultyChange = (diff) => updateParam('diff', diff, 'All');
   const handleDepartmentChange = (dept) => updateParam('dept', dept, 'All');
   const handleStateChange = (state) => {
@@ -112,7 +161,7 @@ const Services = () => {
     nextParams.delete('district');
     if (!state || state === 'All') nextParams.delete('state');
     else nextParams.set('state', state);
-    setSearchParams(nextParams, { replace: true });
+    setSearchParams(nextParams, { replace: false });
   };
   const handleDistrictChange = (district) => updateParam('district', district, 'All');
   const handleFeeChange = (fee) => updateParam('fee', fee, 'All');
@@ -128,7 +177,7 @@ const Services = () => {
     Object.entries(preset.filterParams).forEach(([k, v]) => {
       nextParams.set(k, v);
     });
-    setSearchParams(nextParams, { replace: true });
+    setSearchParams(nextParams, { replace: false });
   };
 
   const activePresetId = useMemo(() => {
@@ -140,7 +189,30 @@ const Services = () => {
   }, [searchParams]);
 
   const handleResetFilters = () => {
-    setSearchParams({}, { replace: true });
+    setPersonalDetailsNotice('');
+    setSearchParams({}, { replace: false });
+    setDirectoryAnnouncement('All directory filters reset.');
+  };
+
+  // The link keeps only allowlisted, non-sensitive filters (src/utils/searchParams.js); the page
+  // says which choices were left out.
+  const buildShareLink = () => {
+    const filters = {
+      searchQuery,
+      category: activeCategory,
+      department: selectedDepartment,
+      mode: selectedMode,
+      eligibility: eligibilityQuery,
+      difficulty: selectedDifficulty,
+      fee: selectedFee,
+      speed: selectedSpeed,
+      sortBy,
+      state: selectedState,
+      district: selectedDistrict
+    };
+    const sharePath = buildShareableDirectoryUrl('/services', filters, { categories, departments });
+    const url = typeof window !== 'undefined' ? `${window.location.origin}${sharePath}` : sharePath;
+    return { url, omitted: listOmittedShareFilters(filters) };
   };
 
   const handleSelectChip = (chip) => {
@@ -154,6 +226,7 @@ const Services = () => {
   const hasFilterFacets = Boolean(
     activeCategory !== 'All' ||
     selectedMode !== 'All' ||
+    eligibilityQuery.trim() !== '' ||
     selectedDifficulty !== 'All' ||
     selectedDepartment !== 'All' ||
     selectedFee !== 'All' ||
@@ -174,6 +247,7 @@ const Services = () => {
       category: activeCategory,
       department: selectedDepartment,
       mode: selectedMode,
+      eligibility: eligibilityQuery,
       difficulty: selectedDifficulty,
       feeType: selectedFee,
       speedFilter: selectedSpeed,
@@ -187,6 +261,7 @@ const Services = () => {
     activeCategory,
     selectedDepartment,
     selectedMode,
+    eligibilityQuery,
     selectedDifficulty,
     selectedFee,
     selectedSpeed,
@@ -286,6 +361,280 @@ const Services = () => {
             >
               Public transport concessions
             </Link>
+            <Link
+              to="/fare-revision-explainer"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Public transport fare revisions
+            </Link>
+            <Link
+              to="/early-intervention-directory"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Early intervention &amp; disability support
+            </Link>
+            <Link
+              to="/product-recalls"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Consumer product recalls &amp; alerts
+            </Link>
+            <Link
+              to="/inclusive-education-locator"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Inclusive Education Locator
+            </Link>
+            <Link
+              to="/unclaimed-property-guide"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Unclaimed Property Notice Guide
+            </Link>
+            <Link
+              to="/school-transfer-guide"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              School Transfer &amp; Equivalence Guide
+            </Link>
+            <Link
+              to="/exam-accommodation-planner"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Exam Accommodation Planner
+            </Link>
+            <Link
+              to="/caregiver-benefits"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Caregiver &amp; high-support benefits
+            </Link>
+            <Link
+              to="/samarth-navigator"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Samarth residential &amp; respite care
+            </Link>
+            <Link
+              to="/women-disability-support"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Girls &amp; women with disabilities support
+            </Link>
+            <Link
+              to="/disability-grievance-navigator"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Disability grievance &amp; commissioner navigator
+            </Link>
+            <Link
+              to="/niramaya-guide"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Niramaya Health Insurance Guide
+            </Link>
+            <Link
+              to="/pwd-disaster-support"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              PwD Disaster &amp; Assistive-Device Support
+            </Link>
+            <Link
+              to="/public-health-insurance-guide"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Disability Public Health &amp; Insurance Guide
+            </Link>
+            <Link
+              to="/disability-tax-deduction"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Disability Tax Deduction Assistant
+            </Link>
+            <Link
+              to="/public-works-tracker"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Public Works Milestone Tracker
+            </Link>
+            <Link
+              to="/scholarship-reconciliation"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Scholarship reconciliation &amp; verification
+            </Link>
+            <DirectoryKeyboardHelp />
+            <SelectedServicesCsvExportControl services={filteredServices} />
           </div>
         </StandardPageHeader>
 
@@ -343,7 +692,33 @@ const Services = () => {
         />
 
         {/* Quick Filter Presets Chips */}
-        <QuickFilterPresets activePresetId={activePresetId} onSelectPreset={handleSelectPreset} />
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem' }}>
+          <QuickFilterPresets activePresetId={activePresetId} onSelectPreset={handleSelectPreset} />
+          <DirectoryShareLink buildLink={buildShareLink} resetKey={searchParams.toString()} />
+        </div>
+        <noscript>
+          <form method="get" action="/services" style={{ marginBottom: '1rem', display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+            <input type="text" name="q" defaultValue={searchQuery} aria-label="Search civic services" placeholder="Search services..." />
+            <button type="submit">Apply Directory Filters</button>
+          </form>
+        </noscript>
+
+        <p
+          className={personalDetailsNotice ? undefined : 'sr-only'}
+          role="status"
+          aria-live="polite"
+          style={personalDetailsNotice ? {
+            margin: '0.75rem 0',
+            padding: '0.65rem 0.85rem',
+            borderRadius: '0.75rem',
+            border: '1px solid rgba(234, 88, 12, 0.45)',
+            background: 'rgba(234, 88, 12, 0.08)',
+            color: 'var(--text-primary)',
+            fontSize: '0.85rem',
+          } : undefined}
+        >
+          {personalDetailsNotice}
+        </p>
 
         {/* Multi-Faceted Filter & Search Toolbar */}
         <FilterToolbar
@@ -360,6 +735,8 @@ const Services = () => {
           selectedState={selectedState}
           selectedDistrict={selectedDistrict}
           districtOptions={districtOptions}
+          eligibility={eligibilityQuery}
+          onEligibilityChange={handleEligibilityChange}
           onStateChange={handleStateChange}
           onDistrictChange={handleDistrictChange}
           feeType={selectedFee}
@@ -374,37 +751,58 @@ const Services = () => {
         />
 
         <RegionalDirectoryStatus services={filteredServices} />
+        <CategoryBreadcrumbs
+          category={activeCategory}
+          department={selectedDepartment}
+          searchParams={searchParams}
+        />
 
-        {/* Services Grid or Empty State */}
-        {filteredServices.length > 0 ? (
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(min(320px, 100%), 1fr))',
-              gap: '1.75rem',
-            }}
-          >
-            {filteredServices.map((service) => (
-              <ServiceCard
-                key={service.id}
-                service={service}
-                isCompared={comparedIds.includes(service.id)}
-                compareDisabled={compareFull && !comparedIds.includes(service.id)}
-                onToggleCompare={handleToggleCompare}
-                showOverview
-              />
-            ))}
-          </div>
-        ) : (
-          <DirectoryEmptyState
-            searchQuery={searchQuery}
-            activeCategory={activeCategory}
-            hasActiveFilters={hasFilterFacets}
-            totalServices={allServices.length}
-            onReset={handleResetFilters}
-            onClearSearch={() => handleSearchChange('')}
-          />
-        )}
+        {/* Services Grid or Loading / Error / Empty State */}
+        <div
+          ref={resultsRef}
+          tabIndex={-1}
+          role="region"
+          aria-label="Service directory results"
+        >
+          {directoryState.status === 'loading' || directoryState.status === 'error' ? (
+            <DirectoryStatePanel
+              status={directoryState.status}
+              hasActiveFilters={hasFilterFacets}
+              onReset={handleResetFilters}
+              onRetry={handleRetryLoad}
+            />
+          ) : filteredServices.length > 0 ? (
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(min(320px, 100%), 1fr))',
+                gap: '1.75rem',
+              }}
+            >
+              {filteredServices.map((service) => (
+                <ServiceCard
+                  key={service.id}
+                  service={service}
+                  isCompared={comparedIds.includes(service.id)}
+                  compareDisabled={compareFull && !comparedIds.includes(service.id)}
+                  onToggleCompare={handleToggleCompare}
+                  showOverview
+                />
+              ))}
+            </div>
+          ) : (
+            <DirectoryStatePanel
+              status="empty"
+              searchQuery={searchQuery}
+              activeCategory={activeCategory}
+              hasActiveFilters={hasFilterFacets}
+              totalServices={allServices.length}
+              onReset={handleResetFilters}
+              onClearSearch={() => handleSearchChange('')}
+            />
+          )}
+        </div>
+        <p className="sr-only" role="status" aria-live="polite">{directoryAnnouncement}</p>
 
         {/* Floating Comparison Tray */}
         <ComparisonFloatingTray

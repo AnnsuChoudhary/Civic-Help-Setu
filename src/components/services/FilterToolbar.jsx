@@ -1,9 +1,11 @@
 import { useState, useMemo } from 'react';
-import { MAX_SEARCH_LENGTH } from '../../utils/searchParams';
-import { Search, X, ArrowUpDown, Filter, RotateCcw, SlidersHorizontal, Check } from 'lucide-react';
+import { MAX_SEARCH_LENGTH, MAX_ELIGIBILITY_LENGTH } from '../../utils/searchParams';
+import { Search, X, ArrowUpDown, RotateCcw } from 'lucide-react';
 import DepartmentFilterSelect from './DepartmentFilterSelect';
 import FeeAndSpeedFilter from './FeeAndSpeedFilter';
 import JurisdictionFilterSelect from './JurisdictionFilterSelect';
+import { useVoiceSearch } from '../../hooks/useVoiceSearch';
+import VoiceSearchPanel, { VoiceMicButton } from '../common/VoiceSearchPanel';
 
 const FilterToolbar = ({
   searchQuery,
@@ -11,6 +13,8 @@ const FilterToolbar = ({
   searchSuggestions = [],
   selectedMode,
   onModeChange,
+  eligibility = '',
+  onEligibilityChange = () => {},
   selectedDifficulty,
   onDifficultyChange,
   departments = [],
@@ -33,7 +37,9 @@ const FilterToolbar = ({
 }) => {
   const [suggestionsOpen, setSuggestionsOpen] = useState(false);
   const [activeSuggestion, setActiveSuggestion] = useState(-1);
+  const [voicePanelOpen, setVoicePanelOpen] = useState(false);
   const suggestionListId = 'service-search-suggestions';
+  const voice = useVoiceSearch();
 
   // Compute number of active filters to show in badge
   const activeFilterCount = useMemo(() => {
@@ -45,6 +51,7 @@ const FilterToolbar = ({
     if (feeType && feeType !== 'All') count += 1;
     if (speedFilter && speedFilter !== 'All') count += 1;
     if (selectedMode && selectedMode !== 'All') count += 1;
+    if (eligibility.trim()) count += 1;
     if (selectedDifficulty && selectedDifficulty !== 'All') count += 1;
     if (sortBy && sortBy !== 'relevance') count += 1;
     return count;
@@ -56,6 +63,7 @@ const FilterToolbar = ({
     feeType,
     speedFilter,
     selectedMode,
+    eligibility,
     selectedDifficulty,
     sortBy,
   ]);
@@ -149,7 +157,7 @@ const FilterToolbar = ({
             aria-activedescendant={activeSuggestion >= 0 ? `service-suggestion-${activeSuggestion}` : undefined}
             className="input-field"
             style={{
-              padding: '0.75rem 3.25rem 0.75rem 3rem',
+              padding: '0.75rem 5.4rem 0.75rem 3rem',
               fontSize: '0.95rem',
               borderRadius: '99px',
               width: '100%',
@@ -158,28 +166,48 @@ const FilterToolbar = ({
               color: 'var(--text-primary)',
             }}
           />
-          {searchQuery && (
-            <button
-              type="button"
-              onClick={() => onSearchChange('')}
-              aria-label="Clear search"
-              style={{
-                position: 'absolute',
-                right: '0.9rem',
-                top: '50%',
-                transform: 'translateY(-50%)',
-                color: 'var(--text-tertiary)',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                background: 'transparent',
-                border: 'none',
-                padding: '4px',
+          <div
+            style={{
+              position: 'absolute',
+              right: '0.65rem',
+              top: '50%',
+              transform: 'translateY(-50%)',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.35rem',
+            }}
+          >
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => onSearchChange('')}
+                aria-label="Clear search"
+                style={{
+                  color: 'var(--text-tertiary)',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  background: 'transparent',
+                  border: 'none',
+                  padding: '4px',
+                }}
+              >
+                <X size={16} />
+              </button>
+            )}
+            <VoiceMicButton
+              isListening={voice.isListening}
+              supported={voice.supported}
+              onClick={() => {
+                setVoicePanelOpen(true);
+                voice.requestStartListening();
               }}
-            >
-              <X size={16} />
-            </button>
-          )}
+              size={16}
+              labelStart="Start voice search"
+              labelStop="Stop voice search"
+              style={{ padding: '0.35rem' }}
+            />
+          </div>
           {suggestionsOpen && searchSuggestions.length > 0 && (
             <ul
               id={suggestionListId}
@@ -298,6 +326,24 @@ const FilterToolbar = ({
         </div>
       </div>
 
+      <VoiceSearchPanel
+        voice={voice}
+        isOpen={voicePanelOpen}
+        compact
+        submitLabel="Apply to search"
+        onClose={() => setVoicePanelOpen(false)}
+        onSubmitQuery={(cleanText) => {
+          onSearchChange(cleanText);
+          voice.clearTranscript();
+          setVoicePanelOpen(false);
+        }}
+        onSelectService={(match) => {
+          if (match?.service?.name) {
+            voice.setTranscriptDraft(match.service.name);
+          }
+        }}
+      />
+
       {/* Middle Filter Group: Department & Geographic Jurisdiction */}
       <div
         className="filter-group-row"
@@ -344,6 +390,25 @@ const FilterToolbar = ({
             onSpeedFilterChange={onSpeedFilterChange}
           />
         </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+          <label htmlFor="service-eligibility-filter" style={{ fontSize: '0.78rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.5px', color: 'var(--text-tertiary)' }}>
+            Eligibility mentions
+          </label>
+          <input
+            id="service-eligibility-filter"
+            type="search"
+            value={eligibility}
+            maxLength={MAX_ELIGIBILITY_LENGTH}
+            onChange={(event) => onEligibilityChange(event.target.value)}
+            placeholder="e.g. resident, birth, income"
+            aria-describedby="service-eligibility-filter-help"
+            style={{ padding: '0.45rem 0.75rem', borderRadius: '0.6rem', border: '1px solid var(--border-light)', background: 'var(--glass-bg)', color: 'var(--text-primary)' }}
+          />
+          <small id="service-eligibility-filter-help" style={{ color: 'var(--text-tertiary)' }}>
+            Searches the published eligibility text. It does not decide whether you qualify.
+          </small>
+        </div>
       </div>
 
       {/* Bottom Filter Group: Application Mode, Complexity, and Sorting Facets */}
@@ -363,7 +428,7 @@ const FilterToolbar = ({
           {/* Application Mode Filter */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.85rem' }}>
             <span style={{ color: 'var(--text-tertiary)', fontWeight: '600' }}>Mode:</span>
-            {['All', 'Online', 'Offline'].map((m) => {
+            {['All', 'Online', 'Offline', 'Hybrid'].map((m) => {
               const isSelected = selectedMode === m;
               return (
                 <button
@@ -420,10 +485,13 @@ const FilterToolbar = ({
         </div>
 
         {/* Sort Selector */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem' }}>
-          <ArrowUpDown size={14} color="var(--text-tertiary)" />
-          <span style={{ color: 'var(--text-tertiary)', fontWeight: '600' }}>Sort:</span>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem' }}>
+          <ArrowUpDown size={14} color="var(--text-tertiary)" aria-hidden="true" />
+          <label htmlFor="directory-sort-select" style={{ color: 'var(--text-tertiary)', fontWeight: '600' }}>
+            Sort:
+          </label>
           <select
+            id="directory-sort-select"
             value={sortBy}
             onChange={(e) => onSortChange(e.target.value)}
             aria-label="Sort service guides"
@@ -439,12 +507,19 @@ const FilterToolbar = ({
             }}
           >
             <option value="relevance" style={{ background: 'var(--bg-main)' }}>Most Relevant</option>
+            <option value="verified-desc" style={{ background: 'var(--bg-main)' }}>Recently Verified (Newest first)</option>
+            <option value="verified-asc" style={{ background: 'var(--bg-main)' }}>Oldest Verified First</option>
             <option value="popularity" style={{ background: 'var(--bg-main)' }}>Most Popular</option>
             <option value="speed-asc" style={{ background: 'var(--bg-main)' }}>Fastest Processing</option>
             <option value="name-asc" style={{ background: 'var(--bg-main)' }}>Name (A – Z)</option>
             <option value="name-desc" style={{ background: 'var(--bg-main)' }}>Name (Z – A)</option>
             <option value="difficulty-asc" style={{ background: 'var(--bg-main)' }}>Difficulty (Easiest first)</option>
           </select>
+          {(sortBy === 'verified-desc' || sortBy === 'verified-asc') && (
+            <span role="status" aria-live="polite" style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
+              Records without a review date are listed last.
+            </span>
+          )}
         </div>
       </div>
     </div>

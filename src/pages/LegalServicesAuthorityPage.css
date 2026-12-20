@@ -1,0 +1,374 @@
+.lsa-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  color: var(--text-primary, #111827);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.lsa-live-region {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.lsa-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+}
+
+.lsa-title {
+  font-size: 1.75rem;
+  line-height: 1.25;
+  margin: 0 0 0.4rem;
+}
+
+.lsa-subtitle {
+  margin: 0;
+  color: var(--text-secondary, #374151);
+  max-width: 68ch;
+}
+
+.lsa-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: flex-end;
+}
+
+.lsa-control-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.lsa-control-label select,
+.lsa-filter-grid select,
+.lsa-form-grid input,
+.lsa-form-grid select,
+.lsa-form-card textarea,
+.lsa-form-card input[type='text'],
+.lsa-form-card input[type='url'],
+.lsa-glossary-search input {
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #9ca3af;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  background: var(--surface-bg, #ffffff);
+  color: var(--text-primary, #111827);
+}
+
+.lsa-toggle-btn,
+.lsa-primary-btn,
+.lsa-secondary-btn,
+.lsa-link-btn {
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid #374151;
+  background: #ffffff;
+  color: #111827;
+}
+
+.lsa-toggle-btn.is-active,
+.lsa-primary-btn {
+  background: #1d4ed8;
+  color: #ffffff;
+  border-color: #1d4ed8;
+}
+
+.lsa-secondary-btn {
+  background: #f3f4f6;
+}
+
+.lsa-link-btn {
+  border: 1px solid #6b7280;
+  background: transparent;
+}
+
+.lsa-page button:focus-visible,
+.lsa-page select:focus-visible,
+.lsa-page input:focus-visible,
+.lsa-page textarea:focus-visible,
+.lsa-page a:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.lsa-guardrails {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.lsa-banner {
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  border-left: 4px solid #1d4ed8;
+  background: #eff6ff;
+  color: #1e3a8a;
+  font-size: 0.92rem;
+}
+
+.lsa-banner--privacy {
+  border-left-color: #047857;
+  background: #ecfdf5;
+  color: #064e3b;
+}
+
+.lsa-banner--offline,
+.lsa-banner--warn {
+  border-left-color: #b45309;
+  background: #fffbeb;
+  color: #78350f;
+}
+
+.lsa-banner--verified {
+  border-left-color: #047857;
+  background: #ecfdf5;
+  color: #065f46;
+  margin-bottom: 0.85rem;
+}
+
+.lsa-consent-bar {
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+
+.lsa-filters,
+.lsa-form-card,
+.lsa-result-card {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 1rem;
+  background: #ffffff;
+  margin-bottom: 1.25rem;
+}
+
+.lsa-section-heading {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+}
+
+.lsa-filter-grid,
+.lsa-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.lsa-filter-grid label,
+.lsa-form-grid label,
+.lsa-form-card > label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.lsa-filter-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  font-size: 0.9rem;
+}
+
+.lsa-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  border-bottom: 2px solid #d1d5db;
+  margin-bottom: 1.25rem;
+}
+
+.lsa-tab {
+  padding: 0.65rem 1rem;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  background: #f3f4f6;
+  color: #1f2937;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lsa-tab.is-selected {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+.lsa-panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.lsa-card-list,
+.lsa-steps-list,
+.lsa-checklist,
+.lsa-audit-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.lsa-record-card,
+.lsa-step-card,
+.lsa-glossary-item {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 1rem;
+  background: #ffffff;
+}
+
+.lsa-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.lsa-badge {
+  display: inline-block;
+  padding: 0.18rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: #e5e7eb;
+  color: #111827;
+}
+
+.lsa-badge--official {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.lsa-badge--verified {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.lsa-badge--stale,
+.lsa-badge--warn {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.lsa-badge--conflict {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.lsa-badge--private {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+.lsa-meta-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.5rem 1rem;
+  margin: 0.75rem 0;
+}
+
+.lsa-meta-list dt {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #4b5563;
+  font-weight: 700;
+}
+
+.lsa-meta-list dd {
+  margin: 0.1rem 0 0;
+  font-size: 0.92rem;
+}
+
+.lsa-alert-box,
+.lsa-alert-inline {
+  padding: 0.65rem 0.85rem;
+  border-radius: 6px;
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  color: #991b1b;
+  margin: 0.6rem 0;
+}
+
+.lsa-muted,
+.lsa-disclaimer,
+.lsa-empty {
+  color: #4b5563;
+  font-size: 0.9rem;
+}
+
+.lsa-form-actions,
+.lsa-mod-controls,
+.lsa-inline-controls,
+.lsa-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.lsa-inline-check {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+.lsa-glossary-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.lsa-glossary-item dt {
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.lsa-glossary-item dd {
+  margin: 0;
+}
+
+.lsa-audit-list li {
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid #9ca3af;
+  background: #f9fafb;
+  font-size: 0.88rem;
+}
+
+/* Low-bandwidth text-first mode */
+.lsa-page--low-bandwidth {
+  max-width: 900px;
+}
+
+.lsa-page--low-bandwidth .lsa-record-card,
+.lsa-page--low-bandwidth .lsa-form-card,
+.lsa-page--low-bandwidth .lsa-filters,
+.lsa-page--low-bandwidth .lsa-banner {
+  border-radius: 0;
+  box-shadow: none;
+  background: #ffffff;
+  color: #000000;
+}

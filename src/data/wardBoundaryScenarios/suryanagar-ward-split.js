@@ -1,0 +1,555 @@
+export const suryanagarWardSplit = {
+  id: 'suryanagar-ward-split',
+  slug: 'suryanagar-ward-split',
+  schemaVersion: '1.0.0',
+  isSynthetic: true,
+  syntheticBadge: 'Fictional Municipal Scenario · Practice Only',
+  level: 'level1',
+  levelLabel: 'Level 1 · Introductory Split',
+  title: 'Suryanagar Ward 14 Split: Tracking Services Across 14A & 14B',
+  plainTitle: 'Practice Case 1: One Large Ward Split Into Two',
+  summary:
+    'Fictional Suryanagar Municipal Corporation splits fast-growing Ward 14 along Canal Road into Ward 14A (North) and Ward 14B (South). Trace what shifts for ward offices, polling booths, waste trucks, and open citizen complaints.',
+  plainSummary:
+    'In this practice story, a big ward is split in two along Canal Road. Follow how offices, voting booths, garbage trucks, and open complaints move.',
+  jurisdiction: 'Fictional Suryanagar Municipal Corporation (State Urban Delimitation Model)',
+  sourceVersion: 'SMC-DELIM-2026.1',
+  effectiveDate: '2026-10-01',
+  lastReviewedOn: '2026-11-15',
+  verificationStatus: 'verified',
+  estimatedMinutes: 6,
+  tags: ['Ward Split', 'Polling Booths', 'Waste Routes', 'Grievance Handoff'],
+  sources: [
+    {
+      id: 'src-smc-delim-order',
+      title: 'Fictional Suryanagar Gazette Notification No. 412/UD (Ward 14 Bifurcation)',
+      jurisdiction: 'Suryanagar Municipal Corporation (Fictional)',
+      sourceVersion: 'SMC-DELIM-2026.1',
+      effectiveDate: '2026-10-01',
+      checkedOn: '2026-11-15',
+      verificationStatus: 'verified',
+      referenceCode: 'SMC-ORD-412',
+      summary:
+        'Sets Canal Road centerline as the boundary between Ward 14A (Blocks N1–N2) and Ward 14B (Blocks S1–S2), with a 30-day dual-routing transition window for pending complaints.',
+    },
+    {
+      id: 'src-eci-booth-guide',
+      title: 'Fictional State Election Booth Accessibility & Distance Norm',
+      jurisdiction: 'Model Urban Local Body Election Rules (Fictional)',
+      sourceVersion: 'ULB-POLL-2025.4',
+      effectiveDate: '2025-12-01',
+      checkedOn: '2026-11-15',
+      verificationStatus: 'verified',
+      referenceCode: 'ULB-POLL-19',
+      summary:
+        'Requires every split ward block to have an accessible ground-floor polling station within 1.5 km and public notice 21 days before revision.',
+    },
+    {
+      id: 'src-swm-route-manual',
+      title: 'Fictional Municipal Solid Waste Route & Depot Realignment Manual',
+      jurisdiction: 'Suryanagar Sanitation Directorate (Fictional)',
+      sourceVersion: 'SWM-SOP-2026.2',
+      effectiveDate: '2026-08-15',
+      checkedOn: '2026-11-15',
+      verificationStatus: 'verified',
+      referenceCode: 'SWM-SOP-08',
+      summary:
+        'Prohibits cross-ward deadhead runs where a closer transfer depot exists and mandates publishing revised pickup windows before route cutover.',
+    },
+  ],
+  evidenceItems: [
+    {
+      id: 'ev-canal-boundary',
+      domain: 'jurisdiction',
+      title: 'Canal Road Boundary Line & Block Split',
+      plainTitle: 'Canal Road divides the old ward',
+      detail:
+        'Blocks N1 (Lotus Enclave) and N2 (Old Market) stay in Ward 14A under Zone North Office. Blocks S1 (Canal Colony) and S2 (Banyan Park) move to Ward 14B under Zone South Sub-Office.',
+      plainDetail:
+        'North of Canal Road becomes Ward 14A. South of Canal Road becomes Ward 14B with a new local office.',
+      sourceId: 'src-smc-delim-order',
+    },
+    {
+      id: 'ev-polling-split',
+      domain: 'polling',
+      title: 'Booth 14/04 Capacity & Accessibility Shift',
+      plainTitle: 'Southern blocks get a closer ground-floor voting booth',
+      detail:
+        'Before reorganisation, all 4 blocks voted at Govt Boys School (Booth 14/01, 2.2 km from Banyan Park). After split, Blocks S1–S2 are assigned to Community Hall Booth 14B/02 with ramp access.',
+      plainDetail:
+        'Before the split, everyone went to the Boys School. Now southern blocks vote closer to home at the Community Hall, which has a ramp.',
+      sourceId: 'src-eci-booth-guide',
+    },
+    {
+      id: 'ev-waste-route',
+      domain: 'waste',
+      title: 'Route R-14 Split into R-14A and R-14B',
+      plainTitle: 'Garbage trucks split into two shorter morning routes',
+      detail:
+        'Single route R-14 previously served 1,900 households, causing afternoon delays in S2. Reorganisation splits collection into R-14A (7:00 AM, North MRF) and R-14B (7:30 AM, South Transfer Point).',
+      plainDetail:
+        'One truck used to be late for southern lanes. Now two separate morning routes serve north and south faster.',
+      sourceId: 'src-swm-route-manual',
+    },
+    {
+      id: 'ev-grievance-handoff',
+      domain: 'grievance',
+      title: '48 Open Ward-14 Complaints During Transition',
+      plainTitle: '48 open complaints need clear owner transfer',
+      detail:
+        'Of 48 open complaints logged before 2026-10-01, 21 sit in Blocks S1–S2. Order SMC-ORD-412 requires keeping original SLA deadlines intact while transferring ownership to Ward 14B Junior Engineer.',
+      plainDetail:
+        '21 open complaints in the south move to the new Ward 14B officer without resetting their due dates.',
+      sourceId: 'src-smc-delim-order',
+    },
+  ],
+  mapComparison: {
+    viewBox: '0 0 640 360',
+    dividerLabel: 'Canal Road Boundary',
+    beforeWards: [
+      {
+        id: 'ward-14',
+        label: 'Ward 14 (Unified)',
+        colorToken: 'ward-a',
+        polygon: '40,36 600,36 600,324 40,324',
+        labelPos: { x: 320, y: 58 },
+        officeName: 'Old Ward 14 Office (Lotus Enclave)',
+      },
+    ],
+    afterWards: [
+      {
+        id: 'ward-14a',
+        label: 'Ward 14A (North)',
+        colorToken: 'ward-a',
+        polygon: '40,36 600,36 600,178 40,178',
+        labelPos: { x: 320, y: 58 },
+        officeName: 'Ward 14A Office (Lotus Enclave)',
+      },
+      {
+        id: 'ward-14b',
+        label: 'Ward 14B (South)',
+        colorToken: 'ward-b',
+        polygon: '40,182 600,182 600,324 40,324',
+        labelPos: { x: 320, y: 204 },
+        officeName: 'Ward 14B Sub-Office (Canal Colony)',
+      },
+    ],
+    dividerLine: { x1: 36, y1: 180, x2: 604, y2: 180 },
+    blocks: [
+      {
+        id: 'blk-n1',
+        name: 'Block N1 · Lotus Enclave',
+        coords: { x: 170, y: 112 },
+        beforeWard: 'Ward 14',
+        afterWard: 'Ward 14A',
+        changed: true,
+        changeType: 'renumbered',
+        households: 520,
+        openGrievances: 14,
+        beforeServices: {
+          jurisdiction: 'Zone North · Ward 14 Office',
+          polling: 'Booth 14/01 · Govt Boys School',
+          waste: 'Route R-14 (07:00–11:30)',
+          grievance: 'Ward 14 JE (North Desk)',
+        },
+        afterServices: {
+          jurisdiction: 'Zone North · Ward 14A Office',
+          polling: 'Booth 14A/01 · Govt Boys School',
+          waste: 'Route R-14A (07:00–09:15 · North MRF)',
+          grievance: 'Ward 14A JE (North Desk)',
+        },
+      },
+      {
+        id: 'blk-n2',
+        name: 'Block N2 · Old Market',
+        coords: { x: 470, y: 112 },
+        beforeWard: 'Ward 14',
+        afterWard: 'Ward 14A',
+        changed: true,
+        changeType: 'renumbered',
+        households: 480,
+        openGrievances: 13,
+        beforeServices: {
+          jurisdiction: 'Zone North · Ward 14 Office',
+          polling: 'Booth 14/01 · Govt Boys School',
+          waste: 'Route R-14 (07:00–11:30)',
+          grievance: 'Ward 14 JE (North Desk)',
+        },
+        afterServices: {
+          jurisdiction: 'Zone North · Ward 14A Office',
+          polling: 'Booth 14A/01 · Govt Boys School',
+          waste: 'Route R-14A (07:00–09:15 · North MRF)',
+          grievance: 'Ward 14A JE (North Desk)',
+        },
+      },
+      {
+        id: 'blk-s1',
+        name: 'Block S1 · Canal Colony',
+        coords: { x: 170, y: 262 },
+        beforeWard: 'Ward 14',
+        afterWard: 'Ward 14B',
+        changed: true,
+        changeType: 'reassigned',
+        households: 460,
+        openGrievances: 11,
+        beforeServices: {
+          jurisdiction: 'Zone North · Ward 14 Office',
+          polling: 'Booth 14/01 · Govt Boys School (1.8 km)',
+          waste: 'Route R-14 (10:00–11:30)',
+          grievance: 'Ward 14 JE (North Desk)',
+        },
+        afterServices: {
+          jurisdiction: 'Zone South · Ward 14B Sub-Office',
+          polling: 'Booth 14B/02 · Canal Community Hall (0.4 km, Ramp)',
+          waste: 'Route R-14B (07:30–09:30 · South Transfer Point)',
+          grievance: 'Ward 14B JE (South Desk · SLA Preserved)',
+        },
+      },
+      {
+        id: 'blk-s2',
+        name: 'Block S2 · Banyan Park',
+        coords: { x: 470, y: 262 },
+        beforeWard: 'Ward 14',
+        afterWard: 'Ward 14B',
+        changed: true,
+        changeType: 'reassigned',
+        households: 440,
+        openGrievances: 10,
+        beforeServices: {
+          jurisdiction: 'Zone North · Ward 14 Office',
+          polling: 'Booth 14/01 · Govt Boys School (2.2 km)',
+          waste: 'Route R-14 (10:30–11:30 · Frequent Delay)',
+          grievance: 'Ward 14 JE (North Desk)',
+        },
+        afterServices: {
+          jurisdiction: 'Zone South · Ward 14B Sub-Office',
+          polling: 'Booth 14B/02 · Canal Community Hall (0.6 km, Ramp)',
+          waste: 'Route R-14B (07:30–09:30 · South Transfer Point)',
+          grievance: 'Ward 14B JE (South Desk · SLA Preserved)',
+        },
+      },
+    ],
+    markers: [
+      { id: 'mk-office-n', kind: 'jurisdiction', label: 'Ward 14A Office', x: 96, y: 84, phase: 'both' },
+      { id: 'mk-office-s', kind: 'jurisdiction', label: 'Ward 14B Sub-Office', x: 96, y: 224, phase: 'after' },
+      { id: 'mk-booth-n', kind: 'polling', label: 'Booth 14A/01 School', x: 325, y: 92, phase: 'both' },
+      { id: 'mk-booth-s', kind: 'polling', label: 'Booth 14B/02 Hall (Ramp)', x: 325, y: 244, phase: 'after' },
+      { id: 'mk-waste-n', kind: 'waste', label: 'North MRF Depot', x: 542, y: 78, phase: 'both' },
+      { id: 'mk-waste-s', kind: 'waste', label: 'South Transfer Point', x: 542, y: 292, phase: 'after' },
+    ],
+    routes: [
+      { id: 'rt-before', label: 'Before: R-14 Single Loop', d: 'M 170 112 L 470 112 L 470 262 L 170 262 Z', phase: 'before', kind: 'waste' },
+      { id: 'rt-after-a', label: 'After: R-14A North', d: 'M 170 112 L 470 112 L 542 78', phase: 'after', kind: 'waste' },
+      { id: 'rt-after-b', label: 'After: R-14B South', d: 'M 170 262 L 470 262 L 542 292', phase: 'after', kind: 'waste' },
+    ],
+  },
+  hints: [
+    {
+      id: 'hint-map-audit',
+      stageId: 'stage-map-audit',
+      text: 'Switch the map comparison to "After" or "Side-by-Side" and inspect Blocks S1 and S2 below Canal Road to see which office and polling booth serve them now.',
+      plainText: 'Compare the North and South blocks on the map. Look at Blocks S1 and S2 below Canal Road.',
+      ruleRef: 'SMC-ORD-412',
+    },
+    {
+      id: 'hint-impact-map',
+      stageId: 'stage-impact-map',
+      text: 'Match every item south of Canal Road (Canal Colony & Banyan Park) to Ward 14B, Booth 14B/02, Route R-14B, and the South Desk.',
+      plainText: 'Anything south of Canal Road moves to Ward 14B, Community Hall booth, Route R-14B, and the South Desk.',
+      ruleRef: 'SWM-SOP-08 / ULB-POLL-19',
+    },
+    {
+      id: 'hint-branch-grievance',
+      stageId: 'stage-branch-grievance',
+      text: 'Closing old tickets and asking residents to re-file breaks SLA continuity. Check SMC-ORD-412: existing due dates must be preserved across the handoff.',
+      plainText: 'Do not close open complaints and ask people to file again. Transfer them while keeping their original due dates.',
+      ruleRef: 'SMC-ORD-412',
+    },
+    {
+      id: 'hint-branch-polling',
+      stageId: 'stage-branch-polling',
+      text: 'Even when a booth is closer, residents who do not receive clear before/after booth notices may arrive at the old school on polling day.',
+      plainText: 'Send clear notices showing the old booth and the new Community Hall booth, plus add signage at the old school.',
+      ruleRef: 'ULB-POLL-19',
+    },
+  ],
+  stages: [
+    {
+      id: 'stage-map-audit',
+      order: 1,
+      kind: 'map_audit',
+      title: 'Step 1 · Compare Before & After Ward Maps',
+      plainTitle: 'Step 1 · Compare the Old and New Maps',
+      prompt:
+        'Inspect the Before/After map of Suryanagar Ward 14. Select which operational bottleneck the split along Canal Road directly resolves for southern blocks (S1 & S2), alongside reassigning them to Ward 14B.',
+      plainPrompt:
+        'Look at the old and new maps. What problem for the southern blocks (S1 and S2) does this split fix?',
+      options: [
+        {
+          id: 'opt-audit-correct',
+          label: 'Cuts polling walk distance from >1.8 km to ≤0.6 km (with ramp access) and splits overloaded waste Route R-14 into two faster morning loops.',
+          plainLabel: 'Gives southern blocks a closer ground-floor voting booth and a faster morning garbage route.',
+          alignmentDelta: 25,
+          isOptimal: true,
+          branchTag: 'audit-accurate',
+          nextStageId: 'stage-impact-map',
+          explanation:
+            'Accurate audit: Blocks S1 and S2 gain Booth 14B/02 (0.4–0.6 km, ramp-accessible) and Route R-14B (07:30–09:30 via South Transfer Point), eliminating late afternoon pickups.',
+          plainExplanation:
+            'Correct! Southern blocks get a closer booth with a ramp and an earlier garbage pickup route.',
+          evidenceIds: ['ev-polling-split', 'ev-waste-route'],
+          sourceIds: ['src-eci-booth-guide', 'src-swm-route-manual'],
+        },
+        {
+          id: 'opt-audit-partial',
+          label: 'Moves all four blocks into a single new Zone South office while keeping the exact same polling booth for everyone.',
+          plainLabel: 'Moves all four blocks to Zone South and keeps the same voting booth for everyone.',
+          alignmentDelta: 10,
+          isOptimal: false,
+          branchTag: 'audit-missed-booth',
+          nextStageId: 'stage-impact-map',
+          explanation:
+            'Partial read: Blocks N1–N2 remain in Zone North as Ward 14A, and only Blocks S1–S2 move to Zone South and the new Community Hall booth.',
+          plainExplanation:
+            'Not quite. Only the southern blocks move to Ward 14B and the new Community Hall booth.',
+          evidenceIds: ['ev-canal-boundary', 'ev-polling-split'],
+          sourceIds: ['src-smc-delim-order', 'src-eci-booth-guide'],
+        },
+        {
+          id: 'opt-audit-wrong',
+          label: 'Eliminates open citizen complaints automatically when the ward code changes from 14 to 14B.',
+          plainLabel: 'Automatically deletes open complaints when the ward number changes.',
+          alignmentDelta: 0,
+          isOptimal: false,
+          branchTag: 'audit-missed-sla',
+          nextStageId: 'stage-impact-map',
+          explanation:
+            'Incorrect: Boundary reorganisation never cancels open civic grievances. All 21 southern complaints remain active and must transfer with original SLAs.',
+          plainExplanation:
+            'Changing a ward boundary never cancels open complaints. All 21 southern complaints stay open.',
+          evidenceIds: ['ev-grievance-handoff'],
+          sourceIds: ['src-smc-delim-order'],
+        },
+      ],
+    },
+    {
+      id: 'stage-impact-map',
+      order: 2,
+      kind: 'impact_mapping',
+      title: 'Step 2 · Map Reassigned Services Across All 4 Pillars',
+      plainTitle: 'Step 2 · Match Each Service to Its New Ward',
+      prompt:
+        'Using the Before/After map, assign each affected asset in Ward 14 to its post-reorganisation destination.',
+      plainPrompt:
+        'Use the map to match each item to where it belongs after the split.',
+      items: [
+        {
+          id: 'map-item-jurisdiction',
+          domain: 'jurisdiction',
+          label: 'Property Tax & Civic Helpdesk for Block S1 (Canal Colony)',
+          plainLabel: 'Civic helpdesk for Block S1 (Canal Colony)',
+          correctTargetId: 'target-ward14b-office',
+          explanation: 'Block S1 lies south of Canal Road and moves to Ward 14B Sub-Office (Zone South).',
+          plainExplanation: 'Block S1 is south of Canal Road, so it uses the Ward 14B Sub-Office.',
+          sourceId: 'src-smc-delim-order',
+        },
+        {
+          id: 'map-item-polling',
+          domain: 'polling',
+          label: 'Polling Station for Block S2 (Banyan Park)',
+          plainLabel: 'Voting booth for Block S2 (Banyan Park)',
+          correctTargetId: 'target-booth-14b02',
+          explanation: 'Block S2 transfers from Govt Boys School (2.2 km) to Booth 14B/02 at Canal Community Hall (0.6 km, ramp-accessible).',
+          plainExplanation: 'Block S2 moves to Booth 14B/02 at Canal Community Hall.',
+          sourceId: 'src-eci-booth-guide',
+        },
+        {
+          id: 'map-item-waste',
+          domain: 'waste',
+          label: 'Morning Waste Collection Route for Block N2 (Old Market)',
+          plainLabel: 'Garbage truck route for Block N2 (Old Market)',
+          correctTargetId: 'target-route-14a',
+          explanation: 'Block N2 stays north of Canal Road in Ward 14A and is served by Route R-14A (07:00–09:15) into North MRF.',
+          plainExplanation: 'Block N2 stays north of Canal Road on Route R-14A.',
+          sourceId: 'src-swm-route-manual',
+        },
+        {
+          id: 'map-item-grievance',
+          domain: 'grievance',
+          label: '21 Open Streetlight & Drain Complaints in Blocks S1–S2',
+          plainLabel: '21 open complaints in Blocks S1 and S2',
+          correctTargetId: 'target-je-14b-sla',
+          explanation: 'Pending southern complaints transfer to Ward 14B Junior Engineer while retaining original SLA clocks.',
+          plainExplanation: 'The 21 southern complaints transfer to the Ward 14B officer with their original due dates.',
+          sourceId: 'src-smc-delim-order',
+        },
+      ],
+      targets: [
+        { id: 'target-ward14b-office', label: 'Ward 14B Sub-Office (Zone South)' },
+        { id: 'target-booth-14b02', label: 'Booth 14B/02 · Canal Community Hall' },
+        { id: 'target-route-14a', label: 'Route R-14A (07:00–09:15 · North MRF)' },
+        { id: 'target-je-14b-sla', label: 'Ward 14B JE Desk (Original SLA Preserved)' },
+      ],
+      nextStageId: 'stage-branch-grievance',
+    },
+    {
+      id: 'stage-branch-grievance',
+      order: 3,
+      kind: 'branching_decision',
+      title: 'Step 3 · Branching Decision: Pending Grievance Handoff',
+      plainTitle: 'Step 3 · Decide How to Move Open Complaints',
+      prompt:
+        'Effective 2026-10-01, 21 open complaints in Blocks S1–S2 still show old Ward 14 ticket IDs. Choose how to manage grievance ownership during cutover.',
+      plainPrompt:
+        '21 open complaints in Blocks S1 and S2 still have old Ward 14 ticket numbers. What should the city do?',
+      options: [
+        {
+          id: 'opt-grievance-dual-bridge',
+          label: 'Auto-migrate the 21 tickets to Ward 14B JE with preserved SLA due dates, alias old IDs for 30 days, and send SMS/app notice of the new officer desk.',
+          plainLabel: 'Move the 21 tickets to Ward 14B automatically, keep original due dates, keep old ticket numbers working for 30 days, and notify residents.',
+          alignmentDelta: 25,
+          isOptimal: true,
+          branchTag: 'grievance-bridged',
+          nextStageId: 'stage-branch-polling',
+          explanation:
+            'Strongest transition: preserves statutory SLA timelines under SMC-ORD-412, prevents lost citizen tracking IDs, and gives clear accountability.',
+          plainExplanation:
+            'Best choice: no resident loses their complaint number or place in line.',
+          evidenceIds: ['ev-grievance-handoff'],
+          sourceIds: ['src-smc-delim-order'],
+        },
+        {
+          id: 'opt-grievance-manual-only',
+          label: 'Keep all 21 existing tickets under Ward 14A JE until resolved, and route only new complaints filed after Oct 1 to Ward 14B.',
+          plainLabel: 'Let Ward 14A finish old southern complaints and only send new complaints to Ward 14B.',
+          alignmentDelta: 15,
+          isOptimal: false,
+          branchTag: 'grievance-split-desk',
+          nextStageId: 'stage-branch-polling',
+          explanation:
+            'Workable fallback, but creates split accountability where field staff from Ward 14A must still inspect repairs inside Ward 14B.',
+          plainExplanation:
+            'Residents keep their tickets, but Ward 14A staff will have to travel into Ward 14B to fix old issues.',
+          evidenceIds: ['ev-grievance-handoff'],
+          sourceIds: ['src-smc-delim-order'],
+        },
+        {
+          id: 'opt-grievance-close-refile',
+          label: 'Close all 21 Ward 14 tickets as "Jurisdiction Changed" and ask citizens to submit fresh grievances under Ward 14B.',
+          plainLabel: 'Close the 21 old complaints and tell residents to submit new ones under Ward 14B.',
+          alignmentDelta: 0,
+          isOptimal: false,
+          branchTag: 'grievance-reset-risk',
+          nextStageId: 'stage-branch-polling-recovery',
+          explanation:
+            'High continuity risk: resets SLA clocks, breaches SMC-ORD-412, and forces residents to repeat filings — triggering a follow-up escalation stage.',
+          plainExplanation:
+            'This breaks the rule on keeping due dates and forces residents to file again. You will need a recovery step next.',
+          evidenceIds: ['ev-grievance-handoff'],
+          sourceIds: ['src-smc-delim-order'],
+        },
+      ],
+    },
+    {
+      id: 'stage-branch-polling',
+      order: 4,
+      kind: 'branching_decision',
+      title: 'Step 4 · Branching Decision: Polling Booth & Waste Cutover',
+      plainTitle: 'Step 4 · Help Residents Find New Booths & Pickup Times',
+      prompt:
+        'Booth 14B/02 opens at Canal Community Hall and Route R-14B shifts pickup to 07:30 AM. Select the communication and field readiness plan.',
+      plainPrompt:
+        'Voting moves to Canal Community Hall and garbage pickup moves to 7:30 AM. How should the city inform residents?',
+      conditionalIntro: {
+        'grievance-bridged':
+          'Because grievance IDs were bridged cleanly, resident trust is high. Now align polling booth and waste route notices.',
+        'grievance-split-desk':
+          'Since old complaints remain with Ward 14A while new ones go to 14B, residents need clear separation between old desk contacts and new booth/waste notices.',
+      },
+      options: [
+        {
+          id: 'opt-cutover-full-notice',
+          label: 'Publish block-level Before/After lookup boards, place directional signage at old Booth 14/01 for 30 days, and run 1 week of dual-sweep waste reminders.',
+          plainLabel: 'Post clear old-vs-new street lists, put signs at the old voting school, and give a 1-week warning for the new garbage pickup time.',
+          alignmentDelta: 25,
+          isOptimal: true,
+          branchTag: 'cutover-accessible',
+          nextStageId: 'stage-debrief',
+          explanation:
+            'Meets ULB-POLL-19 21-day notice rule and SWM-SOP-08 schedule-change guidance so elderly voters and morning households are not stranded.',
+          plainExplanation:
+            'Great choice! Clear signs and a 1-week reminder help voters and households adjust smoothly.',
+          evidenceIds: ['ev-polling-split', 'ev-waste-route'],
+          sourceIds: ['src-eci-booth-guide', 'src-swm-route-manual'],
+        },
+        {
+          id: 'opt-cutover-pdf-only',
+          label: 'Upload a scanned municipal PDF map on the city portal two days before cutover without signage at old Booth 14/01.',
+          plainLabel: 'Upload one PDF map online two days before the change, with no street signs.',
+          alignmentDelta: 8,
+          isOptimal: false,
+          branchTag: 'cutover-low-reach',
+          nextStageId: 'stage-debrief',
+          explanation:
+            'Insufficient notice: misses the 21-day ULB-POLL-19 requirement and leaves non-digital residents unaware of the 7:30 AM pickup shift.',
+          plainExplanation:
+            'Only putting a PDF online 2 days early leaves many people uninformed.',
+          evidenceIds: ['ev-polling-split', 'ev-waste-route'],
+          sourceIds: ['src-eci-booth-guide', 'src-swm-route-manual'],
+        },
+      ],
+    },
+    {
+      id: 'stage-branch-polling-recovery',
+      order: 4,
+      kind: 'branching_decision',
+      title: 'Step 4 · Recovery Branch: Restoring Dropped Grievance SLAs & Booth Signage',
+      plainTitle: 'Step 4 · Fix Dropped Complaints and Guide Voters',
+      prompt:
+        'After closing the 21 Ward 14 complaints, Ward 14B faces angry walk-ins and residents are also confused about Booth 14B/02. What corrective package restores service continuity?',
+      plainPrompt:
+        'Closing the 21 complaints upset residents, and people are unsure where to vote. What action fixes both problems?',
+      options: [
+        {
+          id: 'opt-recovery-reopen-and-signage',
+          label: 'Re-open all 21 closed tickets under Ward 14B with restored original SLA dates, set up a joint helpdesk at Canal Community Hall, and post Before/After booth & waste notices.',
+          plainLabel: 'Re-open the 21 complaints with their original due dates, run a joint helpdesk, and post clear booth and waste signs.',
+          alignmentDelta: 20,
+          isOptimal: true,
+          branchTag: 'recovery-restored',
+          nextStageId: 'stage-debrief',
+          explanation:
+            'Recovers compliance with SMC-ORD-412, ULB-POLL-19, and SWM-SOP-08 while rebuilding resident confidence.',
+          plainExplanation:
+            'Good recovery! Re-opening the complaints and posting clear signs fixes the gap.',
+          evidenceIds: ['ev-grievance-handoff', 'ev-polling-split', 'ev-waste-route'],
+          sourceIds: ['src-smc-delim-order', 'src-eci-booth-guide', 'src-swm-route-manual'],
+        },
+        {
+          id: 'opt-recovery-booth-only',
+          label: 'Post booth notices only and treat closed grievances as lapsed.',
+          plainLabel: 'Only post voting booth signs and leave the closed complaints closed.',
+          alignmentDelta: 5,
+          isOptimal: false,
+          branchTag: 'recovery-incomplete',
+          nextStageId: 'stage-debrief',
+          explanation:
+            'Leaves 21 unresolved civic complaints unaddressed in violation of SMC-ORD-412.',
+          plainExplanation:
+            'Booth signs help voters, but leaving the 21 complaints closed still breaks the transition rule.',
+          evidenceIds: ['ev-grievance-handoff'],
+          sourceIds: ['src-smc-delim-order'],
+        },
+      ],
+    },
+    {
+      id: 'stage-debrief',
+      order: 5,
+      kind: 'debrief',
+      title: 'Step 5 · Practice Debrief & Rule Traceability',
+      plainTitle: 'Step 5 · Summary of What Happened',
+      prompt: 'Review how each choice affected jurisdictions, polling access, waste routes, and open grievances.',
+      plainPrompt: 'See how your choices affected offices, voting booths, garbage routes, and open complaints.',
+    },
+  ],
+};

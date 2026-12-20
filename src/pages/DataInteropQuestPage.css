@@ -1,0 +1,734 @@
+.diq-page {
+  min-height: 100vh;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  padding: 2rem 1rem 4rem;
+}
+
+.diq-container {
+  max-width: var(--max-w-content, 1200px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.diq-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.diq-breadcrumb {
+  display: flex;
+  align-items: center;
+}
+
+.diq-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--accent-main);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.diq-back-link:hover,
+.diq-back-link:focus-visible {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+.diq-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.5rem;
+  border-radius: var(--radius-lg, 1.25rem);
+  background: var(--bg-card);
+  border: 1px solid var(--border-main);
+  box-shadow: var(--shadow-sm);
+}
+
+.diq-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.diq-hero-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.diq-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.45rem, 2.5vw, 2.1rem);
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.diq-subtitle {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  max-width: 78ch;
+}
+
+.diq-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-full, 9999px);
+  background: var(--accent-light);
+  color: var(--accent-main);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.diq-pill--ok {
+  background: rgba(16, 185, 129, 0.14);
+  color: #10b981;
+}
+
+.diq-notices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.75rem;
+}
+
+.diq-notice {
+  padding: 0.75rem 0.95rem;
+  border-radius: var(--radius-sm, 0.5rem);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  border: 1px solid var(--border-main);
+  background: var(--bg-main);
+}
+
+.diq-notice--synthetic {
+  border-left: 4px solid #f59e0b;
+}
+
+.diq-notice--policy {
+  border-left: 4px solid var(--accent-main);
+}
+
+.diq-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm, 0.5rem);
+  font-size: 0.9rem;
+  border: 1px solid var(--border-main);
+}
+
+.diq-alert--warn {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+.diq-alert--danger {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+.diq-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-main);
+  border-radius: var(--radius-lg, 1rem);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.diq-consent-bar,
+.diq-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.diq-consent-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  max-width: 68ch;
+}
+
+.diq-consent-actions,
+.diq-toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.diq-progress-track {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.diq-progress-label {
+  font-weight: 600;
+}
+
+.diq-progress-score {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.diq-status-banner {
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius-sm, 0.5rem);
+  background: var(--accent-light);
+  color: var(--text-primary);
+  border: 1px solid var(--accent-main);
+  font-size: 0.92rem;
+}
+
+.diq-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.diq-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.diq-filter-btn {
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-full, 9999px);
+  border: 1px solid var(--border-main);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.diq-filter-btn.is-active {
+  background: var(--accent-main);
+  color: #ffffff;
+  border-color: var(--accent-main);
+}
+
+.diq-search-input,
+.diq-select,
+.diq-textarea {
+  padding: 0.55rem 0.8rem;
+  border-radius: var(--radius-sm, 0.5rem);
+  border: 1px solid var(--border-main);
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font-size: 0.92rem;
+}
+
+.diq-search-input {
+  min-width: min(290px, 100%);
+}
+
+.diq-select--wide {
+  min-width: min(320px, 100%);
+}
+
+.diq-textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+.diq-scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.diq-scenario-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.diq-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.diq-version-tag,
+.diq-muted {
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+}
+
+.diq-card-title,
+.diq-section-title {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  margin: 0.2rem 0;
+}
+
+.diq-subsection-title {
+  font-size: 1.05rem;
+  margin: 0.15rem 0;
+}
+
+.diq-card-summary {
+  color: var(--text-secondary);
+  font-size: 0.93rem;
+  line-height: 1.45;
+}
+
+.diq-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.diq-saved-pill {
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--radius-sm, 0.5rem);
+  background: rgba(16, 185, 129, 0.12);
+  color: #10b981;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.diq-card-actions,
+.diq-debrief-actions,
+.diq-stage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: auto;
+}
+
+.diq-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-sm, 0.5rem);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.diq-btn--primary {
+  background: var(--accent-main);
+  color: #ffffff;
+}
+
+.diq-btn--primary:hover {
+  background: var(--accent-hover);
+}
+
+.diq-btn--secondary {
+  background: var(--bg-main);
+  color: var(--text-primary);
+  border-color: var(--border-main);
+}
+
+.diq-btn--danger {
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+.diq-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.diq-workspace-stack,
+.diq-matcher-stack,
+.diq-stage-bundle {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.diq-section-head,
+.diq-stage-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.diq-progress-chip,
+.diq-points-chip {
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full, 9999px);
+  background: var(--bg-main);
+  border: 1px solid var(--border-main);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.diq-dept-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.diq-dept-heading {
+  font-size: 0.96rem;
+  margin-bottom: 0.5rem;
+  color: var(--accent-main);
+}
+
+.diq-record-list,
+.diq-ref-list,
+.diq-audit-list,
+.diq-takeaway-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.diq-record-card,
+.diq-match-row,
+.diq-ref-card,
+.diq-audit-item {
+  padding: 0.8rem 0.95rem;
+  border-radius: var(--radius-sm, 0.5rem);
+  border: 1px solid var(--border-main);
+  background: var(--bg-main);
+}
+
+.diq-id-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.86rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  background: var(--accent-light);
+  color: var(--accent-main);
+  font-weight: 600;
+}
+
+.diq-attr-list {
+  margin: 0.5rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.35rem 0.75rem;
+  font-size: 0.84rem;
+}
+
+.diq-attr-row dt {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.diq-attr-row dd {
+  margin: 0;
+  word-break: break-word;
+}
+
+.diq-match-rows,
+.diq-schema-list,
+.diq-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.diq-match-control-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.diq-match-label {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.diq-feedback-box,
+.diq-outcome-box,
+.diq-hint-box {
+  margin-top: 0.65rem;
+  padding: 0.8rem 0.95rem;
+  border-radius: var(--radius-sm, 0.5rem);
+  border: 1px solid var(--border-main);
+  background: var(--bg-card);
+  font-size: 0.9rem;
+}
+
+.diq-feedback-box.is-good,
+.diq-outcome-box--good {
+  border-left: 4px solid #10b981;
+}
+
+.diq-feedback-box.is-review,
+.diq-outcome-box--info {
+  border-left: 4px solid #f59e0b;
+}
+
+.diq-feedback-title,
+.diq-outcome-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.35rem;
+}
+
+.diq-citation,
+.diq-outcome-citation {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+}
+
+.diq-schema-fieldset,
+.diq-options-fieldset {
+  border: 1px solid var(--border-main);
+  border-radius: var(--radius-sm, 0.5rem);
+  padding: 0.85rem;
+  margin: 0.65rem 0;
+}
+
+.diq-schema-legend,
+.diq-subcheck-legend {
+  font-weight: 600;
+  font-size: 0.93rem;
+  padding: 0 0.35rem;
+}
+
+.diq-option-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-sm, 0.5rem);
+  border: 1px solid var(--border-main);
+  background: var(--bg-main);
+  cursor: pointer;
+}
+
+.diq-option-card.is-selected {
+  border-color: var(--accent-main);
+  background: var(--accent-light);
+}
+
+.diq-note-field {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.diq-note-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.diq-warning-inline {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #ef4444;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.diq-debrief-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+  margin: 0.9rem 0;
+}
+
+.diq-metric-tile {
+  padding: 0.75rem;
+  border-radius: var(--radius-sm, 0.5rem);
+  border: 1px solid var(--border-main);
+  background: var(--bg-main);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.diq-metric-label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.diq-metric-val {
+  font-size: 1rem;
+}
+
+.diq-takeaway-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+.diq-provenance-meta,
+.diq-ref-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.15rem;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  margin: 0.45rem 0;
+}
+
+.diq-custodian-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0.65rem 0;
+}
+
+.diq-custodian-chip {
+  font-size: 0.85rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: var(--radius-sm, 0.5rem);
+  background: var(--bg-main);
+  border: 1px solid var(--border-main);
+}
+
+.diq-ref-top,
+.diq-audit-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.diq-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-full, 9999px);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.diq-badge--ok {
+  background: rgba(16, 185, 129, 0.14);
+  color: #10b981;
+}
+
+.diq-badge--warn {
+  background: rgba(245, 158, 11, 0.16);
+  color: #d97706;
+}
+
+.diq-badge--danger {
+  background: rgba(239, 68, 68, 0.14);
+  color: #ef4444;
+}
+
+.diq-state-box {
+  padding: 1.5rem;
+  text-align: center;
+  border-radius: var(--radius-lg, 1rem);
+  border: 1px dashed var(--border-main);
+  background: var(--bg-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.diq-state-box--error {
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+.diq-footer-note {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  padding-top: 0.5rem;
+}
+
+.diq-page a:focus-visible,
+.diq-page button:focus-visible,
+.diq-page input:focus-visible,
+.diq-page select:focus-visible,
+.diq-page textarea:focus-visible,
+.diq-page [tabindex]:focus-visible {
+  outline: 3px solid var(--accent-main);
+  outline-offset: 2px;
+}
+
+.diq-reduced-motion *,
+.diq-reduced-motion *::before,
+.diq-reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diq-page *,
+  .diq-page *::before,
+  .diq-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .diq-page {
+    padding: 1.15rem 0.75rem 3rem;
+  }
+
+  .diq-dept-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .diq-match-control-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .diq-select--wide {
+    width: 100%;
+    min-width: 0;
+  }
+}

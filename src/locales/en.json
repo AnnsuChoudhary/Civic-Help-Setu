@@ -17,26 +17,20 @@
     "roadSafety": "Road Safety Blackspots",
     "schoolZoneSafety": "School Zone Safety",
     "rentalChecklist": "Rental Checklist",
-
     "neighbourhoodResource": "Neighbourhood Resource Exchange",
-
     "transgenderCertificate": "Transgender Certificate & Welfare",
-
     "addressChange": "Address Change Planner",
-
     "formExplainer": "Form Field Explainer",
-
     "counterDemand": "Counter Demand & Staffing",
-
     "treeHealth": "Tree Health Inventory",
-
     "upJanSunwai": "UP Jan Sunwai & Hearings",
     "heatwaveRelief": "UP Heatwave & Cooling Map",
-
     "streetlights": "Streetlight Outages",
     "municipalContractMonitor": "Municipal Contract Monitor",
-
-
+    "disabilityGrievanceNavigator": "Disability Grievance & Commissioner Navigator",
+    "pwdDisasterSupport": "PwD Disaster & Device Support",
+    "publicHealthEntitlementGuide": "Disability Public Health Coverage",
+    "migrantWelfarePortability": "Migrant Welfare Portability",
     "signIn": "Sign In",
     "signOut": "Sign Out",
     "toggleTheme": "Toggle Theme"
@@ -125,5 +119,57 @@
     "stage3Title_plain": "Stage 3: Checking Scope Changes & Payments",
     "stage4Title": "Stage 4: Evidence Synthesis & Neutral Follow-Up",
     "stage4Title_plain": "Stage 4: Preparing a Fair, Evidence-Backed Follow-Up"
+  },
+  "disabilityGrievanceNavigator": {
+    "eyebrow": "RPwD Act 2016 Redressal Channels",
+    "badge": "Source-Verified & Privacy-First",
+    "title": "Disability Grievance Redressal Officer & Commissioner Navigator",
+    "subtitle": "Navigate designated Grievance Redressal Officers, District Committees, State Commissioners, and the Chief Commissioner channel with source dates, submission material, and a neutral summary builder.",
+    "tierLabel": "Filter by grievance office tier",
+    "filtersHeading": "2. Filter directory by jurisdiction, office tier & verification status",
+    "searchLabel": "Keyword search",
+    "stateLabel": "State / Union Territory"
+  },
+  "pwdDisasterSupport": {
+    "eyebrow": "Emergency & Assistive-Device Support",
+    "title": "Disaster Relief & Assistive-Device Support Guide for Persons with Disabilities",
+    "subtitle": "Check state disaster authority provisions for accessible evacuation, relief access, lost-document replacement, and repair or replacement of essential assistive devices—without exposing home addresses or medical details."
+  },
+  "publicHealthEntitlement": {
+    "eyebrow": "Disability & Public Health Access",
+    "badge": "Source-Verified Guide",
+    "title": "Public Health Insurance & Government Treatment Entitlement Guide",
+    "subtitle": "Compare AB-PMJAY, Niramaya, ADIP assistive aids, public-hospital free medicines & diagnostics, ESIC/CGHS, and State implementation rules—without assuming disability certification grants automatic insurance."
+  },
+  "migrantWelfarePortability": {
+    "eyebrow": "Interstate Migrant Welfare & Case Handover",
+    "title": "Migrant Worker Welfare Entitlement Portability & Case Handover",
+    "plainTitle": "Check What Welfare Benefits Move With You Across States",
+    "subtitle": "Compare origin-state, destination-state, and central entitlements for ration, social security, and worker boards using verified official sources, re-registration warnings, multilingual checklists, and a pending case handover tracker.",
+    "originStateLabel": "Origin State (Home State)",
+    "destinationStateLabel": "Destination State (Relocated To)",
+    "benefitCategoryLabel": "Benefit Category",
+    "languageLabel": "Language",
+    "lowBandwidthLabel": "Low-Bandwidth Mode",
+    "plainLanguageLabel": "Plain-Language Mode",
+    "offlineBadge": "Offline Mode (Verified Snapshot)",
+    "onlineBadge": "Online",
+    "noCredentialsNotice": "Never enter Aadhaar numbers, bank account numbers, IFSC codes, OTPs, or passwords. Links go only to official government portals and offices.",
+    "noAutoTransferNotice": "Re-registration Required Where Indicated: State worker-board and domicile schemes do not automatically transfer across state borders unless explicitly documented by a verified official source.",
+    "humanVerificationBanner": "Human Verification Required: One or more rules for this corridor have an expired source, missing data, or conflicting official guidance.",
+    "tabs": {
+      "comparison": "1. State Comparison & Rules",
+      "checklists": "2. Address, Registration & Identity",
+      "documents": "3. Multilingual Documents & Print",
+      "handover": "4. Case Handover Tracker"
+    },
+    "layers": {
+      "central": "Central Entitlements (Nationwide)",
+      "origin": "Origin-State Entitlements",
+      "destination": "Destination-State Entitlements"
+    },
+    "printSummaryBtn": "Print Case Summary",
+    "exportMarkdownBtn": "Download Markdown Summary",
+    "exportJsonBtn": "Download JSON Summary"
   }
 }
