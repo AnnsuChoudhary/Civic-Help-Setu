@@ -311,6 +311,7 @@ const FreshnessPredictionWorkspacePage = lazy(() => import('./pages/FreshnessPre
 const RbiOmbudsmanWorkspace = lazy(() => import('./pages/RbiOmbudsmanWorkspace'));
 const RecommendationExperimentationWorkspacePage = lazy(() => import('./pages/RecommendationExperimentationWorkspace'));
 const CommunityEnergySimulatorPage = lazy(() => import('./pages/CommunityEnergySimulatorPage'));
+const CyberSafetyEscapeRoomPage = lazy(() => import('./pages/CyberSafetyEscapeRoomPage'));
 const OutbreakInfoSimulatorPage = lazy(() => import('./pages/OutbreakInfoSimulatorPage'));
 const ForestCommonsGamePage = lazy(() => import('./pages/ForestCommonsGamePage'));
 const PublicTransitRescuePage = lazy(() => import('./pages/PublicTransitRescuePage'));
@@ -804,6 +805,9 @@ function AppRoot() {
                             <Route path="/community-energy-simulator" element={<CommunityEnergySimulatorPage />} />
                             <Route path="/energy-transition-simulator" element={<CommunityEnergySimulatorPage />} />
                             <Route path="/local-power-mix" element={<CommunityEnergySimulatorPage />} />
+                            <Route path="/cyber-safety-escape-room" element={<CyberSafetyEscapeRoomPage />} />
+                            <Route path="/defend-service-account" element={<CyberSafetyEscapeRoomPage />} />
+                            <Route path="/cyber-escape-room" element={<CyberSafetyEscapeRoomPage />} />
                             <Route path="/outbreak-info-simulator" element={<OutbreakInfoSimulatorPage />} />
                             <Route path="/public-health-outbreak-simulator" element={<OutbreakInfoSimulatorPage />} />
                             <Route path="/signal-vs-rumour" element={<OutbreakInfoSimulatorPage />} />

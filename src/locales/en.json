@@ -27,6 +27,7 @@
     "heatwaveRelief": "UP Heatwave & Cooling Map",
     "streetlights": "Streetlight Outages",
     "energySimulator": "Community Energy Simulator",
+    "cyberSafetyEscapeRoom": "Cyber-Safety Escape Room",
     "outbreakSimulator": "Outbreak Info Simulator",
     "schoolAuditQuest": "School Audit Quest",
     "streetVendorSimulator": "Street Vendor Livelihood Simulator",
@@ -127,6 +128,23 @@
     "stage3Title_plain": "Stage 3: Placing Shared Solar Without Harming Farmland",
     "stage4Title": "Stage 4: Affordability, Energy Access & Citizen Redressal",
     "stage4Title_plain": "Stage 4: Fair Bills & Helping Every Home Stay Powered"
+  },
+  "cyberEscape": {
+    "eyebrow": "Citizen Cyber-Safety & Scam Defense",
+    "badge": "Mock Screens Only • Zero Personal Data • Untimed",
+    "pageTitle": "Civic Cyber-Safety Escape Room: Defend a Fictional Service Account",
+    "pageSubtitle": "Navigate five interactive defense rooms covering phishing, OTP theft, fake portals, impersonation, and safe reporting using synthetic mock screens and verified official guidance.",
+    "syntheticBadge": "FICTIONAL MOCK SCREENS ONLY",
+    "room1Title": "Room 1: Phishing Alert — Urgent Subsidy Suspension",
+    "room1Title_plain": "Room 1: Spotting a Fake Urgent Message",
+    "room2Title": "Room 2: OTP Theft & Screen-Share Trap",
+    "room2Title_plain": "Room 2: Stopping OTP & Screen-Share Scams",
+    "room3Title": "Room 3: Fake Portals & Lookalike Domains",
+    "room3Title_plain": "Room 3: Spotting Fake Lookalike Websites",
+    "room4Title": "Room 4: Impersonation & Coercion Defense",
+    "room4Title_plain": "Room 4: Spotting Fake Officers & Scare Calls",
+    "room5Title": "Room 5: Containment, Evidence & Safe Reporting",
+    "room5Title_plain": "Room 5: Locking Down & Reporting Safely"
   },
   "schoolAudit": {
     "eyebrow": "Public School Evidence & Grievance Literacy",
