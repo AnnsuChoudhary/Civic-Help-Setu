@@ -335,6 +335,7 @@ const PublicAssetDamageWorkspace = lazy(() => import('./pages/PublicAssetDamageW
 const ToiletInspectionWorkspace = lazy(() => import('./pages/ToiletInspectionWorkspace'));
 const HandwrittenIntakeWorkspace = lazy(() => import('./pages/HandwrittenIntakeWorkspace'));
 const LandMutationCasePlannerPage = lazy(() => import('./pages/LandMutationCasePlannerPage'));
+const BocwBenefitReconciliationPage = lazy(() => import('./pages/BocwBenefitReconciliationPage'));
 const ForestRightsWorkspacePage = lazy(() => import('./pages/ForestRightsWorkspacePage'));
 const InternationalServicesAccessPage = lazy(() => import('./pages/InternationalServicesAccessPage'));
 const OverseasRuleVerificationPage = lazy(() => import('./pages/OverseasRuleVerificationPage'));
@@ -1052,6 +1053,9 @@ function AppRoot() {
                             <Route path="/mutation-case-planner" element={<LandMutationCasePlannerPage />} />
                             <Route path="/revenue-record-correction" element={<LandMutationCasePlannerPage />} />
 
+                            <Route path="/bocw-benefit-reconciliation" element={<BocwBenefitReconciliationPage />} />
+                            <Route path="/bocw-reconciliation" element={<BocwBenefitReconciliationPage />} />
+                            <Route path="/construction-worker-benefits" element={<BocwBenefitReconciliationPage />} />
                             <Route path="/forest-rights-workspace" element={<ForestRightsWorkspacePage />} />
                             <Route path="/fra-claim-workspace" element={<ForestRightsWorkspacePage />} />
                             <Route path="/gram-sabha-resolution-workspace" element={<ForestRightsWorkspacePage />} />
