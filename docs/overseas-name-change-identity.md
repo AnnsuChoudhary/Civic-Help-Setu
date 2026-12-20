@@ -20,3 +20,15 @@ Use the spelling and format required by each authority. Where an older document 
 Record the institution, submission date, reference, documents provided and confirmation received. Store copies securely and redact identifiers when seeking general help.
 
 **Important:** Procedures are jurisdiction-specific. Confirm the current process with each issuing authority or a qualified adviser.
+
+
+## Interactive implementation
+
+- Route: `/international-journey/overseas-name-change-identity`
+- React workspace: `src/pages/InternationalJourneyWorkspace.jsx`
+- Guide configuration: `src/data/international-journey-guides/overseas-name-change-identity.js`
+- Includes a searchable preparation checklist, progress indicator, official starting-point links, session-only notes and a copyable summary.
+- Progress and notes stay in component state and are not uploaded or persisted. Do not enter sensitive identity, health or financial data.
+- Confirm recognition and document sequencing with every relevant issuing authority before changing or surrendering original records.
+
+Run: `npx vitest run src/pages/InternationalJourneyWorkspace.test.jsx`.
