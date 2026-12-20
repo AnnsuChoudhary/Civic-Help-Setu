@@ -310,6 +310,7 @@ const FreshnessPredictionWorkspacePage = lazy(() => import('./pages/FreshnessPre
 const RbiOmbudsmanWorkspace = lazy(() => import('./pages/RbiOmbudsmanWorkspace'));
 const RecommendationExperimentationWorkspacePage = lazy(() => import('./pages/RecommendationExperimentationWorkspace'));
 const CommunityEnergySimulatorPage = lazy(() => import('./pages/CommunityEnergySimulatorPage'));
+const ForestCommonsGamePage = lazy(() => import('./pages/ForestCommonsGamePage'));
 const MunicipalContractMonitorPage = lazy(() => import('./pages/MunicipalContractMonitorPage'));
 const SiteDiaryInvestigatorPage = lazy(() => import('./pages/SiteDiaryInvestigatorPage'));
 const SafeMigrationGamePage = lazy(() => import('./pages/SafeMigrationGamePage'));
@@ -1084,6 +1085,9 @@ function AppRoot() {
                             <Route path="/forest-rights-workspace" element={<ForestRightsWorkspacePage />} />
                             <Route path="/fra-claim-workspace" element={<ForestRightsWorkspacePage />} />
                             <Route path="/gram-sabha-resolution-workspace" element={<ForestRightsWorkspacePage />} />
+                            <Route path="/forest-commons-game" element={<ForestCommonsGamePage />} />
+                            <Route path="/forest-commons-stewardship" element={<ForestCommonsGamePage />} />
+                            <Route path="/forest-rights-map-game" element={<ForestCommonsGamePage />} />
                             <Route path="/international-services" element={<InternationalServicesAccessPage />} />
                             <Route path="/international-services-access" element={<InternationalServicesAccessPage />} />
                             <Route path="/overseas-services-guide" element={<InternationalServicesAccessPage />} />
