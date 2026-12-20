@@ -67,10 +67,10 @@ const guide = {
       "url": "https://www.chevening.org/"
     },
     {
-      "name": "University international student office",
+      "name": "UK Council for International Student Affairs (UKCISA)",
       "jurisdiction": "Host institution",
-      "type": "Official institution",
-      "purpose": "Confirm enrolment records, institutional payment processes and internal complaint routes.",
+      "type": "Student advice organisation",
+      "purpose": "Independent guidance on international student issues; use the student's own university for account-specific payment and complaint decisions.",
       "url": "https://www.ukcisa.org.uk/"
     },
     {
