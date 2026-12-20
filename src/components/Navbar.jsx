@@ -1,3 +1,4 @@
+
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
@@ -490,31 +491,39 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
       }
 
       if (normalizedTarget === '/learn/community-mediation-arena') {
+
+if (normalizedTarget === '/outbreak-info-simulator') {
+
         return (
-          normalizedPath === '/learn/community-mediation-arena' ||
-          normalizedPath.startsWith('/learn/community-mediation-arena/')
+          normalizedPath === '/outbreak-info-simulator' ||
+          normalizedPath === '/public-health-outbreak-simulator' ||
+          normalizedPath === '/signal-vs-rumour'
         );
       }
 
-      if (normalizedTarget === '/login') {
+      if (normalizedTarget === '/forest-commons-game') {
         return (
-          normalizedPath === '/login' ||
-          normalizedPath.startsWith('/login/')
+          normalizedPath === '/forest-commons-game' ||
+          normalizedPath === '/forest-commons-stewardship' ||
+          normalizedPath === '/forest-rights-map-game'
         );
       }
 
-      if (normalizedTarget === '/learn/translation-quality-tournament') {
+      if (normalizedTarget === '/transit-rescue-game') {
         return (
-          normalizedPath === '/learn/translation-quality-tournament' ||
-          normalizedPath.startsWith('/learn/translation-quality-tournament/')
+          normalizedPath === '/transit-rescue-game' ||
+          normalizedPath === '/public-transit-rescue' ||
+          normalizedPath === '/last-mile-journey-puzzle'
         );
       }
 
-      if (normalizedTarget === '/learn/public-asset-mystery') {
+      if (normalizedTarget === '/civic-language-decoder') {
         return (
-          normalizedPath === '/learn/public-asset-mystery' ||
-          normalizedPath.startsWith('/learn/public-asset-mystery/')
+          normalizedPath === '/civic-language-decoder' ||
+          normalizedPath === '/language-decoder' ||
+          normalizedPath === '/notice-decoder'
         );
+
       }
 
       if (normalizedTarget === '/learn/pollution-evidence-quest') {
@@ -2108,3 +2117,6 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
 };
 
 export default Navbar;
+
+      }
+
