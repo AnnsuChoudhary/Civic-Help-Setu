@@ -249,6 +249,23 @@ export const ROUTE_PATTERNS = [
   '/migrant-welfare-portability',
   '/interstate-welfare-handover',
   '/migrant-case-handover',
+  '/gig-worker-registration-journey',
+  '/gig-platform-worker-journey',
+  '/platform-worker-social-security',
+  '/bocw-benefit-reconciliation',
+  '/bocw-reconciliation',
+  '/construction-worker-benefits',
+  '/forest-rights-workspace',
+  '/fra-claim-workspace',
+  '/gram-sabha-resolution-workspace',
+  '/disability-tax-deduction',
+  '/services/disability-tax-deduction',
+  '/international-services',
+  '/international-services-access',
+  '/overseas-services-guide',
+  '/overseas-rule-verification',
+  '/overseas-source-registry',
+  '/international-rule-changes',
 ];
 
 export const UNKNOWN_ROUTE = '/[other]';
