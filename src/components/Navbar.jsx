@@ -27,7 +27,6 @@ import {
   KeyRound,
   Store,
   Trees,
-  FileBadge,
   GitCompare,
   Calendar,
   HelpCircle,
@@ -56,15 +55,10 @@ import {
   Captions,
   Compass,
   Landmark,
-  Car,
-  UtensilsCrossed,
   Radio,
-  Wrench,
-  Vote,
   Languages,
   MonitorCheck,
   EyeOff,
-  Package,
 } from 'lucide-react';
 
 import { useAuth } from '../context/AuthContext';
@@ -496,24 +490,35 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
-      if (normalizedTarget === '/login') {
+      if (normalizedTarget === '/outbreak-info-simulator') {
         return (
-          normalizedPath === '/login' ||
-          normalizedPath.startsWith('/login/')
+          normalizedPath === '/outbreak-info-simulator' ||
+          normalizedPath === '/public-health-outbreak-simulator' ||
+          normalizedPath === '/signal-vs-rumour'
         );
       }
 
-      if (normalizedTarget === '/learn/translation-quality-tournament') {
+      if (normalizedTarget === '/forest-commons-game') {
         return (
-          normalizedPath === '/learn/translation-quality-tournament' ||
-          normalizedPath.startsWith('/learn/translation-quality-tournament/')
+          normalizedPath === '/forest-commons-game' ||
+          normalizedPath === '/forest-commons-stewardship' ||
+          normalizedPath === '/forest-rights-map-game'
         );
       }
 
-      if (normalizedTarget === '/learn/public-asset-mystery') {
+      if (normalizedTarget === '/transit-rescue-game') {
         return (
-          normalizedPath === '/learn/public-asset-mystery' ||
-          normalizedPath.startsWith('/learn/public-asset-mystery/')
+          normalizedPath === '/transit-rescue-game' ||
+          normalizedPath === '/public-transit-rescue' ||
+          normalizedPath === '/last-mile-journey-puzzle'
+        );
+      }
+
+      if (normalizedTarget === '/civic-language-decoder') {
+        return (
+          normalizedPath === '/civic-language-decoder' ||
+          normalizedPath === '/language-decoder' ||
+          normalizedPath === '/notice-decoder'
         );
       }
 
@@ -1722,6 +1727,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/outbreak-info-simulator',
+                label: t('nav.outbreakSimulator', 'Outbreak Info Simulator'),
+                icon: Radio
+              })}
+
+              {renderNavLink({
                 to: '/electricity-consumer-workspace',
                 label: 'Electricity & Consumer Rights',
                 icon: Zap
@@ -1730,6 +1741,21 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/community-energy-simulator',
                 label: t('nav.energySimulator', 'Community Energy Simulator'),
                 icon: Sun
+              })}
+              {renderNavLink({
+                to: '/forest-commons-game',
+                label: t('nav.forestCommonsGame', 'Forest Commons Game'),
+                icon: Trees
+              })}
+              {renderNavLink({
+                to: '/transit-rescue-game',
+                label: t('nav.transitRescueGame', 'Transit Network Rescue'),
+                icon: Route
+              })}
+              {renderNavLink({
+                to: '/civic-language-decoder',
+                label: t('nav.civicLanguageDecoder', 'Civic Language Decoder'),
+                icon: Languages
               })}
               {renderNavLink({ to: '/accessibility-audit-workspace', label: 'Universal Accessibility Audit', icon: Scale })}
               {renderNavLink({ to: '/accessibility-tracker', label: 'Accessibility Complaint Tracker', icon: Scale })}
