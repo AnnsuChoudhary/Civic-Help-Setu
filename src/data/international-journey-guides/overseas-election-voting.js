@@ -62,22 +62,22 @@ const guide = {
     {
       "name": "Election Commission of India – Voters' Services Portal",
       "jurisdiction": "India",
-      "type": "Official election authority",
+      "type": "Official U.S. government information",
       "purpose": "Official voter registration and electoral-roll services; check the overseas elector category.",
       "url": "https://voters.eci.gov.in/"
     },
     {
       "name": "Election Commission of India",
       "jurisdiction": "India",
-      "type": "Official election authority",
+      "type": "Official U.S. government information",
       "purpose": "Official instructions, forms, notifications and election information.",
       "url": "https://www.eci.gov.in/"
     },
     {
-      "name": "Host-country election authority",
+      "name": "USA.gov – Voting and elections",
       "jurisdiction": "Host country",
-      "type": "Official election authority",
-      "purpose": "Find the competent election authority through the host country's government website.",
+      "type": "Official U.S. government information",
+      "purpose": "For users whose host country is the United States, find federal and local election information and the relevant election office.",
       "url": "https://www.usa.gov/voting"
     }
   ]
