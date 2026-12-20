@@ -311,7 +311,9 @@ const RbiOmbudsmanWorkspace = lazy(() => import('./pages/RbiOmbudsmanWorkspace')
 const RecommendationExperimentationWorkspacePage = lazy(() => import('./pages/RecommendationExperimentationWorkspace'));
 const CommunityEnergySimulatorPage = lazy(() => import('./pages/CommunityEnergySimulatorPage'));
 const ForestCommonsGamePage = lazy(() => import('./pages/ForestCommonsGamePage'));
+const PublicTransitRescuePage = lazy(() => import('./pages/PublicTransitRescuePage'));
 const MunicipalContractMonitorPage = lazy(() => import('./pages/MunicipalContractMonitorPage'));
+const CivicLanguageDecoderPage = lazy(() => import('./pages/CivicLanguageDecoderPage'));
 const SiteDiaryInvestigatorPage = lazy(() => import('./pages/SiteDiaryInvestigatorPage'));
 const SafeMigrationGamePage = lazy(() => import('./pages/SafeMigrationGamePage'));
 const CivicWorkflowDigitalTwinWorkspace = lazy(() => import('./pages/CivicWorkflowDigitalTwinWorkspace'));
@@ -620,6 +622,9 @@ function AppRoot() {
                             <Route path="/translation-memory" element={<FormFieldTranslationMemoryWorkspace />} />
                             <Route path="/notice-explainer" element={<NoticeOrderExplainerWorkspace />} />
                             <Route path="/order-explainer" element={<NoticeOrderExplainerWorkspace />} />
+                            <Route path="/civic-language-decoder" element={<CivicLanguageDecoderPage />} />
+                            <Route path="/language-decoder" element={<CivicLanguageDecoderPage />} />
+                            <Route path="/notice-decoder" element={<CivicLanguageDecoderPage />} />
                             <Route path="/caregiver-checklist" element={<CaregiverChecklistWorkspace />} />
                             <Route path="/caregiver-benefits" element={<CaregiverBenefitsDirectory />} />
                             <Route path="/services/caregiver-benefits" element={<CaregiverBenefitsDirectory />} />
@@ -792,6 +797,9 @@ function AppRoot() {
                             <Route path="/community-energy-simulator" element={<CommunityEnergySimulatorPage />} />
                             <Route path="/energy-transition-simulator" element={<CommunityEnergySimulatorPage />} />
                             <Route path="/local-power-mix" element={<CommunityEnergySimulatorPage />} />
+                            <Route path="/transit-rescue-game" element={<PublicTransitRescuePage />} />
+                            <Route path="/public-transit-rescue" element={<PublicTransitRescuePage />} />
+                            <Route path="/last-mile-journey-puzzle" element={<PublicTransitRescuePage />} />
                             <Route path="/accessibility-audit-workspace" element={<AccessibilityAuditWorkspace />} />
                             <Route path="/accessibility-tracker" element={<AccessibilityComplaintTrackerWorkspace />} />
                             <Route path="/accessibility-complaint-tracker" element={<AccessibilityComplaintTrackerWorkspace />} />
