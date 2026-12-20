@@ -285,6 +285,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/public-hearing-roleplay-studio') {
+        return (
+          normalizedPath === '/public-hearing-roleplay-studio' ||
+          normalizedPath === '/public-hearing-studio' ||
+          normalizedPath === '/community-decision-roleplay'
+        );
+      }
+
       if (normalizedTarget === '/water-quality') {
         return (
           normalizedPath === '/water-quality' ||
@@ -1895,6 +1903,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/ward-budget',
                 label: t('nav.wardBudget', 'Ward Budget & Deliberation'),
                 icon: Users
+              })}
+
+              {renderNavLink({
+                to: '/public-hearing-roleplay-studio',
+                label: t('nav.publicHearingRoleplayStudio', 'Public Hearing Roleplay Studio'),
+                icon: Scale
               })}
 
               {renderNavLink({

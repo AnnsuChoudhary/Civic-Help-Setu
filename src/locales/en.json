@@ -24,6 +24,7 @@
     "counterDemand": "Counter Demand & Staffing",
     "treeHealth": "Tree Health Inventory",
     "upJanSunwai": "UP Jan Sunwai & Hearings",
+    "publicHearingRoleplayStudio": "Public Hearing Roleplay Studio",
     "heatwaveRelief": "UP Heatwave & Cooling Map",
     "streetlights": "Streetlight Outages",
     "energySimulator": "Community Energy Simulator",
@@ -224,6 +225,21 @@
     "stage3Title_plain": "Stage 3: Checking Scope Changes & Payments",
     "stage4Title": "Stage 4: Evidence Synthesis & Neutral Follow-Up",
     "stage4Title_plain": "Stage 4: Preparing a Fair, Evidence-Backed Follow-Up"
+  },
+  "hearingRoleplay": {
+    "eyebrow": "Multi-Role Civic Deliberation & Fairness",
+    "badge": "Synthetic • Multi-Role • Untimed",
+    "pageTitle": "Public Hearing Roleplay Studio: Negotiate a Community Decision",
+    "pageSubtitle": "Step into the shoes of residents, officials, disability advocates, vendors, and environmental groups to review a fictional proposal, submit verified evidence, and negotiate a documented outcome with fairness scoring.",
+    "syntheticBadge": "SYNTHETIC SCENARIO DATA",
+    "stage1Title": "Stage 1: Proposal Intake & Hearing Accessibility Setup",
+    "stage1Title_plain": "Stage 1: Opening the Hearing Fairly for Everyone",
+    "stage2Title": "Stage 2: Evidence Verification & Public Record Audit",
+    "stage2Title_plain": "Stage 2: Checking Facts vs Unverified Rumours",
+    "stage3Title": "Stage 3: Multi-Role Hearing Negotiation & Compromise",
+    "stage3Title_plain": "Stage 3: Negotiating a Fair Compromise for All Groups",
+    "stage4Title": "Stage 4: Documented Outcome & Accountability Safeguards",
+    "stage4Title_plain": "Stage 4: Finalizing the Written Agreement & Follow-Up Rules"
   },
   "disabilityGrievanceNavigator": {
     "eyebrow": "RPwD Act 2016 Redressal Channels",
