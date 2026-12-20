@@ -69,6 +69,7 @@ const ElectricalHazardReportingGuide = lazy(() => import('./pages/ElectricalHaza
 const StructuredFeedbackWorkspace = lazy(() => import('./pages/StructuredFeedbackWorkspace'));
 const OfflineDirectoryCacheWorkspace = lazy(() => import('./pages/OfflineDirectoryCacheWorkspace'));
 const SubmissionReceiptsWorkspace = lazy(() => import('./pages/SubmissionReceiptsWorkspace'));
+const InternationalDocumentCourierWorkspace = lazy(() => import('./pages/InternationalDocumentCourierWorkspace'));
 const ApplicationStatusAuditWorkspace = lazy(() => import('./pages/ApplicationStatusAuditWorkspace'));
 const BulkEditPreviewWorkspace = lazy(() => import('./pages/BulkEditPreviewWorkspace'));
 const ScheduledPublicationWorkspace = lazy(() => import('./pages/ScheduledPublicationWorkspace'));
@@ -361,6 +362,7 @@ const ForestRightsWorkspacePage = lazy(() => import('./pages/ForestRightsWorkspa
 const InternationalServicesAccessPage = lazy(() => import('./pages/InternationalServicesAccessPage'));
 const OverseasRuleVerificationPage = lazy(() => import('./pages/OverseasRuleVerificationPage'));
 const FamilyEmergencyVaultPage = lazy(() => import('./pages/FamilyEmergencyVaultPage'));
+const CrossBorderScamGuidePage = lazy(() => import('./pages/CrossBorderScamGuidePage'));
 
 const ServicesFallback = () => (
   <div className="section">
@@ -1144,6 +1146,11 @@ function AppRoot() {
                             <Route path="/family-emergency-vault" element={<FamilyEmergencyVaultPage />} />
                             <Route path="/overseas-emergency-vault" element={<FamilyEmergencyVaultPage />} />
                             <Route path="/services/family-emergency-vault" element={<FamilyEmergencyVaultPage />} />
+                            <Route path="/cross-border-scam-guide" element={<CrossBorderScamGuidePage />} />
+                            <Route path="/overseas-scam-reporting" element={<CrossBorderScamGuidePage />} />
+                            <Route path="/services/cross-border-scam-guide" element={<CrossBorderScamGuidePage />} />
+                            <Route path="/international-document-courier" element={<InternationalDocumentCourierWorkspace />} />
+                            <Route path="/document-courier-checklist" element={<InternationalDocumentCourierWorkspace />} />
 
                             <Route path="*" element={<NotFound />} />
                           </Routes>

@@ -275,6 +275,9 @@ export const ROUTE_PATTERNS = [
   '/family-emergency-vault',
   '/overseas-emergency-vault',
   '/services/family-emergency-vault',
+  '/cross-border-scam-guide',
+  '/overseas-scam-reporting',
+  '/services/cross-border-scam-guide',
 ];
 
 export const UNKNOWN_ROUTE = '/[other]';
