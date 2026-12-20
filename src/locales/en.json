@@ -27,6 +27,7 @@
     "heatwaveRelief": "UP Heatwave & Cooling Map",
     "streetlights": "Streetlight Outages",
     "energySimulator": "Community Energy Simulator",
+    "waterCommonsSimulator": "Local Water Commons Simulation",
     "cyberSafetyEscapeRoom": "Cyber-Safety Escape Room",
     "outbreakSimulator": "Outbreak Info Simulator",
     "schoolAuditQuest": "School Audit Quest",
@@ -128,6 +129,21 @@
     "stage3Title_plain": "Stage 3: Placing Shared Solar Without Harming Farmland",
     "stage4Title": "Stage 4: Affordability, Energy Access & Citizen Redressal",
     "stage4Title_plain": "Stage 4: Fair Bills & Helping Every Home Stay Powered"
+  },
+  "waterCommons": {
+    "eyebrow": "Watershed Stewardship & Water Equity",
+    "badge": "Synthetic • Explicit Assumptions • Untimed",
+    "pageTitle": "Local Water Commons Simulation: Demand, Quality & Equity",
+    "pageSubtitle": "Balance watershed recharge, groundwater extraction, pipe leakage, contamination alerts, and household demand using transparent synthetic scenarios and privacy-safe community reporting pathways.",
+    "syntheticBadge": "SYNTHETIC SCENARIO DATA",
+    "stage1Title": "Stage 1: Watershed Recharge & Groundwater Use",
+    "stage1Title_plain": "Stage 1: Catching Rain & Sharing Underground Water",
+    "stage2Title": "Stage 2: Distribution Leakage & Non-Revenue Water",
+    "stage2Title_plain": "Stage 2: Finding & Fixing Leaking Pipes",
+    "stage3Title": "Stage 3: Contamination Alerts & Quality Reporting",
+    "stage3Title_plain": "Stage 3: Spotting Dirty Water & Warning Neighbours",
+    "stage4Title": "Stage 4: Household Demand & Equitable Access",
+    "stage4Title_plain": "Stage 4: Balancing Home Demand & Fair Access"
   },
   "cyberEscape": {
     "eyebrow": "Citizen Cyber-Safety & Scam Defense",

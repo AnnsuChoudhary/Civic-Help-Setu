@@ -181,6 +181,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/water-commons-simulator') {
+        return (
+          normalizedPath === '/water-commons-simulator' ||
+          normalizedPath === '/water-commons' ||
+          normalizedPath === '/watershed-simulation'
+        );
+      }
+
       if (normalizedTarget === '/cyber-safety-escape-room') {
         return (
           normalizedPath === '/cyber-safety-escape-room' ||
@@ -1375,6 +1383,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({
                 to: '/water-standpost-repair',
                 label: 'Water Standpost Repair',
+                icon: Droplets
+              })}
+
+              {renderNavLink({
+                to: '/water-commons-simulator',
+                label: t('nav.waterCommonsSimulator', 'Local Water Commons Simulation'),
                 icon: Droplets
               })}
 
