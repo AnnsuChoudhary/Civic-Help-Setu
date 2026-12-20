@@ -5,6 +5,7 @@
     "caregiverBenefits": "Caregiver Benefit Directory",
     "samarthNavigator": "Samarth Respite-Care Navigator",
     "scholarshipReconciliation": "Scholarship Reconciliation",
+    "offlineEmergencyCard": "Offline Emergency Card",
     "translationWorkspace": "Translation Workspace",
     "nearby": "Nearby Centers",
     "track": "Track Status",
@@ -59,6 +60,7 @@
     "womenDisabilitySupport": "Women & Disability Support",
     "niramayaGuide": "Niramaya Health Insurance",
     "publicHealthEntitlementGuide": "Disability Public Health Coverage",
+    "disabilityTaxDeduction": "Disability Tax Deductions",
     "communityBudgetGame": "Budget Assembly Game",
     "schemeChangeImpactSimulator": "Scheme Change-Impact Simulator",
     "signIn": "Sign In",
@@ -582,5 +584,36 @@
     "badge": "Source-Verified Guide",
     "title": "Public Health Insurance & Government Treatment Entitlement Guide",
     "subtitle": "Compare AB-PMJAY, Niramaya, ADIP assistive aids, public-hospital free medicines & diagnostics, ESIC/CGHS, and State implementation rules—without assuming disability certification grants automatic insurance."
+  },
+  "migrantWelfarePortability": {
+    "eyebrow": "Interstate Migrant Welfare & Case Handover",
+    "title": "Migrant Worker Welfare Entitlement Portability & Case Handover",
+    "plainTitle": "Check What Welfare Benefits Move With You Across States",
+    "subtitle": "Compare origin-state, destination-state, and central entitlements for ration, social security, and worker boards using verified official sources, re-registration warnings, multilingual checklists, and a pending case handover tracker.",
+    "originStateLabel": "Origin State (Home State)",
+    "destinationStateLabel": "Destination State (Relocated To)",
+    "benefitCategoryLabel": "Benefit Category",
+    "languageLabel": "Language",
+    "lowBandwidthLabel": "Low-Bandwidth Mode",
+    "plainLanguageLabel": "Plain-Language Mode",
+    "offlineBadge": "Offline Mode (Verified Snapshot)",
+    "onlineBadge": "Online",
+    "noCredentialsNotice": "Never enter Aadhaar numbers, bank account numbers, IFSC codes, OTPs, or passwords. Links go only to official government portals and offices.",
+    "noAutoTransferNotice": "Re-registration Required Where Indicated: State worker-board and domicile schemes do not automatically transfer across state borders unless explicitly documented by a verified official source.",
+    "humanVerificationBanner": "Human Verification Required: One or more rules for this corridor have an expired source, missing data, or conflicting official guidance.",
+    "tabs": {
+      "comparison": "1. State Comparison & Rules",
+      "checklists": "2. Address, Registration & Identity",
+      "documents": "3. Multilingual Documents & Print",
+      "handover": "4. Case Handover Tracker"
+    },
+    "layers": {
+      "central": "Central Entitlements (Nationwide)",
+      "origin": "Origin-State Entitlements",
+      "destination": "Destination-State Entitlements"
+    },
+    "printSummaryBtn": "Print Case Summary",
+    "exportMarkdownBtn": "Download Markdown Summary",
+    "exportJsonBtn": "Download JSON Summary"
   }
 }

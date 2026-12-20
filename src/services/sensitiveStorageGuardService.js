@@ -481,6 +481,62 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Consent-gated local browser storage; supports JSON export, immediate deletion, and consent withdrawal purge',
     consentRequired: true,
     description: 'Consent-gated private public health insurance and treatment preparation notes and checklist progress (zero Aadhaar, UDID, ABHA, phone, email, or bank details)'
+  },
+  'chs_migrant_welfare_portability_v1': {
+    owner: 'Civic/MigrantWelfarePortability',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent; supports clearing and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated local state-to-state portability checklist progress, document readiness ticks, and masked interstate case handover tracker (zero Aadhaar, bank/IFSC, or credentials)'
+  },
+  'chs_gig_worker_journey_v1': {
+    owner: 'Civic/GigWorkerJourney',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent; supports individual deletion and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated local-only document readiness statuses, evidence preparation ticks, and manual status timeline entries for Gig & Platform Worker Registration Journey (zero credentials or sensitive PII)'
+  },
+  'chs_bocw_benefit_reconciliation_v1': {
+    owner: 'Civic/BocwBenefitReconciliation',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent; supports clearing and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated local BOCW worker registration dates, 4-stage checklist progress, and masked grievance evidence log (zero sensitive uploads, Aadhaar, PAN, bank/IFSC, or credentials)'
+  },
+  'chs_fra_claim_workspace_v1': {
+    owner: 'Civic/ForestRightsWorkspace',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Consent-gated local device storage; supports clearing and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated local FRA claim evidence checklist progress, private Gram Sabha minutes/resolution drafts, and manual objection/hearing/submission records (never publishes claimant names, maps, or community evidence by default; zero credentials or sensitive PII)'
+  },
+  'chs_disability_tax_prep_v1': {
+    owner: 'Services/DisabilityTaxDeductionAssistant',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent; supports JSON export, deletion, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated browser-local disability tax deduction filing checklist and private non-PII prep notes (zero PAN, Aadhaar, UDID numbers, IFSC/bank details, or credentials)'
+  },
+  'chs_international_access_v1': {
+    owner: 'Civic/InternationalServicesAccessLayer',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Consent-gated local storage with bounded retention (7/30/90 days), auto-expiry, revocable share grants, and immediate full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated international service checklist ticks, non-sensitive prep notes, and revocable share grant metadata (zero passwords, OTPs, Aadhaar, PAN, passport/visa numbers, phone, emails, or document scans)'
+  },
+  'chs_overseas_rule_verification_v1': {
+    owner: 'Civic/OverseasRuleVerificationEngine',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Consent-gated local storage with bounded retention (7/30/90 days), auto-expiry on read, revocable share grants, and immediate full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated overseas service checklist progress, non-PII preparation notes, and revocable share grant metadata (zero passwords, OTPs, Aadhaar, PAN, passport/visa numbers, phone, emails, or document scans)'
   }
 };
 

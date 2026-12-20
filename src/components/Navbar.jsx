@@ -346,6 +346,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/disability-tax-deduction') {
+        return (
+          normalizedPath === '/disability-tax-deduction' ||
+          normalizedPath === '/services/disability-tax-deduction'
+        );
+      }
+
       if (normalizedTarget === '/learn/facility-maintenance-priority') {
         return (
           normalizedPath === '/learn/facility-maintenance-priority' ||
@@ -1428,11 +1435,18 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: HeartPulse,
               })}
 
-              {renderNavLink({
+  {renderNavLink({
                 to: '/public-health-insurance-guide',
                 activeTarget: '/public-health-insurance-guide',
                 label: t('nav.publicHealthEntitlementGuide', 'Disability Public Health Coverage'),
                 icon: HeartPulse,
+              })}
+
+              {renderNavLink({
+                to: '/disability-tax-deduction',
+                activeTarget: '/disability-tax-deduction',
+                label: t('nav.disabilityTaxDeduction', 'Disability Tax Deductions'),
+                icon: ReceiptText,
               })}
 
               {renderNavLink({
