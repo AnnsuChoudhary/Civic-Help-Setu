@@ -248,6 +248,8 @@ export const ROUTE_PATTERNS = [
   '/legal-aid-guide',
   '/legal-services-authority',
   '/free-legal-aid',
+  '/disability-grievance-navigator',
+  '/services/disability-grievance-navigator',
   '/public-health-insurance-guide',
   '/services/public-health-insurance-guide',
   '/migrant-welfare-portability',
