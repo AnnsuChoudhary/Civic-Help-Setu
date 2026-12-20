@@ -27,6 +27,7 @@
     "heatwaveRelief": "UP Heatwave & Cooling Map",
     "streetlights": "Streetlight Outages",
     "energySimulator": "Community Energy Simulator",
+    "schoolAuditQuest": "School Audit Quest",
     "municipalContractMonitor": "Municipal Contract Monitor",
     "disabilityGrievanceNavigator": "Disability Grievance & Commissioner Navigator",
     "pwdDisasterSupport": "PwD Disaster & Device Support",
@@ -120,6 +121,35 @@
     "stage3Title_plain": "Stage 3: Placing Shared Solar Without Harming Farmland",
     "stage4Title": "Stage 4: Affordability, Energy Access & Citizen Redressal",
     "stage4Title_plain": "Stage 4: Fair Bills & Helping Every Home Stay Powered"
+  },
+  "schoolAudit": {
+    "eyebrow": "Public School Evidence & Grievance Literacy",
+    "badge": "Fictional Schools • Child-Safe • Untimed",
+    "pageTitle": "School Infrastructure Audit Quest",
+    "pageSubtitle": "Inspect a fictional school across toilets, drinking water, accessibility, campus safety, and learning resources to build a structured observation report and pick the right complaint channel.",
+    "syntheticBadge": "SYNTHETIC SCENARIO DATA",
+    "childSafetyNotice": "Synthetic Training Scenario Only: All schools, UDISE codes, and defects are fictional. Never enter real Aadhaar numbers, bank details, passwords, OTPs, or student names/photos.",
+    "childSafetyNotice_plain": "Practice Game Only: Every school and problem here is fictional. Never type real Aadhaar numbers, bank details, passwords, OTPs, or children’s names or photos.",
+    "stage1": {
+      "title": "Zone 1: Sanitation & Toilet Inspection",
+      "title_plain": "Step 1: Check School Toilets"
+    },
+    "stage2": {
+      "title": "Zone 2: Safe Drinking Water Audit",
+      "title_plain": "Step 2: Check Drinking Water"
+    },
+    "stage3": {
+      "title": "Zone 3: Universal Accessibility & Barrier Audit",
+      "title_plain": "Step 3: Check Ramps & Easy Access"
+    },
+    "stage4": {
+      "title": "Zone 4: Campus & Structural Safety Audit",
+      "title_plain": "Step 4: Check Building & Campus Safety"
+    },
+    "stage5": {
+      "title": "Zone 5: Learning Resources & Complaint Channel Mastery",
+      "title_plain": "Step 5: Check Learning Materials & Pick Right Complaint Channel"
+    }
   },
   "contractMonitor": {
     "eyebrow": "Public Works Oversight & Audit Literacy",
