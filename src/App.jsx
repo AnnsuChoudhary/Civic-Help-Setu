@@ -137,6 +137,7 @@ const SchoolTransferEquivalenceGuide = lazy(() => import('./pages/SchoolTransfer
 const ExamAccommodationPlannerPage = lazy(() => import('./pages/ExamAccommodationPlannerPage'));
 const WomenDisabilitySupportDirectory = lazy(() => import('./pages/WomenDisabilitySupportDirectory'));
 const NiramayaHealthInsuranceGuide = lazy(() => import('./pages/NiramayaHealthInsuranceGuide'));
+const PublicHealthEntitlementGuidePage = lazy(() => import('./pages/PublicHealthEntitlementGuidePage'));
 const DisabilityTaxDeductionPage = lazy(() => import('./pages/DisabilityTaxDeductionPage'));
 const WaterTankerTracker = lazy(() => import('./pages/WaterTankerTracker'));
 const RoadworkNoticeboard = lazy(() => import('./pages/RoadworkNoticeboard'));
@@ -586,6 +587,8 @@ function AppRoot() {
                             <Route path="/services/women-disability-support" element={<WomenDisabilitySupportDirectory />} />
                             <Route path="/niramaya-guide" element={<NiramayaHealthInsuranceGuide />} />
                             <Route path="/services/niramaya-guide" element={<NiramayaHealthInsuranceGuide />} />
+                            <Route path="/public-health-insurance-guide" element={<PublicHealthEntitlementGuidePage />} />
+                            <Route path="/services/public-health-insurance-guide" element={<PublicHealthEntitlementGuidePage />} />
                             <Route path="/disability-tax-deduction" element={<DisabilityTaxDeductionPage />} />
                             <Route path="/services/disability-tax-deduction" element={<DisabilityTaxDeductionPage />} />
                             <Route path="/libraries" element={<LibraryDirectory />} />

@@ -474,6 +474,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated private legal aid case milestones and role-checklist progress (zero credentials or sensitive PII)'
   },
+  'chs_public_health_entitlement_notes_v1': {
+    owner: 'Civic/PublicHealthEntitlementGuide',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Consent-gated local browser storage; supports JSON export, immediate deletion, and consent withdrawal purge',
+    consentRequired: true,
+    description: 'Consent-gated private public health insurance and treatment preparation notes and checklist progress (zero Aadhaar, UDID, ABHA, phone, email, or bank details)'
+  },
   'chs_migrant_welfare_portability_v1': {
     owner: 'Civic/MigrantWelfarePortability',
     storageType: 'localStorage',
