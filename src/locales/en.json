@@ -27,6 +27,10 @@
     "heatwaveRelief": "UP Heatwave & Cooling Map",
     "streetlights": "Streetlight Outages",
     "energySimulator": "Community Energy Simulator",
+    "streetVendorSimulator": "Street Vendor Livelihood Simulator",
+    "forestCommonsGame": "Forest Commons Game",
+    "transitRescueGame": "Transit Network Rescue",
+    "civicLanguageDecoder": "Civic Language Decoder",
     "municipalContractMonitor": "Municipal Contract Monitor",
     "disabilityGrievanceNavigator": "Disability Grievance & Commissioner Navigator",
     "pwdDisasterSupport": "PwD Disaster & Device Support",
@@ -122,6 +126,21 @@
     "stage4Title": "Stage 4: Affordability, Energy Access & Citizen Redressal",
     "stage4Title_plain": "Stage 4: Fair Bills & Helping Every Home Stay Powered"
   },
+  "vendorSim": {
+    "eyebrow": "Street Vending Permits & Public Space",
+    "badge": "Synthetic • State/ULB Configurable • Untimed",
+    "pageTitle": "Street Vendor Livelihood Simulator",
+    "pageSubtitle": "Practise navigating vendor certificates, vending zones, permit renewals, and relocation notices through evidence gathering, stakeholder dialogue, and State/ULB rules—using fictional scenarios.",
+    "syntheticBadge": "SYNTHETIC SCENARIO DATA",
+    "stage1Title": "Stage 1: TVC Survey, Certificate of Vending (CoV) & Scheme Separation",
+    "stage1Title_plain": "Stage 1: Vendor Survey, Vending Certificate & Loan Difference",
+    "stage2Title": "Stage 2: Vending Zones, Natural Markets & Public Space Balance",
+    "stage2Title_plain": "Stage 2: Market Zones & Sharing Walkway Space",
+    "stage3Title": "Stage 3: CoV Renewal, Official Fee Challans & Section 19 Safeguards",
+    "stage3Title_plain": "Stage 3: Renewing Permits & Protecting Fresh Stock",
+    "stage4Title": "Stage 4: Section 18 Relocation Notice, Livelihood Impact & Redressal",
+    "stage4Title_plain": "Stage 4: Checking a Move Notice & Protecting Your Income"
+  },
   "contractMonitor": {
     "eyebrow": "Public Works Oversight & Audit Literacy",
     "badge": "Synthetic • Evidence-Backed • Untimed",
@@ -205,5 +224,57 @@
     "stage3Title_plain": "Step 3: Unclear Job Letters & Overtime Promises",
     "stage4Title": "Stage 4: Grievance Documentation & Safe Escalation",
     "stage4Title_plain": "Step 4: Organizing Proof & Filing Safely"
+  },
+  "forestGame": {
+    "eyebrow": "Forest Commons & Ecological Stewardship",
+    "badge": "Fictional Villages • Rights vs. Duties • Untimed",
+    "pageTitle": "Forest Commons Stewardship Game: Map Rights, Duties and Ecology",
+    "pageSubtitle": "Collaborate across fictional forest villages to distinguish individual and community forest rights from Section 5 conservation duties using dated official references.",
+    "syntheticBadge": "FICTIONAL VILLAGE SCENARIOS",
+    "stage1Title": "Stage 1: Mapping Individual vs. Community Rights",
+    "stage1Title_plain": "Stage 1: Telling Family Plots Apart from Shared Forest Rights",
+    "stage2Title": "Stage 2: Ecological Safeguards & Wildlife Corridors",
+    "stage2Title_plain": "Stage 2: Caring for Streams, Bamboo & Wildlife Paths",
+    "stage3Title": "Stage 3: Gram Sabha Governance, Quorum & Inclusive Equity",
+    "stage3Title_plain": "Stage 3: Fair Village Meetings & Sharing Decisions",
+    "stage4Title": "Stage 4: Dispute Resolution, Reasoned Appeals & Adaptive Monitoring",
+    "stage4Title_plain": "Stage 4: Solving Boundary Disputes & Long-Term Forest Care"
+  },
+  "transitRescue": {
+    "eyebrow": "Equitable Mobility & Last-Mile Access",
+    "badge": "Fictional Routes • Untimed Practice • Accessibility First",
+    "pageTitle": "Public Transit Network Rescue: Design an Equitable Last-Mile Journey",
+    "pageSubtitle": "Connect fictional buses, metro links, fares, and transfer windows while protecting affordability, reliability, and step-free inclusion—and learn official service-complaint routes.",
+    "nonForecastNotice": "Synthetic Puzzle Only: Bus routes, metro links, fares (₹), headways, and transfer windows are fictional educational models. They do not represent live transit schedules or determine concession eligibility.",
+    "nonForecastNotice_plain": "Practice Game Only: These buses, metro times, and fares are pretend examples to help you learn about fair transit planning and complaint steps.",
+    "entryHeading": "Choose a Fictional Corridor & Untimed Mode",
+    "startJourneyBtn": "Start Last-Mile Route Rescue",
+    "resumeJourneyBtn": "Resume Saved Journey",
+    "debriefTitle": "Last-Mile Equity & Complaint Readiness Reflection"
+  },
+  "languageDecoder": {
+    "eyebrow": "Notice Literacy & Plain Language",
+    "badge": "Fictional Notices • Untimed Practice • Reviewed Guide",
+    "pageTitle": "Civic Language Decoder",
+    "pageTitle_plain": "Read Official Notices in Plain Language",
+    "pageSubtitle": "Decode fictional bureaucratic notices to pinpoint deadlines, safe required actions, and appeal routes—then compare your answers against a reviewed plain-language explanation.",
+    "pageSubtitle_plain": "Practice reading pretend government letters to find due dates, safe steps, and where to appeal—then compare with a clear guide.",
+    "fictionalBadge": "FICTIONAL SAMPLE NOTICES",
+    "startDecodingBtn": "Start Decoding Notice",
+    "startDecodingBtn_plain": "Start Reading Notice",
+    "scenario": {
+      "taxTitle": "Notice 1: Provisional Property Tax Revision & Show-Cause Intimation",
+      "taxTitle_plain": "Notice 1: City Tax Increase & How to Reply Notice",
+      "taxSummary": "Decode a fictional municipal tax revision notice filled with legal Latin and statutory cross-references to find the real deadline, safe reply steps, and appeal authority.",
+      "taxSummary_plain": "Practice reading a pretend city tax letter to find the last date to reply, what papers are safe to share, and who hears your appeal.",
+      "discomTitle": "Notice 2: Disputed Electricity Arrears & Disconnection Intimation",
+      "discomTitle_plain": "Notice 2: Power Bill Disputed Dues & Cut-Off Warning",
+      "discomSummary": "Decode a fictional power-utility disconnection intimation to distinguish the 15-day statutory protection window, protest-payment safeguard, and CGRF/Ombudsman appeal chain.",
+      "discomSummary_plain": "Read a pretend electricity cut-off warning to find the 15-day safety window, what to pay under protest, and how to complain to CGRF.",
+      "pdsTitle": "Notice 3: Fictional Ration Card Verification & Temporary Suspension Notice",
+      "pdsTitle_plain": "Notice 3: Ration Card Check Notice (Temporarily Unavailable)",
+      "pdsSummary": "Scenario temporarily paused while state Food & Civil Supplies grievance notification timelines undergo source-date verification.",
+      "pdsSummary_plain": "This practice notice is paused while reviewers confirm the latest official timelines."
+    }
   }
 }
