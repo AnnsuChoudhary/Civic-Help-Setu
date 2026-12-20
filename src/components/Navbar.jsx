@@ -358,6 +358,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/school-infrastructure-audit-quest') {
+        return (
+          normalizedPath === '/school-infrastructure-audit-quest' ||
+          normalizedPath === '/school-audit-quest' ||
+          normalizedPath === '/school-infrastructure-quest'
+        );
+      }
+
       if (normalizedTarget === '/pedestrian-barrier-map') {
         return (
           normalizedPath === '/pedestrian-barrier-map' ||
@@ -1935,6 +1943,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/school-zone-safety',
                 label: t('nav.schoolZoneSafety', 'School Zone Safety'),
                 icon: School
+              })}
+
+              {renderNavLink({
+                to: '/school-infrastructure-audit-quest',
+                label: t('nav.schoolAuditQuest', 'School Audit Quest'),
+                icon: ClipboardList
               })}
 
               {renderNavLink({

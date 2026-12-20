@@ -337,6 +337,7 @@ const LibraryResourceDirectoryWorkspace = lazy(() => import('./pages/LibraryReso
 const AnganwadiCalendarWorkspace = lazy(() => import('./pages/AnganwadiCalendarWorkspace'));
 const DocumentExpiryCalendarPage = lazy(() => import('./pages/DocumentExpiryCalendarPage'));
 const SchoolDefectRegisterWorkspace = lazy(() => import('./pages/SchoolDefectRegisterWorkspace'));
+const SchoolAuditQuestPage = lazy(() => import('./pages/SchoolAuditQuestPage'));
 const ComplaintTriageWorkspace = lazy(() => import('./pages/ComplaintTriageWorkspace'));
 const DocumentVerificationWorkspace = lazy(() => import('./pages/DocumentVerificationWorkspace'));
 const DocumentIssuerWorkspace = lazy(() => import('./pages/DocumentIssuerWorkspace'));
@@ -1027,6 +1028,9 @@ function AppRoot() {
                             <Route path="/anganwadi-services" element={<AnganwadiCalendarWorkspace />} />
                             <Route path="/school-defect-register" element={<SchoolDefectRegisterWorkspace />} />
                             <Route path="/school-infrastructure-register" element={<SchoolDefectRegisterWorkspace />} />
+                            <Route path="/school-infrastructure-audit-quest" element={<SchoolAuditQuestPage />} />
+                            <Route path="/school-audit-quest" element={<SchoolAuditQuestPage />} />
+                            <Route path="/school-infrastructure-quest" element={<SchoolAuditQuestPage />} />
                             <Route path="/document-verification" element={<DocumentVerificationWorkspace />} />
                             <Route path="/verify-document" element={<DocumentVerificationWorkspace />} />
                             <Route path="/document-verification/issuers" element={<DocumentIssuerWorkspace />} />
