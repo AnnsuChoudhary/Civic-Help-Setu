@@ -311,6 +311,7 @@ const FreshnessPredictionWorkspacePage = lazy(() => import('./pages/FreshnessPre
 const RbiOmbudsmanWorkspace = lazy(() => import('./pages/RbiOmbudsmanWorkspace'));
 const RecommendationExperimentationWorkspacePage = lazy(() => import('./pages/RecommendationExperimentationWorkspace'));
 const CommunityEnergySimulatorPage = lazy(() => import('./pages/CommunityEnergySimulatorPage'));
+const OutbreakInfoSimulatorPage = lazy(() => import('./pages/OutbreakInfoSimulatorPage'));
 const ForestCommonsGamePage = lazy(() => import('./pages/ForestCommonsGamePage'));
 const PublicTransitRescuePage = lazy(() => import('./pages/PublicTransitRescuePage'));
 const MunicipalContractMonitorPage = lazy(() => import('./pages/MunicipalContractMonitorPage'));
@@ -803,6 +804,9 @@ function AppRoot() {
                             <Route path="/community-energy-simulator" element={<CommunityEnergySimulatorPage />} />
                             <Route path="/energy-transition-simulator" element={<CommunityEnergySimulatorPage />} />
                             <Route path="/local-power-mix" element={<CommunityEnergySimulatorPage />} />
+                            <Route path="/outbreak-info-simulator" element={<OutbreakInfoSimulatorPage />} />
+                            <Route path="/public-health-outbreak-simulator" element={<OutbreakInfoSimulatorPage />} />
+                            <Route path="/signal-vs-rumour" element={<OutbreakInfoSimulatorPage />} />
                             <Route path="/transit-rescue-game" element={<PublicTransitRescuePage />} />
                             <Route path="/public-transit-rescue" element={<PublicTransitRescuePage />} />
                             <Route path="/last-mile-journey-puzzle" element={<PublicTransitRescuePage />} />
