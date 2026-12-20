@@ -310,6 +310,7 @@ const FreshnessPredictionWorkspacePage = lazy(() => import('./pages/FreshnessPre
 const RbiOmbudsmanWorkspace = lazy(() => import('./pages/RbiOmbudsmanWorkspace'));
 const RecommendationExperimentationWorkspacePage = lazy(() => import('./pages/RecommendationExperimentationWorkspace'));
 const CommunityEnergySimulatorPage = lazy(() => import('./pages/CommunityEnergySimulatorPage'));
+const PublicHearingRoleplayStudioPage = lazy(() => import('./pages/PublicHearingRoleplayStudioPage'));
 const MunicipalContractMonitorPage = lazy(() => import('./pages/MunicipalContractMonitorPage'));
 const SiteDiaryInvestigatorPage = lazy(() => import('./pages/SiteDiaryInvestigatorPage'));
 const SafeMigrationGamePage = lazy(() => import('./pages/SafeMigrationGamePage'));
@@ -740,6 +741,9 @@ function AppRoot() {
                             <Route path="/jan-sunwai" element={<UpJanSunwaiWorkspace />} />
                             <Route path="/jan-sunwai-workspace" element={<UpJanSunwaiWorkspace />} />
                             <Route path="/public-hearings" element={<UpJanSunwaiWorkspace />} />
+                            <Route path="/public-hearing-roleplay-studio" element={<PublicHearingRoleplayStudioPage />} />
+                            <Route path="/public-hearing-studio" element={<PublicHearingRoleplayStudioPage />} />
+                            <Route path="/community-decision-roleplay" element={<PublicHearingRoleplayStudioPage />} />
                             <Route path="/public-hearing-objection-hub" element={<PublicHearingObjectionHubPage />} />
                             <Route path="/objection-readiness-hub" element={<PublicHearingObjectionHubPage />} />
                             <Route path="/environmental-consultation-builder" element={<EnvironmentalConsultationBuilderPage />} />
