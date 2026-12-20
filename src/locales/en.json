@@ -27,6 +27,7 @@
     "heatwaveRelief": "UP Heatwave & Cooling Map",
     "streetlights": "Streetlight Outages",
     "energySimulator": "Community Energy Simulator",
+    "accessibilityRouteBuilder": "Accessibility Route Builder",
     "municipalContractMonitor": "Municipal Contract Monitor",
     "disabilityGrievanceNavigator": "Disability Grievance & Commissioner Navigator",
     "pwdDisasterSupport": "PwD Disaster & Device Support",
@@ -187,5 +188,20 @@
     "printSummaryBtn": "Print Case Summary",
     "exportMarkdownBtn": "Download Markdown Summary",
     "exportJsonBtn": "Download JSON Summary"
+  },
+  "routeBuilder": {
+    "eyebrow": "Universal Design & Civic Journey Literacy",
+    "badge": "Fictional Map • Untimed Practice • Multi-Need",
+    "pageTitle": "Accessibility Route Builder Challenge",
+    "pageSubtitle": "Repair broken fictional public journeys—missing ramps, unsafe crossings, and inaccessible signage—and test routes across diverse access needs.",
+    "syntheticBadge": "SYNTHETIC SCENARIO DATA",
+    "stage1Title": "Stage 1: Missing Ramps & Entry Approaches",
+    "stage1Title_plain": "Stage 1: Fix Missing Ramps & Doorways",
+    "stage2Title": "Stage 2: Unsafe Crossings & Tactile Continuity",
+    "stage2Title_plain": "Stage 2: Make Road Crossings & Tactile Paths Safe",
+    "stage3Title": "Stage 3: Inaccessible Signage & Wayfinding",
+    "stage3Title_plain": "Stage 3: Fix Confusing Signs & Queue Alerts",
+    "stage4Title": "Stage 4: Multi-Need Journey Testing & Audit Follow-Up",
+    "stage4Title_plain": "Stage 4: Test the Route for Everyone & Finish Audit"
   }
 }
