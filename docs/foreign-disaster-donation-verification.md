@@ -21,3 +21,15 @@ Save the appeal page, date checked, organisation details, receipt and relevant t
 Pause payment, contact the organisation through independently verified details and report suspected fraud to the payment provider or competent authority. Preserve transaction references if payment was made.
 
 **Note:** Registration alone does not prove a specific appeal is genuine or effective.
+
+
+## Interactive implementation
+
+- Route: `/international-journey/foreign-disaster-donation-verification`
+- React workspace: `src/pages/InternationalJourneyWorkspace.jsx`
+- Guide configuration: `src/data/international-journey-guides/foreign-disaster-donation-verification.js`
+- Includes a searchable preparation checklist, progress indicator, official starting-point links, session-only notes and a copyable summary.
+- Progress and notes stay in component state and are not uploaded or persisted. Do not enter sensitive identity, health or financial data.
+- Verify current jurisdiction-specific requirements with the issuing authority; links are starting points, not endorsements.
+
+Run: `npx vitest run src/pages/InternationalJourneyWorkspace.test.jsx`.
