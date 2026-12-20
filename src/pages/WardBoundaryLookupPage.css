@@ -1,0 +1,15 @@
+.ward-lookup { max-width: 960px; margin: 0 auto; padding: 2rem 1rem 4rem; color: var(--text-main, #172033); }
+.ward-lookup__hero { margin-bottom: 1.25rem; }
+.ward-lookup__eyebrow { color: #275dca; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+.ward-lookup__notice { border-left: 4px solid #b45309; background: #fffbeb; padding: 1rem; margin-bottom: 1.25rem; }
+.ward-lookup__form { display: grid; gap: .75rem; border: 1px solid #cbd5e1; border-radius: 12px; padding: 1.25rem; }
+.ward-lookup input, .ward-lookup textarea { width: 100%; min-height: 44px; box-sizing: border-box; border: 1px solid #94a3b8; border-radius: 8px; padding: .65rem; }
+.ward-lookup textarea { min-height: 110px; resize: vertical; }
+.ward-lookup__localities { display: flex; flex-wrap: wrap; gap: .5rem; }
+.ward-lookup__localities button, .ward-lookup button { min-height: 44px; border-radius: 8px; padding: .55rem .85rem; cursor: pointer; }
+.ward-lookup__coordinates { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+.ward-lookup__submit { background: #1d4ed8; color: white; border: 0; }
+.ward-lookup__result, .ward-lookup__correction, .ward-lookup__sources { margin-top: 1.25rem; border: 1px solid #cbd5e1; border-radius: 12px; padding: 1.25rem; }
+.ward-lookup__candidate { background: #eff6ff; border-left: 4px solid #2563eb; padding: .75rem; }
+@media (max-width: 680px) { .ward-lookup__coordinates { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .ward-lookup * { scroll-behavior: auto; } }

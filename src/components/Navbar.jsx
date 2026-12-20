@@ -27,7 +27,6 @@ import {
   KeyRound,
   Store,
   Trees,
-  FileBadge,
   GitCompare,
   Calendar,
   HelpCircle,
@@ -56,15 +55,10 @@ import {
   Captions,
   Compass,
   Landmark,
-  Car,
-  UtensilsCrossed,
   Radio,
-  Wrench,
-  Vote,
   Languages,
   MonitorCheck,
   EyeOff,
-  Package,
 } from 'lucide-react';
 
 import { useAuth } from '../context/AuthContext';
@@ -142,6 +136,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/public-health-insurance-guide') {
+        return (
+          normalizedPath === '/public-health-insurance-guide' ||
+          normalizedPath === '/services/public-health-insurance-guide'
+        );
+      }
+
       if (normalizedTarget === '/product-recalls') {
         return (
           normalizedPath === '/product-recalls' ||
@@ -172,6 +173,30 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/community-energy-simulator') {
+        return (
+          normalizedPath === '/community-energy-simulator' ||
+          normalizedPath === '/energy-transition-simulator' ||
+          normalizedPath === '/local-power-mix'
+        );
+      }
+
+      if (normalizedTarget === '/water-commons-simulator') {
+        return (
+          normalizedPath === '/water-commons-simulator' ||
+          normalizedPath === '/water-commons' ||
+          normalizedPath === '/watershed-simulation'
+        );
+      }
+
+      if (normalizedTarget === '/cyber-safety-escape-room') {
+        return (
+          normalizedPath === '/cyber-safety-escape-room' ||
+          normalizedPath === '/defend-service-account' ||
+          normalizedPath === '/cyber-escape-room'
+        );
+      }
+
       if (normalizedTarget === '/public-data-viz-challenge') {
         return (
           normalizedPath === '/public-data-viz-challenge' ||
@@ -185,6 +210,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
           normalizedPath === '/accessibility-caption-quest' ||
           normalizedPath === '/notice-accessibility-quest' ||
           normalizedPath === '/caption-quest'
+        );
+      }
+
+      if (normalizedTarget === '/accessibility-route-builder') {
+        return (
+          normalizedPath === '/accessibility-route-builder' ||
+          normalizedPath === '/accessibility-route-challenge' ||
+          normalizedPath === '/repair-public-journey'
         );
       }
 
@@ -252,6 +285,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/public-hearing-roleplay-studio') {
+        return (
+          normalizedPath === '/public-hearing-roleplay-studio' ||
+          normalizedPath === '/public-hearing-studio' ||
+          normalizedPath === '/community-decision-roleplay'
+        );
+      }
+
       if (normalizedTarget === '/water-quality') {
         return (
           normalizedPath === '/water-quality' ||
@@ -273,6 +314,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
           normalizedPath === '/open-contracting' ||
           normalizedPath === '/procurement-analytics' ||
           normalizedPath.startsWith('/open-contracting/')
+        );
+      }
+
+      if (normalizedTarget === '/municipal-contract-monitor') {
+        return (
+          normalizedPath === '/municipal-contract-monitor' ||
+          normalizedPath === '/contract-monitor' ||
+          normalizedPath === '/contract-anomaly-simulator'
         );
       }
 
@@ -336,6 +385,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         return (
           normalizedPath === '/disability-benefit-simulator' ||
           normalizedPath === '/disability-journey-simulator'
+        );
+      }
+
+      if (normalizedTarget === '/disability-tax-deduction') {
+        return (
+          normalizedPath === '/disability-tax-deduction' ||
+          normalizedPath === '/services/disability-tax-deduction'
         );
       }
 
@@ -458,24 +514,35 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
-      if (normalizedTarget === '/login') {
+      if (normalizedTarget === '/outbreak-info-simulator') {
         return (
-          normalizedPath === '/login' ||
-          normalizedPath.startsWith('/login/')
+          normalizedPath === '/outbreak-info-simulator' ||
+          normalizedPath === '/public-health-outbreak-simulator' ||
+          normalizedPath === '/signal-vs-rumour'
         );
       }
 
-      if (normalizedTarget === '/learn/translation-quality-tournament') {
+      if (normalizedTarget === '/forest-commons-game') {
         return (
-          normalizedPath === '/learn/translation-quality-tournament' ||
-          normalizedPath.startsWith('/learn/translation-quality-tournament/')
+          normalizedPath === '/forest-commons-game' ||
+          normalizedPath === '/forest-commons-stewardship' ||
+          normalizedPath === '/forest-rights-map-game'
         );
       }
 
-      if (normalizedTarget === '/learn/public-asset-mystery') {
+      if (normalizedTarget === '/transit-rescue-game') {
         return (
-          normalizedPath === '/learn/public-asset-mystery' ||
-          normalizedPath.startsWith('/learn/public-asset-mystery/')
+          normalizedPath === '/transit-rescue-game' ||
+          normalizedPath === '/public-transit-rescue' ||
+          normalizedPath === '/last-mile-journey-puzzle'
+        );
+      }
+
+      if (normalizedTarget === '/civic-language-decoder') {
+        return (
+          normalizedPath === '/civic-language-decoder' ||
+          normalizedPath === '/language-decoder' ||
+          normalizedPath === '/notice-decoder'
         );
       }
 
@@ -1336,6 +1403,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/water-commons-simulator',
+                label: t('nav.waterCommonsSimulator', 'Local Water Commons Simulation'),
+                icon: Droplets
+              })}
+
+              {renderNavLink({
                 to: '/pds-shops',
                 label: 'Fair Price Shops (PDS)',
                 icon: Store
@@ -1422,6 +1495,27 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/public-health-insurance-guide',
+                activeTarget: '/public-health-insurance-guide',
+                label: t('nav.publicHealthEntitlementGuide', 'Disability Public Health Coverage'),
+                icon: HeartPulse,
+              })}
+
+              {renderNavLink({
+                to: '/disability-tax-deduction',
+                activeTarget: '/disability-tax-deduction',
+                label: t('nav.disabilityTaxDeduction', 'Disability Tax Deductions'),
+                icon: ReceiptText,
+              })}
+
+              {renderNavLink({
+                to: '/pwd-disaster-support',
+                activeTarget: '/pwd-disaster-support',
+                label: t('nav.pwdDisasterSupport', 'PwD Disaster & Device Support'),
+                icon: ShieldAlert,
+              })}
+
+              {renderNavLink({
                 to: '/tenders',
                 label: t('nav.tenders', 'Tender Readiness'),
                 icon: FileText
@@ -1487,6 +1581,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 activeTarget: '/learn/civic-rights-escape-room',
                 label: t('nav.civicRightsEscapeRoom', 'Civic Rights Escape Room'),
                 icon: KeyRound
+              })}
+
+              {renderNavLink({
+                to: '/cyber-safety-escape-room',
+                label: t('nav.cyberSafetyEscapeRoom', 'Cyber-Safety Escape Room'),
+                icon: ShieldAlert
               })}
 
               {renderNavLink({
@@ -1657,16 +1757,52 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/outbreak-info-simulator',
+                label: t('nav.outbreakSimulator', 'Outbreak Info Simulator'),
+                icon: Radio
+              })}
+
+              {renderNavLink({
                 to: '/electricity-consumer-workspace',
                 label: 'Electricity & Consumer Rights',
                 icon: Zap
               })}
+              {renderNavLink({
+                to: '/community-energy-simulator',
+                label: t('nav.energySimulator', 'Community Energy Simulator'),
+                icon: Sun
+              })}
+              {renderNavLink({
+                to: '/forest-commons-game',
+                label: t('nav.forestCommonsGame', 'Forest Commons Game'),
+                icon: Trees
+              })}
+              {renderNavLink({
+                to: '/transit-rescue-game',
+                label: t('nav.transitRescueGame', 'Transit Network Rescue'),
+                icon: Route
+              })}
+              {renderNavLink({
+                to: '/civic-language-decoder',
+                label: t('nav.civicLanguageDecoder', 'Civic Language Decoder'),
+                icon: Languages
+              })}
               {renderNavLink({ to: '/accessibility-audit-workspace', label: 'Universal Accessibility Audit', icon: Scale })}
               {renderNavLink({ to: '/accessibility-tracker', label: 'Accessibility Complaint Tracker', icon: Scale })}
+              {renderNavLink({
+                to: '/disability-grievance-navigator',
+                label: t('nav.disabilityGrievanceNavigator', 'Disability Grievance & Commissioner Navigator'),
+                icon: Scale
+              })}
               {renderNavLink({
                 to: '/accessibility-caption-quest',
                 label: t('nav.captionQuest', 'Accessibility Caption Quest'),
                 icon: Captions
+              })}
+              {renderNavLink({
+                to: '/accessibility-route-builder',
+                label: t('nav.accessibilityRouteBuilder', 'Accessibility Route Builder'),
+                icon: Route
               })}
               {renderNavLink({
                 to: '/disability-benefit-simulator',
@@ -1770,11 +1906,244 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/public-hearing-roleplay-studio',
+                label: t('nav.publicHearingRoleplayStudio', 'Public Hearing Roleplay Studio'),
+                icon: Scale
+              })}
+
+              {renderNavLink({
                 to: '/federated-data',
                 activeTarget: '/federated-data',
                 label: t('nav.federatedData', 'Federated Civic Data'),
                 icon: Database
               })}
+
+              {renderNavLink({
+                to: '/open-contracting',
+                label: t('nav.openContracting', 'Procurement Red Flags'),
+                icon: ShieldAlert
+              })}
+
+              {renderNavLink({
+                to: '/municipal-contract-monitor',
+                label: t('nav.municipalContractMonitor', 'Municipal Contract Monitor'),
+                icon: FileText
+              })}
+
+              {renderNavLink({
+                to: '/road-safety',
+                label: t('nav.roadSafety', 'Road Safety Blackspots'),
+                icon: AlertTriangle
+              })}
+
+              {renderNavLink({
+                to: '/flood-board',
+                label: t('nav.floodBoard', 'UP Flood & Drain Response'),
+                icon: Droplets
+              })}
+
+              {renderNavLink({
+                to: '/school-zone-safety',
+                label: t('nav.schoolZoneSafety', 'School Zone Safety'),
+                icon: School
+              })}
+
+              {renderNavLink({
+                to: '/pedestrian-barrier-map',
+                label: t('nav.pedestrianBarriers', 'Pedestrian Barrier Map'),
+                icon: Navigation
+              })}
+
+              {renderNavLink({
+                to: '/tree-health',
+                activeTarget: '/tree-health',
+                label: t('nav.treeHealth', 'Tree Health Inventory'),
+                icon: Trees
+              })}
+
+              {renderNavLink({
+                to: '/streetlights',
+                activeTarget: '/streetlights',
+                label: t('nav.streetlights', 'Streetlight Outages'),
+                icon: Lightbulb
+              })}
+
+              {renderNavLink({
+                to: '/relief-operations',
+                activeTarget: '/relief-operations',
+                label: t('nav.reliefOperations', 'Disaster Relief Operations'),
+                icon: HeartHandshake
+              })}
+
+              {renderNavLink({
+                to: '/ghg-inventory',
+                activeTarget: '/ghg-inventory',
+                label: t('nav.ghgInventory', 'GHG Inventory'),
+                icon: Leaf
+              })}
+
+              {renderNavLink({
+                to: '/assistant',
+                label: t('nav.assistant', 'AI Assistant'),
+                icon: Bot
+              })}
+
+              {renderNavLink({
+                to: '/translation-workspace',
+                label: t('nav.translationWorkspace', 'Translation Workspace'),
+                icon: KeyRound
+              })}
+            </div>
+
+            {/* PERSONAL ACCOUNT */}
+            {user && (
+              <div
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '0.25rem',
+                  paddingTop: '0.85rem',
+                  borderTop: '1px solid var(--border-main)'
+                }}
+              >
+                <p
+                  style={{
+                    fontSize: '0.75rem',
+                    fontWeight: '700',
+                    color: 'var(--text-tertiary)',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.06em',
+                    margin: '0 0 0.4rem',
+                    padding: '0 0.85rem'
+                  }}
+                >
+                  My Account
+                </p>
+
+                {renderNavLink({
+                  to: '/vault',
+                  label: t('nav.vault', 'Document Vault'),
+                  icon: Shield
+                })}
+
+                {renderNavLink({
+                  to: '/saved',
+                  label: t('nav.saved', 'Saved Guides'),
+                  icon: Bookmark
+                })}
+
+                {renderNavLink({
+                  to: '/change-feed',
+                  label: t('nav.changeFeed', 'Change Feed'),
+                  icon: ShieldAlert
+                })}
+
+                {renderNavLink({
+                  to: '/citizen-drafts',
+                  label: 'Drafts & Offline Sync',
+                  icon: FileText
+                })}
+
+                {renderNavLink({
+                  to: '/tenants',
+                  label: 'Authority Workspaces',
+                  icon: Building2
+                })}
+
+                {renderNavLink({
+                  to: '/profile',
+                  label: t('nav.profile', 'My Profile'),
+                  icon: UserCircle
+                })}
+
+                {user && can('users.read', user) && (
+                  renderNavLink({
+                    to: '/admin',
+                    label: t('nav.admin', 'Admin Portal'),
+                    icon: Settings,
+                    admin: true,
+                    className: 'nav-drawer-link--admin'
+                  })
+                )}
+              </div>
+            )}
+
+            {/* AUTHENTICATION */}
+            {!user ? (
+              <Link
+                to="/login"
+                onClick={() => setIsOpen(false)}
+                className="btn btn-primary nav-drawer-link"
+                aria-current={
+                  isNavActive('/login') ? 'page' : undefined
+                }
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '0.5rem',
+                  padding: '0.8rem 1rem',
+                  fontSize: '0.95rem',
+                  fontWeight: '700',
+                  borderRadius: '0.65rem',
+                  textDecoration: 'none',
+                  width: '100%',
+                  background: 'var(--text-primary)',
+                  color: 'var(--bg-main)'
+                }}
+              >
+                <User size={18} />
+                {t('nav.signIn', 'Sign In')}
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={handleLogout}
+                disabled={isLoggingOut}
+                style={{
+                  fontSize: '0.95rem',
+                  fontWeight: '700',
+                  color: 'var(--error)',
+                  background: 'rgba(239, 68, 68, 0.08)',
+                  border: '1px solid rgba(239, 68, 68, 0.2)',
+                  borderRadius: '0.65rem',
+                  padding: '0.8rem 1rem',
+                  cursor: isLoggingOut ? 'wait' : 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '0.5rem',
+                  width: '100%',
+                  opacity: isLoggingOut ? 0.6 : 1
+                }}
+              >
+                <LogOut size={18} />
+                {isLoggingOut
+                  ? 'Signing Out...'
+                  : t('nav.signOut', 'Sign Out')}
+              </button>
+            )}
+
+            {/* FOOTER */}
+            <div
+              style={{
+                textAlign: 'center',
+                paddingTop: '0.5rem',
+                borderTop: '1px solid var(--border-main)'
+              }}
+            >
+              <p
+                style={{
+                  fontSize: '0.72rem',
+                  color: 'var(--text-tertiary)',
+                  margin: 0
+                }}
+              >
+                {t(
+                  'nav.footer',
+                  'Civic Help Setu • Your Digital Civic Companion'
+                )}
+              </p>
             </div>
           </div>
         </>

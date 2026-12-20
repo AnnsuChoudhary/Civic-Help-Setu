@@ -14,7 +14,8 @@
     "upJanSunwai": "ইউপি জনশুনানি ও প্রস্তুতি",
     "formExplainer": "ফর্ম ফিল্ড নির্দেশিকা",
     "transgenderCertificate": "রূপান্তরকামী পরিচয়পত্র ও কল্যাণ প্রকল্প",
-    "womenDisabilitySupport": "নারী ও প্রতিবন্ধী সহায়তা"
+    "womenDisabilitySupport": "নারী ও প্রতিবন্ধী সহায়তা",
+    "disabilityGrievanceNavigator": "প্রতিবন্ধী অভিযোগ ও কমিশনার নির্দেশিকা"
   },
   "hero": {
     "badge": "নাগরিক সেবা প্ল্যাটফর্ম",
@@ -85,5 +86,19 @@
     "title": "পাবলিক বাস পরিষেবা চুক্তি ও মিসড-ট্রিপ প্রমাণ পোর্টাল",
     "plainTitle": "বাসের সময়সূচি দেখুন ও মিসড বাস নথিভুক্ত করুন",
     "glossaryBtn": "প্রাসঙ্গিক শব্দকোষ"
+  },
+  "disabilityGrievanceNavigator": {
+    "title": "প্রতিবন্ধী অভিযোগ নিষ্পত্তি কর্মকর্তা ও কমিশনার নেভিগেটর",
+    "searchLabel": "কীওয়ার্ড অনুসন্ধান",
+    "stateLabel": "রাজ্য / কেন্দ্রশাসিত অঞ্চল"
+  },
+  "migrantWelfarePortability": {
+    "eyebrow": "আন্তঃরাজ্য পরিযায়ী কল্যাণ ও কেস হ্যান্ডওভার",
+    "title": "পরিযায়ী শ্রমিক কল্যাণ সুবিধা পোর্টেবিলিটি ও কেস হ্যান্ডওভার",
+    "originStateLabel": "উৎস রাজ্য (নিজ রাজ্য)",
+    "destinationStateLabel": "গন্তব্য রাজ্য",
+    "languageLabel": "ভাষা",
+    "offlineBadge": "অফলাইন মোড (যাচাইকৃত তথ্য)",
+    "printSummaryBtn": "কেস সারসংক্ষেপ প্রিন্ট করুন"
   }
 }
