@@ -2,7 +2,6 @@ import { createElement as h, useState } from 'react';
 
 const journey = {
   "id": "driving-permit",
-  "issue": 4043,
   "title": "International driving permit and foreign driving rules",
   "category": "Travel",
   "summary": "Check licence recognition, permit needs, age limits, vehicle categories and insurance.",
