@@ -1,6 +1,7 @@
 import PropertyPlanner from '../components/propertyPlanner/PropertyPlanner';
 import ApostillePlanner from '../components/apostille/ApostillePlanner';
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
+import VisitComparator from '../components/visitComparator/VisitComparator';
 import {
   ALLOWED_RETENTION_DAYS,
   CONSENT_STATUS,
@@ -950,6 +951,7 @@ export default function InternationalServicesAccessPage({
           </div>
         </section>
       )}
+      <VisitComparator />
 
       {activeTab === 'glossary' && (
         <section id="isa-panel-glossary" role="tabpanel" aria-labelledby="isa-tab-glossary">
