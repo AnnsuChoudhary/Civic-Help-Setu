@@ -99,7 +99,7 @@ const journey = {
         '', 'NEXT STEPS', ...(journey.workflow.actions || []).map((item, index) => (index + 1) + '. ' + item),
         '', 'EXISTING CHECKLIST', ...(journey.tasks || []).map((item) => '- [ ] ' + item),
         '', 'Keep this record private and verify deadlines and reporting rules with the competent authority.'
-      ].join('\\n'));
+      ].join('\n'));
       setError('');
     };
     const copy = async () => { try { await navigator.clipboard.writeText(generated); setError('Plan copied.'); } catch { setError('Clipboard unavailable; select the plan and copy it manually.'); } };
