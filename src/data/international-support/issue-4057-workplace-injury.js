@@ -2,7 +2,6 @@ import { createElement as h, useState } from 'react';
 
 const journey = {
   "id": "workplace-injury",
-  "issue": 4057,
   "title": "International workplace injury and compensation preparation",
   "category": "Work and rights",
   "summary": "Document workplace injuries and locate occupational safety and compensation channels.",
