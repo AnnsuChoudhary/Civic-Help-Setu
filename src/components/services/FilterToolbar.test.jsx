@@ -17,6 +17,11 @@ describe('FilterToolbar grouping and header (#566)', () => {
     onDepartmentChange: vi.fn(),
     selectedState: 'All',
     selectedDistrict: 'All',
+    beneficiaryOptions: ['Students', 'Senior citizens'],
+    selectedBeneficiary: 'All',
+    onBeneficiaryChange: vi.fn(),
+    selectedScope: 'All',
+    onScopeChange: vi.fn(),
     districtOptions: [],
     onStateChange: vi.fn(),
     onDistrictChange: vi.fn(),
@@ -45,6 +50,10 @@ describe('FilterToolbar grouping and header (#566)', () => {
     expect(html).toContain('Authority &amp; Department');
     expect(html).toContain('State / District Scope');
     expect(html).toContain('Fee Structure &amp; Speed');
+    expect(html).toContain('Beneficiary group');
+    expect(html).toContain('Government scope');
+    expect(html).toContain('Students');
+    expect(html).toContain('Central');
   });
 
   it('renders active filter badge and reset all button when active filters exist', () => {
