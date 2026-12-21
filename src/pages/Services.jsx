@@ -28,6 +28,7 @@ import DirectoryKeyboardHelp from '../components/services/DirectoryKeyboardHelp'
 import SelectedServicesCsvExportControl from '../components/services/SelectedServicesCsvExportControl';
 import CategoryBreadcrumbs from '../components/services/CategoryBreadcrumbs';
 import DirectoryShareLink from '../components/services/DirectoryShareLink';
+import RecentServicesPanel from '../components/services/RecentServicesPanel';
 import { PERSONAL_DETAILS_NOTICE } from '../services/directoryShareLinkService';
 
 const Services = () => {
@@ -637,6 +638,7 @@ const Services = () => {
             <SelectedServicesCsvExportControl services={filteredServices} />
           </div>
         </StandardPageHeader>
+        <RecentServicesPanel />
 
         {/* Category Pills Navigation with accessible label */}
         <nav
