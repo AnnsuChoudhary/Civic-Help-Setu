@@ -123,6 +123,85 @@ describe('buildComparisonMatrix', () => {
     });
   });
 
+
+  it('prefers explicit purpose fields over generic descriptions', () => {
+    const matrix = comparisonService.buildComparisonMatrix([{
+      id: 'purpose-priority',
+      name: 'Purpose priority',
+      purpose: 'Direct purpose from catalogue',
+      shortDescription: 'Short description fallback',
+      description: 'Long description fallback',
+    }]);
+    expect(matrix.find((row) => row.key === 'purpose').values[0])
+      .toEqual(['Direct purpose from catalogue']);
+  });
+
+  it('accepts structured beneficiary arrays and ignores non-text entries', () => {
+    const matrix = comparisonService.buildComparisonMatrix([{
+      id: 'beneficiary-array',
+      name: 'Beneficiary array',
+      beneficiaries: ['Women entrepreneurs', '', null, 42, 'Rural households'],
+    }]);
+    expect(matrix.find((row) => row.key === 'beneficiaries').values[0])
+      .toEqual(['Women entrepreneurs', 'Rural households']);
+  });
+
+  it('does not treat a blank purpose as a known value', () => {
+    const matrix = comparisonService.buildComparisonMatrix([{
+      id: 'blank-purpose',
+      name: 'Blank purpose',
+      purpose: '   ',
+      objective: '',
+      shortDescription: '',
+      description: '',
+    }]);
+    const purpose = matrix.find((row) => row.key === 'purpose');
+    expect(purpose.values[0]).toEqual([]);
+    expect(purpose.cells[0].isUnavailable).toBe(true);
+  });
+
+  it('compares a mix of known and unknown benefit fields transparently', () => {
+    const matrix = comparisonService.buildComparisonMatrix([
+      { id: 'benefit-known', name: 'Known', benefits: ['Training support'] },
+      { id: 'benefit-unknown', name: 'Unknown' },
+    ]);
+    const benefits = matrix.find((row) => row.key === 'benefits');
+    expect(benefits.hasPartialUnavailable).toBe(true);
+    expect(benefits.cells[0].value).toEqual(['Training support']);
+    expect(benefits.cells[1].value).toEqual([]);
+  });
+
+  it('includes source provenance for newly added dimensions', () => {
+    const matrix = comparisonService.buildComparisonMatrix([{
+      id: 'scheme-source',
+      name: 'Scheme with source',
+      purpose: 'Support apprentices',
+      officialSources: [{
+        name: 'Ministry portal',
+        url: 'https://example.gov.in',
+        verified: true,
+        lastVerified: '2026-10-12',
+      }],
+    }]);
+    const purpose = matrix.find((row) => row.key === 'purpose');
+    expect(purpose.cells[0].source.name).toBe('Ministry portal');
+    expect(purpose.cells[0].source.url).toBe('https://example.gov.in');
+    expect(purpose.cells[0].lastVerified).toBe('2026-10-12');
+  });
+
+  it('keeps existing channel, eligibility and document dimensions available', () => {
+    const matrix = comparisonService.buildComparisonMatrix([{
+      id: 'existing-dimensions',
+      name: 'Existing dimensions',
+      type: 'Online',
+      eligibility: ['Resident of the state'],
+      documents: ['Identity proof'],
+    }]);
+    expect(matrix.find((row) => row.key === 'type').values[0]).toEqual(['Online']);
+    expect(matrix.find((row) => row.key === 'eligibility').values[0]).toEqual(['Resident of the state']);
+    expect(matrix.find((row) => row.key === 'documents').values[0]).toEqual(['Identity proof']);
+  });
+
   it('does not invent defaults for blank or malformed values', () => {
     const odd = { id: 'y', name: 'Odd', fees: '   ', eligibility: 'not-an-array', documents: ['', 'ID proof'] };
     const matrix = comparisonService.buildComparisonMatrix([odd]);
