@@ -2,7 +2,6 @@ import { createElement as h, useState } from 'react';
 
 const journey = {
   "id": "academic-records",
-  "issue": 4065,
   "title": "Missing academic records and transcript recovery",
   "category": "Education",
   "summary": "Recover foreign school or university records when an institution closes, merges or cannot be reached.",
