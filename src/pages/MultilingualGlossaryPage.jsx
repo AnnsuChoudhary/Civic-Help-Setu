@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useInRouterContext } from 'react-router-dom';
+import { Link, useInRouterContext, useSearchParams } from 'react-router-dom';
 import { GLOSSARY_CATEGORIES, GLOSSARY_CATEGORY_LABELS, GLOSSARY_QUERY_MAX_LENGTH } from '../data/civicGlossary.js';
 import { GLOSSARY_LANGUAGES, lookUpTerms } from '../services/glossaryExampleService.js';
 import { safeHttpUrl } from '../utils/safeContent.js';
@@ -41,12 +41,14 @@ function ServiceGuidanceLink({ service }) {
 }
 
 export default function MultilingualGlossaryPage() {
-  const [query, setQuery] = useState('');
+  const [searchParams] = useSearchParams();
+  const initialQuery = (searchParams.get('q') || '').slice(0, GLOSSARY_QUERY_MAX_LENGTH);
+  const [query, setQuery] = useState(initialQuery);
   const [language, setLanguage] = useState('en');
   const [selectedCategory, setSelectedCategory] = useState(GLOSSARY_CATEGORIES.ALL);
   const [verificationFilter, setVerificationFilter] = useState('all');
   const [result, setResult] = useState(() =>
-    search('', 'en', { category: GLOSSARY_CATEGORIES.ALL, verificationFilter: 'all' })
+    search(initialQuery, 'en', { category: GLOSSARY_CATEGORIES.ALL, verificationFilter: 'all' })
   );
   const [status, setStatus] = useState('ready');
   const [error, setError] = useState('');
