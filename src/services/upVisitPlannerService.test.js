@@ -602,3 +602,29 @@ describe('UP Visit Planner Service (#1010)', () => {
     });
   });
 });
+
+describe('visit pack appointment certainty', () => {
+  it('does not invent a token, appointment date, or time slot when no booking exists', () => {
+    const pack = compileUpVisitPack({
+      service: { id: 'unknown-service', name: 'Sample service' },
+      office: null,
+      appointment: null,
+    });
+    expect(pack.appointment).toMatchObject({
+      tokenNumber: 'No token recorded',
+      appointmentDate: 'No appointment booked',
+      timeSlot: 'Confirm available timings with the office',
+      isBooked: false,
+    });
+    expect(pack.appointment.status).toContain('no appointment booked');
+  });
+
+  it('does not invent office hours or a helpline when office metadata is missing', () => {
+    const pack = compileUpVisitPack({
+      service: { id: 'unknown-service', name: 'Sample service' },
+      office: null,
+    });
+    expect(pack.office.operatingHours).toContain('Not available');
+    expect(pack.office.helpline).toContain('No verified helpline');
+  });
+});
