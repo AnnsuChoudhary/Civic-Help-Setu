@@ -1,7 +1,40 @@
 import { describe, expect, it } from 'vitest';
 import { evaluateSearchRelevance, formatEvaluationReport } from './searchRelevanceEvaluation.js';
-describe('search relevance evaluation',()=>{
- it('calculates precision and reciprocal rank for deterministic search results',()=>{const report=evaluateSearchRelevance([], [{query:'pension',relevantIds:['pension']}],{k:3,search:()=>[{id:'other'},{id:'pension'}]});expect(report.meanPrecisionAtK).toBe(0.5);expect(report.meanReciprocalRank).toBe(0.5);});
- it('returns a useful zero report for empty cases',()=>{const report=evaluateSearchRelevance([],[],{search:()=>[]});expect(report.totalCases).toBe(0);expect(report.meanReciprocalRank).toBe(0);});
- it('formats a contributor-readable report',()=>{const report=evaluateSearchRelevance([],[{query:'x',relevantIds:['x']}],{search:()=>[{id:'x'}]});expect(formatEvaluationReport(report)).toContain('HIT');expect(formatEvaluationReport(report)).toContain('MRR');});
+
+describe('search relevance evaluation', () => {
+  it('uses the production ranking API with its filter-object signature', () => {
+    const services = [
+      { id: 'birth-certificate', name: 'Birth Certificate', shortDescription: 'Register a birth', category: 'Certificates', department: 'Registrar' },
+      { id: 'trade-licence', name: 'Trade Licence', shortDescription: 'Business permission', category: 'Business', department: 'Municipal' },
+    ];
+    const report = evaluateSearchRelevance(services, [{ query: 'birth certificate', relevantIds: ['birth-certificate'] }]);
+    expect(report.rows[0].returned[0]).toBe('birth-certificate');
+    expect(report.meanReciprocalRank).toBe(1);
+  });
+
+  it('calculates precision, recall, reciprocal rank and nDCG at the requested cutoff', () => {
+    const report = evaluateSearchRelevance([], [{ query: 'pension', relevantIds: ['pension', 'benefit'] }], {
+      k: 3,
+      search: () => [{ id: 'other' }, { id: 'pension' }, { id: 'benefit' }],
+    });
+    expect(report.meanPrecisionAtK).toBeCloseTo(2 / 3);
+    expect(report.meanRecallAtK).toBe(1);
+    expect(report.meanReciprocalRank).toBe(0.5);
+    expect(report.meanNdcgAtK).toBeGreaterThan(0.8);
+  });
+
+  it('skips malformed evaluation cases instead of crashing', () => {
+    const report = evaluateSearchRelevance([], [{ query: '', relevantIds: [] }, null]);
+    expect(report.evaluatedCases).toBe(0);
+    expect(report.skippedCases).toHaveLength(2);
+    expect(report.meanReciprocalRank).toBe(0);
+  });
+
+  it('reports empty results and formats contributor-readable metrics', () => {
+    const report = evaluateSearchRelevance([], [{ query: 'unknown', relevantIds: ['missing'] }], { search: () => [] });
+    expect(report.rows[0].hit).toBe(false);
+    expect(report.meanPrecisionAtK).toBe(0);
+    expect(formatEvaluationReport(report)).toContain('MISS');
+    expect(formatEvaluationReport(report)).toContain('nDCG');
+  });
 });
