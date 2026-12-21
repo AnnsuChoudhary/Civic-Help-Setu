@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { BookMarked, Info, ChevronDown } from 'lucide-react';
 import { getEligibilityTermsForService, glossaryEditorialStatus } from '../../data/eligibilityGlossary';
 
@@ -23,7 +24,16 @@ export default function EligibilityGlossaryLinks({ service }) {
           </p>
           {terms.length ? terms.map((entry) => (
             <article key={entry.term} style={{ borderTop: '1px solid var(--border-main)', paddingTop: '0.6rem' }}>
-              <h4 style={{ margin: '0 0 0.25rem', fontSize: '0.9rem' }}>{entry.term}</h4>
+              <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.35rem' }}>
+                <h4 style={{ margin: 0, fontSize: '0.9rem' }}>{entry.term}</h4>
+                <Link
+                  to={`/glossary?q=${encodeURIComponent(entry.term)}`}
+                  aria-label={`Look up ${entry.term} in the Civic Dictionary`}
+                  style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--accent-main)', textUnderlineOffset: '3px' }}
+                >
+                  Civic Dictionary
+                </Link>
+              </div>
               <p style={{ margin: '0 0 0.35rem', fontSize: '0.84rem' }}>{entry.definition}</p>
               <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-secondary)' }}>{entry.sourceNote}</p>
               {entry.status === 'verify' && <p role="note" style={{ margin: '0.35rem 0 0', display: 'flex', gap: '0.35rem', fontSize: '0.78rem', color: 'var(--text-secondary)' }}><Info size={14} aria-hidden="true" />{glossaryEditorialStatus(entry)}</p>}
