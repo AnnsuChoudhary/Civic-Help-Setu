@@ -26,4 +26,20 @@ describe('shouldShowBackToTop', () => {
     expect(shouldShowBackToTop('/services/pan-card/feedback', 500)).toBe(false);
     expect(shouldShowBackToTop('', 500)).toBe(false);
   });
+
+  it('accepts a numeric scroll position supplied by the browser', () => {
+    expect(shouldShowBackToTop('/services/example', '450')).toBe(true);
+    expect(shouldShowBackToTop('/services/example', 'not-a-number')).toBe(false);
+  });
+
+  it('does not show for negative or non-scroll positions', () => {
+    expect(shouldShowBackToTop('/services/example', -1)).toBe(false);
+    expect(shouldShowBackToTop('/services/example', null)).toBe(false);
+  });
+
+  it('matches only a single service identifier segment', () => {
+    expect(shouldShowBackToTop('/services/example/feedback', 900)).toBe(false);
+    expect(shouldShowBackToTop('/services/example/extra', 900)).toBe(false);
+  });
+
 });
