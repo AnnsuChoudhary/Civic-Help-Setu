@@ -18,7 +18,7 @@ const safeUrl = (value) => {
   }
 };
 
-const buildPlan = (topic, checked, destination, notes) => {
+const buildPlan = (topic, checked, destination, notes, answers = {}) => {
   const tasks = topic.tasks || [];
   const lines = [
     'CIVIC HELP SETU — INTERNATIONAL SUPPORT PLAN',
@@ -29,6 +29,15 @@ const buildPlan = (topic, checked, destination, notes) => {
     '',
     'PREPARATION CHECKLIST',
     ...tasks.map((task) => `${checked.includes(task) ? '[x]' : '[ ]'} ${task}`),
+    '',
+    'GUIDED INTAKE RESPONSES',
+    ...((topic.workflow?.fields || []).map((field) => `- ${field.label}: ${answers[field.id] || 'Not provided'}`)),
+    '',
+    'DOCUMENTS TO PREPARE',
+    ...((topic.workflow?.documents || []).map((item) => `- ${item}`)),
+    '',
+    'NEXT STEPS',
+    ...((topic.workflow?.actions || []).map((item) => `- ${item}`)),
     '',
     'OFFICIAL STARTING POINTS',
     ...(topic.resources || []).map((resource) => `- ${resource.name}: ${resource.url}`),
@@ -48,6 +57,7 @@ export default function InternationalSupportHub() {
   const [selectedId, setSelectedId] = useState(TOPICS[0]?.id || '');
   const [completed, setCompleted] = useState({});
   const [notes, setNotes] = useState('');
+  const [workflowAnswers, setWorkflowAnswers] = useState({});
   const [favorites, setFavorites] = useState([]);
   const [showFavorites, setShowFavorites] = useState(false);
   const [sortOrder, setSortOrder] = useState('issue');
@@ -81,6 +91,9 @@ export default function InternationalSupportHub() {
     ? Math.round((checked.length / selectedTasks.length) * 100)
     : 0;
   const resources = selected?.resources || [];
+  const workflow = selected?.workflow || { title: 'Preparation intake', description: 'Use this form to organise your situation.', fields: [], documents: [], actions: [] };
+  const updateWorkflowAnswer = (fieldId, value) => setWorkflowAnswers((current) => ({ ...current, [selected.id]: { ...(current[selected.id] || {}), [fieldId]: value } }));
+  const answers = selected ? workflowAnswers[selected.id] || {} : {};
 
   const announce = (message) => {
     setAnnouncement(message);
@@ -123,7 +136,7 @@ export default function InternationalSupportHub() {
 
   const copyPlan = async () => {
     if (!selected) return;
-    const plan = buildPlan(selected, checked, destination, notes);
+    const plan = buildPlan(selected, checked, destination, notes, answers);
     try {
       await navigator.clipboard.writeText(plan);
       announce('Preparation plan copied.');
@@ -341,6 +354,46 @@ export default function InternationalSupportHub() {
               </li>
             ))}
           </ul>
+
+          <section className="ish-guided-workflow" aria-labelledby="ish-workflow-title">
+            <div className="ish-checklist-heading">
+              <div>
+                <h3 id="ish-workflow-title">{workflow.title || 'Guided preparation intake'}</h3>
+                <span>Topic-specific information organiser</span>
+              </div>
+            </div>
+            <p className="ish-workflow-description">{workflow.description}</p>
+            <div className="ish-workflow-fields">
+              {(workflow.fields || []).map((field) => (
+                <div className="ish-workflow-field" key={field.id}>
+                  <label htmlFor={`ish-field-${field.id}`}>{field.label}{field.required ? ' *' : ''}</label>
+                  {field.type === 'select' ? (
+                    <select id={`ish-field-${field.id}`} value={answers[field.id] || ''} onChange={(event) => updateWorkflowAnswer(field.id, event.target.value)}>
+                      <option value="">Choose an option</option>
+                      {(field.options || []).map((option) => <option key={option} value={option}>{option}</option>)}
+                    </select>
+                  ) : field.type === 'textarea' ? (
+                    <textarea id={`ish-field-${field.id}`} rows="3" value={answers[field.id] || ''} onChange={(event) => updateWorkflowAnswer(field.id, event.target.value)} placeholder="Enter non-sensitive details only" />
+                  ) : (
+                    <input id={`ish-field-${field.id}`} type={['date','text'].includes(field.type) ? field.type : 'text'} value={answers[field.id] || ''} onChange={(event) => updateWorkflowAnswer(field.id, event.target.value)} placeholder={field.type === 'date' ? undefined : 'Enter non-sensitive details only'} />
+                  )}
+                </div>
+              ))}
+            </div>
+            {(workflow.documents || []).length > 0 && (
+              <div className="ish-workflow-documents">
+                <h4>Topic-specific documents to prepare</h4>
+                <ul>{workflow.documents.map((item) => <li key={item}>{item}</li>)}</ul>
+              </div>
+            )}
+            {(workflow.actions || []).length > 0 && (
+              <div className="ish-workflow-documents">
+                <h4>Recommended next steps</h4>
+                <ol>{workflow.actions.map((item) => <li key={item}>{item}</li>)}</ol>
+              </div>
+            )}
+            <p className="ish-workflow-privacy">Responses stay in this page session and are included when you copy or download your plan. Do not enter sensitive identifiers or confidential case details.</p>
+          </section>
 
           <div className="ish-source-section">
             <div className="ish-checklist-heading">
