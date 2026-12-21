@@ -1,6 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import {
   formatVerificationDate,
+  evaluateServiceSourceReview,
+  validateServiceSourceReviewTransition,
+  SERVICE_SOURCE_REVIEW_STATES,
   getVerificationFreshness,
   inspectOfficialSource,
   getServiceSourceMetadata,
@@ -133,4 +136,67 @@ describe('sourceVerificationService - Official Sources & Verification Suite', ()
       expect(meta.formattedLastVerified).toBeNull();
     });
   });
+})
+  describe('Service source review workflow', () => {
+    it('keeps records pending when no source is linked', () => {
+      const result = evaluateServiceSourceReview({ id: 'empty', name: 'Service' });
+      expect(result.status).toBe(SERVICE_SOURCE_REVIEW_STATES.PENDING);
+      expect(result.requiresHumanReview).toBe(true);
+      expect(result.sourceCount).toBe(0);
+    });
+
+    it('marks unsafe source URLs as broken rather than verified', () => {
+      const result = evaluateServiceSourceReview({
+        name: 'Sample',
+        shortDescription: 'Description',
+        eligibility: [],
+        lastVerified: '2026-10-01',
+        officialSources: [{ name: 'Bad source', url: 'javascript:alert(1)', verified: true }],
+      });
+      expect(result.status).toBe(SERVICE_SOURCE_REVIEW_STATES.BROKEN);
+      expect(result.brokenSourceCount).toBe(1);
+    });
+
+    it('requires a last-checked date and key fields before verification', () => {
+      const result = evaluateServiceSourceReview({
+        name: 'Sample',
+        officialSources: [{ name: 'Official portal', url: 'https://example.gov.in', verified: true }],
+      });
+      expect(result.status).toBe(SERVICE_SOURCE_REVIEW_STATES.NEEDS_UPDATE);
+      expect(result.hasKeyFields).toBe(false);
+    });
+
+    it('recognizes a valid source that has explicit verification metadata', () => {
+      const result = evaluateServiceSourceReview({
+        name: 'Sample',
+        shortDescription: 'A recorded service description',
+        eligibility: ['Resident'],
+        lastVerified: '2026-10-01',
+        officialSources: [{ name: 'Department', url: 'https://example.gov.in', verified: true }],
+      });
+      expect(result.status).toBe(SERVICE_SOURCE_REVIEW_STATES.VERIFIED);
+      expect(result.validSourceCount).toBe(1);
+      expect(result.sources[0].isGovDomain).toBe(true);
+    });
+
+    it('requires reviewer identity, checked date, safe URL and field confirmation to verify', () => {
+      const base = {
+        reviewer: 'maintainer',
+        checkedAt: '2026-12-01',
+        sourceUrl: 'https://example.gov.in',
+        keyFieldsMatch: true,
+      };
+      expect(validateServiceSourceReviewTransition('pending-review', 'verified', base).allowed).toBe(true);
+      expect(validateServiceSourceReviewTransition('pending-review', 'verified', { ...base, reviewer: '' }).allowed).toBe(false);
+      expect(validateServiceSourceReviewTransition('pending-review', 'verified', { ...base, sourceUrl: 'javascript:alert(1)' }).allowed).toBe(false);
+      expect(validateServiceSourceReviewTransition('pending-review', 'verified', { ...base, keyFieldsMatch: false }).allowed).toBe(false);
+    });
+
+    it('rejects unknown and duplicate state transitions', () => {
+      expect(validateServiceSourceReviewTransition('unknown', 'verified').allowed).toBe(false);
+      expect(validateServiceSourceReviewTransition('verified', 'verified').allowed).toBe(false);
+      expect(validateServiceSourceReviewTransition('pending-review', 'needs-update').allowed).toBe(true);
+    });
+  });
+
 });

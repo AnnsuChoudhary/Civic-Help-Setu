@@ -1,0 +1,114 @@
+.state-service-landing {
+  margin: 1rem 0 1.5rem;
+  padding: 1.1rem;
+  border: 1px solid var(--border-light);
+  border-radius: 0.9rem;
+  background: var(--glass-bg);
+}
+.state-service-landing__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--accent-main);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.state-service-landing h2 {
+  margin: 0.35rem 0;
+  color: var(--text-primary);
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+}
+.state-service-landing header p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+.state-service-landing__metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0.9rem 0;
+}
+.state-service-landing__metrics div {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 6.5rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border-light);
+  border-radius: 0.55rem;
+  background: var(--bg-main);
+}
+.state-service-landing__metrics strong {
+  color: var(--text-primary);
+  font-size: 1.05rem;
+}
+.state-service-landing__metrics span {
+  color: var(--text-secondary);
+  font-size: 0.68rem;
+}
+.state-service-landing__list {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.state-service-landing__list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border-light);
+  border-radius: 0.55rem;
+  background: var(--bg-main);
+}
+.state-service-landing__list li div {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.state-service-landing__list strong {
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+.state-service-landing__list span {
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+}
+.state-service-landing__list a,
+.state-service-landing__all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex: 0 0 auto;
+  color: var(--accent-main);
+  font-size: 0.75rem;
+  text-decoration: underline;
+}
+.state-service-landing__empty,
+.state-service-landing__note {
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+.state-service-landing__note {
+  margin: 0.8rem 0 0.5rem;
+}
+.state-service-landing a:focus-visible {
+  outline: 2px solid var(--accent-main);
+  outline-offset: 2px;
+}
+@media (max-width: 520px) {
+  .state-service-landing {
+    padding: 0.8rem;
+  }
+  .state-service-landing__list li {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
