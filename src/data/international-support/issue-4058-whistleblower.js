@@ -26,5 +26,58 @@ const journey = {
       "note": "Confirm current scope and procedure on the source website."
     }
   ]
+  workflow: {
+    "title": "Whistleblower reporting safety planner",
+    "description": "Use this guided intake to structure a request or appeal and track the official response. Avoid entering confidential or identifying case information.",
+    "fields": [
+      {
+        "id": "concern",
+        "label": "Report category",
+        "type": "select",
+        "options": [
+          "Fraud",
+          "Safety breach",
+          "Corruption",
+          "Retaliation",
+          "Other"
+        ],
+        "required": false
+      },
+      {
+        "id": "organisation",
+        "label": "Organisation / sector",
+        "type": "text",
+        "required": false
+      },
+      {
+        "id": "risk",
+        "label": "Immediate retaliation or safety risk?",
+        "type": "select",
+        "options": [
+          "Yes",
+          "No",
+          "Unsure"
+        ],
+        "required": false
+      },
+      {
+        "id": "channel",
+        "label": "Potential protected reporting channel",
+        "type": "text",
+        "required": false
+      }
+    ],
+    "documents": [
+      "Applicable protected disclosure rules and exclusions",
+      "Secure reporting channel and confidentiality limits",
+      "Factual chronology and supporting evidence stored securely",
+      "Independent legal / worker-support advice where appropriate"
+    ],
+    "actions": [
+      "Check the official procedure, eligibility, time limits and accepted submission channel.",
+      "Keep dated copies of notices and submitted requests in a secure place.",
+      "For court deadlines, urgent legal risks or protected disclosures, obtain qualified jurisdiction-specific support."
+    ]
+  }
 };
 export default journey;
