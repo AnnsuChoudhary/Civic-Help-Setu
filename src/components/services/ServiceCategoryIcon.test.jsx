@@ -25,3 +25,25 @@ describe('service category icon mapping', () => {
     expect(resolveServiceCategoryIcon(null)).toBe(FolderOpen);
   });
 });
+
+
+describe('category icon resilience', () => {
+  it.each([
+    ['Identity documents', FileText],
+    ['Health services', HeartPulse],
+    ['Social welfare', HeartPulse],
+    ['Employment and pension', Wallet],
+    ['Vehicle registration', Car],
+    ['Land records', Landmark],
+    ['Agriculture and environment', Leaf],
+    ['Local business permits', Building2],
+  ])('recognizes common category wording: %s', (category, expected) => {
+    expect(resolveServiceCategoryIcon(category)).toBe(expected);
+  });
+
+  it('keeps icon markup compact for category pills', () => {
+    const html = renderToStaticMarkup(<ServiceCategoryIcon category="Transport" size={14} />);
+    expect(html).toContain('width="14"');
+    expect(html).toContain('height="14"');
+  });
+});
