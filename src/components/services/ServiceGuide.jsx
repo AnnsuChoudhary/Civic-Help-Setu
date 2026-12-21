@@ -11,6 +11,7 @@ import TermExplainer from '../TermExplainer';
 import RequirementNote from '../RequirementNote';
 import { getDocumentRequirements } from '../../services/requirementTypes';
 import ContentTypeBadge from './ContentTypeBadge';
+import SchemeEligibilityExplanationPanel from './SchemeEligibilityExplanationPanel';
 
 const hasItems = (list) => Array.isArray(list) && list.length > 0;
 
@@ -67,17 +68,11 @@ const ServiceGuide = ({ service, focusMode = false, onToggleFocusMode, onMakeChe
         </div>
       )}
 
-      {hasItems(eligibility) && (
+      {hasItems(eligibility) ? (
         <div id="guide-eligibility" className="service-guide__block" tabIndex="-1">
-          <h3>Who can apply</h3>
-          <ContentTypeBadge type="official" />
-          <ul>
-            {eligibility.map((item, i) => (
-              <li key={i}>{item}</li>
-            ))}
-          </ul>
+          <SchemeEligibilityExplanationPanel service={service} />
         </div>
-      )}
+      ) : null}
 
       {hasItems(documents) && (
         <div id="guide-documents" className="service-guide__block" tabIndex="-1">
