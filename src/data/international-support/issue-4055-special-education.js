@@ -26,5 +26,53 @@ const journey = {
       "note": "Confirm current scope and procedure on the source website."
     }
   ]
+  workflow: {
+    "title": "Education accommodation request planner",
+    "description": "Use this guided intake to prepare questions and organise next steps. Share sensitive records only through the official secure channel.",
+    "fields": [
+      {
+        "id": "support",
+        "label": "Support area",
+        "type": "select",
+        "options": [
+          "Learning accommodation",
+          "Physical access",
+          "Communication",
+          "Assistive technology",
+          "Other"
+        ],
+        "required": false
+      },
+      {
+        "id": "school",
+        "label": "School / education authority",
+        "type": "text",
+        "required": false
+      },
+      {
+        "id": "meetingDate",
+        "label": "Meeting date",
+        "type": "date",
+        "required": false
+      },
+      {
+        "id": "request",
+        "label": "Accommodation requested",
+        "type": "textarea",
+        "required": false
+      }
+    ],
+    "documents": [
+      "Relevant learning / support plan (share securely with school)",
+      "Specific classroom or access barriers",
+      "Requested reasonable adjustments and review date",
+      "School complaint and appeal procedure"
+    ],
+    "actions": [
+      "Confirm the correct official agency, school, employer or insurer for the jurisdiction.",
+      "Record dates, case references and the name of the office contacted.",
+      "If there is immediate danger or a medical emergency, use local emergency services; do not rely on this planner."
+    ]
+  }
 };
 export default journey;
