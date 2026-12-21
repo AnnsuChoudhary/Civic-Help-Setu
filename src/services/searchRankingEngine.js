@@ -1,4 +1,5 @@
 import { matchesJurisdiction } from './jurisdictionService';
+import { scoreServiceAliasMatch } from './serviceSearchAliases.js';
 import {
   resolveIndicCivicQuery,
   calculatePhoneticMatchScore,
@@ -167,6 +168,10 @@ export const calculateServiceRelevance = (service, query) => {
   const tokens = q.split(/\s+/).filter(Boolean);
 
   let score = 0;
+  const aliasScore = scoreServiceAliasMatch(service, q);
+  // Alias matches are a bounded relevance signal; exact service-title matches
+  // still receive the existing phrase-match score below.
+  if (aliasScore > 0) score += Math.round(aliasScore * 18);
   const nameLower = (service.name || '').toLowerCase();
   const descLower = (service.shortDescription || '').toLowerCase();
   const catLower = (service.category || '').toLowerCase();

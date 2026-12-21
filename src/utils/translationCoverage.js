@@ -47,3 +47,20 @@ export const getLanguageAnnouncement = (lang, coverage) =>
     : `Language set to ${lang.label}. ${
         coverage.isComplete ? 'All interface labels are translated.' : 'Some interface labels are translated.'
       } Service guides and official text stay in English.`;
+
+/**
+ * A compact, explicit status for service pages. UI translation coverage and
+ * service-record translation are deliberately reported separately: translated
+ * navigation labels never imply that official service guidance was translated.
+ */
+export const getServiceFallbackStatus = (code, dictionaries = DICTIONARIES) => {
+  const coverage = getUiCoverage(code, dictionaries);
+  const language = dictionaries[code] ? code : SOURCE_LANGUAGE;
+  return {
+    language,
+    interfaceCoverage: coverage,
+    serviceContentLanguage: SOURCE_LANGUAGE,
+    isServiceContentTranslated: code === SOURCE_LANGUAGE,
+    usesEnglishServiceFallback: code !== SOURCE_LANGUAGE,
+  };
+};
