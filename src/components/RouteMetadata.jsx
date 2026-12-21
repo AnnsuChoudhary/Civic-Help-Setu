@@ -1,0 +1,45 @@
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+
+const ROUTE_METADATA = [
+  { test: /^\/$/, title: 'Civic Help Setu | Clear Civic Service Guidance', description: 'Find plain-language civic service guides, practical steps, and links to official sources.' },
+  { test: /^\/services\/?$/, title: 'Service Directory | Civic Help Setu', description: 'Browse civic service guides by category and find the next steps and official destinations.' },
+  { test: /^\/services\/[^/]+/, title: 'Service Guide | Civic Help Setu', description: 'Review a civic service guide, requirements, preparation steps, and recorded official sources.' },
+  { test: /^\/eligibility\/?$/, title: 'Eligibility Checker | Civic Help Setu', description: 'Explore indicative eligibility guidance and verify current rules with the responsible authority.' },
+  { test: /^\/acronyms\/?$/, title: 'Civic Dictionary | Civic Help Setu', description: 'Look up civic abbreviations and plain-language explanations used in public services.' },
+  { test: /^\/privacy\/?$/, title: 'Privacy Information | Civic Help Setu', description: 'Review privacy information, consent choices, and available data-management controls.' },
+  { test: /^\/nearby(?:-offices)?\/?$/, title: 'Nearby Offices | Civic Help Setu', description: 'Find nearby service offices and review available location and contact information.' },
+  { test: /^\/track\/?$/, title: 'Track an Application | Civic Help Setu', description: 'Review your saved application journey and available status information.' },
+  { test: /^\/assistant\/?$/, title: 'Civic Assistant | Civic Help Setu', description: 'Ask civic questions in everyday language and explore relevant service guidance.' },
+  { test: /^\/open-source\/?$/, title: 'Open Source Community | Civic Help Setu', description: 'Learn about the Civic Help Setu project and its open-source community.' },
+  { test: /^\/structured-feedback\/?$/, title: 'Share Feedback | Civic Help Setu', description: 'Share feedback about the Civic Help Setu experience.' },
+];
+
+export const resolveRouteMetadata = (pathname = '/') => {
+  const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, '') : '/';
+  return ROUTE_METADATA.find(({ test }) => test.test(normalized)) || {
+    title: 'Civic Help Setu | Civic Service Guidance',
+    description: 'Explore civic service information, practical guidance, and links to official sources.',
+  };
+};
+
+const RouteMetadata = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const metadata = resolveRouteMetadata(pathname);
+    document.title = metadata.title;
+
+    let description = document.querySelector('meta[name="description"]');
+    if (!description) {
+      description = document.createElement('meta');
+      description.name = 'description';
+      document.head.appendChild(description);
+    }
+    description.content = metadata.description;
+  }, [pathname]);
+
+  return null;
+};
+
+export default RouteMetadata;
