@@ -26,7 +26,7 @@ const journey = {
       "note": "Confirm current scope and procedure on the source website."
     }
   ]
-  workflow: {
+  ,workflow: {
     "title": "Tax registration readiness planner",
     "description": "Use this guided intake to organise the facts and questions to confirm with the relevant authority or regulated provider.",
     "fields": [
