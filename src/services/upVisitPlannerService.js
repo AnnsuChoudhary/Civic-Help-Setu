@@ -401,7 +401,7 @@ export function compileUpVisitPack({
   // Build office section data (fallback pattern from appointmentVisitPackService)
   if (resolvedOffice) {
     const officeHours = resolvedOffice.officeHours;
-    const operatingHours = officeHours?.hours || '09:30 AM - 05:30 PM (Mon-Fri)';
+    const operatingHours = officeHours?.hours || 'Not listed — confirm with the office before travelling';
 
     // Check for uncertainty flags
     const hasCounterUncertainty = !!(resolvedOffice.uncertaintyFlags?.counterDeskDetails);
@@ -437,8 +437,8 @@ export function compileUpVisitPack({
       state: '',
       pincode: '',
       landmark: '[Inquire locally]',
-      operatingHours: 'Typical timings: 09:30 AM - 05:00 PM (Working days)',
-      helpline: '1800-11-0031 (National Government Services Helpline)',
+      operatingHours: 'Not available — confirm directly with the responsible office',
+      helpline: 'No verified helpline is recorded for this office',
       directionsUrl: '',
       isAvailable: false,
       hasCounterUncertainty: false,
@@ -454,11 +454,10 @@ export function compileUpVisitPack({
   let appointmentSectionData = appointment;
   if (!appointmentSectionData) {
     appointmentSectionData = {
-      tokenNumber: '[No Online Token Booked - Walk-in queue token issued at reception]',
-      appointmentDate: '[Walk-in during public reception hours]',
-      timeSlot: 'Morning queue recommended (09:30 AM - 11:30 AM)',
-      applicantName: 'Citizen Walk-in',
-      status: 'Unbooked / Walk-in Mode',
+      tokenNumber: 'No token recorded',
+      appointmentDate: 'No appointment booked',
+      timeSlot: 'Confirm available timings with the office',
+      status: 'Preparation only — no appointment booked',
       isBooked: false,
     };
   }
