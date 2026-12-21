@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { evaluateSearchRelevance, formatEvaluationReport } from './searchRelevanceEvaluation.js';
+import { SEARCH_RELEVANCE_CASES, evaluateSearchRelevance, formatEvaluationReport } from './searchRelevanceEvaluation.js';
 
 describe('search relevance evaluation', () => {
   it('uses the production ranking API with its filter-object signature', () => {
@@ -37,4 +37,19 @@ describe('search relevance evaluation', () => {
     expect(formatEvaluationReport(report)).toContain('MISS');
     expect(formatEvaluationReport(report)).toContain('nDCG');
   });
+  it('builds default cases from real catalogue identifiers', () => {
+    expect(SEARCH_RELEVANCE_CASES.length).toBeGreaterThan(0);
+    expect(SEARCH_RELEVANCE_CASES.every((item) => item.relevantIds.length === 1 && item.query)).toBe(true);
+  });
+
+  it('handles invalid cutoffs and malformed search responses safely', () => {
+    const report = evaluateSearchRelevance([], [{ query: 'sample', relevantIds: ['sample'] }], {
+      k: -5,
+      search: () => null,
+    });
+    expect(report.k).toBe(5);
+    expect(report.rows[0].returned).toEqual([]);
+    expect(report.rows[0].precisionAtK).toBe(0);
+  });
+
 });
