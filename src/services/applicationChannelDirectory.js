@@ -29,7 +29,9 @@ export function searchApplicationChannels(groups, query = '') {
     .map((group) => ({ ...group, count: group.services.length })).filter((group) => group.services.length);
 }
 export function getChannelDirectorySummary(groups = []) {
-  return { totalServices: groups.reduce((sum, group) => sum + group.count, 0),
+  const assigned = groups.flatMap((group) => group.services.map((service) => service.id));
+  return { totalServices: new Set(assigned).size,
+    channelAssignments: assigned.length,
     missingChannel: groups.find((group) => group.id === 'unknown')?.count || 0,
     channelCount: groups.filter((group) => group.id !== 'unknown' && group.count).length };
 }
