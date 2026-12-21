@@ -1,5 +1,4 @@
-import { readFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 import process from 'node:process';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -30,20 +29,25 @@ export function validateServiceRecords(records) {
     if (record.officialSources !== undefined && !Array.isArray(record.officialSources)) issues.push({ file, field: 'officialSources', code: 'not-array', message: 'officialSources must be an array when provided.' });
     for (const [sourceIndex, source] of (Array.isArray(record.officialSources) ? record.officialSources : []).entries()) {
       if (!isRecord(source)) { issues.push({ file, field: `officialSources[${sourceIndex}]`, code: 'not-object', message: 'Source entry must be an object.' }); continue; }
-      if (source.url && !validHttpUrl(source.url)) issues.push({ file, field: `officialSources[${sourceIndex}].url`, code: 'invalid-url', message: 'Use a valid http(s) URL.' });
+      if (typeof source.url !== 'string' || !validHttpUrl(source.url)) issues.push({ file, field: `officialSources[${sourceIndex}].url`, code: 'invalid-url', message: 'Use a valid http(s) URL.' });
       if (source.lastVerified && !validCalendarDate(source.lastVerified)) issues.push({ file, field: `officialSources[${sourceIndex}].lastVerified`, code: 'invalid-date', message: 'Use a real YYYY-MM-DD calendar date.' });
     }
   });
   return issues;
 }
 export async function loadAndValidateServiceData(filePath = path.join(ROOT, 'src/data/services.js')) {
-  const source = await readFile(filePath, 'utf8');
-  const match = source.match(/export\s+const\s+MOCK_SERVICES\s*=\s*(\[[\s\S]*?\]);?\s*$/);
-  if (!match) throw new Error('Could not locate the MOCK_SERVICES array. Keep the data module in its exported array format.');
-  let records;
-  try { records = Function(`"use strict"; return (${match[1]});`)(); } catch (error) { throw new Error(`Unable to parse MOCK_SERVICES: ${error.message}`); }
-  return validateServiceRecords(records);
+  // Import the actual ESM data module instead of extracting JavaScript with eval/Function.
+  // This keeps the validator aligned with the application's real exported catalogue.
+  const absolutePath = path.resolve(filePath);
+  const moduleUrl = pathToFileURL(absolutePath);
+  moduleUrl.searchParams.set('validation-run', String(Date.now()));
+  const dataModule = await import(moduleUrl.href);
+  if (!Array.isArray(dataModule.MOCK_SERVICES)) {
+    throw new Error('The data module must export MOCK_SERVICES as an array.');
+  }
+  return validateServiceRecords(dataModule.MOCK_SERVICES);
 }
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     const issues = await loadAndValidateServiceData();
