@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import './LocationPermissionPanel.responsive.css';
 import {
   ShieldCheck,
   Info,
