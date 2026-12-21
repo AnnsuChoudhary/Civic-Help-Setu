@@ -66,9 +66,29 @@ export default function OfflineEmergencyCardPublicView({
   const staleContacts = filtered.filter((contact) => contact.isStale);
   const allSelected = filtered.length > 0 && filtered.every((contact) => selected.has(contact.publicRef));
   const categories = Object.entries(OFFLINE_CARD_CATEGORY_LABELS);
+  const handlePrint = () => {
+    if (typeof window !== 'undefined' && typeof window.print === 'function') window.print();
+  };
 
   return (
     <section aria-labelledby="offline-card-public-heading">
+      <aside
+        aria-label="Save or print this emergency card"
+        style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', marginBottom: '0.9rem', padding: '0.8rem 1rem', border: '1px solid var(--border-main)', borderRadius: '0.75rem', background: 'var(--bg-surface)' }}
+      >
+        <div style={{ flex: '1 1 240px' }}>
+          <strong style={{ display: 'block', fontSize: '0.88rem' }}>Keep a copy for emergencies</strong>
+          <p style={{ margin: '0.2rem 0 0', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+            Use search and category filters to narrow the contacts shown, then print this page. In your browser&apos;s print window choose a printer or &quot;Save as PDF&quot;. Store a paper or digital copy somewhere you can reach offline.
+          </p>
+          <p style={{ margin: '0.25rem 0 0', fontSize: '0.76rem', color: 'var(--text-secondary)' }}>
+            Add your own trusted personal notes separately; avoid writing Aadhaar numbers, passwords, OTPs or unnecessary medical details on a shared copy.
+          </p>
+        </div>
+        <button type="button" className="btn btn-secondary" onClick={handlePrint} aria-label="Print emergency contacts or save them as a PDF">
+          Print / Save as PDF
+        </button>
+      </aside>
       <div
         style={{
           display: 'flex',
