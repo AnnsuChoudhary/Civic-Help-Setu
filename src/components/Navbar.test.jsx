@@ -241,3 +241,28 @@ describe('Navbar active navigation and current-page cues (#575)', () => {
   });
 });
 
+
+
+describe('active navigation current-page label', () => {
+  it('shows the explicit current label for the active services destination', () => {
+    const html = renderNav('/services');
+    const servicesLink = getLinkByHref(html, '/services');
+    expect(servicesLink).toContain('aria-current="page"');
+    expect(servicesLink).toContain('Current');
+    expect(servicesLink).toContain('nav-drawer-indicator');
+  });
+
+  it('does not show the current label on an inactive destination', () => {
+    const html = renderNav('/services');
+    const acronymsLink = getLinkByHref(html, '/acronyms');
+    expect(acronymsLink).not.toContain('Current');
+    expect(acronymsLink).not.toContain('nav-drawer-indicator');
+  });
+
+  it('keeps the current label on nested service detail routes', () => {
+    const html = renderNav('/services/pan-card');
+    const servicesLink = getLinkByHref(html, '/services');
+    expect(servicesLink).toContain('Current');
+    expect(servicesLink).toContain('aria-current="page"');
+  });
+});
