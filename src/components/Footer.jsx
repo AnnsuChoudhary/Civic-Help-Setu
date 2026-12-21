@@ -379,16 +379,6 @@ const Footer = () => {
               style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.9rem', color: 'var(--text-secondary)' }}
             >
               <li><PrivacyInfoLink /></li>
-              <li>
-                <Link
-                  to="/privacy"
-                  style={linkBaseStyle}
-                  onFocus={(e) => Object.assign(e.currentTarget.style, focusRingStyle)}
-                  onBlur={(e) => { e.currentTarget.style.outline = ''; e.currentTarget.style.outlineOffset = ''; }}
-                >
-                  {t('footer.privacy', 'Privacy Policy')}
-                </Link>
-              </li>
             </ul>
           </div>
         </nav>
