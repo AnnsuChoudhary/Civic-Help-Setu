@@ -26,6 +26,54 @@ const journey = {
       "note": "Confirm current scope and procedure on the source website."
     }
   ]
+  workflow: {
+    "title": "Lost property report organiser",
+    "description": "Use this guided intake to organise the facts and questions to confirm with the relevant provider or authority.",
+    "fields": [
+      {
+        "id": "item",
+        "label": "Lost item category",
+        "type": "select",
+        "options": [
+          "Passport / identity document",
+          "Phone / electronics",
+          "Wallet / payment card",
+          "Luggage",
+          "Other"
+        ],
+        "required": false
+      },
+      {
+        "id": "lostDate",
+        "label": "Date last seen",
+        "type": "date",
+        "required": false
+      },
+      {
+        "id": "place",
+        "label": "Last known location",
+        "type": "text",
+        "required": false
+      },
+      {
+        "id": "reportRef",
+        "label": "Police / lost-property reference",
+        "type": "text",
+        "required": false
+      }
+    ],
+    "documents": [
+      "Item description and distinguishing features",
+      "Serial number recorded privately (do not paste here)",
+      "Transport / venue ticket or booking reference",
+      "Replacement or blocking confirmation"
+    ],
+    "actions": [
+      "Verify destination-specific requirements with the competent official authority or provider.",
+      "Keep copies of forms, correspondence and reference numbers in a secure location.",
+      "Do not enter passport numbers, bank account numbers, passwords or other sensitive identifiers here."
+    ]
+  }
 };
 
 export default journey;
