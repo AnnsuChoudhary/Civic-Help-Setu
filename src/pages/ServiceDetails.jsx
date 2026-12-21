@@ -517,6 +517,9 @@ const ServiceDetails = ({ previewService = null }) => {
 
                   {linkCopied ? 'Copied' : 'Copy link'}
                 </button>
+                <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+                  {linkCopied ? 'Service link copied to clipboard.' : ''}
+                </span>
 
                 <button
                   type="button"
