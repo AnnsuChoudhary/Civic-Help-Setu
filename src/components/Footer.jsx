@@ -3,6 +3,7 @@ import { Shield } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
 import { can } from '../services/accessControl';
+import FooterFeedbackLink from './FooterFeedbackLink';
 
 const focusRingStyle = {
   outline: '2px solid var(--text-primary)',
@@ -356,6 +357,7 @@ const Footer = () => {
                   {t('footer.openSourceLink', 'Open Source')}
                 </Link>
               </li>
+              <li><FooterFeedbackLink /></li>
               <li>
                 <Link
                   to="/open-source#contributors"
