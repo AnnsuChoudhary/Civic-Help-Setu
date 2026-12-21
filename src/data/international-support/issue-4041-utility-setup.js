@@ -26,7 +26,7 @@ const journey = {
       "note": "Confirm current scope and procedure on the source website."
     }
   ]
-  workflow: {
+  ,workflow: {
     "title": "Utility connection planner",
     "description": "Use this guided intake to organise the facts and questions to confirm with the relevant provider or authority.",
     "fields": [
