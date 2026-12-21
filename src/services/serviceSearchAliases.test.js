@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { calculateServiceRelevance } from './searchRankingEngine.js';
 import { canonicalizeServiceSearchTerm, expandServiceSearchTerms, scoreServiceAliasMatch, getAliasGroups } from './serviceSearchAliases.js';
 describe('service search aliases',()=>{
  it('normalizes spelling variants and common Hindi transliterations',()=>{expect(canonicalizeServiceSearchTerm('Driving License')).toBe('driving licence');expect(canonicalizeServiceSearchTerm('janam praman patra')).toBe('birth certificate');});
