@@ -68,6 +68,7 @@ const WardBoundaryLookupPage = lazy(() => import('./pages/WardBoundaryLookupPage
 const ElectricalHazardReportingGuide = lazy(() => import('./pages/ElectricalHazardReportingGuide'));
 const StructuredFeedbackWorkspace = lazy(() => import('./pages/StructuredFeedbackWorkspace'));
 const GrievancePreparationWorksheet = lazy(() => import('./pages/GrievancePreparationWorksheet'));
+const TranslationWorkspace = lazy(() => import('./pages/TranslationWorkspace'));
 const OfflineDirectoryCacheWorkspace = lazy(() => import('./pages/OfflineDirectoryCacheWorkspace'));
 const SubmissionReceiptsWorkspace = lazy(() => import('./pages/SubmissionReceiptsWorkspace'));
 const InternationalDocumentCourierWorkspace = lazy(() => import('./pages/InternationalDocumentCourierWorkspace'));
@@ -100,6 +101,7 @@ const NotFound = lazy(() => import('./pages/NotFound'));
 const VerifyEmail = lazy(() => import('./pages/VerifyEmail'));
 const AadhaarGuidePage = lazy(() => import('./pages/AadhaarGuidePage'));
 const AccommodationRequestGuidePage = lazy(() => import('./pages/AccommodationRequestGuidePage'));
+const InternationalStudentFraudPage = lazy(() => import('./features/international-student-fraud/pages/InternationalStudentFraudPage'));
 const LearnRoutes = lazy(() => import('./learn/LearnRoutes'));
 const PropertyTaxNoDuesGuidePage = lazy(() => import('./pages/PropertyTaxNoDuesGuidePage'));
 const SmallBusinessLicencePage = lazy(() => import('./pages/SmallBusinessLicencePage'));
@@ -918,6 +920,8 @@ function AppRoot() {
                             <Route path="/ward-boundary-lookup" element={<WardBoundaryLookupPage />} />
                             <Route path="/electrical-hazard-guide" element={<ElectricalHazardReportingGuide />} />
                             <Route path="/grievance-preparation" element={<GrievancePreparationWorksheet />} />
+                            <Route path="/translation-workspace" element={<TranslationWorkspace />} />
+                            <Route path="/translations" element={<TranslationWorkspace />} />
                             <Route path="/structured-feedback" element={<StructuredFeedbackWorkspace />} />
                             <Route path="/feedback-categories" element={<StructuredFeedbackWorkspace />} />
                             <Route path="/offline-directory" element={<OfflineDirectoryCacheWorkspace />} />
@@ -1022,6 +1026,12 @@ function AppRoot() {
                               <ProtectedRoute>
                                 <Profile />
                               </ProtectedRoute>
+                            } />
+
+                            <Route path="/international-student-fraud" element={
+                              <Suspense fallback={<InternationalStudentFraudPage />}>
+                                <InternationalStudentFraudPage />
+                              </Suspense>
                             } />
 
                             <Route path="/open-source" element={<OpenSource />} />

@@ -4,6 +4,7 @@ import { AlertOctagon, ArrowLeft, Bookmark, Calculator, Check, Link2, Printer, S
 import { getServiceById } from '../services/serviceCatalog';
 import RetiredServiceNotice from '../components/common/RetiredServiceNotice';
 import ServiceQrHandout from '../components/services/ServiceQrHandout';
+import { recordRecentService } from '../services/recentServicesService';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import UntranslatedBadge from '../components/common/UntranslatedBadge';
@@ -130,6 +131,10 @@ const ServiceDetails = ({ previewService = null }) => {
     : (customChecklistState ?? readServiceChecklist(id));
 
   const isSaved = Boolean(service && getSavedServices().some((s) => s.id === service.id));
+
+  useEffect(() => {
+    if (!isPreview && service?.id) recordRecentService(service.id);
+  }, [isPreview, service?.id]);
 
   useEffect(() => {
     if (!linkCopied) return undefined;

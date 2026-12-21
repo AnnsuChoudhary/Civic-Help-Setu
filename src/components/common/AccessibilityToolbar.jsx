@@ -23,6 +23,8 @@ const AccessibilityToolbar = () => {
     toggleHighContrast,
     isDyslexicFont,
     toggleDyslexicFont,
+    isReducedMotion,
+    toggleReducedMotion,
     isSpeaking,
     speakText,
     stopSpeaking,
@@ -183,6 +185,19 @@ const AccessibilityToolbar = () => {
                   <Eye size={16} /> High-Contrast Mode
                 </span>
                 {isHighContrast && <Check size={16} />}
+              </button>
+            </div>
+
+            <div style={{ marginBottom: '0.75rem' }}>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={isReducedMotion}
+                onClick={toggleReducedMotion}
+                style={{ width: '100%', padding: '0.6rem 0.85rem', borderRadius: '0.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', border: '1.5px solid var(--border-light)', background: 'var(--glass-bg)', color: 'var(--text-primary)', cursor: 'pointer', fontSize: '0.85rem' }}
+              >
+                <span>Reduce motion and animations</span>
+                <span>{isReducedMotion ? 'On' : 'Off'}</span>
               </button>
             </div>
 
