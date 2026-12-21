@@ -104,19 +104,9 @@ export default function VisitPlanner({ initialService, onClose }) {
       service: serviceObj,
       office: officeData,
       // If we have a visit record with appointment info, use it
-      appointment: visitRecord
-        ? {
-            tokenNumber: visitRecord.checklist?.find(
-              (c) => c.type === 'PHOTOCOPY' || false
-            )
-              ? visitRecord.tokenNumber
-              : '[Walk-in during public reception hours]',
-            appointmentDate: visitRecord?.createdAt ? new Date(visitRecord.createdAt).toLocaleDateString() : '[Walk-in during public reception hours]',
-            timeSlot: 'Morning queue recommended (09:30 AM - 11:30 AM)',
-            status: visitRecord?.outcome || 'Unbooked / Walk-in Mode',
-            isBooked: !!visitRecord,
-          }
-        : null,
+      // Creating a preparation record does not book an appointment or issue a token.
+      // Keep appointment metadata unknown until an official booking integration confirms it.
+      appointment: null,
       userNotes: userNotes,
       includeUserNotes: false, // Controlled separately
     });
