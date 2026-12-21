@@ -2,7 +2,6 @@ import { createElement as h, useState } from 'react';
 
 const journey = {
   "id": "public-records",
-  "issue": 4062,
   "title": "Foreign public records and freedom of information requests",
   "category": "Public records",
   "summary": "Find request portals, eligibility rules, fees, timelines and appeal information.",
