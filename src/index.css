@@ -1724,9 +1724,9 @@ p, span, h1, h2, h3, h4, h5, h6, li, dt, dd, td, th {
 
 /* Ensure mobile buttons and toolbars wrap gracefully without clipping */
 @media (max-width: 480px) {
-  .container {
-    padding-left: 1rem;
-    padding-right: 1rem;
+  :root {
+    --page-gutter: 1rem;
+    --content-gap: 1.25rem;
   }
 
   .btn {
@@ -1744,7 +1744,7 @@ p, span, h1, h2, h3, h4, h5, h6, li, dt, dd, td, th {
 
   .grid-2, .grid-3, .grid-4 {
     grid-template-columns: 1fr !important;
-    gap: 1.25rem;
+    gap: var(--content-gap);
   }
 
   .card, .glass-panel {
@@ -1755,9 +1755,8 @@ p, span, h1, h2, h3, h4, h5, h6, li, dt, dd, td, th {
 
 /* Narrow mobile viewport (320px - 360px) protection */
 @media (max-width: 360px) {
-  .container {
-    padding-left: 0.75rem;
-    padding-right: 0.75rem;
+  :root {
+    --page-gutter: 0.75rem;
   }
 
   .btn {
