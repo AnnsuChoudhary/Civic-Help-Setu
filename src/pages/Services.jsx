@@ -6,6 +6,7 @@ import { loadDirectoryServices, retryAnnouncement } from '../services/directoryL
 import ServiceCard from '../components/ServiceCard';
 import RegionalDirectoryStatus from '../components/services/RegionalDirectoryStatus';
 import FilterToolbar from '../components/services/FilterToolbar';
+import GovernmentResponsibilityExplainer from '../components/services/GovernmentResponsibilityExplainer';
 import StateServiceLandingPanel from '../components/services/StateServiceLandingPanel';
 import StateServiceCoverageMatrix from '../components/services/StateServiceCoverageMatrix';
 import QuickFilterPresets from '../components/services/QuickFilterPresets';
@@ -778,6 +779,7 @@ const Services = () => {
         </p>
 
         {/* Multi-Faceted Filter & Search Toolbar */}
+        <GovernmentResponsibilityExplainer />
         <FilterToolbar
           searchQuery={searchQuery}
           onSearchChange={handleSearchChange}
