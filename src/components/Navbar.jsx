@@ -1056,6 +1056,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               maxWidth: '450px'
             }}
           >
+            <MobileDrawerCloseControl onClose={() => { setIsOpen(false); menuButtonRef.current?.focus(); }} />
             {/* USER PROFILE */}
             {user && (
               <div
