@@ -6,6 +6,7 @@ import { loadDirectoryServices, retryAnnouncement } from '../services/directoryL
 import ServiceCard from '../components/ServiceCard';
 import RegionalDirectoryStatus from '../components/services/RegionalDirectoryStatus';
 import FilterToolbar from '../components/services/FilterToolbar';
+import StateServiceLandingPanel from '../components/services/StateServiceLandingPanel';
 import StateServiceCoverageMatrix from '../components/services/StateServiceCoverageMatrix';
 import QuickFilterPresets from '../components/services/QuickFilterPresets';
 import { QUICK_PRESETS } from '../components/services/quickPresets';
@@ -807,6 +808,7 @@ const Services = () => {
         />
 
         <RegionalDirectoryStatus services={filteredServices} />
+        {selectedState !== 'All' && <StateServiceLandingPanel stateName={selectedState} services={allServices} />}
         <StateServiceCoverageMatrix services={allServices} />
         <ApplicationChannelDirectory services={allServices} />
         <CategoryBreadcrumbs
