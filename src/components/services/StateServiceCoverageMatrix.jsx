@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import './StateServiceCoverageMatrix.css';
 import { MapPin, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { STATES_AND_UTS } from '../../data/issue2468StateUtCoverageData';
