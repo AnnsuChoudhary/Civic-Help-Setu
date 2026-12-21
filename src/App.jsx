@@ -366,6 +366,7 @@ const ForestRightsWorkspacePage = lazy(() => import('./pages/ForestRightsWorkspa
 const InternationalServicesAccessPage = lazy(() => import('./pages/InternationalServicesAccessPage'));
 const InternationalJourneyWorkspace = lazy(() => import('./pages/InternationalJourneyWorkspace'));
 const OverseasRuleVerificationPage = lazy(() => import('./pages/OverseasRuleVerificationPage'));
+const OverseasTaxResidencyPage = lazy(() => import('./pages/OverseasTaxResidencyPage'));
 const FamilyEmergencyVaultPage = lazy(() => import('./pages/FamilyEmergencyVaultPage'));
 const CrossBorderScamGuidePage = lazy(() => import('./pages/CrossBorderScamGuidePage'));
 
@@ -1155,6 +1156,9 @@ function AppRoot() {
                             <Route path="/international-services-access" element={<InternationalServicesAccessPage />} />
                             <Route path="/overseas-services-guide" element={<InternationalServicesAccessPage />} />
                             <Route path="/overseas-rule-verification" element={<OverseasRuleVerificationPage />} />
+                            <Route path="/overseas-tax-residency" element={<OverseasTaxResidencyPage />} />
+                            <Route path="/dtaa-navigator" element={<OverseasTaxResidencyPage />} />
+                            <Route path="/services/overseas-tax-residency" element={<OverseasTaxResidencyPage />} />
                             <Route path="/international-journey/:guideId" element={<InternationalJourneyWorkspace />} />
                             <Route path="/overseas-source-registry" element={<OverseasRuleVerificationPage />} />
                             <Route path="/international-rule-changes" element={<OverseasRuleVerificationPage />} />
