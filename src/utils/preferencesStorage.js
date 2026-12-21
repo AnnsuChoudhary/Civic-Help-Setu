@@ -13,6 +13,7 @@ export const DEFAULT_A11Y = {
   fontSizeScale: 'normal',
   isHighContrast: false,
   isDyslexicFont: false,
+  isReducedMotion: false,
 };
 
 const getStorage = () => {
@@ -48,6 +49,7 @@ export const sanitizeA11yPrefs = (raw) => {
       : DEFAULT_A11Y.fontSizeScale,
     isHighContrast: prefs.isHighContrast === true,
     isDyslexicFont: prefs.isDyslexicFont === true,
+    isReducedMotion: prefs.isReducedMotion === true,
   };
 };
 
@@ -94,6 +96,8 @@ export const applyA11yPrefs = (prefs, root = document.documentElement) => {
   else root.removeAttribute('data-high-contrast');
   if (prefs.isDyslexicFont) root.setAttribute('data-dyslexic-font', 'true');
   else root.removeAttribute('data-dyslexic-font');
+  if (prefs.isReducedMotion) root.setAttribute('data-reduced-motion', 'true');
+  else root.removeAttribute('data-reduced-motion');
 };
 
 // Called once before React renders so saved settings show on first paint.
