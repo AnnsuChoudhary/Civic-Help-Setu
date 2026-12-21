@@ -17,7 +17,7 @@ import {
 } from '../../utils/locationPermission';
 
 export const LOCATION_REQUEST_BUTTON_ID = 'location-request-button';
-export const LOCALITY_SEARCH_INPUT_ID = 'office-locality-search';
+export const LOCALITY_SEARCH_INPUT_ID = 'office-locality-manual-search';
 export const STATE_SELECT_INPUT_ID = 'office-state-select';
 
 const LocationPermissionPanel = ({
