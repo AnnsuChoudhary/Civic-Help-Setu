@@ -45,6 +45,7 @@ import CitizenshipGuide from '../components/citizenshipGuide/CitizenshipGuide';
 import { LanguageContext } from '../context/LanguageContext';
 import { useOptionalAuth } from '../context/AuthContext';
 import MarriageNavigator from '../components/marriage/MarriageNavigator';
+import VisaRefusal from '../components/visaRefusal/VisaRefusal';
 import FellowshipNavigator from '../components/fellowshipNavigator/FellowshipNavigator';
 import './InternationalServicesAccessPage.css';
 import PoaGuide from '../components/poaGuide/PoaGuide';
@@ -701,6 +702,7 @@ export default function InternationalServicesAccessPage({
         </div>
       </section>
       <MarriageNavigator />
+      <VisaRefusal />
 
       {routed.workflow.warnings.length > 0 && (
         <section aria-label="Active workflow and source warnings">
