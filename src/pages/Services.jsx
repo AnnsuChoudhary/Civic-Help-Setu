@@ -813,6 +813,7 @@ const Services = () => {
                 <ServiceCard
                   key={service.id}
                   service={service}
+                  searchQuery={searchQuery}
                   isCompared={comparedIds.includes(service.id)}
                   compareDisabled={compareFull && !comparedIds.includes(service.id)}
                   onToggleCompare={handleToggleCompare}
