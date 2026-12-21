@@ -46,4 +46,16 @@ describe('WizardStepProgress', () => {
     expect(invalid).toContain('Step 1 of 1');
   });
 
+
+  it('guards against infinite totals and current-step values', () => {
+    const html = renderToStaticMarkup(<WizardStepProgress currentStep={Infinity} totalSteps={Infinity} />);
+    expect(html).toContain('Step 1 of 1');
+    expect(html).toContain('100% complete');
+  });
+
+  it('caps an unexpectedly large step count to a manageable display', () => {
+    const html = renderToStaticMarkup(<WizardStepProgress currentStep={30} totalSteps={30} />);
+    expect(html).toContain('Step 12 of 12');
+  });
+
 });
