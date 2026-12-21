@@ -2,7 +2,6 @@ import { createElement as h, useState } from 'react';
 
 const journey = {
   "id": "digital-accessibility",
-  "issue": 4061,
   "title": "Digital accessibility complaints and standards",
   "category": "Digital rights",
   "summary": "Find official disability-rights channels for inaccessible websites, apps and public services.",
