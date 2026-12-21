@@ -19,6 +19,7 @@ import { OfficeAccessibilityDetails } from './AccessibilityFacilityPanel';
 import { safeHttpUrl } from '../../utils/safeContent';
 import IntakeWindowBadge from './IntakeWindowBadge';
 import ExplainableOfficeMatchCard from './ExplainableOfficeMatchCard';
+import './OfficeCard.responsive.css';
 
 const OfficeCard = ({
   office,
@@ -44,7 +45,7 @@ const OfficeCard = ({
 
   return (
     <div
-      className={`glass-panel animate-fade-in ${isSelected ? 'selected-card' : ''}`}
+      className={`glass-panel animate-fade-in office-result-card ${isSelected ? 'selected-card' : ''}`}
       onClick={() => onSelect(office)}
       style={{
         padding: '1.5rem',
