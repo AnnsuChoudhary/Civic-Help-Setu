@@ -67,6 +67,7 @@ const WardWorksExplorerWorkspace = lazy(() => import('./pages/WardWorksExplorerW
 const WardBoundaryLookupPage = lazy(() => import('./pages/WardBoundaryLookupPage'));
 const ElectricalHazardReportingGuide = lazy(() => import('./pages/ElectricalHazardReportingGuide'));
 const StructuredFeedbackWorkspace = lazy(() => import('./pages/StructuredFeedbackWorkspace'));
+const GrievancePreparationWorksheet = lazy(() => import('./pages/GrievancePreparationWorksheet'));
 const TranslationWorkspace = lazy(() => import('./pages/TranslationWorkspace'));
 const OfflineDirectoryCacheWorkspace = lazy(() => import('./pages/OfflineDirectoryCacheWorkspace'));
 const SubmissionReceiptsWorkspace = lazy(() => import('./pages/SubmissionReceiptsWorkspace'));
@@ -918,6 +919,7 @@ function AppRoot() {
                             <Route path="/ward-budget-outcome" element={<WardWorksExplorerWorkspace />} />
                             <Route path="/ward-boundary-lookup" element={<WardBoundaryLookupPage />} />
                             <Route path="/electrical-hazard-guide" element={<ElectricalHazardReportingGuide />} />
+                            <Route path="/grievance-preparation" element={<GrievancePreparationWorksheet />} />
                             <Route path="/translation-workspace" element={<TranslationWorkspace />} />
                             <Route path="/translations" element={<TranslationWorkspace />} />
                             <Route path="/structured-feedback" element={<StructuredFeedbackWorkspace />} />
