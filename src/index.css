@@ -2795,3 +2795,37 @@ p, span, h1, h2, h3, h4, h5, h6, li, dt, dd, td, th {
 @media (prefers-reduced-motion: reduce) {
   html:focus-within { scroll-behavior: auto; }
 }
+
+
+/* Honour the operating-system preference across routes and third-party widgets.
+   Keep state changes visible; remove only non-essential movement and animation. */
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within,
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-fade-in,
+  .glow-blob,
+  .parallax,
+  .skeleton {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .card:hover,
+  .btn-primary:hover,
+  .btn-secondary:hover {
+    transform: none !important;
+  }
+}
