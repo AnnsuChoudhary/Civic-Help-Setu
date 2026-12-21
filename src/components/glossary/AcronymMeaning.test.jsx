@@ -30,4 +30,24 @@ describe('AcronymMeaning', () => {
     expect(html).not.toContain('Example');
     expect(html).not.toContain('Related terms');
   });
+
+  it('filters empty optional entries and preserves the curated explanation', () => {
+    const html = renderToStaticMarkup(<AcronymMeaning entry={{
+      plainLanguageExplanation: 'An authority-issued record used in an application.',
+      examples: ['', '  ', 'A signed letter'],
+      relatedTerms: [null, 'Proof of identity'],
+    }} />);
+    expect(html).toContain('An authority-issued record used in an application.');
+    expect(html).toContain('A signed letter');
+    expect(html).toContain('Proof of identity');
+    expect(html).not.toContain('<li></li>');
+  });
+
+  it('keeps a long supplied definition readable without truncating it', () => {
+    const explanation = 'A carefully reviewed civic definition. '.repeat(12);
+    const html = renderToStaticMarkup(<AcronymMeaning entry={{ plainLanguageExplanation: explanation }} />);
+    expect(html).toContain(explanation);
+    expect(html).toContain('maxWidth:72ch');
+  });
+
 });
