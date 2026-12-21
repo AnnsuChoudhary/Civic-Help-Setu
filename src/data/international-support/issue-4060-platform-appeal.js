@@ -26,5 +26,53 @@ const journey = {
       "note": "Confirm current scope and procedure on the source website."
     }
   ]
+  workflow: {
+    "title": "Online platform suspension appeal organiser",
+    "description": "Use this guided intake to structure a request or appeal and track the official response. Avoid entering confidential or identifying case information.",
+    "fields": [
+      {
+        "id": "platform",
+        "label": "Platform / service",
+        "type": "text",
+        "required": false
+      },
+      {
+        "id": "action",
+        "label": "Account action",
+        "type": "select",
+        "options": [
+          "Suspension",
+          "Termination",
+          "Content removal",
+          "Feature restriction",
+          "Payment hold"
+        ],
+        "required": false
+      },
+      {
+        "id": "noticeDate",
+        "label": "Notice date",
+        "type": "date",
+        "required": false
+      },
+      {
+        "id": "caseId",
+        "label": "Appeal / case reference",
+        "type": "text",
+        "required": false
+      }
+    ],
+    "documents": [
+      "Original notice and policy section cited",
+      "Relevant account activity and context",
+      "Appeal deadline and official review form",
+      "Copies of appeal submission and platform response"
+    ],
+    "actions": [
+      "Check the official procedure, eligibility, time limits and accepted submission channel.",
+      "Keep dated copies of notices and submitted requests in a secure place.",
+      "For court deadlines, urgent legal risks or protected disclosures, obtain qualified jurisdiction-specific support."
+    ]
+  }
 };
 export default journey;
