@@ -1,0 +1,113 @@
+.service-usefulness-prompt {
+  margin: 1.5rem 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border-light);
+  border-radius: 0.85rem;
+  background: var(--glass-bg);
+}
+.service-usefulness-prompt__top,
+.service-usefulness-prompt__intro,
+.service-usefulness-prompt__choices,
+.service-usefulness-prompt__thanks {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.service-usefulness-prompt__top {
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.service-usefulness-prompt__intro {
+  color: var(--accent-main);
+  min-width: 0;
+}
+.service-usefulness-prompt h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 0.98rem;
+}
+.service-usefulness-prompt p {
+  margin: 0.25rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.service-usefulness-prompt__dismiss {
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 0.25rem;
+  cursor: pointer;
+}
+.service-usefulness-prompt__choices {
+  flex-wrap: wrap;
+  margin-top: 0.85rem;
+}
+.service-usefulness-prompt__choices button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.4rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border-light);
+  border-radius: 0.55rem;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.service-usefulness-prompt__choices button.is-selected {
+  border-color: var(--accent-main);
+  background: var(--accent-light);
+}
+.service-usefulness-prompt__note {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+}
+.service-usefulness-prompt__note textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  border: 1px solid var(--border-light);
+  border-radius: 0.5rem;
+  padding: 0.65rem;
+  color: var(--text-primary);
+  background: var(--bg-main);
+  font: inherit;
+}
+.service-usefulness-prompt__submit {
+  margin-top: 0.75rem;
+}
+.service-usefulness-prompt__submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.service-usefulness-prompt__privacy {
+  margin-top: 0.5rem !important;
+  font-size: 0.72rem !important;
+}
+.service-usefulness-prompt__thanks {
+  margin-top: 0.8rem;
+  color: #16a34a;
+  font-size: 0.88rem;
+}
+.service-usefulness-prompt button:focus-visible,
+.service-usefulness-prompt textarea:focus-visible {
+  outline: 2px solid var(--accent-main);
+  outline-offset: 2px;
+}
+@media (max-width: 520px) {
+  .service-usefulness-prompt {
+    padding: 0.85rem;
+  }
+  .service-usefulness-prompt__choices {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .service-usefulness-prompt__choices button {
+    justify-content: center;
+    width: 100%;
+  }
+}

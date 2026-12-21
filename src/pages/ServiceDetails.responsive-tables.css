@@ -1,0 +1,98 @@
+/* Responsive presentation for tables embedded in service guidance content. */
+.service-details__responsive-content {
+  width: 100%;
+  min-width: 0;
+}
+.service-details__responsive-content table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.service-details__responsive-content th,
+.service-details__responsive-content td {
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+.service-details__responsive-content table caption {
+  text-align: left;
+  font-weight: 700;
+  padding: 0.5rem 0;
+}
+.service-details__responsive-content table a {
+  overflow-wrap: anywhere;
+}
+.service-details__responsive-content .table-scroll,
+.service-details__responsive-content .table-responsive {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.service-details__responsive-content .table-scroll:focus,
+.service-details__responsive-content .table-responsive:focus {
+  outline: 2px solid var(--accent-main);
+  outline-offset: 2px;
+}
+.service-details__responsive-content table {
+  max-width: 100%;
+}
+.service-details__responsive-content th {
+  text-align: left;
+  white-space: normal;
+}
+.service-details__responsive-content td {
+  white-space: normal;
+}
+.service-details__responsive-content img,
+.service-details__responsive-content svg {
+  max-width: 100%;
+}
+.service-details__responsive-content pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+@media (max-width: 720px) {
+  .service-details__responsive-content {
+    font-size: 0.92rem;
+  }
+  .service-details__responsive-content table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    white-space: normal;
+    scrollbar-width: thin;
+  }
+  .service-details__responsive-content table thead,
+  .service-details__responsive-content table tbody,
+  .service-details__responsive-content table tfoot {
+    min-width: 100%;
+  }
+  .service-details__responsive-content th,
+  .service-details__responsive-content td {
+    min-width: 7rem;
+    padding: 0.55rem 0.65rem;
+  }
+  .service-details__responsive-content th:first-child,
+  .service-details__responsive-content td:first-child {
+    min-width: 6rem;
+  }
+  .service-details__responsive-content table[aria-label] {
+    scroll-margin-inline: 1rem;
+  }
+}
+@media (max-width: 420px) {
+  .service-details__responsive-content th,
+  .service-details__responsive-content td {
+    min-width: 6.5rem;
+    padding: 0.45rem 0.5rem;
+    font-size: 0.82rem;
+  }
+  .service-details__responsive-content table {
+    border-spacing: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-details__responsive-content * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}

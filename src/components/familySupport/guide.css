@@ -1,0 +1,36 @@
+.family-support {
+  margin-block: 1rem;
+  padding: clamp(.8rem, 3vw, 1.6rem);
+  color: #15364a;
+  background: #f3faf9;
+  border: 1px solid #8ab9b6;
+  border-radius: 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.family-support summary { font-size: 1.12rem; font-weight: 700; cursor: pointer; }
+.family-support a { color: #005c68; text-decoration: underline; }
+.family-support :focus-visible { outline: 3px solid #b54c00; outline-offset: 3px; }
+.fs3943-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.fs3943-fields label, .family-support fieldset { min-width: 0; }
+.fs3943-fields select, .fs3943-actions button {
+  font: inherit;
+  padding: .6rem;
+  border: 1px solid #52767a;
+  border-radius: .45rem;
+  background: white;
+  color: #15364a;
+}
+.fs3943-fields select { display: block; width: 100%; }
+.fs3943-fields span { display: none; }
+.family-support fieldset label { display: flex; align-items: baseline; padding: .5rem; gap: .6rem; }
+.family-support input[type=checkbox] { width: 1rem; height: 1rem; flex: none; }
+.fs3943-actions button { margin: .3rem .6rem .3rem 0; cursor: pointer; }
+.fs3943-actions button:disabled { opacity: .6; cursor: default; }
+@media print {
+  body:has(.family-support[open]) :is(header, footer, nav, aside, .isa-page > :not(.family-support)),
+  .family-support .fs3943-actions, .fs3943-fields select { display: none !important; }
+  .fs3943-fields span { display: block; font-weight: bold; }
+  .family-support li a::after { content: " (" attr(href) ")"; }
+  .family-support { color: black; background: white; border: none; }
+}
