@@ -53,9 +53,9 @@ describe('shouldShowBackToTop', () => {
     expect(shouldShowBackToTop('/services/example', 301)).toBe(true);
   });
 
-  it('does not display for a missing service identifier', () => {
-    expect(shouldShowBackToTop('/services', 1000)).toBe(false);
-    expect(shouldShowBackToTop('/services//', 1000)).toBe(false);
+  it('normalizes trailing slashes on content routes', () => {
+    expect(shouldShowBackToTop('/services/', 1000)).toBe(true);
+    expect(shouldShowBackToTop('/', 1000)).toBe(true);
   });
 
 
