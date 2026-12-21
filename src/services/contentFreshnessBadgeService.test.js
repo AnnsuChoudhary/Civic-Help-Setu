@@ -43,6 +43,14 @@ describe('contentFreshnessBadgeService (#1946)', () => {
     expect(missing.lastReviewedDate).toBeNull();
     expect(resolveRecordedReviewDate({ id: 'svc-bad', lastReviewedAt: 'not-a-date' })).toBeNull();
 
+    const future = evaluateContentFreshness(
+      { id: 'svc-future', lastReviewedAt: '2026-12-02' },
+      { now: '2026-12-01' }
+    );
+    expect(future.status.id).toBe('MISSING_DATE');
+    expect(future.lastReviewedDate).toBeNull();
+    expect(future.ageDays).toBeNull();
+
     const inaccurate = evaluateContentFreshness(
       { id: 'svc-inaccurate', lastReviewedAt: '2026-11-28', confirmedInaccurate: true },
       { now: '2026-12-01' }
