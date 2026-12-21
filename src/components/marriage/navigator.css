@@ -1,0 +1,36 @@
+.marriage-guide {
+  margin-block: 1rem;
+  padding: clamp(.8rem, 3vw, 1.6rem);
+  color: #15364a;
+  background: #f3faf9;
+  border: 1px solid #8ab9b6;
+  border-radius: 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.marriage-guide summary { font-size: 1.12rem; font-weight: 700; cursor: pointer; }
+.marriage-guide a { color: #005c68; text-decoration: underline; }
+.marriage-guide :focus-visible { outline: 3px solid #b54c00; outline-offset: 3px; }
+.mn-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.mn-fields label, .marriage-guide fieldset { min-width: 0; }
+.mn-fields select, .mn-actions button {
+  font: inherit;
+  padding: .6rem;
+  border: 1px solid #52767a;
+  border-radius: .45rem;
+  background: white;
+  color: #15364a;
+}
+.mn-fields select { display: block; width: 100%; }
+.mn-fields span { display: none; }
+.marriage-guide fieldset label { display: flex; align-items: baseline; padding: .5rem; gap: .6rem; }
+.marriage-guide input[type=checkbox] { width: 1rem; height: 1rem; flex: none; }
+.mn-actions button { margin: .3rem .6rem .3rem 0; cursor: pointer; }
+.mn-actions button:disabled { opacity: .6; cursor: default; }
+@media print {
+  body:has(.marriage-guide[open]) :is(header, footer, nav, aside, .isa-page > :not(.marriage-guide)),
+  .marriage-guide .mn-actions, .mn-fields select { display: none !important; }
+  .mn-fields span { display: block; font-weight: bold; }
+  .marriage-guide li a::after { content: " (" attr(href) ")"; }
+  .marriage-guide { color: black; background: white; border: none; }
+}
