@@ -2,7 +2,6 @@ import { createElement as h, useState } from 'react';
 
 const journey = {
   "id": "data-privacy",
-  "issue": 4059,
   "title": "International data privacy and personal-data rights",
   "category": "Digital rights",
   "summary": "Locate privacy regulators and prepare access, correction or deletion requests.",
