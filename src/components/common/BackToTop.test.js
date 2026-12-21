@@ -58,4 +58,10 @@ describe('shouldShowBackToTop', () => {
     expect(shouldShowBackToTop('/services//', 1000)).toBe(false);
   });
 
+
+  it('rejects infinite scroll positions instead of showing a permanent control', () => {
+    expect(shouldShowBackToTop('/services/example', Infinity)).toBe(false);
+    expect(shouldShowBackToTop('/services/example', NaN)).toBe(false);
+  });
+
 });
