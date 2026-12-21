@@ -3,7 +3,6 @@ import {
   FEEDBACK_CATEGORIES,
   getStructuredFeedbackSummary,
   submitStructuredFeedback,
-  moderateStructuredFeedback,
   hasForbiddenPII,
 } from '../services/structuredFeedbackCategoriesService';
 import { getAllServices } from '../services/serviceCatalog';
@@ -16,7 +15,6 @@ export default function StructuredFeedbackWorkspace({ initialServices = null }) 
   const [observedUrl, setObservedUrl] = useState('');
   const [filterCategory, setFilterCategory] = useState('all');
   const [filterStatus, setFilterStatus] = useState('all');
-  const [actorRole] = useState('citizen');
   const [feedback, setFeedback] = useState(null);
   const [refreshNonce, setRefreshNonce] = useState(0);
 
@@ -79,17 +77,6 @@ export default function StructuredFeedbackWorkspace({ initialServices = null }) 
       reload();
     } catch (err) {
       setFeedback({ type: 'error', text: err.message || 'Failed to submit feedback.' });
-    }
-  };
-
-  const handleModerate = (feedbackId, status) => {
-    setFeedback(null);
-    try {
-      moderateStructuredFeedback({ feedbackId, status, actor: { role: actorRole } });
-      setFeedback({ type: 'success', text: `Marked feedback as "${status}".` });
-      reload();
-    } catch (err) {
-      setFeedback({ type: 'error', text: err.message || 'Moderation denied.' });
     }
   };
 
@@ -263,7 +250,7 @@ export default function StructuredFeedbackWorkspace({ initialServices = null }) 
           ))}
         </div>
         <p role="note" style={{ fontSize: '.82rem', color: 'var(--color-text-secondary, #475569)' }}>
-          This browser-backed workspace is a local triage aid. It is not an authenticated server moderation queue; do not treat client-selected roles as access control.
+          This browser-backed view summarizes locally stored feedback only. Moderation decisions must be made in an authenticated maintainer workflow; this page does not grant reviewer privileges.
         </p>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '.65rem', marginBottom: '0.75rem' }}>
           <h2 style={{ fontSize: '1.15rem', fontWeight: 700, margin: 0 }}>
@@ -318,14 +305,6 @@ export default function StructuredFeedbackWorkspace({ initialServices = null }) 
                   </span>
                 </div>
                 <p style={{ margin: '0.35rem 0', fontSize: '0.86rem' }}>{item.summary}</p>
-                <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-                  <button type="button" onClick={() => handleModerate(item.feedbackId, 'reviewed')}>
-                    Mark Reviewed
-                  </button>
-                  <button type="button" onClick={() => handleModerate(item.feedbackId, 'resolved')}>
-                    Mark Resolved
-                  </button>
-                </div>
               </article>
             ))}
           </div>
