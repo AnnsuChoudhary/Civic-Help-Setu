@@ -1,3 +1,4 @@
+import ServiceShortlistControls from '../components/services/ServiceShortlistControls';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { AlertOctagon, ArrowLeft, Bookmark, Calculator, Check, Link2, Printer, Share2, Zap, Users, Eye, CheckSquare, FileText, Sparkles, RotateCcw, Edit2, ShieldCheck, Mail, Leaf, Navigation, GitFork, ShieldAlert, Layers } from 'lucide-react';
@@ -553,6 +554,8 @@ const ServiceDetails = ({ previewService = null }) => {
                   Share by email
                 </button>
               </div>
+
+              <ServiceShortlistControls service={service} />
 
               <button
                 type="button"
