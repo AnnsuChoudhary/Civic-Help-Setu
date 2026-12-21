@@ -78,3 +78,34 @@
     transition: none !important;
   }
 }
+
+/* Small screens should never clip long agency names or destination domains. */
+.official-source-card h4,
+.official-source-card p {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.official-source-card__visit-label {
+  line-height: 1.35;
+}
+.official-source-card__visit-label:focus-visible {
+  outline: 2px solid var(--accent-main);
+  outline-offset: 2px;
+}
+.official-source-redirect-note code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.official-source-redirect-note a {
+  color: var(--accent-main);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+@media (max-width: 380px) {
+  .official-source-card__visit-label::after {
+    white-space: normal;
+  }
+  .official-source-redirect-note {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
