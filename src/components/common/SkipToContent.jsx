@@ -17,6 +17,7 @@ import {
 const SkipToContent = () => {
   const [isFocused, setIsFocused] = useState(false);
   const [activeTarget, setActiveTarget] = useState(null);
+  const [focusedTarget, setFocusedTarget] = useState(null);
   const containerRef = useRef(null);
 
   // Set up global accessibility shortcut keys (Alt+M, Alt+N, Alt+F)
@@ -105,11 +106,15 @@ const SkipToContent = () => {
             href={`#${target.id}`}
             className="skip-link-action"
             onClick={(e) => handleSkip(target.id, target.label, e)}
-            onFocus={() => setIsFocused(true)}
+            onFocus={() => {
+              setIsFocused(true);
+              setFocusedTarget(target.id);
+            }}
             onBlur={(e) => {
-              // Only blur if focus leaves the whole skip container
+              // Keep the skip panel visible while focus moves between its links.
               if (!containerRef.current?.contains(e.relatedTarget)) {
                 setIsFocused(false);
+                setFocusedTarget(null);
               }
             }}
             onKeyDown={(e) => {
@@ -128,7 +133,8 @@ const SkipToContent = () => {
               fontWeight: '700',
               fontSize: '0.875rem',
               textDecoration: 'none',
-              outline: 'none',
+              outline: focusedTarget === target.id ? '3px solid var(--accent-hover, #7dd3fc)' : 'none',
+              outlineOffset: '3px',
               cursor: 'pointer',
               transition: 'background-color 0.15s ease, transform 0.15s ease',
             }}
