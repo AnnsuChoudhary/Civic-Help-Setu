@@ -26,7 +26,7 @@ const journey = {
       "note": "Confirm current scope and procedure on the source website."
     }
   ]
-  workflow: {
+  ,workflow: {
     "title": "Education accommodation request planner",
     "description": "Use this guided intake to prepare questions and organise next steps. Share sensitive records only through the official secure channel.",
     "fields": [
