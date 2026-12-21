@@ -14,6 +14,8 @@
 import { describeOwner, QUEUE_STATUSES, normalizeOwnership } from '../../services/serviceOwnershipService';
 import { classifyContact } from '../../services/contactDirectoryService';
 import { getServiceLinkReviewSummary } from '../../services/linkHealthService';
+import ServiceContentCompletenessDashboard from './ServiceContentCompletenessDashboard';
+import './ServiceContentCompletenessDashboard.css';
 import BrokenOfficialLinkReport from './BrokenOfficialLinkReport';
 
 const needsReviewCount = (svc) =>
@@ -85,7 +87,8 @@ const ServiceRecordList = ({
   const allSelected = services.length > 0 && services.every((svc) => isSelected(svc.id));
 
   return (
-    <div className="glass-panel admin-records" style={{ borderRadius: '0.85rem', overflow: 'hidden' }} >
+<div className="glass-panel admin-records" style={{ borderRadius: '0.85rem', overflow: 'hidden' }}>
+      <ServiceContentCompletenessDashboard services={services} />
       <BrokenOfficialLinkReport services={services} linkHealthRecords={linkHealthRecords || {}} />
       <table
         className="admin-records__table"
