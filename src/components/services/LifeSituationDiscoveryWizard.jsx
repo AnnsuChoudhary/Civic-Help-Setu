@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, Compass, ExternalLink, RotateCcw, X } from 'lucide-react';
 import { safeHttpUrl } from '../../utils/safeContent';
+import './LifeSituationDiscoveryWizard.css';
 
 export const LIFE_SITUATIONS = [
   { id: 'education', label: 'Education and training', keywords: ['education', 'school', 'student', 'scholarship', 'training', 'college'] },
