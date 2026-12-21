@@ -2,7 +2,6 @@ import { createElement as h, useState } from 'react';
 
 const journey = {
   "id": "adoption",
-  "issue": 4051,
   "title": "International adoption and child safeguarding",
   "category": "Family and documents",
   "summary": "Find competent authorities and safeguards for inter-country adoption; no private matching.",
