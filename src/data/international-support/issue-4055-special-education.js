@@ -2,7 +2,6 @@ import { createElement as h, useState } from 'react';
 
 const journey = {
   "id": "special-education",
-  "issue": 4055,
   "title": "Special education and disability accommodation rights",
   "category": "Education",
   "summary": "Find education and disability authorities and prepare accommodation enquiries.",
