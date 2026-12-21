@@ -1,4 +1,5 @@
 import ServiceShortlistControls from '../components/services/ServiceShortlistControls';
+import ServiceUsefulnessPrompt from '../components/services/ServiceUsefulnessPrompt';
 import './ServiceDetails.responsive-tables.css';
 import { useEffect, useState } from 'react';
 import ServiceSourceCitationDrawer from '../components/services/ServiceSourceCitationDrawer';
@@ -1526,6 +1527,7 @@ const ServiceDetails = ({ previewService = null }) => {
                   onToggleFocusMode={toggleFocusMode}
                   onMakeChecklist={() => setShowMakeChecklistModal(true)}
                 />
+                {!isPreview && <ServiceUsefulnessPrompt serviceId={service.id} />}
               </div>
             </>
           )}
