@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
-import ServiceGuide from './ServiceGuide';
+import ServiceGuide, { buildGuideSections } from './ServiceGuide';
 import { MOCK_SERVICES } from '../../data/services';
 
 const service = MOCK_SERVICES.find((s) => s.id === 'birth-certificate');
@@ -95,7 +95,6 @@ describe('ServiceGuide focus mode', () => {
 
 
   it('adds the benefits section to guide navigation when benefits are present', () => {
-    const { buildGuideSections } = require('./ServiceGuide');
     const sections = buildGuideSections({
       id: 'benefit-nav',
       benefits: ['Training support'],
@@ -104,7 +103,6 @@ describe('ServiceGuide focus mode', () => {
   });
 
   it('does not add a benefits navigation item for empty arrays or whitespace', () => {
-    const { buildGuideSections } = require('./ServiceGuide');
     expect(buildGuideSections({ benefits: [] }).some((section) => section.id === 'guide-benefits')).toBe(false);
     expect(buildGuideSections({ benefits: '   ' }).some((section) => section.id === 'guide-benefits')).toBe(false);
   });
