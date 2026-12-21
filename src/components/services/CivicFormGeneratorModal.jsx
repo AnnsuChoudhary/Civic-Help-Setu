@@ -24,6 +24,8 @@ export default function CivicFormGeneratorModal({ isOpen, onClose, defaultServic
     particulars: `1. Current processing status and file movement of ${defaultService.title || 'civic application'}.\n2. Certified copies of inspection note and officer remarks.`
   });
 
+  const [showClearReview, setShowClearReview] = useState(false);
+
   if (!isOpen) return null;
 
   const handleFieldChange = (key, val) => {
@@ -31,6 +33,10 @@ export default function CivicFormGeneratorModal({ isOpen, onClose, defaultServic
   };
 
   const filledForm = populateFormTemplate(selectedTemplateId, fieldValues);
+  const confirmClearEnteredFields = () => {
+    setFieldValues((current) => Object.fromEntries(Object.keys(current).map((key) => [key, ''])));
+    setShowClearReview(false);
+  };
 
   return (
     <div
@@ -130,6 +136,25 @@ export default function CivicFormGeneratorModal({ isOpen, onClose, defaultServic
               )}
             </div>
           ))}
+        </div>
+
+        <div style={{ marginTop: '14px' }}>
+          {!showClearReview ? (
+            <button type="button" className="btn btn-secondary" onClick={() => setShowClearReview(true)}>
+              Clear entered details
+            </button>
+          ) : (
+            <section role="group" aria-labelledby="clear-form-review-title" style={{ padding: '12px', border: '1px solid #d97706', borderRadius: '8px', background: 'rgba(217, 119, 6, 0.08)' }}>
+              <h3 id="clear-form-review-title" style={{ margin: '0 0 5px', fontSize: '0.95rem' }}>Review before clearing</h3>
+              <p style={{ margin: '0 0 10px', fontSize: '0.84rem', lineHeight: 1.5 }}>
+                This will remove the details you entered in every field of this draft, including names, address and application particulars. Your generated preview will also be cleared. This cannot be undone.
+              </p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                <button type="button" className="btn btn-secondary" onClick={() => setShowClearReview(false)}>Keep my details</button>
+                <button type="button" className="btn btn-primary" onClick={confirmClearEnteredFields}>Clear all entered details</button>
+              </div>
+            </section>
+          )}
         </div>
 
         {/* Form Preview and Export */}
