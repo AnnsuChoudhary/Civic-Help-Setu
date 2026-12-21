@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import './BrokenOfficialLinkReport.css';
 import { AlertTriangle, CheckCircle2, ExternalLink, RefreshCw } from 'lucide-react';
 import {
   checkLinkWithRetry,
