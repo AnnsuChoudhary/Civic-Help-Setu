@@ -1,4 +1,5 @@
 import { ExternalLink, Info, ShieldCheck, HelpCircle } from 'lucide-react';
+import './SchemeEligibilityExplanationPanel.css';
 import { safeHttpUrl } from '../../utils/safeContent';
 
 const TYPES = {
