@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import ApplicationChannelDirectory from '../components/services/ApplicationChannelDirectory';
 import { Link, useSearchParams } from 'react-router-dom';
 import { loadDirectoryServices, retryAnnouncement } from '../services/directoryLoadService';
 import ServiceCard from '../components/ServiceCard';
@@ -751,6 +752,7 @@ const Services = () => {
         />
 
         <RegionalDirectoryStatus services={filteredServices} />
+        <ApplicationChannelDirectory services={allServices} />
         <CategoryBreadcrumbs
           category={activeCategory}
           department={selectedDepartment}
