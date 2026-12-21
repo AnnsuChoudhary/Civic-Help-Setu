@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Shield } from 'lucide-react';
+import FooterFeedbackLink from './FooterFeedbackLink';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
 import { can } from '../services/accessControl';
@@ -357,6 +358,7 @@ const Footer = () => {
                   {t('footer.openSourceLink', 'Open Source')}
                 </Link>
               </li>
+              <li><FooterFeedbackLink /></li>
               <li>
                 <Link
                   to="/open-source#contributors"
