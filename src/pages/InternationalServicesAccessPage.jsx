@@ -42,6 +42,7 @@ import { LanguageContext } from '../context/LanguageContext';
 import { useOptionalAuth } from '../context/AuthContext';
 import MarriageNavigator from '../components/marriage/MarriageNavigator';
 import './InternationalServicesAccessPage.css';
+import PoaGuide from '../components/poaGuide/PoaGuide';
 
 const TAB_IDS = ['guidance', 'checklist', 'glossary', 'privacy', 'review'];
 
@@ -744,6 +745,7 @@ export default function InternationalServicesAccessPage({
           </button>
         ))}
       </div>
+      <PoaGuide />
 
       {activeTab === 'guidance' && (
         <section id="isa-panel-guidance" role="tabpanel" aria-labelledby="isa-tab-guidance">
