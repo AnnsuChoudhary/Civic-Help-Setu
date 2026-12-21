@@ -1,10 +1,10 @@
 # Return-to-top behaviour and route scope
 
-The control is intentionally contextual: it appears on a service detail page only after the visitor has scrolled far enough for a return action to be useful.
+The floating control is available on long content pages after the visitor has scrolled beyond the useful threshold. It is not restricted to service detail routes.
 
 ## Visibility
 
-The helper accepts a pathname and scroll position. It matches exactly one service identifier segment and requires a position greater than 300 pixels. Directory pages and nested feedback routes do not show the floating button.
+The helper accepts a pathname and scroll position. It shows the control when the scroll position is finite and greater than 300 pixels. Short account flows such as login, signup, and email verification are excluded.
 
 ## Route transitions
 
