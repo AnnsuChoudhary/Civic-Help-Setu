@@ -44,4 +44,11 @@ describe('shared page layout tokens', () => {
     expect(css).not.toContain('min-width: 1200px;');
   });
 
+
+  it('keeps the shared section rhythm at the mobile breakpoint', () => {
+    expect(css).toContain('@media (max-width: 768px)');
+    expect(css).toContain('.section { padding-block: var(--section-space-y); }');
+    expect(css).not.toContain('.section { padding: 4rem 0; }');
+  });
+
 });
