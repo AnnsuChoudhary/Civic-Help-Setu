@@ -26,7 +26,7 @@ const journey = {
       "note": "Confirm current scope and procedure on the source website."
     }
   ]
-  workflow: {
+  ,workflow: {
     "title": "Missing academic records recovery organiser",
     "description": "Use this guided intake to organise the request and track the response from the institution or competent authority.",
     "fields": [
