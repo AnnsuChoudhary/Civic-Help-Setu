@@ -11,6 +11,7 @@ import {
   resolveRelatedServices,
 } from '../utils/acronymSearch.js';
 import { CIVIC_ACRONYMS } from '../data/civicAcronyms.js';
+import AcronymMeaning from '../components/glossary/AcronymMeaning';
 
 /**
  * Acronyms Directory (#263, #430)
@@ -455,9 +456,7 @@ const Acronyms = () => {
                 </div>
 
                 {/* Plain-language explanation */}
-                <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: '1.55' }}>
-                  {entry.plainLanguageExplanation}
-                </p>
+                <AcronymMeaning entry={entry} />
 
                 {/* Related services links */}
                 {relatedServices.length > 0 && (
