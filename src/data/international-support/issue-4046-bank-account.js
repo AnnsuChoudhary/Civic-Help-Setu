@@ -2,7 +2,6 @@ import { createElement as h, useState } from 'react';
 
 const journey = {
   "id": "bank-account",
-  "issue": 4046,
   "title": "Foreign bank account opening and consumer protection",
   "category": "Finance",
   "summary": "Understand common account-opening documents and locate regulators and deposit-protection information.",
