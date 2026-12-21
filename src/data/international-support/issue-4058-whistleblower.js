@@ -2,7 +2,6 @@ import { createElement as h, useState } from 'react';
 
 const journey = {
   "id": "whistleblower",
-  "issue": 4058,
   "title": "Overseas whistleblower and public-interest disclosure support",
   "category": "Work and rights",
   "summary": "Find official regulators, ombuds offices and recognised reporting channels.",
