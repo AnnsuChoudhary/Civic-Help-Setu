@@ -6,6 +6,7 @@ import FeeAndSpeedFilter from './FeeAndSpeedFilter';
 import JurisdictionFilterSelect from './JurisdictionFilterSelect';
 import { useVoiceSearch } from '../../hooks/useVoiceSearch';
 import VoiceSearchPanel, { VoiceMicButton } from '../common/VoiceSearchPanel';
+import './FilterToolbar.responsive.css';
 
 const FilterToolbar = ({
   searchQuery,
@@ -23,6 +24,11 @@ const FilterToolbar = ({
   selectedState = 'All',
   selectedDistrict = 'All',
   districtOptions = [],
+  beneficiaryOptions = [],
+  selectedBeneficiary = 'All',
+  onBeneficiaryChange = () => {},
+  selectedScope = 'All',
+  onScopeChange = () => {},
   onStateChange = () => {},
   onDistrictChange = () => {},
   feeType = 'All',
@@ -48,6 +54,8 @@ const FilterToolbar = ({
     if (selectedDepartment && selectedDepartment !== 'All') count += 1;
     if (selectedState && selectedState !== 'All') count += 1;
     if (selectedDistrict && selectedDistrict !== 'All') count += 1;
+    if (selectedBeneficiary && selectedBeneficiary !== 'All') count += 1;
+    if (selectedScope && selectedScope !== 'All') count += 1;
     if (feeType && feeType !== 'All') count += 1;
     if (speedFilter && speedFilter !== 'All') count += 1;
     if (selectedMode && selectedMode !== 'All') count += 1;
@@ -60,6 +68,8 @@ const FilterToolbar = ({
     selectedDepartment,
     selectedState,
     selectedDistrict,
+    selectedBeneficiary,
+    selectedScope,
     feeType,
     speedFilter,
     selectedMode,
@@ -109,6 +119,7 @@ const FilterToolbar = ({
     >
       {/* Top Section: Prominent Search Input & Status Summary */}
       <div
+        className="service-search-row"
         style={{
           display: 'flex',
           flexWrap: 'wrap',
@@ -118,6 +129,7 @@ const FilterToolbar = ({
         }}
       >
         <div
+          className="service-search-control"
           style={{ position: 'relative', flex: '1 1 340px' }}
           onBlur={(event) => {
             if (!event.currentTarget.contains(event.relatedTarget)) {
@@ -155,7 +167,7 @@ const FilterToolbar = ({
             aria-expanded={suggestionsOpen && searchSuggestions.length > 0}
             aria-controls={suggestionListId}
             aria-activedescendant={activeSuggestion >= 0 ? `service-suggestion-${activeSuggestion}` : undefined}
-            className="input-field"
+            className="input-field service-search-input"
             style={{
               padding: '0.75rem 5.4rem 0.75rem 3rem',
               fontSize: '0.95rem',
@@ -176,6 +188,7 @@ const FilterToolbar = ({
               alignItems: 'center',
               gap: '0.35rem',
             }}
+            className="service-search-actions"
           >
             {searchQuery && (
               <button
@@ -264,7 +277,7 @@ const FilterToolbar = ({
         </div>
 
         {/* Results Counter & Reset Filter Pill */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+        <div className="service-search-summary" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
           <div
             style={{
               display: 'inline-flex',
@@ -377,6 +390,21 @@ const FilterToolbar = ({
             onStateChange={onStateChange}
             onDistrictChange={onDistrictChange}
           />
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+          <label htmlFor="service-beneficiary-filter" style={{ fontSize: '0.78rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.5px', color: 'var(--text-tertiary)' }}>Beneficiary group</label>
+          <select id="service-beneficiary-filter" value={selectedBeneficiary} onChange={(event) => onBeneficiaryChange(event.target.value)} style={{ padding: '0.45rem 0.75rem', borderRadius: '0.6rem', border: '1px solid var(--border-light)', background: 'var(--glass-bg)', color: 'var(--text-primary)' }}>
+            <option value="All">All beneficiary groups</option>
+            {beneficiaryOptions.map((option) => <option key={option} value={option}>{option}</option>)}
+          </select>
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+          <label htmlFor="service-scope-filter" style={{ fontSize: '0.78rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.5px', color: 'var(--text-tertiary)' }}>Government scope</label>
+          <select id="service-scope-filter" value={selectedScope} onChange={(event) => onScopeChange(event.target.value)} style={{ padding: '0.45rem 0.75rem', borderRadius: '0.6rem', border: '1px solid var(--border-light)', background: 'var(--glass-bg)', color: 'var(--text-primary)' }}>
+            <option value="All">Central and state</option><option value="Central">Central</option><option value="State">State / district</option><option value="Local">Local body</option>
+          </select>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>

@@ -1,0 +1,37 @@
+.service-guide__benefits {
+  min-width: 0;
+  padding: 0.9rem;
+  border: 1px solid var(--border-light);
+  border-radius: 0.7rem;
+  background: var(--glass-bg);
+}
+.service-guide__benefits h3 {
+  margin-top: 0;
+  color: var(--text-primary);
+}
+.service-guide__benefits ul {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.65rem 0 0;
+  padding-left: 1.25rem;
+}
+.service-guide__benefits li {
+  color: var(--text-secondary);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.service-guide__benefits li::marker {
+  color: var(--accent-main);
+}
+.service-guide__benefits:focus {
+  outline: 2px solid var(--accent-main);
+  outline-offset: 3px;
+}
+@media (max-width: 560px) {
+  .service-guide__benefits {
+    padding: 0.75rem;
+  }
+  .service-guide__benefits li {
+    font-size: 0.9rem;
+  }
+}

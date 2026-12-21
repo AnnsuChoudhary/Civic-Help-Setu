@@ -41,11 +41,11 @@ import {
   CONTEXTUAL_GLOSSARY,
   HUMAN_REVIEW_CATEGORIES,
   PRODUCT_CATEGORIES,
-  PRODUCT_RECALL_RECORDS,
   RECALL_AUTHORITIES,
   RECALL_STATUSES,
   USER_JOURNEY_STEPS,
 } from '../data/productRecallFixtures.js';
+import { PRODUCT_RECALL_RECORDS, reviewedNotices } from '../data/productRecallNotices.js';
 import {
   getRecallTranslationCoverage,
   resolveRecallMessage,
@@ -81,6 +81,7 @@ function parseInitialParams(searchParams) {
   return {
     state: searchParams.get('state') || 'All',
     district: searchParams.get('district') || 'All',
+    brand: searchParams.get('brand') || 'All',
     category: searchParams.get('cat') || 'All',
     authorityId: searchParams.get('auth') || 'All',
     status: RECALL_STATUSES.includes(rawStatus) ? rawStatus : 'All',
@@ -122,7 +123,7 @@ export default function ProductRecallAggregatorPage({
   const [batchQuery, setBatchQuery] = useState('');
   const [appliedMatchQuery, setAppliedMatchQuery] = useState({ modelQuery: '', batchQuery: '' });
 
-  const [records, setRecords] = useState(() => (loadRecords ? [] : initialRecords));
+  const [records, setRecords] = useState(() => (loadRecords ? [] : reviewedNotices(initialRecords)));
   const [loadStatus, setLoadStatus] = useState(() => (loadRecords ? 'loading' : 'ready'));
   const [lookupError, setLookupError] = useState('');
   const [retryCount, setRetryCount] = useState(0);
@@ -135,23 +136,25 @@ export default function ProductRecallAggregatorPage({
 
   const [announcement, setAnnouncement] = useState('');
   const [expandedHistoryId, setExpandedHistoryId] = useState(null);
-  const [selectedRecordId, setSelectedRecordId] = useState(() => initialRecords[0]?.id || '');
+  const [selectedRecordId, setSelectedRecordId] = useState(() => records[0]?.id || '');
 
   // Device-local workspace state (private notes, checklist, separated observations, human review queue)
   const initialWorkspace = useMemo(() => loadRecallWorkspaceState(), []);
   const [workspace, setWorkspace] = useState(initialWorkspace.state);
   const storageWarning = initialWorkspace.storageWarning;
 
-  const effectiveSelectedId = useMemo(
-    () => (records.some((r) => r.id === selectedRecordId) ? selectedRecordId : records[0]?.id || ''),
-    [records, selectedRecordId]
+  const filteredRecords = useMemo(
+    () => filterRecallRecords(records, filters, nowMs),
+    [records, filters, nowMs]
   );
+  const selectedRecord = filteredRecords.find(r => r.id === selectedRecordId) || filteredRecords[0];
+  const effectiveSelectedId = selectedRecord?.id || '';
 
   const [draftNote, setDraftNote] = useState(
-    () => initialWorkspace.state.notesByRecord[initialRecords[0]?.id || '']?.note || ''
+    () => initialWorkspace.state.notesByRecord[effectiveSelectedId]?.note || ''
   );
   const [draftChecklist, setDraftChecklist] = useState(
-    () => initialWorkspace.state.notesByRecord[initialRecords[0]?.id || '']?.checklist || {}
+    () => initialWorkspace.state.notesByRecord[effectiveSelectedId]?.checklist || {}
   );
   const [noteError, setNoteError] = useState('');
   const [noteFeedback, setNoteFeedback] = useState('');
@@ -213,6 +216,7 @@ export default function ProductRecallAggregatorPage({
   useEffect(() => {
     if (prevSelectedIdRef.current !== effectiveSelectedId) {
       prevSelectedIdRef.current = effectiveSelectedId;
+      setPrintablePreview('');
       const entry = workspace.notesByRecord[effectiveSelectedId];
       setDraftNote(entry?.note || '');
       setDraftChecklist(entry?.checklist || {});
@@ -227,25 +231,11 @@ export default function ProductRecallAggregatorPage({
     [filters.state, jurisdictionOptions]
   );
 
-  const filteredRecords = useMemo(
-    () => filterRecallRecords(records, filters, nowMs),
-    [records, filters, nowMs]
-  );
-
-  const selectedRecord = useMemo(
-    () =>
-      filteredRecords.find((r) => r.id === effectiveSelectedId) ||
-      filteredRecords[0] ||
-      records.find((r) => r.id === effectiveSelectedId) ||
-      null,
-    [filteredRecords, records, effectiveSelectedId]
-  );
-
   const selectedMatch = useMemo(() => {
     if (!selectedRecord) return null;
     if (!appliedMatchQuery.modelQuery && !appliedMatchQuery.batchQuery) return null;
-    return matchProductModelAndBatch(selectedRecord, appliedMatchQuery, nowMs);
-  }, [selectedRecord, appliedMatchQuery, nowMs]);
+    return matchProductModelAndBatch(selectedRecord, { ...appliedMatchQuery, brand: filters.brand }, nowMs);
+  }, [selectedRecord, appliedMatchQuery, filters.brand, nowMs]);
 
   const translationCoverage = useMemo(() => getRecallTranslationCoverage(activeLang), [activeLang]);
 
@@ -268,6 +258,7 @@ export default function ProductRecallAggregatorPage({
     const nextParams = new URLSearchParams();
     if (next.state !== 'All') nextParams.set('state', next.state);
     if (next.district !== 'All') nextParams.set('district', next.district);
+    if (next.brand !== 'All') nextParams.set('brand', next.brand);
     if (next.category !== 'All') nextParams.set('cat', next.category);
     if (next.authorityId !== 'All') nextParams.set('auth', next.authorityId);
     if (next.status !== 'All') nextParams.set('status', next.status);
@@ -280,6 +271,7 @@ export default function ProductRecallAggregatorPage({
     setFilters({
       state: 'All',
       district: 'All',
+      brand: 'All',
       category: 'All',
       authorityId: 'All',
       status: 'All',
@@ -293,16 +285,27 @@ export default function ProductRecallAggregatorPage({
 
   const handleApplyMatch = (e) => {
     e.preventDefault();
-    setAppliedMatchQuery({ modelQuery, batchQuery });
+    const query = { modelQuery, batchQuery, brand: filters.brand };
+    setAppliedMatchQuery(query);
+    const results = filteredRecords.map(record => ({
+      record, result: matchProductModelAndBatch(record, query, nowMs),
+    }));
+    const best = results.find(({ result }) => result.matchedModel && result.matchedBatch)
+      || results.find(({ result }) => result.matchedModel)
+      || results.find(({ result }) => result.matchedBatch);
+    if (best) setSelectedRecordId(best.record.id);
+    setPrintablePreview('');
     setAnnouncement(
       `Checked model "${modelQuery || 'none'}" and batch "${batchQuery || 'none'}" against official notices.`
     );
   };
 
   const handleClearMatch = () => {
+    if (filters.brand !== 'All') updateFilter({ brand: 'All' });
     setModelQuery('');
     setBatchQuery('');
     setAppliedMatchQuery({ modelQuery: '', batchQuery: '' });
+    setPrintablePreview('');
     setAnnouncement('Cleared model and batch check.');
   };
 
@@ -666,8 +669,24 @@ export default function ProductRecallAggregatorPage({
       {/* Model & Batch Matcher */}
       <section className="recall-panel recall-no-print" aria-labelledby="recall-matcher-heading">
         <h2 id="recall-matcher-heading">{t('matcher.heading')}</h2>
-        <form onSubmit={handleApplyMatch}>
+        <p>Selected India notices only, not a live or complete register. Choose a brand and category,
+          then compare the full model and lot or date stamp on the same label. Never enter a serial
+          number here. A missing result is not a safety clearance.</p>
+        <form onSubmit={handleApplyMatch} onChange={() => {
+          setAppliedMatchQuery({ modelQuery: '', batchQuery: '' });
+          setPrintablePreview('');
+        }}>
           <div className="recall-form-grid">
+            <div className="recall-field">
+              <label htmlFor="recall-brand-select">Brand</label>
+              <select id="recall-brand-select" className="recall-select" value={filters.brand}
+                onChange={e => updateFilter({ brand: e.target.value })}>
+                <option value="All">All brands</option>
+                {[...new Set(PRODUCT_RECALL_RECORDS.map(r => r.brand))].sort().map(brand =>
+                  <option key={brand} value={brand}>{brand}</option>
+                )}
+              </select>
+            </div>
             <div className="recall-field">
               <label htmlFor="recall-model-input">{t('matcher.modelLabel')}</label>
               <input
@@ -676,7 +695,7 @@ export default function ProductRecallAggregatorPage({
                 className="recall-input"
                 value={modelQuery}
                 onChange={(e) => setModelQuery(e.target.value)}
-                placeholder="e.g. PC-500X or HV-200-PRO"
+                placeholder="e.g. E2038"
               />
             </div>
 
@@ -688,7 +707,7 @@ export default function ProductRecallAggregatorPage({
                 className="recall-input"
                 value={batchQuery}
                 onChange={(e) => setBatchQuery(e.target.value)}
-                placeholder="e.g. LOT-2026-024 or MH-SYR-2604"
+                placeholder="e.g. 2313 or DISPL 50/24"
               />
             </div>
 
@@ -814,7 +833,7 @@ export default function ProductRecallAggregatorPage({
               className="recall-input"
               value={filters.query}
               onChange={(e) => updateFilter({ query: e.target.value })}
-              placeholder="Search cooker, syrup, BIS, CCPA..."
+              placeholder="Search IKEA, Thyronorm, BIS..."
             />
           </div>
         </div>
@@ -898,7 +917,7 @@ export default function ProductRecallAggregatorPage({
               const isSelected = selectedRecord?.id === rec.id;
               const cardMatch =
                 appliedMatchQuery.modelQuery || appliedMatchQuery.batchQuery
-                  ? matchProductModelAndBatch(rec, appliedMatchQuery, nowMs)
+                  ? matchProductModelAndBatch(rec, { ...appliedMatchQuery, brand: filters.brand }, nowMs)
                   : null;
               const summary = buildHazardActionSummary(rec, cardMatch, plainLanguage, nowMs);
               const chainInfo = resolveSupersessionChain(rec.id, records);
@@ -947,7 +966,7 @@ export default function ProductRecallAggregatorPage({
 
                   <div className="recall-meta-grid">
                     <div>
-                      <strong>Publication Date:</strong> {rec.dates.publicationDate || 'Missing'}
+                      <strong>{rec.dateLabel || 'Publication date'}:</strong> {rec.dates.publicationDate || 'Missing'}
                     </div>
                     <div>
                       <strong>Verification Date:</strong> {rec.dates.verificationDate || 'Missing'}
@@ -967,10 +986,10 @@ export default function ProductRecallAggregatorPage({
                           : 'Missing')}
                     </div>
                     <div>
-                      <strong>Official Source:</strong>{' '}
+                      <strong>Official India source:</strong>{' '}
                       {safeUrl ? (
                         <a href={safeUrl} target="_blank" rel="noopener noreferrer">
-                          Dated source <ExternalLink size={12} aria-hidden="true" />
+                          Open notice <ExternalLink size={12} aria-hidden="true" />
                         </a>
                       ) : (
                         <span>Unavailable (awaiting verification)</span>
@@ -978,7 +997,14 @@ export default function ProductRecallAggregatorPage({
                     </div>
                   </div>
 
-                  {cardMatch && cardMatch.matchOutcome !== 'no_listed_match' && (
+                  {rec.datedBulletin && (
+                    <p><a href={rec.datedBulletin} target="_blank" rel="noopener noreferrer">Dated IKEA bulletin (Singapore, PDF)</a>
+                      {' '}confirms the model and date codes. Use the India notice above for local remedies.</p>
+                  )}
+                  <p><a href={`https://github.com/GoldRay19/Civic-Help-Setu/issues/new?title=${encodeURIComponent('Recall correction: ' + rec.id)}`}
+                    target="_blank" rel="noopener noreferrer">Report a stale or mismatched notice</a>
+                    {' '}on public GitHub. Include the official link, date and discrepancy only. Omit personal details and serial numbers.</p>
+                  {cardMatch && (
                     <div className="recall-callout recall-callout--match">
                       <strong>Batch/Model Check ({cardMatch.matchOutcome}):</strong> {cardMatch.summary}
                     </div>
@@ -1089,7 +1115,7 @@ export default function ProductRecallAggregatorPage({
           {selectedRecord ? (
             <>
               <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', marginTop: 0 }}>
-                Active notice: <strong>{selectedRecord.productName}</strong> ({selectedRecord.noticeReference})
+                Selected notice: <strong>{selectedRecord.productName}</strong> ({selectedRecord.noticeReference})
               </p>
 
               <form onSubmit={handleSaveCaseNote}>
@@ -1129,7 +1155,7 @@ export default function ProductRecallAggregatorPage({
                     maxLength={MAX_EVIDENCE_NOTE_LENGTH}
                     value={draftNote}
                     onChange={(e) => setDraftNote(e.target.value)}
-                    placeholder="e.g. Cooker base stamp shows LOT-2026-024; stored unplugged in utility cabinet; receipt kept in folder."
+                    placeholder="e.g. Date stamp checked against the manufacturer notice."
                   />
                 </div>
 
@@ -1203,7 +1229,7 @@ export default function ProductRecallAggregatorPage({
                 className="recall-input"
                 value={obsProductHint}
                 onChange={(e) => setObsProductHint(e.target.value)}
-                placeholder="e.g. SurakshaChef PC-500X batch LOT-2026-024"
+                placeholder="e.g. IKEA E2038 date stamp 2313"
               />
             </div>
 
@@ -1284,6 +1310,7 @@ export default function ProductRecallAggregatorPage({
             {t('review.heading')} ({workspace.reviewItems.length})
           </h2>
 
+          <p>This review queue stays on your device. Use the report link on a notice to reach the site maintainers.</p>
           <form onSubmit={handleSubmitReviewItem} style={{ marginBottom: '1rem' }}>
             <div className="recall-form-grid">
               <div className="recall-field">
@@ -1321,7 +1348,7 @@ export default function ProductRecallAggregatorPage({
                 className="recall-input"
                 value={revProposedUpdate}
                 onChange={(e) => setRevProposedUpdate(e.target.value)}
-                placeholder="e.g. Cross-check CDSCO corrigendum dated 2026-11-20"
+                placeholder="Official notice link and date"
               />
             </div>
 

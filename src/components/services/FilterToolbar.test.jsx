@@ -17,6 +17,11 @@ describe('FilterToolbar grouping and header (#566)', () => {
     onDepartmentChange: vi.fn(),
     selectedState: 'All',
     selectedDistrict: 'All',
+    beneficiaryOptions: ['Students', 'Senior citizens'],
+    selectedBeneficiary: 'All',
+    onBeneficiaryChange: vi.fn(),
+    selectedScope: 'All',
+    onScopeChange: vi.fn(),
     districtOptions: [],
     onStateChange: vi.fn(),
     onDistrictChange: vi.fn(),
@@ -45,6 +50,10 @@ describe('FilterToolbar grouping and header (#566)', () => {
     expect(html).toContain('Authority &amp; Department');
     expect(html).toContain('State / District Scope');
     expect(html).toContain('Fee Structure &amp; Speed');
+    expect(html).toContain('Beneficiary group');
+    expect(html).toContain('Government scope');
+    expect(html).toContain('Students');
+    expect(html).toContain('Central');
   });
 
   it('renders active filter badge and reset all button when active filters exist', () => {
@@ -82,6 +91,48 @@ describe('FilterToolbar grouping and header (#566)', () => {
     expect(html).toContain('Difficulty:');
     expect(html).toContain('Easy');
     expect(html).toContain('Hard');
+  });
+
+
+  it('reflects the selected beneficiary and scope values in the controls', () => {
+    const html = renderToStaticMarkup(
+      <MemoryRouter>
+        <FilterToolbar
+          {...defaultProps}
+          selectedBeneficiary="Students"
+          selectedScope="Central"
+        />
+      </MemoryRouter>
+    );
+    expect(html).toContain('id="service-beneficiary-filter"');
+    expect(html).toContain('value="Students" selected');
+    expect(html).toContain('id="service-scope-filter"');
+    expect(html).toContain('value="Central" selected');
+  });
+
+  it('counts beneficiary and scope as active facets', () => {
+    const html = renderToStaticMarkup(
+      <MemoryRouter>
+        <FilterToolbar
+          {...defaultProps}
+          selectedBeneficiary="Senior citizens"
+          selectedScope="State"
+          hasActiveFilters
+        />
+      </MemoryRouter>
+    );
+    expect(html).toContain('2 active');
+    expect(html).toContain('Reset all');
+  });
+
+  it('keeps the default all-groups and all-scopes choices available', () => {
+    const html = renderToStaticMarkup(
+      <MemoryRouter><FilterToolbar {...defaultProps} /></MemoryRouter>
+    );
+    expect(html).toContain('All beneficiary groups');
+    expect(html).toContain('Central and state');
+    expect(html).toContain('State / district');
+    expect(html).toContain('Local body');
   });
 
   it('renders sort selector dropdown with available options', () => {

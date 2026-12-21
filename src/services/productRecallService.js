@@ -17,13 +17,13 @@ import {
   HUMAN_REVIEW_CATEGORIES,
   HUMAN_REVIEW_DECISIONS,
   PRODUCT_CATEGORIES,
-  PRODUCT_RECALL_RECORDS,
   RECALL_AUTHORITIES,
   RECALL_RECORD_ORIGINS,
   RECALL_STATUSES,
   REMEDY_TYPES,
   USER_JOURNEY_STEPS,
 } from '../data/productRecallFixtures.js';
+import { PRODUCT_RECALL_RECORDS, reviewedNotices } from '../data/productRecallNotices.js';
 import { INDIAN_STATES_AND_UTS } from '../data/jurisdictions.js';
 import {
   getApplicabilityLabel,
@@ -231,16 +231,14 @@ export function evaluateRecallVerificationAndProvenance(
     dates.hasMissingPublicationDate ||
     dates.hasMissingVerificationDate ||
     geography.isUnknown ||
-    !hasBatchScope;
+    !hasBatchScope ||
+    !hasModelScope;
 
   const canRelyOnBatchCompleteness =
-    Boolean(officialUrl) &&
+    !isIncomplete &&
     !isStale &&
     !hasConflicts &&
-    hasBatchScope &&
-    effectiveStatus !== 'awaiting_verification' &&
-    effectiveStatus !== 'unavailable' &&
-    effectiveStatus !== 'superseded';
+    ['active_recall', 'amended', 'published_notice'].includes(effectiveStatus);
 
   let statusMessage;
   if (effectiveStatus === 'superseded') {
@@ -258,6 +256,8 @@ export function evaluateRecallVerificationAndProvenance(
       sourceAgeDays === null
         ? 'Verification date is missing or invalid; re-verify against the official source.'
         : `Last verified ${sourceAgeDays} days ago (exceeds ${maxAgeDays}-day freshness window). Re-check the dated official URL for amendments or closure.`;
+  } else if (effectiveStatus === 'published_notice') {
+    statusMessage = 'Published notice. Check the issuer for current programme status.';
   } else if (effectiveStatus === 'amended') {
     statusMessage = `Amended official notice verified on ${dates.verificationDate} (includes supersession/amendment history).`;
   } else if (effectiveStatus === 'closed_resolved') {
@@ -348,7 +348,7 @@ export function matchProductModelAndBatch(record, queryInput = {}, nowMs = Date.
   const ranges = Array.isArray(record?.batchRanges) ? record.batchRanges : [];
 
   const modelMatched = modelToken
-    ? models.find((m) => m === modelToken || m.includes(modelToken) || modelToken.includes(m)) || null
+    ? models.find((m) => m === modelToken) || null
     : null;
 
   let batchMatched = null;
@@ -360,6 +360,15 @@ export function matchProductModelAndBatch(record, queryInput = {}, nowMs = Date.
         batchMatched = `${batchToken} (in range ${rangeHit.prefix}${rangeHit.start}..${rangeHit.end})`;
       }
     }
+  }
+
+  if (record?.brand && queryInput.brand && queryInput.brand !== 'All' &&
+      cleanCodeToken(queryInput.brand) !== cleanCodeToken(record.brand)) {
+    return {
+      matchOutcome: 'brand_mismatch', matched: false, uncertain: true,
+      summary: 'The brand differs. Check the product label and the issuer’s notice.',
+      matchedModel: null, matchedBatch: null,
+    };
   }
 
   if (evaluation.effectiveStatus === 'superseded' && (modelMatched || batchMatched)) {
@@ -391,9 +400,18 @@ export function matchProductModelAndBatch(record, queryInput = {}, nowMs = Date.
       matched: Boolean(modelMatched || batchMatched),
       uncertain: true,
       summary:
-        'Official batch data for this notice is incomplete, stale (>180 days), or unverified. Cannot confirm whether your unit is included or excluded.',
+        (batchMatched ? 'Lot code appears in the notice. ' : modelMatched ? 'Model appears in the notice. ' : '') +
+        'The identifiers or notice status are incomplete, stale or unverified. Confirm with the issuer. This is not a safety clearance.',
       matchedModel: modelMatched,
       matchedBatch: batchMatched,
+    };
+  }
+
+  if (modelMatched && batchMatched && record.brand && (!queryInput.brand || queryInput.brand === 'All')) {
+    return {
+      matchOutcome: 'verify_brand', matched: true, uncertain: true,
+      summary: 'Both codes appear together. Select the brand on your label and confirm with the issuer.',
+      matchedModel: modelMatched, matchedBatch: batchMatched,
     };
   }
 
@@ -402,7 +420,7 @@ export function matchProductModelAndBatch(record, queryInput = {}, nowMs = Date.
       matchOutcome: 'exact_match',
       matched: true,
       uncertain: false,
-      summary: `Matches recalled model (${modelMatched}) and batch (${batchMatched}) in dated notice ${record.noticeReference || record.id}.`,
+      summary: `Model ${modelMatched} and batch ${batchMatched} appear together in ${record.noticeReference || record.id}. Check the official source for instructions and updates.`,
       matchedModel: modelMatched,
       matchedBatch: batchMatched,
     };
@@ -412,10 +430,10 @@ export function matchProductModelAndBatch(record, queryInput = {}, nowMs = Date.
     return {
       matchOutcome: 'batch_match',
       matched: true,
-      uncertain: modelToken ? true : false,
+      uncertain: true,
       summary: modelToken
         ? `Batch ${batchMatched} matches this notice, though the entered model (${modelToken}) did not match listed models (${models.join(', ') || 'none'}). Double-check the product label.`
-        : `Batch ${batchMatched} matches listed affected batches in ${record.noticeReference || record.id}.`,
+        : `Batch ${batchMatched} appears in ${record.noticeReference || record.id}. Verify the model before drawing conclusions.`,
       matchedModel: modelMatched,
       matchedBatch: batchMatched,
     };
@@ -437,7 +455,7 @@ export function matchProductModelAndBatch(record, queryInput = {}, nowMs = Date.
   return {
     matchOutcome: 'no_listed_match',
     matched: false,
-    uncertain: false,
+    uncertain: true,
     summary:
       'Entered model/batch does not match the codes listed in this dated notice. This is not a safety guarantee if labels are worn or other notices exist.',
     matchedModel: null,
@@ -644,6 +662,7 @@ export function filterRecallRecords(records = PRODUCT_RECALL_RECORDS, filters = 
   const {
     state = 'All',
     district = 'All',
+    brand = 'All',
     category = 'All',
     authorityId = 'All',
     status = 'All',
@@ -680,6 +699,8 @@ export function filterRecallRecords(records = PRODUCT_RECALL_RECORDS, filters = 
         }
       }
 
+      if (brand !== 'All' && normalizeText(rec.brand || '') !== normalizeText(brand)) return false;
+
       if (category !== 'All' && rec.category !== category) {
         return false;
       }
@@ -697,6 +718,7 @@ export function filterRecallRecords(records = PRODUCT_RECALL_RECORDS, filters = 
           [
             rec.title,
             rec.plainTitle,
+            rec.brand,
             rec.productName,
             rec.manufacturerName,
             rec.noticeReference,
@@ -768,11 +790,12 @@ export async function executeRecallLookup(fetcher, filters = {}, nowMs = Date.no
         userMessage: 'Recall lookup returned an unexpected format. No unverified records were inferred.',
       };
     }
-    const records = filterRecallRecords(raw, filters, nowMs);
+    const reviewed = reviewedNotices(raw);
+    const records = filterRecallRecords(reviewed, filters, nowMs);
     return {
       ok: true,
       records,
-      totalRecords: raw.length,
+      totalRecords: reviewed.length,
       errorCode: null,
       userMessage: '',
     };
@@ -951,7 +974,8 @@ export function buildPrintableCaseSummary({
     `Record Origin: ${normalized.recordOrigin}`,
     `Geography Scope: ${normalized.geography.label}`,
     `Status: ${ev.effectiveStatus} (${ev.statusMessage})`,
-    `Publication Date: ${normalized.dates.publicationDate || 'Not specified'}`,
+    ...(normalized.datedBulletin ? [`Dated bulletin: ${normalized.datedBulletin}`] : []),
+    `${normalized.dateLabel || 'Publication Date'}: ${normalized.dates.publicationDate || 'Not specified'}`,
     `Verification Date: ${normalized.dates.verificationDate || 'Not specified'}`,
     `Effective Window: ${normalized.dates.effectiveFrom || 'Not specified'} to ${normalized.dates.effectiveTo || 'Not specified in notice'}`,
     `Official Source URL: ${normalized.officialSourceUrl || 'Unavailable / awaiting verification'}`,
@@ -996,6 +1020,7 @@ export function buildSafeRecallShareUrl(filters = {}, origin = 'https://civic-he
   const params = new URLSearchParams();
   if (filters.state && filters.state !== 'All') params.set('state', filters.state);
   if (filters.district && filters.district !== 'All') params.set('district', filters.district);
+  if (filters.brand && filters.brand !== 'All') params.set('brand', filters.brand);
   if (filters.category && filters.category !== 'All') params.set('cat', filters.category);
   if (filters.authorityId && filters.authorityId !== 'All') params.set('auth', filters.authorityId);
   if (filters.status && filters.status !== 'All') params.set('status', filters.status);

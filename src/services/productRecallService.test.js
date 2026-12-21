@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { PRODUCT_RECALL_RECORDS, RECALL_RECORD_ORIGINS } from '../data/productRecallFixtures.js';
+import { SYNTHETIC_RECALL_FIXTURES as PRODUCT_RECALL_RECORDS, RECALL_RECORD_ORIGINS } from '../data/productRecallFixtures.js';
 import {
   buildHazardActionSummary,
   buildPrintableCaseSummary,
@@ -243,5 +243,36 @@ describe('productRecallService (#3823)', () => {
     });
     expect(shareUrl).toContain('state=Maharashtra');
     expect(shareUrl).not.toContain('SECRET-LOT-1');
+  });
+});
+
+describe('Reviewed recall notices (#3320)', () => {
+  const now = Date.parse('2026-12-22');
+  const [powerBank] = filterRecallRecords(undefined, { brand: 'IKEA' }, now);
+  const query = { brand: 'IKEA', modelQuery: 'E2038', batchQuery: '2313' };
+
+  it('only accepts paired full codes and treats missing, mismatched or stale data as uncertain', () => {
+    expect(matchProductModelAndBatch(powerBank, query, now).matchOutcome).toBe('exact_match');
+    for (const patch of [
+      { modelQuery: 'E20' }, { modelQuery: 'E2038X' }, { modelQuery: '' },
+      { batchQuery: '' }, { batchQuery: '2322' }, { brand: 'Apple' }, { brand: 'All' },
+    ]) {
+      expect(matchProductModelAndBatch(powerBank, { ...query, ...patch }, now).uncertain).toBe(true);
+    }
+    expect(matchProductModelAndBatch(powerBank, query, Date.parse('2027-12-22')).uncertain).toBe(true);
+    const [plug] = filterRecallRecords(undefined, { brand: 'DUDEJA' }, now);
+    expect(matchProductModelAndBatch(plug, { batchQuery: 'displ 50/24' }, now)).toMatchObject({
+      matched: true, uncertain: true,
+    });
+  });
+
+  it('never publishes observations or substituted instructions from a lookup', async () => {
+    const result = await executeRecallLookup(async () => [
+      { id: 'user-note', recordOrigin: 'user_observation' },
+      { id: powerBank.id, remedySummary: 'Unreviewed', officialSourceUrl: 'https://example.org' },
+    ], {}, now);
+    expect(result.records).toHaveLength(1);
+    expect(result.records[0].officialSourceUrl).toBe(powerBank.officialSourceUrl);
+    expect(result.records[0].remedySummary).toBe(powerBank.remedySummary);
   });
 });

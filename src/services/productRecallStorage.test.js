@@ -68,7 +68,7 @@ describe('productRecallStorage (#3823)', () => {
     storage.setItem(PRODUCT_RECALL_STORAGE_KEY, '{broken json');
     const loaded = loadRecallWorkspaceState(storage);
     expect(loaded.storageWarning).toContain('could not be parsed');
-    expect(loaded.state.reviewItems.length).toBeGreaterThan(0);
+    expect(loaded.state.reviewItems).toEqual([]);
   });
 
   it('persists separated user observations, human review decisions, and full clear', () => {

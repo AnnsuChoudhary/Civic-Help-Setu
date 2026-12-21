@@ -1,4 +1,7 @@
 import ServiceShortlistControls from '../components/services/ServiceShortlistControls';
+import ServiceUpdateHistoryPanel from '../components/services/ServiceUpdateHistoryPanel';
+import ServiceUsefulnessPrompt from '../components/services/ServiceUsefulnessPrompt';
+import './ServiceDetails.responsive-tables.css';
 import { useEffect, useState } from 'react';
 import ServiceSourceCitationDrawer from '../components/services/ServiceSourceCitationDrawer';
 import ServiceProcessTimeline from '../components/services/ServiceProcessTimeline';
@@ -370,6 +373,7 @@ const ServiceDetails = ({ previewService = null }) => {
               </div>
               <ServiceAvailabilityNotice serviceId={service.id} serviceName={service.name} />
               <ServiceSourceCitationDrawer service={service} />
+              <ServiceUpdateHistoryPanel service={service} />
               <ServiceProcessTimeline service={service} />
 
               <DocumentTypeExplainer service={service} />
@@ -1518,13 +1522,14 @@ const ServiceDetails = ({ previewService = null }) => {
                   Accessible Reader Preferences
                 </button>
               </div>
-              <div style={readerStyle}>
+              <div className="service-details__responsive-content" style={readerStyle}>
                 <ServiceGuide
                   service={service}
                   focusMode={focusMode}
                   onToggleFocusMode={toggleFocusMode}
                   onMakeChecklist={() => setShowMakeChecklistModal(true)}
                 />
+                {!isPreview && <ServiceUsefulnessPrompt serviceId={service.id} />}
               </div>
             </>
           )}

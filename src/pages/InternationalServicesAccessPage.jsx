@@ -1,4 +1,5 @@
 import PropertyPlanner from '../components/propertyPlanner/PropertyPlanner';
+import ApostillePlanner from '../components/apostille/ApostillePlanner';
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ALLOWED_RETENTION_DAYS,
@@ -16,6 +17,7 @@ import {
   TRANSLATION_PROVENANCE_STATUS,
   WORKFLOW_STATES,
 } from '../data/internationalServicesAccessData';
+import BirthGuide from '../components/birthGuide/BirthGuide';
 import {
   ALLOWED_REVIEWER_ROLES,
   buildPrintableChecklistSummary,
@@ -27,6 +29,7 @@ import {
   safeRouteInternationalService,
   validateNoCredentialsOrSensitiveData,
 } from '../services/internationalServicesAccessService';
+import FamilySupport from '../components/familySupport/FamilySupport';
 import {
   getInternationalAccessConsent,
   issueStoredShareGrant,
@@ -38,7 +41,9 @@ import {
 } from '../services/internationalServicesAccessStorage';
 import { LanguageContext } from '../context/LanguageContext';
 import { useOptionalAuth } from '../context/AuthContext';
+import MarriageNavigator from '../components/marriage/MarriageNavigator';
 import './InternationalServicesAccessPage.css';
+import PoaGuide from '../components/poaGuide/PoaGuide';
 
 const TAB_IDS = ['guidance', 'checklist', 'glossary', 'privacy', 'review'];
 
@@ -558,6 +563,7 @@ export default function InternationalServicesAccessPage({
       aria-labelledby="isa-page-title"
       data-workflow-state={safeMeta.workflowState}
     >
+      <BirthGuide />
       <header className="isa-header">
         <h1 id="isa-page-title">{copy.pageTitle}</h1>
         <p className="isa-subtitle">{copy.subtitle}</p>
@@ -606,6 +612,7 @@ export default function InternationalServicesAccessPage({
           </div>
         )}
       </header>
+      <ApostillePlanner />
 
       <section className="isa-controls-grid isa-no-print" aria-label="Jurisdiction, language and bandwidth controls">
         <div className="isa-field">
@@ -689,6 +696,7 @@ export default function InternationalServicesAccessPage({
           </label>
         </div>
       </section>
+      <MarriageNavigator />
 
       {routed.workflow.warnings.length > 0 && (
         <section aria-label="Active workflow and source warnings">
@@ -710,6 +718,8 @@ export default function InternationalServicesAccessPage({
           ))}
         </section>
       )}
+
+      <FamilySupport />
 
       <div
         className="isa-tabs isa-no-print"
@@ -736,6 +746,7 @@ export default function InternationalServicesAccessPage({
           </button>
         ))}
       </div>
+      <PoaGuide />
 
       {activeTab === 'guidance' && (
         <section id="isa-panel-guidance" role="tabpanel" aria-labelledby="isa-tab-guidance">

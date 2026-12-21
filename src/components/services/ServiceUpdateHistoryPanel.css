@@ -1,0 +1,94 @@
+.service-update-history {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid var(--border-light);
+  border-radius: 0.85rem;
+  background: var(--glass-bg);
+}
+.service-update-history header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  color: var(--accent-main);
+}
+.service-update-history header h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 0.98rem;
+}
+.service-update-history header p {
+  margin: 0.25rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+.service-update-history ol {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.service-update-history li {
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--border-light);
+  border-radius: 0.6rem;
+  background: var(--bg-main);
+}
+.service-update-history__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+}
+.service-update-history__actor {
+  padding: 0.12rem 0.4rem;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  font-weight: 700;
+}
+.service-update-history__actor--government {
+  color: #15803d;
+}
+.service-update-history__actor--maintainer {
+  color: #1d4ed8;
+}
+.service-update-history li p {
+  margin: 0.45rem 0;
+  color: var(--text-primary);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+.service-update-history__fields {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+.service-update-history li small {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--text-tertiary);
+  font-size: 0.7rem;
+}
+.service-update-history li a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.4rem;
+  color: var(--accent-main);
+  font-size: 0.74rem;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+.service-update-history a:focus-visible {
+  outline: 2px solid var(--accent-main);
+  outline-offset: 2px;
+}
+@media (max-width: 520px) {
+  .service-update-history {
+    padding: 0.75rem;
+  }
+}
