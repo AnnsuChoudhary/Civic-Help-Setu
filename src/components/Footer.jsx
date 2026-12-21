@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
 import { Shield } from 'lucide-react';
+import FooterFeedbackLink from './FooterFeedbackLink';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
 import { can } from '../services/accessControl';
-import FooterFeedbackLink from './FooterFeedbackLink';
 
 const focusRingStyle = {
   outline: '2px solid var(--text-primary)',
