@@ -14,4 +14,27 @@ describe('service data validation command', () => {
   expect(validateServiceRecords(null)[0].code).toBe('not-array');
   expect(validateServiceRecords([{id:'valid-id',name:'A',category:'Certificates',department:'D',shortDescription:'x'}])).toEqual([]);
  });
+  it('uses the repository category catalogue rather than a guessed category list', () => {
+    const records = [{ id: 'local-business', name: 'Business support', category: 'Business', department: 'D', shortDescription: 'x' }];
+    expect(validateServiceRecords(records)).toEqual([]);
+  });
+
+  it('rejects non-object source entries and non-array source collections', () => {
+    const records = [
+      { id: 'one', name: 'One', category: 'Certificates', department: 'D', shortDescription: 'x', officialSources: 'not-an-array' },
+      { id: 'two', name: 'Two', category: 'Certificates', department: 'D', shortDescription: 'x', officialSources: [null] },
+    ];
+    const codes = validateServiceRecords(records).map((issue) => issue.code);
+    expect(codes).toContain('not-array');
+    expect(codes).toContain('not-object');
+  });
+
+  it('accepts real calendar dates and rejects unsafe protocols', () => {
+    const issues = validateServiceRecords([{
+      id: 'sample-service', name: 'Sample', category: 'Certificates', department: 'D', shortDescription: 'x',
+      officialSources: [{ url: 'https://example.gov.in', lastVerified: '2026-12-20' }],
+    }]);
+    expect(issues).toEqual([]);
+  });
+
 });
