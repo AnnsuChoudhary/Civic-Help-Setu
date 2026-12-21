@@ -39,3 +39,17 @@ describe('privacy link presentation', () => {
     expect(html).not.toContain('https://');
   });
 });
+
+
+  it('keeps the privacy destination available as a normal keyboard link', () => {
+    const html = renderToStaticMarkup(<MemoryRouter><PrivacyInfoLink /></MemoryRouter>);
+    expect(html).toContain('<a ');
+    expect(html).toContain('href="/privacy"');
+    expect(html).not.toContain('tabindex="-1"');
+  });
+
+  it('does not claim that the summary replaces the full privacy information', () => {
+    const html = renderToStaticMarkup(<MemoryRouter><PrivacyInfoLink /></MemoryRouter>);
+    expect(html).toContain('Review the platform');
+    expect(html).not.toContain('This summary is the complete privacy policy');
+  });
