@@ -10,7 +10,7 @@ export function readServiceShortlist(storage) {
     const parsed = raw ? JSON.parse(raw) : [];
     if (!Array.isArray(parsed)) return [];
     return parsed.filter((entry) => entry && typeof entry.id === 'string' && typeof entry.name === 'string')
-      .slice(0, SHORTLIST_LIMIT).map((entry) => ({ id: entry.id, name: entry.name.slice(0, 120), note: cleanNote(entry.note) }));
+      .slice(0, SHORTLIST_LIMIT).map((entry) => ({ id: entry.id, name: entry.name.slice(0, 120), note: containsSensitiveData(cleanNote(entry.note)) ? '' : cleanNote(entry.note) }));
   } catch { return []; }
 }
 export function writeServiceShortlist(entries, storage) {
