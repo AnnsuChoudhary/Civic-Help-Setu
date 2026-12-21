@@ -40,6 +40,7 @@ import {
   saveInternationalUserData,
   setInternationalAccessConsent,
 } from '../services/internationalServicesAccessStorage';
+import CitizenshipGuide from '../components/citizenshipGuide/CitizenshipGuide';
 import { LanguageContext } from '../context/LanguageContext';
 import { useOptionalAuth } from '../context/AuthContext';
 import MarriageNavigator from '../components/marriage/MarriageNavigator';
@@ -1012,6 +1013,7 @@ export default function InternationalServicesAccessPage({
         </section>
       )}
 
+      <CitizenshipGuide />
       {activeTab === 'privacy' && (
         <section id="isa-panel-privacy" role="tabpanel" aria-labelledby="isa-tab-privacy">
           <div className="isa-panel" data-testid="consent-controls-panel">
