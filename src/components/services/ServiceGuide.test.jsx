@@ -93,6 +93,22 @@ describe('ServiceGuide focus mode', () => {
     expect(html).toContain('guide-eligibility');
   });
 
+
+  it('adds the benefits section to guide navigation when benefits are present', () => {
+    const { buildGuideSections } = require('./ServiceGuide');
+    const sections = buildGuideSections({
+      id: 'benefit-nav',
+      benefits: ['Training support'],
+    });
+    expect(sections).toContainEqual({ id: 'guide-benefits', label: 'Benefits' });
+  });
+
+  it('does not add a benefits navigation item for empty arrays or whitespace', () => {
+    const { buildGuideSections } = require('./ServiceGuide');
+    expect(buildGuideSections({ benefits: [] }).some((section) => section.id === 'guide-benefits')).toBe(false);
+    expect(buildGuideSections({ benefits: '   ' }).some((section) => section.id === 'guide-benefits')).toBe(false);
+  });
+
   it('skips sections the service has no data for', () => {
     const html = renderToStaticMarkup(
       <ServiceGuide service={{ id: 'x', name: 'x' }} focusMode onToggleFocusMode={() => {}} />
