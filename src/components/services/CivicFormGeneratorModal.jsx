@@ -5,6 +5,15 @@ import { CIVIC_FORM_TEMPLATES } from '../../data/civicFormTemplates';
 import { populateFormTemplate } from '../../services/civicFormTemplateEngine';
 import FormTemplatePreview from './FormTemplatePreview';
 
+const FIELD_HELP = {
+  pincode: 'Enter the PIN code for this postal address (for example, 110001).',
+  contactNumber: 'Use a phone number where the department can reach you. Include the country or area code when needed.',
+  dateOfApplication: 'Use the date shown on your application acknowledgement or receipt.',
+  applicationNumber: 'Copy the reference exactly as printed on the acknowledgement, including letters, slashes or hyphens.',
+  address: 'Include the house or building, street or locality, city, state and postal PIN code.',
+  particulars: 'List each information request as a separate numbered point. Do not include passwords or OTPs.',
+};
+
 export default function CivicFormGeneratorModal({ isOpen, onClose, defaultService = {} }) {
   const modalRef = useModalKeyboard(isOpen, onClose);
 
@@ -116,11 +125,18 @@ export default function CivicFormGeneratorModal({ isOpen, onClose, defaultServic
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px' }}>
           {activeTemplate.fields.map(field => (
             <div key={field.key} style={{ gridColumn: field.type === 'textarea' ? '1 / -1' : 'auto' }}>
-              <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 600, color: '#475569', marginBottom: '4px' }}>
+              <label htmlFor={`civic-form-field-${field.key}`} style={{ display: 'block', fontSize: '0.78rem', fontWeight: 600, color: '#475569', marginBottom: '4px' }}>
                 {field.label} {field.required && <span style={{ color: '#dc2626' }}>*</span>}
               </label>
+              {FIELD_HELP[field.key] && (
+                <p id={`civic-form-field-${field.key}-help`} style={{ margin: '0 0 6px', fontSize: '0.74rem', color: '#64748b', lineHeight: 1.45 }}>
+                  {FIELD_HELP[field.key]}
+                </p>
+              )}
               {field.type === 'textarea' ? (
                 <textarea
+                  id={`civic-form-field-${field.key}`}
+                  aria-describedby={FIELD_HELP[field.key] ? `civic-form-field-${field.key}-help` : undefined}
                   rows="3"
                   value={fieldValues[field.key] || ''}
                   onChange={(e) => handleFieldChange(field.key, e.target.value)}
@@ -128,6 +144,8 @@ export default function CivicFormGeneratorModal({ isOpen, onClose, defaultServic
                 />
               ) : (
                 <input
+                  id={`civic-form-field-${field.key}`}
+                  aria-describedby={FIELD_HELP[field.key] ? `civic-form-field-${field.key}-help` : undefined}
                   type="text"
                   value={fieldValues[field.key] || ''}
                   onChange={(e) => handleFieldChange(field.key, e.target.value)}
