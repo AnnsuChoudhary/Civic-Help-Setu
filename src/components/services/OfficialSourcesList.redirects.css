@@ -1,0 +1,80 @@
+/* Make external portal transitions clear before a visitor leaves Civic Help Setu. */
+.official-source-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.official-source-card__visit-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 700;
+}
+.official-source-card__visit-label::after {
+  content: 'New tab';
+  display: inline-block;
+  padding: 0.1rem 0.35rem;
+  border: 1px solid var(--border-light);
+  border-radius: 0.3rem;
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.official-source-card:focus-visible {
+  outline: 3px solid var(--accent-main);
+  outline-offset: 3px;
+}
+.official-source-card:hover {
+  text-decoration: none;
+}
+.official-source-card__domain {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.official-source-redirect-note {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.65rem;
+  align-items: start;
+  line-height: 1.55;
+}
+.official-source-redirect-note p {
+  margin: 0;
+}
+.official-source-redirect-note strong {
+  color: var(--text-primary);
+}
+.official-source-redirect-note__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  margin-top: 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+.official-source-redirect-note__list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.official-source-redirect-note__list li::before {
+  content: '•';
+  color: var(--accent-main);
+}
+@media (max-width: 620px) {
+  .official-source-card {
+    padding: 0.9rem !important;
+  }
+  .official-source-card__visit-label {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .official-source-redirect-note {
+    padding: 0.7rem !important;
+    font-size: 0.76rem !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .official-source-card {
+    transition: none !important;
+  }
+}
