@@ -1,8 +1,9 @@
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 import process from 'node:process';
+import { SERVICE_CATEGORIES } from '../src/data/serviceCategories.js';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const CATEGORIES = new Set(['Certificates', 'Education', 'Employment', 'Finance', 'Health', 'Housing', 'Identity', 'Legal', 'Social Welfare', 'Transport', 'Utilities']);
+const CATEGORIES = new Set(SERVICE_CATEGORIES);
 const REQUIRED = ['id', 'name', 'category', 'department', 'shortDescription'];
 const isRecord = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 const validCalendarDate = (value) => {
@@ -13,11 +14,11 @@ const validCalendarDate = (value) => {
 const validHttpUrl = (value) => {
   try { const url = new URL(value); return ['http:', 'https:'].includes(url.protocol) && Boolean(url.hostname); } catch { return false; }
 };
-export function validateServiceRecords(records) {
+export function validateServiceRecords(records, { categories = CATEGORIES, fileName = 'src/data/services.js' } = {}) {
   const issues = []; const seenIds = new Map();
-  if (!Array.isArray(records)) return [{ file: 'src/data/services.js', field: 'default', code: 'not-array', message: 'Expected an array of service records.' }];
+  if (!Array.isArray(records)) return [{ file: fileName, field: 'default', code: 'not-array', message: 'Expected an array of service records.' }];
   records.forEach((record, index) => {
-    const file = `src/data/services.js[${index}]`;
+    const file = `${fileName}[${index}]`;
     if (!isRecord(record)) { issues.push({ file, field: 'record', code: 'not-object', message: 'Service record must be an object.' }); return; }
     for (const field of REQUIRED) if (typeof record[field] !== 'string' || !record[field].trim()) issues.push({ file, field, code: 'required', message: `Provide a non-empty ${field}.` });
     if (typeof record.id === 'string' && record.id.trim()) {
@@ -25,7 +26,7 @@ export function validateServiceRecords(records) {
       else seenIds.set(record.id, index);
       if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(record.id)) issues.push({ file, field: 'id', code: 'invalid-id', message: 'Use a lowercase kebab-case identifier.' });
     }
-    if (record.category && !CATEGORIES.has(record.category)) issues.push({ file, field: 'category', code: 'unknown-category', message: `Category "${record.category}" is not in the approved category list; verify it before adding it.` });
+    if (record.category && !categories.has(record.category)) issues.push({ file, field: 'category', code: 'unknown-category', message: `Category "${record.category}" is not in the approved category list; verify it before adding it.` });
     if (record.officialSources !== undefined && !Array.isArray(record.officialSources)) issues.push({ file, field: 'officialSources', code: 'not-array', message: 'officialSources must be an array when provided.' });
     for (const [sourceIndex, source] of (Array.isArray(record.officialSources) ? record.officialSources : []).entries()) {
       if (!isRecord(source)) { issues.push({ file, field: `officialSources[${sourceIndex}]`, code: 'not-object', message: 'Source entry must be an object.' }); continue; }
@@ -45,7 +46,7 @@ export async function loadAndValidateServiceData(filePath = path.join(ROOT, 'src
   if (!Array.isArray(dataModule.MOCK_SERVICES)) {
     throw new Error('The data module must export MOCK_SERVICES as an array.');
   }
-  return validateServiceRecords(dataModule.MOCK_SERVICES);
+  return validateServiceRecords(dataModule.MOCK_SERVICES, { fileName: path.relative(ROOT, absolutePath) });
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
