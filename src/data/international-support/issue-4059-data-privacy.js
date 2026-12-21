@@ -26,5 +26,55 @@ const journey = {
       "note": "Confirm current scope and procedure on the source website."
     }
   ]
+  workflow: {
+    "title": "Personal data rights request organiser",
+    "description": "Use this guided intake to structure a request or appeal and track the official response. Avoid entering confidential or identifying case information.",
+    "fields": [
+      {
+        "id": "organisation",
+        "label": "Organisation holding data",
+        "type": "text",
+        "required": false
+      },
+      {
+        "id": "requestType",
+        "label": "Request type",
+        "type": "select",
+        "options": [
+          "Access",
+          "Correction",
+          "Deletion",
+          "Restriction",
+          "Portability",
+          "Objection",
+          "Complaint"
+        ],
+        "required": false
+      },
+      {
+        "id": "sentDate",
+        "label": "Request sent date",
+        "type": "date",
+        "required": false
+      },
+      {
+        "id": "reference",
+        "label": "Request / complaint reference",
+        "type": "text",
+        "required": false
+      }
+    ],
+    "documents": [
+      "Applicable privacy law and controller identity",
+      "Identity verification method required by controller",
+      "Request wording and submission confirmation",
+      "Response deadline, extension and regulator complaint route"
+    ],
+    "actions": [
+      "Check the official procedure, eligibility, time limits and accepted submission channel.",
+      "Keep dated copies of notices and submitted requests in a secure place.",
+      "For court deadlines, urgent legal risks or protected disclosures, obtain qualified jurisdiction-specific support."
+    ]
+  }
 };
 export default journey;
