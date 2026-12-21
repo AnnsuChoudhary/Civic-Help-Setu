@@ -29,6 +29,7 @@ import SelectedServicesCsvExportControl from '../components/services/SelectedSer
 import CategoryBreadcrumbs from '../components/services/CategoryBreadcrumbs';
 import DirectoryShareLink from '../components/services/DirectoryShareLink';
 import { PERSONAL_DETAILS_NOTICE } from '../services/directoryShareLinkService';
+import { getFilterAnnouncement, sanitizeServiceFilterParams } from '../utils/serviceFilterUrlState';
 
 const Services = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -802,7 +803,7 @@ const Services = () => {
             />
           )}
         </div>
-        <p className="sr-only" role="status" aria-live="polite">{directoryAnnouncement}</p>
+        <p className="sr-only" role="status" aria-live="polite">{directoryAnnouncement}</p>\n        <p className="sr-only" role="status" aria-live="polite">{filterUrlAnnouncement}</p>
 
         {/* Floating Comparison Tray */}
         <ComparisonFloatingTray
