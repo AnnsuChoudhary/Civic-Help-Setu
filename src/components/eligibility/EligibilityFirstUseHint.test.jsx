@@ -20,4 +20,18 @@ describe('EligibilityFirstUseHint', () => {
     expect(html).toContain('aria-labelledby="eligibility-first-use-title"');
     expect(html).toContain('aria-hidden="true"');
   });
+
+  it('does not imply that the checker submits an application', () => {
+    const html = renderToStaticMarkup(<EligibilityFirstUseHint />);
+    expect(html).not.toContain('submit your application');
+    expect(html).not.toContain('guaranteed approval');
+  });
+
+  it('keeps the guidance concise and avoids collecting personal values in the hint', () => {
+    const html = renderToStaticMarkup(<EligibilityFirstUseHint />);
+    expect(html).not.toContain('Enter your Aadhaar number');
+    expect(html).not.toContain('Enter your bank account');
+    expect(html).toContain('review your answers');
+  });
+
 });
