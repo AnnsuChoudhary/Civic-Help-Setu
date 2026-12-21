@@ -62,6 +62,37 @@ describe('ServiceGuide focus mode', () => {
     expect(render(true)).toMatch(/<button[^>]*type="button"/);
   });
 
+
+  it('renders benefits only when the service record contains benefit data', () => {
+    const withBenefits = renderToStaticMarkup(
+      <ServiceGuide service={{ id: 'benefits', name: 'Benefits', benefits: ['Fee support', 'Priority processing'] }} />
+    );
+    expect(withBenefits).toContain('Benefits');
+    expect(withBenefits).toContain('Fee support');
+    expect(withBenefits).toContain('Priority processing');
+
+    const withoutBenefits = renderToStaticMarkup(
+      <ServiceGuide service={{ id: 'no-benefits', name: 'No benefits', documents: ['Identity proof'] }} />
+    );
+    expect(withoutBenefits).not.toContain('guide-benefits');
+  });
+
+  it('supports a single benefit string without fabricating additional entries', () => {
+    const html = renderToStaticMarkup(
+      <ServiceGuide service={{ id: 'one-benefit', name: 'One benefit', benefits: 'Reduced application fee' }} />
+    );
+    expect(html).toContain('Reduced application fee');
+    expect(html).not.toContain('Fee waiver');
+  });
+
+  it('skips malformed benefit values and keeps other sections available', () => {
+    const html = renderToStaticMarkup(
+      <ServiceGuide service={{ id: 'malformed', name: 'Malformed', benefits: 42, eligibility: ['Resident'] }} />
+    );
+    expect(html).not.toContain('guide-benefits');
+    expect(html).toContain('guide-eligibility');
+  });
+
   it('skips sections the service has no data for', () => {
     const html = renderToStaticMarkup(
       <ServiceGuide service={{ id: 'x', name: 'x' }} focusMode onToggleFocusMode={() => {}} />
