@@ -11,20 +11,20 @@ describe('shouldShowBackToTop', () => {
     expect(shouldShowBackToTop('/services/pan-card', 0)).toBe(false);
   });
 
-  it('does not show on short directory and utility routes', () => {
-    expect(shouldShowBackToTop('/services', 900)).toBe(false);
-    expect(shouldShowBackToTop('/eligibility', 900)).toBe(false);
-    expect(shouldShowBackToTop('/', 900)).toBe(false);
+  it('shows on any route once the visitor has scrolled far enough', () => {
+    expect(shouldShowBackToTop('/services', 900)).toBe(true);
+    expect(shouldShowBackToTop('/eligibility', 900)).toBe(true);
+    expect(shouldShowBackToTop('/privacy', 900)).toBe(true);
   });
 
   it('handles trailing slashes on service detail routes', () => {
     expect(shouldShowBackToTop('/services/pan-card/', 500)).toBe(true);
   });
 
-  it('rejects malformed or nested service paths', () => {
-    expect(shouldShowBackToTop('/services/', 500)).toBe(false);
-    expect(shouldShowBackToTop('/services/pan-card/feedback', 500)).toBe(false);
-    expect(shouldShowBackToTop('', 500)).toBe(false);
+  it('avoids showing the control on short account flows', () => {
+    expect(shouldShowBackToTop('/login', 900)).toBe(false);
+    expect(shouldShowBackToTop('/signup', 900)).toBe(false);
+    expect(shouldShowBackToTop('/verify-email', 900)).toBe(false);
   });
 
   it('accepts a numeric scroll position supplied by the browser', () => {
@@ -37,9 +37,9 @@ describe('shouldShowBackToTop', () => {
     expect(shouldShowBackToTop('/services/example', null)).toBe(false);
   });
 
-  it('matches only a single service identifier segment', () => {
-    expect(shouldShowBackToTop('/services/example/feedback', 900)).toBe(false);
-    expect(shouldShowBackToTop('/services/example/extra', 900)).toBe(false);
+  it('allows nested content pages when they are long enough', () => {
+    expect(shouldShowBackToTop('/services/example/feedback', 900)).toBe(true);
+    expect(shouldShowBackToTop('/privacy/data-controls', 900)).toBe(true);
   });
 
 
