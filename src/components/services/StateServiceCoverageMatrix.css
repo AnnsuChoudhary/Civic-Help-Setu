@@ -1,0 +1,122 @@
+.state-service-coverage {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid var(--border-light);
+  border-radius: 0.9rem;
+  background: var(--glass-bg);
+}
+.state-service-coverage header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+.state-service-coverage h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.state-service-coverage header p,
+.state-service-coverage__note {
+  margin: 0.35rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+.state-service-coverage header strong {
+  color: var(--text-primary);
+  font-size: 0.78rem;
+}
+.state-service-coverage__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0.9rem 0;
+}
+.state-service-coverage__filters label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.state-service-coverage__filters input,
+.state-service-coverage__filters select {
+  min-height: 2.3rem;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--border-light);
+  border-radius: 0.45rem;
+  background: var(--bg-main);
+  color: var(--text-primary);
+}
+.state-service-coverage__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.55rem;
+}
+.state-service-coverage__grid article {
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--border-light);
+  border-radius: 0.6rem;
+  background: var(--bg-main);
+}
+.state-service-coverage__grid article > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.25rem 0.4rem;
+  align-items: center;
+}
+.state-service-coverage__grid h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+.state-service-coverage__grid article > div span {
+  grid-column: 2;
+  color: var(--text-tertiary);
+  font-size: 0.67rem;
+}
+.state-service-coverage__grid article > strong {
+  display: block;
+  margin-top: 0.55rem;
+  color: var(--text-primary);
+  font-size: 0.75rem;
+}
+.state-service-coverage__grid article p {
+  min-height: 2.2em;
+  margin: 0.3rem 0;
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+.state-service-coverage__grid article a {
+  color: var(--accent-main);
+  font-size: 0.72rem;
+  text-decoration: underline;
+}
+.state-service-coverage__grid .has-records {
+  border-left: 3px solid #16a34a;
+}
+.state-service-coverage__grid .no-records {
+  border-left: 3px solid var(--border-light);
+}
+.state-service-coverage a:focus-visible,
+.state-service-coverage input:focus-visible,
+.state-service-coverage select:focus-visible {
+  outline: 2px solid var(--accent-main);
+  outline-offset: 2px;
+}
+@media (max-width: 540px) {
+  .state-service-coverage {
+    padding: 0.75rem;
+  }
+  .state-service-coverage__filters {
+    flex-direction: column;
+  }
+  .state-service-coverage__filters label,
+  .state-service-coverage__filters input,
+  .state-service-coverage__filters select {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
