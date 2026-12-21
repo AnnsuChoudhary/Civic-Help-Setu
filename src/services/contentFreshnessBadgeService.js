@@ -150,7 +150,8 @@ export function evaluateContentFreshness(service, options = {}) {
     };
   }
 
-  if (reviewedMs === null || ageDays === null) {
+  // A future-dated review is invalid metadata, not evidence of freshness.
+  if (reviewedMs === null || ageDays === null || ageDays < 0) {
     return {
       status: FRESHNESS_STATUSES.MISSING_DATE,
       lastReviewedDate: null,
