@@ -187,6 +187,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/misinformation-triage-arena') {
+        return (
+          normalizedPath === '/misinformation-triage-arena' ||
+          normalizedPath === '/civic-misinformation-triage' ||
+          normalizedPath === '/verify-before-you-share'
+        );
+      }
+
       if (normalizedTarget === '/public-data-viz-challenge') {
         return (
           normalizedPath === '/public-data-viz-challenge' ||
@@ -1716,6 +1724,11 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/community-energy-simulator',
                 label: t('nav.energySimulator', 'Community Energy Simulator'),
                 icon: Sun
+              })}
+              {renderNavLink({
+                to: '/misinformation-triage-arena',
+                label: t('nav.misinformationTriage', 'Misinformation Triage Arena'),
+                icon: ShieldCheck
               })}
               {renderNavLink({ to: '/accessibility-audit-workspace', label: 'Universal Accessibility Audit', icon: Scale })}
               {renderNavLink({ to: '/accessibility-tracker', label: 'Accessibility Complaint Tracker', icon: Scale })}
