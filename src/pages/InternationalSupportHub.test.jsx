@@ -19,6 +19,9 @@ describe('InternationalSupportHub', () => {
 
   it('renders topic-specific intake fields, documents and next steps', () => {
     expect(source).toContain('workflow.fields');
+    expect(source).toContain('const SelectedTool = selected?.tool');
+    expect(source).toContain('<SelectedTool />');
+    expect(source).toContain('DEDICATED FEATURE TOOL');
     expect(source).toContain('workflow.documents');
     expect(source).toContain('workflow.actions');
     expect(source).toContain('updateWorkflowAnswer');
