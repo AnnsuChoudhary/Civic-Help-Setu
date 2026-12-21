@@ -58,8 +58,9 @@ const hasNonEmptyString = (val) => typeof val === 'string' && val.trim().length 
 export const tokenize = (text) => {
   if (!text || typeof text !== 'string') return [];
   return text
-    .toLowerCase()
-    .replace(/[^a-z0-9\s]/g, ' ')
+    .normalize('NFKC')
+    .toLocaleLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
     .split(/\s+/)
     .filter((w) => w.length > 1 && !STOP_WORDS.has(w));
 };
@@ -374,7 +375,7 @@ export const computeServiceSimilarity = (serviceA, serviceB) => {
     titleScore = Math.min(titleOverlap, 0.35);
   }
 
-  // 2. Department Similarity (Weight 20%)
+  // 2. Department Similarity (Weight 17%)
   const deptA = (serviceA.department || serviceA.dept || '').trim().toLowerCase();
   const deptB = (serviceB.department || serviceB.dept || '').trim().toLowerCase();
   let deptScore = 0.0;
@@ -382,6 +383,14 @@ export const computeServiceSimilarity = (serviceA, serviceB) => {
     if (deptA === deptB) deptScore = 1.0;
     else deptScore = calculateTokenOverlap(tokenize(deptA), tokenize(deptB));
   }
+
+  // 2b. Category similarity (Weight 12%). Category is supporting evidence only;
+  // it cannot independently make a pair a duplicate.
+  const categoryA = String(serviceA.category || serviceA.serviceCategory || '').trim().toLowerCase();
+  const categoryB = String(serviceB.category || serviceB.serviceCategory || '').trim().toLowerCase();
+  const categoryScore = categoryA && categoryB
+    ? (categoryA === categoryB ? 1.0 : calculateTokenOverlap(tokenize(categoryA), tokenize(categoryB)))
+    : 0.0;
 
   // 3. Jurisdiction Match (Weight 15%)
   const jurA = extractJurisdictionText(serviceA).toLowerCase();
@@ -404,10 +413,11 @@ export const computeServiceSimilarity = (serviceA, serviceB) => {
   // Weighted aggregate score
   let totalScore = Number(
     (
-      titleScore * 0.40 +
-      deptScore * 0.20 +
+      titleScore * 0.36 +
+      deptScore * 0.17 +
+      categoryScore * 0.12 +
       jurScore * 0.15 +
-      descScore * 0.15 +
+      descScore * 0.10 +
       urlScore * 0.10
     ).toFixed(3)
   );
@@ -435,6 +445,13 @@ export const computeServiceSimilarity = (serviceA, serviceB) => {
     reasons.push('Offered by the same or closely related governing department');
   } else if (deptA || deptB) {
     differingFields.push('department');
+  }
+
+  if (categoryScore >= 0.60) {
+    matchedFields.push('category');
+    reasons.push(categoryScore === 1.0 ? `Same service category (${categoryA})` : 'Similar service categories');
+  } else if (categoryA || categoryB) {
+    differingFields.push('category');
   }
 
   if (jurScore === 1.0) {
@@ -506,6 +523,7 @@ export const computeServiceSimilarity = (serviceA, serviceB) => {
     breakdown: {
       title: titleScore,
       department: deptScore,
+      category: categoryScore,
       jurisdiction: jurScore,
       description: descScore,
       officialUrl: urlScore,
