@@ -70,13 +70,13 @@ import { useNetwork } from '../context/NetworkContext';
 import { logDiagnostic } from '../utils/diagnostics';
 
 import LanguageSwitcher from './LanguageSwitcher';
+import NavCurrentState from './navigation/NavCurrentState';
 import PlainLanguageToggle from './common/PlainLanguageToggle';
 import FocusModeNavToggle from './common/FocusModeNavToggle';
 import OfflineCacheStatusModal from './common/OfflineCacheStatusModal';
 import EmergencyHelplineModal from './emergency/EmergencyHelplineModal';
 import VoiceSearchInput from './common/VoiceSearchInput';
 import MultilingualVoiceNavigationModal from './navigation/MultilingualVoiceNavigationModal';
-import NavCurrentState from './navigation/NavCurrentState';
 
 const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
   const [isOpen, setIsOpen] = useState(
