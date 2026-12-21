@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import ApplicationChannelDirectory from '../components/services/ApplicationChannelDirectory';
 import MultiServicePreparationPanel from '../components/services/MultiServicePreparationPanel';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -159,6 +159,11 @@ const Services = () => {
     [searchParams, categories, departments]
   );
 
+  // Keep typing responsive while React recalculates the directory ranking in the background.
+  // The previous result set stays on screen until the deferred query has caught up.
+  const deferredSearchQuery = useDeferredValue(searchQuery);
+  const isSearchPending = searchQuery !== deferredSearchQuery;
+
   const selectedBeneficiary = searchParams.get('beneficiary') || 'All';
   const selectedScope = searchParams.get('scope') || 'All';
 
@@ -293,7 +298,7 @@ const Services = () => {
 
   const filteredServices = useMemo(() => {
     const ranked = rankAndFilterServices(allServices, {
-      searchQuery,
+      searchQuery: deferredSearchQuery,
       category: activeCategory,
       department: selectedDepartment,
       mode: selectedMode,
@@ -316,7 +321,7 @@ const Services = () => {
     });
   }, [
     allServices,
-    searchQuery,
+    deferredSearchQuery,
     activeCategory,
     selectedDepartment,
     selectedMode,
@@ -818,6 +823,7 @@ const Services = () => {
           sortBy={sortBy}
           onSortChange={handleSortChange}
           totalResults={filteredServices.length}
+          isSearchPending={isSearchPending}
           onResetFilters={handleResetFilters}
           hasActiveFilters={hasActiveFilters}
         />
@@ -838,6 +844,7 @@ const Services = () => {
           tabIndex={-1}
           role="region"
           aria-label="Service directory results"
+          aria-busy={isSearchPending}
         >
           {directoryState.status === 'loading' || directoryState.status === 'error' ? (
             <DirectoryStatePanel
@@ -858,7 +865,7 @@ const Services = () => {
                 <ServiceCard
                   key={service.id}
                   service={service}
-                  searchQuery={searchQuery}
+                  searchQuery={deferredSearchQuery}
                   isCompared={comparedIds.includes(service.id)}
                   compareDisabled={compareFull && !comparedIds.includes(service.id)}
                   onToggleCompare={handleToggleCompare}
@@ -869,7 +876,7 @@ const Services = () => {
           ) : (
             <DirectoryStatePanel
               status="empty"
-              searchQuery={searchQuery}
+              searchQuery={deferredSearchQuery}
               activeCategory={activeCategory}
               hasActiveFilters={hasFilterFacets}
               totalServices={allServices.length}

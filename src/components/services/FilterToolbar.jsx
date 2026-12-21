@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { MAX_SEARCH_LENGTH, MAX_ELIGIBILITY_LENGTH } from '../../utils/searchParams';
-import { Search, X, ArrowUpDown, RotateCcw } from 'lucide-react';
+import { Search, X, ArrowUpDown, RotateCcw, Loader2 } from 'lucide-react';
 import DepartmentFilterSelect from './DepartmentFilterSelect';
 import FeeAndSpeedFilter from './FeeAndSpeedFilter';
 import JurisdictionFilterSelect from './JurisdictionFilterSelect';
@@ -38,6 +38,7 @@ const FilterToolbar = ({
   sortBy,
   onSortChange,
   totalResults,
+  isSearchPending = false,
   onResetFilters,
   hasActiveFilters,
 }) => {
@@ -291,6 +292,18 @@ const FilterToolbar = ({
             <span>
               Showing <strong style={{ color: 'var(--text-primary)' }}>{totalResults}</strong> {totalResults === 1 ? 'service guide' : 'service guides'}
             </span>
+            {isSearchPending && (
+              <span
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+                aria-busy="true"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: 'var(--accent-main)', fontSize: '0.82rem', fontWeight: 600 }}
+              >
+                <Loader2 size={14} aria-hidden="true" className="animate-spin" />
+                Updating results…
+              </span>
+            )}
             {activeFilterCount > 0 && (
               <span
                 style={{
