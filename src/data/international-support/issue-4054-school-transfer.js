@@ -2,7 +2,6 @@ import { createElement as h, useState } from 'react';
 
 const journey = {
   "id": "school-transfer",
-  "issue": 4054,
   "title": "Overseas school admission and education records transfer",
   "category": "Education",
   "summary": "Prepare school records, transcripts, language assessments and admission enquiries.",
