@@ -142,6 +142,7 @@ export default function OfflineEmergencyCardInstalledView({
           id="offline-card-note"
           value={preferenceDraft.note}
           maxLength={OFFLINE_CARD_LIMITS.MAX_NOTE_LENGTH}
+          aria-describedby="offline-card-note-guidance"
           onChange={(event) => onPreferenceChange('note', event.target.value)}
           rows={3}
           style={{
@@ -155,6 +156,9 @@ export default function OfflineEmergencyCardInstalledView({
             resize: 'vertical',
           }}
         />
+        <p id="offline-card-note-guidance" aria-live="polite" style={{ margin: '0.3rem 0 0', fontSize: '0.76rem', color: 'var(--text-secondary)', textAlign: 'right' }}>
+          {preferenceDraft.note.length} of {OFFLINE_CARD_LIMITS.MAX_NOTE_LENGTH} characters used
+        </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', margin: '0.6rem 0' }}>
           <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.82rem' }}>
             <input
