@@ -3,6 +3,7 @@ import { Shield } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
 import { can } from '../services/accessControl';
+import PrivacyInfoLink from './PrivacyInfoLink';
 
 const focusRingStyle = {
   outline: '2px solid var(--text-primary)',
@@ -377,6 +378,7 @@ const Footer = () => {
             <ul
               style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.9rem', color: 'var(--text-secondary)' }}
             >
+              <li><PrivacyInfoLink /></li>
               <li>
                 <Link
                   to="/privacy"
