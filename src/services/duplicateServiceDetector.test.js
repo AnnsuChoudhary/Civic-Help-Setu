@@ -355,4 +355,29 @@ describe('duplicateServiceDetector service (#397, #1953)', () => {
       expect(testServices[1].archived).toBeUndefined();
     });
   });
+  describe('category and multilingual matching', () => {
+    it('uses category as supporting evidence without letting it create a duplicate by itself', () => {
+      const a = { id: 'a', name: 'Birth Registration', category: 'Certificates', department: 'Registrar', jurisdiction: 'Tamil Nadu', officialUrl: 'https://birth.example.gov.in' };
+      const b = { id: 'b', name: 'Death Registration', category: 'Certificates', department: 'Registrar', jurisdiction: 'Tamil Nadu', officialUrl: 'https://death.example.gov.in' };
+      const result = computeServiceSimilarity(a, b);
+      expect(result.breakdown.category).toBe(1);
+      expect(result.matchedFields).toContain('category');
+      expect(result.score).toBeLessThan(0.7);
+    });
+
+    it('reports different categories while retaining the rest of the comparison', () => {
+      const result = computeServiceSimilarity(
+        { id: 'a', name: 'Birth Certificate', category: 'Certificates', department: 'Registrar', officialUrl: 'https://a.gov.in' },
+        { id: 'b', name: 'Birth Certificate Download', category: 'Transport', department: 'Registrar', officialUrl: 'https://b.gov.in' },
+      );
+      expect(result.differingFields).toContain('category');
+      expect(result.breakdown.category).toBe(0);
+    });
+
+    it('tokenizes Hindi and other Unicode service titles without dropping the words', () => {
+      expect(tokenize('जन्म प्रमाण पत्र')).toEqual(['जन्म', 'प्रमाण', 'पत्र']);
+      expect(calculateTokenOverlap(tokenize('जन्म प्रमाण पत्र'), tokenize('जन्म प्रमाणपत्र'))).toBeGreaterThan(0);
+    });
+  });
+
 });
