@@ -22,4 +22,18 @@ describe('MobileDrawerCloseControl', () => {
     expect(typeof onClose).toBe('function');
     expect(renderToStaticMarkup(<MobileDrawerCloseControl onClose={onClose} />)).toContain('Close navigation menu');
   });
+
+  it('renders a visible heading so the control is understandable in context', () => {
+    const html = renderToStaticMarkup(<MobileDrawerCloseControl onClose={() => {}} />);
+    expect(html).toContain('Navigation');
+    expect(html).toContain('title="Close navigation menu"');
+  });
+
+  it('does not depend on a pointer-only interaction', () => {
+    const html = renderToStaticMarkup(<MobileDrawerCloseControl onClose={() => {}} />);
+    expect(html).toContain('type="button"');
+    expect(html).not.toContain('onMouse');
+    expect(html).toContain('aria-label="Close navigation menu"');
+  });
+
 });
