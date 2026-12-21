@@ -24,8 +24,7 @@
     "lhci:collect": "lhci collect",
     "lhci:assert": "lhci assert",
     "contracts:check": "node scripts/contracts/check.mjs",
-    "contracts:validate": "node scripts/contracts/validate.mjs",
-    "eval:service-search": "node scripts/evaluateServiceSearch.mjs"
+    "contracts:validate": "node scripts/contracts/validate.mjs"
   },
   "dependencies": {
     "@clerk/backend": "^3.33.1",
