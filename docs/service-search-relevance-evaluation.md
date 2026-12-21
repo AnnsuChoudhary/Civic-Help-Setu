@@ -3,7 +3,7 @@
 Run the deterministic catalogue evaluation with:
 
 ```bash
-npm run eval:service-search
+node scripts/evaluateServiceSearch.mjs
 ```
 
 The command uses the real `MOCK_SERVICES` catalogue and the production
