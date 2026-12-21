@@ -14,15 +14,16 @@ export const AccessibilityProvider = ({ children }) => {
   const [fontSizeScale, setFontSizeScale] = useState(initialPrefs.fontSizeScale);
   const [isHighContrast, setIsHighContrast] = useState(initialPrefs.isHighContrast);
   const [isDyslexicFont, setIsDyslexicFont] = useState(initialPrefs.isDyslexicFont);
+  const [isReducedMotion, setIsReducedMotion] = useState(initialPrefs.isReducedMotion);
 
   const [isSpeaking, setIsSpeaking] = useState(false);
 
   // Apply attributes to document root and persist
   useEffect(() => {
-    const prefs = { fontSizeScale, isHighContrast, isDyslexicFont };
+    const prefs = { fontSizeScale, isHighContrast, isDyslexicFont, isReducedMotion };
     applyA11yPrefs(prefs);
     saveA11yPrefs(prefs);
-  }, [fontSizeScale, isHighContrast, isDyslexicFont]);
+  }, [fontSizeScale, isHighContrast, isDyslexicFont, isReducedMotion]);
 
   // Keep other open tabs in sync
   useEffect(() => {
@@ -32,6 +33,7 @@ export const AccessibilityProvider = ({ children }) => {
       setFontSizeScale(prefs.fontSizeScale);
       setIsHighContrast(prefs.isHighContrast);
       setIsDyslexicFont(prefs.isDyslexicFont);
+      setIsReducedMotion(prefs.isReducedMotion);
     };
     window.addEventListener('storage', onStorage);
     return () => window.removeEventListener('storage', onStorage);
@@ -75,10 +77,15 @@ export const AccessibilityProvider = ({ children }) => {
     setIsDyslexicFont((prev) => !prev);
   };
 
+  const toggleReducedMotion = () => {
+    setIsReducedMotion((prev) => !prev);
+  };
+
   const resetAccessibility = () => {
     setFontSizeScale('normal');
     setIsHighContrast(false);
     setIsDyslexicFont(false);
+    setIsReducedMotion(false);
     stopSpeaking();
   };
 
@@ -92,6 +99,8 @@ export const AccessibilityProvider = ({ children }) => {
         toggleHighContrast,
         isDyslexicFont,
         toggleDyslexicFont,
+        isReducedMotion,
+        toggleReducedMotion,
         isSpeaking,
         speakText,
         stopSpeaking,
