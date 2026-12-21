@@ -88,3 +88,25 @@
 .ish-workflow-privacy{font-size:.75rem;line-height:1.5;color:var(--text-secondary,#64748b);margin:.8rem 0 0}
 @media(max-width:620px){.ish-workflow-fields{grid-template-columns:1fr}}
 @media print{.ish-guided-workflow{background:#fff;border:1px solid #aaa}.ish-workflow-field input,.ish-workflow-field select,.ish-workflow-field textarea{border-color:#aaa;background:#fff;color:#111}}
+
+.ish-feature-tool-panel{margin:1.25rem 0;padding:1rem;border:1px solid var(--border-main,#cbd5e1);border-radius:.85rem;background:var(--bg-subtle,#f8fafc)}
+.ish-feature-tool-heading{margin-bottom:.7rem}
+.ish-feature-tool-heading p{margin:.3rem 0;color:var(--text-secondary,#64748b);font-size:.82rem}
+.ish-dedicated-tool{display:grid;gap:.8rem}
+.ish-dedicated-tool h3{margin:.1rem 0;font-size:1.1rem}
+.ish-dedicated-tool>p{margin:0;font-size:.84rem;line-height:1.5;color:var(--text-secondary,#526174)}
+.ish-dedicated-tool form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.ish-tool-field{display:grid;gap:.35rem;min-width:0;font-size:.82rem;font-weight:650}
+.ish-tool-field input,.ish-tool-field select,.ish-tool-field textarea{width:100%;min-width:0;box-sizing:border-box;padding:.7rem .75rem;border:1px solid var(--border-main,#cbd5e1);border-radius:.55rem;background:var(--bg-main,#fff);color:var(--text-primary,inherit);font:inherit;font-weight:400}
+.ish-tool-field input:focus-visible,.ish-tool-field select:focus-visible,.ish-tool-field textarea:focus-visible{outline:2px solid var(--accent,#2563eb);outline-offset:2px}
+.ish-tool-actions{display:flex;flex-wrap:wrap;gap:.5rem;grid-column:1/-1}
+.ish-tool-actions button,.ish-tool-result button{padding:.55rem .8rem;border:1px solid var(--border-main,#cbd5e1);border-radius:.5rem;background:var(--bg-main,#fff);color:inherit;font:inherit;cursor:pointer}
+.ish-tool-actions button[type=submit]{background:var(--accent,#1d4ed8);color:#fff;border-color:transparent}
+.ish-tool-actions button:disabled{opacity:.5;cursor:not-allowed}
+.ish-tool-status{margin:0;padding:.6rem .75rem;border-radius:.5rem;background:var(--bg-main,#fff);font-size:.82rem}
+.ish-tool-result{padding:.8rem;border:1px solid var(--border-main,#cbd5e1);border-radius:.6rem;background:var(--bg-main,#fff)}
+.ish-tool-result h4{margin:0 0 .5rem}
+.ish-tool-result pre{max-height:22rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font: .78rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
+.ish-tool-privacy{font-size:.74rem!important;color:var(--text-secondary,#64748b)!important}
+@media(max-width:620px){.ish-dedicated-tool form{grid-template-columns:1fr}.ish-tool-actions{grid-column:auto}}
+@media print{.ish-feature-tool-panel{background:#fff;border:1px solid #aaa}.ish-tool-actions,.ish-tool-result button{display:none}.ish-tool-result pre{max-height:none;overflow:visible}}
