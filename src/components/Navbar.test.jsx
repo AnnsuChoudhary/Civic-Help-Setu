@@ -239,11 +239,8 @@ describe('Navbar active navigation and current-page cues (#575)', () => {
     expect(loginLink).not.toBeNull();
     expect(loginLink).toContain('aria-current="page"');
   });
-});
 
-
-
-describe('active navigation current-page label', () => {
+  describe('active navigation current-page label', () => {
   it('shows the explicit current label for the active services destination', () => {
     const html = renderNav('/services');
     const servicesLink = getLinkByHref(html, '/services');
@@ -265,4 +262,6 @@ describe('active navigation current-page label', () => {
     expect(servicesLink).toContain('Current');
     expect(servicesLink).toContain('aria-current="page"');
   });
+});
+
 });
