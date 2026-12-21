@@ -570,13 +570,21 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated cross-border scam evidence checklist progress, minimised chronology entries, and non-PII prep notes (zero OTPs, PINs, CVVs, passwords, full card numbers, Aadhaar, PAN, phone, emails, or remote-access codes)'
   },
-  'chs_climate_town_planner_v1': {
+'chs_climate_town_planner_v1': {
     owner: 'Learn/ClimateAdaptationTownPlanner',
     storageType: 'localStorage',
     classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
     retention: 'Only stored with explicit player consent; cleared on reset or consent withdrawal',
     consentRequired: true,
     description: 'Consent-gated synthetic practice progress for Climate Adaptation Town Planner (scenario ID, adapter ID, ward zone placements, and stage choices; zero personal data)'
+  },
+  'chs_overseas_tax_residency_v1': {
+    owner: 'Civic/OverseasTaxResidencyNavigator',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Consent-gated local storage with bounded retention (7/30/90 days), auto-expiry on read, revocable share grants, and immediate full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated overseas tax residency & DTAA checklist ticks, evidence status labels, non-PII preparation timelines, and revocable share grant metadata (zero passwords, OTPs, PAN, Aadhaar, SSN/ITIN, passport numbers, phone/email, IFSC, or document scans)'
   }
 };
 
