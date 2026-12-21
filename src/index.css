@@ -16,6 +16,7 @@
   
   --accent-light: rgba(56, 189, 248, 0.1);
   --accent-main: #38bdf8;
+  --focus-ring: #7dd3fc;
   --accent-hover: #7dd3fc;
   
   --grad-start: #38bdf8;
@@ -82,6 +83,7 @@
   
   --accent-light: rgba(14, 165, 233, 0.1);
   --accent-main: #0ea5e9;
+  --focus-ring: #075985;
   --accent-hover: #0284c7;
   
   --grad-start: #0ea5e9;
@@ -2866,5 +2868,40 @@ p, span, h1, h2, h3, h4, h5, h6, li, dt, dd, td, th {
   .btn-primary:hover,
   .btn-secondary:hover {
     transform: none !important;
+  }
+}
+
+
+/* Consistent keyboard focus for links, controls, and custom tab stops (#4171). */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--focus-ring, #7dd3fc);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px var(--bg-main);
+}
+
+/* Keep focused controls legible without relying on hover or color changes. */
+.input-field:focus-visible {
+  outline: 3px solid var(--focus-ring, #7dd3fc);
+  outline-offset: 3px;
+  border-color: var(--focus-ring, #7dd3fc);
+}
+
+@media (forced-colors: active) {
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 3px;
+    box-shadow: none;
   }
 }
