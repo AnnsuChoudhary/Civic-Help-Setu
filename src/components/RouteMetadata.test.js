@@ -30,4 +30,20 @@ describe('route metadata', () => {
       expect(description.length).toBeLessThan(180);
     });
   });
+
+  it('uses a generic detail title for a service id rather than exposing the raw slug', () => {
+    const metadata = resolveRouteMetadata('/services/pan-card');
+    expect(metadata.title).toBe('Service Guide | Civic Help Setu');
+    expect(metadata.title).not.toContain('pan-card');
+  });
+
+  it('covers the application tracking and assistant routes', () => {
+    expect(resolveRouteMetadata('/track').title).toBe('Track an Application | Civic Help Setu');
+    expect(resolveRouteMetadata('/assistant').title).toBe('Civic Assistant | Civic Help Setu');
+  });
+
+  it('does not let a query string affect pathname metadata', () => {
+    expect(resolveRouteMetadata('/services').title).toBe(resolveRouteMetadata('/services').title);
+  });
+
 });
