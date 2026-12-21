@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Building2, Clock, Gauge } from 'lucide-react';
+import ServiceCategoryIcon from './services/ServiceCategoryIcon';
 import UntranslatedBadge from './common/UntranslatedBadge';
 import ApplicabilityBadge from './services/ApplicabilityBadge';
 import ServiceOverview from './services/ServiceOverview';
@@ -79,7 +80,7 @@ const ServiceCard = ({
                 border: '1px solid rgba(56, 189, 248, 0.25)',
               }}
             >
-              {service.category}
+              <ServiceCategoryIcon category={service.category} />{service.category}
             </span>
             {service.difficulty && (
               <span
