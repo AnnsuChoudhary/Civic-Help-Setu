@@ -18,7 +18,7 @@ export const RECALL_MESSAGES = Object.freeze({
       'Jurisdiction-aware lookup of dated regulator and manufacturer recall notices, model/batch matching, supersession history, and private safety checklists.',
     'notice.boundaryTitle': 'Informational Safety Tool — Not Legal Advice or Compensation Ruling',
     'notice.boundaryBody':
-      'This aggregator summarises dated official notices from regulators (CCPA, FSSAI, BIS, CDSCO, State FDAs) and cross-checked manufacturer bulletins. It never invents deadlines, refund amounts, or legal entitlements, and never declares a product safe when batch or source data is incomplete.',
+      'This guide covers selected official notices from BIS and manufacturers. Check the issuer for changes. It never invents deadlines, refund amounts, or legal entitlements, and never declares a product safe when batch or source data is incomplete.',
     'notice.separationBanner':
       'Official Records vs. User Observations: Official regulator/manufacturer notices carry dated source URLs and verification dates. User-submitted observations are strictly separated, marked unverified, and require human review before any record change.',
     'notice.privacyBanner':
@@ -45,6 +45,7 @@ export const RECALL_MESSAGES = Object.freeze({
     'filters.reset': 'Reset filters',
     'filters.share': 'Copy safe filter link',
     'results.heading': 'Official Recall & Unsafe Goods Notices',
+    'status.published_notice': 'Published notice · confirm current status',
     'status.active_recall': 'Active Recall',
     'status.amended': 'Amended Notice',
     'status.superseded': 'Superseded (Replaced)',

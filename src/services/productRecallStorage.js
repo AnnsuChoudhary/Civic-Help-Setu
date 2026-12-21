@@ -9,7 +9,6 @@
  * - Supports per-notice note deletion, full reset, and sanitized JSON export.
  */
 
-import { INITIAL_HUMAN_REVIEW_ITEMS } from '../data/productRecallFixtures.js';
 import {
   MAX_EVIDENCE_NOTE_LENGTH,
   checkRecallPrivacyBoundary,
@@ -46,10 +45,7 @@ function createEmptyWorkspaceState() {
     schemaVersion: 1,
     notesByRecord: {},
     observations: [],
-    reviewItems: INITIAL_HUMAN_REVIEW_ITEMS.map((item) => ({
-      ...item,
-      auditHistory: [...item.auditHistory],
-    })),
+    reviewItems: [],
   };
 }
 
