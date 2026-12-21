@@ -42,8 +42,8 @@ describe('route metadata', () => {
     expect(resolveRouteMetadata('/assistant').title).toBe('Civic Assistant | Civic Help Setu');
   });
 
-  it('does not let a query string affect pathname metadata', () => {
-    expect(resolveRouteMetadata('/services').title).toBe(resolveRouteMetadata('/services').title);
+  it('uses the directory metadata for the pathname supplied by the router', () => {
+    expect(resolveRouteMetadata('/services').title).toBe('Service Directory | Civic Help Setu');
   });
 
 });
