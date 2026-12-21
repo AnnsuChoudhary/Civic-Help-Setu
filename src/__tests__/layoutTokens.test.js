@@ -28,4 +28,20 @@ describe('shared page layout tokens', () => {
     expect(css).toContain('@media (max-width: 992px)');
     expect(css).toContain('@media (max-width: 768px)');
   });
+
+  it('uses logical padding properties for writing-mode-safe page gutters', () => {
+    expect(css).toContain('padding-inline: var(--page-gutter);');
+    expect(css).toContain('padding-block: var(--section-space-y);');
+  });
+
+  it('preserves the legacy content-width token as a fallback', () => {
+    expect(css).toContain('--max-w-content: 1200px;');
+    expect(css).toContain('var(--page-max-width, var(--max-w-content))');
+  });
+
+  it('does not introduce a fixed page width', () => {
+    expect(css).not.toContain('width: 1200px;');
+    expect(css).not.toContain('min-width: 1200px;');
+  });
+
 });
