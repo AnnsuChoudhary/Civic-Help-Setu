@@ -9,8 +9,10 @@
   --bg-tag: #1c1c22;
   
   --text-primary: #ffffff;
-  --text-secondary: #a1a1aa;
-  --text-tertiary: #71717a;
+  --text-secondary: #b4b4bd;
+  --text-tertiary: #a1a1aa;
+  --text-muted: #b4b4bd;
+  --border-interactive: rgba(255, 255, 255, 0.28);
   
   --accent-light: rgba(56, 189, 248, 0.1);
   --accent-main: #38bdf8;
@@ -73,8 +75,10 @@
   --bg-tag: #f4f4f5;
   
   --text-primary: #09090b;
-  --text-secondary: #52525b;
-  --text-tertiary: #71717a;
+  --text-secondary: #45454f;
+  --text-tertiary: #52525b;
+  --text-muted: #45454f;
+  --border-interactive: rgba(0, 0, 0, 0.3);
   
   --accent-light: rgba(14, 165, 233, 0.1);
   --accent-main: #0ea5e9;
@@ -237,10 +241,27 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: var(--border-light);
+  background: var(--glass-bg-hover);
+  border-color: var(--border-interactive);
   transform: translateY(-2px);
   box-shadow: var(--shadow-glow);
+}
+
+.btn-secondary:focus-visible,
+.btn:focus-visible {
+  outline: 3px solid var(--accent-main);
+  outline-offset: 3px;
+}
+
+.btn-secondary:disabled,
+.btn-secondary[aria-disabled="true"] {
+  color: var(--text-tertiary);
+  border-color: var(--border-light);
+  background: var(--glass-bg-subtle);
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+  opacity: 0.8;
 }
 
 /* Components */
