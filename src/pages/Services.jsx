@@ -6,6 +6,10 @@ import { loadDirectoryServices, retryAnnouncement } from '../services/directoryL
 import ServiceCard from '../components/ServiceCard';
 import RegionalDirectoryStatus from '../components/services/RegionalDirectoryStatus';
 import FilterToolbar from '../components/services/FilterToolbar';
+import SchemeDeadlineTracker from '../components/services/SchemeDeadlineTracker';
+import GovernmentResponsibilityExplainer from '../components/services/GovernmentResponsibilityExplainer';
+import StateServiceLandingPanel from '../components/services/StateServiceLandingPanel';
+import StateServiceCoverageMatrix from '../components/services/StateServiceCoverageMatrix';
 import QuickFilterPresets from '../components/services/QuickFilterPresets';
 import { QUICK_PRESETS } from '../components/services/quickPresets';
 import DirectoryStatePanel from '../components/services/DirectoryStatePanel';
@@ -100,6 +104,14 @@ const Services = () => {
     return ['All', ...new Set(allServices.map((s) => s.category))];
   }, [allServices]);
 
+  const beneficiaryOptions = useMemo(() => {
+    const values = allServices.flatMap((service) => {
+      const raw = service.beneficiaryGroup || service.targetBeneficiaries || service.beneficiaries || [];
+      return Array.isArray(raw) ? raw : [raw];
+    });
+    return [...new Set(values.filter((value) => typeof value === 'string' && value.trim()).map((value) => value.trim()))].sort();
+  }, [allServices]);
+
   const departments = useMemo(() => {
     return [...new Set(allServices.map((s) => s.department).filter(Boolean))];
   }, [allServices]);
@@ -143,6 +155,9 @@ const Services = () => {
     () => parseServiceFilters(searchParams, { categories, departments }),
     [searchParams, categories, departments]
   );
+
+  const selectedBeneficiary = searchParams.get('beneficiary') || 'All';
+  const selectedScope = searchParams.get('scope') || 'All';
 
   const {
     state: selectedState,
@@ -195,6 +210,8 @@ const Services = () => {
   const handleFeeChange = (fee) => updateParam('fee', fee, 'All');
   const handleSpeedChange = (speed) => updateParam('speed', speed, 'All');
   const handleSortChange = (sort) => updateParam('sort', sort, 'relevance');
+  const handleBeneficiaryChange = (value) => updateParam('beneficiary', value, 'All');
+  const handleScopeChange = (value) => updateParam('scope', value, 'All');
 
   const handleSelectPreset = (preset) => {
     if (!preset) {
@@ -260,7 +277,9 @@ const Services = () => {
     selectedFee !== 'All' ||
     selectedSpeed !== 'All' ||
     selectedState !== 'All' ||
-    selectedDistrict !== 'All'
+    selectedDistrict !== 'All' ||
+    selectedBeneficiary !== 'All' ||
+    selectedScope !== 'All'
   );
 
   const hasActiveFilters = Boolean(
@@ -270,7 +289,7 @@ const Services = () => {
   );
 
   const filteredServices = useMemo(() => {
-    return rankAndFilterServices(allServices, {
+    const ranked = rankAndFilterServices(allServices, {
       searchQuery,
       category: activeCategory,
       department: selectedDepartment,
@@ -282,6 +301,15 @@ const Services = () => {
       state: selectedState,
       district: selectedDistrict,
       sortBy,
+    });
+    return ranked.filter((service) => {
+      const rawBeneficiaries = service.beneficiaryGroup || service.targetBeneficiaries || service.beneficiaries || [];
+      const beneficiaries = (Array.isArray(rawBeneficiaries) ? rawBeneficiaries : [rawBeneficiaries])
+        .filter((value) => typeof value === 'string').map((value) => value.toLowerCase());
+      const beneficiaryMatch = selectedBeneficiary === 'All' || beneficiaries.some((value) => value.includes(selectedBeneficiary.toLowerCase()));
+      const level = typeof service.jurisdiction === 'object' ? service.jurisdiction?.level : (String(service.jurisdiction || '').toLowerCase() === 'national' ? 'national' : 'state');
+      const scopeMatch = selectedScope === 'All' || (selectedScope === 'Central' ? level === 'national' : selectedScope === 'State' ? level === 'state' || level === 'district' : level === 'local');
+      return beneficiaryMatch && scopeMatch;
     });
   }, [
     allServices,
@@ -295,6 +323,8 @@ const Services = () => {
     selectedSpeed,
     selectedState,
     selectedDistrict,
+    selectedBeneficiary,
+    selectedScope,
     sortBy,
   ]);
 
@@ -750,6 +780,8 @@ const Services = () => {
         </p>
 
         {/* Multi-Faceted Filter & Search Toolbar */}
+        <SchemeDeadlineTracker services={allServices} />
+        <GovernmentResponsibilityExplainer />
         <FilterToolbar
           searchQuery={searchQuery}
           onSearchChange={handleSearchChange}
@@ -780,6 +812,8 @@ const Services = () => {
         />
 
         <RegionalDirectoryStatus services={filteredServices} />
+        {selectedState !== 'All' && <StateServiceLandingPanel stateName={selectedState} services={allServices} />}
+        <StateServiceCoverageMatrix services={allServices} />
         <ApplicationChannelDirectory services={allServices} />
         <CategoryBreadcrumbs
           category={activeCategory}
@@ -813,6 +847,7 @@ const Services = () => {
                 <ServiceCard
                   key={service.id}
                   service={service}
+                  searchQuery={searchQuery}
                   isCompared={comparedIds.includes(service.id)}
                   compareDisabled={compareFull && !comparedIds.includes(service.id)}
                   onToggleCompare={handleToggleCompare}
