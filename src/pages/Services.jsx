@@ -6,6 +6,8 @@ import { loadDirectoryServices, retryAnnouncement } from '../services/directoryL
 import ServiceCard from '../components/ServiceCard';
 import RegionalDirectoryStatus from '../components/services/RegionalDirectoryStatus';
 import FilterToolbar from '../components/services/FilterToolbar';
+import LifeSituationDiscoveryWizard from '../components/services/LifeSituationDiscoveryWizard';
+import '../components/services/LifeSituationDiscoveryWizard.css';
 import SchemeDeadlineTracker from '../components/services/SchemeDeadlineTracker';
 import GovernmentResponsibilityExplainer from '../components/services/GovernmentResponsibilityExplainer';
 import StateServiceLandingPanel from '../components/services/StateServiceLandingPanel';
@@ -133,6 +135,7 @@ const Services = () => {
 
 
 
+  const [lifeWizardOpen, setLifeWizardOpen] = useState(false);
   const [filterUrlAnnouncement, setFilterUrlAnnouncement] = useState('');
   useEffect(() => {
     const safeParams = sanitizeServiceFilterParams(searchParams, { categories, departments });
@@ -780,6 +783,14 @@ const Services = () => {
         </p>
 
         {/* Multi-Faceted Filter & Search Toolbar */}
+        <div className="life-situation-wizard-launch">
+          <button type="button" className="btn btn-secondary" onClick={() => setLifeWizardOpen(true)}>
+            Find services by life situation
+          </button>
+        </div>
+        {lifeWizardOpen && (
+          <LifeSituationDiscoveryWizard services={allServices} onClose={() => setLifeWizardOpen(false)} />
+        )}
         <SchemeDeadlineTracker services={allServices} />
         <GovernmentResponsibilityExplainer />
         <FilterToolbar
