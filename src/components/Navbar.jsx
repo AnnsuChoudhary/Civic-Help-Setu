@@ -70,6 +70,7 @@ import { useNetwork } from '../context/NetworkContext';
 import { logDiagnostic } from '../utils/diagnostics';
 
 import LanguageSwitcher from './LanguageSwitcher';
+import NavCurrentState from './navigation/NavCurrentState';
 import PlainLanguageToggle from './common/PlainLanguageToggle';
 import FocusModeNavToggle from './common/FocusModeNavToggle';
 import OfflineCacheStatusModal from './common/OfflineCacheStatusModal';
@@ -728,10 +729,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         </span>
 
         {active ? (
-          <span
-            className="nav-drawer-indicator"
-            aria-hidden="true"
-          />
+          <NavCurrentState />
         ) : (
           <ChevronRight
             size={15}
