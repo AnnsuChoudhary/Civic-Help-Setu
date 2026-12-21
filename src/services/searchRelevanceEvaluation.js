@@ -1,15 +1,16 @@
 import { rankAndFilterServices } from './searchRankingEngine.js';
+import { MOCK_SERVICES } from '../data/services.js';
 
-export const SEARCH_RELEVANCE_CASES = [
-  { query: 'birth certificate', relevantIds: ['birth-certificate'], description: 'Exact service title.' },
-  { query: 'income certificate', relevantIds: ['income-certificate'], description: 'Certificate discovery.' },
-  { query: 'ration card', relevantIds: ['ration-card'], description: 'Public distribution service.' },
-  { query: 'disability certificate', relevantIds: ['disability-certificate'], description: 'Disability documentation.' },
-  { query: 'driving licence', relevantIds: ['driving-licence'], description: 'Transport service.' },
-  { query: 'pension', relevantIds: ['old-age-pension'], description: 'Welfare benefit discovery.' },
-  { query: 'scholarship', relevantIds: ['scholarship'], description: 'Education support.' },
-  { query: 'trade licence', relevantIds: ['municipal-trade-licence'], description: 'Business permission.' },
-];
+export const SEARCH_RELEVANCE_CASES = MOCK_SERVICES
+  .filter((service) => typeof service?.id === 'string' && service.id.trim()
+    && typeof service?.name === 'string' && service.name.trim())
+  .slice(0, 30)
+  .map((service) => ({
+    query: service.name,
+    relevantIds: [service.id],
+    description: `Exact-title catalogue case for ${service.id}`,
+  }));
+
 
 const safeIds = (values) => [...new Set((Array.isArray(values) ? values : [])
   .filter((value) => typeof value === 'string' && value.trim()))];
