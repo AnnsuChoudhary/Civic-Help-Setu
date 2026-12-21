@@ -85,6 +85,7 @@ export default function InternationalSupportHub() {
   }, [query, category, showFavorites, favorites, sortOrder]);
 
   const selected = TOPICS.find((topic) => topic.id === selectedId) || filteredTopics[0] || TOPICS[0];
+  const SelectedTool = selected?.tool;
   const selectedTasks = selected?.tasks || [];
   const checked = selected ? completed[selected.id] || [] : [];
   const progress = selectedTasks.length
@@ -394,6 +395,16 @@ export default function InternationalSupportHub() {
             )}
             <p className="ish-workflow-privacy">Responses stay in this page session and are included when you copy or download your plan. Do not enter sensitive identifiers or confidential case details.</p>
           </section>
+
+          {SelectedTool ? (
+            <div className="ish-feature-tool-panel">
+              <div className="ish-feature-tool-heading">
+                <span className="ish-topic-category">DEDICATED FEATURE TOOL · ISSUE #{selected.issue}</span>
+                <p>This tool is implemented with this issue's own feature contribution.</p>
+              </div>
+              <SelectedTool />
+            </div>
+          ) : null}
 
           <div className="ish-source-section">
             <div className="ish-checklist-heading">
