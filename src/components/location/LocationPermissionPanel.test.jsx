@@ -12,6 +12,7 @@ describe('LocationPermissionPanel', () => {
     expect(html).toContain('sort offices by distance');
     expect(html).toContain('Share my location');
     expect(html).toContain('Search by locality instead');
+    expect(html).toContain('id="office-locality-manual-search"');
     expect(html).not.toContain('role="alert"');
   });
 

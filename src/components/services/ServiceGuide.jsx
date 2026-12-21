@@ -11,6 +11,8 @@ import TermExplainer from '../TermExplainer';
 import RequirementNote from '../RequirementNote';
 import { getDocumentRequirements } from '../../services/requirementTypes';
 import ContentTypeBadge from './ContentTypeBadge';
+import SchemeEligibilityExplanationPanel from './SchemeEligibilityExplanationPanel';
+import './ServiceGuide.documents.css';
 
 const hasItems = (list) => Array.isArray(list) && list.length > 0;
 
@@ -67,20 +69,15 @@ const ServiceGuide = ({ service, focusMode = false, onToggleFocusMode, onMakeChe
         </div>
       )}
 
-      {hasItems(eligibility) && (
+      {hasItems(eligibility) ? (
         <div id="guide-eligibility" className="service-guide__block" tabIndex="-1">
-          <h3>Who can apply</h3>
-          <ContentTypeBadge type="official" />
-          <ul>
-            {eligibility.map((item, i) => (
-              <li key={i}>{item}</li>
-            ))}
-          </ul>
+          <SchemeEligibilityExplanationPanel service={service} />
         </div>
-      )}
+      ) : null}
 
       {hasItems(documents) && (
         <div id="guide-documents" className="service-guide__block" tabIndex="-1">
+          <SessionDocumentReadinessChecklist service={service} />
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.4rem' }}>
             <h3 style={{ margin: 0 }}>Documents you need</h3>
             {onMakeChecklist && (
@@ -102,17 +99,19 @@ const ServiceGuide = ({ service, focusMode = false, onToggleFocusMode, onMakeChe
             )}
           </div>
           <ContentTypeBadge type="official" />
-          <p className="req-intro">
+          <p className="req-intro service-guide__document-list-intro">
             Each item is labelled as an official requirement, a conditional
             requirement, an optional suggestion, or not verified.
           </p>
-          <ul>
+          <ul className="service-guide__documents">
             {documents.map((item, i) => {
               const terms = findJargonTerms(item);
               const topTerm = terms[0];
               return (
-                <li key={i}>
-                  <span>{item}</span>
+                <li key={i} className="service-guide__document-item">
+                  <div className="service-guide__document-main">
+                    <span className="service-guide__document-text">{item}</span>
+                  </div>
                   <RequirementNote requirement={requirements[i]} />
                   {topTerm && (
                     <>

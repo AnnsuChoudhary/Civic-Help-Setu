@@ -6,6 +6,7 @@ import FeeAndSpeedFilter from './FeeAndSpeedFilter';
 import JurisdictionFilterSelect from './JurisdictionFilterSelect';
 import { useVoiceSearch } from '../../hooks/useVoiceSearch';
 import VoiceSearchPanel, { VoiceMicButton } from '../common/VoiceSearchPanel';
+import './FilterToolbar.responsive.css';
 
 const FilterToolbar = ({
   searchQuery,
@@ -109,6 +110,7 @@ const FilterToolbar = ({
     >
       {/* Top Section: Prominent Search Input & Status Summary */}
       <div
+        className="service-search-row"
         style={{
           display: 'flex',
           flexWrap: 'wrap',
@@ -118,6 +120,7 @@ const FilterToolbar = ({
         }}
       >
         <div
+          className="service-search-control"
           style={{ position: 'relative', flex: '1 1 340px' }}
           onBlur={(event) => {
             if (!event.currentTarget.contains(event.relatedTarget)) {
@@ -155,7 +158,7 @@ const FilterToolbar = ({
             aria-expanded={suggestionsOpen && searchSuggestions.length > 0}
             aria-controls={suggestionListId}
             aria-activedescendant={activeSuggestion >= 0 ? `service-suggestion-${activeSuggestion}` : undefined}
-            className="input-field"
+            className="input-field service-search-input"
             style={{
               padding: '0.75rem 5.4rem 0.75rem 3rem',
               fontSize: '0.95rem',
@@ -176,6 +179,7 @@ const FilterToolbar = ({
               alignItems: 'center',
               gap: '0.35rem',
             }}
+            className="service-search-actions"
           >
             {searchQuery && (
               <button
@@ -264,7 +268,7 @@ const FilterToolbar = ({
         </div>
 
         {/* Results Counter & Reset Filter Pill */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+        <div className="service-search-summary" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
           <div
             style={{
               display: 'inline-flex',

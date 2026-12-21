@@ -8,6 +8,7 @@ import {
   Search,
   CheckCircle2,
 } from 'lucide-react';
+import './NearbyOfficesEmptyState.css';
 
 /**
  * NearbyOfficesEmptyState Component
@@ -110,8 +111,8 @@ const NearbyOfficesEmptyState = ({
         }}
       >
         {userCoords
-          ? `We could not find any facilitation centers within ${maxRadiusKm} km matching your current criteria. Consider expanding your radius or removing restrictive filters.`
-          : 'No centers match all active criteria. Without GPS location, results rely on state/district or keywords. Try relaxing one or more filter requirements.'}
+          ? `No matching centres were found within ${maxRadiusKm} km for these filters. This does not mean a service is unavailable; the directory may have limited coverage. Try a wider area or a different locality.`
+          : 'No centres match these search criteria. This does not mean the service does not exist: some centres may not yet be listed. Try another locality, state or district, or relax a filter.'}
       </p>
 
       {/* Breakdown of Active Restrictive Filters */}
