@@ -2,7 +2,6 @@ import { createElement as h, useState } from 'react';
 
 const journey = {
   "id": "legal-aid",
-  "issue": 4064,
   "title": "Foreign legal aid and community advice centre locator",
   "category": "Legal support",
   "summary": "Locate government-funded legal aid, public advice centres and recognised community support.",
