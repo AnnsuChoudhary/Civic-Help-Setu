@@ -20,6 +20,7 @@ export default function CivicFormGeneratorModal({ isOpen, onClose, defaultServic
   const [selectedTemplateId, setSelectedTemplateId] = useState(CIVIC_FORM_TEMPLATES[0].id);
   const activeTemplate = CIVIC_FORM_TEMPLATES.find(t => t.id === selectedTemplateId) || CIVIC_FORM_TEMPLATES[0];
 
+  const [fieldErrors, setFieldErrors] = useState({});
   const [fieldValues, setFieldValues] = useState({
     applicantName: 'Applicant Citizen',
     guardianName: '',
@@ -39,6 +40,17 @@ export default function CivicFormGeneratorModal({ isOpen, onClose, defaultServic
 
   const handleFieldChange = (key, val) => {
     setFieldValues(prev => ({ ...prev, [key]: val }));
+    setFieldErrors((prev) => {
+      if (!prev[key]) return prev;
+      const next = { ...prev };
+      delete next[key];
+      return next;
+    });
+  };
+
+  const validateRequiredField = (field, value) => {
+    if (!field.required || String(value || '').trim()) return;
+    setFieldErrors((prev) => ({ ...prev, [field.key]: `Please enter ${field.label.toLowerCase()}.` }));
   };
 
   const filledForm = populateFormTemplate(selectedTemplateId, fieldValues);
@@ -139,6 +151,10 @@ export default function CivicFormGeneratorModal({ isOpen, onClose, defaultServic
                   aria-describedby={FIELD_HELP[field.key] ? `civic-form-field-${field.key}-help` : undefined}
                   rows="3"
                   value={fieldValues[field.key] || ''}
+                  aria-required={Boolean(field.required)}
+                  aria-invalid={Boolean(fieldErrors[field.key])}
+                  aria-describedby={fieldErrors[field.key] ? `civic-form-field-${field.key}-error` : undefined}
+                  onBlur={(e) => validateRequiredField(field, e.target.value)}
                   onChange={(e) => handleFieldChange(field.key, e.target.value)}
                   style={{ width: '100%', padding: '8px 10px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.85rem' }}
                 />
@@ -148,9 +164,18 @@ export default function CivicFormGeneratorModal({ isOpen, onClose, defaultServic
                   aria-describedby={FIELD_HELP[field.key] ? `civic-form-field-${field.key}-help` : undefined}
                   type="text"
                   value={fieldValues[field.key] || ''}
+                  aria-required={Boolean(field.required)}
+                  aria-invalid={Boolean(fieldErrors[field.key])}
+                  aria-describedby={fieldErrors[field.key] ? `civic-form-field-${field.key}-error` : undefined}
+                  onBlur={(e) => validateRequiredField(field, e.target.value)}
                   onChange={(e) => handleFieldChange(field.key, e.target.value)}
                   style={{ width: '100%', padding: '8px 10px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.85rem' }}
                 />
+              )}
+              {fieldErrors[field.key] && (
+                <p id={`civic-form-field-${field.key}-error`} role="alert" style={{ margin: '5px 0 0', color: '#b91c1c', fontSize: '0.76rem' }}>
+                  {fieldErrors[field.key]}
+                </p>
               )}
             </div>
           ))}
