@@ -2,7 +2,6 @@ import { createElement as h, useState } from 'react';
 
 const journey = {
   "id": "local-registration",
-  "issue": 4042,
   "title": "Foreign local registration and new-arrival formalities",
   "category": "New arrival",
   "summary": "Identify address registration, resident-card, tax-number and other post-arrival steps.",
