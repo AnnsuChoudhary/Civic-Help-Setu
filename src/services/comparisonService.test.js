@@ -87,6 +87,42 @@ describe('buildComparisonMatrix', () => {
     });
   });
 
+  it('compares purpose, beneficiary groups and benefits only when recorded', () => {
+    const first = {
+      id: 'scheme-a', name: 'Scheme A',
+      purpose: 'Support first-time home buyers',
+      beneficiaryGroup: 'First-time home buyers',
+      benefits: ['Interest subsidy'],
+    };
+    const second = {
+      id: 'scheme-b', name: 'Scheme B',
+      shortDescription: 'Provide affordable rental housing',
+      targetBeneficiaries: ['Low-income tenants'],
+      benefits: 'Monthly rental assistance',
+    };
+    const matrix = comparisonService.buildComparisonMatrix([first, second]);
+    const row = (key) => matrix.find((entry) => entry.key === key);
+    expect(row('purpose').values).toEqual([
+      ['Support first-time home buyers'],
+      ['Provide affordable rental housing'],
+    ]);
+    expect(row('beneficiaries').values[0]).toEqual(['First-time home buyers']);
+    expect(row('beneficiaries').values[1]).toEqual(['Low-income tenants']);
+    expect(row('benefits').values[0]).toEqual(['Interest subsidy']);
+    expect(row('benefits').values[1]).toEqual(['Monthly rental assistance']);
+    expect(row('purpose').differs).toBe(true);
+    expect(row('beneficiaries').differs).toBe(true);
+  });
+
+  it('marks comparison dimensions unavailable when the source record omits them', () => {
+    const matrix = comparisonService.buildComparisonMatrix([{ id: 'missing', name: 'Missing fields' }]);
+    ['purpose', 'beneficiaries', 'benefits'].forEach((key) => {
+      const row = matrix.find((entry) => entry.key === key);
+      expect(row.values).toEqual([[]]);
+      expect(row.allUnavailable).toBe(true);
+    });
+  });
+
   it('does not invent defaults for blank or malformed values', () => {
     const odd = { id: 'y', name: 'Odd', fees: '   ', eligibility: 'not-an-array', documents: ['', 'ID proof'] };
     const matrix = comparisonService.buildComparisonMatrix([odd]);
@@ -236,7 +272,7 @@ describe('getDifferencesSummary', () => {
 
   it('accurately tallies differing, identical, and unavailable attributes without declaring eligibility', () => {
     const summary = comparisonService.getDifferencesSummary([services[0], services[1]]);
-    expect(summary.totalRows).toBe(11);
+    expect(summary.totalRows).toBe(14);
     expect(summary.differingRows).toBeGreaterThan(0);
     expect(summary.totalRows).toBe(summary.differingRows + summary.identicalRows);
     expect(NON_ELIGIBILITY_NOTICE.toLowerCase()).toContain('does not declare or determine eligibility');
