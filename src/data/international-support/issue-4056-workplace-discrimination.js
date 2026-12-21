@@ -2,7 +2,6 @@ import { createElement as h, useState } from 'react';
 
 const journey = {
   "id": "workplace-discrimination",
-  "issue": 4056,
   "title": "Foreign workplace harassment and discrimination reporting",
   "category": "Work and rights",
   "summary": "Find labour inspectorates, equality bodies, legal aid and safe evidence-preservation guidance.",
