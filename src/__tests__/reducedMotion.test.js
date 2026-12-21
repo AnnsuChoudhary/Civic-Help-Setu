@@ -34,4 +34,21 @@ describe('system reduced-motion support', () => {
     expect(css).not.toContain('display: none !important');
     expect(css).not.toContain('visibility: hidden !important');
   });
+
+  it('keeps visible focus and status feedback available', () => {
+    expect(css).toContain(':focus-visible');
+    expect(css).toContain('outline:');
+    expect(css).not.toContain('opacity: 0 !important');
+  });
+
+  it('retains the separate user-controlled reduced-motion override', () => {
+    expect(css).toContain(':root[data-reduced-motion=\'true\'] *');
+    expect(css).toContain('animation-iteration-count: 1 !important;');
+  });
+
+  it('does not globally hide or disable interactive content', () => {
+    expect(css).not.toContain('pointer-events: none !important');
+    expect(css).not.toContain('display: none !important');
+  });
+
 });
