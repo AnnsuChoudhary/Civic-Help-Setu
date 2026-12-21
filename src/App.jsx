@@ -18,6 +18,7 @@ import OfflineBanner from './components/common/OfflineBanner';
 import BackToTop from './components/common/BackToTop';
 import RouteErrorFallback from './components/common/RouteErrorFallback';
 import RouteErrorBoundary from './components/common/RouteErrorBoundary';
+import RouteMetadata from './components/RouteMetadata';
 import { ServiceCardSkeletonGrid } from './components/ServiceCardSkeleton';
 const CitizenDataWallet = lazy(() => import('./pages/CitizenDataWallet'));
 
@@ -389,6 +390,7 @@ function AppRoot() {
               <NetworkProvider>
                 <ConfirmationDialogProvider>
                   <div className="app-layout" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', width: '100%', maxWidth: '100vw', overflowX: 'clip' }}>
+                    <RouteMetadata />
                     <OfflineBanner />
                     <SkipToContent />
                     <Navbar />

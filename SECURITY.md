@@ -191,3 +191,4 @@ If a finding does not apply to how this project uses the package, say why in the
 ## Questions about this policy
 
 For anything that is not a vulnerability, open a normal issue. If you think this policy is unclear or missing something, a pull request that improves this file is welcome.
+

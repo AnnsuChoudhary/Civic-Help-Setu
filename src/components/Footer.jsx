@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
 import { Shield } from 'lucide-react';
+import FooterFeedbackLink from './FooterFeedbackLink';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
 import { can } from '../services/accessControl';
+import PrivacyInfoLink from './PrivacyInfoLink';
 
 const focusRingStyle = {
   outline: '2px solid var(--text-primary)',
@@ -356,6 +358,7 @@ const Footer = () => {
                   {t('footer.openSourceLink', 'Open Source')}
                 </Link>
               </li>
+              <li><FooterFeedbackLink /></li>
               <li>
                 <Link
                   to="/open-source#contributors"
@@ -377,16 +380,7 @@ const Footer = () => {
             <ul
               style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.9rem', color: 'var(--text-secondary)' }}
             >
-              <li>
-                <Link
-                  to="/privacy"
-                  style={linkBaseStyle}
-                  onFocus={(e) => Object.assign(e.currentTarget.style, focusRingStyle)}
-                  onBlur={(e) => { e.currentTarget.style.outline = ''; e.currentTarget.style.outlineOffset = ''; }}
-                >
-                  {t('footer.privacy', 'Privacy Policy')}
-                </Link>
-              </li>
+              <li><PrivacyInfoLink /></li>
             </ul>
           </div>
         </nav>

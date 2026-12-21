@@ -104,3 +104,40 @@ describe('mobile navbar fit', () => {
     expect(css).not.toMatch(/^\.nav-brand \{ min-width: 0; \}/m);
   });
 });
+
+
+describe('language selector scope hint integration', () => {
+  beforeEach(() => vi.unstubAllGlobals());
+
+  it('keeps the scope hint visible while the menu is closed', () => {
+    const html = withLanguage('en', <LanguageSwitcher />);
+    expect(html).toContain('language-selector-hint');
+    expect(html).toContain('Changes the interface labels only.');
+  });
+
+  it('keeps the hint visible while the menu is open', () => {
+    const html = withLanguage('hi', <LanguageSwitcher defaultOpen />);
+    expect(html).toContain('language-selector-hint');
+    expect(html).toContain('official instructions');
+  });
+
+  it('does not claim that service records are translated when the UI language changes', () => {
+    const html = withLanguage('bn', <LanguageSwitcher />);
+    expect(html).toContain('remain in the language provided by their source');
+    expect(html).not.toContain('service records are translated');
+  });
+});
+
+
+  it('keeps the helper readable in the compact mobile variant', () => {
+    const html = withLanguage('hi', <LanguageSwitcher variant="mobile" />);
+    expect(html).toContain('language-selector-hint');
+    expect(html).toContain('Changes the interface labels only.');
+    expect(html).toContain('Select interface language.');
+  });
+
+  it('does not add unsupported language choices through the helper', () => {
+    const html = withLanguage('en', <LanguageSwitcher defaultOpen />);
+    expect(html).toContain('Choose Language / भाषा चुनें');
+    expect(html).not.toContain('Universal translation for all pages');
+  });

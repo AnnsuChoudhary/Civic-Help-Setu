@@ -9,6 +9,7 @@ import ApplicantProfileSwitcher from '../components/eligibility/ApplicantProfile
 import WelfareEligibilityMatrixTable from '../components/eligibility/WelfareEligibilityMatrixTable';
 import EligibilitySimulationWorkspace from '../components/eligibility/EligibilitySimulationWorkspace';
 import { getActiveApplicantProfile } from '../services/applicantProfileService';
+import EligibilityFirstUseHint from '../components/eligibility/EligibilityFirstUseHint';
 
 const Eligibility = () => {
   const [activeTab, setActiveTab] = useState('wizard');
@@ -82,6 +83,8 @@ const Eligibility = () => {
             Answer a few quick questions to see which key central and state civic schemes may be relevant to you. This is guidance, not an official eligibility decision.
           </p>
         </div>
+
+        <EligibilityFirstUseHint />
 
         {/* Tab switcher */}
         <div

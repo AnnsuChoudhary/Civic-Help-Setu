@@ -77,6 +77,7 @@ import OfflineCacheStatusModal from './common/OfflineCacheStatusModal';
 import EmergencyHelplineModal from './emergency/EmergencyHelplineModal';
 import VoiceSearchInput from './common/VoiceSearchInput';
 import MultilingualVoiceNavigationModal from './navigation/MultilingualVoiceNavigationModal';
+import MobileDrawerCloseControl from './navigation/MobileDrawerCloseControl';
 
 const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
   const [isOpen, setIsOpen] = useState(
@@ -1053,6 +1054,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               maxWidth: '450px'
             }}
           >
+            <MobileDrawerCloseControl onClose={() => { setIsOpen(false); menuButtonRef.current?.focus(); }} />
             {/* USER PROFILE */}
             {user && (
               <div
