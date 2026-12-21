@@ -26,5 +26,53 @@ const journey = {
       "note": "Confirm current scope and procedure on the source website."
     }
   ]
+  workflow: {
+    "title": "Money transfer complaint tracker",
+    "description": "Use this guided intake to organise the facts and questions to confirm with the relevant authority or regulated provider.",
+    "fields": [
+      {
+        "id": "provider",
+        "label": "Transfer provider",
+        "type": "text",
+        "required": false
+      },
+      {
+        "id": "transferDate",
+        "label": "Transfer date",
+        "type": "date",
+        "required": false
+      },
+      {
+        "id": "problem",
+        "label": "Problem type",
+        "type": "select",
+        "options": [
+          "Delayed transfer",
+          "Incorrect amount",
+          "Unexpected fee",
+          "Recipient not credited",
+          "Suspected fraud"
+        ],
+        "required": false
+      },
+      {
+        "id": "caseRef",
+        "label": "Provider complaint reference",
+        "type": "text",
+        "required": false
+      }
+    ],
+    "documents": [
+      "Transfer receipt and transaction reference (store securely)",
+      "Exchange rate and fee disclosure",
+      "Provider complaint and response timeline",
+      "Regulator or ombudsman escalation criteria"
+    ],
+    "actions": [
+      "Confirm the competent authority and current procedure for the countries involved.",
+      "Keep copies of correspondence and official reference numbers securely.",
+      "Do not enter identity numbers, financial credentials or confidential case documents in this planner."
+    ]
+  }
 };
 export default journey;
