@@ -42,4 +42,20 @@ describe('shouldShowBackToTop', () => {
     expect(shouldShowBackToTop('/services/example/extra', 900)).toBe(false);
   });
 
+
+  it('supports service identifiers containing hyphens and numbers', () => {
+    expect(shouldShowBackToTop('/services/birth-certificate-2026', 450)).toBe(true);
+  });
+
+  it('requires the visitor to pass the threshold, not merely reach it', () => {
+    expect(shouldShowBackToTop('/services/example', 299)).toBe(false);
+    expect(shouldShowBackToTop('/services/example', 300)).toBe(false);
+    expect(shouldShowBackToTop('/services/example', 301)).toBe(true);
+  });
+
+  it('does not display for a missing service identifier', () => {
+    expect(shouldShowBackToTop('/services', 1000)).toBe(false);
+    expect(shouldShowBackToTop('/services//', 1000)).toBe(false);
+  });
+
 });
