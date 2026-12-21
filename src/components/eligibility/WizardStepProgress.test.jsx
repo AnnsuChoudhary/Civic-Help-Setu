@@ -29,4 +29,21 @@ describe('WizardStepProgress', () => {
     expect(html).toContain('Profile: current');
     expect(html).toContain('Step 4: upcoming');
   });
+
+  it('keeps every stage represented when the workflow grows', () => {
+    const html = renderToStaticMarkup(<WizardStepProgress currentStep={3} totalSteps={5} labels={['One', 'Two', 'Three', 'Four', 'Five']} />);
+    expect(html).toContain('One: completed');
+    expect(html).toContain('Two: completed');
+    expect(html).toContain('Three: current');
+    expect(html).toContain('Four: upcoming');
+    expect(html).toContain('Five: upcoming');
+  });
+
+  it('uses safe defaults for zero or non-numeric totals', () => {
+    const zero = renderToStaticMarkup(<WizardStepProgress currentStep={0} totalSteps={0} />);
+    const invalid = renderToStaticMarkup(<WizardStepProgress currentStep="invalid" totalSteps="invalid" />);
+    expect(zero).toContain('Step 1 of 1');
+    expect(invalid).toContain('Step 1 of 1');
+  });
+
 });
