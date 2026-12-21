@@ -1,38 +1,30 @@
 import { useState, useEffect } from 'react';
+import { shouldOpenShortcutHelp, shouldToggleCommandPalette } from './commandPaletteShortcuts';
 
 export const useCommandPalette = () => {
   const [isPaletteOpen, setIsPaletteOpen] = useState(false);
   const [isShortcutsOpen, setIsShortcutsOpen] = useState(false);
 
   useEffect(() => {
-    const handleKeyDown = (e) => {
-      const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
-      const isInput = activeTag === 'input' || activeTag === 'textarea' || document.activeElement?.isContentEditable;
-
-      // Ctrl + K or Cmd + K
-      if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
-        e.preventDefault();
-        setIsPaletteOpen(prev => !prev);
+    const handleKeyDown = (event) => {
+      if (shouldToggleCommandPalette(event)) {
+        event.preventDefault();
+        setIsPaletteOpen((previous) => !previous);
         setIsShortcutsOpen(false);
         return;
       }
 
-      // '?' key when not inside an input
-      if (e.key === '?' && !isInput && !e.ctrlKey && !e.metaKey) {
-        e.preventDefault();
-        setIsShortcutsOpen(prev => !prev);
+      if (shouldOpenShortcutHelp(event)) {
+        event.preventDefault();
+        setIsShortcutsOpen((previous) => !previous);
         setIsPaletteOpen(false);
         return;
       }
 
-      // Escape
-      if (e.key === 'Escape') {
-        if (isPaletteOpen) {
-          e.preventDefault();
+      if (event.key === 'Escape') {
+        if (isPaletteOpen || isShortcutsOpen) {
+          event.preventDefault();
           setIsPaletteOpen(false);
-        }
-        if (isShortcutsOpen) {
-          e.preventDefault();
           setIsShortcutsOpen(false);
         }
       }
