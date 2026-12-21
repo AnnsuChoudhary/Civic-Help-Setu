@@ -1,4 +1,5 @@
 import ApostillePlanner from '../components/apostille/ApostillePlanner';
+import OciNavigator from '../components/ociNavigator/OciNavigator';
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ALLOWED_RETENTION_DAYS,
@@ -1141,6 +1142,8 @@ export default function InternationalServicesAccessPage({
           </div>
         </section>
       )}
+
+      <OciNavigator />
 
       {activeTab === 'review' && (
         <section id="isa-panel-review" role="tabpanel" aria-labelledby="isa-tab-review">
