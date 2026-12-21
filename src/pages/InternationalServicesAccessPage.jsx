@@ -40,6 +40,7 @@ import {
 import { LanguageContext } from '../context/LanguageContext';
 import { useOptionalAuth } from '../context/AuthContext';
 import MarriageNavigator from '../components/marriage/MarriageNavigator';
+import FellowshipNavigator from '../components/fellowshipNavigator/FellowshipNavigator';
 import './InternationalServicesAccessPage.css';
 
 const TAB_IDS = ['guidance', 'checklist', 'glossary', 'privacy', 'review'];
@@ -1244,6 +1245,7 @@ export default function InternationalServicesAccessPage({
           </div>
         </section>
       )}
+      <FellowshipNavigator />
     </main>
   );
 }
