@@ -1,3 +1,4 @@
+import ApostillePlanner from '../components/apostille/ApostillePlanner';
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ALLOWED_RETENTION_DAYS,
@@ -605,6 +606,7 @@ export default function InternationalServicesAccessPage({
           </div>
         )}
       </header>
+      <ApostillePlanner />
 
       <section className="isa-controls-grid isa-no-print" aria-label="Jurisdiction, language and bandwidth controls">
         <div className="isa-field">
