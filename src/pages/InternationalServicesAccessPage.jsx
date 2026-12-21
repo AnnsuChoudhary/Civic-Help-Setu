@@ -1,3 +1,4 @@
+import PropertyPlanner from '../components/propertyPlanner/PropertyPlanner';
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ALLOWED_RETENTION_DAYS,
@@ -808,6 +809,7 @@ export default function InternationalServicesAccessPage({
           )}
         </section>
       )}
+      <PropertyPlanner />
 
       {activeTab === 'checklist' && (
         <section id="isa-panel-checklist" role="tabpanel" aria-labelledby="isa-tab-checklist">
