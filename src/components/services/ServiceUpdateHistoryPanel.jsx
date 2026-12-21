@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import './ServiceUpdateHistoryPanel.css';
 import { History, ExternalLink } from 'lucide-react';
 import { safeHttpUrl } from '../../utils/safeContent';
 
