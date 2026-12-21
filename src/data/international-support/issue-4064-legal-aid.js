@@ -26,5 +26,61 @@ const journey = {
       "note": "Confirm current scope and procedure on the source website."
     }
   ]
+  workflow: {
+    "title": "Cross-border legal aid referral organiser",
+    "description": "Use this guided intake to organise the request and track the response from the institution or competent authority.",
+    "fields": [
+      {
+        "id": "country",
+        "label": "Country / jurisdiction",
+        "type": "text",
+        "required": false
+      },
+      {
+        "id": "matter",
+        "label": "Legal matter",
+        "type": "select",
+        "options": [
+          "Family",
+          "Employment",
+          "Immigration",
+          "Housing",
+          "Civil dispute",
+          "Criminal",
+          "Other"
+        ],
+        "required": false
+      },
+      {
+        "id": "urgency",
+        "label": "Urgency",
+        "type": "select",
+        "options": [
+          "Immediate safety concern",
+          "Deadline within 7 days",
+          "Deadline later",
+          "General enquiry"
+        ],
+        "required": false
+      },
+      {
+        "id": "language",
+        "label": "Preferred language / interpreter need",
+        "type": "text",
+        "required": false
+      }
+    ],
+    "documents": [
+      "Legal aid eligibility and means-test criteria",
+      "Official legal aid authority / bar referral route",
+      "Relevant deadlines and hearing notices",
+      "Translation and interpretation availability"
+    ],
+    "actions": [
+      "Contact the official records office or legal aid authority using a verified channel.",
+      "Record the request date, response deadline, fees and reference number.",
+      "Do not enter student numbers, passport numbers, passwords or confidential records in this planner."
+    ]
+  }
 };
 export default journey;
