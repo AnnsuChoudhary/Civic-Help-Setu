@@ -12,7 +12,7 @@ export const FEE_PREFERENCES_STORAGE_KEY = 'civic_service_fee_preferences';
 export const EXPIRY_THRESHOLD_DAYS = 365;
 
 const parseStrictIsoDate = (value) => {
-  if (typeof value !== 'string' || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return null;
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
   const [year, month, day] = value.split('-').map(Number);
   const timestamp = Date.UTC(year, month - 1, day);
   const parsed = new Date(timestamp);
