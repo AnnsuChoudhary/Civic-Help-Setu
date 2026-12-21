@@ -26,6 +26,61 @@ const journey = {
       "note": "Confirm current scope and procedure on the source website."
     }
   ]
+  workflow: {
+    "title": "Arrival registration planner",
+    "description": "Use this guided intake to organise the facts and questions to confirm with the relevant provider or authority.",
+    "fields": [
+      {
+        "id": "arrival",
+        "label": "Arrival date",
+        "type": "date",
+        "required": false
+      },
+      {
+        "id": "status",
+        "label": "Residence / visa status",
+        "type": "select",
+        "options": [
+          "Visitor",
+          "Student",
+          "Worker",
+          "Family member",
+          "Permanent resident",
+          "Other"
+        ],
+        "required": false
+      },
+      {
+        "id": "address",
+        "label": "Address proof available",
+        "type": "select",
+        "options": [
+          "Lease",
+          "Host declaration",
+          "Hotel / temporary stay",
+          "Not yet available"
+        ],
+        "required": false
+      },
+      {
+        "id": "office",
+        "label": "Registration office / portal",
+        "type": "text",
+        "required": false
+      }
+    ],
+    "documents": [
+      "Passport and relevant visa or permit",
+      "Proof of local address",
+      "Entry record or arrival confirmation",
+      "Appointment confirmation and copies"
+    ],
+    "actions": [
+      "Verify destination-specific requirements with the competent official authority or provider.",
+      "Keep copies of forms, correspondence and reference numbers in a secure location.",
+      "Do not enter passport numbers, bank account numbers, passwords or other sensitive identifiers here."
+    ]
+  }
 };
 
 export default journey;
