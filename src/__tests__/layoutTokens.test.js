@@ -51,4 +51,15 @@ describe('shared page layout tokens', () => {
     expect(css).not.toContain('.section { padding: 4rem 0; }');
   });
 
+
+  it('adjusts page gutters through tokens at narrow breakpoints', () => {
+    expect(css).toContain('--page-gutter: 1rem;');
+    expect(css).toContain('--page-gutter: 0.75rem;');
+    expect(css).not.toContain('padding-left: 0.75rem;\n    padding-right: 0.75rem;');
+  });
+
+  it('keeps mobile grid gaps connected to the shared token', () => {
+    expect(css).toContain('gap: var(--content-gap);');
+  });
+
 });
