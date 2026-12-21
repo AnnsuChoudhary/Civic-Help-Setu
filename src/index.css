@@ -2795,3 +2795,19 @@ p, span, h1, h2, h3, h4, h5, h6, li, dt, dd, td, th {
 @media (prefers-reduced-motion: reduce) {
   html:focus-within { scroll-behavior: auto; }
 }
+
+
+/* Explicit text supplements the active navigation colour and marker. */
+.nav-current-state__label {
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.nav-drawer-link.is-active .nav-current-state__label,
+.nav-drawer-link[aria-current="page"] .nav-current-state__label {
+  color: var(--accent-main);
+}
+@media (max-width: 380px) {
+  .nav-current-state__label {
+    font-size: 0.6rem !important;
+  }
+}

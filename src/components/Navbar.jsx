@@ -76,6 +76,7 @@ import OfflineCacheStatusModal from './common/OfflineCacheStatusModal';
 import EmergencyHelplineModal from './emergency/EmergencyHelplineModal';
 import VoiceSearchInput from './common/VoiceSearchInput';
 import MultilingualVoiceNavigationModal from './navigation/MultilingualVoiceNavigationModal';
+import NavCurrentState from './navigation/NavCurrentState';
 
 const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
   const [isOpen, setIsOpen] = useState(
@@ -727,10 +728,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         </span>
 
         {active ? (
-          <span
-            className="nav-drawer-indicator"
-            aria-hidden="true"
-          />
+          <NavCurrentState />
         ) : (
           <ChevronRight
             size={15}
