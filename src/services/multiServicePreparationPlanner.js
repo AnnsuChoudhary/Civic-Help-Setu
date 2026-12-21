@@ -1,5 +1,9 @@
 const list = (value) => Array.isArray(value) ? value : [];
 const clean = (value) => String(value ?? '').trim();
+const safeHttpUrl = (value) => {
+  try { const url = new URL(value); return ['http:', 'https:'].includes(url.protocol) ? url.toString() : ''; }
+  catch { return ''; }
+};
 export function buildMultiServicePreparationPlan(services = []) {
   const selected = list(services).filter((service) => service && typeof service.id === 'string' && service.id.trim());
   const seen = new Set(); const unique = selected.filter((service) => !seen.has(service.id) && seen.add(service.id));
@@ -12,7 +16,7 @@ export function buildMultiServicePreparationPlan(services = []) {
       if (!documentIndex.has(key)) documentIndex.set(key, []);
       documentIndex.get(key).push(service.id);
     }
-    const sources = list(service.officialSources).filter((source) => source && /^https?:\/\//i.test(source.url || ''));
+    const sources = list(service.officialSources).map((source) => ({ ...source, url: safeHttpUrl(source?.url) })).filter((source) => source.url);
     return { id: service.id, name: service.name || service.id, documents: [...new Set(documents)],
       steps, officialPortal: clean(service.applicationUrl) || clean(service.officialPortal) || null,
       sources: sources.map((source) => ({ name: source.name || source.url, url: source.url })) };
