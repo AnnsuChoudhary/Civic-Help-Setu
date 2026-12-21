@@ -2,7 +2,6 @@ import { createElement as h, useState } from 'react';
 
 const journey = {
   "id": "court-participation",
-  "issue": 4063,
   "title": "International court documents and hearing participation",
   "category": "Legal support",
   "summary": "Find court portals, interpreter services, legal aid and deadline-awareness resources.",
