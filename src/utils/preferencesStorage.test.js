@@ -104,3 +104,33 @@ describe('preferencesStorage', () => {
     expect(() => saveFocusMode(true)).not.toThrow();
   });
 });
+
+import { describe, expect, it } from 'vitest';
+import { DEFAULT_A11Y, applyA11yPrefs, sanitizeA11yPrefs } from './preferencesStorage';
+
+describe('accessibility preference persistence', () => {
+  it('keeps older stored preferences compatible with new settings', () => {
+    expect(sanitizeA11yPrefs({ fontSizeScale: 'large', isHighContrast: true })).toEqual({
+      ...DEFAULT_A11Y,
+      fontSizeScale: 'large',
+      isHighContrast: true,
+    });
+  });
+
+  it('accepts only explicit boolean reduced-motion values', () => {
+    expect(sanitizeA11yPrefs({ isReducedMotion: true }).isReducedMotion).toBe(true);
+    expect(sanitizeA11yPrefs({ isReducedMotion: 'true' }).isReducedMotion).toBe(false);
+  });
+
+  it('applies and removes the reduced-motion root attribute', () => {
+    const attrs = new Map();
+    const root = {
+      setAttribute: (key, value) => attrs.set(key, value),
+      removeAttribute: (key) => attrs.delete(key),
+    };
+    applyA11yPrefs({ ...DEFAULT_A11Y, isReducedMotion: true }, root);
+    expect(attrs.get('data-reduced-motion')).toBe('true');
+    applyA11yPrefs(DEFAULT_A11Y, root);
+    expect(attrs.has('data-reduced-motion')).toBe(false);
+  });
+});

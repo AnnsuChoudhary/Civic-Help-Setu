@@ -4,6 +4,7 @@ import {
   FALLBACK_NOTE,
   getLanguageAnnouncement,
   getUiCoverage,
+  getServiceFallbackStatus,
   isServiceContentTranslated,
 } from './translationCoverage';
 import { SUPPORTED_LANGUAGES } from './languagePreference';
@@ -78,5 +79,29 @@ describe('service content fallback', () => {
   it('documents the fallback in one short note', () => {
     expect(FALLBACK_NOTE).toMatch(/interface labels/i);
     expect(FALLBACK_NOTE).toMatch(/English/);
+  });
+});
+
+describe('service fallback status', () => {
+  it('separates translated interface coverage from untranslated service guidance', () => {
+    const status = getServiceFallbackStatus('hi');
+    expect(status.usesEnglishServiceFallback).toBe(true);
+    expect(status.serviceContentLanguage).toBe('en');
+    expect(status.interfaceCoverage.percent).toBeGreaterThan(0);
+    expect(status.interfaceCoverage.percent).toBeLessThan(100);
+  });
+
+  it('does not show an English fallback for the source language', () => {
+    const status = getServiceFallbackStatus('en');
+    expect(status.usesEnglishServiceFallback).toBe(false);
+    expect(status.isServiceContentTranslated).toBe(true);
+    expect(status.interfaceCoverage.percent).toBe(100);
+  });
+
+  it('falls back safely for an unknown language code', () => {
+    const status = getServiceFallbackStatus('xx');
+    expect(status.usesEnglishServiceFallback).toBe(true);
+    expect(status.language).toBe('en');
+    expect(status.interfaceCoverage.translated).toBe(0);
   });
 });

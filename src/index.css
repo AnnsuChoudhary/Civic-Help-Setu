@@ -2779,3 +2779,19 @@ p, span, h1, h2, h3, h4, h5, h6, li, dt, dd, td, th {
   }
 }
 
+
+
+/* User-controlled reduced motion preference applies across every route. */
+:root[data-reduced-motion='true'] *,
+:root[data-reduced-motion='true'] *::before,
+:root[data-reduced-motion='true'] *::after {
+  scroll-behavior: auto !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  caret-color: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within { scroll-behavior: auto; }
+}

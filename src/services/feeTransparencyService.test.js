@@ -304,5 +304,21 @@ describe('feeTransparencyService (#145)', () => {
       expect(formatCurrency(1017)).toBe('₹1,017');
       expect(formatCurrency(null)).toBe('Unverified');
     });
+  it('formats supported ISO currencies and rejects malformed currency codes or negative amounts', () => {
+    expect(formatCurrency(1250, 'USD')).toContain('1,250');
+    expect(formatCurrency(1250, 'EUR')).toContain('1,250');
+    expect(formatCurrency(1250, 'GBP')).toContain('1,250');
+    expect(formatCurrency(1250, 'INR')).toBe('₹1,250');
+    expect(formatCurrency(-1, 'INR')).toBe('Unverified');
+    expect(formatCurrency(100, 'rupees')).toBe('Unverified');
+  });
+
+  it('treats invalid and future review metadata as due for review', () => {
+    const ref = new Date('2026-10-27T00:00:00Z');
+    expect(isFeeScheduleExpired({ lastReviewedDate: '2027-01-01' }, ref)).toBe(true);
+    expect(isFeeScheduleExpired({ lastReviewedDate: '2026-02-30' }, ref)).toBe(true);
+    expect(isFeeScheduleExpired({ expiryDate: 'not-a-date' }, ref)).toBe(true);
+  });
+
   });
 });

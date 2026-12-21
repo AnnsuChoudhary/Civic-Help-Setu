@@ -1,9 +1,11 @@
+import ServiceShortlistControls from '../components/services/ServiceShortlistControls';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { AlertOctagon, ArrowLeft, Bookmark, Calculator, Check, Link2, Printer, Share2, Zap, Users, Eye, CheckSquare, FileText, Sparkles, RotateCcw, Edit2, ShieldCheck, Mail, Leaf, Navigation, GitFork, ShieldAlert, Layers } from 'lucide-react';
 import { getServiceById } from '../services/serviceCatalog';
 import RetiredServiceNotice from '../components/common/RetiredServiceNotice';
 import ServiceQrHandout from '../components/services/ServiceQrHandout';
+import { recordRecentService } from '../services/recentServicesService';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import UntranslatedBadge from '../components/common/UntranslatedBadge';
@@ -130,6 +132,10 @@ const ServiceDetails = ({ previewService = null }) => {
     : (customChecklistState ?? readServiceChecklist(id));
 
   const isSaved = Boolean(service && getSavedServices().some((s) => s.id === service.id));
+
+  useEffect(() => {
+    if (!isPreview && service?.id) recordRecentService(service.id);
+  }, [isPreview, service?.id]);
 
   useEffect(() => {
     if (!linkCopied) return undefined;
@@ -548,6 +554,8 @@ const ServiceDetails = ({ previewService = null }) => {
                   Share by email
                 </button>
               </div>
+
+              <ServiceShortlistControls service={service} />
 
               <button
                 type="button"

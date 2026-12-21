@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import ApplicationChannelDirectory from '../components/services/ApplicationChannelDirectory';
+import MultiServicePreparationPanel from '../components/services/MultiServicePreparationPanel';
 import { Link, useSearchParams } from 'react-router-dom';
 import { loadDirectoryServices, retryAnnouncement } from '../services/directoryLoadService';
 import ServiceCard from '../components/ServiceCard';
@@ -29,7 +30,9 @@ import DirectoryKeyboardHelp from '../components/services/DirectoryKeyboardHelp'
 import SelectedServicesCsvExportControl from '../components/services/SelectedServicesCsvExportControl';
 import CategoryBreadcrumbs from '../components/services/CategoryBreadcrumbs';
 import DirectoryShareLink from '../components/services/DirectoryShareLink';
+import RecentServicesPanel from '../components/services/RecentServicesPanel';
 import { PERSONAL_DETAILS_NOTICE } from '../services/directoryShareLinkService';
+import { getFilterAnnouncement, sanitizeServiceFilterParams } from '../utils/serviceFilterUrlState';
 
 const Services = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -99,6 +102,12 @@ const Services = () => {
   const departments = useMemo(() => {
     return [...new Set(allServices.map((s) => s.department).filter(Boolean))];
   }, [allServices]);
+
+  const [filterUrlAnnouncement, setFilterUrlAnnouncement] = useState('');
+  useEffect(() => {
+    const safeParams = sanitizeServiceFilterParams(searchParams, { categories, departments });
+    setFilterUrlAnnouncement(getFilterAnnouncement(Object.fromEntries(safeParams.entries())));
+  }, [searchParams, categories, departments]);
 
   // The address bar is untrusted: unknown filter or sort values fall back to the defaults and the
   // search text is cleaned and capped (see src/utils/searchParams.js).
@@ -638,6 +647,7 @@ const Services = () => {
             <SelectedServicesCsvExportControl services={filteredServices} />
           </div>
         </StandardPageHeader>
+        <RecentServicesPanel />
 
         {/* Category Pills Navigation with accessible label */}
         <nav
@@ -804,7 +814,9 @@ const Services = () => {
             />
           )}
         </div>
-        <p className="sr-only" role="status" aria-live="polite">{directoryAnnouncement}</p>
+        <p className="sr-only" role="status" aria-live="polite">{directoryAnnouncement}</p>\n        <p className="sr-only" role="status" aria-live="polite">{filterUrlAnnouncement}</p>
+
+        <MultiServicePreparationPanel selectedServices={comparedServices} onRemoveService={handleRemoveCompared} />
 
         {/* Floating Comparison Tray */}
         <ComparisonFloatingTray

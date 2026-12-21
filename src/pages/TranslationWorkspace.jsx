@@ -545,10 +545,10 @@ export default function TranslationWorkspace() {
                   <option value="bn">{t('language.bengali') || 'Bengali'}</option>
                   <option value="ta">{t('language.tamil') || 'Tamil'}</option>
                 </select>
-                <small>{t('translation.languageCodeHelp') || 'ISO 639-1 code'</small>
+                <small>{t('translation.languageCodeHelp') || 'ISO 639-1 code'}</small>
               </div>
               <div className="form-group">
-                <label htmlFor="languageName">{t('translation.languageNameLabel') || 'Language (Native Name):'</label>
+                <label htmlFor="languageName">{t('translation.languageNameLabel') || 'Language (Native Name):'}</label>
                 <input
                   type="text"
                   id="languageName"
@@ -559,7 +559,7 @@ export default function TranslationWorkspace() {
                 />
               </div>
               <div className="form-group">
-                <label htmlFor="transliteration">{t('translation.transliterationLabel') || 'Transliteration (optional):'</label>
+                <label htmlFor="transliteration">{t('translation.transliterationLabel') || 'Transliteration (optional):'}</label>
                 <input
                   type="text"
                   id="transliteration"
@@ -568,7 +568,7 @@ export default function TranslationWorkspace() {
                 />
               </div>
               <div className="form-group">
-                <label htmlFor="plainLanguageDefinition">{t('translation.plainLanguageDefinitionLabel') || 'Plain-Language Definition (optional):'</label>
+                <label htmlFor="plainLanguageDefinition">{t('translation.plainLanguageDefinitionLabel') || 'Plain-Language Definition (optional):'}</label>
                 <textarea
                   id="plainLanguageDefinition"
                   name="plainLanguageDefinition"
@@ -619,10 +619,10 @@ export default function TranslationWorkspace() {
                   <option value="bn">{t('language.bengali') || 'Bengali'}</option>
                   <option value="ta">{t('language.tamil') || 'Tamil'}</option>
                 </select>
-                <small>{t('translation.languageCodeHelp') || 'ISO 639-1 code'</small>
+                <small>{t('translation.languageCodeHelp') || 'ISO 639-1 code'}</small>
               </div>
               <div className="form-group">
-                <label htmlFor="transliteration">{t('translation.transliterationLabel') || 'Transliteration (optional):'</label>
+                <label htmlFor="transliteration">{t('translation.transliterationLabel') || 'Transliteration (optional):'}</label>
                 <input
                   type="text"
                   id="transliteration"
@@ -641,7 +641,7 @@ export default function TranslationWorkspace() {
                 ></textarea>
               </div>
               <div className="form-group">
-                <label htmlFor="usageExample">{t('translation.usageExampleLabel') || 'Usage Example (optional):'</label>
+                <label htmlFor="usageExample">{t('translation.usageExampleLabel') || 'Usage Example (optional):'}</label>
                 <textarea
                   id="usageExample"
                   name="usageExample"
@@ -650,7 +650,7 @@ export default function TranslationWorkspace() {
                 ></textarea>
               </div>
               <div className="form-group">
-                <label htmlFor="rationale">{t('translation.rationaleLabel') || 'Rationale/Source (optional):'</label>
+                <label htmlFor="rationale">{t('translation.rationaleLabel') || 'Rationale/Source (optional):'}</label>
                 <textarea
                   id="rationale"
                   name="rationale"
@@ -683,8 +683,8 @@ export default function TranslationWorkspace() {
                 {pendingSuggestions.map((suggestion) => (
                   <li key={suggestion.id} className="suggestion-item">
                     <div className="suggestion-info">
-                      <strong>{t('translation.language') || 'Language':} {suggestion.languageCode}</strong>
-                      <p>{t('translation.definition') || 'Definition':} {suggestion.plainLanguageDefinition?.substring(0, 80) + (suggestion.plainLanguageDefinition?.length > 80 ? '...' : '')}</p>
+                      <strong>{t('translation.language') || 'Language'}: {suggestion.languageCode}</strong>
+                      <p>{t('translation.definition') || 'Definition'}: {suggestion.plainLanguageDefinition?.substring(0, 80) + (suggestion.plainLanguageDefinition?.length > 80 ? '...' : '')}</p>
                     </div>
                     <div className="suggestion-actions">
                       <button
@@ -806,10 +806,10 @@ export default function TranslationWorkspace() {
                     <span className="term-category">{term.category || '—'}</span>
                   </div>
                   <div className="term-meta">
-                    <span>{t('translation.language') || 'Lang':} {Object.keys(
+                    <span>{t('translation.language') || 'Lang'}: {Object.keys(
                       // Count language variants - simplified
                       {}).length}</span>
-                    <span>{t('translation.suggestions') || 'Sug':} {term._suggestionCount || 0}</span>
+                    <span>{t('translation.suggestions') || 'Sug'}: {term._suggestionCount || 0}</span>
                   </div>
                 </li>
               ))}
@@ -825,15 +825,15 @@ export default function TranslationWorkspace() {
             
             <div className="term-metadata">
               <div className="meta-row">
-                <span>{t('translation.category') || 'Category':}</span>
+                <span>{t('translation.category') || 'Category'}:</span>
                 <span>{currentTerm.category || '—'}</span>
               </div>
               <div className="meta-row">
-                <span>{t('translation.createdBy') || 'Created By':}</span>
+                <span>{t('translation.createdBy') || 'Created By'}:</span>
                 <span>{currentTerm.createdBy || '—'}</span>
               </div>
               <div className="meta-row">
-                <span>{t('translation.createdAt') || 'Created':}</span>
+                <span>{t('translation.createdAt') || 'Created'}:</span>
                 <span>{currentTerm.createdAt ? new Date(currentTerm.createdAt).toLocaleDateString() : '—'}</span>
               </div>
             </div>
@@ -891,7 +891,7 @@ export default function TranslationWorkspace() {
                         {suggestion.plainLanguageDefinition || '—'}
                       </p>
                       <p className="suggestion-rationale">
-                        {t('translation.rationale') || 'Rationale':} {suggestion.rationale || '—'}
+                        {t('translation.rationale') || 'Rationale'}: {suggestion.rationale || '—'}
                       </p>
                       <div className="suggestion-status-badge">
                         {suggestion.status || 'pending_review'}
@@ -935,7 +935,7 @@ export default function TranslationWorkspace() {
                       <span className="assignment-status">{assignment.status || 'pending'}</span>
                       <span className="assignment-priority">{assignment.priority || 'medium'}</span>
                       <span className="assignment-reviewer">
-                        {t('translation.assignee') || 'Assignee':} {assignment.assigneeId || '—'}
+                        {t('translation.assignee') || 'Assignee'}: {assignment.assigneeId || '—'}
                       </span>
                       <button
                         type="button"
