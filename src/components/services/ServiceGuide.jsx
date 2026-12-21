@@ -13,6 +13,10 @@ import { getDocumentRequirements } from '../../services/requirementTypes';
 import ContentTypeBadge from './ContentTypeBadge';
 
 const hasItems = (list) => Array.isArray(list) && list.length > 0;
+const getBenefitItems = (value) => {
+  if (Array.isArray(value)) return value.filter((item) => typeof item === 'string' && item.trim());
+  return typeof value === 'string' && value.trim() ? [value.trim()] : [];
+};
 
 /**
  * Build the list of sections that actually appear for this service.
@@ -22,6 +26,7 @@ export const buildGuideSections = (service) => {
   const sections = [];
   if (hasItems(service.warnings)) sections.push({ id: 'guide-warnings', label: 'Before you apply' });
   if (hasItems(service.eligibility)) sections.push({ id: 'guide-eligibility', label: 'Who can apply' });
+  if (getBenefitItems(service.benefits).length > 0) sections.push({ id: 'guide-benefits', label: 'Benefits' });
   if (hasItems(service.documents)) sections.push({ id: 'guide-documents', label: 'Documents you need' });
   if (hasItems(service.steps)) sections.push({ id: 'guide-steps', label: 'Application steps' });
   if (service.fees || service.processingTime) sections.push({ id: 'guide-fees', label: 'Fees and time' });
@@ -35,6 +40,7 @@ export const buildGuideSections = (service) => {
 // layouts; focus mode only swaps the presentation class.
 const ServiceGuide = ({ service, focusMode = false, onToggleFocusMode, onMakeChecklist }) => {
   const { eligibility, documents, steps, fees, processingTime, warnings, dateGuidance, validityNote } = service;
+  const benefitItems = getBenefitItems(service.benefits);
   const requirements = getDocumentRequirements(service);
 
   return (
@@ -75,6 +81,16 @@ const ServiceGuide = ({ service, focusMode = false, onToggleFocusMode, onMakeChe
             {eligibility.map((item, i) => (
               <li key={i}>{item}</li>
             ))}
+          </ul>
+        </div>
+      )}
+
+      {benefitItems.length > 0 && (
+        <div id="guide-benefits" className="service-guide__block service-guide__benefits" tabIndex="-1">
+          <h3>Benefits</h3>
+          <ContentTypeBadge type="official" />
+          <ul>
+            {benefitItems.map((benefit, index) => <li key={index}>{benefit}</li>)}
           </ul>
         </div>
       )}
