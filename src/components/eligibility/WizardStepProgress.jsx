@@ -1,8 +1,14 @@
 const DEFAULT_LABELS = ['Your profile', 'Your details', 'Your results'];
 
 const WizardStepProgress = ({ currentStep = 1, totalSteps = 3, labels = DEFAULT_LABELS }) => {
-  const safeTotal = Math.max(1, Math.floor(Number(totalSteps) || 1));
-  const safeCurrent = Math.min(safeTotal, Math.max(1, Math.floor(Number(currentStep) || 1)));
+  const parsedTotal = Number(totalSteps);
+  const parsedCurrent = Number(currentStep);
+  const safeTotal = Number.isFinite(parsedTotal)
+    ? Math.min(12, Math.max(1, Math.floor(parsedTotal) || 1))
+    : 1;
+  const safeCurrent = Number.isFinite(parsedCurrent)
+    ? Math.min(safeTotal, Math.max(1, Math.floor(parsedCurrent) || 1))
+    : 1;
   const steps = Array.from({ length: safeTotal }, (_, index) => index + 1);
   const percent = Math.round((safeCurrent / safeTotal) * 100);
 
