@@ -2,7 +2,6 @@ import { createElement as h, useState } from 'react';
 
 const journey = {
   "id": "platform-appeal",
-  "issue": 4060,
   "title": "Foreign online platform suspension and appeal",
   "category": "Digital rights",
   "summary": "Prepare platform appeals, payment evidence and relevant complaint routes.",
