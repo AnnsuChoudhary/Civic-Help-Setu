@@ -34,6 +34,7 @@ import useUnsavedChangesGuard from '../../hooks/useUnsavedChangesGuard';
 import { isFormDirty } from '../../utils/formDraft';
 import UnsavedChangesDialog from '../common/UnsavedChangesDialog';
 import { logDiagnostic } from '../../utils/diagnostics';
+import WizardStepProgress from './WizardStepProgress';
 
 const INDIAN_STATES = [
   'Andhra Pradesh',
@@ -454,51 +455,7 @@ const UniversalEligibilityWizard = ({
           )}
         </div>
 
-        <div
-          aria-label={`Step ${step} of 3`}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.5rem',
-          }}
-        >
-          {[1, 2, 3].map((currentStep) => (
-            <div
-              key={currentStep}
-              aria-current={
-                step === currentStep ? 'step' : undefined
-              }
-              style={{
-                width: '32px',
-                height: '32px',
-                borderRadius: '50%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: '0.85rem',
-                fontWeight: '700',
-                background:
-                  step === currentStep
-                    ? 'var(--accent-main)'
-                    : step > currentStep
-                      ? 'rgba(16, 185, 129, 0.2)'
-                      : 'var(--glass-bg)',
-                color:
-                  step === currentStep
-                    ? 'var(--bg-main)'
-                    : step > currentStep
-                      ? '#10b981'
-                      : 'var(--text-tertiary)',
-                border:
-                  step === currentStep
-                    ? '1px solid var(--accent-main)'
-                    : '1px solid var(--border-light)',
-              }}
-            >
-              {step > currentStep ? '✓' : currentStep}
-            </div>
-          ))}
-        </div>
+        <WizardStepProgress currentStep={step} totalSteps={3} />
       </div>
 
       {/* STEP 1: Demographics and income */}
