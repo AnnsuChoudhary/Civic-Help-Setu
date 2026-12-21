@@ -32,6 +32,7 @@ import CategoryBreadcrumbs from '../components/services/CategoryBreadcrumbs';
 import DirectoryShareLink from '../components/services/DirectoryShareLink';
 import RecentServicesPanel from '../components/services/RecentServicesPanel';
 import { PERSONAL_DETAILS_NOTICE } from '../services/directoryShareLinkService';
+import { parseServiceComparisonUrl } from '../utils/serviceComparisonShare';
 import { getFilterAnnouncement, sanitizeServiceFilterParams } from '../utils/serviceFilterUrlState';
 
 const Services = () => {
@@ -102,6 +103,23 @@ const Services = () => {
   const departments = useMemo(() => {
     return [...new Set(allServices.map((s) => s.department).filter(Boolean))];
   }, [allServices]);
+
+  const restoredComparisonRef = useRef('');
+  useEffect(() => {
+    const sharedValue = searchParams.get('compare');
+    if (!sharedValue || restoredComparisonRef.current === sharedValue) return;
+    restoredComparisonRef.current = sharedValue;
+    const parsed = parseServiceComparisonUrl(`/services?compare=${encodeURIComponent(sharedValue)}`, allServices.map((service) => service.id));
+    if (parsed.ids.length) {
+      comparisonService.replaceSelection(parsed.ids);
+      setComparedServices(comparisonService.getComparedServices());
+      setCompareNotice(parsed.invalid.length
+        ? 'Some unavailable service IDs were ignored while restoring this comparison.'
+        : 'Shared comparison restored from this link.');
+    }
+  }, [searchParams, allServices]);
+
+
 
   const [filterUrlAnnouncement, setFilterUrlAnnouncement] = useState('');
   useEffect(() => {
