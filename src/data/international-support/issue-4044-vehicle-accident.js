@@ -2,7 +2,6 @@ import { createElement as h, useState } from 'react';
 
 const journey = {
   "id": "vehicle-accident",
-  "issue": 4044,
   "title": "Overseas vehicle accident evidence and insurance",
   "category": "Travel",
   "summary": "Prepare safety-first steps and an evidence record after a road accident abroad.",
