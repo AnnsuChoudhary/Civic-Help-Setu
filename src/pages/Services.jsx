@@ -100,6 +100,12 @@ const Services = () => {
     return [...new Set(allServices.map((s) => s.department).filter(Boolean))];
   }, [allServices]);
 
+  const [filterUrlAnnouncement, setFilterUrlAnnouncement] = useState('');
+  useEffect(() => {
+    const safeParams = sanitizeServiceFilterParams(searchParams, { categories, departments });
+    setFilterUrlAnnouncement(getFilterAnnouncement(Object.fromEntries(safeParams.entries())));
+  }, [searchParams, categories, departments]);
+
   // The address bar is untrusted: unknown filter or sort values fall back to the defaults and the
   // search text is cleaned and capped (see src/utils/searchParams.js).
   const {
