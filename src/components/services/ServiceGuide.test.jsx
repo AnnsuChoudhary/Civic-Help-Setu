@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
-import ServiceGuide from './ServiceGuide';
+import ServiceGuide, { buildGuideSections } from './ServiceGuide';
 import { MOCK_SERVICES } from '../../data/services';
 
 const service = MOCK_SERVICES.find((s) => s.id === 'birth-certificate');
@@ -60,6 +60,51 @@ describe('ServiceGuide focus mode', () => {
     expect(render(false)).toContain('aria-pressed="false"');
     expect(render(true)).toContain('aria-pressed="true"');
     expect(render(true)).toMatch(/<button[^>]*type="button"/);
+  });
+
+
+  it('renders benefits only when the service record contains benefit data', () => {
+    const withBenefits = renderToStaticMarkup(
+      <ServiceGuide service={{ id: 'benefits', name: 'Benefits', benefits: ['Fee support', 'Priority processing'] }} />
+    );
+    expect(withBenefits).toContain('Benefits');
+    expect(withBenefits).toContain('Fee support');
+    expect(withBenefits).toContain('Priority processing');
+
+    const withoutBenefits = renderToStaticMarkup(
+      <ServiceGuide service={{ id: 'no-benefits', name: 'No benefits', documents: ['Identity proof'] }} />
+    );
+    expect(withoutBenefits).not.toContain('guide-benefits');
+  });
+
+  it('supports a single benefit string without fabricating additional entries', () => {
+    const html = renderToStaticMarkup(
+      <ServiceGuide service={{ id: 'one-benefit', name: 'One benefit', benefits: 'Reduced application fee' }} />
+    );
+    expect(html).toContain('Reduced application fee');
+    expect(html).not.toContain('Fee waiver');
+  });
+
+  it('skips malformed benefit values and keeps other sections available', () => {
+    const html = renderToStaticMarkup(
+      <ServiceGuide service={{ id: 'malformed', name: 'Malformed', benefits: 42, eligibility: ['Resident'] }} />
+    );
+    expect(html).not.toContain('guide-benefits');
+    expect(html).toContain('guide-eligibility');
+  });
+
+
+  it('adds the benefits section to guide navigation when benefits are present', () => {
+    const sections = buildGuideSections({
+      id: 'benefit-nav',
+      benefits: ['Training support'],
+    });
+    expect(sections).toContainEqual({ id: 'guide-benefits', label: 'Benefits' });
+  });
+
+  it('does not add a benefits navigation item for empty arrays or whitespace', () => {
+    expect(buildGuideSections({ benefits: [] }).some((section) => section.id === 'guide-benefits')).toBe(false);
+    expect(buildGuideSections({ benefits: '   ' }).some((section) => section.id === 'guide-benefits')).toBe(false);
   });
 
   it('skips sections the service has no data for', () => {
