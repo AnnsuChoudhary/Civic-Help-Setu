@@ -6,7 +6,7 @@ import { useLocation } from 'react-router-dom';
 const SHOW_AFTER = 300;
 
 export const shouldShowBackToTop = (pathname = '', scrollY = 0) =>
-  /^\\/services\\/[^/]+\\/?$/.test(pathname) && Number(scrollY) > SHOW_AFTER;
+  /^\/services\/[^/]+\/?$/.test(pathname) && Number(scrollY) > SHOW_AFTER;
 
 const BackToTop = () => {
   const { t } = useLanguage();
