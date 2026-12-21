@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import './GovernmentResponsibilityExplainer.css';
 import { Building2, ChevronDown, Info, Landmark } from 'lucide-react';
 
 /**
