@@ -127,3 +127,17 @@ describe('language selector scope hint integration', () => {
     expect(html).not.toContain('service records are translated');
   });
 });
+
+
+  it('keeps the helper readable in the compact mobile variant', () => {
+    const html = withLanguage('hi', <LanguageSwitcher variant="mobile" />);
+    expect(html).toContain('language-selector-hint');
+    expect(html).toContain('Changes the interface labels only.');
+    expect(html).toContain('Select interface language.');
+  });
+
+  it('does not add unsupported language choices through the helper', () => {
+    const html = withLanguage('en', <LanguageSwitcher defaultOpen />);
+    expect(html).toContain('Choose Language / भाषा चुनें');
+    expect(html).not.toContain('Universal translation for all pages');
+  });
