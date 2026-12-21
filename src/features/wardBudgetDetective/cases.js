@@ -1,0 +1,31 @@
+export const pack = {
+  version: 1,
+  cases: [
+    {
+      id: 'lane',
+      title: 'Maple Ward · Footpath repairs',
+      ref: 'FP-14',
+      period: 'April–June 2025',
+      budget: 125000,
+      award: 96000,
+      order: 96000,
+      completion: 108000,
+      attachment: 'signed variation order',
+      purpose: 'authorises a change to the agreed amount',
+      included: 'site photographs',
+    },
+    {
+      id: 'park',
+      title: 'Willow Ward · Park lighting',
+      ref: 'PL-08',
+      period: 'July–September 2025',
+      budget: 180000,
+      award: 156000,
+      order: 156000,
+      completion: 142000,
+      attachment: 'final measurement sheet',
+      purpose: 'records the quantities actually installed',
+      included: 'inspection summary',
+    },
+  ],
+};
