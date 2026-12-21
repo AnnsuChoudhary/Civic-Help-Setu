@@ -2,7 +2,6 @@ import { createElement as h, useState } from 'react';
 
 const journey = {
   "id": "inheritance",
-  "issue": 4049,
   "title": "International inheritance and estate administration",
   "category": "Family and documents",
   "summary": "Locate probate, court, consular and legal-aid resources for cross-border estates.",
