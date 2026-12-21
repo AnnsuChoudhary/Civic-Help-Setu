@@ -73,3 +73,18 @@
 @media(max-width:620px){.ish-page{padding:.8rem}.ish-search-panel{grid-template-columns:1fr}.ish-resource-list{grid-template-columns:1fr}.ish-workspace-top{flex-direction:column}.ish-progress{display:flex;align-items:center;gap:.4rem;flex:initial;padding:.45rem .7rem}.ish-checklist-heading{align-items:flex-start;flex-direction:column}.ish-filter-actions{align-items:flex-start}.ish-workspace-actions button{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){.ish-progress-track span{transition:none}}
 @media print{.ish-page{max-width:none;padding:0}.ish-hero{background:#fff;color:#111;border:1px solid #777}.ish-hero p{color:#333}.ish-search-panel,.ish-topic-list,.ish-workspace-actions,.ish-announcement{display:none!important}.ish-layout{display:block}.ish-workspace{border:0;padding:0}.ish-resource-card a{color:#111}.ish-caution{background:#fff;border:1px solid #999}}
+
+.ish-guided-workflow{margin:1.4rem 0;padding:1rem;border:1px solid var(--border-main,#dce3eb);border-radius:.8rem;background:var(--bg-subtle,#f8fafc)}
+.ish-workflow-description{font-size:.84rem;line-height:1.55;color:var(--text-secondary,#526174)}
+.ish-workflow-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.ish-workflow-field{display:grid;gap:.35rem;min-width:0}
+.ish-workflow-field label,.ish-workflow-documents h4{font-size:.82rem;font-weight:750}
+.ish-workflow-field input,.ish-workflow-field select,.ish-workflow-field textarea{width:100%;box-sizing:border-box;padding:.7rem .8rem;border:1px solid var(--border-main,#cbd5e1);border-radius:.6rem;background:var(--bg-main,#fff);color:var(--text-primary,inherit);font:inherit;min-width:0}
+.ish-workflow-field input:focus-visible,.ish-workflow-field select:focus-visible,.ish-workflow-field textarea:focus-visible{outline:2px solid var(--accent,#2563eb);outline-offset:2px}
+.ish-workflow-documents{margin-top:.9rem;padding:.8rem;border-radius:.6rem;background:var(--bg-main,#fff);border:1px solid var(--border-main,#e2e8f0)}
+.ish-workflow-documents h4{margin:0 0 .5rem}
+.ish-workflow-documents ul,.ish-workflow-documents ol{margin:.3rem 0;padding-left:1.3rem}
+.ish-workflow-documents li{font-size:.82rem;line-height:1.55;margin:.25rem 0}
+.ish-workflow-privacy{font-size:.75rem;line-height:1.5;color:var(--text-secondary,#64748b);margin:.8rem 0 0}
+@media(max-width:620px){.ish-workflow-fields{grid-template-columns:1fr}}
+@media print{.ish-guided-workflow{background:#fff;border:1px solid #aaa}.ish-workflow-field input,.ish-workflow-field select,.ish-workflow-field textarea{border-color:#aaa;background:#fff;color:#111}}
