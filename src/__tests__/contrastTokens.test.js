@@ -32,4 +32,22 @@ describe('muted text and secondary action contrast tokens', () => {
     expect(css).toContain('cursor: not-allowed;');
     expect(css).toContain('transform: none;');
   });
+
+  it('keeps the primary text token separate from muted supporting text', () => {
+    expect(css).toContain('--text-primary: #ffffff;');
+    expect(css).toContain('--text-secondary: #b4b4bd;');
+    expect(css).toContain('--text-muted: #b4b4bd;');
+  });
+
+  it('does not communicate disabled state with colour alone', () => {
+    expect(css).toContain('.btn-secondary:disabled,');
+    expect(css).toContain('cursor: not-allowed;');
+    expect(css).toContain('opacity: 0.8;');
+  });
+
+  it('preserves the accent-based keyboard focus indicator', () => {
+    expect(css).toContain('outline: 3px solid var(--accent-main);');
+    expect(css).toContain('outline-offset: 3px;');
+  });
+
 });
