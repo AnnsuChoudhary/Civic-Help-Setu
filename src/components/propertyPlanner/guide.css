@@ -1,0 +1,53 @@
+.property-planner {
+  margin-block: 1rem;
+  padding: clamp(.8rem, 3vw, 1.6rem);
+  color: #15364a;
+  background: #f3faf9;
+  border: 1px solid #8ab9b6;
+  border-radius: 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.property-planner summary { font-size: 1.12rem; font-weight: 700; cursor: pointer; }
+.property-planner a { color: #005c68; text-decoration: underline; }
+.property-planner :focus-visible { outline: 3px solid #b54c00; outline-offset: 3px; }
+.pp3941-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.pp3941-fields label, .property-planner fieldset { min-width: 0; }
+.pp3941-fields select, .pp3941-actions button {
+  font: inherit;
+  padding: .6rem;
+  border: 1px solid #52767a;
+  border-radius: .45rem;
+  background: white;
+  color: #15364a;
+}
+.pp3941-fields select { display: block; width: 100%; }
+.pp3941-fields span { display: none; }
+.property-planner fieldset label { display: flex; align-items: baseline; padding: .5rem; gap: .6rem; }
+.property-planner input[type=checkbox] { width: 1rem; height: 1rem; flex: none; }
+.pp3941-actions button { margin: .3rem .6rem .3rem 0; cursor: pointer; }
+.pp3941-actions button:disabled { opacity: .6; cursor: default; }
+@media print {
+  body:has(.property-planner[open]) :is(header, footer, nav, aside, .isa-page > :not(.property-planner)),
+  .property-planner .pp3941-actions, .pp3941-fields select { display: none !important; }
+  .pp3941-fields span { display: block; font-weight: bold; }
+  .property-planner li a::after { content: " (" attr(href) ")"; }
+  .property-planner { color: black; background: white; border: none; }
+}
+.pp3941-timeline input, .pp3941-timeline button {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: .65rem;
+  font: inherit;
+  background: white;
+  color: #15364a;
+  border: 1px solid #52767a;
+  border-radius: .45rem;
+}
+.pp3941-timeline button { cursor: pointer; align-self: end; }
+.pp3941-timeline li button { width: auto; display: inline-block; margin: .2rem; }
+@media print {
+  .pp3941-timeline :is(.pp3941-fields, button, [role=status]) { display: none; }
+}

@@ -1,3 +1,4 @@
+import PropertyPlanner from '../components/propertyPlanner/PropertyPlanner';
 import ApostillePlanner from '../components/apostille/ApostillePlanner';
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -819,6 +820,7 @@ export default function InternationalServicesAccessPage({
           )}
         </section>
       )}
+      <PropertyPlanner />
 
       {activeTab === 'checklist' && (
         <section id="isa-panel-checklist" role="tabpanel" aria-labelledby="isa-tab-checklist">
