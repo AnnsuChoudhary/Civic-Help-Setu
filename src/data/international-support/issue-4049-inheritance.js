@@ -26,5 +26,58 @@ const journey = {
       "note": "Confirm current scope and procedure on the source website."
     }
   ]
+  workflow: {
+    "title": "Cross-border estate document organiser",
+    "description": "Use this guided intake to organise the facts and questions to confirm with the relevant authority or regulated provider.",
+    "fields": [
+      {
+        "id": "deceasedCountry",
+        "label": "Country of death / estate",
+        "type": "text",
+        "required": false
+      },
+      {
+        "id": "relationship",
+        "label": "Relationship to deceased",
+        "type": "select",
+        "options": [
+          "Spouse / partner",
+          "Child",
+          "Parent",
+          "Sibling",
+          "Other"
+        ],
+        "required": false
+      },
+      {
+        "id": "will",
+        "label": "Will status",
+        "type": "select",
+        "options": [
+          "Known will",
+          "No known will",
+          "Unknown"
+        ],
+        "required": false
+      },
+      {
+        "id": "representative",
+        "label": "Estate representative / lawyer",
+        "type": "text",
+        "required": false
+      }
+    ],
+    "documents": [
+      "Death certificate and certified copies",
+      "Will / probate / succession documents",
+      "Asset and liability inventory",
+      "Translation, apostille or legalisation requirements"
+    ],
+    "actions": [
+      "Confirm the competent authority and current procedure for the countries involved.",
+      "Keep copies of correspondence and official reference numbers securely.",
+      "Do not enter identity numbers, financial credentials or confidential case documents in this planner."
+    ]
+  }
 };
 export default journey;
