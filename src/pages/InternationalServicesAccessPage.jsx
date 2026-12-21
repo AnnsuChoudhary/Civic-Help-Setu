@@ -28,6 +28,7 @@ import {
   safeRouteInternationalService,
   validateNoCredentialsOrSensitiveData,
 } from '../services/internationalServicesAccessService';
+import FamilySupport from '../components/familySupport/FamilySupport';
 import {
   getInternationalAccessConsent,
   issueStoredShareGrant,
@@ -715,6 +716,8 @@ export default function InternationalServicesAccessPage({
           ))}
         </section>
       )}
+
+      <FamilySupport />
 
       <div
         className="isa-tabs isa-no-print"
