@@ -965,9 +965,9 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
             }}
           >
             {theme === 'dark' ? (
-              <Sun size={18} />
+              <Sun size={18} aria-hidden="true" />
             ) : (
-              <Moon size={18} />
+              <Moon size={18} aria-hidden="true" />
             )}
           </button>
 
@@ -999,9 +999,9 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
             }}
           >
             {isOpen ? (
-              <X size={24} />
+              <X size={24} aria-hidden="true" />
             ) : (
-              <Menu size={24} />
+              <Menu size={24} aria-hidden="true" />
             )}
           </button>
         </div>
