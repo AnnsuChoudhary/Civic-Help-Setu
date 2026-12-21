@@ -10,7 +10,7 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
 let root;
 let host;
-const NOW_DEC_2026 = Date.parse('2026-12-01T00:00:00Z');
+const NOW_DEC_2026 = Date.parse('2026-12-22T00:00:00Z');
 
 function mount(ui, initialUrl = '/product-recalls') {
   host = document.createElement('div');
@@ -59,32 +59,42 @@ describe('ProductRecallAggregatorPage (#3823)', () => {
     expect(host.textContent).toContain('Not Legal Advice or Compensation Ruling');
     expect(host.textContent).toContain('Official Records vs. User Observations');
     expect(host.textContent).toContain('Step-by-Step Safety & Action Journey');
-    expect(host.textContent).toContain('CCPA/SAFETY/2026/PC-104');
-    expect(host.textContent).toContain('Conflicting Notice — Human Review');
+    expect(host.textContent).toContain('IKEA VARMFRONT E2038');
+    expect(host.textContent).toContain('BIS licence 9512428117');
+    expect(host.textContent).not.toContain('SurakshaChef');
+    expect(host.querySelector('a[href*="issues/new"]').href).toContain('ikea-varmfront-e2038');
+    expect(host.textContent).toContain('frbo@bis.gov.in');
+    expect(host.textContent).toContain('free battery replacement');
+  });
+
+  it('flags notices more than 180 days past review', () => {
+    mount(<ProductRecallAggregatorPage nowMs={Date.parse('2027-12-22')} />);
     expect(host.textContent).toContain('Verification > 180 days old');
   });
 
-  it('filters by jurisdiction, groups duplicates, and handles batch/model matching', () => {
+  it('filters by jurisdiction, brand and category and compares paired codes', () => {
     mount(<ProductRecallAggregatorPage nowMs={NOW_DEC_2026} />);
-
-    // Filter to Maharashtra: MH FDA syrup stays, Chennai heater disappears
-    const stateSelect = host.querySelector('#recall-state-select');
-    act(() => setInputValue(stateSelect, 'Maharashtra'));
-    expect(host.querySelector('.recall-cards').textContent).toContain('KoffRelief Expectorant Syrup');
-    expect(host.querySelector('.recall-cards').textContent).not.toContain('QuickBoil 1500W');
-
-    // Reset filters
+    const cards = host.querySelector('.recall-cards');
+    expect(cards.textContent).toContain('Thyronorm');
+    act(() => setInputValue(host.querySelector('#recall-state-select'), 'Maharashtra'));
+    expect(cards.textContent).not.toContain('Thyronorm');
     act(() => buttonByText('Reset filters').click());
-    expect(host.querySelector('.recall-cards').textContent).toContain('QuickBoil 1500W');
-
-    // Match model + batch range on selected cooker notice
+    expect(cards.textContent).toContain('Thyronorm');
+    act(() => setInputValue(host.querySelector('#recall-category-select'), 'electronics_chargers'));
+    expect(cards.textContent).not.toContain('Thyronorm');
+    act(() => setInputValue(host.querySelector('#recall-brand-select'), 'IKEA'));
+    expect(cards.querySelectorAll('article')).toHaveLength(2);
     const modelInput = host.querySelector('#recall-model-input');
     const batchInput = host.querySelector('#recall-batch-input');
-    act(() => setInputValue(modelInput, 'PC-500X'));
-    act(() => setInputValue(batchInput, 'LOT-2026-024'));
+    act(() => setInputValue(modelInput, 'E2037'));
+    act(() => setInputValue(batchInput, '2322'));
     act(() => buttonByText('Check selected or all notices').click());
 
-    expect(host.textContent).toContain('exact_match');
+    expect(host.textContent).toContain('Selected notice (IKEA VARMFRONT E2037): exact_match');
+    act(() => setInputValue(modelInput, 'E20'));
+    expect(host.textContent).not.toContain('exact_match');
+    act(() => buttonByText('Check selected or all notices').click());
+    expect(host.textContent).not.toContain('exact_match');
   });
 
   it('toggles glossary, plain-language mode, low-bandwidth mode, and multilingual labels', () => {
@@ -118,7 +128,7 @@ describe('ProductRecallAggregatorPage (#3823)', () => {
     expect(host.querySelector('[role="alert"]').textContent).toContain('Cannot save note');
 
     // Valid private note + checklist
-    act(() => setInputValue(noteArea, 'Checked LOT-2026-024 stamped on cooker base.'));
+    act(() => setInputValue(noteArea, 'Checked 2322 on power bank.'));
     act(() => buttonByText('Save Local Note').click());
     expect(host.textContent).toContain('saved locally on this device only');
 
@@ -130,15 +140,17 @@ describe('ProductRecallAggregatorPage (#3823)', () => {
     expect(printSpy).toHaveBeenCalled();
 
     // Submit separated unverified user observation
-    act(() => setInputValue(host.querySelector('#obs-product-hint'), 'PC-500X batch LOT-2026-024'));
+    act(() => setInputValue(host.querySelector('#obs-product-hint'), 'E2037 batch 2322'));
     act(() => setInputValue(host.querySelector('#obs-location'), 'Pune market'));
     act(() => setInputValue(host.querySelector('#obs-note'), 'Observed sealed box on clearance rack.'));
     act(() => buttonByText('Submit Unverified Observation').click());
     expect(host.textContent).toContain('Unverified User Observation');
 
     // Human review decision updates audit history
+    act(() => setInputValue(host.querySelector('#rev-summary-input'), 'Please verify the listed week codes.'));
+    act(() => buttonByText('Queue for Human Review').click());
     const firstRationale = host.querySelector('input[id^="rev-rationale-"]');
-    act(() => setInputValue(firstRationale, 'Confirmed batch scope with CDSCO circular.'));
+    act(() => setInputValue(firstRationale, 'Checked the manufacturer bulletin.'));
     act(() => buttonByText('Approve Review').click());
     expect(host.textContent).toContain('decision:approved');
   });
