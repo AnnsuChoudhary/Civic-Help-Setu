@@ -28,6 +28,8 @@ import { useAccessibleTypewriter } from '../hooks/useAccessibleTypewriter';
 import { useNetwork } from '../context/NetworkContext';
 import { SUPPORTED_VOICE_LANGUAGES } from '../services/multilingualVoiceNavigationService';
 import './Home.css';
+import HomeCategoryCard from '../components/HomeCategoryCard';
+import { HOME_CATEGORY_GUIDANCE } from '../data/homeCategoryGuidance';
 
 const HOME_ACTIONS = [
   { id: 'find-service', label: 'Service guides', hint: 'Find clear steps and official links.', to: '/services' },
@@ -362,27 +364,10 @@ const Home = () => {
             </div>
             <Link to="/services" className="btn btn-secondary">View Directory <ArrowRight size={20} /></Link>
           </div>
-          <div className="grid-4">
-            <Link to="/services?cat=Identity" className="card animate-fade-in delay-100" style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: '700', marginBottom: '1rem' }}>Identity &amp; Docs</h3>
-              <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', marginBottom: '2rem' }}>Aadhaar, Passports, Voter ID, Birth &amp; Death Certificates.</p>
-              <div style={{ marginTop: 'auto', width: '2.5rem', height: '2.5rem', borderRadius: '50%', background: 'var(--glass-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><ArrowRight size={18} /></div>
-            </Link>
-            <Link to="/services?cat=Finance" className="card animate-fade-in delay-200" style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: '700', marginBottom: '1rem' }}>Finance &amp; Taxes</h3>
-              <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', marginBottom: '2rem' }}>PAN Cards, Income Tax Returns, Provident Fund (EPF).</p>
-              <div style={{ marginTop: 'auto', width: '2.5rem', height: '2.5rem', borderRadius: '50%', background: 'var(--glass-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><ArrowRight size={18} /></div>
-            </Link>
-            <Link to="/services?cat=Transport" className="card animate-fade-in delay-300" style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: '700', marginBottom: '1rem' }}>Transport &amp; Vehicles</h3>
-              <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', marginBottom: '2rem' }}>Driving Licences, Vehicle Registration (RC), Pollution Certificates.</p>
-              <div style={{ marginTop: 'auto', width: '2.5rem', height: '2.5rem', borderRadius: '50%', background: 'var(--glass-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><ArrowRight size={18} /></div>
-            </Link>
-            <Link to="/services?cat=Land" className="card animate-fade-in delay-300" style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: '700', marginBottom: '1rem' }}>Land &amp; Revenue</h3>
-              <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', marginBottom: '2rem' }}>Land Records (RoR), Mutation, Encumbrance, Property Tax.</p>
-              <div style={{ marginTop: 'auto', width: '2.5rem', height: '2.5rem', borderRadius: '50%', background: 'var(--glass-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><ArrowRight size={18} /></div>
-            </Link>
+          <div className="grid-4" aria-label="Civic service categories">
+            {HOME_CATEGORY_GUIDANCE.map((category) => (
+              <HomeCategoryCard key={category.id} category={category} />
+            ))}
           </div>
         </div>
       </section>
