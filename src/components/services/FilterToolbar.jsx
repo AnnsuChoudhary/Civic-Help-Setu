@@ -23,6 +23,11 @@ const FilterToolbar = ({
   selectedState = 'All',
   selectedDistrict = 'All',
   districtOptions = [],
+  beneficiaryOptions = [],
+  selectedBeneficiary = 'All',
+  onBeneficiaryChange = () => {},
+  selectedScope = 'All',
+  onScopeChange = () => {},
   onStateChange = () => {},
   onDistrictChange = () => {},
   feeType = 'All',
@@ -48,6 +53,8 @@ const FilterToolbar = ({
     if (selectedDepartment && selectedDepartment !== 'All') count += 1;
     if (selectedState && selectedState !== 'All') count += 1;
     if (selectedDistrict && selectedDistrict !== 'All') count += 1;
+    if (selectedBeneficiary && selectedBeneficiary !== 'All') count += 1;
+    if (selectedScope && selectedScope !== 'All') count += 1;
     if (feeType && feeType !== 'All') count += 1;
     if (speedFilter && speedFilter !== 'All') count += 1;
     if (selectedMode && selectedMode !== 'All') count += 1;
@@ -60,6 +67,8 @@ const FilterToolbar = ({
     selectedDepartment,
     selectedState,
     selectedDistrict,
+    selectedBeneficiary,
+    selectedScope,
     feeType,
     speedFilter,
     selectedMode,
@@ -377,6 +386,21 @@ const FilterToolbar = ({
             onStateChange={onStateChange}
             onDistrictChange={onDistrictChange}
           />
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+          <label htmlFor="service-beneficiary-filter" style={{ fontSize: '0.78rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.5px', color: 'var(--text-tertiary)' }}>Beneficiary group</label>
+          <select id="service-beneficiary-filter" value={selectedBeneficiary} onChange={(event) => onBeneficiaryChange(event.target.value)} style={{ padding: '0.45rem 0.75rem', borderRadius: '0.6rem', border: '1px solid var(--border-light)', background: 'var(--glass-bg)', color: 'var(--text-primary)' }}>
+            <option value="All">All beneficiary groups</option>
+            {beneficiaryOptions.map((option) => <option key={option} value={option}>{option}</option>)}
+          </select>
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+          <label htmlFor="service-scope-filter" style={{ fontSize: '0.78rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.5px', color: 'var(--text-tertiary)' }}>Government scope</label>
+          <select id="service-scope-filter" value={selectedScope} onChange={(event) => onScopeChange(event.target.value)} style={{ padding: '0.45rem 0.75rem', borderRadius: '0.6rem', border: '1px solid var(--border-light)', background: 'var(--glass-bg)', color: 'var(--text-primary)' }}>
+            <option value="All">Central and state</option><option value="Central">Central</option><option value="State">State / district</option><option value="Local">Local body</option>
+          </select>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
