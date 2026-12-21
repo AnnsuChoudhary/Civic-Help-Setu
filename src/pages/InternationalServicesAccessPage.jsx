@@ -16,6 +16,7 @@ import {
   TRANSLATION_PROVENANCE_STATUS,
   WORKFLOW_STATES,
 } from '../data/internationalServicesAccessData';
+import BirthGuide from '../components/birthGuide/BirthGuide';
 import {
   ALLOWED_REVIEWER_ROLES,
   buildPrintableChecklistSummary,
@@ -559,6 +560,7 @@ export default function InternationalServicesAccessPage({
       aria-labelledby="isa-page-title"
       data-workflow-state={safeMeta.workflowState}
     >
+      <BirthGuide />
       <header className="isa-header">
         <h1 id="isa-page-title">{copy.pageTitle}</h1>
         <p className="isa-subtitle">{copy.subtitle}</p>
