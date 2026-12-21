@@ -26,5 +26,60 @@ const journey = {
       "note": "Confirm current scope and procedure on the source website."
     }
   ]
+  workflow: {
+    "title": "Court document and hearing preparation organiser",
+    "description": "Use this guided intake to structure a request or appeal and track the official response. Avoid entering confidential or identifying case information.",
+    "fields": [
+      {
+        "id": "court",
+        "label": "Court / tribunal",
+        "type": "text",
+        "required": false
+      },
+      {
+        "id": "caseType",
+        "label": "Matter type",
+        "type": "select",
+        "options": [
+          "Civil",
+          "Family",
+          "Criminal",
+          "Administrative",
+          "Other"
+        ],
+        "required": false
+      },
+      {
+        "id": "hearingDate",
+        "label": "Hearing / filing date",
+        "type": "date",
+        "required": false
+      },
+      {
+        "id": "access",
+        "label": "Participation support needed",
+        "type": "select",
+        "options": [
+          "Interpreter",
+          "Disability accommodation",
+          "Remote attendance",
+          "Document format",
+          "Other"
+        ],
+        "required": false
+      }
+    ],
+    "documents": [
+      "Court-issued notices and filing directions",
+      "Required forms, copies and service rules",
+      "Interpreter / accessibility request procedure",
+      "Legal aid, duty counsel and filing deadline information"
+    ],
+    "actions": [
+      "Check the official procedure, eligibility, time limits and accepted submission channel.",
+      "Keep dated copies of notices and submitted requests in a secure place.",
+      "For court deadlines, urgent legal risks or protected disclosures, obtain qualified jurisdiction-specific support."
+    ]
+  }
 };
 export default journey;
