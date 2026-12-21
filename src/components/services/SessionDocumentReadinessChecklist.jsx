@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import './SessionDocumentReadinessChecklist.css';
 import { CheckCircle2, Circle, RotateCcw } from 'lucide-react';
 import { getDocumentRequirements, REQUIREMENT_LABELS } from '../../services/requirementTypes';
 
