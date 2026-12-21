@@ -1,4 +1,5 @@
 import ServiceShortlistControls from '../components/services/ServiceShortlistControls';
+import ServiceUpdateHistoryPanel from '../components/services/ServiceUpdateHistoryPanel';
 import ServiceUsefulnessPrompt from '../components/services/ServiceUsefulnessPrompt';
 import './ServiceDetails.responsive-tables.css';
 import { useEffect, useState } from 'react';
@@ -372,6 +373,7 @@ const ServiceDetails = ({ previewService = null }) => {
               </div>
               <ServiceAvailabilityNotice serviceId={service.id} serviceName={service.name} />
               <ServiceSourceCitationDrawer service={service} />
+              <ServiceUpdateHistoryPanel service={service} />
               <ServiceProcessTimeline service={service} />
 
               <DocumentTypeExplainer service={service} />
