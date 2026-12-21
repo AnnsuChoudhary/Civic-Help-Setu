@@ -317,6 +317,7 @@ const FreshnessPredictionWorkspacePage = lazy(() => import('./pages/FreshnessPre
 const RbiOmbudsmanWorkspace = lazy(() => import('./pages/RbiOmbudsmanWorkspace'));
 const RecommendationExperimentationWorkspacePage = lazy(() => import('./pages/RecommendationExperimentationWorkspace'));
 const CommunityEnergySimulatorPage = lazy(() => import('./pages/CommunityEnergySimulatorPage'));
+const MisinformationTriageArenaPage = lazy(() => import('./pages/MisinformationTriageArenaPage'));
 const PublicHearingRoleplayStudioPage = lazy(() => import('./pages/PublicHearingRoleplayStudioPage'));
 
 const WaterCommonsSimulatorPage = lazy(() => import('./pages/WaterCommonsSimulatorPage'));
@@ -825,6 +826,9 @@ function AppRoot() {
                             <Route path="/community-energy-simulator" element={<CommunityEnergySimulatorPage />} />
                             <Route path="/energy-transition-simulator" element={<CommunityEnergySimulatorPage />} />
                             <Route path="/local-power-mix" element={<CommunityEnergySimulatorPage />} />
+                            <Route path="/misinformation-triage-arena" element={<MisinformationTriageArenaPage />} />
+                            <Route path="/civic-misinformation-triage" element={<MisinformationTriageArenaPage />} />
+                            <Route path="/verify-before-you-share" element={<MisinformationTriageArenaPage />} />
 
                             <Route path="/water-commons-simulator" element={<WaterCommonsSimulatorPage />} />
                             <Route path="/water-commons" element={<WaterCommonsSimulatorPage />} />
