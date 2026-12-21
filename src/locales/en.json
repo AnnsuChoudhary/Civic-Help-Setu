@@ -24,15 +24,26 @@
     "counterDemand": "Counter Demand & Staffing",
     "treeHealth": "Tree Health Inventory",
     "upJanSunwai": "UP Jan Sunwai & Hearings",
+    "publicHearingRoleplayStudio": "Public Hearing Roleplay Studio",
     "heatwaveRelief": "UP Heatwave & Cooling Map",
     "streetlights": "Streetlight Outages",
     "energySimulator": "Community Energy Simulator",
     "misinformationTriage": "Misinformation Triage Arena",
+    "accessibilityRouteBuilder": "Accessibility Route Builder",
+    "waterCommonsSimulator": "Local Water Commons Simulation",
+    "cyberSafetyEscapeRoom": "Cyber-Safety Escape Room",
+    "outbreakSimulator": "Outbreak Info Simulator",
+    "schoolAuditQuest": "School Audit Quest",
+    "streetVendorSimulator": "Street Vendor Livelihood Simulator",
+    "forestCommonsGame": "Forest Commons Game",
+    "transitRescueGame": "Transit Network Rescue",
+    "civicLanguageDecoder": "Civic Language Decoder",
     "municipalContractMonitor": "Municipal Contract Monitor",
     "disabilityGrievanceNavigator": "Disability Grievance & Commissioner Navigator",
     "pwdDisasterSupport": "PwD Disaster & Device Support",
     "publicHealthEntitlementGuide": "Disability Public Health Coverage",
     "migrantWelfarePortability": "Migrant Welfare Portability",
+    "labourRightsScenario": "Labour Rights Scenario Engine",
     "signIn": "Sign In",
     "signOut": "Sign Out",
     "toggleTheme": "Toggle Theme"
@@ -137,6 +148,82 @@
     "stage4Title": "Stage 4: Explaining Uncertainty & Safe Sharing",
     "stage4Title_plain": "Stage 4: Explaining Unsure Claims & Sharing Safely"
   },
+  "waterCommons": {
+    "eyebrow": "Watershed Stewardship & Water Equity",
+    "badge": "Synthetic • Explicit Assumptions • Untimed",
+    "pageTitle": "Local Water Commons Simulation: Demand, Quality & Equity",
+    "pageSubtitle": "Balance watershed recharge, groundwater extraction, pipe leakage, contamination alerts, and household demand using transparent synthetic scenarios and privacy-safe community reporting pathways.",
+    "syntheticBadge": "SYNTHETIC SCENARIO DATA",
+    "stage1Title": "Stage 1: Watershed Recharge & Groundwater Use",
+    "stage1Title_plain": "Stage 1: Catching Rain & Sharing Underground Water",
+    "stage2Title": "Stage 2: Distribution Leakage & Non-Revenue Water",
+    "stage2Title_plain": "Stage 2: Finding & Fixing Leaking Pipes",
+    "stage3Title": "Stage 3: Contamination Alerts & Quality Reporting",
+    "stage3Title_plain": "Stage 3: Spotting Dirty Water & Warning Neighbours",
+    "stage4Title": "Stage 4: Household Demand & Equitable Access",
+    "stage4Title_plain": "Stage 4: Balancing Home Demand & Fair Access"
+  },
+  "cyberEscape": {
+    "eyebrow": "Citizen Cyber-Safety & Scam Defense",
+    "badge": "Mock Screens Only • Zero Personal Data • Untimed",
+    "pageTitle": "Civic Cyber-Safety Escape Room: Defend a Fictional Service Account",
+    "pageSubtitle": "Navigate five interactive defense rooms covering phishing, OTP theft, fake portals, impersonation, and safe reporting using synthetic mock screens and verified official guidance.",
+    "syntheticBadge": "FICTIONAL MOCK SCREENS ONLY",
+    "room1Title": "Room 1: Phishing Alert — Urgent Subsidy Suspension",
+    "room1Title_plain": "Room 1: Spotting a Fake Urgent Message",
+    "room2Title": "Room 2: OTP Theft & Screen-Share Trap",
+    "room2Title_plain": "Room 2: Stopping OTP & Screen-Share Scams",
+    "room3Title": "Room 3: Fake Portals & Lookalike Domains",
+    "room3Title_plain": "Room 3: Spotting Fake Lookalike Websites",
+    "room4Title": "Room 4: Impersonation & Coercion Defense",
+    "room4Title_plain": "Room 4: Spotting Fake Officers & Scare Calls",
+    "room5Title": "Room 5: Containment, Evidence & Safe Reporting",
+    "room5Title_plain": "Room 5: Locking Down & Reporting Safely"
+  },
+  "schoolAudit": {
+    "eyebrow": "Public School Evidence & Grievance Literacy",
+    "badge": "Fictional Schools • Child-Safe • Untimed",
+    "pageTitle": "School Infrastructure Audit Quest",
+    "pageSubtitle": "Inspect a fictional school across toilets, drinking water, accessibility, campus safety, and learning resources to build a structured observation report and pick the right complaint channel.",
+    "syntheticBadge": "SYNTHETIC SCENARIO DATA",
+    "childSafetyNotice": "Synthetic Training Scenario Only: All schools, UDISE codes, and defects are fictional. Never enter real government IDs, bank details, passwords, OTPs, or student names/photos.",
+    "childSafetyNotice_plain": "Practice Game Only: Every school and problem here is fictional. Never type real government IDs, bank details, passwords, OTPs, or children’s names or photos.",
+    "stage1": {
+      "title": "Zone 1: Sanitation & Toilet Inspection",
+      "title_plain": "Step 1: Check School Toilets"
+    },
+    "stage2": {
+      "title": "Zone 2: Safe Drinking Water Audit",
+      "title_plain": "Step 2: Check Drinking Water"
+    },
+    "stage3": {
+      "title": "Zone 3: Universal Accessibility & Barrier Audit",
+      "title_plain": "Step 3: Check Ramps & Easy Access"
+    },
+    "stage4": {
+      "title": "Zone 4: Campus & Structural Safety Audit",
+      "title_plain": "Step 4: Check Building & Campus Safety"
+    },
+    "stage5": {
+      "title": "Zone 5: Learning Resources & Complaint Channel Mastery",
+      "title_plain": "Step 5: Check Learning Materials & Pick Right Complaint Channel"
+    }
+  },
+  "vendorSim": {
+    "eyebrow": "Street Vending Permits & Public Space",
+    "badge": "Synthetic • State/ULB Configurable • Untimed",
+    "pageTitle": "Street Vendor Livelihood Simulator",
+    "pageSubtitle": "Practise navigating vendor certificates, vending zones, permit renewals, and relocation notices through evidence gathering, stakeholder dialogue, and State/ULB rules—using fictional scenarios.",
+    "syntheticBadge": "SYNTHETIC SCENARIO DATA",
+    "stage1Title": "Stage 1: TVC Survey, Certificate of Vending (CoV) & Scheme Separation",
+    "stage1Title_plain": "Stage 1: Vendor Survey, Vending Certificate & Loan Difference",
+    "stage2Title": "Stage 2: Vending Zones, Natural Markets & Public Space Balance",
+    "stage2Title_plain": "Stage 2: Market Zones & Sharing Walkway Space",
+    "stage3Title": "Stage 3: CoV Renewal, Official Fee Challans & Section 19 Safeguards",
+    "stage3Title_plain": "Stage 3: Renewing Permits & Protecting Fresh Stock",
+    "stage4Title": "Stage 4: Section 18 Relocation Notice, Livelihood Impact & Redressal",
+    "stage4Title_plain": "Stage 4: Checking a Move Notice & Protecting Your Income"
+  },
   "contractMonitor": {
     "eyebrow": "Public Works Oversight & Audit Literacy",
     "badge": "Synthetic • Evidence-Backed • Untimed",
@@ -151,6 +238,21 @@
     "stage3Title_plain": "Stage 3: Checking Scope Changes & Payments",
     "stage4Title": "Stage 4: Evidence Synthesis & Neutral Follow-Up",
     "stage4Title_plain": "Stage 4: Preparing a Fair, Evidence-Backed Follow-Up"
+  },
+  "hearingRoleplay": {
+    "eyebrow": "Multi-Role Civic Deliberation & Fairness",
+    "badge": "Synthetic • Multi-Role • Untimed",
+    "pageTitle": "Public Hearing Roleplay Studio: Negotiate a Community Decision",
+    "pageSubtitle": "Step into the shoes of residents, officials, disability advocates, vendors, and environmental groups to review a fictional proposal, submit verified evidence, and negotiate a documented outcome with fairness scoring.",
+    "syntheticBadge": "SYNTHETIC SCENARIO DATA",
+    "stage1Title": "Stage 1: Proposal Intake & Hearing Accessibility Setup",
+    "stage1Title_plain": "Stage 1: Opening the Hearing Fairly for Everyone",
+    "stage2Title": "Stage 2: Evidence Verification & Public Record Audit",
+    "stage2Title_plain": "Stage 2: Checking Facts vs Unverified Rumours",
+    "stage3Title": "Stage 3: Multi-Role Hearing Negotiation & Compromise",
+    "stage3Title_plain": "Stage 3: Negotiating a Fair Compromise for All Groups",
+    "stage4Title": "Stage 4: Documented Outcome & Accountability Safeguards",
+    "stage4Title_plain": "Stage 4: Finalizing the Written Agreement & Follow-Up Rules"
   },
   "disabilityGrievanceNavigator": {
     "eyebrow": "RPwD Act 2016 Redressal Channels",
@@ -186,7 +288,7 @@
     "plainLanguageLabel": "Plain-Language Mode",
     "offlineBadge": "Offline Mode (Verified Snapshot)",
     "onlineBadge": "Online",
-    "noCredentialsNotice": "Never enter Aadhaar numbers, bank account numbers, IFSC codes, OTPs, or passwords. Links go only to official government portals and offices.",
+    "noCredentialsNotice": "Never enter government ID numbers, bank account numbers, IFSC codes, OTPs, or passwords. Links go only to official government portals and offices.",
     "noAutoTransferNotice": "Re-registration Required Where Indicated: State worker-board and domicile schemes do not automatically transfer across state borders unless explicitly documented by a verified official source.",
     "humanVerificationBanner": "Human Verification Required: One or more rules for this corridor have an expired source, missing data, or conflicting official guidance.",
     "tabs": {
@@ -203,5 +305,118 @@
     "printSummaryBtn": "Print Case Summary",
     "exportMarkdownBtn": "Download Markdown Summary",
     "exportJsonBtn": "Download JSON Summary"
+  },
+
+  "routeBuilder": {
+    "eyebrow": "Universal Design & Civic Journey Literacy",
+    "badge": "Fictional Map • Untimed Practice • Multi-Need",
+    "pageTitle": "Accessibility Route Builder Challenge",
+    "pageSubtitle": "Repair broken fictional public journeys—missing ramps, unsafe crossings, and inaccessible signage—and test routes across diverse access needs.",
+    "syntheticBadge": "SYNTHETIC SCENARIO DATA",
+    "stage1Title": "Stage 1: Missing Ramps & Entry Approaches",
+    "stage1Title_plain": "Stage 1: Fix Missing Ramps & Doorways",
+    "stage2Title": "Stage 2: Unsafe Crossings & Tactile Continuity",
+    "stage2Title_plain": "Stage 2: Make Road Crossings & Tactile Paths Safe",
+    "stage3Title": "Stage 3: Inaccessible Signage & Wayfinding",
+    "stage3Title_plain": "Stage 3: Fix Confusing Signs & Queue Alerts",
+    "stage4Title": "Stage 4: Multi-Need Journey Testing & Audit Follow-Up",
+    "stage4Title_plain": "Stage 4: Test the Route for Everyone & Finish Audit"
+  },
+
+  "outbreakSim": {
+    "eyebrow": "Public Health Literacy & Rumour Verification",
+    "badge": "Fictional • Non-Clinical • Untimed",
+    "pageTitle": "Public Health Outbreak Information Simulator: Separate Signal from Rumour",
+    "pageTitle_plain": "Health News Practice Game: Spot Real Updates vs Rumours",
+    "pageSubtitle": "Practice interpreting anonymised reports, scientific uncertainty, and dated official health advisories—without diagnosis, treatment advice, or real personal data.",
+    "pageSubtitle_plain": "Practice reading anonymous health updates, pending lab tests, and dated official notices—without medical advice or private IDs.",
+    "nonClinicalNotice": "Fictional & Non-Clinical Educational Simulator: All outbreak alerts, ward names, counts, and forwards are 100% synthetic. This tool teaches source verification and risk communication only—it never provides medical diagnosis, treatment, or prescription advice. For personal symptoms, consult a qualified clinician or call 104 / local PHC.",
+    "nonClinicalNotice_plain": "Practice Game Only (No Real Cases, No Medical Advice): All neighbourhoods, counts, and rumours here are made up. This tool never diagnoses illnesses or suggests medicines. If someone feels sick, please see a doctor or call Helpline 104.",
+    "nonInferenceNotice": "Educational Score Only: Never enter real government IDs, bank details, OTPs, passwords, or medical files. Simulator scores never infer health risk, legal eligibility, credibility, or welfare entitlement.",
+    "nonInferenceNotice_plain": "Learning Score Only: Never type real government IDs, bank details, OTPs, passwords, or documents. Your score only shows how you practiced checking sources.",
+    "scenario": {
+      "nandipur": {
+        "title": "Nandipur Ward Anonymised Fever & Water Cluster (Fictional)",
+        "title_plain": "Nandipur Ward Practice Drill: Fever Rumour vs Health Update (Fictional)",
+        "summary": "A viral voice note claims 300 hidden hospitalisations near an overhead water tank in fictional Nandipur Ward while the district unit awaits lab results for 14 anonymised fever reports.",
+        "summary_plain": "A scary voice note says 300 people are secretly in hospital in fake Nandipur Ward, while the local clinic is checking 14 anonymous fever reports."
+      },
+      "kaveri": {
+        "title": "Kaveri Nagar Post-Monsoon Vector Advisory Drill (Fictional)",
+        "title_plain": "Kaveri Nagar Practice Drill: Monsoon Mosquito Rumour Check (Fictional)",
+        "summary": "Conflicting screenshots circulate after seasonal rains in fictional Kaveri Nagar, mixing a 2023 archived circular with unverified home remedies and partial lab counts.",
+        "summary_plain": "After heavy rain in fake Kaveri Nagar, people share mixed screenshots—one old 2023 notice and an unverified home-cure forward."
+      }
+    }
+  },
+  "labourRights": {
+    "eyebrow": "Workplace Rights & Safe Redressal",
+    "badge": "Educational • Fictional Scenarios • Untimed",
+    "pageTitle": "Labour Rights Workplace Scenario Engine",
+    "pageSubtitle": "Choose safe next steps across fictional workplace scenarios covering delayed wages, unsafe conditions, contract ambiguity, and grievance documentation — with jurisdiction-aware official links.",
+    "syntheticBadge": "SYNTHETIC FICTIONAL WORKPLACE DATA",
+    "educationalDisclaimer": "Fictional workplace scenarios for educational practice only—not legal advice. Official links are jurisdiction-tagged and dated; stale or unverified references are explicitly flagged.",
+    "educationalDisclaimer_plain": "These are pretend workplace stories for learning only—not legal advice. Never enter real bank or password details.",
+    "stage1Title": "Stage 1: Delayed Wages & Unexplained Deductions",
+    "stage1Title_plain": "Step 1: Late Pay & Surprise Cuts",
+    "stage2Title": "Stage 2: Unsafe Equipment & Blocked Emergency Exits",
+    "stage2Title_plain": "Step 2: Broken Machine Guards & Blocked Exits",
+    "stage3Title": "Stage 3: Ambiguous Contracts & Verbal Overtime Terms",
+    "stage3Title_plain": "Step 3: Unclear Job Letters & Overtime Promises",
+    "stage4Title": "Stage 4: Grievance Documentation & Safe Escalation",
+    "stage4Title_plain": "Step 4: Organizing Proof & Filing Safely"
+  },
+  "forestGame": {
+    "eyebrow": "Forest Commons & Ecological Stewardship",
+    "badge": "Fictional Villages • Rights vs. Duties • Untimed",
+    "pageTitle": "Forest Commons Stewardship Game: Map Rights, Duties and Ecology",
+    "pageSubtitle": "Collaborate across fictional forest villages to distinguish individual and community forest rights from Section 5 conservation duties using dated official references.",
+    "syntheticBadge": "FICTIONAL VILLAGE SCENARIOS",
+    "stage1Title": "Stage 1: Mapping Individual vs. Community Rights",
+    "stage1Title_plain": "Stage 1: Telling Family Plots Apart from Shared Forest Rights",
+    "stage2Title": "Stage 2: Ecological Safeguards & Wildlife Corridors",
+    "stage2Title_plain": "Stage 2: Caring for Streams, Bamboo & Wildlife Paths",
+    "stage3Title": "Stage 3: Gram Sabha Governance, Quorum & Inclusive Equity",
+    "stage3Title_plain": "Stage 3: Fair Village Meetings & Sharing Decisions",
+    "stage4Title": "Stage 4: Dispute Resolution, Reasoned Appeals & Adaptive Monitoring",
+    "stage4Title_plain": "Stage 4: Solving Boundary Disputes & Long-Term Forest Care"
+  },
+  "transitRescue": {
+    "eyebrow": "Equitable Mobility & Last-Mile Access",
+    "badge": "Fictional Routes • Untimed Practice • Accessibility First",
+    "pageTitle": "Public Transit Network Rescue: Design an Equitable Last-Mile Journey",
+    "pageSubtitle": "Connect fictional buses, metro links, fares, and transfer windows while protecting affordability, reliability, and step-free inclusion—and learn official service-complaint routes.",
+    "nonForecastNotice": "Synthetic Puzzle Only: Bus routes, metro links, fares (₹), headways, and transfer windows are fictional educational models. They do not represent live transit schedules or determine concession eligibility.",
+    "nonForecastNotice_plain": "Practice Game Only: These buses, metro times, and fares are pretend examples to help you learn about fair transit planning and complaint steps.",
+    "entryHeading": "Choose a Fictional Corridor & Untimed Mode",
+    "startJourneyBtn": "Start Last-Mile Route Rescue",
+    "resumeJourneyBtn": "Resume Saved Journey",
+    "debriefTitle": "Last-Mile Equity & Complaint Readiness Reflection"
+  },
+  "languageDecoder": {
+    "eyebrow": "Notice Literacy & Plain Language",
+    "badge": "Fictional Notices • Untimed Practice • Reviewed Guide",
+    "pageTitle": "Civic Language Decoder",
+    "pageTitle_plain": "Read Official Notices in Plain Language",
+    "pageSubtitle": "Decode fictional bureaucratic notices to pinpoint deadlines, safe required actions, and appeal routes—then compare your answers against a reviewed plain-language explanation.",
+    "pageSubtitle_plain": "Practice reading pretend government letters to find due dates, safe steps, and where to appeal—then compare with a clear guide.",
+    "fictionalBadge": "FICTIONAL SAMPLE NOTICES",
+    "startDecodingBtn": "Start Decoding Notice",
+    "startDecodingBtn_plain": "Start Reading Notice",
+    "scenario": {
+      "taxTitle": "Notice 1: Provisional Property Tax Revision & Show-Cause Intimation",
+      "taxTitle_plain": "Notice 1: City Tax Increase & How to Reply Notice",
+      "taxSummary": "Decode a fictional municipal tax revision notice filled with legal Latin and statutory cross-references to find the real deadline, safe reply steps, and appeal authority.",
+      "taxSummary_plain": "Practice reading a pretend city tax letter to find the last date to reply, what papers are safe to share, and who hears your appeal.",
+      "discomTitle": "Notice 2: Disputed Electricity Arrears & Disconnection Intimation",
+      "discomTitle_plain": "Notice 2: Power Bill Disputed Dues & Cut-Off Warning",
+      "discomSummary": "Decode a fictional power-utility disconnection intimation to distinguish the 15-day statutory protection window, protest-payment safeguard, and CGRF/Ombudsman appeal chain.",
+      "discomSummary_plain": "Read a pretend electricity cut-off warning to find the 15-day safety window, what to pay under protest, and how to complain to CGRF.",
+      "pdsTitle": "Notice 3: Fictional Ration Card Verification & Temporary Suspension Notice",
+      "pdsTitle_plain": "Notice 3: Ration Card Check Notice (Temporarily Unavailable)",
+      "pdsSummary": "Scenario temporarily paused while state Food & Civil Supplies grievance notification timelines undergo source-date verification.",
+      "pdsSummary_plain": "This practice notice is paused while reviewers confirm the latest official timelines."
+    }
+
   }
 }

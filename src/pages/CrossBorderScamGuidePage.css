@@ -1,0 +1,485 @@
+.cbs-page {
+  padding: 1.5rem 0 3rem;
+  color: var(--text-color, #0f172a);
+}
+
+.cbs-container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  overflow-wrap: anywhere;
+}
+
+.cbs-header {
+  border-bottom: 1px solid var(--border-color, #cbd5e1);
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.cbs-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--primary-color, #1d4ed8);
+  margin-bottom: 0.35rem;
+}
+
+.cbs-header h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.7rem;
+  line-height: 1.25;
+}
+
+.cbs-subtitle {
+  margin: 0 0 1rem;
+  color: var(--text-muted, #475569);
+  max-width: 84ch;
+}
+
+.cbs-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: var(--surface-subtle, #f8fafc);
+  border: 1px solid var(--border-color, #e2e8f0);
+}
+
+.cbs-control-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.cbs-net-pill,
+.cbs-state-pill,
+.cbs-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.cbs-net-pill--online {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.cbs-net-pill--offline {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.cbs-state-pill {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.cbs-badge--verified {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.cbs-badge--warn {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.cbs-badge--danger,
+.cbs-badge--urgent {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.cbs-badge--info {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+.cbs-alert {
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 0.75rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  border: 1px solid transparent;
+}
+
+.cbs-alert--guardrail {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1e3a8a;
+}
+
+.cbs-alert--privacy {
+  background: #f0fdf4;
+  border-color: #86efac;
+  color: #14532d;
+}
+
+.cbs-alert--warning {
+  background: #fffbeb;
+  border-color: #fcd34d;
+  color: #78350f;
+}
+
+.cbs-alert--info {
+  background: #f0f9ff;
+  border-color: #bae6fd;
+  color: #0c4a6e;
+}
+
+.cbs-alert--error {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #7f1d1d;
+}
+
+.cbs-sr-status {
+  min-height: 1.2rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.88rem;
+  color: #1d4ed8;
+}
+
+.cbs-controls {
+  border: 1px solid var(--border-color, #cbd5e1);
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  background: #ffffff;
+}
+
+.cbs-controls legend {
+  font-weight: 700;
+  padding: 0 0.4rem;
+}
+
+.cbs-controls-grid,
+.cbs-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 0.85rem;
+}
+
+.cbs-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.cbs-field label {
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.cbs-field select,
+.cbs-field input,
+.cbs-field textarea {
+  padding: 0.55rem 0.65rem;
+  min-height: 44px;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  font-size: 0.94rem;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.cbs-triage-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cbs-triage-split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.cbs-urgent-panel {
+  border: 2px solid #dc2626;
+  background: #fef2f2;
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.cbs-urgent-panel h2 {
+  margin-top: 0;
+  color: #991b1b;
+  font-size: 1.15rem;
+}
+
+.cbs-routine-panel {
+  border: 1px solid #94a3b8;
+  background: #f8fafc;
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.cbs-routine-panel h2 {
+  margin-top: 0;
+  font-size: 1.15rem;
+}
+
+.cbs-urgent-item {
+  margin-bottom: 0.6rem;
+}
+
+.cbs-recovery-note {
+  margin-bottom: 0;
+  font-size: 0.88rem;
+  color: #7f1d1d;
+}
+
+.cbs-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border-bottom: 2px solid #cbd5e1;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.cbs-tab {
+  min-height: 44px;
+  padding: 0.55rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid #94a3b8;
+  background: #f8fafc;
+  color: #0f172a;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cbs-tab[aria-selected='true'] {
+  background: #1d4ed8;
+  color: #ffffff;
+  border-color: #1d4ed8;
+}
+
+.cbs-btn {
+  min-height: 44px;
+  padding: 0.5rem 0.95rem;
+  border-radius: 6px;
+  border: 1px solid #1d4ed8;
+  background: #1d4ed8;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cbs-btn--secondary {
+  background: #ffffff;
+  color: #1e293b;
+  border-color: #64748b;
+}
+
+.cbs-btn--danger {
+  background: #b91c1c;
+  border-color: #b91c1c;
+  color: #ffffff;
+}
+
+.cbs-tab:focus-visible,
+.cbs-btn:focus-visible,
+.cbs-page input:focus-visible,
+.cbs-page select:focus-visible,
+.cbs-page textarea:focus-visible,
+.cbs-page a:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.cbs-layers-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.cbs-layer-section {
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 1rem;
+  background: #ffffff;
+}
+
+.cbs-layer-section h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+}
+
+.cbs-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.cbs-card {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  background: #ffffff;
+}
+
+.cbs-card--suppressed {
+  border-color: #f59e0b;
+  background: #fffdf5;
+}
+
+.cbs-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.cbs-card-header h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.cbs-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.cbs-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.45rem 0.9rem;
+  font-size: 0.86rem;
+  margin: 0.65rem 0;
+}
+
+.cbs-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.cbs-checklist-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+
+.cbs-checklist-item label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  cursor: pointer;
+}
+
+.cbs-small-note {
+  margin: 0.35rem 0 0 1.5rem;
+  font-size: 0.84rem;
+  color: #475569;
+}
+
+.cbs-timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-left: 1.25rem;
+}
+
+.cbs-timeline-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 0.5rem;
+}
+
+.cbs-glossary-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.9rem;
+}
+
+.cbs-glossary-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.8rem;
+}
+
+.cbs-glossary-item dt {
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.cbs-glossary-item dd {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+/* Low-bandwidth text-first mode */
+.cbs-page--low-bw * {
+  box-shadow: none !important;
+  transition: none !important;
+}
+
+.cbs-page--low-bw .cbs-card,
+.cbs-page--low-bw .cbs-layer-section,
+.cbs-page--low-bw .cbs-controls,
+.cbs-page--low-bw .cbs-toolbar {
+  background: #ffffff;
+  border-radius: 2px;
+}
+
+@media (max-width: 768px) {
+  .cbs-header h1 {
+    font-size: 1.35rem;
+  }
+
+  .cbs-toolbar,
+  .cbs-tablist {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cbs-btn,
+  .cbs-tab {
+    width: 100%;
+    text-align: left;
+  }
+}
+
+@media print {
+  .cbs-toolbar,
+  .cbs-tablist,
+  .cbs-btn,
+  form {
+    display: none !important;
+  }
+
+  .cbs-page section[role='tabpanel'] {
+    display: block !important;
+  }
+
+  .cbs-urgent-panel,
+  .cbs-routine-panel,
+  .cbs-layer-section,
+  .cbs-card {
+    break-inside: avoid;
+    border: 1px solid #000000;
+  }
+}

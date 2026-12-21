@@ -27,7 +27,6 @@ import {
   KeyRound,
   Store,
   Trees,
-  FileBadge,
   GitCompare,
   Calendar,
   HelpCircle,
@@ -56,15 +55,11 @@ import {
   Captions,
   Compass,
   Landmark,
-  Car,
-  UtensilsCrossed,
   Radio,
-  Wrench,
-  Vote,
   Languages,
   MonitorCheck,
   EyeOff,
-  Package,
+  Globe2,
 } from 'lucide-react';
 
 import { useAuth } from '../context/AuthContext';
@@ -195,6 +190,22 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/water-commons-simulator') {
+        return (
+          normalizedPath === '/water-commons-simulator' ||
+          normalizedPath === '/water-commons' ||
+          normalizedPath === '/watershed-simulation'
+        );
+      }
+
+      if (normalizedTarget === '/cyber-safety-escape-room') {
+        return (
+          normalizedPath === '/cyber-safety-escape-room' ||
+          normalizedPath === '/defend-service-account' ||
+          normalizedPath === '/cyber-escape-room'
+        );
+      }
+
       if (normalizedTarget === '/public-data-viz-challenge') {
         return (
           normalizedPath === '/public-data-viz-challenge' ||
@@ -208,6 +219,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
           normalizedPath === '/accessibility-caption-quest' ||
           normalizedPath === '/notice-accessibility-quest' ||
           normalizedPath === '/caption-quest'
+        );
+      }
+
+      if (normalizedTarget === '/accessibility-route-builder') {
+        return (
+          normalizedPath === '/accessibility-route-builder' ||
+          normalizedPath === '/accessibility-route-challenge' ||
+          normalizedPath === '/repair-public-journey'
         );
       }
 
@@ -272,6 +291,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
           normalizedPath === '/jan-sunwai' ||
           normalizedPath === '/jan-sunwai-workspace' ||
           normalizedPath === '/public-hearings'
+        );
+      }
+
+      if (normalizedTarget === '/public-hearing-roleplay-studio') {
+        return (
+          normalizedPath === '/public-hearing-roleplay-studio' ||
+          normalizedPath === '/public-hearing-studio' ||
+          normalizedPath === '/community-decision-roleplay'
         );
       }
 
@@ -496,24 +523,35 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
-      if (normalizedTarget === '/login') {
+      if (normalizedTarget === '/outbreak-info-simulator') {
         return (
-          normalizedPath === '/login' ||
-          normalizedPath.startsWith('/login/')
+          normalizedPath === '/outbreak-info-simulator' ||
+          normalizedPath === '/public-health-outbreak-simulator' ||
+          normalizedPath === '/signal-vs-rumour'
         );
       }
 
-      if (normalizedTarget === '/learn/translation-quality-tournament') {
+      if (normalizedTarget === '/forest-commons-game') {
         return (
-          normalizedPath === '/learn/translation-quality-tournament' ||
-          normalizedPath.startsWith('/learn/translation-quality-tournament/')
+          normalizedPath === '/forest-commons-game' ||
+          normalizedPath === '/forest-commons-stewardship' ||
+          normalizedPath === '/forest-rights-map-game'
         );
       }
 
-      if (normalizedTarget === '/learn/public-asset-mystery') {
+      if (normalizedTarget === '/transit-rescue-game') {
         return (
-          normalizedPath === '/learn/public-asset-mystery' ||
-          normalizedPath.startsWith('/learn/public-asset-mystery/')
+          normalizedPath === '/transit-rescue-game' ||
+          normalizedPath === '/public-transit-rescue' ||
+          normalizedPath === '/last-mile-journey-puzzle'
+        );
+      }
+
+      if (normalizedTarget === '/civic-language-decoder') {
+        return (
+          normalizedPath === '/civic-language-decoder' ||
+          normalizedPath === '/language-decoder' ||
+          normalizedPath === '/notice-decoder'
         );
       }
 
@@ -1374,6 +1412,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/water-commons-simulator',
+                label: t('nav.waterCommonsSimulator', 'Local Water Commons Simulation'),
+                icon: Droplets
+              })}
+
+              {renderNavLink({
                 to: '/pds-shops',
                 label: 'Fair Price Shops (PDS)',
                 icon: Store
@@ -1549,6 +1593,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/cyber-safety-escape-room',
+                label: t('nav.cyberSafetyEscapeRoom', 'Cyber-Safety Escape Room'),
+                icon: ShieldAlert
+              })}
+
+              {renderNavLink({
                 to: '/learn/impact-evaluation-lab',
                 activeTarget: '/learn/impact-evaluation-lab',
                 label: t('nav.impactEvaluationLab', 'Impact Evaluation Lab'),
@@ -1716,6 +1766,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/outbreak-info-simulator',
+                label: t('nav.outbreakSimulator', 'Outbreak Info Simulator'),
+                icon: Radio
+              })}
+
+              {renderNavLink({
                 to: '/electricity-consumer-workspace',
                 label: 'Electricity & Consumer Rights',
                 icon: Zap
@@ -1730,6 +1786,21 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: t('nav.misinformationTriage', 'Misinformation Triage Arena'),
                 icon: ShieldCheck
               })}
+              {renderNavLink({
+                to: '/forest-commons-game',
+                label: t('nav.forestCommonsGame', 'Forest Commons Game'),
+                icon: Trees
+              })}
+              {renderNavLink({
+                to: '/transit-rescue-game',
+                label: t('nav.transitRescueGame', 'Transit Network Rescue'),
+                icon: Route
+              })}
+              {renderNavLink({
+                to: '/civic-language-decoder',
+                label: t('nav.civicLanguageDecoder', 'Civic Language Decoder'),
+                icon: Languages
+              })}
               {renderNavLink({ to: '/accessibility-audit-workspace', label: 'Universal Accessibility Audit', icon: Scale })}
               {renderNavLink({ to: '/accessibility-tracker', label: 'Accessibility Complaint Tracker', icon: Scale })}
               {renderNavLink({
@@ -1741,6 +1812,11 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/accessibility-caption-quest',
                 label: t('nav.captionQuest', 'Accessibility Caption Quest'),
                 icon: Captions
+              })}
+              {renderNavLink({
+                to: '/accessibility-route-builder',
+                label: t('nav.accessibilityRouteBuilder', 'Accessibility Route Builder'),
+                icon: Route
               })}
               {renderNavLink({
                 to: '/disability-benefit-simulator',
@@ -1844,6 +1920,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/public-hearing-roleplay-studio',
+                label: t('nav.publicHearingRoleplayStudio', 'Public Hearing Roleplay Studio'),
+                icon: Scale
+              })}
+
+              {renderNavLink({
                 to: '/federated-data',
                 activeTarget: '/federated-data',
                 label: t('nav.federatedData', 'Federated Civic Data'),
@@ -1924,6 +2006,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/translation-workspace',
                 label: t('nav.translationWorkspace', 'Translation Workspace'),
                 icon: KeyRound
+              })}
+
+              {renderNavLink({
+                to: '/international-support',
+                activeTarget: '/international-support',
+                label: 'International Support Navigator',
+                icon: Globe2
               })}
             </div>
 
