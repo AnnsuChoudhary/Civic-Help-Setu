@@ -1,0 +1,30 @@
+const journey = {
+  "id": "certified-translation",
+  "issue": 4050,
+  "title": "Cross-border translation and certified-copy planner",
+  "category": "Family and documents",
+  "summary": "Check when certified translations, notarisation, apostilles or consular legalisation may be needed.",
+  "tasks": [
+    "Ask receiving authority which language and translator credentials it accepts.",
+    "Confirm whether original, certified copy or notarised copy is required.",
+    "Check whether an apostille or consular legalisation applies.",
+    "Verify competent authority and document format before paying a provider.",
+    "Keep copies and receipts while protecting original documents."
+  ],
+  "caution": "An apostille does not certify the truth of document contents or guarantee acceptance.",
+  "resources": [
+    {
+      "name": "Primary official starting point",
+      "jurisdiction": "Verify destination applicability",
+      "url": "https://www.hcch.net/en/instruments/conventions/specialised-sections/apostille",
+      "note": "Confirm current scope and procedure on the source website."
+    },
+    {
+      "name": "Additional official starting point",
+      "jurisdiction": "Verify destination applicability",
+      "url": "https://www.mea.gov.in/",
+      "note": "Confirm current scope and procedure on the source website."
+    }
+  ]
+};
+export default journey;
