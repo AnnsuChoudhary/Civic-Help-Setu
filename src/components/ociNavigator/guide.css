@@ -1,0 +1,37 @@
+.oci-navigator {
+  margin-block: 1rem;
+  padding: clamp(.8rem, 3vw, 1.6rem);
+  color: #15364a;
+  background: #f3faf9;
+  border: 1px solid #8ab9b6;
+  border-radius: 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.oci-navigator summary { font-size: 1.12rem; font-weight: 700; cursor: pointer; }
+.oci-navigator a { color: #005c68; text-decoration: underline; }
+.oci-navigator :focus-visible { outline: 3px solid #b54c00; outline-offset: 3px; }
+.oci3938-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.oci3938-fields label, .oci-navigator fieldset { min-width: 0; }
+.oci3938-fields select, .oci3938-actions button {
+  font: inherit;
+  padding: .6rem;
+  border: 1px solid #52767a;
+  border-radius: .45rem;
+  background: white;
+  color: #15364a;
+}
+.oci3938-fields select { display: block; width: 100%; }
+.oci3938-fields span { display: none; }
+.oci-navigator fieldset label { display: flex; align-items: baseline; padding: .5rem; gap: .6rem; }
+.oci-navigator input[type=checkbox] { width: 1rem; height: 1rem; flex: none; }
+.oci3938-actions button { margin: .3rem .6rem .3rem 0; cursor: pointer; }
+.oci3938-actions button:disabled { opacity: .6; cursor: default; }
+@media print {
+  body:has(.oci-navigator[data-print-oci]) .isa-page > .oci-navigator[open][data-print-oci] { display: block !important; }
+  body:has(.oci-navigator[data-print-oci]) :is(header, footer, nav, aside, .isa-page > :not(.oci-navigator)),
+  .oci-navigator .oci3938-actions, .oci3938-fields select { display: none !important; }
+  .oci3938-fields span { display: block; font-weight: bold; }
+  .oci-navigator li a::after { content: " (" attr(href) ")"; }
+  .oci-navigator { color: black; background: white; border: none; }
+}
