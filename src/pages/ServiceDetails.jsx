@@ -7,6 +7,7 @@ import ServiceSourceCitationDrawer from '../components/services/ServiceSourceCit
 import ServiceProcessTimeline from '../components/services/ServiceProcessTimeline';
 import DocumentTypeExplainer from '../components/services/DocumentTypeExplainer';
 import EligibilityGlossaryLinks from '../components/services/EligibilityGlossaryLinks';
+import PlatformGuidanceNotice from '../components/services/PlatformGuidanceNotice';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { AlertOctagon, ArrowLeft, Bookmark, Calculator, Check, Link2, Printer, Share2, Zap, Users, Eye, CheckSquare, FileText, Sparkles, RotateCcw, Edit2, ShieldCheck, Mail, Leaf, Navigation, GitFork, ShieldAlert, Layers } from 'lucide-react';
 import { getServiceById } from '../services/serviceCatalog';
@@ -365,6 +366,7 @@ const ServiceDetails = ({ previewService = null }) => {
                 {service.shortDescription}
               </p>
               <ServiceSimplifier key={service.id} service={service} />
+              <PlatformGuidanceNotice />
               <div style={{ marginTop: '0.75rem', display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
                 <UntranslatedBadge />
                 <DataFreshnessTrustBadge service={service} />
