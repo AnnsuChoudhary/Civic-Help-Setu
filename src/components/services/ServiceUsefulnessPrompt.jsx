@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import './ServiceUsefulnessPrompt.css';
 import { CheckCircle2, MessageSquare, ThumbsDown, ThumbsUp, X } from 'lucide-react';
 
 /**
