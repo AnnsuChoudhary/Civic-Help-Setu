@@ -2,7 +2,6 @@ import { createElement as h, useState } from 'react';
 
 const journey = {
   "id": "child-travel-consent",
-  "issue": 4053,
   "title": "Child travel consent and guardianship documents",
   "category": "Family and documents",
   "summary": "Check border, airline and guardian-document requirements for children travelling internationally.",
