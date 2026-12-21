@@ -377,6 +377,7 @@ Regional directory device-local review, history, limits and rollout: [docs/REGIO
 
 ## Internal civic event contract changes
 
+
 Use the existing bus and the `events` section of the shared registry rather than
 creating another event system. Run `npm run contracts:check -- --base <full-base-commit-sha>`
 and the generated sample, real CLI and bus integration tests described in
