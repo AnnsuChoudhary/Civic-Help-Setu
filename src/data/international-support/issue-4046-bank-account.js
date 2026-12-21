@@ -26,5 +26,59 @@ const journey = {
       "note": "Confirm current scope and procedure on the source website."
     }
   ]
+  workflow: {
+    "title": "Bank account readiness planner",
+    "description": "Use this guided intake to organise the facts and questions to confirm with the relevant authority or regulated provider.",
+    "fields": [
+      {
+        "id": "accountUse",
+        "label": "Account purpose",
+        "type": "select",
+        "options": [
+          "Everyday banking",
+          "Salary",
+          "Student",
+          "Savings",
+          "Business"
+        ],
+        "required": false
+      },
+      {
+        "id": "residence",
+        "label": "Residence status",
+        "type": "select",
+        "options": [
+          "Resident",
+          "New arrival",
+          "Non-resident",
+          "Temporary visitor"
+        ],
+        "required": false
+      },
+      {
+        "id": "bank",
+        "label": "Bank under consideration",
+        "type": "text",
+        "required": false
+      },
+      {
+        "id": "fees",
+        "label": "Fee / deposit questions",
+        "type": "textarea",
+        "required": false
+      }
+    ],
+    "documents": [
+      "Accepted identity and address evidence",
+      "Tax residency self-certification requirements",
+      "Fee schedule and minimum-balance terms",
+      "Deposit protection and complaint route"
+    ],
+    "actions": [
+      "Confirm the competent authority and current procedure for the countries involved.",
+      "Keep copies of correspondence and official reference numbers securely.",
+      "Do not enter identity numbers, financial credentials or confidential case documents in this planner."
+    ]
+  }
 };
 export default journey;
