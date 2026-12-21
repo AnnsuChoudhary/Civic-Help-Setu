@@ -134,8 +134,10 @@ export function evaluateServiceStaleness(
     const verifiedMs = Date.parse(svc.lastVerified);
     if (Number.isNaN(verifiedMs)) {
       reasons.push('Unparseable lastVerified timestamp');
+    } else if (verifiedMs > nowMs) {
+      reasons.push('lastVerified date is in the future and cannot be used as evidence of freshness');
     } else {
-      ageDays = Math.max(0, Math.floor((nowMs - verifiedMs) / 86_400_000));
+      ageDays = Math.floor((nowMs - verifiedMs) / 86_400_000);
       if (ageDays >= staleThresholdDays) {
         reasons.push(`Last verified ${ageDays} days ago (>= ${staleThresholdDays}d threshold)`);
       } else if (ageDays >= agingThresholdDays) {
@@ -145,7 +147,8 @@ export function evaluateServiceStaleness(
   }
 
   let severity = 'fresh';
-  if (!svc.lastVerified || !officialUrl || (ageDays !== null && ageDays >= staleThresholdDays * 1.5)) {
+  const hasFutureVerificationDate = reasons.some((reason) => reason.includes('in the future'));
+  if (!svc.lastVerified || !officialUrl || hasFutureVerificationDate || (ageDays !== null && ageDays >= staleThresholdDays * 1.5)) {
     severity = 'critical';
   } else if (ageDays !== null && ageDays >= staleThresholdDays) {
     severity = 'stale';

@@ -1,31 +1,39 @@
 import { useLanguage } from '../../context/LanguageContext';
-import { isServiceContentTranslated } from '../../utils/translationCoverage';
+import { getServiceFallbackStatus } from '../../utils/translationCoverage';
 
-// Small label for service content (names, steps, fees, official text) that
-// has no translation, so a translated interface is not mistaken for a
-// translated guide. Renders nothing in English.
 const UntranslatedBadge = () => {
   const { language } = useLanguage();
-  if (isServiceContentTranslated(language)) return null;
+  const status = getServiceFallbackStatus(language);
+  if (!status.usesEnglishServiceFallback) return null;
+
+  const coverage = status.interfaceCoverage;
+  const message = `Service guidance remains in English. ${coverage.percent}% of interface labels are available in the selected language.`;
 
   return (
-    <span
+    <aside
       className="untranslated-badge"
-      title="This service content has not been translated. It is shown in English."
+      role="note"
+      aria-label={message}
+      title={message}
       style={{
-        display: 'inline-block',
+        display: 'flex',
+        flexWrap: 'wrap',
+        alignItems: 'center',
+        gap: '0.35rem 0.65rem',
         marginBottom: '0.75rem',
-        padding: '0.15rem 0.55rem',
-        borderRadius: '99px',
+        padding: '0.5rem 0.7rem',
+        borderRadius: '0.65rem',
         border: '1px dashed var(--border-main)',
         background: 'var(--glass-bg)',
         color: 'var(--text-secondary)',
-        fontSize: '0.75rem',
-        fontWeight: '600',
+        fontSize: '0.8rem',
       }}
     >
-      English only, not translated
-    </span>
+      <strong>Service guidance shown in English</strong>
+      <span aria-hidden="true">·</span>
+      <span>{coverage.percent}% interface translation coverage</span>
+      <span>Original official wording is not replaced by an unreviewed translation.</span>
+    </aside>
   );
 };
 
