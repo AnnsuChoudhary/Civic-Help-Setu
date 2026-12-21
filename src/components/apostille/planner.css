@@ -1,0 +1,36 @@
+.apostille {
+  margin-block: 1rem;
+  padding: clamp(.8rem, 3vw, 1.6rem);
+  color: #15364a;
+  background: #f3faf9;
+  border: 1px solid #8ab9b6;
+  border-radius: 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.apostille summary { font-size: 1.12rem; font-weight: 700; cursor: pointer; }
+.apostille a { color: #005c68; text-decoration: underline; }
+.apostille :focus-visible { outline: 3px solid #b54c00; outline-offset: 3px; }
+.ap-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.ap-fields label, .apostille fieldset { min-width: 0; }
+.ap-fields select, .ap-actions button {
+  font: inherit;
+  padding: .6rem;
+  border: 1px solid #52767a;
+  border-radius: .45rem;
+  background: white;
+  color: #15364a;
+}
+.ap-fields select { display: block; width: 100%; }
+.ap-fields span { display: none; }
+.apostille fieldset label { display: flex; align-items: baseline; padding: .5rem; gap: .6rem; }
+.apostille input[type=checkbox] { width: 1rem; height: 1rem; flex: none; }
+.ap-actions button { margin: .3rem .6rem .3rem 0; cursor: pointer; }
+.ap-actions button:disabled { opacity: .6; cursor: default; }
+@media print {
+  body:has(.apostille[open]) :is(header, footer, nav, aside, .isa-page > :not(.apostille)),
+  .apostille .ap-actions, .ap-fields select { display: none !important; }
+  .ap-fields span { display: block; font-weight: bold; }
+  .apostille li a::after { content: " (" attr(href) ")"; }
+  .apostille { color: black; background: white; border: none; }
+}
