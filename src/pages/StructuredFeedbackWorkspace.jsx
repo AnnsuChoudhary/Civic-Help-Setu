@@ -15,20 +15,23 @@ export default function StructuredFeedbackWorkspace({ initialServices = null }) 
   const [summary, setSummary] = useState('');
   const [observedUrl, setObservedUrl] = useState('');
   const [filterCategory, setFilterCategory] = useState('all');
-  const [actorRole, setActorRole] = useState('citizen');
+  const [filterStatus, setFilterStatus] = useState('all');
+  const [actorRole] = useState('citizen');
   const [feedback, setFeedback] = useState(null);
   const [refreshNonce, setRefreshNonce] = useState(0);
 
-  const { services, report, error } = useMemo(() => {
+  const { services, report, allReport, error } = useMemo(() => {
     void refreshNonce;
     try {
       const svcList = Array.isArray(initialServices) ? initialServices : getAllServices();
       const summaryReport = getStructuredFeedbackSummary({ categoryId: filterCategory });
-      return { services: svcList, report: summaryReport, error: null };
+      const allReport = getStructuredFeedbackSummary({ categoryId: 'all' });
+      return { services: svcList, report: summaryReport, allReport, error: null };
     } catch (err) {
       return {
         services: [],
         report: { categories: FEEDBACK_CATEGORIES, total: 0, byCategory: {}, entries: [] },
+        allReport: { categories: FEEDBACK_CATEGORIES, total: 0, byCategory: {}, entries: [] },
         error: err.message || 'Unable to load structured feedback.',
       };
     }
@@ -40,6 +43,12 @@ export default function StructuredFeedbackWorkspace({ initialServices = null }) 
   }, [services, selectedServiceId]);
 
   const activeCategory = FEEDBACK_CATEGORIES.find((c) => c.id === categoryId) || FEEDBACK_CATEGORIES[0];
+  const visibleEntries = report.entries.filter((entry) => filterStatus === 'all' || entry.status === filterStatus);
+  const statusCounts = allReport.entries.reduce((counts, entry) => {
+    const status = entry.status || 'pending';
+    counts[status] = (counts[status] || 0) + 1;
+    return counts;
+  }, { pending: 0, reviewed: 0, resolved: 0 });
   const reload = () => setRefreshNonce((n) => n + 1);
 
   const handleSubmit = (e) => {
@@ -161,22 +170,7 @@ export default function StructuredFeedbackWorkspace({ initialServices = null }) 
               </select>
             </div>
 
-            <div>
-              <label htmlFor="sf-role" style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600 }}>
-                Role (for moderation)
-              </label>
-              <select
-                id="sf-role"
-                value={actorRole}
-                onChange={(e) => setActorRole(e.target.value)}
-                style={{ width: '100%', padding: '0.45rem 0.6rem', marginTop: '0.25rem' }}
-              >
-                <option value="citizen">Citizen</option>
-                <option value="moderator">Moderator</option>
-                <option value="maintainer">Maintainer</option>
-                <option value="admin">Admin</option>
-              </select>
-            </div>
+
           </div>
 
           <div
@@ -255,7 +249,23 @@ export default function StructuredFeedbackWorkspace({ initialServices = null }) 
       )}
 
       <section aria-label="Submitted structured feedback">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
+        <div aria-label="Feedback status summary" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '0.65rem', marginBottom: '1rem' }}>
+          {[
+            { label: 'All reports', value: allReport.total },
+            { label: 'Pending', value: statusCounts.pending },
+            { label: 'Reviewed', value: statusCounts.reviewed },
+            { label: 'Resolved', value: statusCounts.resolved },
+          ].map((metric) => (
+            <div key={metric.label} style={{ padding: '.8rem', border: '1px solid var(--color-border, #e2e8f0)', borderRadius: '.65rem', background: 'var(--color-surface, #fff)' }}>
+              <div style={{ color: 'var(--color-text-secondary, #475569)', fontSize: '.78rem' }}>{metric.label}</div>
+              <strong style={{ fontSize: '1.35rem' }}>{metric.value}</strong>
+            </div>
+          ))}
+        </div>
+        <p role="note" style={{ fontSize: '.82rem', color: 'var(--color-text-secondary, #475569)' }}>
+          This browser-backed workspace is a local triage aid. It is not an authenticated server moderation queue; do not treat client-selected roles as access control.
+        </p>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '.65rem', marginBottom: '0.75rem' }}>
           <h2 style={{ fontSize: '1.15rem', fontWeight: 700, margin: 0 }}>
             User-Submitted Feedback ({report.total})
           </h2>
@@ -272,15 +282,24 @@ export default function StructuredFeedbackWorkspace({ initialServices = null }) 
               </option>
             ))}
           </select>
+          <label style={{ display: 'flex', alignItems: 'center', gap: '.4rem' }}>
+            <span>Status</span>
+            <select aria-label="Filter by feedback status" value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)}>
+              <option value="all">All statuses</option>
+              <option value="pending">Pending</option>
+              <option value="reviewed">Reviewed</option>
+              <option value="resolved">Resolved</option>
+            </select>
+          </label>
         </div>
 
-        {report.entries.length === 0 ? (
+        {visibleEntries.length === 0 ? (
           <div role="status" style={{ padding: '1.5rem', textAlign: 'center', border: '1px dashed #cbd5e1', borderRadius: '0.75rem' }}>
-            No structured feedback entries recorded for this category yet.
+            No feedback entries match the selected category and status filters.
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-            {report.entries.map((item) => (
+            {visibleEntries.map((item) => (
               <article
                 key={item.feedbackId}
                 style={{
