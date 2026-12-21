@@ -439,6 +439,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/learn/climate-adaptation-town-planner') {
+        return (
+          normalizedPath === '/learn/climate-adaptation-town-planner' ||
+          normalizedPath.startsWith('/learn/climate-adaptation-town-planner/')
+        );
+      }
+
       if (normalizedTarget === '/learn/ward-boundary-simulator') {
         return (
           normalizedPath === '/learn/ward-boundary-simulator' ||
@@ -1972,6 +1979,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/tree-health',
                 activeTarget: '/tree-health',
                 label: t('nav.treeHealth', 'Tree Health Inventory'),
+                icon: Trees
+              })}
+
+              {renderNavLink({
+                to: '/learn/climate-adaptation-town-planner',
+                activeTarget: '/learn/climate-adaptation-town-planner',
+                label: t('nav.climateTownPlanner', 'Climate Adaptation Town Planner'),
                 icon: Trees
               })}
 
