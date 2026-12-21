@@ -2,7 +2,6 @@ import { createElement as h, useState } from 'react';
 
 const journey = {
   "id": "assisted-reproduction",
-  "issue": 4052,
   "title": "Foreign surrogacy and assisted reproduction legal boundaries",
   "category": "Family and documents",
   "summary": "Locate official Indian and destination-country rules and professional-advice routes.",
