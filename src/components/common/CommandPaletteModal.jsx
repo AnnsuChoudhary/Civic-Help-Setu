@@ -18,15 +18,47 @@ const CommandPaletteModal = ({ isOpen, onClose, onOpenShortcuts, onOpenSos }) =>
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef(null);
+  const dialogRef = useRef(null);
+  const returnFocusRef = useRef(null);
   const navigate = useNavigate();
   const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
-    if (isOpen) {
-      setQuery('');
-      setSelectedIndex(0);
-      setTimeout(() => inputRef.current?.focus(), 50);
-    }
+    if (!isOpen) return undefined;
+    returnFocusRef.current = document.activeElement;
+    setQuery('');
+    setSelectedIndex(0);
+    const focusTimer = window.setTimeout(() => inputRef.current?.focus(), 0);
+    return () => {
+      window.clearTimeout(focusTimer);
+      returnFocusRef.current?.focus?.();
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const handleDialogKeyDown = (event) => {
+      if (event.key !== 'Tab') return;
+      const focusable = dialogRef.current?.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (!focusable?.length) {
+        event.preventDefault();
+        inputRef.current?.focus();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener('keydown', handleDialogKeyDown);
+    return () => document.removeEventListener('keydown', handleDialogKeyDown);
   }, [isOpen]);
 
   // Compute matched items
@@ -126,6 +158,7 @@ const CommandPaletteModal = ({ isOpen, onClose, onOpenShortcuts, onOpenSos }) =>
         justifyContent: 'center',
         padding: '10vh 1rem 1rem 1rem'
       }}
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label="Civic Command Palette"
