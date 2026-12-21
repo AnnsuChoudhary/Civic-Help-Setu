@@ -2,7 +2,6 @@ import { createElement as h, useState } from 'react';
 
 const journey = {
   "id": "certified-translation",
-  "issue": 4050,
   "title": "Cross-border translation and certified-copy planner",
   "category": "Family and documents",
   "summary": "Check when certified translations, notarisation, apostilles or consular legalisation may be needed.",
