@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import './SchemeDeadlineTracker.css';
 import { CalendarDays, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { getApplicationWindow } from '../../services/applicationWindowTracker';
