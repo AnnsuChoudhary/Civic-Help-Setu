@@ -18,6 +18,11 @@ export function explainDocumentRequirement(requirement) {
 }
 export function getDocumentExplainersForService(service) {
   const requirements = Array.isArray(service?.documents) ? service.documents : [];
-  return requirements.map((requirement, index) => ({ requirement, index, ...explainDocumentRequirement(requirement) }));
+  return requirements.map((requirement, index) => {
+    const label = typeof requirement === 'string'
+      ? requirement
+      : requirement?.name || requirement?.title || requirement?.label || '';
+    return { requirement: label || 'Unlabelled service requirement', original: requirement, index, ...explainDocumentRequirement(label) };
+  });
 }
 export function getDocumentTypeCatalogue() { return DOCUMENT_TYPES.map((item) => ({ ...item, terms: [...item.terms] })); }
