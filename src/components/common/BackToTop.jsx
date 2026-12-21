@@ -6,8 +6,11 @@ import { useLocation } from 'react-router-dom';
 const SHOW_AFTER = 300;
 
 export const shouldShowBackToTop = (pathname = '', scrollY = 0) => {
+  const normalizedPath = String(pathname || '').replace(/\/+$/, '') || '/';
+  const isShortAccountRoute = /^\/(?:login|signup|verify-email)(?:\/|$)/.test(normalizedPath);
   const position = Number(scrollY);
-  return /^\/services\/[^/]+\/?$/.test(pathname)
+
+  return !isShortAccountRoute
     && Number.isFinite(position)
     && position > SHOW_AFTER;
 };
