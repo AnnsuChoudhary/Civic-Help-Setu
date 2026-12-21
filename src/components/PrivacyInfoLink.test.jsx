@@ -23,3 +23,19 @@ describe('PrivacyInfoLink', () => {
     expect(html).not.toContain('zero data collection');
   });
 });
+
+
+describe('privacy link presentation', () => {
+  it('keeps the explanatory copy concise and associated with the link', () => {
+    const html = renderToStaticMarkup(<MemoryRouter><PrivacyInfoLink /></MemoryRouter>);
+    expect(html).toContain('footer-privacy-summary');
+    expect(html).toContain('before using personal features');
+  });
+
+  it('does not route visitors to an unverified external privacy page', () => {
+    const html = renderToStaticMarkup(<MemoryRouter><PrivacyInfoLink /></MemoryRouter>);
+    expect(html).not.toContain('target="_blank"');
+    expect(html).not.toContain('http://');
+    expect(html).not.toContain('https://');
+  });
+});
