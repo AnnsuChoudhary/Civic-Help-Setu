@@ -2,7 +2,6 @@ import { createElement as h, useState } from 'react';
 
 const journey = {
   "id": "remittance-complaint",
-  "issue": 4047,
   "title": "International money transfer complaint and tracking",
   "category": "Finance",
   "summary": "Organise evidence for delayed, failed or misdirected remittances and find escalation routes.",
