@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import ServiceCategoryIcon, { resolveServiceCategoryIcon } from './ServiceCategoryIcon';
-import { FileText, HeartPulse, Wallet, Car, FolderOpen } from 'lucide-react';
+import { FileText, HeartPulse, Wallet, Car, FolderOpen, Leaf, Building2 } from 'lucide-react';
 
 describe('service category icon mapping', () => {
   it.each([
