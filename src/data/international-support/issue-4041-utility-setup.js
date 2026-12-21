@@ -26,6 +26,60 @@ const journey = {
       "note": "Confirm current scope and procedure on the source website."
     }
   ]
+  workflow: {
+    "title": "Utility connection planner",
+    "description": "Use this guided intake to organise the facts and questions to confirm with the relevant provider or authority.",
+    "fields": [
+      {
+        "id": "service",
+        "label": "Service",
+        "type": "select",
+        "options": [
+          "Electricity",
+          "Water",
+          "Gas",
+          "Internet",
+          "Multiple services"
+        ],
+        "required": false
+      },
+      {
+        "id": "moveDate",
+        "label": "Move or closure date",
+        "type": "date",
+        "required": false
+      },
+      {
+        "id": "property",
+        "label": "Property status",
+        "type": "select",
+        "options": [
+          "Tenant",
+          "Owner",
+          "Temporary accommodation",
+          "Other"
+        ],
+        "required": false
+      },
+      {
+        "id": "provider",
+        "label": "Known provider / contact",
+        "type": "text",
+        "required": false
+      }
+    ],
+    "documents": [
+      "Proof of identity accepted by provider",
+      "Tenancy or ownership evidence",
+      "Meter readings and dated photographs",
+      "Previous account reference and final bill"
+    ],
+    "actions": [
+      "Verify destination-specific requirements with the competent official authority or provider.",
+      "Keep copies of forms, correspondence and reference numbers in a secure location.",
+      "Do not enter passport numbers, bank account numbers, passwords or other sensitive identifiers here."
+    ]
+  }
 };
 
 export default journey;
