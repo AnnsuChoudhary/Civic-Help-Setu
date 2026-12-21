@@ -26,5 +26,53 @@ const journey = {
       "note": "Confirm current scope and procedure on the source website."
     }
   ]
+  workflow: {
+    "title": "Certified translation requirements planner",
+    "description": "Use this guided intake to organise the facts and questions to confirm with the relevant authority or regulated provider.",
+    "fields": [
+      {
+        "id": "document",
+        "label": "Document type",
+        "type": "select",
+        "options": [
+          "Birth / marriage certificate",
+          "Academic record",
+          "Court document",
+          "Identity document",
+          "Other"
+        ],
+        "required": false
+      },
+      {
+        "id": "issuingCountry",
+        "label": "Issuing country",
+        "type": "text",
+        "required": false
+      },
+      {
+        "id": "receivingAuthority",
+        "label": "Receiving authority",
+        "type": "text",
+        "required": false
+      },
+      {
+        "id": "deadline",
+        "label": "Required-by date",
+        "type": "date",
+        "required": false
+      }
+    ],
+    "documents": [
+      "Original document and legible copy",
+      "Receiving authority's translator acceptance rules",
+      "Certification / notarisation / apostille instructions",
+      "Spelling and name consistency check"
+    ],
+    "actions": [
+      "Confirm the competent authority and current procedure for the countries involved.",
+      "Keep copies of correspondence and official reference numbers securely.",
+      "Do not enter identity numbers, financial credentials or confidential case documents in this planner."
+    ]
+  }
 };
 export default journey;
