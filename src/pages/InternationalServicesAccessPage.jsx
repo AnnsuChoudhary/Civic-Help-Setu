@@ -38,6 +38,7 @@ import {
 } from '../services/internationalServicesAccessStorage';
 import { LanguageContext } from '../context/LanguageContext';
 import { useOptionalAuth } from '../context/AuthContext';
+import MarriageNavigator from '../components/marriage/MarriageNavigator';
 import './InternationalServicesAccessPage.css';
 
 const TAB_IDS = ['guidance', 'checklist', 'glossary', 'privacy', 'review'];
@@ -690,6 +691,7 @@ export default function InternationalServicesAccessPage({
           </label>
         </div>
       </section>
+      <MarriageNavigator />
 
       {routed.workflow.warnings.length > 0 && (
         <section aria-label="Active workflow and source warnings">
