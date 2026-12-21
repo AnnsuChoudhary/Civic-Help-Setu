@@ -2,7 +2,6 @@ import { createElement as h, useState } from 'react';
 
 const journey = {
   "id": "utility-setup",
-  "issue": 4041,
   "title": "Overseas utility connection and disconnection",
   "category": "New arrival",
   "summary": "Plan electricity, water, gas and internet setup or closure, deposits and final bills.",
