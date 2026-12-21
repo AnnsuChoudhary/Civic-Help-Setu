@@ -77,6 +77,7 @@ const ServiceGuide = ({ service, focusMode = false, onToggleFocusMode, onMakeChe
 
       {hasItems(documents) && (
         <div id="guide-documents" className="service-guide__block" tabIndex="-1">
+          <SessionDocumentReadinessChecklist service={service} />
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.4rem' }}>
             <h3 style={{ margin: 0 }}>Documents you need</h3>
             {onMakeChecklist && (
