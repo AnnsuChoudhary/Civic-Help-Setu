@@ -11,6 +11,16 @@ import { SERVICE_FEE_BREAKDOWNS } from '../data/serviceFeeBreakdowns';
 export const FEE_PREFERENCES_STORAGE_KEY = 'civic_service_fee_preferences';
 export const EXPIRY_THRESHOLD_DAYS = 365;
 
+const parseStrictIsoDate = (value) => {
+  if (typeof value !== 'string' || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return null;
+  const [year, month, day] = value.split('-').map(Number);
+  const timestamp = Date.UTC(year, month - 1, day);
+  const parsed = new Date(timestamp);
+  return parsed.getUTCFullYear() === year && parsed.getUTCMonth() === month - 1 && parsed.getUTCDate() === day
+    ? timestamp
+    : null;
+};
+
 /**
  * Checks whether a fee schedule record is expired or due for review.
  *
@@ -21,11 +31,12 @@ export const EXPIRY_THRESHOLD_DAYS = 365;
 export const isFeeScheduleExpired = (record, referenceDate = new Date()) => {
   if (!record) return false;
   const now = referenceDate instanceof Date ? referenceDate.getTime() : new Date(referenceDate).getTime();
+  if (!Number.isFinite(now)) return true;
 
   // 1. Explicit expiry date in record
   if (record.expiryDate) {
-    const expiryTime = new Date(record.expiryDate).getTime();
-    if (!Number.isNaN(expiryTime) && expiryTime <= now) {
+    const expiryTime = parseStrictIsoDate(record.expiryDate);
+    if (expiryTime === null || expiryTime <= now) {
       return true;
     }
   }
@@ -33,8 +44,9 @@ export const isFeeScheduleExpired = (record, referenceDate = new Date()) => {
   // 2. Scheduled review threshold check: if lastReviewedDate or effectiveDate is older than 365 days
   const auditDateStr = record.lastReviewedDate || record.effectiveDate;
   if (auditDateStr) {
-    const auditTime = new Date(auditDateStr).getTime();
-    if (!Number.isNaN(auditTime)) {
+    const auditTime = parseStrictIsoDate(auditDateStr);
+    if (auditTime === null || auditTime > now) return true;
+    if (auditTime !== null) {
       const elapsedDays = Math.floor((now - auditTime) / (1000 * 60 * 60 * 24));
       if (elapsedDays > EXPIRY_THRESHOLD_DAYS) {
         return true;
@@ -261,7 +273,7 @@ export const validateFeeRecord = (record, referenceDate = new Date()) => {
   }
 
   // 2. Currency validation
-  if (!record.currency || typeof record.currency !== 'string' || record.currency.trim().length !== 3) {
+  if (!record.currency || typeof record.currency !== 'string' || !/^[A-Z]{3}$/.test(record.currency.trim())) {
     errors.push('Currency must be a valid 3-letter ISO code (e.g., "INR").');
   }
 
@@ -350,10 +362,19 @@ export const validateFeeRecord = (record, referenceDate = new Date()) => {
  */
 export const formatCurrency = (amount, currency = 'INR') => {
   if (amount === 0) return 'Free';
-  if (typeof amount !== 'number' || !Number.isFinite(amount)) return 'Unverified';
+  if (typeof amount !== 'number' || !Number.isFinite(amount) || amount < 0) return 'Unverified';
+  if (typeof currency !== 'string' || !/^[A-Z]{3}$/.test(currency)) return 'Unverified';
 
-  const prefix = currency === 'INR' ? '₹' : `${currency} `;
-  return `${prefix}${amount.toLocaleString('en-IN')}`;
+  if (currency === 'INR') return `₹${amount.toLocaleString('en-IN')}`;
+  try {
+    return new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency,
+      maximumFractionDigits: 2,
+    }).format(amount);
+  } catch {
+    return 'Unverified';
+  }
 };
 
 /**
