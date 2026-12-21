@@ -1,5 +1,6 @@
 import ServiceShortlistControls from '../components/services/ServiceShortlistControls';
 import { useEffect, useState } from 'react';
+import ServiceProcessTimeline from '../components/services/ServiceProcessTimeline';
 import DocumentTypeExplainer from '../components/services/DocumentTypeExplainer';
 import EligibilityGlossaryLinks from '../components/services/EligibilityGlossaryLinks';
 import { Link, useNavigate, useParams } from 'react-router-dom';
@@ -367,6 +368,8 @@ const ServiceDetails = ({ previewService = null }) => {
                 <NoticeBadge serviceId={service.id} serviceName={service.name} />
               </div>
               <ServiceAvailabilityNotice serviceId={service.id} serviceName={service.name} />
+              <ServiceProcessTimeline service={service} />
+
               <DocumentTypeExplainer service={service} />
               <EligibilityGlossaryLinks service={service} />
               <DeadlineCalendar serviceId={service.id} />
