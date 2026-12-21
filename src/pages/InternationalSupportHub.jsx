@@ -147,7 +147,7 @@ export default function InternationalSupportHub() {
 
   const downloadPlan = () => {
     if (!selected) return;
-    const file = new Blob([buildPlan(selected, checked, destination, notes)], {
+    const file = new Blob([buildPlan(selected, checked, destination, notes, answers)], {
       type: 'text/plain;charset=utf-8'
     });
     const url = URL.createObjectURL(file);
