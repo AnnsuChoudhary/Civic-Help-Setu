@@ -1,12 +1,12 @@
 # Return-to-top control
 
-The floating return-to-top control is shown only after the visitor has scrolled beyond the useful threshold on a service detail page.
+The floating return-to-top control is shown after the visitor has scrolled beyond the useful threshold on a content page. Short account flows are excluded.
 
 ## Visibility rule
 
-- Route must match `/services/:id`.
 - Scroll position must be greater than 300 pixels.
-- The directory, home page, eligibility checker, and unrelated utility routes do not show the floating control.
+- Long service, directory, eligibility, privacy, and other content pages can show the control.
+- Short login, signup, and email-verification flows are excluded.
 
 ## Motion and accessibility
 
