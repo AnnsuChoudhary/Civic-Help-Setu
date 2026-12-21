@@ -1,71 +1,87 @@
-# Municipal Water-Tanker Request and Delivery Information Tracker (#724)
+# Municipal Water Tanker Allocation and Delivery Transparency Tracker (#724, #4311)
 
-## 1. Problem Statement & Citizen Context
-During periods of seasonal water shortages, peak summer curtailments, borewell dry-outs, or municipal pipeline contamination, residents across Indian metropolitan cities struggle to access essential drinking water.
-Citizens face several systemic hurdles:
-1. **Jurisdictional Ambiguity**: Citizens frequently do not know which statutory board (e.g., Delhi Jal Board, Bangalore Water Supply and Sewerage Board, Chennai Metro Water, BMC Hydraulic Wing, HMWSSB) has jurisdiction over their ward, sub-division, or layout.
-2. **Opaque Request Channels**: Many residents fall prey to unverified brokers or inflated private tanker rates because official municipal booking portals, emergency ward depot counters, and statutory helplines are fragmented or hard to discover.
-3. **Information Asymmetry & Overcharging**: Without transparent knowledge of government price caps (statutory rates per kilolitre or capped ceiling per 6,000L / 12,000L trip), citizens in drought-stressed areas are frequently overbilled.
-4. **Unacknowledged Request Distress & Lack of Escalation**: When official tanker requests remain unacknowledged or delayed beyond published SLAs (>24 hours), citizens lack a structured escalation matrix (Junior Engineer -> Executive Engineer -> State Grievance Redressal / Lokayukta) or formal representation documentation.
+## 1. Objective & Scope Boundaries
+Help communities inspect published tanker schedules, official request channels, statutory rates, delivery readiness checklists, missed-delivery observation reporting, and ward-level resolution transparency.
 
----
+**Integrated entry points:**
+- Citizen UI: `/water-tanker` and `/water-tankers` (`src/pages/WaterTankerTracker.jsx`), linked in `src/components/Navbar.jsx`.
+- Maintainer moderation UI: `src/components/admin/WaterTankerReviewQueue.jsx` (inside `src/pages/Admin.jsx`).
+- API endpoint: `/api/water-tanker-reports` (`api/_lib/handlers/water-tanker-reports.js`).
+- Pure equitable allocation engine (#2775): `src/services/waterTankerAllocationService.js` (wired read-only as illustrative ward-level transparency).
 
-## 2. Ethical Invariants & System Guardrails
+**Explicit non-claims & boundaries:**
+- Does **not** dispatch tankers or integrate with live vehicle GPS telemetry.
+- Does **not** submit any booking request or complaint to a government portal.
+- Does **not** treat search matches as eligibility determinations.
+- Does **not** present citizen-reported observations as verified findings.
+- Does **not** treat machine translations of legal or procedural text as authoritative (official English circulars govern).
 
-### Invariant 1: Strict Anti-Hallucination Guardrail
-Civic Help Setu **strictly prohibits** predicting, estimating, or fabricating live tanker vehicle GPS locations, queue positions, or arrival wait times without an authenticated municipal telemetry feed.
-- The UI displays an explicit non-speculative banner:
-  > *"Live vehicle GPS tracking and speculative queue estimations are strictly prohibited without authenticated municipal telemetry. Citizens are provided official, dated government portals, helplines, and depot walk-in desks."*
+## 2. User Journey, Roles & Authority Mapping
 
-### Invariant 2: Zero PII & Address Minimization
-- **Exact Address Redaction**: In any shared view, public link, audit log, or exported summary, specific residential unit identifiers (flat number, door number, house number, private building name) are systematically redacted via `maskResidentialAddress()`, retaining only municipal ward, locality, and city.
-- **Identity & Contact Protection**: Consumer Account Numbers (CAN / RR numbers), phone numbers, Aadhaar numbers, and PAN cards are stripped by both client-side and server-side validators.
+| Step | Stage | Responsible Level | Authority | Boundary |
+| --- | --- | --- | --- | --- |
+| 1 | Inspect authority & published schedule | Municipal | Water Supply Board (DJB, BWSSB, CMWSSB, BMC, HMWSSB) | Missing/stale schedules shown explicitly. |
+| 2 | Check eligibility, quota & tariff | State | Urban Development Dept / Tariff Notifications | Match never implies eligibility. |
+| 3 | Submit tanker booking | Municipal | Official portal, app, helpline, or ward depot | External site — leaves Civic Help Setu. |
+| 4 | Prepare sump & verify delivery | Institutional | Household, RWA, school, or PHC | Local checklist export requires no account. |
+| 5 | Document missed delivery / irregularity | District | Ward Officer / AE / EE / District Control Room | Queued as reported observation for review. |
+| 6 | Formal escalation & standards oversight | Central / State | PGMS, Janaspandana, Aaple Sarkar, BIS IS 10500 | User reviews editable summary & files externally. |
 
-### Invariant 3: Grounded Provenance & Fail-Closed Sourcing
-- Every jurisdiction-specific claim (statutory tariff, emergency free quota conditions, escalation contacts, depot addresses) must link to a dated official government or municipal source URL (e.g., `delhijalboard.delhi.gov.in`, `bwssb.karnataka.gov.in`, `cmwssb.tn.gov.in`, `portal.mcgm.gov.in`, `hyderabadwater.gov.in`).
-- **Explicit Unavailable State**: If specific ward timings or emergency quotas are not gazetted, they are rendered as `Unavailable from official circulars` rather than assumed.
+**Roles:**
+- **Public / Citizen:** Browse, search, filter, save/export local checklists and request logs (no account required), prepare editable escalation summaries, submit zero-PII observations.
+- **Maintainer (`admin`):** Access full moderation queue (`GET /api/water-tanker-reports?view=queue`) and perform review transitions (`PATCH`) with required reason and immutable audit trail. Permissions enforced server-side from Clerk `publicMetadata.role` only — never inferred from email or display name.
 
-### Invariant 4: Separation of Official Rules vs. Editorial Guidance
-- Statutory municipal orders and gazetted price caps are visually and structurally segregated from editorial community advice (e.g., street clearance advice, hose connection checks).
-- Generated escalation letters are explicitly labeled as *"Citizen-Generated Formal Representation"*.
+## 3. Data Model (Schema v2), Provenance & Freshness
+Defined in `src/data/waterTankerContract.js` and `src/constants/waterTanker.js`.
 
-### Invariant 5: Citizen Data Sovereignty
-- Personal request logs and pre-delivery preparation checklists live in client-side `localStorage`.
-- Citizens maintain complete autonomy to save, reopen, edit, update delivery status, or permanently wipe their records via the **"Delete All Saved Data"** control.
+- **Provenance fields (`auditMetadata`):** `sourceTitle`, `issuingAuthority`, `sourceUrl` (HTTPS only), `publicationDate`, `effectiveDate`, `lastVerified`, `verifiedBy`, `volatility`.
+- **Explicit data states:** `supported`, `missing`, `conflicting`, `unverified`, `unavailable`.
+- **Published schedule status:** `published`, `missing`, `conflicting`, `unverified`, `unavailable` — never fabricated.
+- **Content separation:** Official requirements, published schedule status, explanatory citizen tips (`editorialGuidance`), user observations (aggregate only publicly), and maintainer notes (`maintainerNotes`) are visually and structurally separated.
+- **Configurable freshness intervals (`SOURCE_FRESHNESS_INTERVALS_DAYS`):**
+  - `schedule`: 30 days
+  - `helpline`: 60 days
+  - `tariff`: 90 days
+  - `escalation`: 120 days
+  - `charter`: 180 days
+- Stale, unverified, or invalid-date records display an explicit warning and are **never** presented as current verified facts.
 
----
+## 4. Import, Deduplication, Migration & Rollback
+- **Import & deduplication:** `importWaterAuthorityRecords()` validates every incoming record, blocks duplicate stable `id` values, and flags conflicting rates/URLs/authorities instead of overwriting silently.
+- **Migration (v1 → v2):** `migrateAuthorityV1ToV2(record)` adds `schemaVersion: 2`, `authorityLevel`, `categories`, `dataStatus`, `reviewStatus`, `publishedSchedule` (default `'missing'`), `changelog`, and v2 `auditMetadata` defaults while preserving all v1 fields.
+- **Rollback (v2 → v1):** `rollbackAuthorityV2ToV1(record)` strips v2-only keys and returns the v1 record shape cleanly. No destructive database migration is performed by this change.
 
-## 3. Data Schema & Contracts
-Defined in `src/data/waterTankerContract.js`:
-- `id`: Lowercase alphanumeric kebab-case slug (e.g., `bengaluru-bwssb-south`).
-- `name`: Full authority name.
-- `shortCode`: Acronym (e.g., `DJB`, `BWSSB`, `CMWSSB`, `BMC`, `HMWSSB`).
-- `managingAuthority`: Full legal statutory authority name.
-- `city` and `state`: Geographic territory.
-- `jurisdiction`: Structured geographic hierarchy conforming to `jurisdictionService.js`.
-- `zones`: Array of covered municipal zones.
-- `wards`: Array of covered municipal wards.
-- `officialChannels`: Array of `{ type, name, url, phone, hours, instructions }`.
-- `eligibilityConditions`: `{ freeSupplyCriteria, paidTankerRules, consumerIdRequired, maxLitresPerOrder, quotaFrequencyDays }`.
-- `pricingStructure`: `{ isFreeRationed, standardRateInr, capacityLitres, officialOrderUrl, perKilolitreRateInr, currency }`.
-- `escalationMatrix`: Tiered array of `{ tier, role, authority, grievancePortalUrl, statutorySlaHours, phone }`.
-- `auditMetadata`: `{ sourceUrl, effectiveDate, lastVerified, verifiedBy }`.
+## 5. Privacy, Evidence Handling & Security Controls
+- **Minimal data & Zero-PII:** Server and client reject Aadhaar, PAN, email, phone numbers, credentials (password, OTP, CVV, UPI PIN), and exact flat/door/house numbers.
+- **Evidence uploads (optional, private by default):** Reuses `src/utils/imageMetadataStripper.js` to enforce JPEG/PNG/WebP allow-list, 5 MB limit, reject SVG/HTML/executables, and strip EXIF/GPS/XMP/PNG text chunks before preview.
+  - **Remaining exposure:** Visible faces, vehicle plates, written text, house numbers, or landmarks inside image pixels cannot be removed automatically — users are instructed to crop or blur before attaching.
+- **Public view redaction:** `GET /api/water-tanker-reports` without admin auth returns ward-level aggregates only and suppresses counts below 5. Raw observations and allegations are never exposed publicly.
+- **Abuse controls:** Public `POST` applies per-caller fixed-window rate limiting (`10 req/min`) and single-flight deduplication via `api/_lib/abuseGuard.js`.
+- **External links:** Filtered through `safeHttpUrl` / `safeTelHref` and labelled `"leaves Civic Help Setu"` / `"external site"`.
 
----
+## 6. Moderation Policy & Audit Trail
+- States: `pending_review` → `approved` | `needs_correction` | `rejected` | `retired`.
+- Every transition requires a review reason (min. 5 characters) and verified reviewer attribution from the server auth token.
+- Each change appends `{ timestamp, previousStatus, nextStatus, reason, reviewerId }` to `auditTrail` / `changelog`.
 
-## 4. Verification Cadence & Freshness Tiers
-Audit freshness is dynamically computed against `Date.now()` using `sourceVerificationService.js`:
-- **Verified Fresh (`recent`)**: Last verified within 90 days. Displays green shield badge.
-- **Govt. Verified (`standard`)**: Last verified between 91 and 365 days. Displays blue shield badge.
-- **Audit Overdue (`overdue`)**: Last verified > 365 days ago. Prompts citizens to confirm rates locally.
-- **Audit Pending (`unverified`)**: No verification record exists; marked unverified.
+## 7. Known Limitations & Quality Metrics
+- **In-memory API queue:** `/api/water-tanker-reports` uses bounded in-memory storage (200 entries) pending persistent backend store rollout.
+- **Illustrative ward dashboard:** The Ward-Level Transparency tab displays seeded illustrative records from `waterTankerAllocationService.js` (`isIllustrative: true`) until live municipal feed adapters are approved.
+- **Update ownership:** Civic Help Setu Municipal Water Audit Desk owns scheduled re-verification against cited official URLs.
+- **Metrics tracked:**
+  - *Correctness:* Contract validation pass rate, duplicate/conflict detection, stale-record flagging accuracy.
+  - *Privacy:* Zero PII leaks in public aggregate GET, masked addresses in exports/letters, metadata-stripped evidence.
+  - *Accessibility:* Keyboard tabs (`role="tablist"`), `aria-live` status updates, explicit labels, color-independent text status badges, responsive grid with zero horizontal overflow.
+  - *Performance:* Zero extra runtime dependencies, lazy-loaded route, lightweight static content usable on low-bandwidth connections.
+  - *Maintainability:* Reuses existing repo utilities (`imageMetadataStripper`, `dataMinimization`, `safeContent`, `abuseGuard`, `roleService`, `waterTankerAllocationService`).
 
----
-
-## 5. Server-side API & Moderation Queue
-- **Endpoint**: `/api/water-tanker-reports` (POST & GET).
-- **Abuse Prevention**: Rate-limited (10 requests/min/IP) with single-flight locks via `api/_lib/abuseGuard.js`.
-- **Zero-PII Enforcement**: Rejects Aadhaar (`\b\d{4}\s?\d{4}\s?\d{4}\b`), PAN (`\b[A-Z]{5}[0-9]{4}[A-Z]\b`), phone numbers, and exact residential addresses.
-- **Receipt Seals**: Generates deterministic cryptographic seals (e.g., `WT-REP-5F12-88B1`) upon receipt.
-- **Admin Review Queue**: Managed through `src/components/admin/WaterTankerReviewQueue.jsx` in the Admin Portal.
-
+## 8. Manual Verification Steps for Maintainers
+1. Open `/water-tanker` on desktop (1280px), tablet (768px), and mobile (375px); confirm zero horizontal overflow and readable contrast.
+2. Search by record ID (`delhi-djb-central`), ward (`Bellandur`), and combine State + Category + Freshness filters; verify active filter chips, match explanation, eligibility disclaimer, and **Reset All Filters**.
+3. Confirm records past their 90-day interval show **Stale / Not Verified as Current** warning rather than a "Verified Fresh" badge.
+4. Open **Prep Checklist** without signing in; toggle an item, click **Download Checklist (.txt)**, and verify source title, issuing authority, URL, publication date, last-verified date, and freshness warning are preserved.
+5. Open **Non-Delivery Escalation**; verify print/copy buttons remain disabled until the review checkbox is ticked, and that editing the text resets the review checkbox.
+6. Open **Report Observation**; attach an unsupported file (e.g. `.svg`) and confirm rejection; verify neutral non-submission copy and external official grievance link.
+7. Switch to **Ward-Level Transparency** tab; verify illustrative disclaimer, complaint count `< 5` suppression, and absence of vehicle plates.
+8. Switch to **Workflow & Authority Map** tab; confirm all 6 steps map to central/state/district/municipal/institutional authorities.
+9. As unauthenticated/non-admin user, request `GET /api/water-tanker-reports?view=queue` and `PATCH /api/water-tanker-reports` and verify `401`/`403` responses.
