@@ -1,4 +1,5 @@
 import ServiceShortlistControls from '../components/services/ServiceShortlistControls';
+import ServiceUpdateHistoryPanel from '../components/services/ServiceUpdateHistoryPanel';
 import { useEffect, useState } from 'react';
 import ServiceSourceCitationDrawer from '../components/services/ServiceSourceCitationDrawer';
 import ServiceProcessTimeline from '../components/services/ServiceProcessTimeline';
@@ -370,6 +371,7 @@ const ServiceDetails = ({ previewService = null }) => {
               </div>
               <ServiceAvailabilityNotice serviceId={service.id} serviceName={service.name} />
               <ServiceSourceCitationDrawer service={service} />
+              <ServiceUpdateHistoryPanel service={service} />
               <ServiceProcessTimeline service={service} />
 
               <DocumentTypeExplainer service={service} />
