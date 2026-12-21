@@ -2,7 +2,6 @@ import { createElement as h, useState } from 'react';
 
 const journey = {
   "id": "lost-property",
-  "issue": 4045,
   "title": "International lost property and stolen belongings",
   "category": "Travel",
   "summary": "Find airport, transit, hotel, police and consular reporting routes.",
