@@ -147,4 +147,17 @@ describe('FilterToolbar grouping and header (#566)', () => {
     expect(html).toContain('Fastest Processing');
     expect(html).toContain('Name (A – Z)');
   });
+  it('announces when service search results are being recalculated', () => {
+    const html = renderToStaticMarkup(
+      <MemoryRouter>
+        <FilterToolbar {...defaultProps} isSearchPending />
+      </MemoryRouter>
+    );
+
+    expect(html).toContain('role="status"');
+    expect(html).toContain('aria-live="polite"');
+    expect(html).toContain('aria-busy="true"');
+    expect(html).toContain('Updating results…');
+  });
+
 });
