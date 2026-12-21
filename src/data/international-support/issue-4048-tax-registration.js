@@ -2,7 +2,6 @@ import { createElement as h, useState } from 'react';
 
 const journey = {
   "id": "tax-registration",
-  "issue": 4048,
   "title": "Foreign tax identification and filing resources",
   "category": "Finance",
   "summary": "Find official tax registration, filing calendars and forms without calculating tax liability.",
