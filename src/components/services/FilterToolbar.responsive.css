@@ -1,0 +1,96 @@
+.filter-toolbar-container .service-search-row {
+  min-width: 0;
+}
+
+.filter-toolbar-container .service-search-control {
+  min-width: 0;
+  width: 100%;
+}
+
+.filter-toolbar-container .service-search-input {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 2.75rem;
+  line-height: 1.4;
+}
+
+.filter-toolbar-container .service-search-actions {
+  max-width: calc(100% - 0.5rem);
+}
+
+.filter-toolbar-container .service-search-summary {
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .filter-toolbar-container {
+    padding: 0.9rem !important;
+    gap: 0.9rem !important;
+    border-radius: 1rem !important;
+  }
+
+  .filter-toolbar-container .service-search-row {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem !important;
+    align-items: stretch !important;
+  }
+
+  .filter-toolbar-container .service-search-control {
+    flex: none !important;
+    width: 100%;
+  }
+
+  .filter-toolbar-container .service-search-input {
+    padding: 0.7rem 4.5rem 0.7rem 2.65rem !important;
+    font-size: 16px !important;
+  }
+
+  .filter-toolbar-container .service-search-actions {
+    right: 0.45rem !important;
+    gap: 0.15rem !important;
+  }
+
+  .filter-toolbar-container .service-search-summary {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.5rem !important;
+    font-size: 0.8rem !important;
+  }
+
+  .filter-toolbar-container .service-search-summary > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .filter-toolbar-container .filter-group-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0.8rem !important;
+  }
+
+  .filter-toolbar-container .filter-facets-row,
+  .filter-toolbar-container .filter-facets-row > div {
+    gap: 0.7rem !important;
+  }
+
+  .filter-toolbar-container .filter-facets-row > div {
+    width: 100%;
+  }
+
+  .filter-toolbar-container .filter-facets-row button,
+  .filter-toolbar-container .filter-facets-row select {
+    min-height: 2.25rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .filter-toolbar-container .service-search-input {
+    padding-left: 2.35rem !important;
+    padding-right: 4.15rem !important;
+  }
+
+  .filter-toolbar-container .service-search-summary {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

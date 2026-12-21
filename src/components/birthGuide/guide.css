@@ -1,0 +1,36 @@
+.birth-guide {
+  margin-block: 1rem;
+  padding: clamp(.8rem, 3vw, 1.6rem);
+  color: #15364a;
+  background: #f3faf9;
+  border: 1px solid #8ab9b6;
+  border-radius: 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.birth-guide summary { font-size: 1.12rem; font-weight: 700; cursor: pointer; }
+.birth-guide a { color: #005c68; text-decoration: underline; }
+.birth-guide :focus-visible { outline: 3px solid #b54c00; outline-offset: 3px; }
+.bg3944-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.bg3944-fields label, .birth-guide fieldset { min-width: 0; }
+.bg3944-fields select, .bg3944-actions button {
+  font: inherit;
+  padding: .6rem;
+  border: 1px solid #52767a;
+  border-radius: .45rem;
+  background: white;
+  color: #15364a;
+}
+.bg3944-fields select { display: block; width: 100%; }
+.bg3944-fields span { display: none; }
+.birth-guide fieldset label { display: flex; align-items: baseline; padding: .5rem; gap: .6rem; }
+.birth-guide input[type=checkbox] { width: 1rem; height: 1rem; flex: none; }
+.bg3944-actions button { margin: .3rem .6rem .3rem 0; cursor: pointer; }
+.bg3944-actions button:disabled { opacity: .6; cursor: default; }
+@media print {
+  body:has(.birth-guide[open]) :is(header, footer, nav, aside, .isa-page > :not(.birth-guide)),
+  .birth-guide .bg3944-actions, .bg3944-fields select { display: none !important; }
+  .bg3944-fields span { display: block; font-weight: bold; }
+  .birth-guide li a::after { content: " (" attr(href) ")"; }
+  .birth-guide { color: black; background: white; border: none; }
+}

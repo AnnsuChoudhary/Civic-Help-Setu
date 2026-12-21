@@ -1,0 +1,36 @@
+.service-search-match {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin: 0.1rem 0 0.8rem;
+  padding: 0.45rem 0.55rem;
+  border-left: 2px solid var(--accent-main);
+  border-radius: 0.35rem;
+  background: var(--glass-bg);
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  line-height: 1.45;
+}
+.service-search-match svg {
+  flex: 0 0 auto;
+  margin-top: 0.08rem;
+  color: var(--accent-main);
+}
+.service-search-match div {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+.service-search-match strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+.service-search-match span {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 420px) {
+  .service-search-match {
+    font-size: 0.68rem;
+    padding: 0.4rem;
+  }
+}

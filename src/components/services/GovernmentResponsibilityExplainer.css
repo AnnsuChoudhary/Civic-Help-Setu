@@ -1,0 +1,86 @@
+.government-responsibility {
+  margin: 1rem 0;
+  border: 1px solid var(--border-light);
+  border-radius: 0.75rem;
+  background: var(--glass-bg);
+  overflow: hidden;
+}
+.government-responsibility__toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+.government-responsibility__toggle > span {
+  display: grid;
+  gap: 0.15rem;
+  flex: 1;
+  min-width: 0;
+}
+.government-responsibility__toggle strong {
+  font-size: 0.86rem;
+}
+.government-responsibility__toggle small {
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+}
+.government-responsibility__toggle > svg {
+  flex: 0 0 auto;
+  color: var(--accent-main);
+}
+.government-responsibility__content {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0 1rem 1rem;
+}
+.government-responsibility__content article {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.6rem;
+  padding: 0.7rem;
+  border: 1px solid var(--border-light);
+  border-radius: 0.6rem;
+  background: var(--bg-main);
+}
+.government-responsibility__content article > svg {
+  color: var(--accent-main);
+}
+.government-responsibility__content h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 0.84rem;
+}
+.government-responsibility__content article p {
+  margin: 0.25rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+.government-responsibility__caution {
+  margin: 0;
+  padding: 0.65rem 0.75rem;
+  border-left: 3px solid var(--accent-main);
+  background: var(--bg-main);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+.government-responsibility button:focus-visible {
+  outline: 2px solid var(--accent-main);
+  outline-offset: -3px;
+}
+@media (max-width: 520px) {
+  .government-responsibility__toggle {
+    padding: 0.75rem;
+    align-items: flex-start;
+  }
+  .government-responsibility__content {
+    padding: 0 0.75rem 0.75rem;
+  }
+}
