@@ -1,5 +1,6 @@
 import ServiceShortlistControls from '../components/services/ServiceShortlistControls';
 import { useEffect, useState } from 'react';
+import ServiceSourceCitationDrawer from '../components/services/ServiceSourceCitationDrawer';
 import ServiceProcessTimeline from '../components/services/ServiceProcessTimeline';
 import DocumentTypeExplainer from '../components/services/DocumentTypeExplainer';
 import EligibilityGlossaryLinks from '../components/services/EligibilityGlossaryLinks';
@@ -368,6 +369,7 @@ const ServiceDetails = ({ previewService = null }) => {
                 <NoticeBadge serviceId={service.id} serviceName={service.name} />
               </div>
               <ServiceAvailabilityNotice serviceId={service.id} serviceName={service.name} />
+              <ServiceSourceCitationDrawer service={service} />
               <ServiceProcessTimeline service={service} />
 
               <DocumentTypeExplainer service={service} />
