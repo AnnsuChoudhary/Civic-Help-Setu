@@ -1,0 +1,29 @@
+import { describe, expect, it } from 'vitest';
+import { shouldShowBackToTop } from './BackToTop';
+
+describe('shouldShowBackToTop', () => {
+  it('shows the control after the visitor has scrolled on a service detail page', () => {
+    expect(shouldShowBackToTop('/services/pan-card', 301)).toBe(true);
+  });
+
+  it('does not show before the useful scroll threshold', () => {
+    expect(shouldShowBackToTop('/services/pan-card', 300)).toBe(false);
+    expect(shouldShowBackToTop('/services/pan-card', 0)).toBe(false);
+  });
+
+  it('does not show on short directory and utility routes', () => {
+    expect(shouldShowBackToTop('/services', 900)).toBe(false);
+    expect(shouldShowBackToTop('/eligibility', 900)).toBe(false);
+    expect(shouldShowBackToTop('/', 900)).toBe(false);
+  });
+
+  it('handles trailing slashes on service detail routes', () => {
+    expect(shouldShowBackToTop('/services/pan-card/', 500)).toBe(true);
+  });
+
+  it('rejects malformed or nested service paths', () => {
+    expect(shouldShowBackToTop('/services/', 500)).toBe(false);
+    expect(shouldShowBackToTop('/services/pan-card/feedback', 500)).toBe(false);
+    expect(shouldShowBackToTop('', 500)).toBe(false);
+  });
+});
