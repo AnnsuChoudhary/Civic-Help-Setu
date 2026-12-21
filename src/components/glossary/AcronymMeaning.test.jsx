@@ -47,7 +47,7 @@ describe('AcronymMeaning', () => {
     const explanation = 'A carefully reviewed civic definition. '.repeat(12);
     const html = renderToStaticMarkup(<AcronymMeaning entry={{ plainLanguageExplanation: explanation }} />);
     expect(html).toContain(explanation);
-    expect(html).toContain('maxWidth:72ch');
+    expect(html).toContain('max-width:72ch');
   });
 
 });
