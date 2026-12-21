@@ -28,9 +28,11 @@
     "heatwaveRelief": "UP Heatwave & Cooling Map",
     "streetlights": "Streetlight Outages",
     "energySimulator": "Community Energy Simulator",
-
+    "misinformationTriage": "Misinformation Triage Arena",
     "accessibilityRouteBuilder": "Accessibility Route Builder",
+
     "climateTownPlanner": "Climate Adaptation Town Planner",
+
 
     "waterCommonsSimulator": "Local Water Commons Simulation",
     "cyberSafetyEscapeRoom": "Cyber-Safety Escape Room",
@@ -40,7 +42,6 @@
     "forestCommonsGame": "Forest Commons Game",
     "transitRescueGame": "Transit Network Rescue",
     "civicLanguageDecoder": "Civic Language Decoder",
-
     "municipalContractMonitor": "Municipal Contract Monitor",
     "disabilityGrievanceNavigator": "Disability Grievance & Commissioner Navigator",
     "pwdDisasterSupport": "PwD Disaster & Device Support",
@@ -135,6 +136,21 @@
     "stage3Title_plain": "Stage 3: Placing Shared Solar Without Harming Farmland",
     "stage4Title": "Stage 4: Affordability, Energy Access & Citizen Redressal",
     "stage4Title_plain": "Stage 4: Fair Bills & Helping Every Home Stay Powered"
+  },
+  "triageArena": {
+    "eyebrow": "Civic Information Literacy & Source Triage",
+    "badge": "Fictional • Non-Punitive Timer • Practice Mode",
+    "pageTitle": "Civic Misinformation Triage Arena: Verify Before You Share",
+    "pageSubtitle": "Classify fictional viral civic messages, inspect sources, dates, and missing context, and choose safe verification steps—with zero real personal data required.",
+    "syntheticBadge": "FICTIONAL & SYNTHETIC SCENARIO DATA",
+    "stage1Title": "Stage 1: Inspecting Source, Date & Link Context",
+    "stage1Title_plain": "Stage 1: Check Who Sent It, When, and Where the Link Goes",
+    "stage2Title": "Stage 2: Outdated Circulars & Missing Context",
+    "stage2Title_plain": "Stage 2: Spotting Old Notices & Missing Context",
+    "stage3Title": "Stage 3: Triaging Urgent Civic Utility Alerts",
+    "stage3Title_plain": "Stage 3: Checking Scary City & Water Alerts",
+    "stage4Title": "Stage 4: Explaining Uncertainty & Safe Sharing",
+    "stage4Title_plain": "Stage 4: Explaining Unsure Claims & Sharing Safely"
   },
   "waterCommons": {
     "eyebrow": "Watershed Stewardship & Water Equity",

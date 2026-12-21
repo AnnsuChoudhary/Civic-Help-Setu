@@ -136,6 +136,32 @@ const Footer = () => {
               </li>
               <li>
                 <Link
+                  to="/grievance-preparation"
+                  style={linkBaseStyle}
+                  onFocus={(e) => Object.assign(e.currentTarget.style, focusRingStyle)}
+                  onBlur={(e) => {
+                    e.currentTarget.style.outline = '';
+                    e.currentTarget.style.outlineOffset = '';
+                  }}
+                >
+                  Grievance Preparation Worksheet
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/translation-workspace"
+                  style={linkBaseStyle}
+                  onFocus={(e) => Object.assign(e.currentTarget.style, focusRingStyle)}
+                  onBlur={(e) => {
+                    e.currentTarget.style.outline = '';
+                    e.currentTarget.style.outlineOffset = '';
+                  }}
+                >
+                  Community Translation Review
+                </Link>
+              </li>
+              <li>
+                <Link
                   to="/civic-works"
                   style={linkBaseStyle}
                   onFocus={(e) => Object.assign(e.currentTarget.style, focusRingStyle)}

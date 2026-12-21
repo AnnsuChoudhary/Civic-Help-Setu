@@ -578,6 +578,14 @@ export const comparisonService = {
       .filter(Boolean);
   },
 
+  replaceSelection(serviceIds) {
+    const allowed = new Set(getAllServices().map((service) => service.id));
+    const safeIds = [...new Set((Array.isArray(serviceIds) ? serviceIds : [])
+      .filter((id) => typeof id === 'string' && allowed.has(id)))].slice(0, MAX_COMPARE_LIMIT);
+    writeIds(safeIds);
+    return safeIds;
+  },
+
   addService(serviceId) {
     const ids = readIds();
     if (ids.includes(serviceId)) {
