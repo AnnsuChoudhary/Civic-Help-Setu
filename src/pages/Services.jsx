@@ -6,6 +6,7 @@ import { loadDirectoryServices, retryAnnouncement } from '../services/directoryL
 import ServiceCard from '../components/ServiceCard';
 import RegionalDirectoryStatus from '../components/services/RegionalDirectoryStatus';
 import FilterToolbar from '../components/services/FilterToolbar';
+import SchemeDeadlineTracker from '../components/services/SchemeDeadlineTracker';
 import QuickFilterPresets from '../components/services/QuickFilterPresets';
 import { QUICK_PRESETS } from '../components/services/quickPresets';
 import DirectoryStatePanel from '../components/services/DirectoryStatePanel';
@@ -750,6 +751,7 @@ const Services = () => {
         </p>
 
         {/* Multi-Faceted Filter & Search Toolbar */}
+        <SchemeDeadlineTracker services={allServices} />
         <FilterToolbar
           searchQuery={searchQuery}
           onSearchChange={handleSearchChange}
