@@ -26,7 +26,7 @@ const journey = {
       "note": "Confirm current scope and procedure on the source website."
     }
   ]
-  workflow: {
+  ,workflow: {
     "title": "Personal data rights request organiser",
     "description": "Use this guided intake to structure a request or appeal and track the official response. Avoid entering confidential or identifying case information.",
     "fields": [
