@@ -190,7 +190,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 @media (max-width: 768px) {
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
-  .section { padding: 4rem 0; }
+  .section { padding-block: var(--section-space-y); }
 }
 
 /* Typography */
