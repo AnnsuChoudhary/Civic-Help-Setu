@@ -14,6 +14,10 @@
 import { describeOwner, QUEUE_STATUSES, normalizeOwnership } from '../../services/serviceOwnershipService';
 import { classifyContact } from '../../services/contactDirectoryService';
 import { getServiceLinkReviewSummary } from '../../services/linkHealthService';
+import ServiceContentCompletenessDashboard from './ServiceContentCompletenessDashboard';
+import './ServiceContentCompletenessDashboard.css';
+import BrokenOfficialLinkReport from './BrokenOfficialLinkReport';
+import './BrokenOfficialLinkReport.css';
 
 const needsReviewCount = (svc) =>
   Array.isArray(svc.contacts) ? svc.contacts.filter((c) => classifyContact(c).needsReview).length : 0;
@@ -85,6 +89,8 @@ const ServiceRecordList = ({
 
   return (
     <div className="glass-panel admin-records" style={{ borderRadius: '0.85rem', overflow: 'hidden' }}>
+      <ServiceContentCompletenessDashboard services={services} />
+      <BrokenOfficialLinkReport services={services} linkHealthRecords={linkHealthRecords || {}} />
       <table
         className="admin-records__table"
         style={{ width: '100%', textAlign: 'left', borderCollapse: 'collapse', fontSize: '0.875rem' }}
