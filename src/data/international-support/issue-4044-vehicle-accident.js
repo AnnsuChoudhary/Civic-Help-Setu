@@ -109,7 +109,7 @@ const journey = {
         '',
         'Prepared for personal organisation. Verify requirements with the competent authority.'
       ];
-      setGenerated(lines.join('\\n'));
+      setGenerated(lines.join('\n'));
       setError('');
     };
     const copy = async () => {
