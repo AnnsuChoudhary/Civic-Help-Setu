@@ -1,5 +1,6 @@
 import ServiceShortlistControls from '../components/services/ServiceShortlistControls';
 import { useEffect, useState } from 'react';
+import EligibilityGlossaryLinks from '../components/services/EligibilityGlossaryLinks';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { AlertOctagon, ArrowLeft, Bookmark, Calculator, Check, Link2, Printer, Share2, Zap, Users, Eye, CheckSquare, FileText, Sparkles, RotateCcw, Edit2, ShieldCheck, Mail, Leaf, Navigation, GitFork, ShieldAlert, Layers } from 'lucide-react';
 import { getServiceById } from '../services/serviceCatalog';
@@ -365,6 +366,7 @@ const ServiceDetails = ({ previewService = null }) => {
                 <NoticeBadge serviceId={service.id} serviceName={service.name} />
               </div>
               <ServiceAvailabilityNotice serviceId={service.id} serviceName={service.name} />
+              <EligibilityGlossaryLinks service={service} />
 
               <DeadlineCalendar serviceId={service.id} />
             </div>
