@@ -1,0 +1,40 @@
+.visit-comparator {
+  margin-block: 1rem;
+  padding: clamp(.8rem, 3vw, 1.6rem);
+  color: #15364a;
+  background: #f3faf9;
+  border: 1px solid #8ab9b6;
+  border-radius: 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.visit-comparator summary { font-size: 1.12rem; font-weight: 700; cursor: pointer; }
+.visit-comparator a { color: #005c68; text-decoration: underline; }
+.visit-comparator :focus-visible { outline: 3px solid #b54c00; outline-offset: 3px; }
+.vc3940-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.vc3940-fields label, .visit-comparator fieldset { min-width: 0; }
+.vc3940-fields select, .vc3940-actions button {
+  font: inherit;
+  padding: .6rem;
+  border: 1px solid #52767a;
+  border-radius: .45rem;
+  background: white;
+  color: #15364a;
+}
+.vc3940-fields select { display: block; width: 100%; }
+.vc3940-fields span { display: none; }
+.visit-comparator fieldset label { display: flex; align-items: baseline; padding: .5rem; gap: .6rem; }
+.visit-comparator input[type=checkbox] { width: 1rem; height: 1rem; flex: none; }
+.vc3940-actions button { margin: .3rem .6rem .3rem 0; cursor: pointer; }
+.vc3940-actions button:disabled { opacity: .6; cursor: default; }
+@media print {
+  body:has(.visit-comparator[open]) :is(header, footer, nav, aside, .isa-page > :not(.visit-comparator)),
+  .visit-comparator .vc3940-actions, .vc3940-fields select { display: none !important; }
+  .vc3940-fields span { display: block; font-weight: bold; }
+  .visit-comparator li a::after { content: " (" attr(href) ")"; }
+  .visit-comparator { color: black; background: white; border: none; }
+}
+.vc3940-grid { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.vc3940-grid article { background: white; border: 1px solid #8ab9b6; border-radius: .7rem; padding: 1rem; break-inside: avoid; }
+.vc3940-grid article[aria-current=true] { border: 2px solid #005c68; background: #def5ec; }
+.vc3940-grid h3 { margin: 0; }
