@@ -336,6 +336,7 @@ const BusStopAccessibilityAuditWorkspace = lazy(() => import('./pages/BusStopAcc
 const BusStopAmenityDefectWorkspace = lazy(() => import('./pages/BusStopAmenityDefectWorkspace'));
 const BusContractPerformancePortal = lazy(() => import('./pages/BusContractPerformancePortal'));
 const BuildingAccessibilityAuditWorkspace = lazy(() => import('./pages/BuildingAccessibilityAuditWorkspace'));
+const StudentHostelDepositBillingGuidePage = lazy(() => import('./pages/StudentHostelDepositBillingGuidePage'));
 const WasteCollectionReliabilityWorkspace = lazy(() => import('./pages/WasteCollectionReliabilityWorkspace'));
 const IllegalDumpingHotspotWorkspace = lazy(() => import('./pages/IllegalDumpingHotspotWorkspace'));
 const WaterMeterDisputeWorkspace = lazy(() => import('./pages/WaterMeterDisputeWorkspace'));
@@ -765,6 +766,7 @@ function AppRoot() {
                             <Route path="/developer-api" element={<CivicDataApi />} />
 
                             <Route path="/synthetic-datasets" element={<SyntheticDatasetWorkspace />} />
+                            <Route path="/student-support/hostel-deposit-mess-billing" element={<StudentHostelDepositBillingGuidePage />} />
                             <Route path="/dataset-generator" element={<SyntheticDatasetWorkspace />} />
                             <Route path="/provenance" element={<LineageExplorerWorkspace />} />
                             <Route path="/provenance/:id" element={<LineageExplorerWorkspace />} />
