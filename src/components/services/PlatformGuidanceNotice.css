@@ -1,0 +1,151 @@
+/* Shared notice presentation for important service cautions.
+ * Neutral styling keeps the notice distinct without implying an error state.
+ */
+.service-guidance-notice {
+  --notice-border: var(--border-main, #cbd5e1);
+  --notice-accent: var(--accent-main, #2563eb);
+  --notice-surface: var(--bg-surface, #f8fafc);
+  --notice-foreground: var(--text-secondary, #334155);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  position: relative;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  border: 1px solid var(--notice-border) !important;
+  border-inline-start: 4px solid var(--notice-accent) !important;
+  border-radius: 0.75rem !important;
+  background: var(--notice-surface) !important;
+  color: var(--notice-foreground) !important;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+  line-height: 1.6 !important;
+  font-size: 0.9rem !important;
+}
+.service-guidance-notice p {
+  min-width: 0;
+  margin: 0;
+  line-height: inherit;
+  overflow-wrap: anywhere;
+}
+.service-guidance-notice strong {
+  color: var(--text-primary, #0f172a);
+  font-weight: 700;
+}
+.service-guidance-notice svg {
+  flex: 0 0 auto;
+  color: var(--notice-accent);
+}
+.service-guidance-notice a {
+  color: var(--notice-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.service-guidance-notice a:hover {
+  text-decoration-thickness: 2px;
+}
+.service-guidance-notice a:focus-visible,
+.service-guidance-notice button:focus-visible {
+  outline: 3px solid var(--notice-accent);
+  outline-offset: 3px;
+  border-radius: 0.2rem;
+}
+.service-guidance-notice [aria-hidden="true"] {
+  user-select: none;
+}
+.service-guidance-notice[data-notice-tone="neutral"] {
+  border-inline-start-color: var(--accent-main, #2563eb) !important;
+}
+.service-guidance-notice[data-notice-tone="caution"] {
+  border-inline-start-color: #a16207 !important;
+}
+.service-guidance-notice[data-notice-tone="important"] {
+  border-inline-start-color: #7c3aed !important;
+}
+@media (min-width: 768px) {
+  .service-guidance-notice {
+    padding: 0.9rem 1.1rem !important;
+    gap: 0.75rem !important;
+    font-size: 0.9rem !important;
+  }
+}
+@media (max-width: 767px) {
+  .service-guidance-notice {
+    align-items: flex-start !important;
+    gap: 0.6rem !important;
+    margin-block: 0.75rem !important;
+    padding: 0.75rem 0.8rem !important;
+    font-size: 0.875rem !important;
+    border-radius: 0.65rem !important;
+  }
+  .service-guidance-notice svg {
+    width: 1rem;
+    height: 1rem;
+    margin-top: 0.15rem;
+  }
+}
+@media (max-width: 380px) {
+  .service-guidance-notice {
+    padding: 0.7rem !important;
+    gap: 0.5rem !important;
+    font-size: 0.82rem !important;
+  }
+}
+@media (prefers-contrast: more) {
+  .service-guidance-notice {
+    border-width: 2px !important;
+    border-inline-start-width: 5px !important;
+    color: var(--text-primary, #0f172a) !important;
+  }
+}
+@media (forced-colors: active) {
+  .service-guidance-notice {
+    border: 1px solid CanvasText !important;
+    border-inline-start: 5px solid Highlight !important;
+    background: Canvas !important;
+    color: CanvasText !important;
+    forced-color-adjust: auto;
+  }
+  .service-guidance-notice strong,
+  .service-guidance-notice a {
+    color: LinkText;
+  }
+  .service-guidance-notice svg {
+    color: CanvasText;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-guidance-notice,
+  .service-guidance-notice * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+/* Avoid clipping when notices appear inside grid and flex-based detail layouts. */
+.service-guidance-notice,
+.service-guidance-notice > *,
+.service-guidance-notice p,
+.service-guidance-notice strong {
+  max-inline-size: 100%;
+}
+.service-guidance-notice :where(code, kbd, samp) {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.service-guidance-notice :where(ul, ol) {
+  margin-block: 0.4rem 0;
+  padding-inline-start: 1.25rem;
+}
+.service-guidance-notice :where(li + li) {
+  margin-block-start: 0.25rem;
+}
+.service-guidance-notice :where(p + p) {
+  margin-block-start: 0.5rem;
+}
+.service-guidance-notice :where(h2, h3, h4) {
+  margin-block: 0 0.35rem;
+  color: var(--text-primary, #0f172a);
+  font-size: 1rem;
+  line-height: 1.35;
+}
