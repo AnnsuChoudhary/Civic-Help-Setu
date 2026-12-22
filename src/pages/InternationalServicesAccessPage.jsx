@@ -49,6 +49,7 @@ import MarriageNavigator from '../components/marriage/MarriageNavigator';
 import VisaRefusal from '../components/visaRefusal/VisaRefusal';
 import FeeReadiness from '../components/feeReadiness/FeeReadiness';
 import FellowshipNavigator from '../components/fellowshipNavigator/FellowshipNavigator';
+import Emigration from '../components/emigration/Emigration';
 import ScholarshipTracker from '../components/scholarshipTracker/ScholarshipTracker';
 import './InternationalServicesAccessPage.css';
 import PoaGuide from '../components/poaGuide/PoaGuide';
@@ -1267,6 +1268,7 @@ export default function InternationalServicesAccessPage({
 <OfferCheck />
       <FeeReadiness />
       <FellowshipNavigator />
+      <Emigration />
       <ScholarshipTracker />
     </main>
   );
