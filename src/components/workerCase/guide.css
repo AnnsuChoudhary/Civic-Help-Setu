@@ -1,0 +1,52 @@
+.worker-case {
+  margin-block: 1rem;
+  padding: clamp(.8rem, 3vw, 1.6rem);
+  color: #15364a;
+  background: #f3faf9;
+  border: 1px solid #8ab9b6;
+  border-radius: 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.worker-case summary { font-size: 1.12rem; font-weight: 700; cursor: pointer; }
+.worker-case a { color: #005c68; text-decoration: underline; }
+.worker-case :focus-visible { outline: 3px solid #b54c00; outline-offset: 3px; }
+.wc3920-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.wc3920-fields label, .worker-case fieldset { min-width: 0; }
+.wc3920-fields select, .wc3920-actions button {
+  font: inherit;
+  padding: .6rem;
+  border: 1px solid #52767a;
+  border-radius: .45rem;
+  background: white;
+  color: #15364a;
+}
+.wc3920-fields select { display: block; width: 100%; }
+.wc3920-fields span { display: none; }
+.worker-case fieldset label { display: flex; align-items: baseline; padding: .5rem; gap: .6rem; }
+.worker-case input[type=checkbox] { width: 1rem; height: 1rem; flex: none; }
+.wc3920-actions button { margin: .3rem .6rem .3rem 0; cursor: pointer; }
+.wc3920-actions button:disabled { opacity: .6; cursor: default; }
+@media print {
+  body:has(.worker-case[data-print]) :is(header, footer, nav, aside, .isa-page > :not(.worker-case)),
+  .worker-case .wc3920-actions, .wc3920-fields select { display: none !important; }
+  .wc3920-fields span { display: block; font-weight: bold; }
+  .worker-case li a::after { content: " (" attr(href) ")"; }
+  .worker-case { color: black; background: white; border: none; }
+}
+.wc3920-task { border-bottom: 1px solid #bdd4d2; padding-block: .65rem; }
+.wc3920-task input[type=date] { max-width: 100%; font: inherit; color: #15364a; background: white; padding: .4rem; border: 1px solid #52767a; }
+.worker-case .wc3920-task label { flex-wrap: wrap; }
+.wc3920-task span { flex: 1; min-width: 9rem; }
+@media print {
+  body:has(.worker-case[data-print]) .isa-page > .worker-case[open][data-print] { display: block !important; }
+  .wc3920-task { break-inside: avoid; }
+}
+.wc3920-urgent { background: #fff5e6; color: #532b0a; border-left: .35rem solid #aa4900; padding: .85rem; margin-block: 1rem; }
+.wc3920-urgent h2 { margin: 0; }
+
+.wc3920-consent { display: block; margin-block: .75rem; }
+
+@media print {
+  .worker-case:not([data-print]) { display: none !important; }
+}
