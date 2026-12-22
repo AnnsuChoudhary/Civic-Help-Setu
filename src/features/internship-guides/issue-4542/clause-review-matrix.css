@@ -1,0 +1,98 @@
+.ig-clause-matrix { display: grid; gap: 1rem; min-width: 0; }
+.ig-clause-matrix > h2 { margin-block: 0; }
+.ig-clause-matrix > p { max-width: 75ch; line-height: 1.6; }
+.ig-clause-matrix .ig-heading-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; }
+.ig-clause-matrix .ig-progress { width: 100%; height: .65rem; overflow: hidden; border-radius: 999px; background: var(--border-main, #d1d5db); }
+.ig-clause-matrix .ig-progress > span { display: block; height: 100%; border-radius: inherit; background: var(--color-success, #15803d); transition: width 160ms ease; }
+.ig-clause-matrix .ig-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+.ig-clause-matrix .ig-grid label { display: grid; gap: .4rem; font-weight: 600; }
+.ig-clause-matrix .ig-grid input, .ig-clause-matrix .ig-grid select { width: 100%; min-height: 2.75rem; padding: .55rem .7rem; color: var(--text-primary, #111827); background: var(--bg-main, #fff); border: 1px solid var(--border-main, #9ca3af); border-radius: .5rem; }
+.ig-clause-matrix .ig-steps { display: grid; gap: .75rem; }
+.ig-clause-matrix .ig-step { display: block; min-width: 0; padding: 1rem; border: 1px solid var(--border-main, #d1d5db); border-radius: .75rem; background: var(--bg-main, #fff); }
+.ig-clause-matrix .ig-step:has(input:checked) { border-inline-start: 4px solid var(--color-success, #15803d); }
+.ig-clause-matrix .ig-step .ig-heading-row label { display: flex; align-items: flex-start; gap: .65rem; min-width: 0; font-weight: 700; }
+.ig-clause-matrix .ig-step input[type='checkbox'] { width: 1.1rem; height: 1.1rem; flex: 0 0 auto; margin-top: .15rem; }
+.ig-clause-matrix .ig-step small { flex: 0 0 auto; padding: .2rem .5rem; border-radius: 999px; color: var(--text-secondary, #374151); background: var(--bg-subtle, #f3f4f6); font-size: .75rem; font-weight: 600; }
+.ig-clause-matrix .ig-step > p { margin: .75rem 0; line-height: 1.55; }
+.ig-clause-matrix .ig-step .ig-muted { margin-top: .75rem; padding: .85rem; border-radius: .5rem; background: var(--bg-subtle, #f8fafc); }
+.ig-clause-matrix .ig-step .ig-muted p + p { margin-top: .65rem; }
+.ig-clause-matrix button { min-height: 2.5rem; padding: .45rem .75rem; border: 1px solid var(--border-main, #9ca3af); border-radius: .5rem; color: var(--text-primary, #111827); background: transparent; cursor: pointer; }
+.ig-clause-matrix button:hover { background: var(--bg-subtle, #f3f4f6); }
+.ig-clause-matrix button:focus-visible, .ig-clause-matrix input:focus-visible, .ig-clause-matrix select:focus-visible { outline: 3px solid var(--focus-ring, #2563eb); outline-offset: 2px; }
+.ig-clause-matrix [role='status'] { padding: 1rem; border: 1px dashed var(--border-main, #9ca3af); border-radius: .75rem; text-align: center; }
+.ig-clause-matrix .ig-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; }
+.ig-clause-matrix .ig-actions span { color: var(--text-secondary, #4b5563); font-size: .875rem; }
+.ig-clause-matrix .ig-actions button { min-height: 2.5rem; padding: .5rem .8rem; }
+.ig-clause-matrix .ig-step strong { line-height: 1.45; }
+.ig-clause-matrix .ig-step p { overflow-wrap: anywhere; }
+.ig-clause-matrix .ig-step small { line-height: 1.4; }
+.ig-clause-matrix .ig-grid input::placeholder { color: var(--text-tertiary, #6b7280); opacity: 1; }
+.ig-clause-matrix .ig-grid select:disabled, .ig-clause-matrix .ig-grid input:disabled { cursor: not-allowed; opacity: .65; }
+.ig-clause-matrix .ig-step button[aria-expanded='true'] { border-color: var(--text-secondary, #4b5563); font-weight: 700; }
+.ig-clause-matrix .ig-step button[aria-expanded='false'] { font-weight: 600; }
+.ig-clause-matrix .ig-step .ig-muted strong { color: var(--text-primary, #111827); }
+.ig-clause-matrix .ig-step .ig-muted p { margin-bottom: 0; }
+.ig-clause-matrix .ig-step .ig-muted p:first-child { margin-top: 0; }
+.ig-clause-matrix .ig-step .ig-muted p:last-child { margin-bottom: 0; }
+.ig-clause-matrix .ig-step label { cursor: pointer; }
+.ig-clause-matrix .ig-step label:focus-within { outline: 2px solid var(--focus-ring, #2563eb); outline-offset: 3px; }
+.ig-clause-matrix .ig-step input[type='checkbox']:checked { accent-color: var(--color-success, #15803d); }
+.ig-clause-matrix .ig-grid label { line-height: 1.4; }
+.ig-clause-matrix .ig-grid input, .ig-clause-matrix .ig-grid select { font: inherit; }
+.ig-clause-matrix .ig-step button { font: inherit; }
+.ig-clause-matrix .ig-step button:active { transform: translateY(1px); }
+.ig-clause-matrix .ig-actions button:focus-visible { outline-offset: 3px; }
+.ig-clause-matrix .ig-step [aria-expanded] { display: inline-flex; align-items: center; justify-content: center; }
+.ig-clause-matrix .ig-step .ig-heading-row { align-items: flex-start; }
+.ig-clause-matrix .ig-step .ig-heading-row small { white-space: nowrap; }
+.ig-clause-matrix .ig-step .ig-heading-row label span { min-width: 0; }
+.ig-clause-matrix .ig-step .ig-heading-row label b { overflow-wrap: anywhere; }
+.ig-clause-matrix .ig-step .ig-muted { line-height: 1.6; }
+.ig-clause-matrix .ig-step .ig-muted p { max-width: 78ch; }
+.ig-clause-matrix .ig-grid label:focus-within { color: var(--text-primary, #111827); }
+.ig-clause-matrix .ig-grid input:focus, .ig-clause-matrix .ig-grid select:focus { border-color: var(--focus-ring, #2563eb); }
+.ig-clause-matrix .ig-step:hover { border-color: var(--text-tertiary, #6b7280); }
+.ig-clause-matrix .ig-step[data-reviewed='true'] { border-inline-start: 4px solid var(--color-success, #15803d); }
+.ig-clause-matrix .ig-step[data-reviewed='false'] { border-inline-start: 4px solid transparent; }
+.ig-clause-matrix .ig-progress[role='progressbar'] { display: block; }
+.ig-clause-matrix .ig-progress[role='progressbar'] > span { min-width: 0; }
+.ig-clause-matrix .ig-heading-row > strong, .ig-clause-matrix .ig-heading-row > span { font-variant-numeric: tabular-nums; }
+.ig-clause-matrix .ig-actions > span { line-height: 1.5; }
+.ig-clause-matrix .ig-step > p { color: var(--text-secondary, #374151); }
+.ig-clause-matrix .ig-step .ig-muted { color: var(--text-secondary, #374151); }
+.ig-clause-matrix .ig-step .ig-muted strong { font-weight: 700; }
+.ig-clause-matrix .ig-step button:hover { border-color: var(--text-secondary, #4b5563); }
+.ig-clause-matrix .ig-step button:disabled { cursor: not-allowed; opacity: .6; }
+.ig-clause-matrix .ig-grid select { cursor: pointer; }
+.ig-clause-matrix .ig-grid input[type='search'] { appearance: none; }
+.ig-clause-matrix .ig-step input { accent-color: var(--color-primary, #2563eb); }
+.ig-clause-matrix .ig-step + .ig-step { margin-top: 0; }
+.ig-clause-matrix .ig-step ul, .ig-clause-matrix .ig-step ol { padding-inline-start: 1.25rem; }
+.ig-clause-matrix .ig-step a { overflow-wrap: anywhere; }
+.ig-clause-matrix .ig-step :focus-visible { outline-offset: 3px; }
+.ig-clause-matrix .ig-step button:focus-visible { outline: 3px solid var(--focus-ring, #2563eb); }
+.ig-clause-matrix .ig-grid input:focus-visible, .ig-clause-matrix .ig-grid select:focus-visible { outline: 3px solid var(--focus-ring, #2563eb); }
+.ig-clause-matrix .ig-step input:focus-visible { outline: 2px solid var(--focus-ring, #2563eb); }
+.ig-clause-matrix .ig-step .ig-muted p { overflow-wrap: anywhere; }
+.ig-clause-matrix .ig-step small { max-width: 100%; }
+.ig-clause-matrix .ig-actions button { white-space: normal; }
+.ig-clause-matrix .ig-actions { padding-top: .25rem; }
+.ig-clause-matrix .ig-progress { margin-block: .25rem .5rem; }
+.ig-clause-matrix .ig-grid { margin-block: .25rem .5rem; }
+.ig-clause-matrix .ig-step { transition: border-color 120ms ease; }
+@media (max-width: 640px) {
+  .ig-clause-matrix .ig-grid { grid-template-columns: minmax(0, 1fr); }
+  .ig-clause-matrix .ig-step .ig-heading-row { flex-direction: column; }
+  .ig-clause-matrix .ig-step .ig-heading-row small { align-self: flex-start; }
+  .ig-clause-matrix .ig-actions { align-items: stretch; flex-direction: column; }
+  .ig-clause-matrix .ig-actions button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ig-clause-matrix .ig-progress > span, .ig-clause-matrix .ig-step { transition: none; }
+  .ig-clause-matrix .ig-step button:active { transform: none; }
+}
+@media (forced-colors: active) {
+  .ig-clause-matrix .ig-step, .ig-clause-matrix .ig-grid input, .ig-clause-matrix .ig-grid select { border: 1px solid CanvasText; }
+  .ig-clause-matrix .ig-step:has(input:checked) { border-inline-start: 4px solid Highlight; }
+  .ig-clause-matrix .ig-progress > span { background: Highlight; }
+}
