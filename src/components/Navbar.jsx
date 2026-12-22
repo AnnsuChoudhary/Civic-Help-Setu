@@ -2022,6 +2022,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: KeyRound
               })}
 
+              {renderNavLink({ to: '/campus-harassment-options', label: "Student Sexual Harassment at Higher-Education Institution Reporting Guide", activeTarget: '/campus-harassment-options' })}
+
               {renderNavLink({
                 to: '/international-support',
                 activeTarget: '/international-support',
