@@ -194,7 +194,7 @@ const FilterToolbar = ({
             {searchQuery && (
               <button
                 type="button"
-                onClick={() => onSearchChange('')}
+                onClick={(event) => { onSearchChange(''); event.currentTarget.closest('.service-search-control')?.querySelector('input')?.focus(); }}
                 aria-label="Clear search"
                 style={{
                   color: 'var(--text-tertiary)',
