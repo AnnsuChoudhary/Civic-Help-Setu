@@ -42,6 +42,7 @@ const ServiceCard = ({
     : {
         to: `/services/${service.id}`,
         className: 'card service-card',
+        'aria-label': `View service guide: ${service.name || 'service details'}`, 
       };
 
   const card = (
