@@ -2022,6 +2022,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: KeyRound
               })}
 
+              {renderNavLink({ to: '/internship-offer-verification', activeTarget: '/internship-offer-verification', label: 'Internship Offer Verification', icon: GraduationCap })}
+
               {renderNavLink({
                 to: '/international-support',
                 activeTarget: '/international-support',
