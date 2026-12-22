@@ -1,4 +1,5 @@
 import PropertyPlanner from '../components/propertyPlanner/PropertyPlanner';
+import SafeReferral from '../components/safeReferral/SafeReferral';
 import ApostillePlanner from '../components/apostille/ApostillePlanner';
 import DetentionGuide from '../components/detentionGuide/DetentionGuide';
 import OciNavigator from '../components/ociNavigator/OciNavigator';
@@ -626,6 +627,7 @@ export default function InternationalServicesAccessPage({
           </div>
         )}
       </header>
+      <SafeReferral />
       <ApostillePlanner />
 
       <section className="isa-controls-grid isa-no-print" aria-label="Jurisdiction, language and bandwidth controls">
