@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Civic Complaint Duplicate Clustering and Cross-Department Ownership Resolver (issue #3854): implemented explainable duplicate suggestions with confidence scores and reasons, preserved original complaint IDs (never silently merges/deleting), human-reviewed routing and disputed ownership escalation, source provenance tracking, version dates, change history and reviewer decisions, zero PII enforcement, role-based access (citizen/reviewer/admin), accessible mobile-first UI with keyboard support and screen-reader semantics, localization support, synthetic fixtures and evaluation, and automated tests for normal, boundary, failure and stale-data scenarios.
+
+### Added
 - An optional one-sentence "AI overview" under each service in the search results (issue #384): made only from the guide's name, description and department, labelled as AI-generated, kept for the next time it is opened, and with a plain message instead of a guess when the guide has no description. It does not change the order of the results or any eligibility status. See `src/ai/serviceOverview.js`.
 - "Simplify this service" on the service page (issue #382): a short plain-language summary of what the service is, who it is for and what to do first, made only from the guide's own text, labelled as an AI-generated explanation and switchable back to the original description. A guide without a description gets a plain explanation instead of a guess. See `src/ai/serviceSimplifier.js`.
 - Two-person review for high-impact service changes (issue #261): edits to eligibility, required documents, fees and official links need approval from a second admin before they can be published, with the reviewer, time and reason recorded. See `docs/SERVICE_REVIEW.md`.
