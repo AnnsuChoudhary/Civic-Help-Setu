@@ -311,7 +311,7 @@ export default function NoticeTranslationSideBySide({ noticeId, languageCode }) 
         {/* Error state */}
         {error && (
           <div style={{ padding: '1rem', background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.3)', borderRadius: '0.5rem', marginBottom: '1rem' }}>
-            <p style={{ color: 'var(--text-primary)' }>{error}</p>
+            <p style={{ color: 'var(--text-primary)' }}>{error}</p>
           </div>
         )}
 
