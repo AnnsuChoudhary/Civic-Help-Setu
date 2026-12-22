@@ -118,7 +118,7 @@ export default function ComplaintForm({ config, client, language, t, onSubmitted
       </Notice>
       {config.areas.every((a) => a.synthetic) ? <p className="ct-muted">{t('syntheticAreas')}</p> : null}
 
-      <ErrorSummary title={t('form.errorSummary')} errors={errors} labels={labels} idPrefix={ID} />
+      <div id={`${ID}-error-summary`} tabIndex={-1} aria-live="assertive" aria-atomic="true">\n        <ErrorSummary title={t('form.errorSummary')} errors={errors} labels={labels} idPrefix={ID} />\n      </div>
 
       <form onSubmit={submit} noValidate className="ct-form">
         <div className="ct-grid-2">
