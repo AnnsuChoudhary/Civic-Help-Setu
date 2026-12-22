@@ -127,9 +127,118 @@ export const SCHOOL_AUDIT_SOURCES = Object.freeze({
     summary:
       'Flagged unverified forward claiming citizens can post student photos online and demand instant staff suspension. Violates child safety and official grievance procedure.',
   },
+
+  'SRC-ELECTRICAL-SAFETY-CBSE-2024': {
+    id: 'SRC-ELECTRICAL-SAFETY-CBSE-2024',
+    title: 'CBSE Guidelines on Electrical Safety in Schools (2024)',
+    authorityName: 'Central Board of Secondary Education (CBSE)',
+    jurisdiction: 'All India (CBSE-affiliated schools)',
+    effectiveDate: '2024-04-01',
+    reviewedAt: '2026-10-01',
+    sourceType: SOURCE_TYPES.VERIFIED_OFFICIAL,
+    verificationStatus: VERIFICATION_STATUSES.VERIFIED,
+    official: true,
+    url: 'https://cbseacademic.nic.in/electrical-safety',
+    summary:
+      'Mandates main switchboard isolation, MCB/ELCB protection for all circuits, child-inaccessible wiring, periodic electrical inspector certification, and no exposed conductors in classroom or play areas.',
+  },
+  'SRC-ELECTRICAL-SAFETY-NDMA-2023': {
+    id: 'SRC-ELECTRICAL-SAFETY-NDMA-2023',
+    title: 'NDMA Electrical Safety Protocols for Educational Buildings (2023)',
+    authorityName: 'National Disaster Management Authority (NDMA)',
+    jurisdiction: 'All India (State & District Disaster Authorities)',
+    effectiveDate: '2023-07-15',
+    reviewedAt: '2026-09-18',
+    sourceType: SOURCE_TYPES.VERIFIED_OFFICIAL,
+    verificationStatus: VERIFICATION_STATUSES.VERIFIED,
+    official: true,
+    url: 'https://ndma.gov.in/electrical-safety',
+    summary:
+      'Requires regular insulation resistance testing, earthling verification, load balancing for school panels, and emergency shut-off switch accessibility.',
+  },
+  'SRC-FIRE-SAFETY-NDMA-2016': {
+    id: 'SRC-FIRE-SAFETY-NDMA-2016',
+    title: 'National School Safety Policy — Fire Exits & Evacuation Guidelines',
+    authorityName: 'National Disaster Management Authority (NDMA)',
+    jurisdiction: 'All India (State & District Disaster Authorities)',
+    effectiveDate: '2016-02-01',
+    reviewedAt: '2026-10-12',
+    sourceType: SOURCE_TYPES.VERIFIED_OFFICIAL,
+    verificationStatus: VERIFICATION_STATUSES.VERIFIED,
+    official: true,
+    url: 'https://ndma.gov.in/fire-safety',
+    summary:
+      'Mandates unobstructed emergency exits, two exit routes per classroom block, clearly marked fire exit signage, functional fire extinguishers at 15m intervals, and quarterly evacuation drill conduct.',
+  },
+  'SRC-FIRE-SAFETY-STATE-2022': {
+    id: 'SRC-FIRE-SAFETY-STATE-2022',
+    title: 'State Fire Department Annual Inspection Checklist for Schools (2022)',
+    authorityName: 'State Directorate of Fire Services',
+    jurisdiction: 'Respective State Jurisdictions',
+    effectiveDate: '2022-04-01',
+    reviewedAt: '2024-06-20',
+    sourceType: SOURCE_TYPES.VERIFIED_OFFICIAL,
+    verificationStatus: VERIFICATION_STATUSES.VERIFIED,
+    official: true,
+    url: 'https://statedfire.gov.in/school-inspection',
+    summary:
+      'Annual physical inspection of fire extinguishers, hydrant functionality, exit path clearance, electrical panel accessibility, and ramp compliance with accessibility norms.',
+  },
 });
 
 export const SCHOOL_AUDIT_COMPLAINT_CHANNELS = Object.freeze({
+  'CH-ELECTRICAL-SAFETY': {
+    id: 'CH-ELECTRICAL-SAFETY',
+    tier: 'Tier 2 • Electrical & Public Works',
+    name: {
+      standard: 'Electrical Inspector / Public Works Department',
+      plain: 'Electrical Inspector / Public Works Dept',
+      i18nKey: 'schoolAudit.channel.electrical.name',
+    },
+    whenToUse: {
+      standard:
+        'Exposed wiring, sparking fixtures, overloaded panels, absent MCB/ELCB, or any electrical hazard endangering students or staff.',
+      plain:
+        'Use for exposed wires, sparking, overloaded panels, missing circuit breakers, or any electrical danger in school areas.',
+      i18nKey: 'schoolAudit.channel.electrical.when',
+    },
+    requiredEvidence: {
+      standard:
+        'Dated observation note with exact location, description of hazard, count of affected fixtures, and prior SMC notice date.',
+      plain:
+        'Write down the date, exact location of the electrical issue, what you observed, and tell the SMC if you already reported it.',
+      i18nKey: 'schoolAudit.channel.electrical.evidence',
+    },
+    expectedResponseWindow: '7–15 days (inspection & rectification)',
+    jurisdiction: 'District Electrical Inspector / Public Works / State Power Dept',
+    portalUrl: 'https://power.gov.in/',
+  },
+  'CH-FIRE-SAFETY': {
+    id: 'CH-FIRE-SAFETY',
+    tier: 'Tier 3 • Fire & Disaster Authority',
+    name: {
+      standard: 'Chief Fire Officer / District Fire Department',
+      plain: 'Chief Fire Officer / District Fire Dept',
+      i18nKey: 'schoolAudit.channel.fire.name',
+    },
+    whenToUse: {
+      standard:
+        'Blocked fire exits, missing fire extinguishers, inadequate evacuation routes, or non-functional fire safety equipment.',
+      plain:
+        'Use when exits are blocked, fire extinguishers are missing or empty, evacuation paths are unclear, or fire equipment is not working.',
+      i18nKey: 'schoolAudit.channel.fire.when',
+    },
+    requiredEvidence: {
+      standard:
+        'Dated observation note with exact location, description of hazard, count of missing/non-functional items, and prior BEO/SMC notice dates.',
+      plain:
+        'Write down the date, exactly what is missing or broken regarding fire safety, how many, and whether you told the school or BEO already.',
+      i18nKey: 'schoolAudit.channel.fire.evidence',
+    },
+    expectedResponseWindow: '15–30 days (inspection & compliance)',
+    jurisdiction: 'State Fire Department / District Disaster Authority',
+    portalUrl: 'https://ndma.gov.in/',
+  },
   'CH-SMC': {
     id: 'CH-SMC',
     tier: 'Tier 1 • School Level',
@@ -287,7 +396,9 @@ export const SCHOOL_AUDIT_SCENARIOS = Object.freeze({
       drinkingWater: 48,
       accessibility: 35,
       safety: 50,
-      learningResources: 52,
+      learningResources: 52, electricalSafety: 0, fireSafety: 0,
+      electricalSafety: 40,
+      fireSafety: 45,
     },
     verifiedSourceIds: [
       'SRC-RTE-NORMS-2009',
@@ -296,6 +407,10 @@ export const SCHOOL_AUDIT_SCENARIOS = Object.freeze({
       'SRC-RPWD-HARMONISED-2021',
       'SRC-NDMA-SCHOOL-SAFETY',
       'SRC-CPGRAMS-NCPCR-2025',
+      'SRC-ELECTRICAL-SAFETY-CBSE-2024',
+      'SRC-ELECTRICAL-SAFETY-NDMA-2023',
+      'SRC-FIRE-SAFETY-NDMA-2016',
+      'SRC-FIRE-SAFETY-STATE-2022',
     ],
   },
   'SCH-SYNTH-02': {
@@ -322,7 +437,9 @@ export const SCHOOL_AUDIT_SCENARIOS = Object.freeze({
       drinkingWater: 52,
       accessibility: 40,
       safety: 46,
-      learningResources: 58,
+      learningResources: 58, electricalSafety: 0, fireSafety: 0,
+      electricalSafety: 42,
+      fireSafety: 48,
     },
     verifiedSourceIds: [
       'SRC-RTE-NORMS-2009',
@@ -331,6 +448,10 @@ export const SCHOOL_AUDIT_SCENARIOS = Object.freeze({
       'SRC-RPWD-HARMONISED-2021',
       'SRC-NDMA-SCHOOL-SAFETY',
       'SRC-CPGRAMS-NCPCR-2025',
+      'SRC-ELECTRICAL-SAFETY-CBSE-2024',
+      'SRC-ELECTRICAL-SAFETY-NDMA-2023',
+      'SRC-FIRE-SAFETY-NDMA-2016',
+      'SRC-FIRE-SAFETY-STATE-2022',
     ],
   },
   'SCH-SYNTH-03': {
@@ -437,7 +558,7 @@ export const SCHOOL_AUDIT_LEVELS = [
               drinkingWater: 0,
               accessibility: 0,
               safety: 6,
-              learningResources: 0,
+              learningResources: 0, electricalSafety: 0, fireSafety: 0,
             },
             recordedFinding: {
               standard: 'Girls’ toilet cubicle #2 unusable: missing privacy latch and dry internal tap.',
@@ -473,7 +594,7 @@ export const SCHOOL_AUDIT_LEVELS = [
               drinkingWater: 0,
               accessibility: 0,
               safety: -4,
-              learningResources: 0,
+              learningResources: 0, electricalSafety: 0, fireSafety: 0,
             },
             recordedFinding: {
               standard: 'Toilet structure present; functional usability and privacy latches not verified.',
@@ -509,7 +630,7 @@ export const SCHOOL_AUDIT_LEVELS = [
               drinkingWater: 0,
               accessibility: 0,
               safety: -10,
-              learningResources: 0,
+              learningResources: 0, electricalSafety: 0, fireSafety: 0,
             },
             recordedFinding: {
               standard: 'Sanitation issue noted, but improper child-PII collection risked privacy harm.',
@@ -587,7 +708,7 @@ export const SCHOOL_AUDIT_LEVELS = [
               drinkingWater: 4,
               accessibility: 0,
               safety: 6,
-              learningResources: 0,
+              learningResources: 0, electricalSafety: 0, fireSafety: 0,
             },
             recordedFinding: {
               standard: 'Blocked toilet drain causing path waterlogging; missing handwashing soap; 3-month register mismatch.',
@@ -623,7 +744,7 @@ export const SCHOOL_AUDIT_LEVELS = [
               drinkingWater: 0,
               accessibility: 0,
               safety: 0,
-              learningResources: 0,
+              learningResources: 0, electricalSafety: 0, fireSafety: 0,
             },
             recordedFinding: {
               standard: 'Verbal cleanup requested; drain blockage and reporting mismatch left undocumented.',
@@ -659,7 +780,7 @@ export const SCHOOL_AUDIT_LEVELS = [
               drinkingWater: 0,
               accessibility: 0,
               safety: 0,
-              learningResources: 0,
+              learningResources: 0, electricalSafety: 0, fireSafety: 0,
             },
             recordedFinding: {
               standard: 'Complaint sent without structured counts, dates, or local escalation record.',
@@ -757,7 +878,7 @@ export const SCHOOL_AUDIT_LEVELS = [
               drinkingWater: 22,
               accessibility: 0,
               safety: 6,
-              learningResources: 0,
+              learningResources: 0, electricalSafety: 0, fireSafety: 0,
             },
             recordedFinding: {
               standard: 'Drinking water failure: 2/4 taps dry, 1 turbid, overhead tank uncleaned for 11 months, no FTK log.',
@@ -793,7 +914,7 @@ export const SCHOOL_AUDIT_LEVELS = [
               drinkingWater: -6,
               accessibility: 0,
               safety: -6,
-              learningResources: 0,
+              learningResources: 0, electricalSafety: 0, fireSafety: 0,
             },
             recordedFinding: {
               standard: 'Single functioning tap recorded without turbidity or tank-hygiene warning.',
@@ -829,7 +950,7 @@ export const SCHOOL_AUDIT_LEVELS = [
               drinkingWater: 8,
               accessibility: 0,
               safety: 0,
-              learningResources: 0,
+              learningResources: 0, electricalSafety: 0, fireSafety: 0,
             },
             recordedFinding: {
               standard: 'Water tap repairs noted, but current FTK testing requirement and PHED channel omitted.',
@@ -907,7 +1028,7 @@ export const SCHOOL_AUDIT_LEVELS = [
               drinkingWater: 14,
               accessibility: 10,
               safety: 8,
-              learningResources: 0,
+              learningResources: 0, electricalSafety: 0, fireSafety: 0,
             },
             recordedFinding: {
               standard: 'Drinking tap mounted at 1.25 m (too high for primary/wheelchair access); cracked apron pooling slippery water.',
@@ -943,7 +1064,7 @@ export const SCHOOL_AUDIT_LEVELS = [
               drinkingWater: 4,
               accessibility: 0,
               safety: 2,
-              learningResources: 0,
+              learningResources: 0, electricalSafety: 0, fireSafety: 0,
             },
             recordedFinding: {
               standard: 'Wet floor near tap noted; tap height barrier and structural drain defect omitted.',
@@ -979,7 +1100,7 @@ export const SCHOOL_AUDIT_LEVELS = [
               drinkingWater: -4,
               accessibility: -8,
               safety: -6,
-              learningResources: 0,
+              learningResources: 0, electricalSafety: 0, fireSafety: 0,
             },
             recordedFinding: {
               standard: 'Tap height barrier dismissed; child-height & RPwD access gap unrecorded.',
@@ -1077,7 +1198,7 @@ export const SCHOOL_AUDIT_LEVELS = [
               drinkingWater: 0,
               accessibility: 24,
               safety: 8,
-              learningResources: 0,
+              learningResources: 0, electricalSafety: 0, fireSafety: 0,
             },
             recordedFinding: {
               standard: 'Entrance ramp non-compliant: 1:3.3 steep gradient (60 cm rise / 2.0 m), no handrails, 6 cm lip.',
@@ -1113,7 +1234,7 @@ export const SCHOOL_AUDIT_LEVELS = [
               drinkingWater: 0,
               accessibility: -8,
               safety: -6,
-              learningResources: 0,
+              learningResources: 0, electricalSafety: 0, fireSafety: 0,
             },
             recordedFinding: {
               standard: 'Ramp marked present without gradient, handrail, or landing check.',
@@ -1149,7 +1270,7 @@ export const SCHOOL_AUDIT_LEVELS = [
               drinkingWater: 0,
               accessibility: 8,
               safety: 2,
-              learningResources: 0,
+              learningResources: 0, electricalSafety: 0, fireSafety: 0,
             },
             recordedFinding: {
               standard: 'Ramp described subjectively as steep; lacks dimensions and BEO civil-grant routing.',
@@ -1227,7 +1348,7 @@ export const SCHOOL_AUDIT_LEVELS = [
               drinkingWater: 0,
               accessibility: 20,
               safety: 4,
-              learningResources: 0,
+              learningResources: 0, electricalSafety: 0, fireSafety: 0,
             },
             recordedFinding: {
               standard: 'CwSN toilet blocked as storeroom; doorway 68 cm (<90 cm RPwD norm) and grab bars absent.',
@@ -1263,7 +1384,7 @@ export const SCHOOL_AUDIT_LEVELS = [
               drinkingWater: 0,
               accessibility: 6,
               safety: 0,
-              learningResources: 0,
+              learningResources: 0, electricalSafety: 0, fireSafety: 0,
             },
             recordedFinding: {
               standard: 'Storeroom misuse noted; doorway width (68 cm) and grab-bar omission missed.',
@@ -1299,7 +1420,7 @@ export const SCHOOL_AUDIT_LEVELS = [
               drinkingWater: 0,
               accessibility: -10,
               safety: 0,
-              learningResources: 0,
+              learningResources: 0, electricalSafety: 0, fireSafety: 0,
             },
             recordedFinding: {
               standard: 'Accessible toilet inspection skipped based on current enrolment assumption.',
@@ -1397,7 +1518,7 @@ export const SCHOOL_AUDIT_LEVELS = [
               drinkingWater: 0,
               accessibility: 0,
               safety: 24,
-              learningResources: 0,
+              learningResources: 0, electricalSafety: 0, fireSafety: 0,
             },
             recordedFinding: {
               standard: 'CRITICAL: Exposed wiring in open junction box at 1.1 m near Room 2; fire extinguisher expired (2024).',
@@ -1433,7 +1554,7 @@ export const SCHOOL_AUDIT_LEVELS = [
               drinkingWater: 0,
               accessibility: 0,
               safety: 4,
-              learningResources: 0,
+              learningResources: 0, electricalSafety: 0, fireSafety: 0,
             },
             recordedFinding: {
               standard: 'Electrical issue logged as routine; child-reach height and expired fire extinguisher omitted.',
@@ -1469,7 +1590,7 @@ export const SCHOOL_AUDIT_LEVELS = [
               drinkingWater: 0,
               accessibility: 0,
               safety: -10,
-              learningResources: 0,
+              learningResources: 0, electricalSafety: 0, fireSafety: 0,
             },
             recordedFinding: {
               standard: 'Electrical and fire-safety hazards deferred without protective action.',
@@ -1547,7 +1668,7 @@ export const SCHOOL_AUDIT_LEVELS = [
               drinkingWater: 0,
               accessibility: 0,
               safety: 16,
-              learningResources: 6,
+              learningResources: 6, electricalSafety: 0, fireSafety: 0,
             },
             recordedFinding: {
               standard: '12 m roadside boundary wall collapse; Classroom 4 ceiling plaster flaking over student seating.',
@@ -1583,7 +1704,7 @@ export const SCHOOL_AUDIT_LEVELS = [
               drinkingWater: 0,
               accessibility: 0,
               safety: 5,
-              learningResources: 0,
+              learningResources: 0, electricalSafety: 0, fireSafety: 0,
             },
             recordedFinding: {
               standard: 'Boundary wall gap recorded; Classroom 4 ceiling plaster spalling dismissed.',
@@ -1619,7 +1740,7 @@ export const SCHOOL_AUDIT_LEVELS = [
               drinkingWater: 0,
               accessibility: 0,
               safety: -6,
-              learningResources: -4,
+              learningResources: -4, electricalSafety: 0, fireSafety: 0,
             },
             recordedFinding: {
               standard: 'Boundary collapse left unreported; outdoor play restricted indefinitely.',
@@ -1717,7 +1838,7 @@ export const SCHOOL_AUDIT_LEVELS = [
               drinkingWater: 0,
               accessibility: 2,
               safety: 2,
-              learningResources: 24,
+              learningResources: 24, electricalSafety: 0, fireSafety: 0,
             },
             recordedFinding: {
               standard: 'Room 3: 2 non-working fans, poor lighting, damaged mats; 140 library books locked unused for 4 months.',
@@ -1753,7 +1874,7 @@ export const SCHOOL_AUDIT_LEVELS = [
               drinkingWater: 0,
               accessibility: 0,
               safety: 0,
-              learningResources: 4,
+              learningResources: 4, electricalSafety: 0, fireSafety: 0,
             },
             recordedFinding: {
               standard: 'Library stock counted without checking student reading access or Room 3 fixtures.',
@@ -1789,7 +1910,7 @@ export const SCHOOL_AUDIT_LEVELS = [
               drinkingWater: 0,
               accessibility: 0,
               safety: 0,
-              learningResources: -6,
+              learningResources: -6, electricalSafety: 0, fireSafety: 0,
             },
             recordedFinding: {
               standard: 'Learning environment and TLM audit omitted.',
@@ -1867,7 +1988,7 @@ export const SCHOOL_AUDIT_LEVELS = [
               drinkingWater: 2,
               accessibility: 4,
               safety: 4,
-              learningResources: 12,
+              learningResources: 12, electricalSafety: 0, fireSafety: 0,
             },
             recordedFinding: {
               standard: '30-day stalled critical safety & RPwD defects escalated with full chronology to State Desk and CPGRAMS/SCPCR.',
@@ -1903,7 +2024,7 @@ export const SCHOOL_AUDIT_LEVELS = [
               drinkingWater: 0,
               accessibility: 0,
               safety: 0,
-              learningResources: 4,
+              learningResources: 4, electricalSafety: 0, fireSafety: 0,
             },
             recordedFinding: {
               standard: 'Repeated local follow-up without Tier 3/4 statutory escalation.',
@@ -1939,7 +2060,7 @@ export const SCHOOL_AUDIT_LEVELS = [
               drinkingWater: 0,
               accessibility: 0,
               safety: -8,
-              learningResources: -8,
+              learningResources: -8, electricalSafety: 0, fireSafety: 0,
             },
             recordedFinding: {
               standard: 'Escalation failed: improper sharing of sensitive personal data outside official channels.',

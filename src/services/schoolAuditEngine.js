@@ -59,6 +59,8 @@ export function resolveBaselineMetrics(pack, scenarioId) {
     accessibility: 35,
     safety: 50,
     learningResources: 52,
+    electricalSafety: 50,
+    fireSafety: 50,
   };
 }
 

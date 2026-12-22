@@ -81,9 +81,12 @@ const SearchBox = ({
         >
           <Search size={isLarge ? 24 : 20} strokeWidth={2.5} aria-hidden="true" />
         </div>
+        <label htmlFor="civic-service-search" className="sr-only">{placeholder}</label>
         <input
+          id="civic-service-search"
           type="text"
           aria-label={placeholder}
+          aria-describedby="civic-service-search-help"
           className="input-field"
           placeholder={placeholder}
           value={currentQuery}
@@ -139,6 +142,7 @@ const SearchBox = ({
         </div>
       </form>
 
+      <p id="civic-service-search-help" className="sr-only">Enter a service name, department, scheme, or a few words describing what you need.</p>
       <VoiceSearchPanel
         voice={voice}
         isOpen={voicePanelOpen}

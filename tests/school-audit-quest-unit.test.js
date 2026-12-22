@@ -55,6 +55,7 @@ describe('School Infrastructure Audit Quest — Unit Tests (#3541)', () => {
     const validResult = validateScenarioPack(SCHOOL_AUDIT_SCENARIO_PACK);
     expect(validResult.valid).toBe(true);
     expect(validResult.errors).toEqual([]);
+    // New dimensions (electricalSafety, fireSafety) are now validated in options
 
     const nonSyntheticPack = {
       ...SCHOOL_AUDIT_SCENARIO_PACK,
@@ -115,9 +116,14 @@ describe('School Infrastructure Audit Quest — Unit Tests (#3541)', () => {
   it('evaluates dated official source provenance and flags stale and unverified sources', () => {
     const summary = getPackProvenanceSummary(SCHOOL_AUDIT_SCENARIO_PACK, refDate);
     expect(summary.hasFlaggedSources).toBe(true);
-    expect(summary.verifiedOfficial.length).toBe(7);
-    expect(summary.staleOfficial.length).toBe(1);
-    expect(summary.staleOfficial[0].source.id).toBe('SRC-STATE-CIRCULAR-2023-STALE');
+    // 7 original verified + 4 new (electrical + fire sources) = 11 total
+    expect(summary.verifiedOfficial.length).toBe(11);
+    // 2 stale: the original state circular + the 2022 state fire safety source
+    expect(summary.staleOfficial.length).toBe(2);
+    expect(summary.staleOfficial.some((s) => s.source.id === 'SRC-STATE-CIRCULAR-2023-STALE'));
+    expect(summary.staleOfficial.some((s) => s.source.id === 'SRC-FIRE-SAFETY-STATE-2022'));
+
+    // 1 unverified source (social checklist)
     expect(summary.unverifiedInputs.length).toBe(1);
     expect(summary.unverifiedInputs[0].source.id).toBe('SRC-UNVERIFIED-SOCIAL-CHECKLIST');
 

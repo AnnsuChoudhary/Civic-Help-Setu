@@ -49,6 +49,7 @@ const ServiceGuide = ({ service, focusMode = false, onToggleFocusMode, onMakeChe
     <section
       className={`service-guide${focusMode ? ' service-guide--focus' : ''}`}
       aria-labelledby="service-guide-heading"
+      aria-describedby="service-guide-introduction"
     >
       <div className="service-guide__header">
         <h2 id="service-guide-heading">How to apply</h2>
