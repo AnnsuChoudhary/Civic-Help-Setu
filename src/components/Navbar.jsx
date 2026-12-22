@@ -2055,7 +2055,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: GraduationCap
               })}
 
-              {renderNavLink({ to: '/campus-harassment-reporting', label: "Student Sexual Harassment at Higher-Education Institution Reporting Guide", activeTarget: '/campus-harassment-reporting' })}
+              {renderNavLink({ to: '/disability-udid-navigator', label: "Student Disability Certificate and UDID Access Navigator", activeTarget: '/disability-udid-navigator' })}
 
               {renderNavLink({
                 to: '/international-support',
