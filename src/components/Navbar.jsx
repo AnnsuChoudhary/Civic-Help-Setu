@@ -2055,6 +2055,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: GraduationCap
               })}
 
+              {renderNavLink({ to: '/disability-udid-navigator', label: "Student Disability Certificate and UDID Access Navigator", activeTarget: '/disability-udid-navigator' })}
+
               {renderNavLink({ to: '/anti-ragging-support', label: "Student Anti-Ragging Complaint and Support Route Finder", activeTarget: '/anti-ragging-support' })}
 
               {renderNavLink({
