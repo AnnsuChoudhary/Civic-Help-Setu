@@ -15,6 +15,8 @@ export const INSPECTION_DIMENSIONS = Object.freeze([
   'accessibility',
   'safety',
   'learningResources',
+  'electricalSafety',
+  'fireSafety',
 ]);
 
 export const DIMENSION_META = Object.freeze({
@@ -46,6 +48,18 @@ export const DIMENSION_META = Object.freeze({
     id: 'learningResources',
     label: 'Learning Resources & Escalation',
     plainLabel: 'Classrooms, Books & Complaint Channels',
+    unit: 'readiness / 100',
+  },
+  electricalSafety: {
+    id: 'electricalSafety',
+    label: 'Electrical Safety',
+    plainLabel: 'Electrical Systems & Wiring',
+    unit: 'readiness / 100',
+  },
+  fireSafety: {
+    id: 'fireSafety',
+    label: 'Fire Safety',
+    plainLabel: 'Fire Exits & Equipment',
     unit: 'readiness / 100',
   },
 });
