@@ -2055,6 +2055,9 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: GraduationCap
               })}
 
+              {renderNavLink({ to: '/bus-stop-accessibility', label: "Student Bus Stop and Last-Mile Accessibility Reporting Tool", activeTarget: '/bus-stop-accessibility' })}
+              {renderNavLink({ to: '/disability-udid-navigator', label: "Student Disability Certificate and UDID Access Navigator", activeTarget: '/disability-udid-navigator' })}
+
               {renderNavLink({ to: '/internship-hours-safety', label: "Internship Work-Hours, Leave and Safety Concern Guide", activeTarget: '/internship-hours-safety' })}
 
               {renderNavLink({
