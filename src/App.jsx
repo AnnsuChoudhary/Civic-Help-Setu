@@ -48,6 +48,7 @@ const Login = lazy(() => import('./pages/Login'));
 const StudentResearchGrantGuidePage = lazy(() => import('./pages/StudentResearchGrantGuidePage'));
 const SignUpPage = lazy(() => import('./pages/SignUp'));
 const StudentSportsScholarshipGuidePage = lazy(() => import('./pages/StudentSportsScholarshipGuidePage'));
+const StudentApprenticeshipComparisonPage = lazy(() => import('./pages/StudentApprenticeshipComparisonPage'));
 const SSOCallback = lazy(() => import('./pages/SSOCallback'));
 const StudentNutritionSupportGuidePage = lazy(() => import('./pages/StudentNutritionSupportGuidePage'));
 const Assistant = lazy(() => import('./pages/Assistant'));
@@ -502,6 +503,7 @@ function AppRoot() {
                                 </ProtectedRoute>
                             } />
                             <Route path="/services/business-licence-checklist" element={<SmallBusinessLicencePage />} />
+                            <Route path="/student-support/apprenticeship-comparison" element={<StudentApprenticeshipComparisonPage />} />
                             <Route path="/business-licence-checklist" element={<SmallBusinessLicencePage />} />
                             <Route path="/services/trade-licence-noc-planner" element={<TradeLicenceNocPlannerPage />} />
                             <Route path="/trade-licence-noc-planner" element={<TradeLicenceNocPlannerPage />} />
