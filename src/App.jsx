@@ -220,6 +220,7 @@ const DraftRetentionCleanupWorkspace = lazy(() => import('./pages/DraftRetention
 const ServiceCatalogExportWorkspace = lazy(() => import('./pages/ServiceCatalogExportWorkspace'));
 const StaleDataAlertsWorkspace = lazy(() => import('./pages/StaleDataAlertsWorkspace'));
 const AdminSourceCitationCheckerWorkspace = lazy(() => import('./pages/AdminSourceCitationCheckerWorkspace'));
+const StudentHostelDepositBillingGuidePage = lazy(() => import('./pages/StudentHostelDepositBillingGuidePage'));
 const OverdueGrievanceRemindersWorkspace = lazy(() => import('./pages/OverdueGrievanceRemindersWorkspace'));
 const ResolutionFeedbackWorkspace = lazy(() => import('./pages/ResolutionFeedbackWorkspace'));
 const ServiceNextStepGuideWorkspace = lazy(() => import('./pages/ServiceNextStepGuideWorkspace'));
@@ -336,7 +337,6 @@ const BusStopAccessibilityAuditWorkspace = lazy(() => import('./pages/BusStopAcc
 const BusStopAmenityDefectWorkspace = lazy(() => import('./pages/BusStopAmenityDefectWorkspace'));
 const BusContractPerformancePortal = lazy(() => import('./pages/BusContractPerformancePortal'));
 const BuildingAccessibilityAuditWorkspace = lazy(() => import('./pages/BuildingAccessibilityAuditWorkspace'));
-const StudentHostelDepositBillingGuidePage = lazy(() => import('./pages/StudentHostelDepositBillingGuidePage'));
 const WasteCollectionReliabilityWorkspace = lazy(() => import('./pages/WasteCollectionReliabilityWorkspace'));
 const IllegalDumpingHotspotWorkspace = lazy(() => import('./pages/IllegalDumpingHotspotWorkspace'));
 const WaterMeterDisputeWorkspace = lazy(() => import('./pages/WaterMeterDisputeWorkspace'));
@@ -702,6 +702,7 @@ function AppRoot() {
                             <Route path="/order-explainer" element={<NoticeOrderExplainerWorkspace />} />
                             <Route path="/civic-language-decoder" element={<CivicLanguageDecoderPage />} />
                             <Route path="/language-decoder" element={<CivicLanguageDecoderPage />} />
+                            <Route path="/student-support/hostel-deposit-mess-billing" element={<StudentHostelDepositBillingGuidePage />} />
                             <Route path="/notice-decoder" element={<CivicLanguageDecoderPage />} />
                             <Route path="/caregiver-checklist" element={<CaregiverChecklistWorkspace />} />
                             <Route path="/caregiver-benefits" element={<CaregiverBenefitsDirectory />} />
@@ -766,7 +767,6 @@ function AppRoot() {
                             <Route path="/developer-api" element={<CivicDataApi />} />
 
                             <Route path="/synthetic-datasets" element={<SyntheticDatasetWorkspace />} />
-                            <Route path="/student-support/hostel-deposit-mess-billing" element={<StudentHostelDepositBillingGuidePage />} />
                             <Route path="/dataset-generator" element={<SyntheticDatasetWorkspace />} />
                             <Route path="/provenance" element={<LineageExplorerWorkspace />} />
                             <Route path="/provenance/:id" element={<LineageExplorerWorkspace />} />
