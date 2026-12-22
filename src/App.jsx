@@ -67,6 +67,7 @@ const DuplicateCaseDetectorWorkspace = lazy(() => import('./pages/DuplicateCaseD
 const JurisdictionSearchWorkspace = lazy(() => import('./pages/JurisdictionSearchWorkspace'));
 const ApplicationPreparationPacketWorkspace = lazy(() => import('./pages/ApplicationPreparationPacketWorkspace'));
 const FeeReceiptDirectoryWorkspace = lazy(() => import('./pages/FeeReceiptDirectoryWorkspace'));
+const StudentCareerCounsellingCentreGuidePage = lazy(() => import('./pages/StudentCareerCounsellingCentreGuidePage'));
 const DepartmentEscalationGuideWorkspace = lazy(() => import('./pages/DepartmentEscalationGuideWorkspace'));
 const ComplaintAcknowledgementSlipWorkspace = lazy(() => import('./pages/ComplaintAcknowledgementSlipWorkspace'));
 const GrievanceSlaPlannerWorkspace = lazy(() => import('./pages/GrievanceSlaPlannerWorkspace'));
@@ -488,6 +489,7 @@ function AppRoot() {
                             {/* Public service journey benchmark and open evaluation dataset */}
                             <Route path="/journey-benchmark" element={<JourneyBenchmarkPage />} />
                             <Route path="/checklist-builder" element={<GuidedChecklistBuilderPage />} />
+                            <Route path="/student-support/career-counselling-centres" element={<StudentCareerCounsellingCentreGuidePage />} />
                             <Route path="/service-feedback" element={<PrivacySafeServiceFeedbackPage />} />
                             <Route path="/services/:id/feedback" element={<PrivacySafeServiceFeedbackPage />} />
                             <Route path="/checklist-print" element={<DocumentChecklistPrintView />} />
