@@ -2022,6 +2022,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: KeyRound
               })}
 
+              {renderNavLink({ to: '/placement-cell-standards', label: "Student Placement Cell Service Standards and Complaint Route", activeTarget: '/placement-cell-standards' })}
+
               {renderNavLink({
                 to: '/international-support',
                 activeTarget: '/international-support',
