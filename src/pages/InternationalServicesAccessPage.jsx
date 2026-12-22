@@ -46,6 +46,7 @@ import { LanguageContext } from '../context/LanguageContext';
 import { useOptionalAuth } from '../context/AuthContext';
 import OfferCheck from '../components/offerCheck/OfferCheck';
 import MarriageNavigator from '../components/marriage/MarriageNavigator';
+import VisaMatrix from '../components/visaMatrix/VisaMatrix';
 import VisaRefusal from '../components/visaRefusal/VisaRefusal';
 import FeeReadiness from '../components/feeReadiness/FeeReadiness';
 import FellowshipNavigator from '../components/fellowshipNavigator/FellowshipNavigator';
@@ -705,6 +706,7 @@ export default function InternationalServicesAccessPage({
         </div>
       </section>
       <MarriageNavigator />
+      <VisaMatrix />
       <VisaRefusal />
 
       {routed.workflow.warnings.length > 0 && (
