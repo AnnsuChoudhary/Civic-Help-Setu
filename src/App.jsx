@@ -133,6 +133,7 @@ const JurisdictionRequirementComparisonPage = lazy(() => import('./pages/Jurisdi
 const ApplicationDeadlineRulesPage = lazy(() => import('./pages/ApplicationDeadlineRulesPage'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 const VerifyEmail = lazy(() => import('./pages/VerifyEmail'));
+const StudentExamFeeRefundGuidePage = lazy(() => import('./pages/StudentExamFeeRefundGuidePage'));
 const AadhaarGuidePage = lazy(() => import('./pages/AadhaarGuidePage'));
 const StudentCommunityCertificateGuide = lazy(() => import('./pages/StudentCommunityCertificateGuide'));
 const StudentDomicileResidenceGuide = lazy(() => import('./pages/StudentDomicileResidenceGuide'));
@@ -551,6 +552,7 @@ function AppRoot() {
                             <Route path="/accommodation-request" element={<AccommodationRequestGuidePage />} />
                             <Route path="/learn/*" element={<LearnRoutes />} />
                             <Route path="/application-status-guide" element={<ApplicationStatusGuidePage />} />
+                            <Route path="/student-support/exam-fee-refund" element={<StudentExamFeeRefundGuidePage />} />
                             <Route path="/relief-readiness" element={<ReliefDocumentReadinessPage />} />
                             <Route path="/eligibility" element={<Eligibility />} />
                             <Route path="/eligibility/explanation-trail" element={<EligibilityExplanationTrailPage />} />
