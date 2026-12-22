@@ -14,7 +14,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { getTranslationProposal, reviewTranslationProposal, detectStaleTranslation } from '../services/civicNoticeTranslationService.js';
 import { CIVIC_GLOSSARY } from '../data/civicGlossary.js';
 import { extractTermsFromText, checkTermConsistency } from '../services/civicNoticeTranslationService.js';
-import { useAuth } from '../context/AuthContext.js';
+import { useAuth } from '../context/AuthContext.jsx';
 
 const COMPARISON_COLUMNS = 'repeat(auto-fit, minmax(300px, 1fr))';
 const SAFE_BORDER = '1px solid var(--border-light)';
@@ -56,7 +56,7 @@ function TextDiffHighlight({ officialText, translatedText, consistencyChecks }) 
         role="tooltip"
         title={check.reviewerComment || ''}
       >
-        <span className={statusLabel} aria-hidden="true" /></span>
+        <span className="sr-only">{statusLabel}</span>
         <span style={{ whiteSpace: 'nowrap' }}>{term}</span>
       </span>
     );
@@ -118,8 +118,7 @@ function TextDiffHighlight({ officialText, translatedText, consistencyChecks }) 
           >
             <strong>Note:</strong> {consistencyChecks.filter((c) => c.consistencyStatus === 'conflicting').length} term(s) have conflicting translations. Review recommended.
           </p>
-        )
-      )}
+        )}
     </div>
   );
 }
@@ -133,7 +132,7 @@ export default function NoticeTranslationSideBySide({ noticeId, languageCode }) 
   const [translation, setTranslation] = useState(null);
   const [consistencyChecks, setConsistencyChecks] = useState([]);
   const [loading, setLoading] = useState(true);
-  [error, setError] = useState('');
+  const [error, setError] = useState('');
   const [staleDetection, setStaleDetection] = useState(null);
   const [showReviewForm, setShowReviewForm] = useState(false);
   const [reviewDecision, setReviewDecision] = useState({
