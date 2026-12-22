@@ -32,6 +32,7 @@ import WardAnalyticsDashboard from './pages/WardAnalyticsDashboard';
 
 
 const ResourceExchangePage = lazy(() => import('./components/resource-exchange/ResourceExchangePage'));
+const StudentGuide4534 = lazy(() => import('./pages/StudentGuide4534'));
 const StudentGuide4535 = lazy(() => import('./pages/StudentGuide4535'));
 const StudentSportsFacilityGuidePage = lazy(() => import('./pages/StudentSportsFacilityGuidePage'));
 const CampusHarassmentReportingGuidePage = lazy(() => import('./pages/CampusHarassmentReportingGuidePage'));
@@ -148,6 +149,7 @@ const TradeLicenceNocPlannerPage = lazy(() => import('./pages/TradeLicenceNocPla
 const FireSafetyGuidePage = lazy(() => import('./pages/FireSafetyGuidePage'));
 const ReliefDocumentReadinessPage = lazy(() => import('./pages/ReliefDocumentReadinessPage'));
 const TreePermissionGuidePage = lazy(() => import('./pages/TreePermissionGuidePage'));
+const StudentRoadSafetyHazardReportingPage = lazy(() => import('./pages/StudentRoadSafetyHazardReportingPage'));
 const DataPortabilityPage = lazy(() => import('./pages/DataPortabilityPage'));
 const TransgenderCertificateWelfarePage = lazy(() => import('./pages/TransgenderCertificateWelfarePage'));
 const CivicWorksBoard = lazy(() => import('./pages/CivicWorksBoard'));
@@ -185,7 +187,6 @@ const NiramayaHealthInsuranceGuide = lazy(() => import('./pages/NiramayaHealthIn
 const PublicHealthEntitlementGuidePage = lazy(() => import('./pages/PublicHealthEntitlementGuidePage'));
 const DisabilityTaxDeductionPage = lazy(() => import('./pages/DisabilityTaxDeductionPage'));
 const WaterTankerTracker = lazy(() => import('./pages/WaterTankerTracker'));
-const StudentRoadSafetyHazardReportingPage = lazy(() => import('./pages/StudentRoadSafetyHazardReportingPage'));
 const RoadworkNoticeboard = lazy(() => import('./pages/RoadworkNoticeboard'));
 const WaterPointLocator = lazy(() => import('./pages/WaterPointLocator'));
 const WaterStandpostRepairWorkspace = lazy(() => import('./pages/WaterStandpostRepairWorkspace'));
@@ -622,6 +623,7 @@ function AppRoot() {
 
                             {/* Counter journey simulator — public catalogue, evaluable for any citizen */}
                             <Route path="/counter-journey" element={<CounterJourney />} />
+                            <Route path="/student-support/road-safety-hazard-reporting" element={<StudentRoadSafetyHazardReportingPage />} />
 
                             {/* Focus on one service's counter journey */}
                             <Route path="/services/:serviceId/counter-journey" element={<CounterJourney />} />
@@ -657,7 +659,6 @@ function AppRoot() {
                             <Route path="/fare-revision-explainer" element={<FareRevisionExplainerPage />} />
                             <Route path="/services/fare-revision-explainer" element={<FareRevisionExplainerPage />} />
                             <Route path="/early-intervention-directory" element={<EarlyInterventionDirectoryPage />} />
-                            <Route path="/student-support/road-safety-hazard-reporting" element={<StudentRoadSafetyHazardReportingPage />} />
                             <Route path="/services/early-intervention-directory" element={<EarlyInterventionDirectoryPage />} />
                             <Route path="/product-recalls" element={<ProductRecallAggregatorPage />} />
                             <Route path="/services/product-recalls" element={<ProductRecallAggregatorPage />} />
@@ -1249,6 +1250,7 @@ function AppRoot() {
                             <Route path="/student-transport-concession-assistant" element={<StudentTransportConcessionAssistant />} />
                             <Route path="/document-courier-checklist" element={<InternationalDocumentCourierWorkspace />} />
 
+                            <Route path="/first-time-voter-guide" element={<StudentGuide4534 />} />
                             <Route path="/aadhaar-update" element={<StudentGuide4535 />} />
                             <Route path="/campus-harassment-reporting-guide" element={<CampusHarassmentReportingGuidePage />} />
                             <Route path="/coaching-edtech-complaint-guide" element={<CoachingEdtechComplaintGuidePage />} />
