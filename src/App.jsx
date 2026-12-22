@@ -56,6 +56,7 @@ const StudentResearchInternshipGuidePage = lazy(() => import('./pages/StudentRes
 const UpFloodRoutePlanner = lazy(() => import('./components/flood/UpFloodRoutePlanner'));
 const ComplaintEvidenceOrganizerPage = lazy(() => import('./pages/ComplaintEvidenceOrganizerPage'));
 const TextRouteDirectory = lazy(() => import('./components/flood/TextRouteDirectory'));
+const StudentFeeReimbursementGuidePage = lazy(() => import('./pages/StudentFeeReimbursementGuidePage'));
 const UpFloodResponseBoard = lazy(() => import('./pages/UpFloodResponseBoard'));
 const StudentTransportSafetyGuidePage = lazy(() => import('./pages/StudentTransportSafetyGuidePage'));
 const WaterBillVisualizerPage = lazy(() => import('./pages/WaterBillVisualizerPage'));
@@ -1094,6 +1095,7 @@ function AppRoot() {
                             <Route path="/memory-isolation" element={<AgentMemoryScopeWorkspace />} />
                             <Route path="/agent-approval-inbox" element={<AgentApprovalInboxWorkspace />} />
                             <Route path="/approval-inbox" element={<AgentApprovalInboxWorkspace />} />
+                            <Route path="/student-support/fee-reimbursement-readiness" element={<StudentFeeReimbursementGuidePage />} />
                             <Route path="/grievance-department-routing" element={<GrievanceDepartmentRoutingWorkspace />} />
                             <Route path="/student-support/nss-ncc-participation" element={<StudentNssNccGuidePage />} />
                             <Route path="/department-routing" element={<GrievanceDepartmentRoutingWorkspace />} />
