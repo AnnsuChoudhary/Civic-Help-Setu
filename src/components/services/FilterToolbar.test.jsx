@@ -70,7 +70,7 @@ describe('FilterToolbar grouping and header (#566)', () => {
 
     expect(html).toContain('active filters');
     expect(html).toContain('2 active');
-    expect(html).toContain('Reset all');
+    expect(html).toContain('Clear all');
   });
 
   it('renders a removable chip for every active filter and a clear-all action', () => {
