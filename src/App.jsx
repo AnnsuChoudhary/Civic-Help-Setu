@@ -192,6 +192,7 @@ const SeniorCitizenPathwayPage = lazy(() => import('./pages/SeniorCitizenPathway
 const DocumentAuthenticityPage = lazy(() => import('./pages/DocumentAuthenticityPage'));
 const WaterNoticesPage = lazy(() => import('./pages/WaterNoticesPage'));
 const ScamTriagePage = lazy(() => import('./pages/ScamTriagePage'));
+const StudentBusStopAccessibilityReportPage = lazy(() => import('./pages/StudentBusStopAccessibilityReportPage'));
 const HealthDirectoryPage = lazy(() => import('./pages/HealthDirectoryPage'));
 const WasteCollectionPage = lazy(() => import('./pages/WasteCollectionPage'));
 const BulkWastePickupPage = lazy(() => import('./pages/BulkWastePickupPage'));
@@ -296,7 +297,6 @@ const PortalChangeMonitorWorkspace = lazy(() => import('./pages/PortalChangeMoni
 const FeeEvidenceAssistant = lazy(() => import('./pages/FeeEvidenceAssistant'));
 const JurisdictionHandoffWorkspace = lazy(() => import('./pages/JurisdictionHandoffWorkspace'));
 const AgentSandboxWorkspace = lazy(() => import('./pages/AgentSandboxWorkspace'));
-const StudentBusStopAccessibilityReportPage = lazy(() => import('./pages/StudentBusStopAccessibilityReportPage'));
 const KnowledgeGraphQueryWorkspace = lazy(() => import('./pages/KnowledgeGraphQueryWorkspace'));
 const PolicySimulationWorkspace = lazy(() => import('./pages/PolicySimulationWorkspace'));
 const ChaosResilienceWorkspace = lazy(() => import('./pages/ChaosResilienceWorkspace'));
@@ -666,6 +666,7 @@ function AppRoot() {
                             <Route path="/services/unclaimed-property-guide" element={<UnclaimedPropertyGuidePage />} />
                             <Route path="/school-transfer-guide" element={<SchoolTransferEquivalenceGuide />} />
                             <Route path="/services/school-transfer-guide" element={<SchoolTransferEquivalenceGuide />} />
+                            <Route path="/student-support/bus-stop-accessibility-reporting" element={<StudentBusStopAccessibilityReportPage />} />
                             <Route path="/exam-accommodation-planner" element={<ExamAccommodationPlannerPage />} />
                             <Route path="/services/exam-accommodation-planner" element={<ExamAccommodationPlannerPage />} />
                             <Route path="/women-disability-support" element={<WomenDisabilitySupportDirectory />} />
@@ -724,7 +725,6 @@ function AppRoot() {
                             <Route path="/admin/resolution-feedback" element={<ResolutionFeedbackWorkspace initialIdentity="admin" />} />
                             <Route path="/next-step-guide" element={<ServiceNextStepGuideWorkspace />} />
                             <Route path="/service-next-steps" element={<ServiceNextStepGuideWorkspace />} />
-                            <Route path="/student-support/bus-stop-accessibility-reporting" element={<StudentBusStopAccessibilityReportPage />} />
                             <Route path="/recommendation-feedback" element={<RecommendationFeedbackLoopWorkspace />} />
                             <Route path="/feedback-loop" element={<RecommendationFeedbackLoopWorkspace />} />
                             <Route path="/search-explanations" element={<SearchResultExplanationsWorkspace />} />
