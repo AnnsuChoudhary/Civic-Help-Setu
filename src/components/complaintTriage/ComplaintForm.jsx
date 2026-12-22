@@ -118,7 +118,7 @@ export default function ComplaintForm({ config, client, language, t, onSubmitted
       </Notice>
       {config.areas.every((a) => a.synthetic) ? <p className="ct-muted">{t('syntheticAreas')}</p> : null}
 
-      <ErrorSummary title={t('form.errorSummary')} errors={errors} labels={labels} idPrefix={ID} />
+      <div id={`${ID}-error-summary`} tabIndex={-1} aria-live="assertive" aria-atomic="true">\n        <ErrorSummary title={t('form.errorSummary')} errors={errors} labels={labels} idPrefix={ID} />\n      </div>
 
       <form onSubmit={submit} noValidate className="ct-form">
         <div className="ct-grid-2">
@@ -223,7 +223,7 @@ export default function ComplaintForm({ config, client, language, t, onSubmitted
             aria-describedby={describedBy(`${ID}-description-help`, `${ID}-description-count`, errors.description && `${ID}-description-error`)}
             {...invalid('description')}
           />
-          <p id={`${ID}-description-count`} className="ct-help">{t('form.counter', { n: form.description.length, max: descriptionMax })}</p>
+          <p id={`${ID}-description-count`} className="ct-help" role="status" aria-live="polite" aria-atomic="true">{t('form.counter', { n: form.description.length, max: descriptionMax })}</p>\n          {form.description.length >= descriptionMax ? <p className="ct-help" role="status">{t('field.too_long')}</p> : null}
           <FieldMessage id={`${ID}-description-error`} message={errors.description} />
         </div>
 

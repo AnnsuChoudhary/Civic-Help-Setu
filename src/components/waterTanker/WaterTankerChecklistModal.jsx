@@ -5,9 +5,14 @@ import {
   Square,
   Trash2,
   Plus,
+  Download,
+  Copy,
 } from 'lucide-react';
 import { createChecklistSession } from '../../services/checklistStorage';
-import { buildWaterTankerChecklistItems } from '../../services/waterTankerService';
+import {
+  buildWaterTankerChecklistItems,
+  buildChecklistExportText,
+} from '../../services/waterTankerService';
 import { useToast } from '../../context/ToastContext';
 
 export default function WaterTankerChecklistModal({
@@ -17,6 +22,7 @@ export default function WaterTankerChecklistModal({
 }) {
   const { toast } = useToast();
   const [customInput, setCustomInput] = useState('');
+  const [copyStatus, setCopyStatus] = useState('');
 
   const checklistId = authority ? `water_tanker_checklist_${authority.id}` : null;
   const initialItems = useMemo(() => buildWaterTankerChecklistItems(authority), [authority]);
@@ -51,6 +57,40 @@ export default function WaterTankerChecklistModal({
     toast?.success?.('Task added to your local checklist.');
   };
 
+  const handleExportDownload = () => {
+    const content = buildChecklistExportText({
+      authority,
+      items,
+      checked: checked || [],
+    });
+    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `water-tanker-checklist-${authority.id}.txt`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    toast?.success?.('Checklist exported with source references.');
+  };
+
+  const handleCopyChecklist = async () => {
+    const content = buildChecklistExportText({
+      authority,
+      items,
+      checked: checked || [],
+    });
+    try {
+      await navigator.clipboard.writeText(content);
+      setCopyStatus('Checklist copied with official source context.');
+      toast?.success?.('Checklist copied to clipboard.');
+    } catch {
+      setCopyStatus('Copy failed — use Download instead.');
+      toast?.error?.('Could not copy to clipboard.');
+    }
+  };
+
   const handleDeleteAll = () => {
     if (window.confirm('Are you sure you want to permanently delete and wipe your saved checklist data for this authority?')) {
       session.deleteChecklistData();
@@ -66,22 +106,29 @@ export default function WaterTankerChecklistModal({
       isOpen={isOpen}
       onClose={onClose}
       title="Delivery Readiness Checklist"
-      subtitle={`${authority.name} • Sump & Access Readiness`}
-      maxWidth="620px"
+      subtitle={`${authority.name} • Saved locally without an account`}
+      maxWidth="640px"
       ariaLabel="Water tanker delivery readiness checklist modal"
     >
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
         {/* Progress Bar */}
         <div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem', fontSize: '0.85rem' }}>
             <span style={{ fontWeight: 600, color: 'var(--text, #0f172a)' }}>
               Readiness Progress ({completedCount} of {items.length} completed)
             </span>
-            <span style={{ fontWeight: 700, color: 'var(--primary, #2563eb)' }}>
+            <span style={{ fontWeight: 700, color: 'var(--primary, #1d4ed8)' }}>
               {progressPercent}%
             </span>
           </div>
-          <div style={{ height: '8px', borderRadius: '999px', backgroundColor: 'var(--surface-raised, #e2e8f0)', overflow: 'hidden' }}>
+          <div
+            role="progressbar"
+            aria-valuenow={progressPercent}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label="Delivery readiness checklist progress"
+            style={{ height: '8px', borderRadius: '999px', backgroundColor: 'var(--surface-raised, #e2e8f0)', overflow: 'hidden' }}
+          >
             <div
               style={{
                 width: `${progressPercent}%`,
@@ -93,9 +140,14 @@ export default function WaterTankerChecklistModal({
           </div>
         </div>
 
+        {/* Source context notice */}
+        <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-secondary, #475569)' }}>
+          Exported checklists preserve the source title, issuing authority, URL, publication date, and last-verified date. No account is required to save or export.
+        </p>
+
         {/* Tab Sync / Conflict Notice */}
         {status === 'conflict' && (
-          <div style={{ padding: '0.75rem', borderRadius: '0.5rem', backgroundColor: 'rgba(239, 68, 68, 0.1)', border: '1px solid var(--danger, #ef4444)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.85rem' }}>
+          <div style={{ padding: '0.75rem', borderRadius: '0.5rem', backgroundColor: 'rgba(239, 68, 68, 0.1)', border: '1px solid var(--danger, #ef4444)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.85rem', flexWrap: 'wrap', gap: '0.5rem' }}>
             <span>Another tab saved checklist changes. Choose an action:</span>
             <div style={{ display: 'flex', gap: '0.5rem' }}>
               <button type="button" onClick={() => session.reloadLatest()} className="btn btn-secondary" style={{ padding: '0.25rem 0.5rem', fontSize: '0.75rem' }}>Reload Latest</button>
@@ -105,34 +157,35 @@ export default function WaterTankerChecklistModal({
         )}
 
         {/* Checklist items list */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', maxHeight: '320px', overflowY: 'auto' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', maxHeight: '300px', overflowY: 'auto' }}>
           {items.map((item, idx) => {
             const isChecked = checked?.includes(item);
             return (
               <button
                 key={idx}
                 type="button"
+                aria-pressed={isChecked}
                 onClick={() => handleToggle(item)}
                 style={{
                   textAlign: 'left',
                   display: 'flex',
                   alignItems: 'flex-start',
                   gap: '0.75rem',
-                  padding: '0.75rem 1rem',
+                  padding: '0.7rem 0.9rem',
                   borderRadius: '0.5rem',
-                  border: `1px solid ${isChecked ? 'rgba(22, 163, 74, 0.3)' : 'var(--border-color, #e2e8f0)'}`,
-                  backgroundColor: isChecked ? 'rgba(22, 163, 74, 0.05)' : 'var(--surface, #ffffff)',
+                  border: `1px solid ${isChecked ? 'rgba(22, 163, 74, 0.35)' : 'var(--border-color, #e2e8f0)'}`,
+                  backgroundColor: isChecked ? 'rgba(22, 163, 74, 0.06)' : 'var(--surface, #ffffff)',
                   cursor: 'pointer',
                   transition: 'background-color 0.15s ease',
                 }}
               >
-                <div style={{ marginTop: '0.15rem', color: isChecked ? 'var(--success, #16a34a)' : 'var(--text-tertiary, #94a3b8)' }}>
+                <div style={{ marginTop: '0.15rem', color: isChecked ? '#15803d' : 'var(--text-tertiary, #64748b)' }}>
                   {isChecked ? <CheckSquare size={18} aria-hidden="true" /> : <Square size={18} aria-hidden="true" />}
                 </div>
                 <span
                   style={{
-                    fontSize: '0.875rem',
-                    color: isChecked ? 'var(--text-secondary, #64748b)' : 'var(--text, #0f172a)',
+                    fontSize: '0.86rem',
+                    color: isChecked ? 'var(--text-secondary, #475569)' : 'var(--text, #0f172a)',
                     textDecoration: isChecked ? 'line-through' : 'none',
                     lineHeight: 1.4,
                   }}
@@ -145,14 +198,18 @@ export default function WaterTankerChecklistModal({
         </div>
 
         {/* Add custom item form */}
-        <form onSubmit={handleAddCustom} style={{ display: 'flex', gap: '0.5rem' }}>
+        <form onSubmit={handleAddCustom} style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+          <label htmlFor="tanker-custom-checklist-item" className="sr-only">
+            Add custom checklist task
+          </label>
           <input
+            id="tanker-custom-checklist-item"
             type="text"
             value={customInput}
             onChange={(e) => setCustomInput(e.target.value)}
             placeholder="Add custom task (e.g. Call society guard for tanker gate entry)..."
             style={{
-              flex: 1,
+              flex: '1 1 220px',
               padding: '0.5rem 0.75rem',
               borderRadius: '0.375rem',
               border: '1px solid var(--border-color, #cbd5e1)',
@@ -170,8 +227,35 @@ export default function WaterTankerChecklistModal({
           </button>
         </form>
 
+        {/* Export actions */}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
+          <button
+            type="button"
+            onClick={handleExportDownload}
+            className="btn btn-secondary"
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.45rem 0.85rem', borderRadius: '0.375rem', fontSize: '0.82rem' }}
+          >
+            <Download size={15} aria-hidden="true" />
+            <span>Download Checklist (.txt)</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleCopyChecklist}
+            className="btn btn-secondary"
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.45rem 0.85rem', borderRadius: '0.375rem', fontSize: '0.82rem' }}
+          >
+            <Copy size={15} aria-hidden="true" />
+            <span>Copy with Source Context</span>
+          </button>
+          {copyStatus && (
+            <span role="status" aria-live="polite" style={{ fontSize: '0.78rem', color: 'var(--text-secondary, #475569)' }}>
+              {copyStatus}
+            </span>
+          )}
+        </div>
+
         {/* Footer info & wipe data button */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '0.5rem', borderTop: '1px solid var(--border-color, #e2e8f0)' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', paddingTop: '0.5rem', borderTop: '1px solid var(--border-color, #e2e8f0)' }}>
           <button
             type="button"
             onClick={handleDeleteAll}

@@ -1,14 +1,46 @@
 import { describe, it, expect } from 'vitest';
 import {
+  WATER_TANKER_SCHEMA_VERSION,
   validateWaterTankerAuthorityRecord,
   validateWaterTankerDirectory,
+  detectWaterTankerConflicts,
   FORBIDDEN_TANKER_FIELDS,
 } from './waterTankerContract';
 import { VERIFIED_WATER_TANKER_AUTHORITIES } from './waterTankerAuthorities';
+import {
+  V1_LEGACY_AUTHORITY_FIXTURE,
+  MISSING_FIELDS_FIXTURE,
+  CONFLICTING_RECORDS_FIXTURE,
+  STALE_SOURCE_FIXTURE,
+  INVALID_DATES_FIXTURE,
+  UNAVAILABLE_AUTHORITY_FIXTURE,
+} from './waterTankerFixtures';
 
-describe('waterTankerContract validation', () => {
+describe('waterTankerContract validation (#724, #4311)', () => {
+  const FIXED_NOW = new Date('2026-06-01T00:00:00.000Z');
   const validAuthority = {
+    schemaVersion: WATER_TANKER_SCHEMA_VERSION,
     id: 'delhi-djb-central',
+    authorityLevel: 'municipal',
+    categories: ['schedule', 'tariff', 'grievance'],
+    dataStatus: 'supported',
+    reviewStatus: 'approved',
+    freshnessIntervalDays: 90,
+    publishedSchedule: {
+      status: 'unverified',
+      summary: 'Dynamic schedule issued by depot.',
+      lastPublished: null,
+      sourceUrl: 'https://delhijalboard.delhi.gov.in/water-tanker-booking',
+    },
+    maintainerNotes: 'Manual verification note.',
+    changelog: [
+      {
+        timestamp: '2026-03-01T00:00:00.000Z',
+        action: 'approved',
+        reason: 'Checked against citizen charter.',
+        reviewer: 'audit-desk',
+      },
+    ],
     name: 'Delhi Jal Board (DJB) - Central Division',
     shortCode: 'DJB',
     managingAuthority: 'Delhi Jal Board, Govt. of NCT of Delhi',
@@ -58,22 +90,36 @@ describe('waterTankerContract validation', () => {
       },
     ],
     auditMetadata: {
+      sourceTitle: 'DJB Water Supply Citizen Charter',
+      issuingAuthority: 'Delhi Jal Board, Govt. of NCT of Delhi',
       sourceUrl: 'https://delhijalboard.delhi.gov.in/water-supply-citizen-charter',
+      publicationDate: '2025-01-01',
       effectiveDate: '2025-01-01',
       lastVerified: '2026-03-01',
       verifiedBy: 'Civic Help Setu Municipal Water Audit Desk',
+      volatility: 'tariff',
     },
   };
 
-  it('passes on a valid water authority record', () => {
-    const errors = validateWaterTankerAuthorityRecord(validAuthority);
+  it('passes on a valid v2 water authority record', () => {
+    const errors = validateWaterTankerAuthorityRecord(validAuthority, { now: FIXED_NOW });
     expect(errors).toEqual([]);
   });
 
-  it('rejects forbidden personal fields (address & PII privacy)', () => {
+  it('remains backward-compatible with legacy v1 records', () => {
+    const errors = validateWaterTankerAuthorityRecord(V1_LEGACY_AUTHORITY_FIXTURE, { now: FIXED_NOW });
+    expect(errors).toEqual([]);
+  });
+
+  it('rejects unsupported schema versions', () => {
+    const errors = validateWaterTankerAuthorityRecord({ ...validAuthority, schemaVersion: 99 }, { now: FIXED_NOW });
+    expect(errors.some((e) => e.field === 'schemaVersion')).toBe(true);
+  });
+
+  it('rejects forbidden personal fields (address, credentials & PII privacy)', () => {
     FORBIDDEN_TANKER_FIELDS.forEach((forbiddenKey) => {
       const contaminated = { ...validAuthority, [forbiddenKey]: 'secret_data' };
-      const errors = validateWaterTankerAuthorityRecord(contaminated);
+      const errors = validateWaterTankerAuthorityRecord(contaminated, { now: FIXED_NOW });
       expect(errors.some((e) => e.field.includes(forbiddenKey))).toBe(true);
     });
   });
@@ -84,25 +130,31 @@ describe('waterTankerContract validation', () => {
       liveTankerLocation: { lat: 28.65, lng: 77.22 },
       currentQueueWaitMinutes: 45,
     };
-    const errors = validateWaterTankerAuthorityRecord(liveGPS);
+    const errors = validateWaterTankerAuthorityRecord(liveGPS, { now: FIXED_NOW });
     expect(errors.length).toBeGreaterThanOrEqual(2);
     expect(errors.some((e) => e.field.includes('liveTankerLocation'))).toBe(true);
     expect(errors.some((e) => e.field.includes('currentQueueWaitMinutes'))).toBe(true);
   });
 
-  it('validates required fields: id, name, shortCode, managingAuthority, auditMetadata', () => {
-    const incomplete = { ...validAuthority };
-    delete incomplete.name;
-    delete incomplete.shortCode;
-    delete incomplete.managingAuthority;
-    delete incomplete.auditMetadata;
-
-    const errors = validateWaterTankerAuthorityRecord(incomplete);
+  it('validates missing-fields fixture cleanly', () => {
+    const errors = validateWaterTankerAuthorityRecord(MISSING_FIELDS_FIXTURE, { now: FIXED_NOW });
     const fields = errors.map((e) => e.field);
-    expect(fields).toContain('name');
     expect(fields).toContain('shortCode');
     expect(fields).toContain('managingAuthority');
     expect(fields).toContain('auditMetadata');
+    expect(fields).toContain('jurisdiction');
+  });
+
+  it('rejects invalid, impossible, and future dates via fixture', () => {
+    const errors = validateWaterTankerAuthorityRecord(INVALID_DATES_FIXTURE, { now: FIXED_NOW });
+    expect(errors.some((e) => e.field === 'auditMetadata.publicationDate')).toBe(true);
+    expect(errors.some((e) => e.field === 'auditMetadata.effectiveDate')).toBe(true);
+    expect(errors.some((e) => e.field === 'auditMetadata.lastVerified')).toBe(true);
+  });
+
+  it('allows explicit unavailable authority and stale fixtures when structurally valid', () => {
+    expect(validateWaterTankerAuthorityRecord(UNAVAILABLE_AUTHORITY_FIXTURE, { now: FIXED_NOW })).toEqual([]);
+    expect(validateWaterTankerAuthorityRecord(STALE_SOURCE_FIXTURE, { now: FIXED_NOW })).toEqual([]);
   });
 
   it('enforces dated official https source URL in auditMetadata', () => {
@@ -113,21 +165,47 @@ describe('waterTankerContract validation', () => {
         sourceUrl: 'http://unsecured-link.com',
       },
     };
-    const errors = validateWaterTankerAuthorityRecord(invalidUrl);
+    const errors = validateWaterTankerAuthorityRecord(invalidUrl, { now: FIXED_NOW });
     expect(errors.some((e) => e.field === 'auditMetadata.sourceUrl')).toBe(true);
   });
 
+  it('requires sourceTitle, issuingAuthority, and publicationDate for v2 records', () => {
+    const missingV2 = {
+      ...validAuthority,
+      auditMetadata: {
+        sourceUrl: 'https://delhijalboard.delhi.gov.in/water-supply-citizen-charter',
+        effectiveDate: '2025-01-01',
+        lastVerified: '2026-03-01',
+        verifiedBy: 'Audit Desk',
+      },
+    };
+    const errors = validateWaterTankerAuthorityRecord(missingV2, { now: FIXED_NOW });
+    const fields = errors.map((e) => e.field);
+    expect(fields).toContain('auditMetadata.sourceTitle');
+    expect(fields).toContain('auditMetadata.issuingAuthority');
+    expect(fields).toContain('auditMetadata.publicationDate');
+  });
+
+  it('detects conflicting duplicate records via fixture', () => {
+    const conflicts = detectWaterTankerConflicts(CONFLICTING_RECORDS_FIXTURE);
+    expect(conflicts.length).toBe(1);
+    expect(conflicts[0].type).toBe('conflicting_duplicate');
+    expect(conflicts[0].differingFields).toContain('pricingStructure.standardRateInr');
+  });
+
   it('validates entire directory envelope and catches duplicates', () => {
-    const result = validateWaterTankerDirectory([validAuthority, validAuthority]);
+    const result = validateWaterTankerDirectory([validAuthority, validAuthority], { now: FIXED_NOW });
     expect(result.valid).toBe(false);
     expect(result.errors['delhi-djb-central']).toBeDefined();
     expect(result.errors['delhi-djb-central'].some((m) => m.includes('Duplicate authority id'))).toBe(true);
+    expect(result.conflicts.length).toBe(1);
   });
 
   it('validates every seed authority in VERIFIED_WATER_TANKER_AUTHORITIES', () => {
     expect(VERIFIED_WATER_TANKER_AUTHORITIES.length).toBeGreaterThanOrEqual(5);
-    const result = validateWaterTankerDirectory(VERIFIED_WATER_TANKER_AUTHORITIES);
+    const result = validateWaterTankerDirectory(VERIFIED_WATER_TANKER_AUTHORITIES, { now: FIXED_NOW });
     expect(result.errors).toEqual({});
+    expect(result.conflicts).toEqual([]);
     expect(result.valid).toBe(true);
   });
 });

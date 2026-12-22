@@ -7,6 +7,7 @@ import ServiceOverview from './services/ServiceOverview';
 import ServiceSearchMatchExplanation from './services/ServiceSearchMatchExplanation';
 import './services/ServiceSearchMatchExplanation.css';
 import './ServiceCardResponsive.css';
+import { SERVICE_ACTION_LABELS } from '../utils/serviceActionLabels';
 
 const getDifficultyBadge = (diff = '') => {
   const d = diff.toLowerCase();
@@ -43,6 +44,7 @@ const ServiceCard = ({
     : {
         to: `/services/${service.id}`,
         className: 'card service-card service-card-responsive',
+        'aria-label': `View service guide: ${service.name || 'service details'}`,
       };
 
   const card = (
@@ -52,6 +54,8 @@ const ServiceCard = ({
         display: 'flex',
         flexDirection: 'column',
         height: '100%',
+        minWidth: 0,
+        maxWidth: '100%',
         textDecoration: 'none',
         position: 'relative',
         transition: 'all 0.3s ease',
@@ -220,7 +224,7 @@ const ServiceCard = ({
           }}
         >
           <BookOpen size={16} aria-hidden="true" />
-          <span>View Guide</span>
+          <span>{SERVICE_ACTION_LABELS.openGuide}</span>
           <ArrowRight size={14} aria-hidden="true" />
         </div>
       </div>

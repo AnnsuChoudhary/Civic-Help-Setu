@@ -9,6 +9,7 @@ import ApplicantProfileSwitcher from '../components/eligibility/ApplicantProfile
 import WelfareEligibilityMatrixTable from '../components/eligibility/WelfareEligibilityMatrixTable';
 import EligibilitySimulationWorkspace from '../components/eligibility/EligibilitySimulationWorkspace';
 import { getActiveApplicantProfile } from '../services/applicantProfileService';
+import { SERVICE_ACTION_LABELS } from '../utils/serviceActionLabels';
 import EligibilityFirstUseHint from '../components/eligibility/EligibilityFirstUseHint';
 
 const Eligibility = () => {
@@ -111,7 +112,7 @@ const Eligibility = () => {
               transition: 'all 0.2s',
             }}
           >
-            Run Eligibility Wizard
+            {SERVICE_ACTION_LABELS.checkEligibility}
           </button>
           <button
             type="button"
