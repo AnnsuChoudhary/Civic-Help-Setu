@@ -84,6 +84,7 @@ const StudentInternshipLearningRecordPage = lazy(() => import('./pages/StudentIn
 const AppointmentPrepChecklistPage = lazy(() => import('./pages/AppointmentPrepChecklistPage'));
 const StudentInternshipAccommodationGuidePage = lazy(() => import('./pages/StudentInternshipAccommodationGuidePage'));
 const Track = lazy(() => import('./pages/Track'));
+const StudentOverseasAttestationGuidePage = lazy(() => import('./pages/StudentOverseasAttestationGuidePage'));
 const StudentInternshipAccidentGuidePage = lazy(() => import('./pages/StudentInternshipAccidentGuidePage'));
 const DuplicateCaseDetectorWorkspace = lazy(() => import('./pages/DuplicateCaseDetectorWorkspace'));
 const StudentDuplicateAcademicRecordGuidePage = lazy(() => import('./pages/StudentDuplicateAcademicRecordGuidePage'));
@@ -549,6 +550,7 @@ function AppRoot() {
                             <Route path="/student-support/career-counselling-centres" element={<StudentCareerCounsellingCentreGuidePage />} />
                             <Route path="/service-feedback" element={<PrivacySafeServiceFeedbackPage />} />
                             <Route path="/services/:id/feedback" element={<PrivacySafeServiceFeedbackPage />} />
+                            <Route path="/student-support/overseas-document-attestation" element={<StudentOverseasAttestationGuidePage />} />
                             <Route path="/checklist-print" element={<DocumentChecklistPrintView />} />
                             <Route path="/services/:id/checklist-print" element={<DocumentChecklistPrintView />} />
                             <Route path="/benchmark" element={<JourneyBenchmarkPage />} />
