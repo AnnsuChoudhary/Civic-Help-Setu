@@ -2022,6 +2022,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: KeyRound
               })}
 
+              {renderNavLink({ to: '/internship-offer-verification', label: "Student Internship Offer Verification and Recruitment Scam Checklist", activeTarget: '/internship-offer-verification' })}
+
               {renderNavLink({
                 to: '/international-support',
                 activeTarget: '/international-support',
