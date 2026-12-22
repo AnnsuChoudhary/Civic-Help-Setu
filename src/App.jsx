@@ -150,6 +150,7 @@ const TradeLicenceNocPlannerPage = lazy(() => import('./pages/TradeLicenceNocPla
 const FireSafetyGuidePage = lazy(() => import('./pages/FireSafetyGuidePage'));
 const ReliefDocumentReadinessPage = lazy(() => import('./pages/ReliefDocumentReadinessPage'));
 const TreePermissionGuidePage = lazy(() => import('./pages/TreePermissionGuidePage'));
+const StudentRoadSafetyHazardReportingPage = lazy(() => import('./pages/StudentRoadSafetyHazardReportingPage'));
 const DataPortabilityPage = lazy(() => import('./pages/DataPortabilityPage'));
 const TransgenderCertificateWelfarePage = lazy(() => import('./pages/TransgenderCertificateWelfarePage'));
 const CivicWorksBoard = lazy(() => import('./pages/CivicWorksBoard'));
@@ -629,6 +630,7 @@ function AppRoot() {
 
                             {/* Counter journey simulator — public catalogue, evaluable for any citizen */}
                             <Route path="/counter-journey" element={<CounterJourney />} />
+                            <Route path="/student-support/road-safety-hazard-reporting" element={<StudentRoadSafetyHazardReportingPage />} />
 
                             {/* Focus on one service's counter journey */}
                             <Route path="/services/:serviceId/counter-journey" element={<CounterJourney />} />
