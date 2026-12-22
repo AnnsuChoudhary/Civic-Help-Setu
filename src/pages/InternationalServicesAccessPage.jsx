@@ -2,6 +2,7 @@ import PropertyPlanner from '../components/propertyPlanner/PropertyPlanner';
 import ApostillePlanner from '../components/apostille/ApostillePlanner';
 import OciNavigator from '../components/ociNavigator/OciNavigator';
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
+import Seafarer from '../components/seafarer/Seafarer';
 import VisitComparator from '../components/visitComparator/VisitComparator';
 import {
   ALLOWED_RETENTION_DAYS,
@@ -959,6 +960,7 @@ export default function InternationalServicesAccessPage({
           </div>
         </section>
       )}
+      <Seafarer />
       <VisitComparator />
 
       {activeTab === 'glossary' && (
