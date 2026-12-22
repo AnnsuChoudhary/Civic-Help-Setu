@@ -19,7 +19,7 @@ describe('StudentCareerCounsellingCentreGuidePage', () => {
   it('exposes accessible search or input controls', () => {
     const html = renderPage();
     expect(html).toContain('aria-labelledby=');
-    expect(html).toContain('role="status"');
+    expect(html).toContain('aria-live="polite"');
     expect(html).toContain('label');
   });
 
