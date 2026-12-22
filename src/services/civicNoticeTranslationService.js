@@ -369,7 +369,7 @@ function updateGlossaryConsistencyForProposal(proposal, storage) {
 
     if (entry && entry.length > 0) {
       // Check if the translation uses the approved glossary term
-      const consistencyCheck = checkTermConsistency(term, entry, proposal.languageCode);
+      const consistencyCheck = checkTermConsistency(term, entry[0], proposal.languageCode, proposal.translatedText);
       consistencyResults.push(consistencyCheck);
 
       // Save the consistency check result
@@ -406,7 +406,7 @@ function updateGlossaryConsistencyForProposal(proposal, storage) {
  * @param {string} text
  * @returns {Array} term strings
  */
-function extractTermsFromText(text) {
+export function extractTermsFromText(text) {
   if (!text || typeof text !== 'string') return [];
 
   const lower = text.toLowerCase();
@@ -457,42 +457,45 @@ function extractTermsFromText(text) {
  * @param {string} targetLanguage - target language code
  * @returns {Object} consistency check result
  */
-function checkTermConsistency(term, glossaryEntry, targetLanguage) {
-  // Get the multilingual term from the glossary entry
-  const multilingualTerms = {
-    hiTerm: glossaryEntry.hiTerm || '',
-    bnTerm: glossaryEntry.bnTerm || '',
-    taTerm: glossaryEntry.taTerm || '',
-  };
+export function checkTermConsistency(term, glossaryEntry, targetLanguage, translatedText = '') {
+  const entry = Array.isArray(glossaryEntry) ? glossaryEntry[0] : glossaryEntry;
+  if (!entry || typeof entry !== 'object') {
+    return {
+      termId: '',
+      originalTerm: term,
+      approvedTranslation: '',
+      consistencyStatus: 'unverified',
+      needsReVerification: true,
+      reviewerComment: 'No matching civic glossary entry was found.',
+      lastCheckedAt: new Date().toISOString(),
+      source: 'civic_glossary_v1',
+    };
+  }
 
-  const approvedTranslation = multilingualTerms[`${targetLanguage}Term`] || multilingualTerms.term || '';
-
-  // Simple heuristic: check if the translated text contains the approved translation
-  const textLower = proposal.translatedText.toLowerCase();
+  const languageField = { hi: 'hiTerm', bn: 'bnTerm', ta: 'taTerm' }[targetLanguage];
+  const approvedTranslation = languageField ? String(entry[languageField] || '') : '';
+  const textLower = typeof translatedText === 'string' ? translatedText.toLowerCase() : '';
   const approvedLower = approvedTranslation.toLowerCase();
-  const containsApproved = approvedLower && textLower.includes(approvedLower);
+  const containsApproved = Boolean(approvedLower && textLower.includes(approvedLower));
 
   let consistencyStatus = 'unverified';
-  let needsReVerification = false;
-  let reviewerComment = '';
+  let needsReVerification = true;
+  let reviewerComment = 'Insufficient glossary coverage for this term in the target language.';
 
   if (containsApproved) {
     consistencyStatus = 'consistent';
-  } else if (approvedTranslation && !textLower.includes(approvedLower)) {
-    // The translation doesn't use the approved form - flag for review
+    needsReVerification = false;
+    reviewerComment = '';
+  } else if (approvedTranslation && textLower) {
     consistencyStatus = 'conflicting';
-    needsReVerification = true;
     reviewerComment = `Translation does not use the approved glossary term: "${approvedTranslation}". Please verify or update the translation to match the approved civic terminology.`;
-  } else {
-    consistencyStatus = 'unverified';
-    needsReVerification = true;
-    reviewerComment = 'Insufficient glossary coverage for this term in the target language.';
   }
 
   return {
-    termId: glossaryEntry.id,
+    termId: entry.id || '',
     originalTerm: term,
     approvedTranslation,
+    languageCode: targetLanguage,
     consistencyStatus,
     needsReVerification,
     reviewerComment,

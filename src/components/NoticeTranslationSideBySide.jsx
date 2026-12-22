@@ -197,7 +197,7 @@ export default function NoticeTranslationSideBySide({ noticeId, languageCode }) 
       for (const term of terms) {
         const entry = searchGlossary(term, CIVIC_GLOSSARY);
         if (entry && entry.length > 0) {
-          const check = checkTermConsistency(term, entry[0], languageCode);
+          const check = checkTermConsistency(term, entry[0], languageCode, translation.translatedText || '');
           checks.push(check);
         }
       }
