@@ -316,6 +316,7 @@ const Services = lazy(() => import('./pages/Services'));
 const ApplicationStatusGuidePage = lazy(() => import('./pages/ApplicationStatusGuidePage'));
 const SearchQueryRecoveryWorkspace = lazy(() => import('./pages/SearchQueryRecoveryWorkspace'));
 const ExplainableServiceRankerWorkspace = lazy(() => import('./pages/ExplainableServiceRankerWorkspace'));
+const StudentCampusWaterSanitationGuidePage = lazy(() => import('./pages/StudentCampusWaterSanitationGuidePage'));
 const AbuseDashboardPage = lazy(() => import('./components/abuse-control-plane/AbuseDashboard'));
 const CostCarbonGovernorWorkspacePage = lazy(() => import('./pages/CostCarbonGovernorWorkspace'));
 const TrafficChallanWorkspace = lazy(() => import('./pages/TrafficChallanWorkspace'));
@@ -743,6 +744,7 @@ function AppRoot() {
                             <Route path="/mgnrega-evidence" element={<MgnregaEvidenceWorkspace />} />
                             <Route path="/wage-delay-evidence" element={<MgnregaEvidenceWorkspace />} />
                             <Route path="/pm-kisan-guide" element={<PmKisanExceptionGuideWorkspace />} />
+                            <Route path="/student-support/campus-water-sanitation-complaints" element={<StudentCampusWaterSanitationGuidePage />} />
                             <Route path="/pm-kisan-exceptions" element={<PmKisanExceptionGuideWorkspace />} />
                             <Route path="/scheme-renewal-calendar" element={<SchemeRenewalCalendarWorkspace />} />
                             <Route path="/renewal-calendar" element={<SchemeRenewalCalendarWorkspace />} />
