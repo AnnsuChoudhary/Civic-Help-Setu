@@ -2022,6 +2022,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: KeyRound
               })}
 
+              {renderNavLink({ to: '/student-community-certificate-guide', label: 'Student Community Certificate Guide', icon: GraduationCap })}
               {renderNavLink({
                 to: '/international-support',
                 activeTarget: '/international-support',
