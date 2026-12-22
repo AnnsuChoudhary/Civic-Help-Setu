@@ -103,6 +103,7 @@ const ElectricalHazardReportingGuide = lazy(() => import('./pages/ElectricalHaza
 const StructuredFeedbackWorkspace = lazy(() => import('./pages/StructuredFeedbackWorkspace'));
 const GrievancePreparationWorksheet = lazy(() => import('./pages/GrievancePreparationWorksheet'));
 const TranslationWorkspace = lazy(() => import('./pages/TranslationWorkspace'));
+const NoticeTranslationReviewPage = lazy(() => import('./pages/NoticeTranslationReviewPage'));
 const OfflineDirectoryCacheWorkspace = lazy(() => import('./pages/OfflineDirectoryCacheWorkspace'));
 const SubmissionReceiptsWorkspace = lazy(() => import('./pages/SubmissionReceiptsWorkspace'));
 const InternationalDocumentCourierWorkspace = lazy(() => import('./pages/InternationalDocumentCourierWorkspace'));
@@ -121,6 +122,7 @@ const Saved = lazy(() => import('./pages/Saved'));
 const Vault = lazy(() => import('./pages/Vault'));
 const Profile = lazy(() => import('./pages/Profile'));
 const OpenSource = lazy(() => import('./pages/OpenSource'));
+const StudentPoliceCharacterCertificateGuidePage = lazy(() => import('./pages/StudentPoliceCharacterCertificateGuidePage'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Admin = lazy(() => import('./pages/Admin'));
 const CatalogBulkEditPage = lazy(() => import('./pages/CatalogBulkEditPage'));
@@ -196,7 +198,6 @@ const WasteCollectionPage = lazy(() => import('./pages/WasteCollectionPage'));
 const BulkWastePickupPage = lazy(() => import('./pages/BulkWastePickupPage'));
 const EwasteCollectionGuidePage = lazy(() => import('./pages/EwasteCollectionGuidePage'));
 const ConstructionDebrisFinderPage = lazy(() => import('./pages/ConstructionDebrisFinderPage'));
-const StudentPoliceCharacterCertificateGuidePage = lazy(() => import('./pages/StudentPoliceCharacterCertificateGuidePage'));
 const AlgorithmRegistryPage = lazy(() => import('./pages/AlgorithmRegistryPage'));
 const ComplaintDraftsPage = lazy(() => import('./pages/ComplaintDraftsPage'));
 const RecordsRequestTrackerPage = lazy(() => import('./pages/RecordsRequestTrackerPage'));
@@ -561,6 +562,7 @@ function AppRoot() {
                             <Route path="/temporal-policy" element={<TemporalPolicyWorkspace />} />
                             <Route path="/policy-timeline" element={<TemporalPolicyWorkspace />} />
                             <Route path="/nearby" element={<NearbyOffices />} />
+                            <Route path="/student-support/police-character-certificate" element={<StudentPoliceCharacterCertificateGuidePage />} />
                             <Route path="/nearby-offices" element={<NearbyOffices />} />
                             <Route path="/plain-language-review" element={<PlainLanguageReviewPage />} />
                             <Route path="/public-notice-translation-review" element={<NoticeTranslationReviewPage />} />
@@ -609,7 +611,6 @@ function AppRoot() {
                             <Route path="/roadworks" element={<RoadworkNoticeboard />} />
                             <Route path="/water-points" element={<WaterPointLocator />} />
                             <Route path="/water-standpost-repair" element={<WaterStandpostRepairWorkspace />} />
-                            <Route path="/student-support/police-character-certificate" element={<StudentPoliceCharacterCertificateGuidePage />} />
                             <Route path="/standpost-repair" element={<WaterStandpostRepairWorkspace />} />
                             <Route path="/complaint-evidence" element={<ComplaintEvidenceOrganizerPage />} />
 
