@@ -161,6 +161,7 @@ const DirectoryEmptyState = ({
 
       {tips.length > 0 && (
         <ul
+          aria-label="Suggestions for finding a service"
           style={{
             textAlign: 'left',
             color: 'var(--text-secondary)',
@@ -173,8 +174,6 @@ const DirectoryEmptyState = ({
             flexDirection: 'column',
             gap: '0.35rem',
           }}
-        >
-          aria-label="Suggestions for finding a service"
         >
           {tips.map((tip, idx) => (
             <li key={idx}>{tip}</li>
