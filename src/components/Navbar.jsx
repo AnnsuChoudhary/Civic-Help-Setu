@@ -2064,6 +2064,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({ to: '/abc-credit-transfer', label: "Student Academic Bank of Credits (ABC) Account and Credit Transfer Guide", activeTarget: '/abc-credit-transfer' })}
               {renderNavLink({ to: '/student-record-mismatch', label: "Student Name and Date-of-Birth Record Mismatch Resolution Guide", activeTarget: '/student-record-mismatch' })}
 
+              {renderNavLink({ to: '/internship-hours-safety', label: "Internship Work-Hours, Leave and Safety Concern Guide", activeTarget: '/internship-hours-safety' })}
               {renderNavLink({ to: '/internship-stipend-delay', label: "Internship Stipend Delay and Non-Payment Rights Navigator", activeTarget: '/internship-stipend-delay' })}
 
               {renderNavLink({
