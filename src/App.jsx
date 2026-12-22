@@ -56,6 +56,7 @@ const ServiceDetails = lazy(() => import('./pages/ServiceDetails'));
 const Acronyms = lazy(() => import('./pages/Acronyms'));
 const Eligibility = lazy(() => import('./pages/Eligibility'));
 const EligibilityExplanationTrailPage = lazy(() => import('./pages/EligibilityExplanationTrailPage'));
+const StudentExamReviewGuidePage = lazy(() => import('./pages/StudentExamReviewGuidePage'));
 const EligibilityRulesCheckWorkspace = lazy(() => import('./pages/EligibilityRulesCheckWorkspace'));
 const EligibilityPolicyStaffWorkspace = lazy(() => import('./pages/EligibilityPolicyStaffWorkspace'));
 const TemporalPolicyWorkspace = lazy(() => import('./pages/TemporalPolicyWorkspace'));
@@ -461,6 +462,7 @@ function AppRoot() {
                             <Route path="/bihar-balika-protsahan" element={<BiharBalikaProtsahanPage />} />
                             <Route path="/bihar-intermediate-protsahan" element={<BiharBalikaProtsahanPage />} />
                             <Route path="/west-bengal-kanyashree" element={<WbKanyashreePathwaysPage />} />
+                            <Route path="/student-support/exam-revaluation-inspection" element={<StudentExamReviewGuidePage />} />
                             <Route path="/kanyashree-pathways" element={<WbKanyashreePathwaysPage />} />
                             <Route path="/madhya-pradesh-birth-correction" element={<MpBirthCorrectionGuidePage />} />
                             <Route path="/mp-birth-correction" element={<MpBirthCorrectionGuidePage />} />
