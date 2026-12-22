@@ -103,6 +103,7 @@ const ElectricalHazardReportingGuide = lazy(() => import('./pages/ElectricalHaza
 const StructuredFeedbackWorkspace = lazy(() => import('./pages/StructuredFeedbackWorkspace'));
 const GrievancePreparationWorksheet = lazy(() => import('./pages/GrievancePreparationWorksheet'));
 const TranslationWorkspace = lazy(() => import('./pages/TranslationWorkspace'));
+const NoticeTranslationReviewPage = lazy(() => import('./pages/NoticeTranslationReviewPage'));
 const OfflineDirectoryCacheWorkspace = lazy(() => import('./pages/OfflineDirectoryCacheWorkspace'));
 const SubmissionReceiptsWorkspace = lazy(() => import('./pages/SubmissionReceiptsWorkspace'));
 const InternationalDocumentCourierWorkspace = lazy(() => import('./pages/InternationalDocumentCourierWorkspace'));
@@ -142,6 +143,7 @@ const AccommodationRequestGuidePage = lazy(() => import('./pages/AccommodationRe
 const InternationalStudentFraudPage = lazy(() => import('./features/international-student-fraud/pages/InternationalStudentFraudPage'));
 const LearnRoutes = lazy(() => import('./learn/LearnRoutes'));
 const PropertyTaxNoDuesGuidePage = lazy(() => import('./pages/PropertyTaxNoDuesGuidePage'));
+const StudentEducationRTIGuidePage = lazy(() => import('./pages/StudentEducationRTIGuidePage'));
 const SmallBusinessLicencePage = lazy(() => import('./pages/SmallBusinessLicencePage'));
 const TradeLicenceNocPlannerPage = lazy(() => import('./pages/TradeLicenceNocPlannerPage'));
 const FireSafetyGuidePage = lazy(() => import('./pages/FireSafetyGuidePage'));
@@ -224,7 +226,6 @@ const ResolutionFeedbackWorkspace = lazy(() => import('./pages/ResolutionFeedbac
 const ServiceNextStepGuideWorkspace = lazy(() => import('./pages/ServiceNextStepGuideWorkspace'));
 const RecommendationFeedbackLoopWorkspace = lazy(() => import('./pages/RecommendationFeedbackLoopWorkspace'));
 const SearchResultExplanationsWorkspace = lazy(() => import('./pages/SearchResultExplanationsWorkspace'));
-const StudentEducationRTIGuidePage = lazy(() => import('./pages/StudentEducationRTIGuidePage'));
 const PerformanceBudgetWorkspace = lazy(() => import('./pages/PerformanceBudgetWorkspace'));
 const PrivacySafeAnalyticsWorkspace = lazy(() => import('./pages/PrivacySafeAnalyticsWorkspace'));
 const ContributorVerificationGuideWorkspace = lazy(() => import('./pages/ContributorVerificationGuideWorkspace'));
@@ -588,6 +589,7 @@ function AppRoot() {
                             <Route path="/contract-anomaly-simulator" element={<MunicipalContractMonitorPage />} />
                             <Route path="/community-facilities" element={<CommunityFacilityDirectory />} />
                             <Route path="/senior-pathway" element={<SeniorCitizenPathwayPage />} />
+                            <Route path="/student-support/education-rti-guide" element={<StudentEducationRTIGuidePage />} />
                             <Route path="/document-authenticity" element={<DocumentAuthenticityPage />} />
                             <Route path="/water-notices" element={<WaterNoticesPage />} />
                             <Route path="/scam-reports" element={<ScamTriagePage />} />
@@ -653,7 +655,6 @@ function AppRoot() {
                             <Route path="/library-facility-feedback" element={<LibraryFacilityFeedbackPage />} />
                             <Route path="/transit-concessions" element={<TransitConcessionsDirectory />} />
                             <Route path="/services/transit-concessions" element={<TransitConcessionsDirectory />} />
-                            <Route path="/student-support/education-rti-guide" element={<StudentEducationRTIGuidePage />} />
                             <Route path="/fare-revision-explainer" element={<FareRevisionExplainerPage />} />
                             <Route path="/services/fare-revision-explainer" element={<FareRevisionExplainerPage />} />
                             <Route path="/early-intervention-directory" element={<EarlyInterventionDirectoryPage />} />
