@@ -2022,6 +2022,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: KeyRound
               })}
 
+              {renderNavLink({ to: '/campus-road-safety', label: "Student Road Safety and Traffic Hazard Reporting Near Institutions", activeTarget: '/campus-road-safety' })}
+
               {renderNavLink({
                 to: '/international-support',
                 activeTarget: '/international-support',
