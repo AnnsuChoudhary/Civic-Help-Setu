@@ -58,6 +58,7 @@ import VisaExpiry from '../components/visaExpiry/VisaExpiry';
 import FeeReadiness from '../components/feeReadiness/FeeReadiness';
 import MedicalReturn from '../components/medicalReturn/MedicalReturn';
 import FellowshipNavigator from '../components/fellowshipNavigator/FellowshipNavigator';
+import Emigration from '../components/emigration/Emigration';
 import ScholarshipTracker from '../components/scholarshipTracker/ScholarshipTracker';
 import './InternationalServicesAccessPage.css';
 import PoaGuide from '../components/poaGuide/PoaGuide';
@@ -1285,6 +1286,7 @@ export default function InternationalServicesAccessPage({
       <FeeReadiness />
       <MedicalReturn />
       <FellowshipNavigator />
+      <Emigration />
       <ScholarshipTracker />
     </main>
   );
