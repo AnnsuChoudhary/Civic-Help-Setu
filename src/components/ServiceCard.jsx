@@ -51,6 +51,8 @@ const ServiceCard = ({
         display: 'flex',
         flexDirection: 'column',
         height: '100%',
+        minWidth: 0,
+        maxWidth: '100%',
         textDecoration: 'none',
         position: 'relative',
         transition: 'all 0.3s ease',
