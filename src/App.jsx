@@ -61,6 +61,7 @@ const StudentFeeReimbursementGuidePage = lazy(() => import('./pages/StudentFeeRe
 const UpFloodResponseBoard = lazy(() => import('./pages/UpFloodResponseBoard'));
 const StudentTransportSafetyGuidePage = lazy(() => import('./pages/StudentTransportSafetyGuidePage'));
 const WaterBillVisualizerPage = lazy(() => import('./pages/WaterBillVisualizerPage'));
+const StudentConnectivityGuidePage = lazy(() => import('./pages/StudentConnectivityGuidePage'));
 const ServiceDetails = lazy(() => import('./pages/ServiceDetails'));
 const StudentInternshipCalendarGuidePage = lazy(() => import('./pages/StudentInternshipCalendarGuidePage'));
 const Acronyms = lazy(() => import('./pages/Acronyms'));
@@ -1093,6 +1094,7 @@ function AppRoot() {
                             <Route path="/ai-hallucination-reports" element={<AiHallucinationReportWorkspace />} />
                             <Route path="/report-ai-claim" element={<AiHallucinationReportWorkspace />} />
                             <Route path="/agent-memory-scope" element={<AgentMemoryScopeWorkspace />} />
+                            <Route path="/student-support/broadband-campus-wifi" element={<StudentConnectivityGuidePage />} />
                             <Route path="/memory-isolation" element={<AgentMemoryScopeWorkspace />} />
                             <Route path="/student-support/device-lending-computer-labs" element={<StudentDeviceAccessGuidePage />} />
                             <Route path="/agent-approval-inbox" element={<AgentApprovalInboxWorkspace />} />
