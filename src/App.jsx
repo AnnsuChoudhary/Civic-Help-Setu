@@ -227,6 +227,7 @@ const RecommendationFeedbackLoopWorkspace = lazy(() => import('./pages/Recommend
 const SearchResultExplanationsWorkspace = lazy(() => import('./pages/SearchResultExplanationsWorkspace'));
 const PerformanceBudgetWorkspace = lazy(() => import('./pages/PerformanceBudgetWorkspace'));
 const PrivacySafeAnalyticsWorkspace = lazy(() => import('./pages/PrivacySafeAnalyticsWorkspace'));
+const StudentGovernmentHostelAdmissionGuidePage = lazy(() => import('./pages/StudentGovernmentHostelAdmissionGuidePage'));
 const ContributorVerificationGuideWorkspace = lazy(() => import('./pages/ContributorVerificationGuideWorkspace'));
 const CatalogCompletenessWorkspace = lazy(() => import('./pages/CatalogCompletenessWorkspace'));
 const OfficialUrlValidatorWorkspace = lazy(() => import('./pages/OfficialUrlValidatorWorkspace'));
@@ -344,7 +345,6 @@ const PropertyTaxReassessmentPlannerPage = lazy(() => import('./pages/PropertyTa
 const VoterRollAssistantWorkspace = lazy(() => import('./pages/VoterRollAssistantWorkspace'));
 const BirthDeathCorrectionWorkspace = lazy(() => import('./pages/BirthDeathCorrectionWorkspace'));
 const PensionLifeCertificateWorkspace = lazy(() => import('./pages/PensionLifeCertificateWorkspace'));
-const StudentGovernmentHostelAdmissionGuidePage = lazy(() => import('./pages/StudentGovernmentHostelAdmissionGuidePage'));
 const CertificateReadinessWorkspace = lazy(() => import('./pages/CertificateReadinessWorkspace'));
 const FormOcrReviewWorkspace = lazy(() => import('./pages/FormOcrReviewWorkspace'));
 const UdidJourneyNavigatorWorkspace = lazy(() => import('./pages/UdidJourneyNavigatorWorkspace'));
@@ -711,6 +711,7 @@ function AppRoot() {
                             <Route path="/services/samarth-navigator" element={<SamarthNavigatorPage />} />
                             <Route path="/status" element={<ServiceAvailabilityStatusPage />} />
                             <Route path="/service-status" element={<ServiceAvailabilityStatusPage />} />
+                            <Route path="/student-support/government-hostel-admission" element={<StudentGovernmentHostelAdmissionGuidePage />} />
                             <Route path="/draft-retention" element={<DraftRetentionCleanupWorkspace />} />
                             <Route path="/draft-cleanup" element={<DraftRetentionCleanupWorkspace />} />
                             <Route path="/catalog-export" element={<ServiceCatalogExportWorkspace />} />
@@ -776,7 +777,6 @@ function AppRoot() {
                             <Route path="/office-queue-observatory" element={<OfficeQueueObservatoryWorkspace />} />
                             <Route path="/queue-observatory" element={<OfficeQueueObservatoryWorkspace />} />
                             <Route path="/queue-feedback" element={<QueueTokenFairnessFeedbackPage />} />
-                            <Route path="/student-support/government-hostel-admission" element={<StudentGovernmentHostelAdmissionGuidePage />} />
                             <Route path="/queue-token-fairness" element={<QueueTokenFairnessFeedbackPage />} />
                             <Route path="/transport-lost-and-found" element={<TransportLostAndFoundWorkspace />} />
                             <Route path="/lost-and-found" element={<TransportLostAndFoundWorkspace />} />
