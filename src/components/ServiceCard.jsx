@@ -6,6 +6,7 @@ import ApplicabilityBadge from './services/ApplicabilityBadge';
 import ServiceOverview from './services/ServiceOverview';
 import ServiceSearchMatchExplanation from './services/ServiceSearchMatchExplanation';
 import './services/ServiceSearchMatchExplanation.css';
+import { SERVICE_ACTION_LABELS } from '../utils/serviceActionLabels';
 
 const getDifficultyBadge = (diff = '') => {
   const d = diff.toLowerCase();
@@ -219,7 +220,7 @@ const ServiceCard = ({
           }}
         >
           <BookOpen size={16} aria-hidden="true" />
-          <span>View Guide</span>
+          <span>{SERVICE_ACTION_LABELS.openGuide}</span>
           <ArrowRight size={14} aria-hidden="true" />
         </div>
       </div>
