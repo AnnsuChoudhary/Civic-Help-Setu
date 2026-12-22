@@ -63,6 +63,7 @@ const EligibilityRulesCheckWorkspace = lazy(() => import('./pages/EligibilityRul
 const EligibilityPolicyStaffWorkspace = lazy(() => import('./pages/EligibilityPolicyStaffWorkspace'));
 const TemporalPolicyWorkspace = lazy(() => import('./pages/TemporalPolicyWorkspace'));
 const NearbyOffices = lazy(() => import('./pages/NearbyOffices'));
+const StudentInternshipLearningRecordPage = lazy(() => import('./pages/StudentInternshipLearningRecordPage'));
 const AppointmentPrepChecklistPage = lazy(() => import('./pages/AppointmentPrepChecklistPage'));
 const StudentInternshipAccommodationGuidePage = lazy(() => import('./pages/StudentInternshipAccommodationGuidePage'));
 const Track = lazy(() => import('./pages/Track'));
@@ -477,6 +478,7 @@ function AppRoot() {
                             <Route path="/market-measurement-complaint-guide" element={<WeighbridgeMeasurementGuidePage />} />
                             <Route path="/tree-permission-guide" element={<TreePermissionGuidePage />} />
                             <Route path="/services/ward-issue-heatmap" element={<WardIssueHeatmapWorkspace />} />
+                            <Route path="/student-support/internship-learning-record" element={<StudentInternshipLearningRecordPage />} />
                             <Route path="/ward-issue-heatmap" element={<WardIssueHeatmapWorkspace />} />
                             <Route path="/civic-issue-heatmap" element={<WardIssueHeatmapWorkspace />} />
                             <Route path="/services/catalogue-visual-qa" element={<CatalogueVisualQaWorkspace />} />
