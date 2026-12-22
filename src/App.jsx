@@ -56,6 +56,7 @@ const TextRouteDirectory = lazy(() => import('./components/flood/TextRouteDirect
 const UpFloodResponseBoard = lazy(() => import('./pages/UpFloodResponseBoard'));
 const WaterBillVisualizerPage = lazy(() => import('./pages/WaterBillVisualizerPage'));
 const ServiceDetails = lazy(() => import('./pages/ServiceDetails'));
+const StudentInternshipCalendarGuidePage = lazy(() => import('./pages/StudentInternshipCalendarGuidePage'));
 const Acronyms = lazy(() => import('./pages/Acronyms'));
 const StudentSkillCertificateGuidePage = lazy(() => import('./pages/StudentSkillCertificateGuidePage'));
 const Eligibility = lazy(() => import('./pages/Eligibility'));
@@ -1199,6 +1200,7 @@ function AppRoot() {
                             <Route path="/student-support/innovation-prototype-grants" element={<StudentInnovationGrantGuidePage />} />
                             <Route path="/international-services-access" element={<InternationalServicesAccessPage />} />
                             <Route path="/overseas-services-guide" element={<InternationalServicesAccessPage />} />
+                            <Route path="/student-support/public-internship-calendar" element={<StudentInternshipCalendarGuidePage />} />
                             <Route path="/overseas-rule-verification" element={<OverseasRuleVerificationPage />} />
                             <Route path="/student-support/research-grant-expenses" element={<StudentResearchGrantGuidePage />} />
                             <Route path="/overseas-tax-residency" element={<OverseasTaxResidencyPage />} />
