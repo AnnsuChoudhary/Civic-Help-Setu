@@ -56,6 +56,7 @@ const WaterBillVisualizerPage = lazy(() => import('./pages/WaterBillVisualizerPa
 const ServiceDetails = lazy(() => import('./pages/ServiceDetails'));
 const Acronyms = lazy(() => import('./pages/Acronyms'));
 const Eligibility = lazy(() => import('./pages/Eligibility'));
+const StudentFieldworkTravelGuidePage = lazy(() => import('./pages/StudentFieldworkTravelGuidePage'));
 const EligibilityExplanationTrailPage = lazy(() => import('./pages/EligibilityExplanationTrailPage'));
 const EligibilityRulesCheckWorkspace = lazy(() => import('./pages/EligibilityRulesCheckWorkspace'));
 const EligibilityPolicyStaffWorkspace = lazy(() => import('./pages/EligibilityPolicyStaffWorkspace'));
@@ -465,6 +466,7 @@ function AppRoot() {
                             <Route path="/transgender-certificate-welfare" element={<TransgenderCertificateWelfarePage />} />
                             <Route path="/services/tree-permission-guide" element={<TreePermissionGuidePage />} />
                             <Route path="/bihar-balika-protsahan" element={<BiharBalikaProtsahanPage />} />
+                            <Route path="/student-support/fieldwork-travel-concession" element={<StudentFieldworkTravelGuidePage />} />
                             <Route path="/bihar-intermediate-protsahan" element={<BiharBalikaProtsahanPage />} />
                             <Route path="/west-bengal-kanyashree" element={<WbKanyashreePathwaysPage />} />
                             <Route path="/kanyashree-pathways" element={<WbKanyashreePathwaysPage />} />
