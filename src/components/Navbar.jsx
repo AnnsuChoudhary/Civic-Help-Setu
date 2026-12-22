@@ -2078,6 +2078,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({ to: '/apprenticeship-profile-correction', label: "Student Apprenticeship Portal Profile and Contract Correction Guide", activeTarget: '/apprenticeship-profile-correction' })}
               {renderNavLink({ to: '/internship-agreement-review', label: "Internship Agreement and Unfair Bond Clause Explainer", activeTarget: '/internship-agreement-review' })}
 
+              {renderNavLink({ to: '/campus-water-sanitation', label: "Student Campus Drinking Water and Sanitation Complaint Tracker", activeTarget: '/campus-water-sanitation' })}
+
               {renderNavLink({
                 to: '/international-support',
                 activeTarget: '/international-support',
