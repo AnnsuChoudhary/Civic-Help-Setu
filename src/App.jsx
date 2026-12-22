@@ -57,6 +57,7 @@ const UpFloodRoutePlanner = lazy(() => import('./components/flood/UpFloodRoutePl
 const ComplaintEvidenceOrganizerPage = lazy(() => import('./pages/ComplaintEvidenceOrganizerPage'));
 const TextRouteDirectory = lazy(() => import('./components/flood/TextRouteDirectory'));
 const UpFloodResponseBoard = lazy(() => import('./pages/UpFloodResponseBoard'));
+const StudentTransportSafetyGuidePage = lazy(() => import('./pages/StudentTransportSafetyGuidePage'));
 const WaterBillVisualizerPage = lazy(() => import('./pages/WaterBillVisualizerPage'));
 const ServiceDetails = lazy(() => import('./pages/ServiceDetails'));
 const StudentInternshipCalendarGuidePage = lazy(() => import('./pages/StudentInternshipCalendarGuidePage'));
@@ -1096,6 +1097,7 @@ function AppRoot() {
                             <Route path="/grievance-department-routing" element={<GrievanceDepartmentRoutingWorkspace />} />
                             <Route path="/student-support/nss-ncc-participation" element={<StudentNssNccGuidePage />} />
                             <Route path="/department-routing" element={<GrievanceDepartmentRoutingWorkspace />} />
+                            <Route path="/student-support/transport-safety-reporting" element={<StudentTransportSafetyGuidePage />} />
                             <Route path="/issue-category-guide" element={<CivicIssueCategoryGuidePage />} />
                             <Route path="/student-support/research-internships-labs" element={<StudentResearchInternshipGuidePage />} />
                             <Route path="/complaint-categories" element={<CivicIssueCategoryGuidePage />} />
