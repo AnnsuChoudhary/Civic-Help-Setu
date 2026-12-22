@@ -2022,6 +2022,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: KeyRound
               })}
 
+              {renderNavLink({ to: '/anti-ragging-support', label: "Student Anti-Ragging Complaint and Support Route Finder", activeTarget: '/anti-ragging-support' })}
+
               {renderNavLink({
                 to: '/international-support',
                 activeTarget: '/international-support',
