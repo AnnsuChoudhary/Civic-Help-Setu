@@ -2055,7 +2055,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: GraduationCap
               })}
 
-              {renderNavLink({ to: '/internship-offer-verification', label: "Student Internship Offer Verification and Recruitment Scam Checklist", activeTarget: '/internship-offer-verification' })}
+              {renderNavLink({ to: '/disability-udid-navigator', label: "Student Disability Certificate and UDID Access Navigator", activeTarget: '/disability-udid-navigator' })}
 
               {renderNavLink({
                 to: '/international-support',
