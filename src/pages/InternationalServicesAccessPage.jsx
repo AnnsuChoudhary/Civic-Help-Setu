@@ -1,5 +1,6 @@
 import PropertyPlanner from '../components/propertyPlanner/PropertyPlanner';
 import ApostillePlanner from '../components/apostille/ApostillePlanner';
+import DetentionGuide from '../components/detentionGuide/DetentionGuide';
 import OciNavigator from '../components/ociNavigator/OciNavigator';
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import VisitComparator from '../components/visitComparator/VisitComparator';
@@ -1162,6 +1163,7 @@ export default function InternationalServicesAccessPage({
         </section>
       )}
 
+      <DetentionGuide />
       <OciNavigator />
 
       {activeTab === 'review' && (
