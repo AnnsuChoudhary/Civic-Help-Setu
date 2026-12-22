@@ -32,6 +32,7 @@ import WardAnalyticsDashboard from './pages/WardAnalyticsDashboard';
 
 
 const ResourceExchangePage = lazy(() => import('./components/resource-exchange/ResourceExchangePage'));
+const InternshipWorkHoursSafetyPage = lazy(() => import('./pages/InternshipWorkHoursSafetyPage'));
 const InternshipCertificateLetterPage = lazy(() => import('./pages/InternshipCertificateLetterPage'));
 const Home = lazy(() => import('./pages/Home'));
 const StudentInnovationGrantGuidePage = lazy(() => import('./pages/StudentInnovationGrantGuidePage'));
@@ -1191,6 +1192,7 @@ function AppRoot() {
                             <Route path="/international-support" element={<InternationalSupportHub />} />
                             <Route path="/document-courier-checklist" element={<InternationalDocumentCourierWorkspace />} />
 
+                            <Route path="/internship-work-hours-safety" element={<InternshipWorkHoursSafetyPage />} />
                             <Route path="/internship-certificate-resolution" element={<InternshipCertificateLetterPage />} />
                             <Route path="*" element={<NotFound />} />
                           </Routes>
