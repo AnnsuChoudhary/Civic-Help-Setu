@@ -205,6 +205,7 @@ const PwdDisasterSupportPage = lazy(() => import('./pages/PwdDisasterSupportPage
 const FormFieldExplainerAssistant = lazy(() => import('./pages/FormFieldExplainerAssistant'));
 const FormFieldTranslationMemoryWorkspace = lazy(() => import('./pages/FormFieldTranslationMemoryWorkspace'));
 const NoticeOrderExplainerWorkspace = lazy(() => import('./pages/NoticeOrderExplainerWorkspace'));
+const StudentLegalAidEligibilityFinderPage = lazy(() => import('./pages/StudentLegalAidEligibilityFinderPage'));
 const CaregiverChecklistWorkspace = lazy(() => import('./pages/CaregiverChecklistWorkspace'));
 const CaregiverBenefitsDirectory = lazy(() => import('./pages/CaregiverBenefitsDirectory'));
 const SamarthNavigatorPage = lazy(() => import('./pages/SamarthNavigatorPage'));
@@ -626,6 +627,7 @@ function AppRoot() {
 
                             {/* Agent-based civic policy scenario simulator */}
                             <Route path="/policy-simulation" element={<PolicySimulationWorkspace />} />
+                            <Route path="/student-support/legal-aid-eligibility" element={<StudentLegalAidEligibilityFinderPage />} />
                             <Route path="/services/:serviceId/policy-simulation" element={<PolicySimulationWorkspace />} />
                             <Route path="/chaos-engineering" element={<ChaosResilienceWorkspace />} />
                             <Route path="/resilience" element={<ChaosResilienceWorkspace />} />
