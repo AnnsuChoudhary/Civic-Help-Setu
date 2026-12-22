@@ -167,7 +167,7 @@ const OfficialSourcesList = ({ service, onReportMissingSource }) => {
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', color: 'var(--accent-main)' }}>
                     <span className="official-source-card__visit-label" style={{ fontSize: '0.75rem', fontWeight: '600' }}>Visit official portal</span>
-                    <ExternalLink size={13} />
+                    <ExternalLink size={13} aria-hidden="true" focusable="false" />
                   </div>
                 </div>
 
