@@ -2023,6 +2023,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/internship-agreement-bond',
+                activeTarget: '/internship-agreement-bond',
+                label: "Internship Agreement and Unfair Bond Clause Explainer",
+                icon: GraduationCap
+              })}
+
+              {renderNavLink({
                 to: '/international-support',
                 activeTarget: '/international-support',
                 label: 'International Support Navigator',
