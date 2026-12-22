@@ -41,6 +41,7 @@ const CounterJourney = lazy(() => import('./pages/CounterJourney'));
 const NationalCivicDocumentHub = lazy(() => import('./pages/NationalCivicDocumentHub'));
 const UpFloodRoutePlanner = lazy(() => import('./components/flood/UpFloodRoutePlanner'));
 const ComplaintEvidenceOrganizerPage = lazy(() => import('./pages/ComplaintEvidenceOrganizerPage'));
+const StudentDeviceAccessGuidePage = lazy(() => import('./pages/StudentDeviceAccessGuidePage'));
 const TextRouteDirectory = lazy(() => import('./components/flood/TextRouteDirectory'));
 const UpFloodResponseBoard = lazy(() => import('./pages/UpFloodResponseBoard'));
 const WaterBillVisualizerPage = lazy(() => import('./pages/WaterBillVisualizerPage'));
@@ -1050,6 +1051,7 @@ function AppRoot() {
                             <Route path="/report-ai-claim" element={<AiHallucinationReportWorkspace />} />
                             <Route path="/agent-memory-scope" element={<AgentMemoryScopeWorkspace />} />
                             <Route path="/memory-isolation" element={<AgentMemoryScopeWorkspace />} />
+                            <Route path="/student-support/device-lending-computer-labs" element={<StudentDeviceAccessGuidePage />} />
                             <Route path="/agent-approval-inbox" element={<AgentApprovalInboxWorkspace />} />
                             <Route path="/approval-inbox" element={<AgentApprovalInboxWorkspace />} />
                             <Route path="/grievance-department-routing" element={<GrievanceDepartmentRoutingWorkspace />} />
