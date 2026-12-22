@@ -78,6 +78,7 @@ const TranslationWorkspace = lazy(() => import('./pages/TranslationWorkspace'));
 const OfflineDirectoryCacheWorkspace = lazy(() => import('./pages/OfflineDirectoryCacheWorkspace'));
 const SubmissionReceiptsWorkspace = lazy(() => import('./pages/SubmissionReceiptsWorkspace'));
 const InternationalDocumentCourierWorkspace = lazy(() => import('./pages/InternationalDocumentCourierWorkspace'));
+const InternshipAgreementBondGuide = lazy(() => import('./features/internship-guides/issue-4542/GuidePage'));
 const InternationalSupportHub = lazy(() => import('./pages/InternationalSupportHub'));
 const ApplicationStatusAuditWorkspace = lazy(() => import('./pages/ApplicationStatusAuditWorkspace'));
 const BulkEditPreviewWorkspace = lazy(() => import('./pages/BulkEditPreviewWorkspace'));
@@ -1185,6 +1186,7 @@ function AppRoot() {
                             <Route path="/overseas-scam-reporting" element={<CrossBorderScamGuidePage />} />
                             <Route path="/services/cross-border-scam-guide" element={<CrossBorderScamGuidePage />} />
                             <Route path="/international-document-courier" element={<InternationalDocumentCourierWorkspace />} />
+                            <Route path="internship-agreement-bond" element={<InternshipAgreementBondGuide />} />
                             <Route path="/international-support" element={<InternationalSupportHub />} />
                             <Route path="/document-courier-checklist" element={<InternationalDocumentCourierWorkspace />} />
 
