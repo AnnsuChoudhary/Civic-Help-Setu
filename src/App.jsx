@@ -38,6 +38,7 @@ const SignUpPage = lazy(() => import('./pages/SignUp'));
 const SSOCallback = lazy(() => import('./pages/SSOCallback'));
 const Assistant = lazy(() => import('./pages/Assistant'));
 const CounterJourney = lazy(() => import('./pages/CounterJourney'));
+const StudentNssNccGuidePage = lazy(() => import('./pages/StudentNssNccGuidePage'));
 const NationalCivicDocumentHub = lazy(() => import('./pages/NationalCivicDocumentHub'));
 const UpFloodRoutePlanner = lazy(() => import('./components/flood/UpFloodRoutePlanner'));
 const ComplaintEvidenceOrganizerPage = lazy(() => import('./pages/ComplaintEvidenceOrganizerPage'));
@@ -1053,6 +1054,7 @@ function AppRoot() {
                             <Route path="/agent-approval-inbox" element={<AgentApprovalInboxWorkspace />} />
                             <Route path="/approval-inbox" element={<AgentApprovalInboxWorkspace />} />
                             <Route path="/grievance-department-routing" element={<GrievanceDepartmentRoutingWorkspace />} />
+                            <Route path="/student-support/nss-ncc-participation" element={<StudentNssNccGuidePage />} />
                             <Route path="/department-routing" element={<GrievanceDepartmentRoutingWorkspace />} />
                             <Route path="/issue-category-guide" element={<CivicIssueCategoryGuidePage />} />
                             <Route path="/complaint-categories" element={<CivicIssueCategoryGuidePage />} />
