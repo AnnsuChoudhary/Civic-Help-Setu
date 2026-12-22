@@ -165,6 +165,7 @@ const CommunityFacilityDirectory = lazy(() => import('./pages/CommunityFacilityD
 const RoadSafetyDashboard = lazy(() => import('./pages/RoadSafetyDashboard'));
 const RoadSignInspectionWorkspace = lazy(() => import('./pages/RoadSignInspectionWorkspace'));
 const UpSchoolZoneSafetyAudit = lazy(() => import('./pages/UpSchoolZoneSafetyAudit'));
+const StudentForeignCredentialRecognitionPage = lazy(() => import('./pages/StudentForeignCredentialRecognitionPage'));
 const LibraryDirectory = lazy(() => import('./pages/LibraryDirectory'));
 const LibraryFacilityFeedbackPage = lazy(() => import('./pages/LibraryFacilityFeedbackPage'));
 const PlainLanguageReviewPage = lazy(() => import('./pages/PlainLanguageReviewPage'));
@@ -579,6 +580,7 @@ function AppRoot() {
                             <Route path="/tender-accessibility-monitor" element={<ProcurementAccessibilityMonitorPage />} />
                             <Route path="/public-works-tracker" element={<PublicWorksMilestoneTrackerPage />} />
                             <Route path="/tender-milestone-tracker" element={<PublicWorksMilestoneTrackerPage />} />
+                            <Route path="/student-support/foreign-credential-recognition" element={<StudentForeignCredentialRecognitionPage />} />
                             <Route path="/open-contracting" element={<OpenContractingWorkspace />} />
                             <Route path="/procurement-analytics" element={<OpenContractingWorkspace />} />
                             <Route path="/open-contracting/:id" element={<OpenContractingWorkspace />} />
