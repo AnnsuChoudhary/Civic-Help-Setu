@@ -103,6 +103,7 @@ const ElectricalHazardReportingGuide = lazy(() => import('./pages/ElectricalHaza
 const StructuredFeedbackWorkspace = lazy(() => import('./pages/StructuredFeedbackWorkspace'));
 const GrievancePreparationWorksheet = lazy(() => import('./pages/GrievancePreparationWorksheet'));
 const TranslationWorkspace = lazy(() => import('./pages/TranslationWorkspace'));
+const NoticeTranslationReviewPage = lazy(() => import('./pages/NoticeTranslationReviewPage'));
 const OfflineDirectoryCacheWorkspace = lazy(() => import('./pages/OfflineDirectoryCacheWorkspace'));
 const SubmissionReceiptsWorkspace = lazy(() => import('./pages/SubmissionReceiptsWorkspace'));
 const InternationalDocumentCourierWorkspace = lazy(() => import('./pages/InternationalDocumentCourierWorkspace'));
@@ -128,6 +129,7 @@ const TenantAdministrationWorkspace = lazy(() => import('./pages/TenantAdministr
 const SharedChecklistView = lazy(() => import('./pages/SharedChecklistView'));
 const SharedDirectoryView = lazy(() => import('./pages/SharedDirectoryView'));
 const PublicApplicationStatusView = lazy(() => import('./pages/PublicApplicationStatusView'));
+const StudentLegalAidEligibilityFinderPage = lazy(() => import('./pages/StudentLegalAidEligibilityFinderPage'));
 const SharedProfileView = lazy(() => import('./pages/SharedProfileView'));
 const EligibilityCompareWorkspacePage = lazy(() => import('./pages/EligibilityCompareWorkspacePage'));
 const JurisdictionRequirementComparisonPage = lazy(() => import('./pages/JurisdictionRequirementComparisonPage'));
@@ -205,7 +207,6 @@ const PwdDisasterSupportPage = lazy(() => import('./pages/PwdDisasterSupportPage
 const FormFieldExplainerAssistant = lazy(() => import('./pages/FormFieldExplainerAssistant'));
 const FormFieldTranslationMemoryWorkspace = lazy(() => import('./pages/FormFieldTranslationMemoryWorkspace'));
 const NoticeOrderExplainerWorkspace = lazy(() => import('./pages/NoticeOrderExplainerWorkspace'));
-const StudentLegalAidEligibilityFinderPage = lazy(() => import('./pages/StudentLegalAidEligibilityFinderPage'));
 const CaregiverChecklistWorkspace = lazy(() => import('./pages/CaregiverChecklistWorkspace'));
 const CaregiverBenefitsDirectory = lazy(() => import('./pages/CaregiverBenefitsDirectory'));
 const SamarthNavigatorPage = lazy(() => import('./pages/SamarthNavigatorPage'));
@@ -570,6 +571,7 @@ function AppRoot() {
                             <Route path="/office-campaigns" element={<OfficeVerificationCampaignWorkspace />} />
                             <Route path="/crematorium-directory" element={<CrematoriumDirectory />} />
                             <Route path="/crematoriums" element={<CrematoriumDirectory />} />
+                            <Route path="/student-support/legal-aid-eligibility" element={<StudentLegalAidEligibilityFinderPage />} />
                             <Route path="/cremation-booking-fee-audit" element={<CremationBookingFeeAuditWorkspace />} />
                             <Route path="/services/cremation-booking-fee-audit" element={<CremationBookingFeeAuditWorkspace />} />
                             <Route path="/pds-shops" element={<FairPriceShopBoard />} />
@@ -627,7 +629,6 @@ function AppRoot() {
 
                             {/* Agent-based civic policy scenario simulator */}
                             <Route path="/policy-simulation" element={<PolicySimulationWorkspace />} />
-                            <Route path="/student-support/legal-aid-eligibility" element={<StudentLegalAidEligibilityFinderPage />} />
                             <Route path="/services/:serviceId/policy-simulation" element={<PolicySimulationWorkspace />} />
                             <Route path="/chaos-engineering" element={<ChaosResilienceWorkspace />} />
                             <Route path="/resilience" element={<ChaosResilienceWorkspace />} />
