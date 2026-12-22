@@ -206,6 +206,7 @@ const PwdDisasterSupportPage = lazy(() => import('./pages/PwdDisasterSupportPage
 const FormFieldExplainerAssistant = lazy(() => import('./pages/FormFieldExplainerAssistant'));
 const FormFieldTranslationMemoryWorkspace = lazy(() => import('./pages/FormFieldTranslationMemoryWorkspace'));
 const NoticeOrderExplainerWorkspace = lazy(() => import('./pages/NoticeOrderExplainerWorkspace'));
+const StudentCampusWaterSanitationGuidePage = lazy(() => import('./pages/StudentCampusWaterSanitationGuidePage'));
 const CaregiverChecklistWorkspace = lazy(() => import('./pages/CaregiverChecklistWorkspace'));
 const CaregiverBenefitsDirectory = lazy(() => import('./pages/CaregiverBenefitsDirectory'));
 const SamarthNavigatorPage = lazy(() => import('./pages/SamarthNavigatorPage'));
@@ -316,7 +317,6 @@ const Services = lazy(() => import('./pages/Services'));
 const ApplicationStatusGuidePage = lazy(() => import('./pages/ApplicationStatusGuidePage'));
 const SearchQueryRecoveryWorkspace = lazy(() => import('./pages/SearchQueryRecoveryWorkspace'));
 const ExplainableServiceRankerWorkspace = lazy(() => import('./pages/ExplainableServiceRankerWorkspace'));
-const StudentCampusWaterSanitationGuidePage = lazy(() => import('./pages/StudentCampusWaterSanitationGuidePage'));
 const AbuseDashboardPage = lazy(() => import('./components/abuse-control-plane/AbuseDashboard'));
 const CostCarbonGovernorWorkspacePage = lazy(() => import('./pages/CostCarbonGovernorWorkspace'));
 const TrafficChallanWorkspace = lazy(() => import('./pages/TrafficChallanWorkspace'));
@@ -684,6 +684,7 @@ function AppRoot() {
                             <Route path="/address-change-planner" element={<AddressChangePlanner />} />
                             <Route path="/address-change" element={<AddressChangePlanner />} />
                             <Route path="/deadline-calculator" element={<ApplicationDeadlineRulesPage />} />
+                            <Route path="/student-support/campus-water-sanitation-complaints" element={<StudentCampusWaterSanitationGuidePage />} />
                             <Route path="/move-planner" element={<AddressChangePlanner />} />
                             <Route path="/safe-migration-game" element={<SafeMigrationGamePage />} />
                             <Route path="/safe-migration-planner" element={<SafeMigrationGamePage />} />
@@ -744,7 +745,6 @@ function AppRoot() {
                             <Route path="/mgnrega-evidence" element={<MgnregaEvidenceWorkspace />} />
                             <Route path="/wage-delay-evidence" element={<MgnregaEvidenceWorkspace />} />
                             <Route path="/pm-kisan-guide" element={<PmKisanExceptionGuideWorkspace />} />
-                            <Route path="/student-support/campus-water-sanitation-complaints" element={<StudentCampusWaterSanitationGuidePage />} />
                             <Route path="/pm-kisan-exceptions" element={<PmKisanExceptionGuideWorkspace />} />
                             <Route path="/scheme-renewal-calendar" element={<SchemeRenewalCalendarWorkspace />} />
                             <Route path="/renewal-calendar" element={<SchemeRenewalCalendarWorkspace />} />
