@@ -236,6 +236,7 @@ const SyntheticDatasetWorkspace = lazy(() => import('./pages/SyntheticDatasetWor
 const CounterDemandForecastingWorkspace = lazy(() => import('./pages/CounterDemandForecastingWorkspace'));
 const GrievanceSlaForecastingWorkspace = lazy(() => import('./pages/GrievanceSlaForecastingWorkspace'));
 const WardBudgetWorkspace = lazy(() => import('./pages/WardBudgetWorkspace'));
+const StudentEDistrictStatusGuidePage = lazy(() => import('./pages/StudentEDistrictStatusGuidePage'));
 const LineageExplorerWorkspace = lazy(() => import('./pages/LineageExplorerWorkspace'));
 const CivicSurveyWorkspace = lazy(() => import('./pages/CivicSurveyWorkspace'));
 const UpJanSunwaiWorkspace = lazy(() => import('./pages/UpJanSunwaiWorkspace'));
@@ -662,6 +663,7 @@ function AppRoot() {
                             <Route path="/services/inclusive-education-locator" element={<InclusiveEducationLocator />} />
                             <Route path="/unclaimed-property-guide" element={<UnclaimedPropertyGuidePage />} />
                             <Route path="/services/unclaimed-property-guide" element={<UnclaimedPropertyGuidePage />} />
+                            <Route path="/student-support/edistrict-status-escalation" element={<StudentEDistrictStatusGuidePage />} />
                             <Route path="/school-transfer-guide" element={<SchoolTransferEquivalenceGuide />} />
                             <Route path="/services/school-transfer-guide" element={<SchoolTransferEquivalenceGuide />} />
                             <Route path="/exam-accommodation-planner" element={<ExamAccommodationPlannerPage />} />
