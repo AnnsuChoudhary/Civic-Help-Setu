@@ -32,6 +32,7 @@ import WardAnalyticsDashboard from './pages/WardAnalyticsDashboard';
 
 
 const ResourceExchangePage = lazy(() => import('./components/resource-exchange/ResourceExchangePage'));
+const StudentGuide4535 = lazy(() => import('./pages/StudentGuide4535'));
 const StudentSportsFacilityGuidePage = lazy(() => import('./pages/StudentSportsFacilityGuidePage'));
 const CampusHarassmentReportingGuidePage = lazy(() => import('./pages/CampusHarassmentReportingGuidePage'));
 const CoachingEdtechComplaintGuidePage = lazy(() => import('./pages/CoachingEdtechComplaintGuidePage'));
@@ -65,6 +66,7 @@ const StudentConnectivityGuidePage = lazy(() => import('./pages/StudentConnectiv
 const ServiceDetails = lazy(() => import('./pages/ServiceDetails'));
 const StudentInternshipCalendarGuidePage = lazy(() => import('./pages/StudentInternshipCalendarGuidePage'));
 const Acronyms = lazy(() => import('./pages/Acronyms'));
+const StudentApprenticeshipComparisonPage = lazy(() => import('./pages/StudentApprenticeshipComparisonPage'));
 const StudentSkillCertificateGuidePage = lazy(() => import('./pages/StudentSkillCertificateGuidePage'));
 const Eligibility = lazy(() => import('./pages/Eligibility'));
 const StudentFieldworkTravelGuidePage = lazy(() => import('./pages/StudentFieldworkTravelGuidePage'));
@@ -90,7 +92,6 @@ const ApplicationPreparationPacketWorkspace = lazy(() => import('./pages/Applica
 const StudentPublicCoachingSupportGuidePage = lazy(() => import('./pages/StudentPublicCoachingSupportGuidePage'));
 const FeeReceiptDirectoryWorkspace = lazy(() => import('./pages/FeeReceiptDirectoryWorkspace'));
 const StudentCareerCounsellingCentreGuidePage = lazy(() => import('./pages/StudentCareerCounsellingCentreGuidePage'));
-const StudentApprenticeshipComparisonPage = lazy(() => import('./pages/StudentApprenticeshipComparisonPage'));
 const DepartmentEscalationGuideWorkspace = lazy(() => import('./pages/DepartmentEscalationGuideWorkspace'));
 const ComplaintAcknowledgementSlipWorkspace = lazy(() => import('./pages/ComplaintAcknowledgementSlipWorkspace'));
 const GrievanceSlaPlannerWorkspace = lazy(() => import('./pages/GrievanceSlaPlannerWorkspace'));
@@ -103,6 +104,7 @@ const ElectricalHazardReportingGuide = lazy(() => import('./pages/ElectricalHaza
 const StructuredFeedbackWorkspace = lazy(() => import('./pages/StructuredFeedbackWorkspace'));
 const GrievancePreparationWorksheet = lazy(() => import('./pages/GrievancePreparationWorksheet'));
 const TranslationWorkspace = lazy(() => import('./pages/TranslationWorkspace'));
+const NoticeTranslationReviewPage = lazy(() => import('./pages/NoticeTranslationReviewPage'));
 const OfflineDirectoryCacheWorkspace = lazy(() => import('./pages/OfflineDirectoryCacheWorkspace'));
 const SubmissionReceiptsWorkspace = lazy(() => import('./pages/SubmissionReceiptsWorkspace'));
 const InternationalDocumentCourierWorkspace = lazy(() => import('./pages/InternationalDocumentCourierWorkspace'));
@@ -135,6 +137,7 @@ const ApplicationDeadlineRulesPage = lazy(() => import('./pages/ApplicationDeadl
 const NotFound = lazy(() => import('./pages/NotFound'));
 const VerifyEmail = lazy(() => import('./pages/VerifyEmail'));
 const AadhaarGuidePage = lazy(() => import('./pages/AadhaarGuidePage'));
+const StudentCommunityCertificateGuide = lazy(() => import('./pages/StudentCommunityCertificateGuide'));
 const StudentDomicileResidenceGuide = lazy(() => import('./pages/StudentDomicileResidenceGuide'));
 const StudentTransportConcessionAssistant = lazy(() => import('./pages/StudentTransportConcessionAssistant'));
 const AccommodationRequestGuidePage = lazy(() => import('./pages/AccommodationRequestGuidePage'));
@@ -482,6 +485,7 @@ function AppRoot() {
                             <Route path="/fire-noc-guide" element={<FireSafetyGuidePage />} />
                             <Route path="/services/transgender-certificate-welcome" element={<TransgenderCertificateWelfarePage />} />
                             <Route path="/transgender-certificate-welcome" element={<TransgenderCertificateWelfarePage />} />
+                            <Route path="/student-support/apprenticeship-comparison" element={<StudentApprenticeshipComparisonPage />} />
                             <Route path="/services/transgender-certificate-welfare" element={<TransgenderCertificateWelfarePage />} />
                             <Route path="/transgender-certificate-welfare" element={<TransgenderCertificateWelfarePage />} />
                             <Route path="/services/tree-permission-guide" element={<TreePermissionGuidePage />} />
@@ -1230,7 +1234,6 @@ function AppRoot() {
                             <Route path="/international-journey/:guideId" element={<InternationalJourneyWorkspace />} />
                             <Route path="/overseas-source-registry" element={<OverseasRuleVerificationPage />} />
                             <Route path="/student-support/skill-certificate-verification" element={<StudentSkillCertificateGuidePage />} />
-                            <Route path="/student-support/apprenticeship-comparison" element={<StudentApprenticeshipComparisonPage />} />
                             <Route path="/international-rule-changes" element={<OverseasRuleVerificationPage />} />
                             <Route path="/family-emergency-vault" element={<FamilyEmergencyVaultPage />} />
                             <Route path="/overseas-emergency-vault" element={<FamilyEmergencyVaultPage />} />
@@ -1241,10 +1244,12 @@ function AppRoot() {
                             <Route path="/international-document-courier" element={<InternationalDocumentCourierWorkspace />} />
                             <Route path="internship-agreement-bond" element={<InternshipAgreementBondGuide />} />
                             <Route path="/international-support" element={<InternationalSupportHub />} />
+                            <Route path="/student-community-certificate-guide" element={<StudentCommunityCertificateGuide />} />
                             <Route path="/student-domicile-residence-guide" element={<StudentDomicileResidenceGuide />} />
                             <Route path="/student-transport-concession-assistant" element={<StudentTransportConcessionAssistant />} />
                             <Route path="/document-courier-checklist" element={<InternationalDocumentCourierWorkspace />} />
 
+                            <Route path="/aadhaar-update" element={<StudentGuide4535 />} />
                             <Route path="/campus-harassment-reporting-guide" element={<CampusHarassmentReportingGuidePage />} />
                             <Route path="/coaching-edtech-complaint-guide" element={<CoachingEdtechComplaintGuidePage />} />
                             <Route path="/internship-offer-verification" element={<InternshipOfferVerificationPage />} />
