@@ -1,3 +1,4 @@
+import JobVerification from '../components/jobVerification/JobVerification';
 import PropertyPlanner from '../components/propertyPlanner/PropertyPlanner';
 import ApostillePlanner from '../components/apostille/ApostillePlanner';
 import OciNavigator from '../components/ociNavigator/OciNavigator';
@@ -621,6 +622,7 @@ export default function InternationalServicesAccessPage({
         )}
       </header>
       <ApostillePlanner />
+      <JobVerification />
 
       <section className="isa-controls-grid isa-no-print" aria-label="Jurisdiction, language and bandwidth controls">
         <div className="isa-field">
