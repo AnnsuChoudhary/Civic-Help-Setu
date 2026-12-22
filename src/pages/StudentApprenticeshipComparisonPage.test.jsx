@@ -19,7 +19,7 @@ describe('StudentApprenticeshipComparisonPage', () => {
   });
   it('states issue-specific safeguards', () => {
     const html = renderToStaticMarkup(<StudentApprenticeshipComparisonPage />);
-    expect(html.toLowerCase()).toContain('not a guarantee');
+    expect(html.toLowerCase()).toContain('does not confirm a current vacancy');
     expect(html.toLowerCase()).toContain('passwords');
     expect(html).toContain('not sent to any portal');
   });
