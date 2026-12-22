@@ -21,7 +21,7 @@ export default function CategoryBreadcrumbs({
   }
 
   return (
-    <nav aria-label="Breadcrumb" className="mb-4 max-w-full">
+    <nav aria-label="Service location breadcrumb trail" className="mb-4 max-w-full">
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm">
         {items.map((item, idx) => (
           <li key={item.id} className="flex min-w-0 max-w-full items-center gap-2">
