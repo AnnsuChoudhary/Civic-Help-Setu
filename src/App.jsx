@@ -42,6 +42,7 @@ const InternshipOfferVerificationPage = lazy(() => import('./pages/InternshipOff
 const InternshipStipendNavigatorPage = lazy(() => import('./pages/InternshipStipendNavigatorPage'));
 const InternshipWorkHoursSafetyPage = lazy(() => import('./pages/InternshipWorkHoursSafetyPage'));
 const InternshipCertificateLetterPage = lazy(() => import('./pages/InternshipCertificateLetterPage'));
+const StudentCareerFairRegistrationGuidePage = lazy(() => import('./pages/StudentCareerFairRegistrationGuidePage'));
 const Home = lazy(() => import('./pages/Home'));
 const StudentInnovationGrantGuidePage = lazy(() => import('./pages/StudentInnovationGrantGuidePage'));
 const Login = lazy(() => import('./pages/Login'));
@@ -480,6 +481,7 @@ function AppRoot() {
                             <Route path="/explainable-recommendations" element={<ExplainableServiceRankerWorkspace />} />
                             <Route path="/services/aadhaar-guide" element={<AadhaarGuidePage />} />
                             <Route path="/aadhaar-guide" element={<AadhaarGuidePage />} />
+                            <Route path="/student-support/career-fair-registration" element={<StudentCareerFairRegistrationGuidePage />} />
 
                             <Route path="/national-civic-document-hub" element={<NationalCivicDocumentHub />} />
                             <Route path="/national-civic-document-hub/" element={<NationalCivicDocumentHub />} />
