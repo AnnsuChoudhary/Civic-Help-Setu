@@ -1,3 +1,4 @@
+import Repatriation from '../components/repatriation/Repatriation';
 import PropertyPlanner from '../components/propertyPlanner/PropertyPlanner';
 import ApostillePlanner from '../components/apostille/ApostillePlanner';
 import OciNavigator from '../components/ociNavigator/OciNavigator';
@@ -620,6 +621,7 @@ export default function InternationalServicesAccessPage({
           </div>
         )}
       </header>
+      <Repatriation />
       <ApostillePlanner />
 
       <section className="isa-controls-grid isa-no-print" aria-label="Jurisdiction, language and bandwidth controls">
