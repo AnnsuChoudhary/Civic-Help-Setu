@@ -2022,6 +2022,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: KeyRound
               })}
 
+              {renderNavLink({ to: '/first-time-voter-guide', label: "Student Voter Registration and Electoral Literacy Guide for First-Time Voters", activeTarget: '/first-time-voter-guide' })}
+
               {renderNavLink({
                 to: '/international-support',
                 activeTarget: '/international-support',
