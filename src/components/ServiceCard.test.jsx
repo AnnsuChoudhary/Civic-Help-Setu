@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import ServiceCard from './ServiceCard';
 import { LanguageProvider } from '../context/LanguageContext';
+import { SERVICE_ACTION_LABELS } from '../utils/serviceActionLabels';
 
 describe('ServiceCard component (#568)', () => {
   beforeEach(() => {
@@ -49,7 +50,8 @@ describe('ServiceCard component (#568)', () => {
     const html = renderCard();
 
     expect(html).toContain('href="/services/pan-card"');
-    expect(html).toContain('View Guide');
+    expect(html).toContain(SERVICE_ACTION_LABELS.openGuide);
+    expect(html).not.toContain('View Guide');
     expect(html).toContain('15-20 days');
   });
 
