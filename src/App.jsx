@@ -154,6 +154,7 @@ const ApplicationDeadlineRulesPage = lazy(() => import('./pages/ApplicationDeadl
 const NotFound = lazy(() => import('./pages/NotFound'));
 const VerifyEmail = lazy(() => import('./pages/VerifyEmail'));
 const AadhaarGuidePage = lazy(() => import('./pages/AadhaarGuidePage'));
+const StudentIncomeCertificateGuide = lazy(() => import('./pages/StudentIncomeCertificateGuide'));
 const StudentAadhaarUpdateAppointmentPage = lazy(() => import('./pages/StudentAadhaarUpdateAppointmentPage'));
 const StudentCommunityCertificateGuide = lazy(() => import('./pages/StudentCommunityCertificateGuide'));
 const StudentDomicileResidenceGuide = lazy(() => import('./pages/StudentDomicileResidenceGuide'));
@@ -1294,6 +1295,7 @@ function AppRoot() {
                             <Route path="/international-document-courier" element={<InternationalDocumentCourierWorkspace />} />
                             <Route path="internship-agreement-bond" element={<InternshipAgreementBondGuide />} />
                             <Route path="/international-support" element={<InternationalSupportHub />} />
+                            <Route path="/student-income-certificate-guide" element={<StudentIncomeCertificateGuide />} />
                             <Route path="/student-community-certificate-guide" element={<StudentCommunityCertificateGuide />} />
                             <Route path="/student-domicile-residence-guide" element={<StudentDomicileResidenceGuide />} />
                             <Route path="/student-transport-concession-assistant" element={<StudentTransportConcessionAssistant />} />

@@ -2022,6 +2022,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: KeyRound
               })}
 
+              {renderNavLink({ to: '/student-income-certificate-guide', label: 'Student Income Certificate Guide', icon: GraduationCap })}
+
               {renderNavLink({ to: '/campus-road-safety', label: "Student Road Safety and Traffic Hazard Reporting Near Institutions", activeTarget: '/campus-road-safety' })}
 
               {renderNavLink({ to: '/first-time-voter-guide', label: "Student Voter Registration and Electoral Literacy Guide for First-Time Voters", activeTarget: '/first-time-voter-guide' })}
