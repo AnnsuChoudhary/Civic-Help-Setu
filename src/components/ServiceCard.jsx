@@ -6,6 +6,7 @@ import ApplicabilityBadge from './services/ApplicabilityBadge';
 import ServiceOverview from './services/ServiceOverview';
 import ServiceSearchMatchExplanation from './services/ServiceSearchMatchExplanation';
 import './services/ServiceSearchMatchExplanation.css';
+import './ServiceCardResponsive.css';
 import { SERVICE_ACTION_LABELS } from '../utils/serviceActionLabels';
 
 const getDifficultyBadge = (diff = '') => {
@@ -38,12 +39,12 @@ const ServiceCard = ({
     ? {
         role: 'group',
         'aria-label': `${service.name || 'Synthetic service'} card preview`,
-        className: 'card service-card service-card--preview',
+        className: 'card service-card service-card--preview service-card-responsive',
       }
     : {
         to: `/services/${service.id}`,
-        className: 'card service-card',
-        'aria-label': `View service guide: ${service.name || 'service details'}`, 
+        className: 'card service-card service-card-responsive',
+        'aria-label': `View service guide: ${service.name || 'service details'}`,
       };
 
   const card = (
