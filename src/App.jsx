@@ -108,6 +108,7 @@ const OfflineDirectoryCacheWorkspace = lazy(() => import('./pages/OfflineDirecto
 const SubmissionReceiptsWorkspace = lazy(() => import('./pages/SubmissionReceiptsWorkspace'));
 const InternationalDocumentCourierWorkspace = lazy(() => import('./pages/InternationalDocumentCourierWorkspace'));
 const InternshipAgreementBondGuide = lazy(() => import('./features/internship-guides/issue-4542/GuidePage'));
+const StudentPassportReadinessGuidePage = lazy(() => import('./pages/StudentPassportReadinessGuidePage'));
 const InternationalSupportHub = lazy(() => import('./pages/InternationalSupportHub'));
 const ApplicationStatusAuditWorkspace = lazy(() => import('./pages/ApplicationStatusAuditWorkspace'));
 const BulkEditPreviewWorkspace = lazy(() => import('./pages/BulkEditPreviewWorkspace'));
@@ -115,7 +116,6 @@ const ScheduledPublicationWorkspace = lazy(() => import('./pages/ScheduledPublic
 const CatalogDuplicateReviewWorkspace = lazy(() => import('./pages/CatalogDuplicateReviewWorkspace'));
 const ServiceArchiveRestoreWorkspace = lazy(() => import('./pages/ServiceArchiveRestoreWorkspace'));
 const CatalogChangeReasonWorkspace = lazy(() => import('./pages/CatalogChangeReasonWorkspace'));
-const StudentPassportReadinessGuidePage = lazy(() => import('./pages/StudentPassportReadinessGuidePage'));
 const ContentChangeSummaryWorkspace = lazy(() => import('./pages/ContentChangeSummaryWorkspace'));
 const RoleScopedCatalogPermissionsWorkspace = lazy(() => import('./pages/RoleScopedCatalogPermissionsWorkspace'));
 const StaleServiceReviewQueueWorkspace = lazy(() => import('./pages/StaleServiceReviewQueueWorkspace'));
@@ -544,6 +544,7 @@ function AppRoot() {
                             <Route path="/services/ward-budget-proposal" element={<WardBudgetWorkspace />} />
                             <Route path="/ward-budget" element={<WardBudgetWorkspace />} />
                             <Route path="/ward-budget/:id" element={<WardBudgetWorkspace />} />
+                            <Route path="/student-support/passport-readiness" element={<StudentPassportReadinessGuidePage />} />
                             <Route path="/digital-twin" element={<CivicWorkflowDigitalTwinWorkspace />} />
                             <Route path="/eligibility-compare" element={<EligibilityCompareWorkspacePage />} />
                             <Route path="/compare-jurisdictions" element={<JurisdictionRequirementComparisonPage />} />
@@ -553,7 +554,6 @@ function AppRoot() {
                             <Route path="/acronyms" element={<Acronyms />} />
                             <Route path="/accommodation-request" element={<AccommodationRequestGuidePage />} />
                             <Route path="/learn/*" element={<LearnRoutes />} />
-                            <Route path="/student-support/passport-readiness" element={<StudentPassportReadinessGuidePage />} />
                             <Route path="/application-status-guide" element={<ApplicationStatusGuidePage />} />
                             <Route path="/relief-readiness" element={<ReliefDocumentReadinessPage />} />
                             <Route path="/eligibility" element={<Eligibility />} />
