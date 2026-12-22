@@ -120,6 +120,7 @@ const CatalogChangeReasonWorkspace = lazy(() => import('./pages/CatalogChangeRea
 const ContentChangeSummaryWorkspace = lazy(() => import('./pages/ContentChangeSummaryWorkspace'));
 const RoleScopedCatalogPermissionsWorkspace = lazy(() => import('./pages/RoleScopedCatalogPermissionsWorkspace'));
 const StaleServiceReviewQueueWorkspace = lazy(() => import('./pages/StaleServiceReviewQueueWorkspace'));
+const StudentEDistrictStatusGuidePage = lazy(() => import('./pages/StudentEDistrictStatusGuidePage'));
 const Saved = lazy(() => import('./pages/Saved'));
 const Vault = lazy(() => import('./pages/Vault'));
 const Profile = lazy(() => import('./pages/Profile'));
@@ -591,6 +592,7 @@ function AppRoot() {
                             <Route path="/tender-readiness" element={<TenderReadinessWorkspace />} />
                             <Route path="/procurement-monitor" element={<ProcurementAccessibilityMonitorPage />} />
                             <Route path="/tender-accessibility-monitor" element={<ProcurementAccessibilityMonitorPage />} />
+                            <Route path="/student-support/edistrict-status-escalation" element={<StudentEDistrictStatusGuidePage />} />
                             <Route path="/public-works-tracker" element={<PublicWorksMilestoneTrackerPage />} />
                             <Route path="/tender-milestone-tracker" element={<PublicWorksMilestoneTrackerPage />} />
                             <Route path="/open-contracting" element={<OpenContractingWorkspace />} />
