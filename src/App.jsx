@@ -304,6 +304,7 @@ const ServiceChangeSandboxWorkspace = lazy(() => import('./pages/ServiceChangeSa
 const PrivacySafeServiceFeedbackPage = lazy(() => import('./pages/PrivacySafeServiceFeedbackPage'));
 const DocumentChecklistPrintView = lazy(() => import('./pages/DocumentChecklistPrintView'));
 const BiharBalikaProtsahanPage = lazy(() => import('./pages/BiharBalikaProtsahanPage'));
+const StudentCampusElectricityComplaintGuidePage = lazy(() => import('./pages/StudentCampusElectricityComplaintGuidePage'));
 const WbKanyashreePathwaysPage = lazy(() => import('./pages/WbKanyashreePathwaysPage'));
 const MpBirthCorrectionGuidePage = lazy(() => import('./pages/MpBirthCorrectionGuidePage'));
 const WeighbridgeMeasurementGuidePage = lazy(() => import('./pages/WeighbridgeMeasurementGuidePage'));
@@ -733,6 +734,7 @@ function AppRoot() {
                             <Route path="/privacy-analytics" element={<PrivacySafeAnalyticsWorkspace />} />
                             <Route path="/contributor-verification-guide" element={<ContributorVerificationGuideWorkspace />} />
                             <Route path="/verify-data-guide" element={<ContributorVerificationGuideWorkspace />} />
+                            <Route path="/student-support/campus-electricity-complaints" element={<StudentCampusElectricityComplaintGuidePage />} />
                             <Route path="/catalog-completeness" element={<CatalogCompletenessWorkspace />} />
                             <Route path="/completeness-score" element={<CatalogCompletenessWorkspace />} />
                             <Route path="/official-url-validator" element={<OfficialUrlValidatorWorkspace />} />
