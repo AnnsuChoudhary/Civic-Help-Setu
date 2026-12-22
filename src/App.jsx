@@ -66,6 +66,7 @@ const StudentTransportSafetyGuidePage = lazy(() => import('./pages/StudentTransp
 const WaterBillVisualizerPage = lazy(() => import('./pages/WaterBillVisualizerPage'));
 const StudentConnectivityGuidePage = lazy(() => import('./pages/StudentConnectivityGuidePage'));
 const ServiceDetails = lazy(() => import('./pages/ServiceDetails'));
+const StudentExamFeeRefundGuidePage = lazy(() => import('./pages/StudentExamFeeRefundGuidePage'));
 const StudentInternshipCalendarGuidePage = lazy(() => import('./pages/StudentInternshipCalendarGuidePage'));
 const Acronyms = lazy(() => import('./pages/Acronyms'));
 const StudentSkillCertificateGuidePage = lazy(() => import('./pages/StudentSkillCertificateGuidePage'));
@@ -523,6 +524,7 @@ function AppRoot() {
                             <Route path="/market-measurement-complaint-guide" element={<WeighbridgeMeasurementGuidePage />} />
                             <Route path="/tree-permission-guide" element={<TreePermissionGuidePage />} />
                             <Route path="/student-support/fellowship-lifecycle" element={<StudentPublicFellowshipGuidePage />} />
+                            <Route path="/student-support/exam-fee-refund" element={<StudentExamFeeRefundGuidePage />} />
                             <Route path="/services/ward-issue-heatmap" element={<WardIssueHeatmapWorkspace />} />
                             <Route path="/student-support/internship-learning-record" element={<StudentInternshipLearningRecordPage />} />
                             <Route path="/ward-issue-heatmap" element={<WardIssueHeatmapWorkspace />} />
