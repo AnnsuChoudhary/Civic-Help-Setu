@@ -103,6 +103,7 @@ const VerifyEmail = lazy(() => import('./pages/VerifyEmail'));
 const AadhaarGuidePage = lazy(() => import('./pages/AadhaarGuidePage'));
 const AccommodationRequestGuidePage = lazy(() => import('./pages/AccommodationRequestGuidePage'));
 const InternationalStudentFraudPage = lazy(() => import('./features/international-student-fraud/pages/InternationalStudentFraudPage'));
+const StudentNutritionSupportGuidePage = lazy(() => import('./pages/StudentNutritionSupportGuidePage'));
 const LearnRoutes = lazy(() => import('./learn/LearnRoutes'));
 const PropertyTaxNoDuesGuidePage = lazy(() => import('./pages/PropertyTaxNoDuesGuidePage'));
 const SmallBusinessLicencePage = lazy(() => import('./pages/SmallBusinessLicencePage'));
@@ -1178,6 +1179,7 @@ function AppRoot() {
                             <Route path="/international-support" element={<InternationalSupportHub />} />
                             <Route path="/document-courier-checklist" element={<InternationalDocumentCourierWorkspace />} />
 
+                            <Route path="/student-support/nutrition-meal-support" element={<StudentNutritionSupportGuidePage />} />
                             <Route path="*" element={<NotFound />} />
                           </Routes>
                         </Suspense>
