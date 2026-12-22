@@ -297,6 +297,7 @@ const FilterToolbar = ({
                 role="status"
                 aria-live="polite"
                 aria-atomic="true"
+                aria-label="Service search progress"
                 aria-busy="true"
                 style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: 'var(--accent-main)', fontSize: '0.82rem', fontWeight: 600 }}
               >
