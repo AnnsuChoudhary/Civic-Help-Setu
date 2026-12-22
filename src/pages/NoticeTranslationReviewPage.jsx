@@ -395,8 +395,8 @@ export default function NoticeTranslationReviewPage() {
                 </div>
               ) : (
               <div style={{ padding: '0.5rem 1rem', background: SAFE_BG, border: SAFE_BORDER, borderRadius: '0.375rem', cursor: 'pointer', marginBottom: '1rem' }} onClick={() => setShowNewProposalForm(true)}>
-                <span style={{ fontWeight: '500', color: 'var(--text-primary)' }>+ Submit New Translation Proposal</span>
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginLeft: '0.5rem' }>({user?.role || 'viewer'})</span>
+                <span style={{ fontWeight: '500', color: 'var(--text-primary)' }}>+ Submit New Translation Proposal</span>
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginLeft: '0.5rem' }}>({user?.role || 'viewer'})</span>
               </div>
             )}
           </section>
