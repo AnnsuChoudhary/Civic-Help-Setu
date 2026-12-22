@@ -330,6 +330,7 @@ const FilterToolbar = ({
               type="button"
               onClick={onResetFilters}
               aria-label="Reset all filters"
+              title="Clear the search and every selected service filter"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
