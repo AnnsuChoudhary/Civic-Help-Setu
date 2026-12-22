@@ -60,6 +60,7 @@ const UpFloodRoutePlanner = lazy(() => import('./components/flood/UpFloodRoutePl
 const ComplaintEvidenceOrganizerPage = lazy(() => import('./pages/ComplaintEvidenceOrganizerPage'));
 const StudentDeviceAccessGuidePage = lazy(() => import('./pages/StudentDeviceAccessGuidePage'));
 const TextRouteDirectory = lazy(() => import('./components/flood/TextRouteDirectory'));
+const StudentExamAdmitCardCorrectionGuidePage = lazy(() => import('./pages/StudentExamAdmitCardCorrectionGuidePage'));
 const StudentFeeReimbursementGuidePage = lazy(() => import('./pages/StudentFeeReimbursementGuidePage'));
 const UpFloodResponseBoard = lazy(() => import('./pages/UpFloodResponseBoard'));
 const StudentTransportSafetyGuidePage = lazy(() => import('./pages/StudentTransportSafetyGuidePage'));
@@ -516,6 +517,7 @@ function AppRoot() {
                             <Route path="/west-bengal-kanyashree" element={<WbKanyashreePathwaysPage />} />
                             <Route path="/student-support/exam-revaluation-inspection" element={<StudentExamReviewGuidePage />} />
                             <Route path="/kanyashree-pathways" element={<WbKanyashreePathwaysPage />} />
+                            <Route path="/student-support/exam-admit-card-correction" element={<StudentExamAdmitCardCorrectionGuidePage />} />
                             <Route path="/madhya-pradesh-birth-correction" element={<MpBirthCorrectionGuidePage />} />
                             <Route path="/student-support/education-grievance-evidence" element={<StudentEducationGrievanceEvidencePage />} />
                             <Route path="/mp-birth-correction" element={<MpBirthCorrectionGuidePage />} />
