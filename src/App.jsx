@@ -108,6 +108,7 @@ const TranslationWorkspace = lazy(() => import('./pages/TranslationWorkspace'));
 const NoticeTranslationReviewPage = lazy(() => import('./pages/NoticeTranslationReviewPage'));
 const OfflineDirectoryCacheWorkspace = lazy(() => import('./pages/OfflineDirectoryCacheWorkspace'));
 const SubmissionReceiptsWorkspace = lazy(() => import('./pages/SubmissionReceiptsWorkspace'));
+const StudentGrievancePortalAssistantPage = lazy(() => import('./pages/StudentGrievancePortalAssistantPage'));
 const InternationalDocumentCourierWorkspace = lazy(() => import('./pages/InternationalDocumentCourierWorkspace'));
 const InternshipAgreementBondGuide = lazy(() => import('./features/internship-guides/issue-4542/GuidePage'));
 const InternationalSupportHub = lazy(() => import('./pages/InternationalSupportHub'));
@@ -577,6 +578,7 @@ function AppRoot() {
                             <Route path="/policy-timeline" element={<TemporalPolicyWorkspace />} />
                             <Route path="/nearby" element={<NearbyOffices />} />
                             <Route path="/nearby-offices" element={<NearbyOffices />} />
+                            <Route path="/student-support/grievance-portal-assistant" element={<StudentGrievancePortalAssistantPage />} />
                             <Route path="/plain-language-review" element={<PlainLanguageReviewPage />} />
                             <Route path="/public-notice-translation-review" element={<NoticeTranslationReviewPage />} />
                             <Route path="/comparison" element={<ComparisonWorkspace />} />
