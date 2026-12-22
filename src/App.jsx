@@ -156,6 +156,7 @@ const CivicWorksBoard = lazy(() => import('./pages/CivicWorksBoard'));
 const AccessibleOfficeDirectoryPage = lazy(() => import('./pages/AccessibleOfficeDirectoryPage'));
 const SignageClarityReporterPage = lazy(() => import('./pages/SignageClarityReporterPage'));
 const MicroVolunteerTaskBoard = lazy(() => import('./pages/MicroVolunteerTaskBoard'));
+const StudentBusStopAccessibilityReportPage = lazy(() => import('./pages/StudentBusStopAccessibilityReportPage'));
 const TreeHealthInventory = lazy(() => import('./pages/TreeHealthInventory'));
 const TreeHealthReportingWorkspace = lazy(() => import('./pages/TreeHealthReportingWorkspace'));
 const CrematoriumDirectory = lazy(() => import('./pages/CrematoriumDirectory'));
@@ -643,6 +644,7 @@ function AppRoot() {
                             <Route path="/services/:serviceId/complaint-coach" element={<ComplaintQualityCoachWorkspace />} />
                             {/* Civic case collaboration space with granular, revocable sharing */}
                             <Route path="/case-collaboration" element={<CaseCollaborationWorkspace />} />
+                            <Route path="/student-support/bus-stop-accessibility-reporting" element={<StudentBusStopAccessibilityReportPage />} />
                             {/* Civic service change sandbox with shadow traffic evaluation */}
                             <Route path="/service-change-sandbox" element={<ServiceChangeSandboxWorkspace />} />
 
