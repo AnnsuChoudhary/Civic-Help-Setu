@@ -78,6 +78,7 @@ const StudentEducationGrievanceEvidencePage = lazy(() => import('./pages/Student
 const EligibilityPolicyStaffWorkspace = lazy(() => import('./pages/EligibilityPolicyStaffWorkspace'));
 const StudentFeeWaiverRenewalGuidePage = lazy(() => import('./pages/StudentFeeWaiverRenewalGuidePage'));
 const TemporalPolicyWorkspace = lazy(() => import('./pages/TemporalPolicyWorkspace'));
+const StudentForeignCredentialRecognitionPage = lazy(() => import('./pages/StudentForeignCredentialRecognitionPage'));
 const StudentPublicFellowshipGuidePage = lazy(() => import('./pages/StudentPublicFellowshipGuidePage'));
 const NearbyOffices = lazy(() => import('./pages/NearbyOffices'));
 const StudentInternshipLearningRecordPage = lazy(() => import('./pages/StudentInternshipLearningRecordPage'));
@@ -540,6 +541,7 @@ function AppRoot() {
                             <Route path="/student-support/duplicate-marksheet-transcript" element={<StudentDuplicateAcademicRecordGuidePage />} />
                             {/* Civic-tech integration sandbox (#1916) */}
                             <Route path="/civic-tech-sandbox" element={<CivicTechIntegrationSandboxWorkspace />} />
+                            <Route path="/student-support/foreign-credential-recognition" element={<StudentForeignCredentialRecognitionPage />} />
                             <Route path="/student-support/migration-transfer-certificates" element={<StudentMigrationTransferGuidePage />} />
                             <Route path="/integration-sandbox" element={<CivicTechIntegrationSandboxWorkspace />} />
 
