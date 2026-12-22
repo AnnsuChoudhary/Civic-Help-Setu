@@ -244,6 +244,7 @@ const EnvironmentalConsultationBuilderPage = lazy(() => import('./pages/Environm
 const UpHeatwaveReliefMap = lazy(() => import('./pages/UpHeatwaveReliefMap'));
 const HeatwaveActionDashboardPage = lazy(() => import('./pages/HeatwaveActionDashboardPage'));
 const ComparisonWorkspace = lazy(() => import('./pages/ComparisonWorkspace'));
+const StudentServiceFeeExemptionGuidePage = lazy(() => import('./pages/StudentServiceFeeExemptionGuidePage'));
 const OfficeComparisonDetail = lazy(() => import('./pages/OfficeComparisonDetail'));
 const OfficeVerificationCampaignWorkspace = lazy(() => import('./pages/OfficeVerificationCampaignWorkspace'));
 const PublicToiletDirectory = lazy(() => import('./pages/PublicToiletDirectory'));
@@ -672,6 +673,7 @@ function AppRoot() {
                             <Route path="/services/disability-grievance-navigator" element={<DisabilityGrievanceNavigatorPage />} />
                             <Route path="/niramaya-guide" element={<NiramayaHealthInsuranceGuide />} />
                             <Route path="/services/niramaya-guide" element={<NiramayaHealthInsuranceGuide />} />
+                            <Route path="/student-support/service-fee-exemptions" element={<StudentServiceFeeExemptionGuidePage />} />
                             <Route path="/pwd-disaster-support" element={<PwdDisasterSupportPage />} />
                             <Route path="/services/pwd-disaster-support" element={<PwdDisasterSupportPage />} />
                             <Route path="/public-health-insurance-guide" element={<PublicHealthEntitlementGuidePage />} />
