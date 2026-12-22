@@ -94,6 +94,7 @@ const StudentCareerCounsellingCentreGuidePage = lazy(() => import('./pages/Stude
 const DepartmentEscalationGuideWorkspace = lazy(() => import('./pages/DepartmentEscalationGuideWorkspace'));
 const ComplaintAcknowledgementSlipWorkspace = lazy(() => import('./pages/ComplaintAcknowledgementSlipWorkspace'));
 const GrievanceSlaPlannerWorkspace = lazy(() => import('./pages/GrievanceSlaPlannerWorkspace'));
+const StudentExamCentreAccessibilityPage = lazy(() => import('./pages/StudentExamCentreAccessibilityPage'));
 const RtiCaseManagerWorkspace = lazy(() => import('./pages/RtiCaseManagerWorkspace'));
 const RtiPreparationEnginePage = lazy(() => import('./pages/RtiPreparationEnginePage'));
 const TenderWatchlistWorkspace = lazy(() => import('./pages/TenderWatchlistWorkspace'));
@@ -103,6 +104,7 @@ const ElectricalHazardReportingGuide = lazy(() => import('./pages/ElectricalHaza
 const StructuredFeedbackWorkspace = lazy(() => import('./pages/StructuredFeedbackWorkspace'));
 const GrievancePreparationWorksheet = lazy(() => import('./pages/GrievancePreparationWorksheet'));
 const TranslationWorkspace = lazy(() => import('./pages/TranslationWorkspace'));
+const NoticeTranslationReviewPage = lazy(() => import('./pages/NoticeTranslationReviewPage'));
 const OfflineDirectoryCacheWorkspace = lazy(() => import('./pages/OfflineDirectoryCacheWorkspace'));
 const SubmissionReceiptsWorkspace = lazy(() => import('./pages/SubmissionReceiptsWorkspace'));
 const InternationalDocumentCourierWorkspace = lazy(() => import('./pages/InternationalDocumentCourierWorkspace'));
@@ -156,7 +158,6 @@ const MicroVolunteerTaskBoard = lazy(() => import('./pages/MicroVolunteerTaskBoa
 const TreeHealthInventory = lazy(() => import('./pages/TreeHealthInventory'));
 const TreeHealthReportingWorkspace = lazy(() => import('./pages/TreeHealthReportingWorkspace'));
 const CrematoriumDirectory = lazy(() => import('./pages/CrematoriumDirectory'));
-const StudentExamCentreAccessibilityPage = lazy(() => import('./pages/StudentExamCentreAccessibilityPage'));
 const CremationBookingFeeAuditWorkspace = lazy(() => import('./pages/CremationBookingFeeAuditWorkspace'));
 const FairPriceShopBoard = lazy(() => import('./pages/FairPriceShopBoard'));
 const TenderReadinessWorkspace = lazy(() => import('./pages/TenderReadinessWorkspace'));
@@ -525,6 +526,7 @@ function AppRoot() {
 
                             {/* Public service journey benchmark and open evaluation dataset */}
                             <Route path="/journey-benchmark" element={<JourneyBenchmarkPage />} />
+                            <Route path="/student-support/exam-centre-accessibility" element={<StudentExamCentreAccessibilityPage />} />
                             <Route path="/student-support/public-coaching-assistance" element={<StudentPublicCoachingSupportGuidePage />} />
                             <Route path="/checklist-builder" element={<GuidedChecklistBuilderPage />} />
                             <Route path="/student-support/career-counselling-centres" element={<StudentCareerCounsellingCentreGuidePage />} />
@@ -569,7 +571,6 @@ function AppRoot() {
                             <Route path="/office-verification-campaigns" element={<OfficeVerificationCampaignWorkspace />} />
                             <Route path="/office-campaigns" element={<OfficeVerificationCampaignWorkspace />} />
                             <Route path="/crematorium-directory" element={<CrematoriumDirectory />} />
-                            <Route path="/student-support/exam-centre-accessibility" element={<StudentExamCentreAccessibilityPage />} />
                             <Route path="/crematoriums" element={<CrematoriumDirectory />} />
                             <Route path="/cremation-booking-fee-audit" element={<CremationBookingFeeAuditWorkspace />} />
                             <Route path="/services/cremation-booking-fee-audit" element={<CremationBookingFeeAuditWorkspace />} />
