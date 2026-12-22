@@ -33,6 +33,7 @@ import WardAnalyticsDashboard from './pages/WardAnalyticsDashboard';
 
 const ResourceExchangePage = lazy(() => import('./components/resource-exchange/ResourceExchangePage'));
 const Home = lazy(() => import('./pages/Home'));
+const StudentInnovationGrantGuidePage = lazy(() => import('./pages/StudentInnovationGrantGuidePage'));
 const Login = lazy(() => import('./pages/Login'));
 const StudentResearchGrantGuidePage = lazy(() => import('./pages/StudentResearchGrantGuidePage'));
 const SignUpPage = lazy(() => import('./pages/SignUp'));
@@ -1163,6 +1164,7 @@ function AppRoot() {
                             <Route path="/forest-commons-stewardship" element={<ForestCommonsGamePage />} />
                             <Route path="/forest-rights-map-game" element={<ForestCommonsGamePage />} />
                             <Route path="/international-services" element={<InternationalServicesAccessPage />} />
+                            <Route path="/student-support/innovation-prototype-grants" element={<StudentInnovationGrantGuidePage />} />
                             <Route path="/international-services-access" element={<InternationalServicesAccessPage />} />
                             <Route path="/overseas-services-guide" element={<InternationalServicesAccessPage />} />
                             <Route path="/overseas-rule-verification" element={<OverseasRuleVerificationPage />} />
