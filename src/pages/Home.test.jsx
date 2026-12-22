@@ -81,4 +81,45 @@ describe('Home Page Hero Hierarchy & Accessibility (#564, #565)', () => {
     expect(html).toContain('aria-label="Pause hero text animation"');
     expect(html).toContain('aria-live="polite"');
   });
+  it('explains the service journey with accurate, non-government-affiliation language', () => {
+    globalThis.window.matchMedia = vi.fn().mockImplementation(() => ({
+      matches: true, addListener: vi.fn(), removeListener: vi.fn(),
+      addEventListener: vi.fn(), removeEventListener: vi.fn()
+    }));
+    const html = renderHome();
+    expect(html).toContain('Find the right civic service with confidence');
+    expect(html).toContain('Choose a service');
+    expect(html).toContain('Review the requirements');
+    expect(html).toContain('Continue to the official portal');
+    expect(html).toContain('Applications and decisions are handled by the responsible authority');
+    expect(html).toContain('Browse service guides');
+  });
+
+  it('keeps the three-step journey ordered and labelled for assistive technology', () => {
+    globalThis.window.matchMedia = vi.fn().mockImplementation(() => ({
+      matches: true, addListener: vi.fn(), removeListener: vi.fn(),
+      addEventListener: vi.fn(), removeEventListener: vi.fn()
+    }));
+    const html = renderHome();
+    expect(html).toContain('aria-label="The three steps to use Civic Help Setu"');
+    const choose = html.indexOf('Choose a service');
+    const review = html.indexOf('Review the requirements');
+    const portal = html.indexOf('Continue to the official portal');
+    expect(choose).toBeGreaterThan(-1);
+    expect(review).toBeGreaterThan(choose);
+    expect(portal).toBeGreaterThan(review);
+  });
+
+  it('retains the independent-platform disclaimer and avoids promising outcomes', () => {
+    globalThis.window.matchMedia = vi.fn().mockImplementation(() => ({
+      matches: true, addListener: vi.fn(), removeListener: vi.fn(),
+      addEventListener: vi.fn(), removeEventListener: vi.fn()
+    }));
+    const html = renderHome();
+    expect(html).toContain('independent civic assistance platform');
+    expect(html).toContain('we do not submit applications for you');
+    expect(html).not.toContain('guaranteed approval');
+    expect(html).not.toContain('exact service required');
+  });
+
 });
