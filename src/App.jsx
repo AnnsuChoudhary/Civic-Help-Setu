@@ -144,6 +144,7 @@ const StudentTransportConcessionAssistant = lazy(() => import('./pages/StudentTr
 const AccommodationRequestGuidePage = lazy(() => import('./pages/AccommodationRequestGuidePage'));
 const InternationalStudentFraudPage = lazy(() => import('./features/international-student-fraud/pages/InternationalStudentFraudPage'));
 const LearnRoutes = lazy(() => import('./learn/LearnRoutes'));
+const StudentFirstTimeVoterGuidePage = lazy(() => import('./pages/StudentFirstTimeVoterGuidePage'));
 const PropertyTaxNoDuesGuidePage = lazy(() => import('./pages/PropertyTaxNoDuesGuidePage'));
 const SmallBusinessLicencePage = lazy(() => import('./pages/SmallBusinessLicencePage'));
 const TradeLicenceNocPlannerPage = lazy(() => import('./pages/TradeLicenceNocPlannerPage'));
@@ -619,6 +620,7 @@ function AppRoot() {
                             <Route path="/water-points" element={<WaterPointLocator />} />
                             <Route path="/water-standpost-repair" element={<WaterStandpostRepairWorkspace />} />
                             <Route path="/standpost-repair" element={<WaterStandpostRepairWorkspace />} />
+                            <Route path="/student-support/first-time-voter-guide" element={<StudentFirstTimeVoterGuidePage />} />
                             <Route path="/complaint-evidence" element={<ComplaintEvidenceOrganizerPage />} />
 
                             <Route path="/flood-planner" element={<UpFloodRoutePlanner />} />
