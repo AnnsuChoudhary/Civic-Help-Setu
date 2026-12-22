@@ -256,6 +256,7 @@ const StreetlightOutageReportingWorkspace = lazy(() => import('./pages/Streetlig
 const ReliefOperationsWorkspace = lazy(() => import('./pages/ReliefOperationsWorkspace'));
 const DisasterReliefBoardWorkspace = lazy(() => import('./pages/DisasterReliefBoardWorkspace'));
 const FloodDepthReportingWorkspace = lazy(() => import('./pages/FloodDepthReportingWorkspace'));
+const StudentBankDBTReadinessPage = lazy(() => import('./pages/StudentBankDBTReadinessPage'));
 const GhgInventoryWorkspace = lazy(() => import('./pages/GhgInventoryWorkspace'));
 const OfflineEmergencyCardWorkspace = lazy(() => import('./pages/OfflineEmergencyCardWorkspace'));
 const PublicContactDirectoryPage = lazy(() => import('./pages/PublicContactDirectoryPage'));
@@ -682,6 +683,7 @@ function AppRoot() {
                             <Route path="/address-change-planner" element={<AddressChangePlanner />} />
                             <Route path="/address-change" element={<AddressChangePlanner />} />
                             <Route path="/deadline-calculator" element={<ApplicationDeadlineRulesPage />} />
+                            <Route path="/student-support/bank-dbt-readiness" element={<StudentBankDBTReadinessPage />} />
                             <Route path="/move-planner" element={<AddressChangePlanner />} />
                             <Route path="/safe-migration-game" element={<SafeMigrationGamePage />} />
                             <Route path="/safe-migration-planner" element={<SafeMigrationGamePage />} />
