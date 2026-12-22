@@ -103,6 +103,7 @@ const ElectricalHazardReportingGuide = lazy(() => import('./pages/ElectricalHaza
 const StructuredFeedbackWorkspace = lazy(() => import('./pages/StructuredFeedbackWorkspace'));
 const GrievancePreparationWorksheet = lazy(() => import('./pages/GrievancePreparationWorksheet'));
 const TranslationWorkspace = lazy(() => import('./pages/TranslationWorkspace'));
+const NoticeTranslationReviewPage = lazy(() => import('./pages/NoticeTranslationReviewPage'));
 const OfflineDirectoryCacheWorkspace = lazy(() => import('./pages/OfflineDirectoryCacheWorkspace'));
 const SubmissionReceiptsWorkspace = lazy(() => import('./pages/SubmissionReceiptsWorkspace'));
 const InternationalDocumentCourierWorkspace = lazy(() => import('./pages/InternationalDocumentCourierWorkspace'));
