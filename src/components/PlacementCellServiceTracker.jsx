@@ -22,9 +22,13 @@ export default function PlacementCellServiceTracker() {
   const [submittedOn, setSubmittedOn] = useState('');
   const [responseDue, setResponseDue] = useState('');
   const [details, setDetails] = useState('');
+  const [logDate, setLogDate] = useState('');
+  const [logAction, setLogAction] = useState('');
+  const [updates, setUpdates] = useState([]);
   const score = useMemo(() => Math.round(checked.length / SERVICE_STANDARDS.length * 100), [checked]);
   const toggle = (id) => setChecked((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
   const timeline = submittedOn && responseDue ? Math.max(0, Math.ceil((new Date(responseDue + 'T00:00:00') - new Date(submittedOn + 'T00:00:00')) / 86400000)) : null;
+  const addUpdate = () => { if (!logDate || !logAction.trim()) return; setUpdates((current) => [...current, { date: logDate, action: logAction.trim() }]); setLogAction(''); };
   const template = ['Subject: Request for placement-cell service clarification / grievance', '', 'Dear Placement Coordinator / Student Grievance Office,', '', 'I am writing about: ' + issueType, 'Recruitment / notice reference: ' + (reference.trim() || '[add reference]'), 'Date first raised: ' + (submittedOn || '[date]'), '', details.trim() || '[Describe the issue factually, including what response or correction is requested.]', '', 'Please acknowledge this request, identify the applicable published policy and share the expected response timeline and escalation contact.', '', 'Regards,', '[Name and student contact through an official channel]'].join('\n');
   const download = () => {
     const blob = new Blob([template + '\n\nStandards reviewed: ' + checked.join(', ')], { type: 'text/plain;charset=utf-8' });
@@ -53,6 +57,14 @@ export default function PlacementCellServiceTracker() {
       <label>Response date stated by institution (if any)<input type="date" value={responseDue} min={submittedOn || undefined} onChange={(event) => setResponseDue(event.target.value)} /></label>
     </div>
     {timeline !== null && <p role="status">Time between the two dates: {timeline} calendar days. This is a date calculation, not an official service deadline.</p>}
+    <h3>Contact and follow-up log</h3>
+    <p>Record each contact so that a later escalation can refer to a clear timeline. Avoid adding private identifiers or sensitive documents.</p>
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(150px, .5fr) minmax(220px, 1fr) auto', gap: '.75rem', alignItems: 'end' }}>
+      <label>Date<input type="date" value={logDate} onChange={(event) => setLogDate(event.target.value)} /></label>
+      <label>Action / response<input value={logAction} maxLength="240" onChange={(event) => setLogAction(event.target.value)} placeholder="e.g. emailed placement coordinator" /></label>
+      <button type="button" onClick={addUpdate} disabled={!logDate || !logAction.trim()}>Add log entry</button>
+    </div>
+    {updates.length > 0 && <ol aria-label="Placement grievance contact history">{updates.map((entry, index) => <li key={entry.date + entry.action + index}><strong>{entry.date}</strong> — {entry.action} <button type="button" onClick={() => setUpdates((current) => current.filter((_, itemIndex) => itemIndex !== index))} aria-label={'Remove log entry ' + (index + 1)}>Remove</button></li>)}</ol>}
     <label style={{ display: 'grid', gap: '.4rem' }}>Factual summary<textarea rows="4" maxLength="1200" value={details} onChange={(event) => setDetails(event.target.value)} placeholder="State what happened, when, which policy you checked and the outcome you are requesting." /></label>
     <button type="button" onClick={download}>Download written request</button>
   </section>;
