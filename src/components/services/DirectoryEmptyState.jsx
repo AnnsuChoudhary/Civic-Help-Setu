@@ -103,7 +103,7 @@ const DirectoryEmptyState = ({
     <section
       className="glass-panel animate-fade-in"
       role="status"
-      aria-labelledby="directory-empty-title"
+      aria-live="polite" aria-atomic="true" aria-labelledby="directory-empty-title"
       style={{
         textAlign: 'center',
         padding: 'clamp(2.5rem, 6vw, 4rem) clamp(1rem, 4vw, 2.5rem)',
