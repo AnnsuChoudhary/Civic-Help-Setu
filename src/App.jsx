@@ -134,6 +134,7 @@ const ApplicationDeadlineRulesPage = lazy(() => import('./pages/ApplicationDeadl
 const NotFound = lazy(() => import('./pages/NotFound'));
 const VerifyEmail = lazy(() => import('./pages/VerifyEmail'));
 const AadhaarGuidePage = lazy(() => import('./pages/AadhaarGuidePage'));
+const StudentTransportConcessionAssistant = lazy(() => import('./pages/StudentTransportConcessionAssistant'));
 const AccommodationRequestGuidePage = lazy(() => import('./pages/AccommodationRequestGuidePage'));
 const InternationalStudentFraudPage = lazy(() => import('./features/international-student-fraud/pages/InternationalStudentFraudPage'));
 const LearnRoutes = lazy(() => import('./learn/LearnRoutes'));
@@ -1237,6 +1238,7 @@ function AppRoot() {
                             <Route path="/international-document-courier" element={<InternationalDocumentCourierWorkspace />} />
                             <Route path="internship-agreement-bond" element={<InternshipAgreementBondGuide />} />
                             <Route path="/international-support" element={<InternationalSupportHub />} />
+                            <Route path="/student-transport-concession-assistant" element={<StudentTransportConcessionAssistant />} />
                             <Route path="/document-courier-checklist" element={<InternationalDocumentCourierWorkspace />} />
 
                             <Route path="/campus-harassment-reporting-guide" element={<CampusHarassmentReportingGuidePage />} />
