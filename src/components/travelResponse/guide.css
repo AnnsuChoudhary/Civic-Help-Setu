@@ -1,0 +1,46 @@
+.travel-response {
+  margin-block: 1rem;
+  padding: clamp(.8rem, 3vw, 1.6rem);
+  color: #15364a;
+  background: #f3faf9;
+  border: 1px solid #8ab9b6;
+  border-radius: 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.travel-response summary { font-size: 1.12rem; font-weight: 700; cursor: pointer; }
+.travel-response a { color: #005c68; text-decoration: underline; }
+.travel-response :focus-visible { outline: 3px solid #b54c00; outline-offset: 3px; }
+.tr3930-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.tr3930-fields label, .travel-response fieldset { min-width: 0; }
+.tr3930-fields select, .tr3930-actions button {
+  font: inherit;
+  padding: .6rem;
+  border: 1px solid #52767a;
+  border-radius: .45rem;
+  background: white;
+  color: #15364a;
+}
+.tr3930-fields select { display: block; width: 100%; }
+.tr3930-fields span { display: none; }
+.travel-response fieldset label { display: flex; align-items: baseline; padding: .5rem; gap: .6rem; }
+.travel-response input[type=checkbox] { width: 1rem; height: 1rem; flex: none; }
+.tr3930-actions button { margin: .3rem .6rem .3rem 0; cursor: pointer; }
+.tr3930-actions button:disabled { opacity: .6; cursor: default; }
+@media print {
+  body:has(.travel-response[data-print]) :is(header, footer, nav, aside, .isa-page > :not(.travel-response)),
+  .travel-response .tr3930-actions, .tr3930-fields select { display: none !important; }
+  .tr3930-fields span { display: block; font-weight: bold; }
+  .travel-response li a::after { content: " (" attr(href) ")"; }
+  .travel-response { color: black; background: white; border: none; }
+}
+.tr3930-task { border-bottom: 1px solid #bdd4d2; padding-block: .65rem; }
+.tr3930-task input[type=date] { max-width: 100%; font: inherit; color: #15364a; background: white; padding: .4rem; border: 1px solid #52767a; }
+.travel-response .tr3930-task label { flex-wrap: wrap; }
+.tr3930-task span { flex: 1; min-width: 9rem; }
+@media print {
+  body:has(.travel-response[data-print]) .isa-page > .travel-response[open][data-print] { display: block !important; }
+  .tr3930-task { break-inside: avoid; }
+}
+.tr3930-urgent { background: #fff5e6; color: #532b0a; border-left: .35rem solid #aa4900; padding: .85rem; margin-block: 1rem; }
+.tr3930-urgent h2 { margin: 0; }
