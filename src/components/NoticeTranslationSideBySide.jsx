@@ -118,8 +118,7 @@ function TextDiffHighlight({ officialText, translatedText, consistencyChecks }) 
           >
             <strong>Note:</strong> {consistencyChecks.filter((c) => c.consistencyStatus === 'conflicting').length} term(s) have conflicting translations. Review recommended.
           </p>
-        )
-      )}
+        )}
     </div>
   );
 }
@@ -133,7 +132,7 @@ export default function NoticeTranslationSideBySide({ noticeId, languageCode }) 
   const [translation, setTranslation] = useState(null);
   const [consistencyChecks, setConsistencyChecks] = useState([]);
   const [loading, setLoading] = useState(true);
-  [error, setError] = useState('');
+  const [error, setError] = useState('');
   const [staleDetection, setStaleDetection] = useState(null);
   const [showReviewForm, setShowReviewForm] = useState(false);
   const [reviewDecision, setReviewDecision] = useState({
