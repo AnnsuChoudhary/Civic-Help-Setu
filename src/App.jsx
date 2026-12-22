@@ -32,6 +32,7 @@ import WardAnalyticsDashboard from './pages/WardAnalyticsDashboard';
 
 
 const ResourceExchangePage = lazy(() => import('./components/resource-exchange/ResourceExchangePage'));
+const StudentSportsFacilityGuidePage = lazy(() => import('./pages/StudentSportsFacilityGuidePage'));
 const Home = lazy(() => import('./pages/Home'));
 const Login = lazy(() => import('./pages/Login'));
 const SignUpPage = lazy(() => import('./pages/SignUp'));
@@ -1056,6 +1057,7 @@ function AppRoot() {
                             <Route path="/department-routing" element={<GrievanceDepartmentRoutingWorkspace />} />
                             <Route path="/issue-category-guide" element={<CivicIssueCategoryGuidePage />} />
                             <Route path="/complaint-categories" element={<CivicIssueCategoryGuidePage />} />
+                            <Route path="/student-support/public-sports-facilities" element={<StudentSportsFacilityGuidePage />} />
                             <Route path="/grievance-completeness-coach" element={<GrievanceCompletenessCoachWorkspace />} />
                             <Route path="/grievance-coach" element={<GrievanceCompletenessCoachWorkspace />} />
                             <Route path="/accessibility-barrier-sla" element={<AccessibilityBarrierSlaDashboard />} />
