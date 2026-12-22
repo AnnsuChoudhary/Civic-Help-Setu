@@ -36,6 +36,7 @@ const Home = lazy(() => import('./pages/Home'));
 const Login = lazy(() => import('./pages/Login'));
 const SignUpPage = lazy(() => import('./pages/SignUp'));
 const SSOCallback = lazy(() => import('./pages/SSOCallback'));
+const StudentNutritionSupportGuidePage = lazy(() => import('./pages/StudentNutritionSupportGuidePage'));
 const Assistant = lazy(() => import('./pages/Assistant'));
 const CounterJourney = lazy(() => import('./pages/CounterJourney'));
 const NationalCivicDocumentHub = lazy(() => import('./pages/NationalCivicDocumentHub'));
@@ -103,7 +104,6 @@ const VerifyEmail = lazy(() => import('./pages/VerifyEmail'));
 const AadhaarGuidePage = lazy(() => import('./pages/AadhaarGuidePage'));
 const AccommodationRequestGuidePage = lazy(() => import('./pages/AccommodationRequestGuidePage'));
 const InternationalStudentFraudPage = lazy(() => import('./features/international-student-fraud/pages/InternationalStudentFraudPage'));
-const StudentNutritionSupportGuidePage = lazy(() => import('./pages/StudentNutritionSupportGuidePage'));
 const LearnRoutes = lazy(() => import('./learn/LearnRoutes'));
 const PropertyTaxNoDuesGuidePage = lazy(() => import('./pages/PropertyTaxNoDuesGuidePage'));
 const SmallBusinessLicencePage = lazy(() => import('./pages/SmallBusinessLicencePage'));
@@ -1165,6 +1165,7 @@ function AppRoot() {
                             <Route path="/overseas-rule-verification" element={<OverseasRuleVerificationPage />} />
                             <Route path="/overseas-tax-residency" element={<OverseasTaxResidencyPage />} />
                             <Route path="/dtaa-navigator" element={<OverseasTaxResidencyPage />} />
+                            <Route path="/student-support/nutrition-meal-support" element={<StudentNutritionSupportGuidePage />} />
                             <Route path="/services/overseas-tax-residency" element={<OverseasTaxResidencyPage />} />
                             <Route path="/international-journey/:guideId" element={<InternationalJourneyWorkspace />} />
                             <Route path="/overseas-source-registry" element={<OverseasRuleVerificationPage />} />
@@ -1179,7 +1180,6 @@ function AppRoot() {
                             <Route path="/international-support" element={<InternationalSupportHub />} />
                             <Route path="/document-courier-checklist" element={<InternationalDocumentCourierWorkspace />} />
 
-                            <Route path="/student-support/nutrition-meal-support" element={<StudentNutritionSupportGuidePage />} />
                             <Route path="*" element={<NotFound />} />
                           </Routes>
                         </Suspense>
