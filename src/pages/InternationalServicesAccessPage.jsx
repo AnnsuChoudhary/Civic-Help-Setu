@@ -60,6 +60,7 @@ import MedicalReturn from '../components/medicalReturn/MedicalReturn';
 import FellowshipNavigator from '../components/fellowshipNavigator/FellowshipNavigator';
 import Emigration from '../components/emigration/Emigration';
 import ScholarshipTracker from '../components/scholarshipTracker/ScholarshipTracker';
+import ContractCheck from '../components/contractCheck/ContractCheck';
 import './InternationalServicesAccessPage.css';
 import PoaGuide from '../components/poaGuide/PoaGuide';
 
@@ -1288,6 +1289,7 @@ export default function InternationalServicesAccessPage({
       <FellowshipNavigator />
       <Emigration />
       <ScholarshipTracker />
+      <ContractCheck />
     </main>
   );
 }
