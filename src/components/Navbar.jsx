@@ -2022,6 +2022,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: KeyRound
               })}
 
+              {renderNavLink({ to: '/internship-certificate-resolution', label: "Internship Certificate and Experience Letter Non-Issuance Resolution", activeTarget: '/internship-certificate-resolution' })}
+
               {renderNavLink({
                 to: '/international-support',
                 activeTarget: '/international-support',
