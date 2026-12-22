@@ -32,6 +32,7 @@ import WardAnalyticsDashboard from './pages/WardAnalyticsDashboard';
 
 
 const ResourceExchangePage = lazy(() => import('./components/resource-exchange/ResourceExchangePage'));
+const StudentGuide4534 = lazy(() => import('./pages/StudentGuide4534'));
 const StudentGuide4535 = lazy(() => import('./pages/StudentGuide4535'));
 const StudentSportsFacilityGuidePage = lazy(() => import('./pages/StudentSportsFacilityGuidePage'));
 const CampusHarassmentReportingGuidePage = lazy(() => import('./pages/CampusHarassmentReportingGuidePage'));
@@ -124,6 +125,7 @@ const Profile = lazy(() => import('./pages/Profile'));
 const OpenSource = lazy(() => import('./pages/OpenSource'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Admin = lazy(() => import('./pages/Admin'));
+const StudentServiceFeeExemptionGuidePage = lazy(() => import('./pages/StudentServiceFeeExemptionGuidePage'));
 const CatalogBulkEditPage = lazy(() => import('./pages/CatalogBulkEditPage'));
 const TenantAdministrationWorkspace = lazy(() => import('./pages/TenantAdministrationWorkspace'));
 const SharedChecklistView = lazy(() => import('./pages/SharedChecklistView'));
@@ -157,7 +159,6 @@ const MicroVolunteerTaskBoard = lazy(() => import('./pages/MicroVolunteerTaskBoa
 const TreeHealthInventory = lazy(() => import('./pages/TreeHealthInventory'));
 const TreeHealthReportingWorkspace = lazy(() => import('./pages/TreeHealthReportingWorkspace'));
 const CrematoriumDirectory = lazy(() => import('./pages/CrematoriumDirectory'));
-const StudentServiceFeeExemptionGuidePage = lazy(() => import('./pages/StudentServiceFeeExemptionGuidePage'));
 const CremationBookingFeeAuditWorkspace = lazy(() => import('./pages/CremationBookingFeeAuditWorkspace'));
 const FairPriceShopBoard = lazy(() => import('./pages/FairPriceShopBoard'));
 const TenderReadinessWorkspace = lazy(() => import('./pages/TenderReadinessWorkspace'));
@@ -587,6 +588,7 @@ function AppRoot() {
                             <Route path="/municipal-contract-monitor" element={<MunicipalContractMonitorPage />} />
                             <Route path="/contract-monitor" element={<MunicipalContractMonitorPage />} />
                             <Route path="/contract-anomaly-simulator" element={<MunicipalContractMonitorPage />} />
+                            <Route path="/student-support/service-fee-exemptions" element={<StudentServiceFeeExemptionGuidePage />} />
                             <Route path="/community-facilities" element={<CommunityFacilityDirectory />} />
                             <Route path="/senior-pathway" element={<SeniorCitizenPathwayPage />} />
                             <Route path="/document-authenticity" element={<DocumentAuthenticityPage />} />
@@ -607,7 +609,6 @@ function AppRoot() {
                             <Route path="/neighbourhood-resource-exchange" element={<ResourceExchangePage />} />
                             <Route path="/water-tanker" element={<WaterTankerTracker />} />
                             <Route path="/water-tankers" element={<WaterTankerTracker />} />
-                            <Route path="/student-support/service-fee-exemptions" element={<StudentServiceFeeExemptionGuidePage />} />
                             <Route path="/roadworks" element={<RoadworkNoticeboard />} />
                             <Route path="/water-points" element={<WaterPointLocator />} />
                             <Route path="/water-standpost-repair" element={<WaterStandpostRepairWorkspace />} />
@@ -1249,6 +1250,7 @@ function AppRoot() {
                             <Route path="/student-transport-concession-assistant" element={<StudentTransportConcessionAssistant />} />
                             <Route path="/document-courier-checklist" element={<InternationalDocumentCourierWorkspace />} />
 
+                            <Route path="/first-time-voter-guide" element={<StudentGuide4534 />} />
                             <Route path="/aadhaar-update" element={<StudentGuide4535 />} />
                             <Route path="/campus-harassment-reporting-guide" element={<CampusHarassmentReportingGuidePage />} />
                             <Route path="/coaching-edtech-complaint-guide" element={<CoachingEdtechComplaintGuidePage />} />
