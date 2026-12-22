@@ -16,4 +16,12 @@ describe('PlacementFraudRiskChecker', () => {
     expect(screen.getByText(/Contact your bank or payment provider immediately/)).toBeTruthy();
     expect(screen.getByRole('link', { name: 'cybercrime.gov.in' })).toBeTruthy();
   });
+
+  it('tracks evidence items separately from risk indicators', () => {
+    render(<PlacementFraudRiskChecker />);
+    const evidence = screen.getByLabelText(/Original recruitment message/);
+    fireEvent.click(evidence);
+    expect(evidence.checked).toBe(true);
+    expect(screen.getByText(/Evidence preservation checklist/)).toBeTruthy();
+  });
 });
