@@ -2022,6 +2022,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: KeyRound
               })}
 
+              {renderNavLink({ to: '/apprenticeship-profile-correction', label: "Student Apprenticeship Portal Profile and Contract Correction Guide", activeTarget: '/apprenticeship-profile-correction' })}
+
               {renderNavLink({
                 to: '/international-support',
                 activeTarget: '/international-support',
