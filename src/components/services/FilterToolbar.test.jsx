@@ -70,7 +70,46 @@ describe('FilterToolbar grouping and header (#566)', () => {
 
     expect(html).toContain('active filters');
     expect(html).toContain('2 active');
-    expect(html).toContain('Reset all');
+    expect(html).toContain('Clear all');
+  });
+
+  it('renders a removable chip for every active filter and a clear-all action', () => {
+    const html = renderToStaticMarkup(
+      <MemoryRouter>
+        <FilterToolbar
+          {...defaultProps}
+          searchQuery="driving"
+          selectedDepartment="Transport"
+          selectedState="Delhi"
+          selectedBeneficiary="Students"
+          selectedScope="State"
+          selectedMode="Online"
+          selectedDifficulty="Easy"
+          hasActiveFilters
+        />
+      </MemoryRouter>
+    );
+
+    expect(html).toContain('aria-label="Active service filters"');
+    expect(html).toContain('Search: driving');
+    expect(html).toContain('Department: Transport');
+    expect(html).toContain('State: Delhi');
+    expect(html).toContain('Beneficiary: Students');
+    expect(html).toContain('Scope: State');
+    expect(html).toContain('Mode: Online');
+    expect(html).toContain('Difficulty: Easy');
+    expect(html).toContain('aria-label="Remove Search: driving filter"');
+    expect(html).toContain('aria-label="Remove Department: Transport filter"');
+    expect(html).toContain('Clear all');
+  });
+
+  it('does not render the active filter chip region when all filters are at their defaults', () => {
+    const html = renderToStaticMarkup(
+      <MemoryRouter><FilterToolbar {...defaultProps} /></MemoryRouter>
+    );
+
+    expect(html).not.toContain('aria-label="Active service filters"');
+    expect(html).not.toContain('active-filter-chip');
   });
 
   it('renders mode and difficulty filter facet buttons with correct aria-pressed states', () => {

@@ -3,17 +3,31 @@ import {
   Phone,
   Clock,
   ShieldCheck,
+  ShieldAlert,
   FileText,
   AlertCircle,
   CheckCircle2,
   BookmarkCheck,
   Send,
   Flag,
+  CalendarClock,
+  Info,
 } from 'lucide-react';
-import { getVerificationFreshness, formatVerificationDate } from '../../services/sourceVerificationService';
+import { formatVerificationDate } from '../../services/sourceVerificationService';
+import { evaluateSourceFreshness } from '../../services/waterTankerService';
+import { safeHttpUrl, safeTelHref } from '../../utils/safeContent';
+
+const SCHEDULE_STATUS_LABELS = {
+  published: 'Schedule Published',
+  missing: 'Missing (No Static Circular)',
+  conflicting: 'Conflicting Sources',
+  unverified: 'Unverified / Dynamic Depot Slot',
+  unavailable: 'Unavailable From Official Source',
+};
 
 export default function WaterTankerAuthorityCard({
   authority,
+  matchInfo = null,
   onLogRequest,
   onOpenChecklist,
   onOpenEscalation,
@@ -21,30 +35,47 @@ export default function WaterTankerAuthorityCard({
 }) {
   if (!authority) return null;
 
-  const freshness = getVerificationFreshness(authority.auditMetadata?.lastVerified);
-  const formattedVerifiedDate = formatVerificationDate(authority.auditMetadata?.lastVerified);
+  const freshness = evaluateSourceFreshness(authority);
+  const meta = authority.auditMetadata || {};
+  const formattedVerifiedDate = formatVerificationDate(meta.lastVerified);
+  const formattedPubDate = formatVerificationDate(meta.publicationDate);
+  const safeSourceUrl = safeHttpUrl(meta.sourceUrl);
+  const safeTariffUrl = safeHttpUrl(authority.pricingStructure?.officialOrderUrl);
+  const schedule = authority.publishedSchedule || {
+    status: 'missing',
+    summary: 'No static ward-level schedule circular recorded.',
+    sourceUrl: null,
+  };
+  const safeScheduleUrl = safeHttpUrl(schedule.sourceUrl);
+
+  const badgeColors = freshness.isCurrentVerifiedFact
+    ? { bg: 'rgba(16, 185, 129, 0.14)', color: '#047857' }
+    : freshness.status === 'stale'
+      ? { bg: 'rgba(245, 158, 11, 0.18)', color: '#92400e' }
+      : { bg: 'rgba(100, 116, 139, 0.16)', color: '#334155' };
 
   return (
-    <div
-      role="article"
+    <article
       aria-label={`${authority.name} information card`}
       style={{
         borderRadius: '1rem',
         border: '1px solid var(--border-color, #e2e8f0)',
         backgroundColor: 'var(--surface, #ffffff)',
         boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
-        padding: '1.5rem',
+        padding: '1.25rem',
         display: 'flex',
         flexDirection: 'column',
-        gap: '1.25rem',
+        gap: '1rem',
         position: 'relative',
+        minWidth: 0,
+        boxSizing: 'border-box',
       }}
     >
       {/* Header */}
       <div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.75rem' }}>
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.75rem', flexWrap: 'wrap' }}>
+          <div style={{ minWidth: 0, flex: '1 1 220px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap', marginBottom: '0.25rem' }}>
               <span
                 style={{
                   fontSize: '0.75rem',
@@ -52,73 +83,125 @@ export default function WaterTankerAuthorityCard({
                   padding: '0.15rem 0.5rem',
                   borderRadius: '0.375rem',
                   backgroundColor: 'rgba(37, 99, 235, 0.1)',
-                  color: 'var(--primary, #2563eb)',
+                  color: 'var(--primary, #1d4ed8)',
                 }}
               >
                 {authority.shortCode}
               </span>
-              <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary, #64748b)', fontWeight: 500 }}>
+              <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary, #475569)', fontWeight: 500 }}>
                 {authority.city}, {authority.state}
               </span>
+              <code style={{ fontSize: '0.7rem', color: 'var(--text-secondary, #475569)' }}>
+                {authority.id}
+              </code>
             </div>
-            <h3 style={{ fontSize: '1.15rem', fontWeight: 600, color: 'var(--text, #0f172a)', margin: 0 }}>
+            <h3 style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--text, #0f172a)', margin: 0, overflowWrap: 'anywhere' }}>
               {authority.name}
             </h3>
           </div>
 
-          {/* Audit Freshness Badge */}
+          {/* Freshness Badge (never claims stale records are verified current) */}
           <div
-            title={`Last audit verified on ${formattedVerifiedDate || 'Unknown'}`}
+            role="status"
+            title={`Last verified on ${formattedVerifiedDate || 'Unknown'} (interval: ${freshness.intervalDays}d)`}
             style={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.3rem',
-              fontSize: '0.75rem',
+              fontSize: '0.72rem',
               fontWeight: 600,
               padding: '0.25rem 0.6rem',
               borderRadius: '999px',
-              backgroundColor: freshness.badgeBg,
-              color: freshness.color,
-              whiteSpace: 'nowrap',
+              backgroundColor: badgeColors.bg,
+              color: badgeColors.color,
+              maxWidth: '100%',
             }}
           >
-            <ShieldCheck size={14} aria-hidden="true" />
+            {freshness.isCurrentVerifiedFact ? (
+              <ShieldCheck size={14} aria-hidden="true" />
+            ) : (
+              <ShieldAlert size={14} aria-hidden="true" />
+            )}
             <span>{freshness.label}</span>
           </div>
         </div>
 
-        <p style={{ margin: '0.35rem 0 0 0', fontSize: '0.85rem', color: 'var(--text-secondary, #64748b)' }}>
+        <p style={{ margin: '0.3rem 0 0 0', fontSize: '0.82rem', color: 'var(--text-secondary, #475569)' }}>
           {authority.managingAuthority}
         </p>
       </div>
 
-      {/* Pricing & Eligibility Summary */}
+      {/* Stale / Unverified Warning */}
+      {!freshness.isCurrentVerifiedFact && freshness.warning && (
+        <div
+          role="alert"
+          style={{
+            borderRadius: '0.5rem',
+            border: '1px solid #d97706',
+            backgroundColor: 'rgba(245, 158, 11, 0.12)',
+            padding: '0.65rem 0.8rem',
+            fontSize: '0.78rem',
+            color: '#78350f',
+            lineHeight: 1.45,
+            display: 'flex',
+            alignItems: 'flex-start',
+            gap: '0.5rem',
+          }}
+        >
+          <ShieldAlert size={16} style={{ flexShrink: 0, marginTop: '0.1rem' }} aria-hidden="true" />
+          <div>
+            <strong>Not Verified as Current:</strong> {freshness.warning}
+          </div>
+        </div>
+      )}
+
+      {/* Search Match Explanation */}
+      {matchInfo && matchInfo.matchedFields?.length > 0 && (
+        <div
+          style={{
+            borderRadius: '0.5rem',
+            backgroundColor: 'rgba(37, 99, 235, 0.06)',
+            border: '1px solid rgba(37, 99, 235, 0.2)',
+            padding: '0.55rem 0.75rem',
+            fontSize: '0.76rem',
+            color: 'var(--text, #0f172a)',
+            display: 'flex',
+            alignItems: 'flex-start',
+            gap: '0.4rem',
+          }}
+        >
+          <Info size={14} style={{ color: 'var(--primary, #1d4ed8)', flexShrink: 0, marginTop: '0.1rem' }} aria-hidden="true" />
+          <span>{matchInfo.explanation}</span>
+        </div>
+      )}
+
+      {/* Official Requirements: Pricing & Eligibility */}
       <div
         style={{
           borderRadius: '0.75rem',
           backgroundColor: 'var(--surface-raised, #f8fafc)',
           border: '1px solid var(--border-color, #e2e8f0)',
-          padding: '1rem',
+          padding: '0.9rem',
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-          gap: '1rem',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 190px), 1fr))',
+          gap: '0.85rem',
         }}
       >
         <div>
-          <span style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-secondary, #64748b)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-            Statutory Tariff & Rates
+          <span style={{ display: 'block', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-secondary, #475569)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+            Statutory Tariff &amp; Rates (Official)
           </span>
-          <div style={{ marginTop: '0.35rem', display: 'flex', alignItems: 'baseline', gap: '0.5rem' }}>
-            <span style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text, #0f172a)' }}>
+          <div style={{ marginTop: '0.3rem', display: 'flex', alignItems: 'baseline', gap: '0.4rem', flexWrap: 'wrap' }}>
+            <span style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--text, #0f172a)' }}>
               ₹{authority.pricingStructure.standardRateInr}
             </span>
-            <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary, #64748b)' }}>
+            <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary, #475569)' }}>
               / {authority.pricingStructure.capacityLitres.toLocaleString('en-IN')} Litres
             </span>
           </div>
-          {authority.pricingStructure.officialOrderUrl && (
+          {safeTariffUrl && (
             <a
-              href={authority.pricingStructure.officialOrderUrl}
+              href={safeTariffUrl}
               target="_blank"
               rel="noopener noreferrer"
               style={{
@@ -126,121 +209,238 @@ export default function WaterTankerAuthorityCard({
                 alignItems: 'center',
                 gap: '0.25rem',
                 fontSize: '0.75rem',
-                color: 'var(--primary, #2563eb)',
-                textDecoration: 'none',
+                color: 'var(--primary, #1d4ed8)',
+                textDecoration: 'underline',
                 marginTop: '0.25rem',
               }}
             >
-              <span>View Official Tariff Order</span>
+              <span>Official Tariff Order (external site)</span>
               <ExternalLink size={12} aria-hidden="true" />
             </a>
           )}
         </div>
 
         <div>
-          <span style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-secondary, #64748b)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-            Emergency Free Quota
+          <span style={{ display: 'block', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-secondary, #475569)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+            Emergency Free Quota (Official)
           </span>
-          <p style={{ margin: '0.35rem 0 0 0', fontSize: '0.825rem', color: 'var(--text, #0f172a)', lineHeight: 1.4 }}>
+          <p style={{ margin: '0.3rem 0 0 0', fontSize: '0.8rem', color: 'var(--text, #0f172a)', lineHeight: 1.4 }}>
             {authority.eligibilityConditions.freeSupplyCriteria}
           </p>
         </div>
       </div>
 
+      {/* Published Tanker Schedule Status */}
+      <div
+        style={{
+          borderRadius: '0.625rem',
+          border: '1px solid var(--border-color, #cbd5e1)',
+          backgroundColor: 'var(--surface, #ffffff)',
+          padding: '0.75rem',
+          fontSize: '0.8rem',
+        }}
+      >
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '0.3rem' }}>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontWeight: 600, color: 'var(--text, #0f172a)' }}>
+            <CalendarClock size={15} style={{ color: 'var(--primary, #1d4ed8)' }} aria-hidden="true" />
+            <span>Published Tanker Schedule</span>
+          </span>
+          <span
+            style={{
+              fontSize: '0.7rem',
+              fontWeight: 600,
+              padding: '0.1rem 0.45rem',
+              borderRadius: '0.25rem',
+              backgroundColor: schedule.status === 'published' ? 'rgba(16, 185, 129, 0.14)' : 'rgba(100, 116, 139, 0.14)',
+              color: schedule.status === 'published' ? '#047857' : '#334155',
+            }}
+          >
+            {SCHEDULE_STATUS_LABELS[schedule.status] || schedule.status}
+          </span>
+        </div>
+        <p style={{ margin: 0, color: 'var(--text-secondary, #475569)', lineHeight: 1.45 }}>
+          {schedule.summary}
+        </p>
+        {safeScheduleUrl && (
+          <a
+            href={safeScheduleUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.25rem',
+              fontSize: '0.74rem',
+              color: 'var(--primary, #1d4ed8)',
+              textDecoration: 'underline',
+              marginTop: '0.35rem',
+            }}
+          >
+            <span>Check Schedule on Official Portal (leaves Civic Help Setu)</span>
+            <ExternalLink size={12} aria-hidden="true" />
+          </a>
+        )}
+      </div>
+
       {/* Official Booking Channels */}
       <div>
-        <h4 style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text, #0f172a)', margin: '0 0 0.5rem 0', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-          <CheckCircle2 size={16} style={{ color: 'var(--success, #16a34a)' }} aria-hidden="true" />
-          <span>Official Request Channels</span>
+        <h4 style={{ fontSize: '0.88rem', fontWeight: 600, color: 'var(--text, #0f172a)', margin: '0 0 0.45rem 0', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+          <CheckCircle2 size={15} style={{ color: '#15803d' }} aria-hidden="true" />
+          <span>Official Request Channels (Submit Externally)</span>
         </h4>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-          {authority.officialChannels.map((ch, idx) => (
-            <div
-              key={idx}
-              style={{
-                borderRadius: '0.5rem',
-                border: '1px solid var(--border-color, #e2e8f0)',
-                padding: '0.625rem 0.75rem',
-                fontSize: '0.85rem',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '0.25rem',
-              }}
-            >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
-                <span style={{ fontWeight: 600, color: 'var(--text, #0f172a)' }}>{ch.name}</span>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                  {ch.phone && (
-                    <a
-                      href={`tel:${ch.phone.replace(/[^0-9+]/g, '')}`}
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '0.25rem',
-                        color: 'var(--primary, #2563eb)',
-                        textDecoration: 'none',
-                        fontWeight: 500,
-                      }}
-                    >
-                      <Phone size={13} aria-hidden="true" />
-                      <span>{ch.phone}</span>
-                    </a>
-                  )}
-                  {ch.url && (
-                    <a
-                      href={ch.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '0.25rem',
-                        color: 'var(--primary, #2563eb)',
-                        textDecoration: 'none',
-                        fontWeight: 500,
-                      }}
-                    >
-                      <span>Open Portal</span>
-                      <ExternalLink size={13} aria-hidden="true" />
-                    </a>
-                  )}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+          {authority.officialChannels.map((ch, idx) => {
+            const safeChUrl = safeHttpUrl(ch.url);
+            const telHref = safeTelHref(ch.phone);
+            return (
+              <div
+                key={idx}
+                style={{
+                  borderRadius: '0.5rem',
+                  border: '1px solid var(--border-color, #e2e8f0)',
+                  padding: '0.6rem 0.7rem',
+                  fontSize: '0.82rem',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '0.2rem',
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.4rem' }}>
+                  <span style={{ fontWeight: 600, color: 'var(--text, #0f172a)' }}>{ch.name}</span>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
+                    {ch.phone && telHref && (
+                      <a
+                        href={telHref}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.25rem',
+                          color: 'var(--primary, #1d4ed8)',
+                          textDecoration: 'underline',
+                          fontWeight: 500,
+                        }}
+                      >
+                        <Phone size={13} aria-hidden="true" />
+                        <span>{ch.phone}</span>
+                      </a>
+                    )}
+                    {safeChUrl && (
+                      <a
+                        href={safeChUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.25rem',
+                          color: 'var(--primary, #1d4ed8)',
+                          textDecoration: 'underline',
+                          fontWeight: 500,
+                        }}
+                      >
+                        <span>Official Portal (external)</span>
+                        <ExternalLink size={12} aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
                 </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.74rem', color: 'var(--text-secondary, #475569)' }}>
+                  <Clock size={12} aria-hidden="true" />
+                  <span>{ch.hours}</span>
+                </div>
+                <p style={{ margin: '0.1rem 0 0 0', fontSize: '0.78rem', color: 'var(--text-secondary, #475569)' }}>
+                  {ch.instructions}
+                </p>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.75rem', color: 'var(--text-secondary, #64748b)' }}>
-                <Clock size={12} aria-hidden="true" />
-                <span>{ch.hours}</span>
-              </div>
-              <p style={{ margin: '0.15rem 0 0 0', fontSize: '0.8rem', color: 'var(--text-secondary, #64748b)' }}>
-                {ch.instructions}
-              </p>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 
-      {/* Official vs Editorial Guidance */}
+      {/* Explanatory Tips (Separate from Official Orders) */}
+      {authority.editorialGuidance && (
+        <div
+          style={{
+            borderRadius: '0.5rem',
+            borderLeft: '4px solid #d97706',
+            backgroundColor: 'rgba(245, 158, 11, 0.08)',
+            padding: '0.65rem 0.75rem',
+            fontSize: '0.78rem',
+            color: 'var(--text, #0f172a)',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontWeight: 600, marginBottom: '0.2rem' }}>
+            <AlertCircle size={14} style={{ color: '#d97706' }} aria-hidden="true" />
+            <span>Explanatory Citizen Tip (Not an Official Requirement)</span>
+          </div>
+          <p style={{ margin: 0, lineHeight: 1.45 }}>
+            {authority.editorialGuidance}
+          </p>
+        </div>
+      )}
+
+      {/* Maintainer Notes */}
+      {authority.maintainerNotes && (
+        <div
+          style={{
+            borderRadius: '0.5rem',
+            borderLeft: '4px solid #64748b',
+            backgroundColor: 'var(--surface-raised, #f8fafc)',
+            padding: '0.6rem 0.75rem',
+            fontSize: '0.76rem',
+            color: 'var(--text-secondary, #475569)',
+          }}
+        >
+          <strong style={{ color: 'var(--text, #0f172a)' }}>Maintainer Note:</strong> {authority.maintainerNotes}
+        </div>
+      )}
+
+      {/* Source Provenance Block */}
       <div
         style={{
           borderRadius: '0.5rem',
-          borderLeft: '4px solid var(--accent, #f59e0b)',
-          backgroundColor: 'rgba(245, 158, 11, 0.08)',
-          padding: '0.75rem',
-          fontSize: '0.8rem',
-          color: 'var(--text, #0f172a)',
+          border: '1px solid var(--border-color, #e2e8f0)',
+          backgroundColor: 'var(--surface-raised, #f8fafc)',
+          padding: '0.65rem 0.75rem',
+          fontSize: '0.74rem',
+          color: 'var(--text-secondary, #475569)',
+          display: 'grid',
+          gap: '0.2rem',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontWeight: 600, marginBottom: '0.25rem' }}>
-          <AlertCircle size={14} style={{ color: 'var(--accent, #f59e0b)' }} aria-hidden="true" />
-          <span>Editorial Citizen Guidance (Separate from Official Orders)</span>
+        <div>
+          <strong>Source Title:</strong> {meta.sourceTitle || 'Official Water Supply Charter'}
         </div>
-        <p style={{ margin: 0, lineHeight: 1.45 }}>
-          {authority.editorialGuidance}
-        </p>
+        <div>
+          <strong>Issuing Authority:</strong> {meta.issuingAuthority || authority.managingAuthority}
+        </div>
+        <div>
+          <strong>Published:</strong> {formattedPubDate || 'Unavailable'} • <strong>Last Verified:</strong> {formattedVerifiedDate || 'Unavailable'} • <strong>Freshness Window:</strong> {freshness.intervalDays} days ({freshness.volatility})
+        </div>
+        {safeSourceUrl && (
+          <div>
+            <a
+              href={safeSourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.25rem',
+                color: 'var(--primary, #1d4ed8)',
+                textDecoration: 'underline',
+              }}
+            >
+              <span>View Authoritative Source (leaves Civic Help Setu)</span>
+              <ExternalLink size={11} aria-hidden="true" />
+            </a>
+          </div>
+        )}
       </div>
 
       {/* Wards Tag List */}
       <div>
-        <span style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-secondary, #64748b)', marginBottom: '0.35rem' }}>
+        <span style={{ display: 'block', fontSize: '0.74rem', fontWeight: 600, color: 'var(--text-secondary, #475569)', marginBottom: '0.3rem' }}>
           Covered Wards / Zones:
         </span>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
@@ -248,9 +448,9 @@ export default function WaterTankerAuthorityCard({
             <span
               key={idx}
               style={{
-                fontSize: '0.75rem',
+                fontSize: '0.74rem',
                 backgroundColor: 'var(--surface-raised, #f1f5f9)',
-                color: 'var(--text-secondary, #64748b)',
+                color: 'var(--text-secondary, #475569)',
                 padding: '0.15rem 0.45rem',
                 borderRadius: '0.25rem',
               }}
@@ -259,7 +459,7 @@ export default function WaterTankerAuthorityCard({
             </span>
           ))}
           {authority.wards.length > 5 && (
-            <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary, #64748b)', alignSelf: 'center' }}>
+            <span style={{ fontSize: '0.74rem', color: 'var(--text-secondary, #475569)', alignSelf: 'center' }}>
               +{authority.wards.length - 5} more wards
             </span>
           )}
@@ -275,6 +475,7 @@ export default function WaterTankerAuthorityCard({
           display: 'flex',
           flexWrap: 'wrap',
           gap: '0.5rem',
+          alignItems: 'center',
         }}
       >
         <button
@@ -284,15 +485,15 @@ export default function WaterTankerAuthorityCard({
           style={{
             display: 'inline-flex',
             alignItems: 'center',
-            gap: '0.4rem',
-            padding: '0.5rem 0.85rem',
+            gap: '0.35rem',
+            padding: '0.45rem 0.8rem',
             borderRadius: '0.5rem',
-            fontSize: '0.85rem',
+            fontSize: '0.82rem',
             fontWeight: 500,
             cursor: 'pointer',
           }}
         >
-          <BookmarkCheck size={16} aria-hidden="true" />
+          <BookmarkCheck size={15} aria-hidden="true" />
           <span>Log / Track Request</span>
         </button>
 
@@ -303,15 +504,15 @@ export default function WaterTankerAuthorityCard({
           style={{
             display: 'inline-flex',
             alignItems: 'center',
-            gap: '0.4rem',
-            padding: '0.5rem 0.85rem',
+            gap: '0.35rem',
+            padding: '0.45rem 0.8rem',
             borderRadius: '0.5rem',
-            fontSize: '0.85rem',
+            fontSize: '0.82rem',
             fontWeight: 500,
             cursor: 'pointer',
           }}
         >
-          <FileText size={16} aria-hidden="true" />
+          <FileText size={15} aria-hidden="true" />
           <span>Prep Checklist</span>
         </button>
 
@@ -322,15 +523,15 @@ export default function WaterTankerAuthorityCard({
           style={{
             display: 'inline-flex',
             alignItems: 'center',
-            gap: '0.4rem',
-            padding: '0.5rem 0.85rem',
+            gap: '0.35rem',
+            padding: '0.45rem 0.8rem',
             borderRadius: '0.5rem',
-            fontSize: '0.85rem',
+            fontSize: '0.82rem',
             fontWeight: 500,
             cursor: 'pointer',
           }}
         >
-          <Send size={16} aria-hidden="true" />
+          <Send size={15} aria-hidden="true" />
           <span>Non-Delivery Escalation</span>
         </button>
 
@@ -341,20 +542,21 @@ export default function WaterTankerAuthorityCard({
             marginLeft: 'auto',
             background: 'none',
             border: 'none',
-            color: 'var(--text-secondary, #64748b)',
-            fontSize: '0.8rem',
+            color: 'var(--text-secondary, #475569)',
+            fontSize: '0.78rem',
             display: 'inline-flex',
             alignItems: 'center',
             gap: '0.25rem',
             cursor: 'pointer',
             padding: '0.4rem',
+            textDecoration: 'underline',
           }}
-          title="Report inaccurate tariff or broken helpline"
+          title="Report missed delivery, irregularity, or directory correction"
         >
           <Flag size={14} aria-hidden="true" />
-          <span>Report Issue</span>
+          <span>Report Observation</span>
         </button>
       </div>
-    </div>
+    </article>
   );
 }

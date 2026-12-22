@@ -162,7 +162,7 @@ const Home = () => {
               lineHeight: '1.6' 
             }}
           >
-            Civic Help Setu turns civic processes into clear, actionable steps and links you to official sources. No jargon, just answers.
+            Civic Help Setu turns civic processes into clear, actionable steps and links you to official sources. No jargon, just answers. The platform is an independent guidance resource; applications and decisions are handled by the relevant authorities.
           </p>
 
           <div className="home-emergency-slot">
