@@ -276,6 +276,7 @@ const ElectricityConsumerWorkspace = lazy(() => import('./pages/ElectricityConsu
 const CatalogueVisualQaWorkspace = lazy(() => import('./pages/CatalogueVisualQaWorkspace'));
 const StreetVendorWorkspace = lazy(() => import('./pages/StreetVendorWorkspace'));
 const StreetVendorSimulatorPage = lazy(() => import('./pages/StreetVendorSimulatorPage'));
+const StudentFirstTimeVoterGuidePage = lazy(() => import('./pages/StudentFirstTimeVoterGuidePage'));
 const DarkPatternsWorkspace = lazy(() => import('./pages/DarkPatternsWorkspace'));
 const AccessibilityAuditWorkspace = lazy(() => import('./pages/AccessibilityAuditWorkspace'));
 const AccessibilityComplaintTrackerWorkspace = lazy(() => import('./pages/AccessibilityComplaintTrackerWorkspace'));
@@ -702,6 +703,7 @@ function AppRoot() {
                             <Route path="/language-decoder" element={<CivicLanguageDecoderPage />} />
                             <Route path="/notice-decoder" element={<CivicLanguageDecoderPage />} />
                             <Route path="/caregiver-checklist" element={<CaregiverChecklistWorkspace />} />
+                            <Route path="/student-support/first-time-voter-guide" element={<StudentFirstTimeVoterGuidePage />} />
                             <Route path="/caregiver-benefits" element={<CaregiverBenefitsDirectory />} />
                             <Route path="/services/caregiver-benefits" element={<CaregiverBenefitsDirectory />} />
                             <Route path="/caregiver-allowance-directory" element={<CaregiverBenefitsDirectory />} />
