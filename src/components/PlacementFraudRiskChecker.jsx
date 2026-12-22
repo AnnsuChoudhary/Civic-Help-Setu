@@ -11,11 +11,19 @@ const WARNING_SIGNS = [
 ];
 
 const SEVERITY = { critical: 4, high: 3, medium: 2 };
+const EVIDENCE_ITEMS = [
+  'Original recruitment message, email or job-post URL saved',
+  'Employer and recruiter checked through an independently found contact',
+  'Payment receipt, UPI transaction reference or bank complaint number saved (if applicable)',
+  'Date, time, platform and contact details recorded',
+  'Institution placement office notified through an official channel',
+];
 
 export default function PlacementFraudRiskChecker() {
   const [selected, setSelected] = useState([]);
   const [incident, setIncident] = useState('Not paid');
   const [notes, setNotes] = useState('');
+  const [evidence, setEvidence] = useState([]);
   const [stage, setStage] = useState('Before payment');
   const assessment = useMemo(() => {
     const score = selected.reduce((sum, id) => {
@@ -30,7 +38,7 @@ export default function PlacementFraudRiskChecker() {
     ? ['Contact your bank or payment provider immediately using its official app or number and ask about blocking or disputing the transaction.', 'If a cyber financial fraud occurred in India, promptly use the official cybercrime reporting channel and verify the current reporting instructions.', 'Preserve transaction IDs, messages, email headers, URLs and call details; do not delete the original evidence.', 'Inform the institution placement office in writing and ask for an incident reference.']
     : ['Do not pay or share credentials while the claim is unverified.', 'Verify the vacancy and recruiter through the employer website or a contact you locate independently.', 'Ask the placement cell for its written fee policy and approved recruitment notice.', 'Keep a copy of the message and record the date, channel and person contacted.'];
   const exportReport = () => {
-    const lines = ['PLACEMENT RECRUITMENT SAFETY NOTES', 'Stage: ' + stage, 'Incident: ' + incident, 'Selected warning signs:', ...WARNING_SIGNS.filter((item) => selected.includes(item.id)).map((item) => '- ' + item.label), 'Risk indicator: ' + assessment.level, '', 'Suggested next steps:', ...nextSteps.map((item, index) => (index + 1) + '. ' + item), '', 'Notes: ' + notes, '', 'This is a screening aid, not a legal finding. Verify reporting channels and preserve evidence.'];
+    const lines = ['PLACEMENT RECRUITMENT SAFETY NOTES', 'Stage: ' + stage, 'Incident: ' + incident, 'Selected warning signs:', ...WARNING_SIGNS.filter((item) => selected.includes(item.id)).map((item) => '- ' + item.label), 'Risk indicator: ' + assessment.level, '', 'Evidence record:', ...EVIDENCE_ITEMS.map((item) => (evidence.includes(item) ? '[x] ' : '[ ] ') + item), '', 'Suggested next steps:', ...nextSteps.map((item, index) => (index + 1) + '. ' + item), '', 'Notes: ' + notes, '', 'This is a screening aid, not a legal finding. Verify reporting channels and preserve evidence.'];
     const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
@@ -57,6 +65,14 @@ export default function PlacementFraudRiskChecker() {
     {selected.length > 0 && <ul>{WARNING_SIGNS.filter((item) => selected.includes(item.id)).map((item) => <li key={item.id}>{item.advice}</li>)}</ul>}
     <h3>Recommended next steps</h3><ol>{nextSteps.map((step) => <li key={step}>{step}</li>)}</ol>
     <p><strong>India reporting:</strong> For suspected online financial fraud, contact your bank/payment provider immediately and use the official National Cyber Crime Reporting Portal. Confirm current helpline and reporting instructions on <a href="https://cybercrime.gov.in/" target="_blank" rel="noreferrer">cybercrime.gov.in</a>. For a non-cyber consumer grievance, check the <a href="https://consumerhelpline.gov.in/" target="_blank" rel="noreferrer">National Consumer Helpline</a> process. Whether a channel applies depends on the facts.</p>
+    <fieldset style={{ border: 0, padding: 0, margin: '1rem 0' }}>
+      <legend><strong>Evidence preservation checklist</strong></legend>
+      <p>Keep original files where safe. Do not edit screenshots or publish another person's private information.</p>
+      {EVIDENCE_ITEMS.map((item) => <label key={item} style={{ display: 'flex', gap: '.6rem', margin: '.55rem 0' }}>
+        <input type="checkbox" checked={evidence.includes(item)} onChange={() => setEvidence((current) => current.includes(item) ? current.filter((entry) => entry !== item) : [...current, item])} />
+        <span>{item}</span>
+      </label>)}
+    </fieldset>
     <label style={{ display: 'grid', gap: '.4rem' }}>Non-sensitive incident notes<textarea rows="3" maxLength="1000" value={notes} onChange={(event) => setNotes(event.target.value)} placeholder="Record dates and reference numbers only; do not paste account numbers or identity documents." /></label>
     <button type="button" onClick={exportReport}>Download safety notes</button>
   </section>;
