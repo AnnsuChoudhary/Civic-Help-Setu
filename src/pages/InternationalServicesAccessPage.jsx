@@ -1,3 +1,4 @@
+import WorkerSafety from '../components/workerSafety/WorkerSafety';
 import PropertyPlanner from '../components/propertyPlanner/PropertyPlanner';
 import ApostillePlanner from '../components/apostille/ApostillePlanner';
 import OciNavigator from '../components/ociNavigator/OciNavigator';
@@ -829,6 +830,7 @@ export default function InternationalServicesAccessPage({
           )}
         </section>
       )}
+      <WorkerSafety />
       <PropertyPlanner />
 
       {activeTab === 'checklist' && (
