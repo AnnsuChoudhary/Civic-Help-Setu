@@ -2022,6 +2022,19 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: KeyRound
               })}
 
+{renderNavLink({ to: '/internship-stipend-navigator', activeTarget: '/internship-stipend-navigator', label: 'Internship Stipend Delay Navigator', icon: GraduationCap })}
+
+{renderNavLink({ to: '/internship-work-hours-safety', activeTarget: '/internship-work-hours-safety', label: 'Internship Work-Hours, Leave and Safety Guide', icon: GraduationCap })}
+
+{renderNavLink({ to: '/internship-certificate-resolution', activeTarget: '/internship-certificate-resolution', label: 'Internship Certificate Resolution', icon: GraduationCap })}
+
+{renderNavLink({
+  to: '/internship-agreement-bond',
+  activeTarget: '/internship-agreement-bond',
+  label: "Internship Agreement and Unfair Bond Clause Explainer",
+  icon: GraduationCap
+})}
+
               {renderNavLink({
                 to: '/international-support',
                 activeTarget: '/international-support',
