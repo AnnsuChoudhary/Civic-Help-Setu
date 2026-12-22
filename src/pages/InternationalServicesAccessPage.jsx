@@ -1,3 +1,4 @@
+import WorkerCase from '../components/workerCase/WorkerCase';
 import WorkerSafety from '../components/workerSafety/WorkerSafety';
 import PropertyPlanner from '../components/propertyPlanner/PropertyPlanner';
 import SafeReferral from '../components/safeReferral/SafeReferral';
@@ -631,6 +632,7 @@ export default function InternationalServicesAccessPage({
           </div>
         )}
       </header>
+<WorkerCase />
       <SafeReferral />
       <ApostillePlanner />
 
