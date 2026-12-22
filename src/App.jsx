@@ -33,6 +33,8 @@ import WardAnalyticsDashboard from './pages/WardAnalyticsDashboard';
 
 const ResourceExchangePage = lazy(() => import('./components/resource-exchange/ResourceExchangePage'));
 const StudentGuide4523 = lazy(() => import('./pages/StudentGuide4523'));
+const StudentGuide4522 = lazy(() => import('./pages/StudentGuide4522'));
+const StudentGuide4520 = lazy(() => import('./pages/StudentGuide4520'));
 const StudentGuide4521 = lazy(() => import('./pages/StudentGuide4521'));
 const StudentGuide4519 = lazy(() => import('./pages/StudentGuide4519'));
 const StudentGuide4518 = lazy(() => import('./pages/StudentGuide4518'));
@@ -1314,6 +1316,8 @@ function AppRoot() {
                             <Route path="/student-transport-concession-assistant" element={<StudentTransportConcessionAssistant />} />
                             <Route path="/document-courier-checklist" element={<InternationalDocumentCourierWorkspace />} />
                             <Route path="/apprenticeship-profile-correction" element={<StudentGuide4523 />} />
+                            <Route path="/internship-agreement-review" element={<StudentGuide4522 />} />
+                            <Route path="/internship-hours-safety" element={<StudentGuide4520 />} />
                             <Route path="/internship-stipend-delay" element={<StudentGuide4519 />} />
                             <Route path="/campus-harassment-options" element={<StudentGuide4515 />} />
                             <Route path="/anti-ragging-support" element={<StudentGuide4514 />} />
