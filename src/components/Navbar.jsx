@@ -2022,6 +2022,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: KeyRound
               })}
 
+              {renderNavLink({ to: '/government-hostel-admission', label: "Student Government Hostel Admission and Waiting-List Process Guide", activeTarget: '/government-hostel-admission' })}
+
               {renderNavLink({
                 to: '/international-support',
                 activeTarget: '/international-support',
