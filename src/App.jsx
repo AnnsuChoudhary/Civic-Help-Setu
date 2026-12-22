@@ -324,6 +324,7 @@ const WorkflowCompletionAnalyticsWorkspace = lazy(() => import('./pages/Workflow
 const ContactVerificationCampaignWorkspace = lazy(() => import('./pages/ContactVerificationCampaignWorkspace'));
 const PublicNoticeArchiveWorkspace = lazy(() => import('./pages/PublicNoticeArchiveWorkspace'));
 const UtilityOutageAssistanceWorkspace = lazy(() => import('./pages/UtilityOutageAssistanceWorkspace'));
+const StudentMessFoodSafetyGuidePage = lazy(() => import('./pages/StudentMessFoodSafetyGuidePage'));
 const SignalOutageReportWorkspace = lazy(() => import('./pages/SignalOutageReportWorkspace'));
 const AccessibilityAccommodationDirectoryWorkspace = lazy(() => import('./pages/AccessibilityAccommodationDirectoryWorkspace'));
 const OfficeClosureCalendarPage = lazy(() => import('./pages/OfficeClosureCalendarPage'));
@@ -753,6 +754,7 @@ function AppRoot() {
                             <Route path="/public-notice-archive" element={<PublicNoticeArchiveWorkspace />} />
                             <Route path="/notice-archive" element={<PublicNoticeArchiveWorkspace />} />
                             <Route path="/utility-outage-assistance" element={<UtilityOutageAssistanceWorkspace />} />
+                            <Route path="/student-support/mess-food-safety-complaints" element={<StudentMessFoodSafetyGuidePage />} />
                             <Route path="/outage-assistance" element={<UtilityOutageAssistanceWorkspace />} />
                             <Route path="/signal-outage-reports" element={<SignalOutageReportWorkspace />} />
                             <Route path="/traffic-signal-outages" element={<SignalOutageReportWorkspace />} />
