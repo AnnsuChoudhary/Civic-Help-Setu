@@ -1,3 +1,4 @@
+import WorkerSafety from '../components/workerSafety/WorkerSafety';
 import PropertyPlanner from '../components/propertyPlanner/PropertyPlanner';
 import SafeReferral from '../components/safeReferral/SafeReferral';
 import ApostillePlanner from '../components/apostille/ApostillePlanner';
@@ -840,6 +841,7 @@ export default function InternationalServicesAccessPage({
           )}
         </section>
       )}
+      <WorkerSafety />
       <PropertyPlanner />
 
       {activeTab === 'checklist' && (
