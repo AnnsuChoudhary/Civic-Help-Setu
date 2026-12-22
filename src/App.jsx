@@ -72,6 +72,7 @@ const StudentSkillCertificateGuidePage = lazy(() => import('./pages/StudentSkill
 const Eligibility = lazy(() => import('./pages/Eligibility'));
 const StudentFieldworkTravelGuidePage = lazy(() => import('./pages/StudentFieldworkTravelGuidePage'));
 const EligibilityExplanationTrailPage = lazy(() => import('./pages/EligibilityExplanationTrailPage'));
+const StudentExamCentreAccessibilityPage = lazy(() => import('./pages/StudentExamCentreAccessibilityPage'));
 const StudentExamReviewGuidePage = lazy(() => import('./pages/StudentExamReviewGuidePage'));
 const EligibilityRulesCheckWorkspace = lazy(() => import('./pages/EligibilityRulesCheckWorkspace'));
 const StudentEducationGrievanceEvidencePage = lazy(() => import('./pages/StudentEducationGrievanceEvidencePage'));
@@ -530,6 +531,7 @@ function AppRoot() {
                             <Route path="/student-support/internship-accommodation" element={<StudentInternshipAccommodationGuidePage />} />
                             <Route path="/catalogue-visual-qa" element={<CatalogueVisualQaWorkspace />} />
                             <Route path="/visual-qa" element={<CatalogueVisualQaWorkspace />} />
+                            <Route path="/student-support/exam-centre-accessibility" element={<StudentExamCentreAccessibilityPage />} />
                             <Route path="/services/jurisdiction-handoff" element={<JurisdictionHandoffWorkspace />} />
                             <Route path="/student-support/internship-accident-support" element={<StudentInternshipAccidentGuidePage />} />
                             <Route path="/jurisdiction-handoff" element={<JurisdictionHandoffWorkspace />} />
