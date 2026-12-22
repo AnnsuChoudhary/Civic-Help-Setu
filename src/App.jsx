@@ -138,6 +138,7 @@ const ApplicationDeadlineRulesPage = lazy(() => import('./pages/ApplicationDeadl
 const NotFound = lazy(() => import('./pages/NotFound'));
 const VerifyEmail = lazy(() => import('./pages/VerifyEmail'));
 const AadhaarGuidePage = lazy(() => import('./pages/AadhaarGuidePage'));
+const StudentAadhaarUpdateAppointmentPage = lazy(() => import('./pages/StudentAadhaarUpdateAppointmentPage'));
 const StudentCommunityCertificateGuide = lazy(() => import('./pages/StudentCommunityCertificateGuide'));
 const StudentDomicileResidenceGuide = lazy(() => import('./pages/StudentDomicileResidenceGuide'));
 const StudentTransportConcessionAssistant = lazy(() => import('./pages/StudentTransportConcessionAssistant'));
@@ -612,6 +613,7 @@ function AppRoot() {
                             <Route path="/records-requests" element={<RecordsRequestTrackerPage />} />
                             <Route path="/glossary" element={<MultilingualGlossaryPage />} />
                             <Route path="/data-portability" element={<DataPortabilityPage />} />
+                            <Route path="/student-support/aadhaar-update-appointment" element={<StudentAadhaarUpdateAppointmentPage />} />
                             <Route path="/facility-directory" element={<CommunityFacilityDirectory />} />
                             <Route path="/neighbourhood-resource-exchange" element={<ResourceExchangePage />} />
                             <Route path="/water-tanker" element={<WaterTankerTracker />} />
