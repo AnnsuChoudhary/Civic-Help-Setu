@@ -90,6 +90,7 @@ const ApplicationPreparationPacketWorkspace = lazy(() => import('./pages/Applica
 const StudentPublicCoachingSupportGuidePage = lazy(() => import('./pages/StudentPublicCoachingSupportGuidePage'));
 const FeeReceiptDirectoryWorkspace = lazy(() => import('./pages/FeeReceiptDirectoryWorkspace'));
 const StudentCareerCounsellingCentreGuidePage = lazy(() => import('./pages/StudentCareerCounsellingCentreGuidePage'));
+const StudentApprenticeshipComparisonPage = lazy(() => import('./pages/StudentApprenticeshipComparisonPage'));
 const DepartmentEscalationGuideWorkspace = lazy(() => import('./pages/DepartmentEscalationGuideWorkspace'));
 const ComplaintAcknowledgementSlipWorkspace = lazy(() => import('./pages/ComplaintAcknowledgementSlipWorkspace'));
 const GrievanceSlaPlannerWorkspace = lazy(() => import('./pages/GrievanceSlaPlannerWorkspace'));
@@ -1229,6 +1230,7 @@ function AppRoot() {
                             <Route path="/international-journey/:guideId" element={<InternationalJourneyWorkspace />} />
                             <Route path="/overseas-source-registry" element={<OverseasRuleVerificationPage />} />
                             <Route path="/student-support/skill-certificate-verification" element={<StudentSkillCertificateGuidePage />} />
+                            <Route path="/student-support/apprenticeship-comparison" element={<StudentApprenticeshipComparisonPage />} />
                             <Route path="/international-rule-changes" element={<OverseasRuleVerificationPage />} />
                             <Route path="/family-emergency-vault" element={<FamilyEmergencyVaultPage />} />
                             <Route path="/overseas-emergency-vault" element={<FamilyEmergencyVaultPage />} />
