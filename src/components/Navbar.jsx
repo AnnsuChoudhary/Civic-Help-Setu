@@ -2022,6 +2022,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: KeyRound
               })}
 
+              {renderNavLink({ to: '/student-domicile-residence-guide', label: 'Student Domicile & Residence Guide', icon: GraduationCap })}
               {renderNavLink({
                 to: '/international-support',
                 activeTarget: '/international-support',
