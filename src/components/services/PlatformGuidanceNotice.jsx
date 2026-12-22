@@ -1,10 +1,12 @@
 import { Info } from 'lucide-react';
+import './PlatformGuidanceNotice.css';
 
 /** Clarifies the boundary between platform information and official decisions. */
 export default function PlatformGuidanceNotice() {
   return (
     <aside
       role="note"
+      data-notice-tone="neutral"
       aria-label="Guidance and official decisions"
       style={{
         display: 'flex',
