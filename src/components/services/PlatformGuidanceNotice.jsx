@@ -23,7 +23,7 @@ export default function PlatformGuidanceNotice() {
     >
       <Info size={17} aria-hidden="true" style={{ flexShrink: 0, marginTop: '0.1rem', color: 'var(--accent-main)' }} />
       <p style={{ margin: 0 }}>
-        <strong style={{ color: 'var(--text-primary)' }}>Guidance, not an official decision.</strong>{' '}
+        <strong id="platform-guidance-notice-title" style={{ color: 'var(--text-primary)' }}>Guidance, not an official decision.</strong>{' '}
         Civic Help Setu helps you understand a service and prepare your next steps. The responsible government department or authority alone confirms eligibility, accepts applications, and makes the final decision.
       </p>
     </aside>
