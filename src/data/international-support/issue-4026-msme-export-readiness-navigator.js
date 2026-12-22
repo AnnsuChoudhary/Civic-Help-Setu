@@ -6,7 +6,7 @@ const journey = {
   id: 'msme-export-readiness-navigator-4026',
   title: 'Indian MSME Export Readiness and Official Trade Support Navigator',
   category: 'Trade & Business',
-  summary: 'Guided checklist, official starting points, and session-only planner for Indian MSME Export Readiness and Official Trade Support Navigator.',
+  summary: 'Assess an Indian MSME export journey across market selection, registrations, product compliance, logistics, costing, payment risk and official trade support.',
   lastVerified: '2026-12-22',
   status: 'active',
   tasks: [
@@ -20,9 +20,33 @@ const journey = {
   resources: [
     {
       name: 'DGFT (Directorate General of Foreign Trade)',
-      jurisdiction: 'Verify destination applicability',
+      jurisdiction: 'India',
       url: 'https://www.dgft.gov.in/',
-      note: 'Confirm current scope, eligibility, and procedure on the official portal.'
+      note: 'Check IEC, foreign trade policy, notifications and export procedures.'
+    },
+    {
+      name: 'ICEGATE',
+      jurisdiction: 'India',
+      url: 'https://www.icegate.gov.in/',
+      note: 'Official customs services and shipment-related processes.'
+    },
+    {
+      name: 'Udyam Registration',
+      jurisdiction: 'India',
+      url: 'https://udyamregistration.gov.in/',
+      note: 'Official MSME registration and profile information.'
+    },
+    {
+      name: 'FIEO',
+      jurisdiction: 'India',
+      url: 'https://www.fieo.org/',
+      note: 'Exporter information, training and trade support; verify current offerings.'
+    },
+    {
+      name: 'ECGC',
+      jurisdiction: 'India',
+      url: 'https://www.ecgc.in/',
+      note: 'Export-credit risk cover information and eligibility.'
     }
   ],
   workflow: {
