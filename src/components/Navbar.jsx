@@ -2022,6 +2022,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: KeyRound
               })}
 
+              {renderNavLink({ to: '/placement-fee-fraud', label: "Student Recruitment Drive Fee and Placement Fraud Awareness", activeTarget: '/placement-fee-fraud' })}
+
               {renderNavLink({
                 to: '/international-support',
                 activeTarget: '/international-support',
