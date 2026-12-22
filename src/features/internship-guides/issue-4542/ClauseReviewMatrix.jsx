@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import './clause-review-matrix.css';
 
 const CLAUSES = [
   { id: 'duration', name: 'Duration and extension', group: 'Commitment', prompt: 'Is the start date, end date and any extension process written clearly?', concern: 'An open-ended commitment can make it difficult to understand when the placement ends.', ask: 'Can the agreement state a definite end date and explain how any extension is mutually approved?' },
@@ -38,7 +39,7 @@ export default function ClauseReviewMatrix() {
   const reset = () => { setReviewed([]); setGroup('All'); setQuery(''); setExpanded('bond'); };
 
   return (
-    <section className="ig-card" aria-labelledby="clause-matrix-title">
+    <section className="ig-card ig-clause-matrix" aria-labelledby="clause-matrix-title">
       <h2 id="clause-matrix-title">Agreement clause review matrix</h2>
       <p className="ig-muted">Use these prompts to identify questions for the organisation or a qualified adviser. A flagged clause is not automatically unlawful, and this tool does not assess enforceability.</p>
       <div className="ig-heading-row"><strong>{summary.reviewed} of {summary.total} clause areas reviewed</strong><span>{summary.percent}%</span></div>
