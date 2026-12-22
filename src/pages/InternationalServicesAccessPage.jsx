@@ -1,3 +1,4 @@
+import EmergencyCertificate from '../components/emergencyCertificate/EmergencyCertificate';
 import Repatriation from '../components/repatriation/Repatriation';
 import StudentCrisis from '../components/studentCrisis/StudentCrisis';
 import JobVerification from '../components/jobVerification/JobVerification';
@@ -635,6 +636,7 @@ export default function InternationalServicesAccessPage({
           </div>
         )}
 </header>
+<EmergencyCertificate />
 <StudentCrisis />
 <WorkerCase />
 <SafeReferral />
