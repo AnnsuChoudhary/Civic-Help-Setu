@@ -22,6 +22,14 @@ export default function ApprenticeshipCorrectionPlanner() {
   const [status, setStatus] = useState('Not submitted');
   const [notes, setNotes] = useState('');
   const selected = useMemo(() => RECORD_FIELDS.find((item) => item.id === field) || RECORD_FIELDS[0], [field]);
+  const correctionRoute = useMemo(() => ({
+    name: 'Start with the candidate profile and official portal correction option. If the field is locked, request employer or institute verification.',
+    education: 'Ask the institute to verify the qualification record if the portal requires institutional confirmation; then follow the candidate correction workflow.',
+    bank: 'Check the portal bank-validation status and ask the bank / portal helpdesk which proof is accepted. Never send full credentials to an intermediary.',
+    contract: 'Contact the employer or establishment authorised signatory first; ask whether the contract must be amended or re-submitted in the portal.',
+    attendance: 'Request a period-wise attendance or stipend reconciliation from the establishment and retain the acknowledgement.',
+    other: 'Use the portal helpdesk to identify the data owner before uploading documents or requesting a change.',
+  })[field] || 'Confirm the record owner with the portal helpdesk.');
   const steps = [
     'Sign in only through the official portal and identify the exact field and record status.',
     'Check whether the field is editable by the candidate or locked after employer / institute verification.',
@@ -32,7 +40,7 @@ export default function ApprenticeshipCorrectionPlanner() {
   ];
   const request = ['Subject: Request to correct apprenticeship portal record', '', 'Portal: ' + portal, 'Field requiring correction: ' + selected.label, 'Likely record owner: ' + (recordOwner === 'Not sure yet' ? selected.owner : recordOwner), 'Application / contract reference: ' + (reference.trim() || '[add reference]'), 'Current status: ' + status, '', 'I request guidance on the official correction workflow and the supporting document required. Please confirm whether the candidate, employer / establishment or institute must initiate the correction, and provide a ticket or acknowledgement reference.', '', 'Regards,', '[Candidate name and official portal contact]'].join('\n');
   const download = () => {
-    const text = ['APPRENTICESHIP RECORD CORRECTION PLAN', 'Portal: ' + portal, 'Field: ' + selected.label, 'Record owner: ' + recordOwner, 'Reference: ' + reference, 'Status: ' + status, '', 'Suggested evidence: ' + selected.proof, '', ...steps.map((step, index) => (index + 1) + '. ' + step), '', 'Notes: ' + notes, '', request].join('\n');
+    const text = ['APPRENTICESHIP RECORD CORRECTION PLAN', 'Portal: ' + portal, 'Field: ' + selected.label, 'Record owner: ' + recordOwner, 'Reference: ' + reference, 'Status: ' + status, '', 'Suggested evidence: ' + selected.proof, 'Recommended route: ' + correctionRoute, '', ...steps.map((step, index) => (index + 1) + '. ' + step), '', 'Notes: ' + notes, '', request].join('\n');
     const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
@@ -52,6 +60,8 @@ export default function ApprenticeshipCorrectionPlanner() {
       <label>Correction status<select value={status} onChange={(event) => setStatus(event.target.value)}>{['Not submitted', 'Evidence prepared', 'Submitted', 'Awaiting employer / institute', 'Awaiting portal response', 'Resolved', 'Rejected / needs clarification'].map((value) => <option key={value}>{value}</option>)}</select></label>
     </div>
     <h3>Evidence to prepare</h3><p>{selected.proof}</p><p><strong>Likely record owner:</strong> {selected.owner}</p>
+    <h3>Recommended correction route for this field</h3><p>{correctionRoute}</p>
+    <p>Before submitting, check that the portal is the genuine government domain, the field name matches the correction request and every uploaded document is relevant. Keep a copy of the acknowledgement and avoid duplicate submissions unless the helpdesk advises it.</p>
     <h3>Correction workflow</h3><ol>{steps.map((step) => <li key={step}>{step}</li>)}</ol>
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.75rem' }}>{PORTALS.map((item) => <a key={item.name} href={item.url} target="_blank" rel="noreferrer">{item.name} ↗</a>)}</div>
     <label style={{ display: 'grid', gap: '.4rem', marginTop: '1rem' }}>Non-sensitive notes<textarea rows="3" maxLength="800" value={notes} onChange={(event) => setNotes(event.target.value)} placeholder="Record the date, ticket number and next action; do not paste identity documents." /></label>
