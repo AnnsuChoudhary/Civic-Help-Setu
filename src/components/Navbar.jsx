@@ -2055,6 +2055,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: GraduationCap
               })}
 
+              {renderNavLink({ to: '/hostel-deposit-mess-billing', label: "Student Hostel Deposit Refund and Mess Billing Complaint Guide", activeTarget: '/hostel-deposit-mess-billing' })}
+              {renderNavLink({ to: '/bus-stop-accessibility', label: "Student Bus Stop and Last-Mile Accessibility Reporting Tool", activeTarget: '/bus-stop-accessibility' })}
+              {renderNavLink({ to: '/disability-udid-navigator', label: "Student Disability Certificate and UDID Access Navigator", activeTarget: '/disability-udid-navigator' })}
+
+              {renderNavLink({ to: '/student-record-mismatch', label: "Student Name and Date-of-Birth Record Mismatch Resolution Guide", activeTarget: '/student-record-mismatch' })}
+
               {renderNavLink({ to: '/public-library-access', label: "Student Public Library Membership and Digital Resource Access Guide", activeTarget: '/public-library-access' })}
 
               {renderNavLink({
