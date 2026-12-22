@@ -35,6 +35,7 @@ const ResourceExchangePage = lazy(() => import('./components/resource-exchange/R
 const Home = lazy(() => import('./pages/Home'));
 const Login = lazy(() => import('./pages/Login'));
 const SignUpPage = lazy(() => import('./pages/SignUp'));
+const StudentSportsScholarshipGuidePage = lazy(() => import('./pages/StudentSportsScholarshipGuidePage'));
 const SSOCallback = lazy(() => import('./pages/SSOCallback'));
 const StudentNutritionSupportGuidePage = lazy(() => import('./pages/StudentNutritionSupportGuidePage'));
 const Assistant = lazy(() => import('./pages/Assistant'));
@@ -1165,6 +1166,7 @@ function AppRoot() {
                             <Route path="/overseas-services-guide" element={<InternationalServicesAccessPage />} />
                             <Route path="/overseas-rule-verification" element={<OverseasRuleVerificationPage />} />
                             <Route path="/overseas-tax-residency" element={<OverseasTaxResidencyPage />} />
+                            <Route path="/student-support/sports-scholarship-readiness" element={<StudentSportsScholarshipGuidePage />} />
                             <Route path="/dtaa-navigator" element={<OverseasTaxResidencyPage />} />
                             <Route path="/student-support/nutrition-meal-support" element={<StudentNutritionSupportGuidePage />} />
                             <Route path="/services/overseas-tax-residency" element={<OverseasTaxResidencyPage />} />
