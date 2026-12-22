@@ -33,11 +33,17 @@ import WardAnalyticsDashboard from './pages/WardAnalyticsDashboard';
 
 const ResourceExchangePage = lazy(() => import('./components/resource-exchange/ResourceExchangePage'));
 const InternshipWorkHoursSafetyPage = lazy(() => import('./pages/InternshipWorkHoursSafetyPage'));
+const InternshipCertificateLetterPage = lazy(() => import('./pages/InternshipCertificateLetterPage'));
 const Home = lazy(() => import('./pages/Home'));
+const StudentInnovationGrantGuidePage = lazy(() => import('./pages/StudentInnovationGrantGuidePage'));
 const Login = lazy(() => import('./pages/Login'));
+const StudentResearchGrantGuidePage = lazy(() => import('./pages/StudentResearchGrantGuidePage'));
 const SignUpPage = lazy(() => import('./pages/SignUp'));
+const StudentSportsScholarshipGuidePage = lazy(() => import('./pages/StudentSportsScholarshipGuidePage'));
 const SSOCallback = lazy(() => import('./pages/SSOCallback'));
+const StudentNutritionSupportGuidePage = lazy(() => import('./pages/StudentNutritionSupportGuidePage'));
 const Assistant = lazy(() => import('./pages/Assistant'));
+const StudentMenstrualSupportGuidePage = lazy(() => import('./pages/StudentMenstrualSupportGuidePage'));
 const CounterJourney = lazy(() => import('./pages/CounterJourney'));
 const NationalCivicDocumentHub = lazy(() => import('./pages/NationalCivicDocumentHub'));
 const UpFloodRoutePlanner = lazy(() => import('./components/flood/UpFloodRoutePlanner'));
@@ -74,6 +80,7 @@ const TranslationWorkspace = lazy(() => import('./pages/TranslationWorkspace'));
 const OfflineDirectoryCacheWorkspace = lazy(() => import('./pages/OfflineDirectoryCacheWorkspace'));
 const SubmissionReceiptsWorkspace = lazy(() => import('./pages/SubmissionReceiptsWorkspace'));
 const InternationalDocumentCourierWorkspace = lazy(() => import('./pages/InternationalDocumentCourierWorkspace'));
+const InternshipAgreementBondGuide = lazy(() => import('./features/internship-guides/issue-4542/GuidePage'));
 const InternationalSupportHub = lazy(() => import('./pages/InternationalSupportHub'));
 const ApplicationStatusAuditWorkspace = lazy(() => import('./pages/ApplicationStatusAuditWorkspace'));
 const BulkEditPreviewWorkspace = lazy(() => import('./pages/BulkEditPreviewWorkspace'));
@@ -1160,12 +1167,17 @@ function AppRoot() {
                             <Route path="/forest-commons-stewardship" element={<ForestCommonsGamePage />} />
                             <Route path="/forest-rights-map-game" element={<ForestCommonsGamePage />} />
                             <Route path="/international-services" element={<InternationalServicesAccessPage />} />
+                            <Route path="/student-support/innovation-prototype-grants" element={<StudentInnovationGrantGuidePage />} />
                             <Route path="/international-services-access" element={<InternationalServicesAccessPage />} />
                             <Route path="/overseas-services-guide" element={<InternationalServicesAccessPage />} />
                             <Route path="/overseas-rule-verification" element={<OverseasRuleVerificationPage />} />
+                            <Route path="/student-support/research-grant-expenses" element={<StudentResearchGrantGuidePage />} />
                             <Route path="/overseas-tax-residency" element={<OverseasTaxResidencyPage />} />
+                            <Route path="/student-support/sports-scholarship-readiness" element={<StudentSportsScholarshipGuidePage />} />
                             <Route path="/dtaa-navigator" element={<OverseasTaxResidencyPage />} />
+                            <Route path="/student-support/nutrition-meal-support" element={<StudentNutritionSupportGuidePage />} />
                             <Route path="/services/overseas-tax-residency" element={<OverseasTaxResidencyPage />} />
+                            <Route path="/student-support/menstrual-hygiene-access" element={<StudentMenstrualSupportGuidePage />} />
                             <Route path="/international-journey/:guideId" element={<InternationalJourneyWorkspace />} />
                             <Route path="/overseas-source-registry" element={<OverseasRuleVerificationPage />} />
                             <Route path="/international-rule-changes" element={<OverseasRuleVerificationPage />} />
@@ -1176,10 +1188,12 @@ function AppRoot() {
                             <Route path="/overseas-scam-reporting" element={<CrossBorderScamGuidePage />} />
                             <Route path="/services/cross-border-scam-guide" element={<CrossBorderScamGuidePage />} />
                             <Route path="/international-document-courier" element={<InternationalDocumentCourierWorkspace />} />
+                            <Route path="internship-agreement-bond" element={<InternshipAgreementBondGuide />} />
                             <Route path="/international-support" element={<InternationalSupportHub />} />
                             <Route path="/document-courier-checklist" element={<InternationalDocumentCourierWorkspace />} />
 
                             <Route path="/internship-work-hours-safety" element={<InternshipWorkHoursSafetyPage />} />
+                            <Route path="/internship-certificate-resolution" element={<InternshipCertificateLetterPage />} />
                             <Route path="*" element={<NotFound />} />
                           </Routes>
                         </Suspense>
