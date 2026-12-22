@@ -31,6 +31,7 @@ const NotFound = () => {
       <p id="not-found-message" className="mb-8" style={{ color: 'var(--text-secondary)' }}>
         {t('notFound.message')}
       </p>
+      <p className="mb-6" style={{ color: 'var(--text-secondary)' }}>An old bookmark or mistyped address may lead here. Choose one of the destinations below to continue.</p>
       <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
         <Link to="/" className="btn btn-primary">{t('notFound.home')}</Link>
         <Link to="/services" className="btn">{t('notFound.services')}</Link>
