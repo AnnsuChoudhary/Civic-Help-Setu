@@ -1,3 +1,7 @@
+import EmergencyCertificate from '../components/emergencyCertificate/EmergencyCertificate';
+import Repatriation from '../components/repatriation/Repatriation';
+import StudentCrisis from '../components/studentCrisis/StudentCrisis';
+import JobVerification from '../components/jobVerification/JobVerification';
 import WorkerCase from '../components/workerCase/WorkerCase';
 import WorkerSafety from '../components/workerSafety/WorkerSafety';
 import PropertyPlanner from '../components/propertyPlanner/PropertyPlanner';
@@ -631,10 +635,13 @@ export default function InternationalServicesAccessPage({
             {validationError}
           </div>
         )}
-      </header>
+</header>
+<EmergencyCertificate />
+<StudentCrisis />
 <WorkerCase />
-      <SafeReferral />
-      <ApostillePlanner />
+<SafeReferral />
+<ApostillePlanner />
+<JobVerification />
 
       <section className="isa-controls-grid isa-no-print" aria-label="Jurisdiction, language and bandwidth controls">
         <div className="isa-field">
