@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import guide from './config';
+import ClauseReviewMatrix from './ClauseReviewMatrix';
 import './guide.css';
 
 export function getProgress(items, completed) {
@@ -44,7 +45,7 @@ export default function InternshipAgreementBondGuide() {
   const [notice, setNotice] = useState('');
   const progress = useMemo(() => getProgress(guide.steps, completed), [completed]);
   const visibleSteps = useMemo(() => guide.steps.filter((step) =>
-    step.toLowerCase().includes(query.trim().toLowerCase())), [query]);
+    step.title.toLowerCase().includes(query.trim().toLowerCase())), [query]);
   const draft = useMemo(() => buildFollowUpDraft({ role, dates, reference, request }),
     [role, dates, reference, request]);
 
@@ -127,6 +128,7 @@ export default function InternshipAgreementBondGuide() {
         </div>
         <div className="ig-actions"><button type="button" onClick={markAll}>Mark all reviewed</button><button type="button" className="ig-secondary" onClick={clearProgress}>Clear progress</button></div>
       </section>
+      <ClauseReviewMatrix />
       <section className="ig-card">
         <button type="button" className="ig-panel-toggle" aria-expanded={activePanel === 'evidence'} onClick={() => togglePanel('evidence')}>3. Evidence and records to keep <span>{activePanel === 'evidence' ? '−' : '+'}</span></button>
         {activePanel === 'evidence' && <div><p className="ig-muted">Keep records privately and share only what the responsible office requires.</p><ul>{guide.evidence.map((item) => <li key={item}>{item}</li>)}</ul></div>}
