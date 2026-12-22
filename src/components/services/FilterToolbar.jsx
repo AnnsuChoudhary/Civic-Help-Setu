@@ -350,7 +350,7 @@ const FilterToolbar = ({
             )}
           </div>
 
-          {hasActiveFilters && (
+          {hasActiveFilters && activeFilterChips.length <= 1 && (
             <button
               type="button"
               onClick={onResetFilters}
