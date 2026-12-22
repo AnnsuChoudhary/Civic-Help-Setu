@@ -418,7 +418,6 @@ export default function NoticeTranslationReviewPage() {
             </p>
           </section>
         ) : (
-          {/* Main side-by-side comparison area */}
           <NoticeTranslationSideBySide noticeId={noticeId} languageCode={languageCode} />
         )}
       </div>
