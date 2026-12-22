@@ -216,6 +216,7 @@ const SchemeRenewalCalendarWorkspace = lazy(() => import('./pages/SchemeRenewalC
 const LanguageCoveragePage = lazy(() => import('./pages/LanguageCoveragePage'));
 const ServiceAvailabilityStatusPage = lazy(() => import('./pages/ServiceAvailabilityStatusPage'));
 const DraftRetentionCleanupWorkspace = lazy(() => import('./pages/DraftRetentionCleanupWorkspace'));
+const StudentGrievancePortalAssistantPage = lazy(() => import('./pages/StudentGrievancePortalAssistantPage'));
 const ServiceCatalogExportWorkspace = lazy(() => import('./pages/ServiceCatalogExportWorkspace'));
 const StaleDataAlertsWorkspace = lazy(() => import('./pages/StaleDataAlertsWorkspace'));
 const AdminSourceCitationCheckerWorkspace = lazy(() => import('./pages/AdminSourceCitationCheckerWorkspace'));
@@ -641,6 +642,7 @@ function AppRoot() {
                             <Route path="/water-bill-visualizer" element={<WaterBillVisualizerPage />} />
 
                             <Route path="/services/water-quality-register" element={<WaterQualityRegister />} />
+                            <Route path="/student-support/grievance-portal-assistant" element={<StudentGrievancePortalAssistantPage />} />
                             <Route path="/water-quality" element={<WaterQualityRegister />} />
                             <Route path="/appointment-prep" element={<AppointmentPrepChecklistPage />} />
                             <Route path="/water-quality-register" element={<WaterQualityRegister />} />
