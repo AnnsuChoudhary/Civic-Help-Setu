@@ -4,61 +4,115 @@ const GUIDE={"title":"Student Public Examination Revaluation and Answer-Script I
 
 export default function StudentExamReviewGuidePage(){
  const [query,setQuery]=useState('');
+
 const [checked,setChecked]=useState([]);
+
 const [authority,setAuthority]=useState('');
+
 const [processType,setProcessType]=useState('');
+
 const [deadline,setDeadline]=useState('');
 
  const visibleSteps=useMemo(()=>GUIDE.steps.filter(step=>step.toLowerCase().includes(query.trim().toLowerCase())),[query]);
 
  const toggle=item=>setChecked(items=>items.includes(item)?items.filter(value=>value!==item):[...items,item]);
 
- return <main className="container section" aria-labelledby="student-guide-title">
+ return <main
+  className="container section"
+  aria-labelledby="student-guide-title">
 <header>
-<p className="page-header-badge">Student public-service guide</p>
-<h1 id="student-guide-title" className="page-header-title">{GUIDE.title}
+<p
+  className="page-header-badge">Student public-service guide</p>
+<h1
+  id="student-guide-title"
+  className="page-header-title">{GUIDE.title}
 </h1>
-<p className="page-header-subtitle">{GUIDE.intro}
+<p
+  className="page-header-subtitle">{GUIDE.intro}
 </p>
-<p role="note">Authority-specific information only. Confirm the current notice before acting.</p>
+<p
+  role="note">Authority-specific information only. Confirm the current notice before acting.</p>
 </header>
- <section className="card">
+ <section
+  className="card">
 <h2>Find the relevant step</h2>
-<label htmlFor="guide-search">Search this guide</label>
-<input id="guide-search" className="input-field" type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search process, documents or follow-up"/>
+<label
+  htmlFor="guide-search">Search this guide</label>
+<input
+  id="guide-search"
+  className="input-field"
+  type="search"
+  value={query}
+  onChange={e=>setQuery(e.target.value)}
+  placeholder="Search process, documents or follow-up"/>
 <ol>{visibleSteps.map((step,index)=>
-<li key={index}>{step}
+<li
+  key={index}>{step}
 </li>)}
-</ol>{visibleSteps.length===0&&<p role="status">No matching steps. Try another search term.</p>}
+</ol>{visibleSteps.length===0&&<p
+  role="status">No matching steps. Try another search term.</p>}
 </section>
- <section className="card">
+ <section
+  className="card">
 <h2>Preparation checklist</h2>
-<p aria-live="polite">{checked.length} of {GUIDE.docs.length} items checked. Checklist selections stay in this page session only.</p>
+<p
+  aria-live="polite">{checked.length} of {GUIDE.docs.length} items checked. Checklist selections stay in this page session only.</p>
 <ul>{GUIDE.docs.map(item=>
-<li key={item}>
+<li
+  key={item}>
 <label>
-<input type="checkbox" checked={checked.includes(item)} onChange={()=>toggle(item)}/> {item}
+<input
+  type="checkbox"
+  checked={checked.includes(item)}
+  onChange={()=>toggle(item)}/> {item}
 </label>
 </li>)}
 </ul>
-<button type="button" className="btn btn-secondary no-print" onClick={()=>window.print()}>Print checklist</button>
+<button
+  type="button"
+  className="btn btn-secondary no-print"
+  onClick={()=>window.print()}>Print checklist</button>
 </section>
- <section className="card" aria-labelledby="exam-deadline-title">
-<h2 id="exam-deadline-title">Authority-specific deadline check</h2>
+ <section
+  className="card"
+  aria-labelledby="exam-deadline-title">
+<h2
+  id="exam-deadline-title">Authority-specific deadline check</h2>
 <p>Enter the closing date from the current board or university notification. The guide does not pre-fill or infer deadlines.</p>
-<label htmlFor="exam-authority">Examining authority</label>
-<input id="exam-authority" className="input-field" value={authority} onChange={e=>setAuthority(e.target.value)} placeholder="Board or university name"/>
-<label htmlFor="exam-process">Request type</label>
-<select id="exam-process" className="input-field" value={processType} onChange={e=>setProcessType(e.target.value)}>
-<option value="">Choose a request</option>
+<label
+  htmlFor="exam-authority">Examining authority</label>
+<input
+  id="exam-authority"
+  className="input-field"
+  value={authority}
+  onChange={e=>setAuthority(e.target.value)}
+  placeholder="Board or university name"/>
+<label
+  htmlFor="exam-process">Request type</label>
+<select
+  id="exam-process"
+  className="input-field"
+  value={processType}
+  onChange={e=>setProcessType(e.target.value)}>
+<option
+  value="">Choose a request</option>
 <option>Marks verification / recounting</option>
 <option>Scrutiny</option>
 <option>Revaluation</option>
 <option>Answer-script inspection / photocopy</option>
 </select>
-<label htmlFor="exam-deadline">Official deadline</label>
-<input id="exam-deadline" className="input-field" type="date" value={deadline} onChange={e=>setDeadline(e.target.value)}/>
-<p role="status">{!deadline?'Deadline status: Not entered — check the current official notice.':new Date(deadline+'T23:59:59')<new Date()?'Deadline expired according to the date entered.': 'Entered deadline has not yet passed. Confirm the notice has not been superseded.'}
+<label
+  htmlFor="exam-deadline">Official deadline</label>
+<input
+  id="exam-deadline"
+  className="input-field"
+  type="date"
+  value={deadline}
+  onChange={e=>setDeadline(e.target.value)}/>
+<p
+  role="status">{!deadline?'Deadline status: Not entered — check the current official notice.':new Date(deadline+'T23:59:59')<new
+  Date()?'Deadline expired according to the date entered.':
+  'Entered deadline has not yet passed. Confirm the notice has not been superseded.'}
 </p>
 <p>Authority: {authority||'Not entered'} · Request: {processType||'Not selected'}
 </p>
