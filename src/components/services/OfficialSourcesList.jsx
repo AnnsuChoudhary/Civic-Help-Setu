@@ -3,6 +3,7 @@ import { ExternalLink, ShieldCheck, CheckCircle2, AlertCircle, Building2, Calend
 import { getServiceSourceMetadata } from '../../services/sourceVerificationService';
 import { safeHttpUrl } from '../../utils/safeContent';
 import './OfficialSourcesList.redirects.css';
+import { SERVICE_ACTION_LABELS } from '../../utils/serviceActionLabels';
 
 const OfficialSourcesList = ({ service, onReportMissingSource }) => {
   const { sources, formattedLastVerified, freshness, hasSources } = getServiceSourceMetadata(service);
@@ -166,8 +167,10 @@ const OfficialSourcesList = ({ service, onReportMissingSource }) => {
                   )}
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', color: 'var(--accent-main)' }}>
-                    <span className="official-source-card__visit-label" style={{ fontSize: '0.75rem', fontWeight: '600' }}>Visit official portal</span>
-                    <ExternalLink size={13} />
+                    <span className="official-source-card__visit-label" style={{ fontSize: '0.75rem', fontWeight: '600' }}>
+                      {SERVICE_ACTION_LABELS.visitOfficialPortal}
+                    </span>
+                    <ExternalLink size={13} aria-hidden="true" focusable="false" />
                   </div>
                 </div>
 

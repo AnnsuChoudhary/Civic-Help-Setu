@@ -105,6 +105,7 @@ const SkipToContent = () => {
             key={target.id}
             href={`#${target.id}`}
             className="skip-link-action"
+            aria-keyshortcuts={target.shortcut}
             onClick={(e) => handleSkip(target.id, target.label, e)}
             onFocus={() => {
               setIsFocused(true);

@@ -2873,6 +2873,11 @@ p, span, h1, h2, h3, h4, h5, h6, li, dt, dd, td, th {
 
 
 /* Consistent keyboard focus for links, controls, and custom tab stops (#4171). */
+a:focus-visible {
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,

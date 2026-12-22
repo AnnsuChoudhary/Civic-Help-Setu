@@ -1,0 +1,200 @@
+/* Consistent service verification-date display.
+   Date content is supplied by the existing freshness evaluator; this file
+   only controls presentation and never creates or infers a review date. */
+.content-freshness-badge {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--border-main, #cbd5e1);
+  border-radius: 999px;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+.content-freshness-badge > span { min-width: 0; }
+.content-freshness-badge time {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.content-freshness-badge [aria-hidden="true"] { opacity: 0.7; }
+.content-freshness-badge[data-freshness-status="MISSING_DATE"] {
+  border-style: dashed;
+}
+.content-freshness-badge[data-freshness-status="FRESH"] {
+  border-color: var(--success-border, #86b89a);
+}
+.content-freshness-badge[data-freshness-status="DUE_SOON"] {
+  border-color: var(--warning-border, #d6a64b);
+}
+.content-freshness-badge[data-freshness-status="OVERDUE_REVIEW"] {
+  border-color: var(--warning-border, #c47a39);
+}
+.content-freshness-badge[data-freshness-status="CONFIRMED_INACCURATE"] {
+  border-color: var(--danger-border, #c66b6b);
+}
+.content-freshness-badge:focus-within {
+  outline: 2px solid var(--accent-main, #2563eb);
+  outline-offset: 2px;
+}
+@media (max-width: 640px) {
+  .content-freshness-badge {
+    align-items: flex-start;
+    border-radius: 0.65rem;
+    white-space: normal;
+    padding: 0.4rem 0.55rem;
+    font-size: 0.74rem;
+  }
+  .content-freshness-badge time { white-space: normal; }
+}
+@media (max-width: 380px) {
+  .content-freshness-badge {
+    gap: 0.2rem 0.35rem;
+    width: 100%;
+  }
+}
+@media (forced-colors: active) {
+  .content-freshness-badge {
+    border: 1px solid CanvasText;
+    color: CanvasText;
+    forced-color-adjust: auto;
+  }
+}
+@media (prefers-contrast: more) {
+  .content-freshness-badge { border-width: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .content-freshness-badge,
+  .content-freshness-badge * { transition: none !important; animation: none !important; }
+}
+.content-freshness-badge :where(strong) { font-weight: 700; }
+.content-freshness-badge :where(small) { font-size: 0.85em; }
+.content-freshness-badge :where(a) { color: inherit; text-decoration: underline; }
+.content-freshness-badge :where(a:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+.content-freshness-badge :where(time) { letter-spacing: 0.01em; }
+.content-freshness-badge :where(strong) { font-weight: 700; }
+.content-freshness-badge :where(small) { font-size: 0.85em; }
+.content-freshness-badge :where(a) { color: inherit; text-decoration: underline; }
+.content-freshness-badge :where(a:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+.content-freshness-badge :where(time) { letter-spacing: 0.01em; }
+.content-freshness-badge :where(strong) { font-weight: 700; }
+.content-freshness-badge :where(small) { font-size: 0.85em; }
+.content-freshness-badge :where(a) { color: inherit; text-decoration: underline; }
+.content-freshness-badge :where(a:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+.content-freshness-badge :where(time) { letter-spacing: 0.01em; }
+.content-freshness-badge :where(strong) { font-weight: 700; }
+.content-freshness-badge :where(small) { font-size: 0.85em; }
+.content-freshness-badge :where(a) { color: inherit; text-decoration: underline; }
+.content-freshness-badge :where(a:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+.content-freshness-badge :where(time) { letter-spacing: 0.01em; }
+.content-freshness-badge :where(strong) { font-weight: 700; }
+.content-freshness-badge :where(small) { font-size: 0.85em; }
+.content-freshness-badge :where(a) { color: inherit; text-decoration: underline; }
+.content-freshness-badge :where(a:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+.content-freshness-badge :where(time) { letter-spacing: 0.01em; }
+.content-freshness-badge :where(strong) { font-weight: 700; }
+.content-freshness-badge :where(small) { font-size: 0.85em; }
+.content-freshness-badge :where(a) { color: inherit; text-decoration: underline; }
+.content-freshness-badge :where(a:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+.content-freshness-badge :where(time) { letter-spacing: 0.01em; }
+.content-freshness-badge :where(strong) { font-weight: 700; }
+.content-freshness-badge :where(small) { font-size: 0.85em; }
+.content-freshness-badge :where(a) { color: inherit; text-decoration: underline; }
+.content-freshness-badge :where(a:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+.content-freshness-badge :where(time) { letter-spacing: 0.01em; }
+.content-freshness-badge :where(strong) { font-weight: 700; }
+.content-freshness-badge :where(small) { font-size: 0.85em; }
+.content-freshness-badge :where(a) { color: inherit; text-decoration: underline; }
+.content-freshness-badge :where(a:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+.content-freshness-badge :where(time) { letter-spacing: 0.01em; }
+.content-freshness-badge :where(strong) { font-weight: 700; }
+.content-freshness-badge :where(small) { font-size: 0.85em; }
+.content-freshness-badge :where(a) { color: inherit; text-decoration: underline; }
+.content-freshness-badge :where(a:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+.content-freshness-badge :where(time) { letter-spacing: 0.01em; }
+.content-freshness-badge :where(strong) { font-weight: 700; }
+.content-freshness-badge :where(small) { font-size: 0.85em; }
+.content-freshness-badge :where(a) { color: inherit; text-decoration: underline; }
+.content-freshness-badge :where(a:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+.content-freshness-badge :where(time) { letter-spacing: 0.01em; }
+.content-freshness-badge :where(strong) { font-weight: 700; }
+.content-freshness-badge :where(small) { font-size: 0.85em; }
+.content-freshness-badge :where(a) { color: inherit; text-decoration: underline; }
+.content-freshness-badge :where(a:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+.content-freshness-badge :where(time) { letter-spacing: 0.01em; }
+.content-freshness-badge :where(strong) { font-weight: 700; }
+.content-freshness-badge :where(small) { font-size: 0.85em; }
+.content-freshness-badge :where(a) { color: inherit; text-decoration: underline; }
+.content-freshness-badge :where(a:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+.content-freshness-badge :where(time) { letter-spacing: 0.01em; }
+.content-freshness-badge :where(strong) { font-weight: 700; }
+.content-freshness-badge :where(small) { font-size: 0.85em; }
+.content-freshness-badge :where(a) { color: inherit; text-decoration: underline; }
+.content-freshness-badge :where(a:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+.content-freshness-badge :where(time) { letter-spacing: 0.01em; }
+.content-freshness-badge :where(strong) { font-weight: 700; }
+.content-freshness-badge :where(small) { font-size: 0.85em; }
+.content-freshness-badge :where(a) { color: inherit; text-decoration: underline; }
+.content-freshness-badge :where(a:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+.content-freshness-badge :where(time) { letter-spacing: 0.01em; }
+.content-freshness-badge :where(strong) { font-weight: 700; }
+.content-freshness-badge :where(small) { font-size: 0.85em; }
+.content-freshness-badge :where(a) { color: inherit; text-decoration: underline; }
+.content-freshness-badge :where(a:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+.content-freshness-badge :where(time) { letter-spacing: 0.01em; }
+.content-freshness-badge :where(strong) { font-weight: 700; }
+.content-freshness-badge :where(small) { font-size: 0.85em; }
+.content-freshness-badge :where(a) { color: inherit; text-decoration: underline; }
+.content-freshness-badge :where(a:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+.content-freshness-badge :where(time) { letter-spacing: 0.01em; }
+.content-freshness-badge :where(strong) { font-weight: 700; }
+.content-freshness-badge :where(small) { font-size: 0.85em; }
+.content-freshness-badge :where(a) { color: inherit; text-decoration: underline; }
+.content-freshness-badge :where(a:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+.content-freshness-badge :where(time) { letter-spacing: 0.01em; }
+.content-freshness-badge :where(strong) { font-weight: 700; }
+.content-freshness-badge :where(small) { font-size: 0.85em; }
+.content-freshness-badge :where(a) { color: inherit; text-decoration: underline; }
+.content-freshness-badge :where(a:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+.content-freshness-badge :where(time) { letter-spacing: 0.01em; }
+.content-freshness-badge :where(strong) { font-weight: 700; }
+.content-freshness-badge :where(small) { font-size: 0.85em; }
+.content-freshness-badge :where(a) { color: inherit; text-decoration: underline; }
+.content-freshness-badge :where(a:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+.content-freshness-badge :where(time) { letter-spacing: 0.01em; }
+.content-freshness-badge :where(strong) { font-weight: 700; }
+.content-freshness-badge :where(small) { font-size: 0.85em; }
+.content-freshness-badge :where(a) { color: inherit; text-decoration: underline; }
+.content-freshness-badge :where(a:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+.content-freshness-badge :where(time) { letter-spacing: 0.01em; }
+.content-freshness-badge :where(strong) { font-weight: 700; }
+.content-freshness-badge :where(small) { font-size: 0.85em; }
+.content-freshness-badge :where(a) { color: inherit; text-decoration: underline; }
+.content-freshness-badge :where(a:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+.content-freshness-badge :where(time) { letter-spacing: 0.01em; }
+.content-freshness-badge :where(strong) { font-weight: 700; }
+.content-freshness-badge :where(small) { font-size: 0.85em; }
+.content-freshness-badge :where(a) { color: inherit; text-decoration: underline; }
+.content-freshness-badge :where(a:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+.content-freshness-badge :where(time) { letter-spacing: 0.01em; }
+.content-freshness-badge :where(strong) { font-weight: 700; }
+.content-freshness-badge :where(small) { font-size: 0.85em; }
+.content-freshness-badge :where(a) { color: inherit; text-decoration: underline; }
+.content-freshness-badge :where(a:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+.content-freshness-badge :where(time) { letter-spacing: 0.01em; }
+.content-freshness-badge :where(strong) { font-weight: 700; }
+.content-freshness-badge :where(small) { font-size: 0.85em; }
+.content-freshness-badge :where(a) { color: inherit; text-decoration: underline; }
+.content-freshness-badge :where(a:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+.content-freshness-badge :where(time) { letter-spacing: 0.01em; }
+.content-freshness-badge :where(strong) { font-weight: 700; }
+.content-freshness-badge :where(small) { font-size: 0.85em; }
+.content-freshness-badge :where(a) { color: inherit; text-decoration: underline; }
+.content-freshness-badge :where(a:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+.content-freshness-badge :where(time) { letter-spacing: 0.01em; }
