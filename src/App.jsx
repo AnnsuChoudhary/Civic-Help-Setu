@@ -126,6 +126,7 @@ const CatalogBulkEditPage = lazy(() => import('./pages/CatalogBulkEditPage'));
 const TenantAdministrationWorkspace = lazy(() => import('./pages/TenantAdministrationWorkspace'));
 const SharedChecklistView = lazy(() => import('./pages/SharedChecklistView'));
 const SharedDirectoryView = lazy(() => import('./pages/SharedDirectoryView'));
+const StudentExamAdmitCardCorrectionGuidePage = lazy(() => import('./pages/StudentExamAdmitCardCorrectionGuidePage'));
 const PublicApplicationStatusView = lazy(() => import('./pages/PublicApplicationStatusView'));
 const SharedProfileView = lazy(() => import('./pages/SharedProfileView'));
 const EligibilityCompareWorkspacePage = lazy(() => import('./pages/EligibilityCompareWorkspacePage'));
@@ -542,6 +543,7 @@ function AppRoot() {
                             <Route path="/ward-budget" element={<WardBudgetWorkspace />} />
                             <Route path="/ward-budget/:id" element={<WardBudgetWorkspace />} />
                             <Route path="/digital-twin" element={<CivicWorkflowDigitalTwinWorkspace />} />
+                            <Route path="/student-support/exam-admit-card-correction" element={<StudentExamAdmitCardCorrectionGuidePage />} />
                             <Route path="/eligibility-compare" element={<EligibilityCompareWorkspacePage />} />
                             <Route path="/compare-jurisdictions" element={<JurisdictionRequirementComparisonPage />} />
                             <Route path="/jurisdiction-comparison" element={<JurisdictionRequirementComparisonPage />} />
