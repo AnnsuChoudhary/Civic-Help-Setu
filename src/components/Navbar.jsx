@@ -2055,7 +2055,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: GraduationCap
               })}
 
-              {renderNavLink({ to: '/coaching-edtech-complaint', label: "Student Consumer Complaint Guide for Coaching and Ed-Tech Services", activeTarget: '/coaching-edtech-complaint' })}
+              {renderNavLink({ to: '/disability-udid-navigator', label: "Student Disability Certificate and UDID Access Navigator", activeTarget: '/disability-udid-navigator' })}
 
               {renderNavLink({
                 to: '/international-support',
