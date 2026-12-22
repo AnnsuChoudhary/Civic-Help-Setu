@@ -199,6 +199,7 @@ const EwasteCollectionGuidePage = lazy(() => import('./pages/EwasteCollectionGui
 const ConstructionDebrisFinderPage = lazy(() => import('./pages/ConstructionDebrisFinderPage'));
 const AlgorithmRegistryPage = lazy(() => import('./pages/AlgorithmRegistryPage'));
 const ComplaintDraftsPage = lazy(() => import('./pages/ComplaintDraftsPage'));
+const StudentCampusElectricityComplaintGuidePage = lazy(() => import('./pages/StudentCampusElectricityComplaintGuidePage'));
 const RecordsRequestTrackerPage = lazy(() => import('./pages/RecordsRequestTrackerPage'));
 const AddressChangePlanner = lazy(() => import('./pages/AddressChangePlanner'));
 const FloodPreparednessChecklistPage = lazy(() => import('./pages/FloodPreparednessChecklistPage'));
@@ -304,7 +305,6 @@ const ServiceChangeSandboxWorkspace = lazy(() => import('./pages/ServiceChangeSa
 const PrivacySafeServiceFeedbackPage = lazy(() => import('./pages/PrivacySafeServiceFeedbackPage'));
 const DocumentChecklistPrintView = lazy(() => import('./pages/DocumentChecklistPrintView'));
 const BiharBalikaProtsahanPage = lazy(() => import('./pages/BiharBalikaProtsahanPage'));
-const StudentCampusElectricityComplaintGuidePage = lazy(() => import('./pages/StudentCampusElectricityComplaintGuidePage'));
 const WbKanyashreePathwaysPage = lazy(() => import('./pages/WbKanyashreePathwaysPage'));
 const MpBirthCorrectionGuidePage = lazy(() => import('./pages/MpBirthCorrectionGuidePage'));
 const WeighbridgeMeasurementGuidePage = lazy(() => import('./pages/WeighbridgeMeasurementGuidePage'));
@@ -675,6 +675,7 @@ function AppRoot() {
                             <Route path="/niramaya-guide" element={<NiramayaHealthInsuranceGuide />} />
                             <Route path="/services/niramaya-guide" element={<NiramayaHealthInsuranceGuide />} />
                             <Route path="/pwd-disaster-support" element={<PwdDisasterSupportPage />} />
+                            <Route path="/student-support/campus-electricity-complaints" element={<StudentCampusElectricityComplaintGuidePage />} />
                             <Route path="/services/pwd-disaster-support" element={<PwdDisasterSupportPage />} />
                             <Route path="/public-health-insurance-guide" element={<PublicHealthEntitlementGuidePage />} />
                             <Route path="/services/public-health-insurance-guide" element={<PublicHealthEntitlementGuidePage />} />
@@ -734,7 +735,6 @@ function AppRoot() {
                             <Route path="/privacy-analytics" element={<PrivacySafeAnalyticsWorkspace />} />
                             <Route path="/contributor-verification-guide" element={<ContributorVerificationGuideWorkspace />} />
                             <Route path="/verify-data-guide" element={<ContributorVerificationGuideWorkspace />} />
-                            <Route path="/student-support/campus-electricity-complaints" element={<StudentCampusElectricityComplaintGuidePage />} />
                             <Route path="/catalog-completeness" element={<CatalogCompletenessWorkspace />} />
                             <Route path="/completeness-score" element={<CatalogCompletenessWorkspace />} />
                             <Route path="/official-url-validator" element={<OfficialUrlValidatorWorkspace />} />
