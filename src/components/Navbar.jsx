@@ -2022,6 +2022,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: KeyRound
               })}
 
+{renderNavLink({ to: '/coaching-edtech-complaint-guide', activeTarget: '/coaching-edtech-complaint-guide', label: 'Coaching and Ed-Tech Consumer Complaint Guide', icon: GraduationCap })}
+
 {renderNavLink({ to: '/internship-offer-verification', activeTarget: '/internship-offer-verification', label: 'Internship Offer Verification', icon: GraduationCap })}
 
 {renderNavLink({ to: '/internship-stipend-navigator', activeTarget: '/internship-stipend-navigator', label: 'Internship Stipend Delay Navigator', icon: GraduationCap })}
