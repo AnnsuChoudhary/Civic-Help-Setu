@@ -2022,6 +2022,25 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: KeyRound
               })}
 
+{renderNavLink({ to: '/campus-harassment-reporting-guide', activeTarget: '/campus-harassment-reporting-guide', label: 'Campus Harassment Reporting Guide', icon: ShieldAlert })}
+
+{renderNavLink({ to: '/coaching-edtech-complaint-guide', activeTarget: '/coaching-edtech-complaint-guide', label: 'Coaching and Ed-Tech Consumer Complaint Guide', icon: GraduationCap })}
+
+{renderNavLink({ to: '/internship-offer-verification', activeTarget: '/internship-offer-verification', label: 'Internship Offer Verification', icon: GraduationCap })}
+
+{renderNavLink({ to: '/internship-stipend-navigator', activeTarget: '/internship-stipend-navigator', label: 'Internship Stipend Delay Navigator', icon: GraduationCap })}
+
+{renderNavLink({ to: '/internship-work-hours-safety', activeTarget: '/internship-work-hours-safety', label: 'Internship Work-Hours, Leave and Safety Guide', icon: GraduationCap })}
+
+{renderNavLink({ to: '/internship-certificate-resolution', activeTarget: '/internship-certificate-resolution', label: 'Internship Certificate Resolution', icon: GraduationCap })}
+
+{renderNavLink({
+  to: '/internship-agreement-bond',
+  activeTarget: '/internship-agreement-bond',
+  label: "Internship Agreement and Unfair Bond Clause Explainer",
+  icon: GraduationCap
+})}
+
               {renderNavLink({
                 to: '/international-support',
                 activeTarget: '/international-support',
