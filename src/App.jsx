@@ -32,6 +32,7 @@ import WardAnalyticsDashboard from './pages/WardAnalyticsDashboard';
 
 
 const ResourceExchangePage = lazy(() => import('./components/resource-exchange/ResourceExchangePage'));
+const StudentGuide4518 = lazy(() => import('./pages/StudentGuide4518'));
 const StudentGuide4517 = lazy(() => import('./pages/StudentGuide4517'));
 const StudentGuide4516 = lazy(() => import('./pages/StudentGuide4516'));
 const StudentGuide4515 = lazy(() => import('./pages/StudentGuide4515'));
