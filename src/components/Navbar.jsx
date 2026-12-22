@@ -2022,6 +2022,39 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: KeyRound
               })}
 
+              {renderNavLink({ to: '/student-income-certificate-guide', label: 'Student Income Certificate Guide', icon: GraduationCap })}
+
+              {renderNavLink({ to: '/campus-road-safety', label: "Student Road Safety and Traffic Hazard Reporting Near Institutions", activeTarget: '/campus-road-safety' })}
+
+              {renderNavLink({ to: '/first-time-voter-guide', label: "Student Voter Registration and Electoral Literacy Guide for First-Time Voters", activeTarget: '/first-time-voter-guide' })}
+
+              {renderNavLink({ to: '/aadhaar-update', label: "Student Aadhaar Update Appointment and Document Checklist", activeTarget: '/aadhaar-update' })}
+
+              {renderNavLink({ to: '/student-community-certificate-guide', label: 'Student Community Certificate Guide', icon: GraduationCap })}
+
+              {renderNavLink({ to: '/student-domicile-residence-guide', label: 'Student Domicile & Residence Guide', icon: GraduationCap })}
+
+              {renderNavLink({ to: '/student-transport-concession-assistant', label: 'Student Transport Concession Assistant', icon: GraduationCap })}
+
+              {renderNavLink({ to: '/campus-harassment-reporting-guide', activeTarget: '/campus-harassment-reporting-guide', label: 'Campus Harassment Reporting Guide', icon: ShieldAlert })}
+
+              {renderNavLink({ to: '/coaching-edtech-complaint-guide', activeTarget: '/coaching-edtech-complaint-guide', label: 'Coaching and Ed-Tech Consumer Complaint Guide', icon: GraduationCap })}
+
+              {renderNavLink({ to: '/internship-offer-verification', activeTarget: '/internship-offer-verification', label: 'Internship Offer Verification', icon: GraduationCap })}
+
+              {renderNavLink({ to: '/internship-stipend-navigator', activeTarget: '/internship-stipend-navigator', label: 'Internship Stipend Delay Navigator', icon: GraduationCap })}
+
+              {renderNavLink({ to: '/internship-work-hours-safety', activeTarget: '/internship-work-hours-safety', label: 'Internship Work-Hours, Leave and Safety Guide', icon: GraduationCap })}
+
+              {renderNavLink({ to: '/internship-certificate-resolution', activeTarget: '/internship-certificate-resolution', label: 'Internship Certificate Resolution', icon: GraduationCap })}
+
+              {renderNavLink({
+                to: '/internship-agreement-bond',
+                activeTarget: '/internship-agreement-bond',
+                label: "Internship Agreement and Unfair Bond Clause Explainer",
+                icon: GraduationCap
+              })}
+
               {renderNavLink({ to: '/bus-stop-accessibility', label: "Student Bus Stop and Last-Mile Accessibility Reporting Tool", activeTarget: '/bus-stop-accessibility' })}
 
               {renderNavLink({
