@@ -31,7 +31,7 @@ export default function PlacementCellServiceTracker() {
   const addUpdate = () => { if (!logDate || !logAction.trim()) return; setUpdates((current) => [...current, { date: logDate, action: logAction.trim() }]); setLogAction(''); };
   const template = ['Subject: Request for placement-cell service clarification / grievance', '', 'Dear Placement Coordinator / Student Grievance Office,', '', 'I am writing about: ' + issueType, 'Recruitment / notice reference: ' + (reference.trim() || '[add reference]'), 'Date first raised: ' + (submittedOn || '[date]'), '', details.trim() || '[Describe the issue factually, including what response or correction is requested.]', '', 'Please acknowledge this request, identify the applicable published policy and share the expected response timeline and escalation contact.', '', 'Regards,', '[Name and student contact through an official channel]'].join('\n');
   const download = () => {
-    const blob = new Blob([template + '\n\nStandards reviewed: ' + checked.join(', ')], { type: 'text/plain;charset=utf-8' });
+    const blob = new Blob([template + '\n\nStandards reviewed: ' + checked.join(', ') + '\n\nContact log:\n' + updates.map((entry) => entry.date + ' — ' + entry.action).join('\n')], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
