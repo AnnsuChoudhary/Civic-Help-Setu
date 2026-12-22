@@ -1,0 +1,38 @@
+.visa-expiry {
+  margin-block: 1rem;
+  padding: clamp(.8rem, 3vw, 1.6rem);
+  color: #15364a;
+  background: #f3faf9;
+  border: 1px solid #8ab9b6;
+  border-radius: 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.visa-expiry summary { font-size: 1.12rem; font-weight: 700; cursor: pointer; }
+.visa-expiry a { color: #005c68; text-decoration: underline; }
+.visa-expiry :focus-visible { outline: 3px solid #b54c00; outline-offset: 3px; }
+.ve-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.ve-fields label { min-width: 0; }
+.ve-fields :is(input, select), .visa-expiry button {
+  padding: .6rem;
+  border: 1px solid #52767a;
+  border-radius: .45rem;
+  background: white;
+  color: #15364a;
+  font: inherit;
+}
+.ve-fields :is(input, select) { display: block; width: 100%; min-width: 0; box-sizing: border-box; }
+.visa-expiry button { margin: .4rem .5rem .4rem 0; cursor: pointer; }
+.visa-expiry button:disabled { opacity: .6; cursor: default; }
+.ve-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: .75rem; }
+.ve-cards section { background: white; padding: .8rem; border: 1px solid #8ab9b6; border-radius: .6rem; }
+.ve-cards label { display: block; }
+.visa-expiry li { margin-block: .5rem; }
+@media print {
+  body:has(.visa-expiry[data-print]) :is(header,footer,nav,aside,.isa-page > :not(.visa-expiry)),
+  .visa-expiry :is(form,button,details,.ve-actions,[role=status]) { display: none !important; }
+  body:has(.visa-expiry[data-print]) .isa-page > .visa-expiry[open][data-print] { display: block !important; }
+  .visa-expiry a::after { content: " (" attr(href) ")"; }
+  .ve-cards { display: block; }
+  .ve-cards section { break-inside: avoid; }
+}
