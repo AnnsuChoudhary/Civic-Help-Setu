@@ -36,6 +36,7 @@ const Home = lazy(() => import('./pages/Home'));
 const Login = lazy(() => import('./pages/Login'));
 const SignUpPage = lazy(() => import('./pages/SignUp'));
 const SSOCallback = lazy(() => import('./pages/SSOCallback'));
+const StudentNutritionSupportGuidePage = lazy(() => import('./pages/StudentNutritionSupportGuidePage'));
 const Assistant = lazy(() => import('./pages/Assistant'));
 const StudentMenstrualSupportGuidePage = lazy(() => import('./pages/StudentMenstrualSupportGuidePage'));
 const CounterJourney = lazy(() => import('./pages/CounterJourney'));
@@ -1165,6 +1166,7 @@ function AppRoot() {
                             <Route path="/overseas-rule-verification" element={<OverseasRuleVerificationPage />} />
                             <Route path="/overseas-tax-residency" element={<OverseasTaxResidencyPage />} />
                             <Route path="/dtaa-navigator" element={<OverseasTaxResidencyPage />} />
+                            <Route path="/student-support/nutrition-meal-support" element={<StudentNutritionSupportGuidePage />} />
                             <Route path="/services/overseas-tax-residency" element={<OverseasTaxResidencyPage />} />
                             <Route path="/student-support/menstrual-hygiene-access" element={<StudentMenstrualSupportGuidePage />} />
                             <Route path="/international-journey/:guideId" element={<InternationalJourneyWorkspace />} />
