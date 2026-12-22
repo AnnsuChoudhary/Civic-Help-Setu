@@ -32,6 +32,9 @@ import WardAnalyticsDashboard from './pages/WardAnalyticsDashboard';
 
 
 const ResourceExchangePage = lazy(() => import('./components/resource-exchange/ResourceExchangePage'));
+const InternshipStipendNavigatorPage = lazy(() => import('./pages/InternshipStipendNavigatorPage'));
+const InternshipWorkHoursSafetyPage = lazy(() => import('./pages/InternshipWorkHoursSafetyPage'));
+const InternshipCertificateLetterPage = lazy(() => import('./pages/InternshipCertificateLetterPage'));
 const Home = lazy(() => import('./pages/Home'));
 const StudentInnovationGrantGuidePage = lazy(() => import('./pages/StudentInnovationGrantGuidePage'));
 const Login = lazy(() => import('./pages/Login'));
@@ -59,7 +62,6 @@ const TemporalPolicyWorkspace = lazy(() => import('./pages/TemporalPolicyWorkspa
 const NearbyOffices = lazy(() => import('./pages/NearbyOffices'));
 const AppointmentPrepChecklistPage = lazy(() => import('./pages/AppointmentPrepChecklistPage'));
 const Track = lazy(() => import('./pages/Track'));
-const StudentInternshipAccidentGuidePage = lazy(() => import('./pages/StudentInternshipAccidentGuidePage'));
 const DuplicateCaseDetectorWorkspace = lazy(() => import('./pages/DuplicateCaseDetectorWorkspace'));
 const JurisdictionSearchWorkspace = lazy(() => import('./pages/JurisdictionSearchWorkspace'));
 const ApplicationPreparationPacketWorkspace = lazy(() => import('./pages/ApplicationPreparationPacketWorkspace'));
@@ -79,6 +81,7 @@ const TranslationWorkspace = lazy(() => import('./pages/TranslationWorkspace'));
 const OfflineDirectoryCacheWorkspace = lazy(() => import('./pages/OfflineDirectoryCacheWorkspace'));
 const SubmissionReceiptsWorkspace = lazy(() => import('./pages/SubmissionReceiptsWorkspace'));
 const InternationalDocumentCourierWorkspace = lazy(() => import('./pages/InternationalDocumentCourierWorkspace'));
+const InternshipAgreementBondGuide = lazy(() => import('./features/internship-guides/issue-4542/GuidePage'));
 const InternationalSupportHub = lazy(() => import('./pages/InternationalSupportHub'));
 const ApplicationStatusAuditWorkspace = lazy(() => import('./pages/ApplicationStatusAuditWorkspace'));
 const BulkEditPreviewWorkspace = lazy(() => import('./pages/BulkEditPreviewWorkspace'));
@@ -471,7 +474,6 @@ function AppRoot() {
                             <Route path="/catalogue-visual-qa" element={<CatalogueVisualQaWorkspace />} />
                             <Route path="/visual-qa" element={<CatalogueVisualQaWorkspace />} />
                             <Route path="/services/jurisdiction-handoff" element={<JurisdictionHandoffWorkspace />} />
-                            <Route path="/student-support/internship-accident-support" element={<StudentInternshipAccidentGuidePage />} />
                             <Route path="/jurisdiction-handoff" element={<JurisdictionHandoffWorkspace />} />
                             <Route path="/services/:id/jurisdiction-map" element={<JurisdictionHandoffWorkspace />} />
                             <Route path="/jurisdiction-map" element={<JurisdictionHandoffWorkspace />} />
@@ -1187,9 +1189,13 @@ function AppRoot() {
                             <Route path="/overseas-scam-reporting" element={<CrossBorderScamGuidePage />} />
                             <Route path="/services/cross-border-scam-guide" element={<CrossBorderScamGuidePage />} />
                             <Route path="/international-document-courier" element={<InternationalDocumentCourierWorkspace />} />
+                            <Route path="internship-agreement-bond" element={<InternshipAgreementBondGuide />} />
                             <Route path="/international-support" element={<InternationalSupportHub />} />
                             <Route path="/document-courier-checklist" element={<InternationalDocumentCourierWorkspace />} />
 
+                            <Route path="/internship-stipend-navigator" element={<InternshipStipendNavigatorPage />} />
+                            <Route path="/internship-work-hours-safety" element={<InternshipWorkHoursSafetyPage />} />
+                            <Route path="/internship-certificate-resolution" element={<InternshipCertificateLetterPage />} />
                             <Route path="*" element={<NotFound />} />
                           </Routes>
                         </Suspense>
