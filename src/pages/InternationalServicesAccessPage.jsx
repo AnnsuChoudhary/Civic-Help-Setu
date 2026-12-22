@@ -1,3 +1,4 @@
+import StudentCrisis from '../components/studentCrisis/StudentCrisis';
 import JobVerification from '../components/jobVerification/JobVerification';
 import WorkerCase from '../components/workerCase/WorkerCase';
 import WorkerSafety from '../components/workerSafety/WorkerSafety';
@@ -633,10 +634,11 @@ export default function InternationalServicesAccessPage({
           </div>
         )}
       </header>
+<StudentCrisis />
 <WorkerCase />
-      <SafeReferral />
-      <ApostillePlanner />
-      <JobVerification />
+<SafeReferral />
+<ApostillePlanner />
+<JobVerification />
 
       <section className="isa-controls-grid isa-no-print" aria-label="Jurisdiction, language and bandwidth controls">
         <div className="isa-field">
