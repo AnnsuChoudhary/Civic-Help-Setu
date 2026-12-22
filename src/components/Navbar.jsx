@@ -2022,6 +2022,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: KeyRound
               })}
 
+              {renderNavLink({ to: '/bus-stop-accessibility', label: "Student Bus Stop and Last-Mile Accessibility Reporting Tool", activeTarget: '/bus-stop-accessibility' })}
+
               {renderNavLink({
                 to: '/international-support',
                 activeTarget: '/international-support',
