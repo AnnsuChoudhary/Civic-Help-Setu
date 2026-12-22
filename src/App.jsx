@@ -284,6 +284,7 @@ const DisabilityBenefitSimulatorPage = lazy(() => import('./pages/DisabilityBene
 const AccessibilityConformanceTrackerPage = lazy(() => import('./pages/AccessibilityConformanceTrackerPage'));
 const LegalSourceReviewWorkspace = lazy(() => import('./pages/LegalSourceReviewWorkspace'));
 const PublicDataVizChallengePage = lazy(() => import('./pages/PublicDataVizChallengePage'));
+const StudentRoadSafetyHazardReportingPage = lazy(() => import('./pages/StudentRoadSafetyHazardReportingPage'));
 const RtiRequestDesignStudioPage = lazy(() => import('./pages/RtiRequestDesignStudioPage'));
 const LegalServicesAuthorityPage = lazy(() => import('./pages/LegalServicesAuthorityPage'));
 const CivicContributionPipelineWorkspace = lazy(() => import('./pages/CivicContributionPipelineWorkspace'));
@@ -712,6 +713,7 @@ function AppRoot() {
                             <Route path="/draft-retention" element={<DraftRetentionCleanupWorkspace />} />
                             <Route path="/draft-cleanup" element={<DraftRetentionCleanupWorkspace />} />
                             <Route path="/catalog-export" element={<ServiceCatalogExportWorkspace />} />
+                            <Route path="/student-support/road-safety-hazard-reporting" element={<StudentRoadSafetyHazardReportingPage />} />
                             <Route path="/service-catalog-export" element={<ServiceCatalogExportWorkspace />} />
                             <Route path="/stale-alerts" element={<StaleDataAlertsWorkspace />} />
                             <Route path="/stale-data-alerts" element={<StaleDataAlertsWorkspace />} />
