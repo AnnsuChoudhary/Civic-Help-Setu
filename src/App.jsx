@@ -37,6 +37,7 @@ const Login = lazy(() => import('./pages/Login'));
 const SignUpPage = lazy(() => import('./pages/SignUp'));
 const SSOCallback = lazy(() => import('./pages/SSOCallback'));
 const Assistant = lazy(() => import('./pages/Assistant'));
+const StudentMenstrualSupportGuidePage = lazy(() => import('./pages/StudentMenstrualSupportGuidePage'));
 const CounterJourney = lazy(() => import('./pages/CounterJourney'));
 const NationalCivicDocumentHub = lazy(() => import('./pages/NationalCivicDocumentHub'));
 const UpFloodRoutePlanner = lazy(() => import('./components/flood/UpFloodRoutePlanner'));
@@ -1165,6 +1166,7 @@ function AppRoot() {
                             <Route path="/overseas-tax-residency" element={<OverseasTaxResidencyPage />} />
                             <Route path="/dtaa-navigator" element={<OverseasTaxResidencyPage />} />
                             <Route path="/services/overseas-tax-residency" element={<OverseasTaxResidencyPage />} />
+                            <Route path="/student-support/menstrual-hygiene-access" element={<StudentMenstrualSupportGuidePage />} />
                             <Route path="/international-journey/:guideId" element={<InternationalJourneyWorkspace />} />
                             <Route path="/overseas-source-registry" element={<OverseasRuleVerificationPage />} />
                             <Route path="/international-rule-changes" element={<OverseasRuleVerificationPage />} />
