@@ -14,7 +14,7 @@ describe('StudentLibraryAccessPlanner', () => {
   it('tracks completed steps and exposes official resource links', () => {
     render(<StudentLibraryAccessPlanner />);
     fireEvent.click(screen.getByLabelText(/Confirm membership route/));
-    expect(screen.getByText(/20% prepared/)).toBeTruthy();
+    expect(screen.getByText(/17% prepared/)).toBeTruthy();
     expect(screen.getByRole('link', { name: /National Digital Library of India/ }).getAttribute('href')).toBe('https://ndl.iitkgp.ac.in/');
   });
 });
