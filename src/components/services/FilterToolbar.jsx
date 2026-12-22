@@ -319,6 +319,8 @@ const FilterToolbar = ({
                   marginLeft: '0.25rem',
                 }}
                 aria-label={`${activeFilterCount} active filters`}
+                aria-live="polite"
+                aria-atomic="true"
               >
                 {activeFilterCount} active
               </span>
