@@ -102,6 +102,7 @@ const TenderWatchlistWorkspace = lazy(() => import('./pages/TenderWatchlistWorks
 const WardWorksExplorerWorkspace = lazy(() => import('./pages/WardWorksExplorerWorkspace'));
 const WardBoundaryLookupPage = lazy(() => import('./pages/WardBoundaryLookupPage'));
 const ElectricalHazardReportingGuide = lazy(() => import('./pages/ElectricalHazardReportingGuide'));
+const StudentLegalAidEligibilityFinderPage = lazy(() => import('./pages/StudentLegalAidEligibilityFinderPage'));
 const StructuredFeedbackWorkspace = lazy(() => import('./pages/StructuredFeedbackWorkspace'));
 const GrievancePreparationWorksheet = lazy(() => import('./pages/GrievancePreparationWorksheet'));
 const TranslationWorkspace = lazy(() => import('./pages/TranslationWorkspace'));
@@ -570,6 +571,7 @@ function AppRoot() {
                             <Route path="/learn/*" element={<LearnRoutes />} />
                             <Route path="/application-status-guide" element={<ApplicationStatusGuidePage />} />
                             <Route path="/relief-readiness" element={<ReliefDocumentReadinessPage />} />
+                            <Route path="/student-support/legal-aid-eligibility" element={<StudentLegalAidEligibilityFinderPage />} />
                             <Route path="/eligibility" element={<Eligibility />} />
                             <Route path="/eligibility/explanation-trail" element={<EligibilityExplanationTrailPage />} />
                             <Route path="/eligibility/rules-check" element={<EligibilityRulesCheckWorkspace />} />
