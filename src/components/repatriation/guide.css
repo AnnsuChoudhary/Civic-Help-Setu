@@ -1,0 +1,52 @@
+.repatriation {
+  margin-block: 1rem;
+  padding: clamp(.8rem, 3vw, 1.6rem);
+  color: #15364a;
+  background: #f3faf9;
+  border: 1px solid #8ab9b6;
+  border-radius: 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.repatriation summary { font-size: 1.12rem; font-weight: 700; cursor: pointer; }
+.repatriation a { color: #005c68; text-decoration: underline; }
+.repatriation :focus-visible { outline: 3px solid #b54c00; outline-offset: 3px; }
+.rp3918-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.rp3918-fields label, .repatriation fieldset { min-width: 0; }
+.rp3918-fields select, .rp3918-actions button {
+  font: inherit;
+  padding: .6rem;
+  border: 1px solid #52767a;
+  border-radius: .45rem;
+  background: white;
+  color: #15364a;
+}
+.rp3918-fields select { display: block; width: 100%; }
+.rp3918-fields span { display: none; }
+.repatriation fieldset label { display: flex; align-items: baseline; padding: .5rem; gap: .6rem; }
+.repatriation input[type=checkbox] { width: 1rem; height: 1rem; flex: none; }
+.rp3918-actions button { margin: .3rem .6rem .3rem 0; cursor: pointer; }
+.rp3918-actions button:disabled { opacity: .6; cursor: default; }
+@media print {
+  body:has(.repatriation[data-print]) :is(header, footer, nav, aside, .isa-page > :not(.repatriation)),
+  .repatriation .rp3918-actions, .rp3918-fields select { display: none !important; }
+  .rp3918-fields span { display: block; font-weight: bold; }
+  .repatriation li a::after { content: " (" attr(href) ")"; }
+  .repatriation { color: black; background: white; border: none; }
+}
+.rp3918-task { border-bottom: 1px solid #bdd4d2; padding-block: .65rem; }
+.rp3918-task input[type=date] { max-width: 100%; font: inherit; color: #15364a; background: white; padding: .4rem; border: 1px solid #52767a; }
+.repatriation .rp3918-task label { flex-wrap: wrap; }
+.rp3918-task span { flex: 1; min-width: 9rem; }
+@media print {
+  body:has(.repatriation[data-print]) .isa-page > .repatriation[open][data-print] { display: block !important; }
+  .rp3918-task { break-inside: avoid; }
+}
+.rp3918-urgent { background: #fff5e6; color: #532b0a; border-left: .35rem solid #aa4900; padding: .85rem; margin-block: 1rem; }
+.rp3918-urgent h2 { margin: 0; }
+
+.rp3918-consent { display: block; margin-block: .75rem; }
+
+@media print {
+  .repatriation:not([data-print]) { display: none !important; }
+}
