@@ -2055,6 +2055,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: GraduationCap
               })}
 
+              {renderNavLink({ to: '/disability-udid-navigator', label: "Student Disability Certificate and UDID Access Navigator", activeTarget: '/disability-udid-navigator' })}
+
               {renderNavLink({ to: '/abc-credit-transfer', label: "Student Academic Bank of Credits (ABC) Account and Credit Transfer Guide", activeTarget: '/abc-credit-transfer' })}
 
               {renderNavLink({

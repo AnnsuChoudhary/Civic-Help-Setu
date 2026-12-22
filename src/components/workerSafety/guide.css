@@ -1,0 +1,67 @@
+.worker-safety {
+  margin-block: 1rem;
+  padding: clamp(.8rem, 3vw, 1.6rem);
+  color: #15364a;
+  background: #f3faf9;
+  border: 1px solid #8ab9b6;
+  border-radius: 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.worker-safety summary { font-size: 1.12rem; font-weight: 700; cursor: pointer; }
+.worker-safety a { color: #005c68; text-decoration: underline; }
+.worker-safety :focus-visible { outline: 3px solid #b54c00; outline-offset: 3px; }
+.ws3925-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.ws3925-fields label, .worker-safety fieldset { min-width: 0; }
+.ws3925-fields select, .ws3925-actions button {
+  font: inherit;
+  padding: .6rem;
+  border: 1px solid #52767a;
+  border-radius: .45rem;
+  background: white;
+  color: #15364a;
+}
+.ws3925-fields select { display: block; width: 100%; }
+.ws3925-fields span { display: none; }
+.worker-safety fieldset label { display: flex; align-items: baseline; padding: .5rem; gap: .6rem; }
+.worker-safety input[type=checkbox] { width: 1rem; height: 1rem; flex: none; }
+.ws3925-actions button { margin: .3rem .6rem .3rem 0; cursor: pointer; }
+.ws3925-actions button:disabled { opacity: .6; cursor: default; }
+@media print {
+  body:has(.worker-safety[data-print]) :is(header, footer, nav, aside, .isa-page > :not(.worker-safety)),
+  .worker-safety .ws3925-actions, .ws3925-fields select { display: none !important; }
+  .ws3925-fields span { display: block; font-weight: bold; }
+  .worker-safety li a::after { content: " (" attr(href) ")"; }
+  .worker-safety { color: black; background: white; border: none; }
+}
+.ws3925-task { border-bottom: 1px solid #bdd4d2; padding-block: .65rem; }
+.ws3925-task input[type=date] { max-width: 100%; font: inherit; color: #15364a; background: white; padding: .4rem; border: 1px solid #52767a; }
+.worker-safety .ws3925-task label { flex-wrap: wrap; }
+.ws3925-task span { flex: 1; min-width: 9rem; }
+@media print {
+  body:has(.worker-safety[data-print]) .isa-page > .worker-safety[open][data-print] { display: block !important; }
+  .ws3925-task { break-inside: avoid; }
+}
+.ws3925-urgent { background: #fff5e6; color: #532b0a; border-left: .35rem solid #aa4900; padding: .85rem; margin-block: 1rem; }
+.ws3925-urgent h2 { margin: 0; }
+
+.ws3925-consent { display: block; margin-block: .75rem; }
+
+@media print {
+  .worker-safety:not([data-print]) { display: none !important; }
+}
+
+.ws3925-hide {
+  position: sticky;
+  top: 1rem;
+  z-index: 2;
+  margin-top: .6rem;
+  padding: .65rem 1rem;
+  background: #15364a;
+  color: white;
+  border-radius: .45rem;
+  cursor: pointer;
+  font: inherit;
+}
+.worker-safety :focus-visible { scroll-margin-top: 6rem; }
+@media print { .ws3925-hide { display: none; } }
