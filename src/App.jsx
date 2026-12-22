@@ -61,6 +61,7 @@ const Eligibility = lazy(() => import('./pages/Eligibility'));
 const EligibilityExplanationTrailPage = lazy(() => import('./pages/EligibilityExplanationTrailPage'));
 const EligibilityRulesCheckWorkspace = lazy(() => import('./pages/EligibilityRulesCheckWorkspace'));
 const EligibilityPolicyStaffWorkspace = lazy(() => import('./pages/EligibilityPolicyStaffWorkspace'));
+const StudentFeeWaiverRenewalGuidePage = lazy(() => import('./pages/StudentFeeWaiverRenewalGuidePage'));
 const TemporalPolicyWorkspace = lazy(() => import('./pages/TemporalPolicyWorkspace'));
 const StudentPublicFellowshipGuidePage = lazy(() => import('./pages/StudentPublicFellowshipGuidePage'));
 const NearbyOffices = lazy(() => import('./pages/NearbyOffices'));
@@ -476,6 +477,7 @@ function AppRoot() {
                             <Route path="/madhya-pradesh-birth-correction" element={<MpBirthCorrectionGuidePage />} />
                             <Route path="/mp-birth-correction" element={<MpBirthCorrectionGuidePage />} />
                             <Route path="/weighbridge-measurement-guide" element={<WeighbridgeMeasurementGuidePage />} />
+                            <Route path="/student-support/fee-waiver-renewal" element={<StudentFeeWaiverRenewalGuidePage />} />
                             <Route path="/market-measurement-complaint-guide" element={<WeighbridgeMeasurementGuidePage />} />
                             <Route path="/tree-permission-guide" element={<TreePermissionGuidePage />} />
                             <Route path="/student-support/fellowship-lifecycle" element={<StudentPublicFellowshipGuidePage />} />
