@@ -42,6 +42,7 @@ const ServiceCard = ({
     : {
         to: `/services/${service.id}`,
         className: 'card service-card',
+        'aria-label': `View service guide: ${service.name || 'service details'}`, 
       };
 
   const card = (
@@ -51,6 +52,8 @@ const ServiceCard = ({
         display: 'flex',
         flexDirection: 'column',
         height: '100%',
+        minWidth: 0,
+        maxWidth: '100%',
         textDecoration: 'none',
         position: 'relative',
         transition: 'all 0.3s ease',

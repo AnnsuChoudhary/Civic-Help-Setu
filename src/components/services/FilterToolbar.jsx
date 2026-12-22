@@ -297,6 +297,7 @@ const FilterToolbar = ({
                 role="status"
                 aria-live="polite"
                 aria-atomic="true"
+                aria-label="Service search progress"
                 aria-busy="true"
                 style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: 'var(--accent-main)', fontSize: '0.82rem', fontWeight: 600 }}
               >
@@ -319,6 +320,8 @@ const FilterToolbar = ({
                   marginLeft: '0.25rem',
                 }}
                 aria-label={`${activeFilterCount} active filters`}
+                aria-live="polite"
+                aria-atomic="true"
               >
                 {activeFilterCount} active
               </span>
@@ -330,6 +333,7 @@ const FilterToolbar = ({
               type="button"
               onClick={onResetFilters}
               aria-label="Reset all filters"
+              title="Clear the search and every selected service filter"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
