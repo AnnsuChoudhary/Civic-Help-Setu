@@ -208,6 +208,7 @@ const PwdDisasterSupportPage = lazy(() => import('./pages/PwdDisasterSupportPage
 const FormFieldExplainerAssistant = lazy(() => import('./pages/FormFieldExplainerAssistant'));
 const FormFieldTranslationMemoryWorkspace = lazy(() => import('./pages/FormFieldTranslationMemoryWorkspace'));
 const NoticeOrderExplainerWorkspace = lazy(() => import('./pages/NoticeOrderExplainerWorkspace'));
+const StudentCampusWaterSanitationGuidePage = lazy(() => import('./pages/StudentCampusWaterSanitationGuidePage'));
 const CaregiverChecklistWorkspace = lazy(() => import('./pages/CaregiverChecklistWorkspace'));
 const CaregiverBenefitsDirectory = lazy(() => import('./pages/CaregiverBenefitsDirectory'));
 const SamarthNavigatorPage = lazy(() => import('./pages/SamarthNavigatorPage'));
@@ -688,6 +689,7 @@ function AppRoot() {
                             <Route path="/address-change-planner" element={<AddressChangePlanner />} />
                             <Route path="/address-change" element={<AddressChangePlanner />} />
                             <Route path="/deadline-calculator" element={<ApplicationDeadlineRulesPage />} />
+                            <Route path="/student-support/campus-water-sanitation-complaints" element={<StudentCampusWaterSanitationGuidePage />} />
                             <Route path="/move-planner" element={<AddressChangePlanner />} />
                             <Route path="/safe-migration-game" element={<SafeMigrationGamePage />} />
                             <Route path="/safe-migration-planner" element={<SafeMigrationGamePage />} />
