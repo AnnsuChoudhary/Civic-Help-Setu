@@ -50,6 +50,7 @@ import VisaRefusal from '../components/visaRefusal/VisaRefusal';
 import FeeReadiness from '../components/feeReadiness/FeeReadiness';
 import FellowshipNavigator from '../components/fellowshipNavigator/FellowshipNavigator';
 import ScholarshipTracker from '../components/scholarshipTracker/ScholarshipTracker';
+import ContractCheck from '../components/contractCheck/ContractCheck';
 import './InternationalServicesAccessPage.css';
 import PoaGuide from '../components/poaGuide/PoaGuide';
 
@@ -1268,6 +1269,7 @@ export default function InternationalServicesAccessPage({
       <FeeReadiness />
       <FellowshipNavigator />
       <ScholarshipTracker />
+      <ContractCheck />
     </main>
   );
 }

@@ -1,0 +1,51 @@
+.contract-check {
+  margin-block: 1rem;
+  padding: clamp(.8rem, 3vw, 1.6rem);
+  color: #15364a;
+  background: #f3faf9;
+  border: 1px solid #8ab9b6;
+  border-radius: 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.contract-check summary { font-size: 1.12rem; font-weight: 700; cursor: pointer; }
+.contract-check a { color: #005c68; text-decoration: underline; }
+.contract-check :focus-visible { outline: 3px solid #b54c00; outline-offset: 3px; }
+
+.cc3922-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; }
+.contract-check label { display: block; margin-block: .6rem; }
+.contract-check select, .contract-check input[type=date], .cc3922-actions button {
+  box-sizing: border-box; max-width: 100%; padding: .55rem; border: 1px solid #52767a;
+  background: white; color: #15364a; border-radius: .45rem; font: inherit;
+}
+.contract-check select { display: block; width: 100%; }
+.contract-check fieldset { min-width: 0; margin: 1rem 0; border: 1px solid #8ab9b6; break-inside: avoid; }
+.contract-check legend { font-weight: bold; }
+.cc3922-pair strong[role=status] { color: #833a0a; }
+.cc3922-print { display: none; }
+.contract-check input[type=date] { display: block; }
+.cc3922-actions button { margin: .3rem .6rem .3rem 0; cursor: pointer; }
+.cc3922-actions button:disabled { opacity: .6; cursor: default; }
+@media print {
+  body:has(.contract-check[data-print]) :is(header, footer, nav, aside, .isa-page > :not(.contract-check)),
+  .contract-check .cc3922-actions, .contract-check select { display: none !important; }
+  .cc3922-print { display: block; font-weight: bold; }
+  .contract-check a::after { content: " (" attr(href) ")"; }
+  .contract-check { color: black; background: white; border: none; }
+}
+@media print {
+  body:has(.contract-check[data-print]) .isa-page > .contract-check[open][data-print] { display: block !important; }
+
+}
+.cc3922-urgent { background: #fff5e6; color: #532b0a; border-left: .35rem solid #aa4900; padding: .85rem; margin-block: 1rem; }
+.cc3922-urgent h2 { margin: 0; }
+
+.cc3922-consent { display: block; margin-block: .75rem; }
+
+@media print {
+  .contract-check:not([data-print]) { display: none !important; }
+}
+
+@media screen and (max-width: 540px) {
+  .contract-check .cc3922-pair { grid-template-columns: minmax(0,1fr); }
+}
