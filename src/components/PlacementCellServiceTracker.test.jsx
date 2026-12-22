@@ -16,4 +16,14 @@ describe('PlacementCellServiceTracker', () => {
     expect(screen.getByText(/7 calendar days/)).toBeTruthy();
     expect(screen.getByText(/not an official service deadline/)).toBeTruthy();
   });
+
+  it('adds and removes a dated contact-log entry', () => {
+    render(<PlacementCellServiceTracker />);
+    fireEvent.change(screen.getByLabelText('Date'), { target: { value: '2026-12-10' } });
+    fireEvent.change(screen.getByLabelText('Action / response'), { target: { value: 'Sent a written query' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Add log entry' }));
+    expect(screen.getByText(/Sent a written query/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Remove log entry 1' }));
+    expect(screen.queryByText(/Sent a written query/)).toBeNull();
+  });
 });
