@@ -33,6 +33,7 @@ import WardAnalyticsDashboard from './pages/WardAnalyticsDashboard';
 
 const ResourceExchangePage = lazy(() => import('./components/resource-exchange/ResourceExchangePage'));
 const Home = lazy(() => import('./pages/Home'));
+const StudentInnovationGrantGuidePage = lazy(() => import('./pages/StudentInnovationGrantGuidePage'));
 const Login = lazy(() => import('./pages/Login'));
 const SignUpPage = lazy(() => import('./pages/SignUp'));
 const SSOCallback = lazy(() => import('./pages/SSOCallback'));
@@ -103,7 +104,6 @@ const VerifyEmail = lazy(() => import('./pages/VerifyEmail'));
 const AadhaarGuidePage = lazy(() => import('./pages/AadhaarGuidePage'));
 const AccommodationRequestGuidePage = lazy(() => import('./pages/AccommodationRequestGuidePage'));
 const InternationalStudentFraudPage = lazy(() => import('./features/international-student-fraud/pages/InternationalStudentFraudPage'));
-const StudentInnovationGrantGuidePage = lazy(() => import('./pages/StudentInnovationGrantGuidePage'));
 const LearnRoutes = lazy(() => import('./learn/LearnRoutes'));
 const PropertyTaxNoDuesGuidePage = lazy(() => import('./pages/PropertyTaxNoDuesGuidePage'));
 const SmallBusinessLicencePage = lazy(() => import('./pages/SmallBusinessLicencePage'));
@@ -1160,6 +1160,7 @@ function AppRoot() {
                             <Route path="/forest-commons-stewardship" element={<ForestCommonsGamePage />} />
                             <Route path="/forest-rights-map-game" element={<ForestCommonsGamePage />} />
                             <Route path="/international-services" element={<InternationalServicesAccessPage />} />
+                            <Route path="/student-support/innovation-prototype-grants" element={<StudentInnovationGrantGuidePage />} />
                             <Route path="/international-services-access" element={<InternationalServicesAccessPage />} />
                             <Route path="/overseas-services-guide" element={<InternationalServicesAccessPage />} />
                             <Route path="/overseas-rule-verification" element={<OverseasRuleVerificationPage />} />
@@ -1179,7 +1180,6 @@ function AppRoot() {
                             <Route path="/international-support" element={<InternationalSupportHub />} />
                             <Route path="/document-courier-checklist" element={<InternationalDocumentCourierWorkspace />} />
 
-                            <Route path="/student-support/innovation-prototype-grants" element={<StudentInnovationGrantGuidePage />} />
                             <Route path="*" element={<NotFound />} />
                           </Routes>
                         </Suspense>
