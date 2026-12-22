@@ -19,6 +19,7 @@ import { useToast } from '../context/ToastContext';
 import UntranslatedBadge from '../components/common/UntranslatedBadge';
 import { useFocusMode } from '../hooks/useFocusMode';
 import ServiceGuide from '../components/services/ServiceGuide';
+import ServiceDescription from '../components/services/ServiceDescription';
 import { buildGuideSections } from '../components/services/ServiceGuide';
 import ServiceSectionNav from '../components/services/ServiceSectionNav';
 import Checklist from '../components/Checklist';
@@ -776,16 +777,10 @@ const ServiceDetails = ({ previewService = null }) => {
               Overview
             </h2>
 
-            <p
-              style={{
-                color: 'var(--text-secondary)',
-                lineHeight: '1.7',
-              }}
-            >
-              {service.description ||
-                service.shortDescription ||
-                'Details for this service are available in the programme information.'}
-            </p>
+            <ServiceDescription
+              description={service.description || service.shortDescription}
+              fallback="Details for this service are available in the programme information."
+            />
 
             {/* Explainable terms used in the service description */}
             {(() => {
