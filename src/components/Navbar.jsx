@@ -2022,6 +2022,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: KeyRound
               })}
 
+{renderNavLink({ to: '/campus-harassment-reporting-guide', activeTarget: '/campus-harassment-reporting-guide', label: 'Campus Harassment Reporting Guide', icon: ShieldAlert })}
+
 {renderNavLink({ to: '/coaching-edtech-complaint-guide', activeTarget: '/coaching-edtech-complaint-guide', label: 'Coaching and Ed-Tech Consumer Complaint Guide', icon: GraduationCap })}
 
 {renderNavLink({ to: '/internship-offer-verification', activeTarget: '/internship-offer-verification', label: 'Internship Offer Verification', icon: GraduationCap })}

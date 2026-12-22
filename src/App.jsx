@@ -32,6 +32,7 @@ import WardAnalyticsDashboard from './pages/WardAnalyticsDashboard';
 
 
 const ResourceExchangePage = lazy(() => import('./components/resource-exchange/ResourceExchangePage'));
+const CampusHarassmentReportingGuidePage = lazy(() => import('./pages/CampusHarassmentReportingGuidePage'));
 const CoachingEdtechComplaintGuidePage = lazy(() => import('./pages/CoachingEdtechComplaintGuidePage'));
 const InternshipOfferVerificationPage = lazy(() => import('./pages/InternshipOfferVerificationPage'));
 const InternshipStipendNavigatorPage = lazy(() => import('./pages/InternshipStipendNavigatorPage'));
@@ -1207,6 +1208,7 @@ function AppRoot() {
                             <Route path="/international-support" element={<InternationalSupportHub />} />
                             <Route path="/document-courier-checklist" element={<InternationalDocumentCourierWorkspace />} />
 
+                            <Route path="/campus-harassment-reporting-guide" element={<CampusHarassmentReportingGuidePage />} />
                             <Route path="/coaching-edtech-complaint-guide" element={<CoachingEdtechComplaintGuidePage />} />
                             <Route path="/internship-offer-verification" element={<InternshipOfferVerificationPage />} />
                             <Route path="/internship-stipend-navigator" element={<InternshipStipendNavigatorPage />} />
