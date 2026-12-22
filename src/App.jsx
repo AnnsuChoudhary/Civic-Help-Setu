@@ -65,6 +65,7 @@ const AppointmentPrepChecklistPage = lazy(() => import('./pages/AppointmentPrepC
 const Track = lazy(() => import('./pages/Track'));
 const DuplicateCaseDetectorWorkspace = lazy(() => import('./pages/DuplicateCaseDetectorWorkspace'));
 const JurisdictionSearchWorkspace = lazy(() => import('./pages/JurisdictionSearchWorkspace'));
+const StudentMigrationTransferGuidePage = lazy(() => import('./pages/StudentMigrationTransferGuidePage'));
 const ApplicationPreparationPacketWorkspace = lazy(() => import('./pages/ApplicationPreparationPacketWorkspace'));
 const StudentPublicCoachingSupportGuidePage = lazy(() => import('./pages/StudentPublicCoachingSupportGuidePage'));
 const FeeReceiptDirectoryWorkspace = lazy(() => import('./pages/FeeReceiptDirectoryWorkspace'));
@@ -485,6 +486,7 @@ function AppRoot() {
                             <Route path="/agent-sandbox" element={<AgentSandboxWorkspace />} />
                             {/* Civic-tech integration sandbox (#1916) */}
                             <Route path="/civic-tech-sandbox" element={<CivicTechIntegrationSandboxWorkspace />} />
+                            <Route path="/student-support/migration-transfer-certificates" element={<StudentMigrationTransferGuidePage />} />
                             <Route path="/integration-sandbox" element={<CivicTechIntegrationSandboxWorkspace />} />
 
                             {/* Public service journey benchmark and open evaluation dataset */}
