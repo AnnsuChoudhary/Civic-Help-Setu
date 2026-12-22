@@ -176,6 +176,7 @@ const EarlyInterventionDirectoryPage = lazy(() => import('./pages/EarlyIntervent
 const ProductRecallAggregatorPage = lazy(() => import('./pages/ProductRecallAggregatorPage'));
 const InclusiveEducationLocator = lazy(() => import('./pages/InclusiveEducationLocator'));
 const UnclaimedPropertyGuidePage = lazy(() => import('./pages/UnclaimedPropertyGuidePage'));
+const StudentOverseasAttestationGuidePage = lazy(() => import('./pages/StudentOverseasAttestationGuidePage'));
 const SchoolTransferEquivalenceGuide = lazy(() => import('./pages/SchoolTransferEquivalenceGuide'));
 const ExamAccommodationPlannerPage = lazy(() => import('./pages/ExamAccommodationPlannerPage'));
 const WomenDisabilitySupportDirectory = lazy(() => import('./pages/WomenDisabilitySupportDirectory'));
@@ -588,6 +589,7 @@ function AppRoot() {
                             <Route path="/community-facilities" element={<CommunityFacilityDirectory />} />
                             <Route path="/senior-pathway" element={<SeniorCitizenPathwayPage />} />
                             <Route path="/document-authenticity" element={<DocumentAuthenticityPage />} />
+                            <Route path="/student-support/overseas-document-attestation" element={<StudentOverseasAttestationGuidePage />} />
                             <Route path="/water-notices" element={<WaterNoticesPage />} />
                             <Route path="/scam-reports" element={<ScamTriagePage />} />
                             <Route path="/health-services" element={<HealthDirectoryPage />} />
