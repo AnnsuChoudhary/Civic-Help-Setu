@@ -122,4 +122,15 @@ describe('Home Page Hero Hierarchy & Accessibility (#564, #565)', () => {
     expect(html).not.toContain('exact service required');
   });
 
+  it('offers a direct route into the service directory from the introduction', () => {
+    globalThis.window.matchMedia = vi.fn().mockImplementation(() => ({
+      matches: true, addListener: vi.fn(), removeListener: vi.fn(),
+      addEventListener: vi.fn(), removeEventListener: vi.fn()
+    }));
+    const html = renderHome();
+    expect(html).toContain('href="/services"');
+    expect(html).toContain('Browse service guides');
+    expect(html).toContain('Search or browse the directory by category');
+  });
+
 });
