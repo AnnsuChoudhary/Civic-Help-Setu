@@ -1,3 +1,4 @@
+import JobVerification from '../components/jobVerification/JobVerification';
 import WorkerCase from '../components/workerCase/WorkerCase';
 import WorkerSafety from '../components/workerSafety/WorkerSafety';
 import PropertyPlanner from '../components/propertyPlanner/PropertyPlanner';
@@ -635,6 +636,7 @@ export default function InternationalServicesAccessPage({
 <WorkerCase />
       <SafeReferral />
       <ApostillePlanner />
+      <JobVerification />
 
       <section className="isa-controls-grid isa-no-print" aria-label="Jurisdiction, language and bandwidth controls">
         <div className="isa-field">
