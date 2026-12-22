@@ -44,6 +44,7 @@ const ComplaintEvidenceOrganizerPage = lazy(() => import('./pages/ComplaintEvide
 const TextRouteDirectory = lazy(() => import('./components/flood/TextRouteDirectory'));
 const UpFloodResponseBoard = lazy(() => import('./pages/UpFloodResponseBoard'));
 const WaterBillVisualizerPage = lazy(() => import('./pages/WaterBillVisualizerPage'));
+const StudentConnectivityGuidePage = lazy(() => import('./pages/StudentConnectivityGuidePage'));
 const ServiceDetails = lazy(() => import('./pages/ServiceDetails'));
 const Acronyms = lazy(() => import('./pages/Acronyms'));
 const Eligibility = lazy(() => import('./pages/Eligibility'));
@@ -103,7 +104,6 @@ const VerifyEmail = lazy(() => import('./pages/VerifyEmail'));
 const AadhaarGuidePage = lazy(() => import('./pages/AadhaarGuidePage'));
 const AccommodationRequestGuidePage = lazy(() => import('./pages/AccommodationRequestGuidePage'));
 const InternationalStudentFraudPage = lazy(() => import('./features/international-student-fraud/pages/InternationalStudentFraudPage'));
-const StudentConnectivityGuidePage = lazy(() => import('./pages/StudentConnectivityGuidePage'));
 const LearnRoutes = lazy(() => import('./learn/LearnRoutes'));
 const PropertyTaxNoDuesGuidePage = lazy(() => import('./pages/PropertyTaxNoDuesGuidePage'));
 const SmallBusinessLicencePage = lazy(() => import('./pages/SmallBusinessLicencePage'));
@@ -1050,6 +1050,7 @@ function AppRoot() {
                             <Route path="/ai-hallucination-reports" element={<AiHallucinationReportWorkspace />} />
                             <Route path="/report-ai-claim" element={<AiHallucinationReportWorkspace />} />
                             <Route path="/agent-memory-scope" element={<AgentMemoryScopeWorkspace />} />
+                            <Route path="/student-support/broadband-campus-wifi" element={<StudentConnectivityGuidePage />} />
                             <Route path="/memory-isolation" element={<AgentMemoryScopeWorkspace />} />
                             <Route path="/agent-approval-inbox" element={<AgentApprovalInboxWorkspace />} />
                             <Route path="/approval-inbox" element={<AgentApprovalInboxWorkspace />} />
@@ -1179,7 +1180,6 @@ function AppRoot() {
                             <Route path="/international-support" element={<InternationalSupportHub />} />
                             <Route path="/document-courier-checklist" element={<InternationalDocumentCourierWorkspace />} />
 
-                            <Route path="/student-support/broadband-campus-wifi" element={<StudentConnectivityGuidePage />} />
                             <Route path="*" element={<NotFound />} />
                           </Routes>
                         </Suspense>
