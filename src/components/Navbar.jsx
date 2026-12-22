@@ -2022,6 +2022,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: KeyRound
               })}
 
+{renderNavLink({ to: '/internship-offer-verification', activeTarget: '/internship-offer-verification', label: 'Internship Offer Verification', icon: GraduationCap })}
+
 {renderNavLink({ to: '/internship-stipend-navigator', activeTarget: '/internship-stipend-navigator', label: 'Internship Stipend Delay Navigator', icon: GraduationCap })}
 
 {renderNavLink({ to: '/internship-work-hours-safety', activeTarget: '/internship-work-hours-safety', label: 'Internship Work-Hours, Leave and Safety Guide', icon: GraduationCap })}
