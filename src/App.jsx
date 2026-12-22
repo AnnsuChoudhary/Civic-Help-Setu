@@ -39,6 +39,7 @@ const SSOCallback = lazy(() => import('./pages/SSOCallback'));
 const Assistant = lazy(() => import('./pages/Assistant'));
 const CounterJourney = lazy(() => import('./pages/CounterJourney'));
 const NationalCivicDocumentHub = lazy(() => import('./pages/NationalCivicDocumentHub'));
+const StudentResearchInternshipGuidePage = lazy(() => import('./pages/StudentResearchInternshipGuidePage'));
 const UpFloodRoutePlanner = lazy(() => import('./components/flood/UpFloodRoutePlanner'));
 const ComplaintEvidenceOrganizerPage = lazy(() => import('./pages/ComplaintEvidenceOrganizerPage'));
 const TextRouteDirectory = lazy(() => import('./components/flood/TextRouteDirectory'));
@@ -1055,6 +1056,7 @@ function AppRoot() {
                             <Route path="/grievance-department-routing" element={<GrievanceDepartmentRoutingWorkspace />} />
                             <Route path="/department-routing" element={<GrievanceDepartmentRoutingWorkspace />} />
                             <Route path="/issue-category-guide" element={<CivicIssueCategoryGuidePage />} />
+                            <Route path="/student-support/research-internships-labs" element={<StudentResearchInternshipGuidePage />} />
                             <Route path="/complaint-categories" element={<CivicIssueCategoryGuidePage />} />
                             <Route path="/grievance-completeness-coach" element={<GrievanceCompletenessCoachWorkspace />} />
                             <Route path="/grievance-coach" element={<GrievanceCompletenessCoachWorkspace />} />
