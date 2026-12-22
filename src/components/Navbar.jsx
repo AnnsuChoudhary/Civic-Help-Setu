@@ -2022,6 +2022,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: KeyRound
               })}
 
+{renderNavLink({ to: '/aadhaar-update', label: "Student Aadhaar Update Appointment and Document Checklist", activeTarget: '/aadhaar-update' })}
+
+{renderNavLink({ to: '/student-community-certificate-guide', label: 'Student Community Certificate Guide', icon: GraduationCap })}
+
+{renderNavLink({ to: '/student-domicile-residence-guide', label: 'Student Domicile & Residence Guide', icon: GraduationCap })}
+
+{renderNavLink({ to: '/student-transport-concession-assistant', label: 'Student Transport Concession Assistant', icon: GraduationCap })}
+
 {renderNavLink({ to: '/campus-harassment-reporting-guide', activeTarget: '/campus-harassment-reporting-guide', label: 'Campus Harassment Reporting Guide', icon: ShieldAlert })}
 
 {renderNavLink({ to: '/coaching-edtech-complaint-guide', activeTarget: '/coaching-edtech-complaint-guide', label: 'Coaching and Ed-Tech Consumer Complaint Guide', icon: GraduationCap })}
@@ -2040,7 +2048,6 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
   label: "Internship Agreement and Unfair Bond Clause Explainer",
   icon: GraduationCap
 })}
-
               {renderNavLink({
                 to: '/international-support',
                 activeTarget: '/international-support',

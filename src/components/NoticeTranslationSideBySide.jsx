@@ -14,7 +14,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { getTranslationProposal, reviewTranslationProposal, detectStaleTranslation } from '../services/civicNoticeTranslationService.js';
 import { CIVIC_GLOSSARY } from '../data/civicGlossary.js';
 import { extractTermsFromText, checkTermConsistency } from '../services/civicNoticeTranslationService.js';
-import { useAuth } from '../context/AuthContext.js';
+import { useAuth } from '../context/AuthContext.jsx';
 
 const COMPARISON_COLUMNS = 'repeat(auto-fit, minmax(300px, 1fr))';
 const SAFE_BORDER = '1px solid var(--border-light)';
@@ -56,7 +56,7 @@ function TextDiffHighlight({ officialText, translatedText, consistencyChecks }) 
         role="tooltip"
         title={check.reviewerComment || ''}
       >
-        <span className={statusLabel} aria-hidden="true" /></span>
+        <span className="sr-only">{statusLabel}</span>
         <span style={{ whiteSpace: 'nowrap' }}>{term}</span>
       </span>
     );
