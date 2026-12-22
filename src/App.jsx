@@ -132,6 +132,7 @@ const SharedChecklistView = lazy(() => import('./pages/SharedChecklistView'));
 const SharedDirectoryView = lazy(() => import('./pages/SharedDirectoryView'));
 const PublicApplicationStatusView = lazy(() => import('./pages/PublicApplicationStatusView'));
 const SharedProfileView = lazy(() => import('./pages/SharedProfileView'));
+const StudentBankDBTReadinessPage = lazy(() => import('./pages/StudentBankDBTReadinessPage'));
 const EligibilityCompareWorkspacePage = lazy(() => import('./pages/EligibilityCompareWorkspacePage'));
 const JurisdictionRequirementComparisonPage = lazy(() => import('./pages/JurisdictionRequirementComparisonPage'));
 const ApplicationDeadlineRulesPage = lazy(() => import('./pages/ApplicationDeadlineRulesPage'));
@@ -605,6 +606,7 @@ function AppRoot() {
                             <Route path="/health-services" element={<HealthDirectoryPage />} />
                             <Route path="/waste-collection" element={<WasteCollectionPage />} />
                             <Route path="/bulk-waste-pickup" element={<BulkWastePickupPage />} />
+                            <Route path="/student-support/bank-dbt-readiness" element={<StudentBankDBTReadinessPage />} />
                             <Route path="/services/bulk-waste-pickup" element={<BulkWastePickupPage />} />
                             <Route path="/ewaste-collection" element={<EwasteCollectionGuidePage />} />
                             <Route path="/construction-debris" element={<ConstructionDebrisFinderPage />} />
