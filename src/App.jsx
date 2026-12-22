@@ -96,6 +96,7 @@ const StudentCareerCounsellingCentreGuidePage = lazy(() => import('./pages/Stude
 const DepartmentEscalationGuideWorkspace = lazy(() => import('./pages/DepartmentEscalationGuideWorkspace'));
 const ComplaintAcknowledgementSlipWorkspace = lazy(() => import('./pages/ComplaintAcknowledgementSlipWorkspace'));
 const GrievanceSlaPlannerWorkspace = lazy(() => import('./pages/GrievanceSlaPlannerWorkspace'));
+const StudentPoliceCharacterCertificateGuidePage = lazy(() => import('./pages/StudentPoliceCharacterCertificateGuidePage'));
 const RtiCaseManagerWorkspace = lazy(() => import('./pages/RtiCaseManagerWorkspace'));
 const RtiPreparationEnginePage = lazy(() => import('./pages/RtiPreparationEnginePage'));
 const TenderWatchlistWorkspace = lazy(() => import('./pages/TenderWatchlistWorkspace'));
@@ -563,6 +564,7 @@ function AppRoot() {
                             <Route path="/digital-twin" element={<CivicWorkflowDigitalTwinWorkspace />} />
                             <Route path="/eligibility-compare" element={<EligibilityCompareWorkspacePage />} />
                             <Route path="/compare-jurisdictions" element={<JurisdictionRequirementComparisonPage />} />
+                            <Route path="/student-support/police-character-certificate" element={<StudentPoliceCharacterCertificateGuidePage />} />
                             <Route path="/jurisdiction-comparison" element={<JurisdictionRequirementComparisonPage />} />
                             <Route path="/admin/digital-twin" element={<CivicWorkflowDigitalTwinWorkspace />} />
                             <Route path="/services/:id" element={<ServiceDetails />} />
