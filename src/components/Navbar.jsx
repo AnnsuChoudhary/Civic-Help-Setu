@@ -2067,6 +2067,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({ to: '/internship-hours-safety', label: "Internship Work-Hours, Leave and Safety Concern Guide", activeTarget: '/internship-hours-safety' })}
               {renderNavLink({ to: '/internship-stipend-delay', label: "Internship Stipend Delay and Non-Payment Rights Navigator", activeTarget: '/internship-stipend-delay' })}
 
+              {renderNavLink({ to: '/internship-agreement-review', label: "Internship Agreement and Unfair Bond Clause Explainer", activeTarget: '/internship-agreement-review' })}
+
               {renderNavLink({
                 to: '/international-support',
                 activeTarget: '/international-support',
