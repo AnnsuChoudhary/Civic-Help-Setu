@@ -44,6 +44,7 @@ import {
 import CitizenshipGuide from '../components/citizenshipGuide/CitizenshipGuide';
 import { LanguageContext } from '../context/LanguageContext';
 import { useOptionalAuth } from '../context/AuthContext';
+import OfferCheck from '../components/offerCheck/OfferCheck';
 import MarriageNavigator from '../components/marriage/MarriageNavigator';
 import VisaRefusal from '../components/visaRefusal/VisaRefusal';
 import FeeReadiness from '../components/feeReadiness/FeeReadiness';
@@ -1263,6 +1264,7 @@ export default function InternationalServicesAccessPage({
           </div>
         </section>
       )}
+<OfferCheck />
       <FeeReadiness />
       <FellowshipNavigator />
       <ScholarshipTracker />
