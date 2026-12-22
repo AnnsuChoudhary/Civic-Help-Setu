@@ -12,7 +12,7 @@
  */
 
 import { useState, useEffect, useCallback } from 'react';
-import { useAuth } from '../context/AuthContext.js';
+import { useAuth } from '../context/AuthContext.jsx';
 import NoticeTranslationSideBySide from '../components/NoticeTranslationSideBySide.jsx';
 import {
   submitTranslationProposal,
