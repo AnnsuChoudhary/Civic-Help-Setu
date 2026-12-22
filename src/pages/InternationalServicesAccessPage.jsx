@@ -45,6 +45,7 @@ import CitizenshipGuide from '../components/citizenshipGuide/CitizenshipGuide';
 import { LanguageContext } from '../context/LanguageContext';
 import { useOptionalAuth } from '../context/AuthContext';
 import OfferCheck from '../components/offerCheck/OfferCheck';
+import TravelResponse from '../components/travelResponse/TravelResponse';
 import MarriageNavigator from '../components/marriage/MarriageNavigator';
 import VisaMatrix from '../components/visaMatrix/VisaMatrix';
 import VisaRefusal from '../components/visaRefusal/VisaRefusal';
@@ -706,6 +707,7 @@ export default function InternationalServicesAccessPage({
           </label>
         </div>
       </section>
+      <TravelResponse />
       <MarriageNavigator />
       <VisaMatrix />
       <VisaRefusal />
