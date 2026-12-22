@@ -236,7 +236,7 @@ export default function NoticeTranslationReviewPage() {
         {/* Error state */}
         {error && (
           <div style={{ padding: '0.75rem', background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.3)', borderRadius: '0.375rem', marginBottom: '1rem' }}>
-            <p style={{ color: 'var(--text-primary)' }>{error}</p>
+            <p style={{ color: 'var(--text-primary)' }}>{error}</p>
           </div>
         )}
 
