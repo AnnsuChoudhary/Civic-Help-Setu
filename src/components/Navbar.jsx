@@ -2022,6 +2022,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: KeyRound
               })}
 
+              {renderNavLink({ to: '/abc-credit-transfer', label: "Student Academic Bank of Credits (ABC) Account and Credit Transfer Guide", activeTarget: '/abc-credit-transfer' })}
+
               {renderNavLink({
                 to: '/international-support',
                 activeTarget: '/international-support',
