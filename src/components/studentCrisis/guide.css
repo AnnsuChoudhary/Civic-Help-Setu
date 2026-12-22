@@ -1,0 +1,52 @@
+.student-crisis {
+  margin-block: 1rem;
+  padding: clamp(.8rem, 3vw, 1.6rem);
+  color: #15364a;
+  background: #f3faf9;
+  border: 1px solid #8ab9b6;
+  border-radius: 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.student-crisis summary { font-size: 1.12rem; font-weight: 700; cursor: pointer; }
+.student-crisis a { color: #005c68; text-decoration: underline; }
+.student-crisis :focus-visible { outline: 3px solid #b54c00; outline-offset: 3px; }
+.sc3919-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.sc3919-fields label, .student-crisis fieldset { min-width: 0; }
+.sc3919-fields select, .sc3919-actions button {
+  font: inherit;
+  padding: .6rem;
+  border: 1px solid #52767a;
+  border-radius: .45rem;
+  background: white;
+  color: #15364a;
+}
+.sc3919-fields select { display: block; width: 100%; }
+.sc3919-fields span { display: none; }
+.student-crisis fieldset label { display: flex; align-items: baseline; padding: .5rem; gap: .6rem; }
+.student-crisis input[type=checkbox] { width: 1rem; height: 1rem; flex: none; }
+.sc3919-actions button { margin: .3rem .6rem .3rem 0; cursor: pointer; }
+.sc3919-actions button:disabled { opacity: .6; cursor: default; }
+@media print {
+  body:has(.student-crisis[data-print]) :is(header, footer, nav, aside, .isa-page > :not(.student-crisis)),
+  .student-crisis .sc3919-actions, .sc3919-fields select { display: none !important; }
+  .sc3919-fields span { display: block; font-weight: bold; }
+  .student-crisis li a::after { content: " (" attr(href) ")"; }
+  .student-crisis { color: black; background: white; border: none; }
+}
+.sc3919-task { border-bottom: 1px solid #bdd4d2; padding-block: .65rem; }
+.sc3919-task input[type=date] { max-width: 100%; font: inherit; color: #15364a; background: white; padding: .4rem; border: 1px solid #52767a; }
+.student-crisis .sc3919-task label { flex-wrap: wrap; }
+.sc3919-task span { flex: 1; min-width: 9rem; }
+@media print {
+  body:has(.student-crisis[data-print]) .isa-page > .student-crisis[open][data-print] { display: block !important; }
+  .sc3919-task { break-inside: avoid; }
+}
+.sc3919-urgent { background: #fff5e6; color: #532b0a; border-left: .35rem solid #aa4900; padding: .85rem; margin-block: 1rem; }
+.sc3919-urgent h2 { margin: 0; }
+
+.sc3919-consent { display: block; margin-block: .75rem; }
+
+@media print {
+  .student-crisis:not([data-print]) { display: none !important; }
+}
