@@ -79,6 +79,31 @@ const FilterToolbar = ({
     sortBy,
   ]);
 
+  const activeFilterChips = useMemo(() => {
+    const chips = [];
+    const add = (key, label, onRemove) => chips.push({ key, label, onRemove });
+    if (searchQuery) add('search', `Search: ${searchQuery}`, () => onSearchChange(''));
+    if (selectedDepartment && selectedDepartment !== 'All') add('department', `Department: ${selectedDepartment}`, () => onDepartmentChange('All'));
+    if (selectedState && selectedState !== 'All') add('state', `State: ${selectedState}`, () => onStateChange('All'));
+    if (selectedDistrict && selectedDistrict !== 'All') add('district', `District: ${selectedDistrict}`, () => onDistrictChange('All'));
+    if (selectedBeneficiary && selectedBeneficiary !== 'All') add('beneficiary', `Beneficiary: ${selectedBeneficiary}`, () => onBeneficiaryChange('All'));
+    if (selectedScope && selectedScope !== 'All') add('scope', `Scope: ${selectedScope}`, () => onScopeChange('All'));
+    if (feeType && feeType !== 'All') add('fee', `Fee: ${feeType}`, () => onFeeTypeChange('All'));
+    if (speedFilter && speedFilter !== 'All') add('speed', `Speed: ${speedFilter}`, () => onSpeedFilterChange('All'));
+    if (selectedMode && selectedMode !== 'All') add('mode', `Mode: ${selectedMode}`, () => onModeChange('All'));
+    if (eligibility.trim()) add('eligibility', `Eligibility: ${eligibility}`, () => onEligibilityChange(''));
+    if (selectedDifficulty && selectedDifficulty !== 'All') add('difficulty', `Difficulty: ${selectedDifficulty}`, () => onDifficultyChange('All'));
+    if (sortBy && sortBy !== 'relevance') add('sort', `Sort: ${sortBy}`, () => onSortChange('relevance'));
+    return chips;
+  }, [
+    searchQuery, onSearchChange, selectedDepartment, onDepartmentChange,
+    selectedState, onStateChange, selectedDistrict, onDistrictChange,
+    selectedBeneficiary, onBeneficiaryChange, selectedScope, onScopeChange,
+    feeType, onFeeTypeChange, speedFilter, onSpeedFilterChange,
+    selectedMode, onModeChange, eligibility, onEligibilityChange,
+    selectedDifficulty, onDifficultyChange, sortBy, onSortChange,
+  ]);
+
   const chooseSuggestion = (suggestion) => {
     onSearchChange(suggestion.label);
     setSuggestionsOpen(false);
@@ -328,7 +353,7 @@ const FilterToolbar = ({
             )}
           </div>
 
-          {hasActiveFilters && (
+          {hasActiveFilters && activeFilterChips.length <= 1 && (
             <button
               type="button"
               onClick={onResetFilters}
@@ -355,6 +380,34 @@ const FilterToolbar = ({
           )}
         </div>
       </div>
+
+      {activeFilterChips.length > 0 && (
+        <section className="active-filter-chips" aria-label="Active service filters">
+          <div className="active-filter-chips__header">
+            <h3>Active filters</h3>
+            {activeFilterChips.length > 1 && (
+              <button type="button" className="active-filter-chips__clear" onClick={onResetFilters}>
+                Clear all
+              </button>
+            )}
+          </div>
+          <ul className="active-filter-chips__list">
+            {activeFilterChips.map((chip) => (
+              <li key={chip.key}>
+                <button
+                  type="button"
+                  className="active-filter-chip"
+                  onClick={chip.onRemove}
+                  aria-label={`Remove ${chip.label} filter`}
+                >
+                  <span>{chip.label}</span>
+                  <X size={13} aria-hidden="true" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <VoiceSearchPanel
         voice={voice}
