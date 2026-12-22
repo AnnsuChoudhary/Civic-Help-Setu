@@ -2022,6 +2022,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: KeyRound
               })}
 
+              {renderNavLink({ to: '/aadhaar-update', label: "Student Aadhaar Update Appointment and Document Checklist", activeTarget: '/aadhaar-update' })}
+
               {renderNavLink({
                 to: '/international-support',
                 activeTarget: '/international-support',
