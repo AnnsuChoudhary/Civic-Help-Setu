@@ -1,3 +1,4 @@
+import Repatriation from '../components/repatriation/Repatriation';
 import StudentCrisis from '../components/studentCrisis/StudentCrisis';
 import JobVerification from '../components/jobVerification/JobVerification';
 import WorkerCase from '../components/workerCase/WorkerCase';
@@ -633,7 +634,7 @@ export default function InternationalServicesAccessPage({
             {validationError}
           </div>
         )}
-      </header>
+</header>
 <StudentCrisis />
 <WorkerCase />
 <SafeReferral />
