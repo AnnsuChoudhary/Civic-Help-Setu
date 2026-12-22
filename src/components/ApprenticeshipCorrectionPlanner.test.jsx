@@ -16,6 +16,12 @@ describe('ApprenticeshipCorrectionPlanner', () => {
     expect(screen.getByLabelText('Who controls the record?').value).toBe('Employer / establishment');
   });
 
+  it('links to the official apprenticeship portal entry points', () => {
+    render(<ApprenticeshipCorrectionPlanner />);
+    expect(screen.getByRole('link', { name: /Apprenticeship India/ }).getAttribute('href')).toBe('https://www.apprenticeshipindia.gov.in/');
+    expect(screen.getByRole('link', { name: /National Apprenticeship Training Scheme/ }).getAttribute('href')).toBe('https://nats.education.gov.in/');
+  });
+
   it('provides a field-specific route for contract corrections', () => {
     render(<ApprenticeshipCorrectionPlanner />);
     fireEvent.change(screen.getByLabelText('Field to correct'), { target: { value: 'contract' } });
