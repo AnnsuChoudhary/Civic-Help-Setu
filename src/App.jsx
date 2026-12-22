@@ -264,6 +264,7 @@ const PublicProjectsWorkspace = lazy(() => import('./pages/PublicProjectsWorkspa
 const WardIssueHeatmapWorkspace = lazy(() => import('./pages/WardIssueHeatmapWorkspace'));
 const ContinuityPlannerWorkspace = lazy(() => import('./pages/ContinuityPlannerWorkspace'));
 const SeniorCitizenTribunalWorkspace = lazy(() => import('./pages/SeniorCitizenTribunalWorkspace'));
+const StudentAadhaarUpdateAppointmentPage = lazy(() => import('./pages/StudentAadhaarUpdateAppointmentPage'));
 const ReraDisputeWorkspace = lazy(() => import('./pages/ReraDisputeWorkspace'));
 const StrayAnimalAbcWorkspace = lazy(() => import('./pages/StrayAnimalAbcWorkspace'));
 const AnimalCarcassRemovalWorkspace = lazy(() => import('./pages/AnimalCarcassRemovalWorkspace'));
@@ -692,6 +693,7 @@ function AppRoot() {
                             <Route path="/office-directory" element={<AccessibleOfficeDirectoryPage />} />
                             <Route path="/office-signage-reporter" element={<SignageClarityReporterPage />} />
                             <Route path="/form-field-explainer" element={<FormFieldExplainerAssistant />} />
+                            <Route path="/student-support/aadhaar-update-appointment" element={<StudentAadhaarUpdateAppointmentPage />} />
                             <Route path="/up-form-explainer" element={<FormFieldExplainerAssistant />} />
                             <Route path="/form-explainer" element={<FormFieldExplainerAssistant />} />
                             <Route path="/form-translation-memory" element={<FormFieldTranslationMemoryWorkspace />} />
