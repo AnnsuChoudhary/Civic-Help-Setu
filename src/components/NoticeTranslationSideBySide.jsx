@@ -118,8 +118,7 @@ function TextDiffHighlight({ officialText, translatedText, consistencyChecks }) 
           >
             <strong>Note:</strong> {consistencyChecks.filter((c) => c.consistencyStatus === 'conflicting').length} term(s) have conflicting translations. Review recommended.
           </p>
-        )
-      )}
+        )}
     </div>
   );
 }
@@ -133,7 +132,7 @@ export default function NoticeTranslationSideBySide({ noticeId, languageCode }) 
   const [translation, setTranslation] = useState(null);
   const [consistencyChecks, setConsistencyChecks] = useState([]);
   const [loading, setLoading] = useState(true);
-  [error, setError] = useState('');
+  const [error, setError] = useState('');
   const [staleDetection, setStaleDetection] = useState(null);
   const [showReviewForm, setShowReviewForm] = useState(false);
   const [reviewDecision, setReviewDecision] = useState({
@@ -198,7 +197,7 @@ export default function NoticeTranslationSideBySide({ noticeId, languageCode }) 
       for (const term of terms) {
         const entry = searchGlossary(term, CIVIC_GLOSSARY);
         if (entry && entry.length > 0) {
-          const check = checkTermConsistency(term, entry[0], languageCode);
+          const check = checkTermConsistency(term, entry[0], languageCode, translation.translatedText || '');
           checks.push(check);
         }
       }
@@ -312,7 +311,7 @@ export default function NoticeTranslationSideBySide({ noticeId, languageCode }) 
         {/* Error state */}
         {error && (
           <div style={{ padding: '1rem', background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.3)', borderRadius: '0.5rem', marginBottom: '1rem' }}>
-            <p style={{ color: 'var(--text-primary)' }>{error}</p>
+            <p style={{ color: 'var(--text-primary)' }}>{error}</p>
           </div>
         )}
 
