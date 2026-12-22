@@ -6,7 +6,7 @@ const journey = {
   id: 'foreign-import-duty-calculator-4027',
   title: 'Foreign Import Duty and Landed-Cost Learning Calculator for Indian Buyers',
   category: 'Trade & Business',
-  summary: 'Guided checklist, official starting points, and session-only planner for Foreign Import Duty and Landed-Cost Learning Calculator for Indian Buyers.',
+  summary: 'Estimate an Indian import shipment cost from goods value, freight, insurance, user-entered customs rates, import IGST and local handling charges.',
   lastVerified: '2026-12-22',
   status: 'active',
   tasks: [
@@ -20,9 +20,21 @@ const journey = {
   resources: [
     {
       name: 'CBIC (Central Board of Indirect Taxes & Customs)',
-      jurisdiction: 'Verify destination applicability',
+      jurisdiction: 'India',
       url: 'https://www.cbic.gov.in/',
-      note: 'Confirm current scope, eligibility, and procedure on the official portal.'
+      note: 'Check current customs notifications, tariff guidance and applicable tax rules.'
+    },
+    {
+      name: 'ICEGATE',
+      jurisdiction: 'India',
+      url: 'https://www.icegate.gov.in/',
+      note: 'Official customs electronic services and shipment-related information.'
+    },
+    {
+      name: 'Directorate General of Foreign Trade',
+      jurisdiction: 'India',
+      url: 'https://www.dgft.gov.in/',
+      note: 'Check import policy, restrictions and trade notifications for the product.'
     }
   ],
   workflow: {
