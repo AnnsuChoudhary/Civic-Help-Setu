@@ -2022,6 +2022,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: KeyRound
               })}
 
+              {renderNavLink({ to: '/coaching-edtech-complaint', label: "Student Consumer Complaint Guide for Coaching and Ed-Tech Services", activeTarget: '/coaching-edtech-complaint' })}
+
               {renderNavLink({
                 to: '/international-support',
                 activeTarget: '/international-support',
