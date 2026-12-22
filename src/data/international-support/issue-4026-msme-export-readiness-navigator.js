@@ -1,4 +1,5 @@
-import { createElement as h, useState } from 'react';
+import { createElement as h } from 'react';
+import MsmeExportReadinessNavigator from '../../components/MsmeExportReadinessNavigator.jsx';
 
 const journey = {
   issue: 4026,
@@ -44,60 +45,8 @@ const journey = {
     ]
   },
 
-  tool: function Issue4026Tool() {
-    const [values, setValues] = useState({});
-    const [generated, setGenerated] = useState('');
-    const [error, setError] = useState('');
-    const fields = journey.workflow.fields || [];
-    const setValue = (id, value) => {
-      setValues((current) => ({ ...current, [id]: value }));
-      setError('');
-      setGenerated('');
-    };
-    const generate = (event) => {
-      event.preventDefault();
-      const missing = fields.filter((field) => field.required && !String(values[field.id] || '').trim());
-      if (missing.length) {
-        setError('Please complete: ' + missing.map((field) => field.label).join(', '));
-        return;
-      }
-      const lines = [
-        'INDIAN MSME EXPORT READINESS AND OFFICIAL TRADE SUPPORT NAVIGATOR',
-        '',
-        'CASE SUMMARY',
-        ...fields.map((field) => '- ' + field.label + ': ' + (values[field.id] || 'Not provided')),
-        '',
-        'DOCUMENTS TO PREPARE',
-        ...(journey.workflow.documents || []).map((entry) => '- [ ] ' + entry),
-        '',
-        'NEXT STEPS',
-        ...(journey.workflow.actions || []).map((entry, idx) => (idx + 1) + '. ' + entry)
-      ];
-      setGenerated(lines.join('\n'));
-      setError('');
-    };
-    return h('section', { className: 'ish-dedicated-tool', 'aria-label': journey.workflow.title },
-      h('h3', null, journey.workflow.title),
-      h('p', null, journey.workflow.description),
-      h('form', { onSubmit: generate },
-        ...fields.map((field) => h('label', { className: 'ish-tool-field', key: field.id },
-          h('span', null, field.label + (field.required ? ' *' : '')),
-          field.type === 'select'
-            ? h('select', { value: values[field.id] || '', onChange: (e) => setValue(field.id, e.target.value), required: Boolean(field.required) },
-                h('option', { value: '' }, 'Choose an option'),
-                ...(field.options || []).map((option) => h('option', { key: option, value: option }, option)))
-            : h('input', { type: field.type === 'date' ? 'date' : 'text', value: values[field.id] || '', onChange: (e) => setValue(field.id, e.target.value), required: Boolean(field.required), placeholder: 'Non-sensitive details only' })
-        )),
-        h('div', { className: 'ish-tool-actions' },
-          h('button', { type: 'submit' }, 'Generate preparation plan'),
-          h('button', { type: 'button', onClick: () => { setValues({}); setGenerated(''); setError(''); } }, 'Reset fields'),
-          h('button', { type: 'button', onClick: () => window.print(), disabled: !generated }, 'Print plan')
-        )
-      ),
-      error ? h('p', { className: 'ish-tool-status', role: 'status' }, error) : null,
-      generated ? h('div', { className: 'ish-tool-result' }, h('pre', null, generated)) : null,
-      h('p', { className: 'ish-tool-privacy' }, 'Values stay in the current page session only. Do not enter sensitive personal identifiers.')
-    );
+  tool: function Issue4006Tool() {
+    return h(MsmeExportReadinessNavigator);
   }
 };
 
