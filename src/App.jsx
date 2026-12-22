@@ -558,6 +558,7 @@ function AppRoot() {
                             <Route path="/nearby" element={<NearbyOffices />} />
                             <Route path="/nearby-offices" element={<NearbyOffices />} />
                             <Route path="/plain-language-review" element={<PlainLanguageReviewPage />} />
+                            <Route path="/public-notice-translation-review" element={<NoticeTranslationReviewPage />} />
                             <Route path="/comparison" element={<ComparisonWorkspace />} />
                             <Route path="/office/:officeId" element={<OfficeComparisonDetail />} />
                             <Route path="/office-verification-campaigns" element={<OfficeVerificationCampaignWorkspace />} />
