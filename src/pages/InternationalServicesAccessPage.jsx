@@ -52,6 +52,7 @@ import VisaMatrix from '../components/visaMatrix/VisaMatrix';
 import VisaRefusal from '../components/visaRefusal/VisaRefusal';
 import VisaExpiry from '../components/visaExpiry/VisaExpiry';
 import FeeReadiness from '../components/feeReadiness/FeeReadiness';
+import MedicalReturn from '../components/medicalReturn/MedicalReturn';
 import FellowshipNavigator from '../components/fellowshipNavigator/FellowshipNavigator';
 import ScholarshipTracker from '../components/scholarshipTracker/ScholarshipTracker';
 import './InternationalServicesAccessPage.css';
@@ -1274,6 +1275,7 @@ export default function InternationalServicesAccessPage({
       <InsuranceClaim />
 <OfferCheck />
       <FeeReadiness />
+      <MedicalReturn />
       <FellowshipNavigator />
       <ScholarshipTracker />
     </main>
