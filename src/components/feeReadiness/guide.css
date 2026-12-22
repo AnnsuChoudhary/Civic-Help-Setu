@@ -1,0 +1,44 @@
+.fee-readiness {
+  margin-block: 1rem;
+  padding: clamp(.8rem, 3vw, 1.6rem);
+  color: #15364a;
+  background: #f3faf9;
+  border: 1px solid #8ab9b6;
+  border-radius: 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.fee-readiness summary { font-size: 1.12rem; font-weight: 700; cursor: pointer; }
+.fee-readiness a { color: #005c68; text-decoration: underline; }
+.fee-readiness :focus-visible { outline: 3px solid #b54c00; outline-offset: 3px; }
+.fr3935-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.fr3935-fields label, .fee-readiness fieldset { min-width: 0; }
+.fr3935-fields select, .fr3935-actions button {
+  font: inherit;
+  padding: .6rem;
+  border: 1px solid #52767a;
+  border-radius: .45rem;
+  background: white;
+  color: #15364a;
+}
+.fr3935-fields select { display: block; width: 100%; }
+.fr3935-fields span { display: none; }
+.fee-readiness fieldset label { display: flex; align-items: baseline; padding: .5rem; gap: .6rem; }
+.fee-readiness input[type=checkbox] { width: 1rem; height: 1rem; flex: none; }
+.fr3935-actions button { margin: .3rem .6rem .3rem 0; cursor: pointer; }
+.fr3935-actions button:disabled { opacity: .6; cursor: default; }
+@media print {
+  body:has(.fee-readiness[data-print]) :is(header, footer, nav, aside, .isa-page > :not(.fee-readiness)),
+  .fee-readiness .fr3935-actions, .fr3935-fields select { display: none !important; }
+  .fr3935-fields span { display: block; font-weight: bold; }
+  .fee-readiness li a::after { content: " (" attr(href) ")"; }
+  .fee-readiness { color: black; background: white; border: none; }
+}
+.fr3935-task { border-bottom: 1px solid #bdd4d2; padding-block: .65rem; }
+.fr3935-task input[type=date] { max-width: 100%; font: inherit; color: #15364a; background: white; padding: .4rem; border: 1px solid #52767a; }
+.fee-readiness .fr3935-task label { flex-wrap: wrap; }
+.fr3935-task span { flex: 1; min-width: 9rem; }
+@media print {
+  body:has(.fee-readiness[data-print]) .isa-page > .fee-readiness[open][data-print] { display: block !important; }
+  .fr3935-task { break-inside: avoid; }
+}

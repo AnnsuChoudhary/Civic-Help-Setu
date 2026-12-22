@@ -21,6 +21,7 @@ export default function ContentFreshnessBadge({ service, policy, now }) {
       aria-label={`Content freshness: ${status.label}. Last reviewed: ${lastReviewedDate || 'not recorded'}.`}
       title={status.description}
       data-freshness-status={status.id}
+      aria-describedby="service-freshness-explanation"
       className={`content-freshness-badge inline-flex flex-wrap items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium ${styleClass}`}
     >
       <span className="font-semibold">{status.label}</span>

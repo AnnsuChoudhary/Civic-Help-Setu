@@ -162,7 +162,7 @@ const Home = () => {
               lineHeight: '1.6' 
             }}
           >
-            Civic Help Setu turns civic processes into clear, actionable steps and links you to official sources. No jargon, just answers.
+            Civic Help Setu turns civic processes into clear, actionable steps and links you to official sources. No jargon, just answers. The platform is an independent guidance resource; applications and decisions are handled by the relevant authorities.
           </p>
 
           <div className="home-emergency-slot">
@@ -191,6 +191,19 @@ const Home = () => {
           <p className="home-independence-note">
             Civic Help Setu is an independent civic assistance platform. We link to official government portals; we do not submit applications for you.
           </p>
+
+          <section className="home-journey-intro" aria-labelledby="home-journey-title">
+            <div className="home-journey-intro__eyebrow">A simple way to get started</div>
+            <h2 id="home-journey-title">Find the right civic service with confidence</h2>
+            <p>Choose a service, check who can apply and what documents may be needed, then continue to the relevant official portal for the current instructions.</p>
+            <p className="home-journey-intro__boundary">Civic Help Setu provides guidance and links. The relevant authority—not this website—handles applications, decisions and service delivery.</p>
+            <ol className="home-journey-intro__steps" aria-label="The three steps to use Civic Help Setu">
+              <li><span className="home-journey-intro__number" aria-hidden="true">1</span><span><strong>Choose a service</strong><small>Search or browse the directory to find a guide for your need.</small></span></li>
+              <li><span className="home-journey-intro__number" aria-hidden="true">2</span><span><strong>Review the requirements</strong><small>Read the eligibility information, documents and preparation steps.</small></span></li>
+              <li><span className="home-journey-intro__number" aria-hidden="true">3</span><span><strong>Continue to the official portal</strong><small>Use the official link and follow the authority's latest instructions.</small></span></li>
+            </ol>
+            <Link className="home-journey-intro__link" to="/services">Browse service guides <ArrowRight size={17} aria-hidden="true" /></Link>
+          </section>
 
           {/* Action CTAs */}
           <div 
@@ -326,29 +339,29 @@ const Home = () => {
         <div className="container">
           <div className="animate-fade-in" style={{ textAlign: 'center', marginBottom: '4rem', maxWidth: '800px', margin: '0 auto 4rem' }}>
             <h2 style={{ fontSize: '2.5rem', fontWeight: '800', marginBottom: '1rem' }}>How Civic Help Setu Works</h2>
-            <p style={{ fontSize: '1.25rem', color: 'var(--text-secondary)' }}>We break down complex bureaucratic processes into clear, actionable steps.</p>
+            <p style={{ fontSize: '1.25rem', color: 'var(--text-secondary)' }}>Choose a service, review its eligibility and document guidance, then use the official portal to take the next step.</p>
           </div>
           <div className="grid-3">
             <div className="card animate-fade-in delay-100">
               <div style={{ width: '3.5rem', height: '3.5rem', borderRadius: '1rem', background: 'var(--glass-bg)', border: '1px solid var(--border-main)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.5rem' }}>
                 <HelpCircle size={28} color="var(--accent-main)" />
               </div>
-              <h3 style={{ fontSize: '1.5rem', fontWeight: '700', marginBottom: '1rem' }}>1. Ask the AI</h3>
-              <p style={{ color: 'var(--text-secondary)' }}>Describe your situation in plain English. Our intelligent assistant will match you with the exact service required.</p>
+              <h3 style={{ fontSize: '1.5rem', fontWeight: '700', marginBottom: '1rem' }}>1. Choose a service</h3>
+              <p style={{ color: 'var(--text-secondary)' }}>Search for a service or browse the directory by category. If you are unsure where to begin, the assistant can help you explore relevant guides.</p>
             </div>
             <div className="card animate-fade-in delay-200">
               <div style={{ width: '3.5rem', height: '3.5rem', borderRadius: '1rem', background: 'var(--glass-bg)', border: '1px solid var(--border-main)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.5rem' }}>
                 <BookOpen size={28} color="#c084fc" />
               </div>
-              <h3 style={{ fontSize: '1.5rem', fontWeight: '700', marginBottom: '1rem' }}>2. Read the Guide</h3>
-              <p style={{ color: 'var(--text-secondary)' }}>Review our simplified, step-by-step guides detailing eligibility, processing times, and required documents clearly.</p>
+              <h3 style={{ fontSize: '1.5rem', fontWeight: '700', marginBottom: '1rem' }}>2. Review eligibility and documents</h3>
+              <p style={{ color: 'var(--text-secondary)' }}>Check the guide for eligibility information, documents to prepare, useful steps and source links. Requirements can vary by authority and may change.</p>
             </div>
             <div className="card animate-fade-in delay-300">
               <div style={{ width: '3.5rem', height: '3.5rem', borderRadius: '1rem', background: 'var(--glass-bg)', border: '1px solid var(--border-main)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.5rem' }}>
                 <Shield size={28} color="#f472b6" />
               </div>
-              <h3 style={{ fontSize: '1.5rem', fontWeight: '700', marginBottom: '1rem' }}>3. Apply Safely</h3>
-              <p style={{ color: 'var(--text-secondary)' }}>We do not submit applications. Follow the links to the relevant government portal and check its current instructions.</p>
+              <h3 style={{ fontSize: '1.5rem', fontWeight: '700', marginBottom: '1rem' }}>3. Continue to the official portal</h3>
+              <p style={{ color: 'var(--text-secondary)' }}>When you are ready, open the relevant official portal and follow its latest instructions. Applications and decisions are handled by the responsible authority.</p>
             </div>
           </div>
         </div>

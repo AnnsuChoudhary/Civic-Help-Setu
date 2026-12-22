@@ -93,7 +93,7 @@ const AccessibleModal = ({
               transition: 'all 0.2s'
             }}
           >
-            <X size={20} />
+            <X size={20} aria-hidden="true" focusable="false" />
           </button>
         </div>
 
