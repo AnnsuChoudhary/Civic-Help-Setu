@@ -33,6 +33,11 @@ import WardAnalyticsDashboard from './pages/WardAnalyticsDashboard';
 
 const ResourceExchangePage = lazy(() => import('./components/resource-exchange/ResourceExchangePage'));
 const StudentGuide4529 = lazy(() => import('./pages/StudentGuide4529'));
+const StudentGuide4513 = lazy(() => import('./pages/StudentGuide4513'));
+const StudentGuide4512 = lazy(() => import('./pages/StudentGuide4512'));
+const StudentGuide4528 = lazy(() => import('./pages/StudentGuide4528'));
+const StudentGuide4532 = lazy(() => import('./pages/StudentGuide4532'));
+const StudentGuide4511 = lazy(() => import('./pages/StudentGuide4511'));
 const StudentGuide4533 = lazy(() => import('./pages/StudentGuide4533'));
 const StudentGuide4534 = lazy(() => import('./pages/StudentGuide4534'));
 const StudentGuide4535 = lazy(() => import('./pages/StudentGuide4535'));
@@ -1301,7 +1306,11 @@ function AppRoot() {
                             <Route path="/student-domicile-residence-guide" element={<StudentDomicileResidenceGuide />} />
                             <Route path="/student-transport-concession-assistant" element={<StudentTransportConcessionAssistant />} />
                             <Route path="/document-courier-checklist" element={<InternationalDocumentCourierWorkspace />} />
-                            <Route path="/mess-food-safety" element={<StudentGuide4529 />} />
+                            <Route path="/abc-credit-transfer" element={<StudentGuide4513 />} />
+                            <Route path="/student-record-mismatch" element={<StudentGuide4512 />} />
+                            <Route path="/hostel-deposit-mess-billing" element={<StudentGuide4528 />} />
+                            <Route path="/bus-stop-accessibility" element={<StudentGuide4532 />} />
+                            <Route path="/disability-udid-navigator" element={<StudentGuide4511 />} />
 
                             <Route path="/campus-road-safety" element={<StudentGuide4533 />} />
                             <Route path="/first-time-voter-guide" element={<StudentGuide4534 />} />
