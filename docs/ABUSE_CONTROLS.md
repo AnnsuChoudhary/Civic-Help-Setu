@@ -25,3 +25,4 @@ Ordinary workflow data still stays in browser storage. The Privacy Centre export
 ## Retry guidance
 
 A `429` response always carries `Retry-After` (whole seconds, at least 1) and the same number as `retryAfterSeconds` in the body. Clients should wait that long and must not retry in a tight loop. The body never says which limit was hit.
+
