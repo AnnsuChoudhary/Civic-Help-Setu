@@ -350,3 +350,17 @@ html[data-high-contrast="true"] .ei-btn[aria-pressed="true"] {
     padding-inline: 0.85rem;
   }
 }
+
+.ei-directory {
+  overflow-wrap: anywhere;
+}
+
+.ei-directory :is(.ei-cards, .ei-rules-block, .ei-field) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ei-directory :is(.ei-card, .ei-badge, .ei-field, .ei-btn, .ei-field select, .ei-field input) {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+}
