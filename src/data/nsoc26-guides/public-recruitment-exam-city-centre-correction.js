@@ -80,5 +80,65 @@ export default {
     "National Testing Agency: https://nta.ac.in/ — official examination notices and candidate support.",
     "Union Public Service Commission: https://upsc.gov.in/ — official recruitment examination instructions.",
     "Staff Selection Commission: https://ssc.gov.in/ — official notices, admit cards and candidate helpdesk."
-  ]
+  ],
+  "workflow": {
+    "heading": "Recruitment exam city or centre correction request",
+    "description": "Prepare a correction enquiry where the exam city, centre address or candidate record appears incorrect.",
+    "fields": [
+      {
+        "name": "authority",
+        "label": "Examining or recruiting authority",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "exam",
+        "label": "Examination name and cycle",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "applicationRef",
+        "label": "Application reference (masked)",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "currentCity",
+        "label": "City or centre currently shown",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "requestedCity",
+        "label": "Correction requested and reason",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "correctionWindow",
+        "label": "Correction window status",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Open",
+          "Closed",
+          "Not announced",
+          "Unknown"
+        ]
+      },
+      {
+        "name": "noticeUrl",
+        "label": "Official notice or candidate portal URL",
+        "type": "url",
+        "required": true
+      }
+    ],
+    "nextSteps": [
+      "Check the official notice for the correction window and whether exam-city changes are permitted.",
+      "Compare the submitted application, admit card and portal record before raising a discrepancy.",
+      "Use only the authority's official candidate helpdesk or correction portal.",
+      "Save the ticket reference and do not assume a requested city or centre change is approved."
+    ]
+  }
 };
