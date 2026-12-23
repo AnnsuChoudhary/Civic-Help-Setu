@@ -154,6 +154,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/patient-rights-workflow') {
+        return (
+          normalizedPath === '/patient-rights-workflow' ||
+          normalizedPath === '/medical-record-access-workflow' ||
+          normalizedPath === '/services/patient-rights-workflow'
+        );
+      }
+
       if (normalizedTarget === '/product-recalls') {
         return (
           normalizedPath === '/product-recalls' ||
@@ -1784,6 +1792,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({
                 to: '/clinical-establishment-workspace',
                 label: 'Clinical Establishment & Patient Rights',
+                icon: HeartPulse
+              })}
+
+              {renderNavLink({
+                to: '/patient-rights-workflow',
+                activeTarget: '/patient-rights-workflow',
+                label: 'Patient Rights & Medical Record Access',
                 icon: HeartPulse
               })}
 
