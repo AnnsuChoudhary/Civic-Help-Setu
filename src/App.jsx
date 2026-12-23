@@ -32,6 +32,7 @@ import WardAnalyticsDashboard from './pages/WardAnalyticsDashboard';
 
 
 const ResourceExchangePage = lazy(() => import('./components/resource-exchange/ResourceExchangePage'));
+const LPGConnectionTransferGuidePage = lazy(() => import('./pages/LPGConnectionTransferGuidePage'));
 const PublicBusPassComparisonPage = lazy(() => import('./pages/PublicBusPassComparisonPage'));
 const RailwayDivyangjanAssistancePage = lazy(() => import('./pages/RailwayDivyangjanAssistancePage'));
 const PublicFerryDisruptionBoardPage = lazy(() => import('./pages/PublicFerryDisruptionBoardPage'));
@@ -1389,6 +1390,7 @@ function AppRoot() {
                             <Route path="/bus-stop-accessibility" element={<StudentGuide4532 />} />
                             <Route path="/disability-udid-navigator" element={<StudentGuide4511 />} />
 
+                            <Route path="/lpg-connection-transfer-surrender" element={<LPGConnectionTransferGuidePage />} />
                             <Route path="/public-bus-pass-comparison" element={<PublicBusPassComparisonPage />} />
                             <Route path="/railway-divyangjan-assistance" element={<RailwayDivyangjanAssistancePage />} />
                             <Route path="/public-ferry-disruption-board" element={<PublicFerryDisruptionBoardPage />} />
