@@ -1,4 +1,4 @@
-# National Trust Niramaya Health Insurance Enrolment & Claims Guide (#3702)
+# National Trust Niramaya Health Insurance Enrolment & Claims Guide (#3702, #3722)
 
 A source-grounded, jurisdiction-aware guide to **Niramaya Health Insurance** under **The National Trust Act, 1999** (Autism Spectrum Disorder, Cerebral Palsy, Intellectual Disability, and Multiple Disabilities).
 
@@ -31,48 +31,26 @@ All scheme rules, coverage sub-limits, claim checklist items, and TPA/State faci
 | `jurisdiction` | `{ level, states, districts, localBody }` | Uses Civic Help Setu's `jurisdictionService.js` structure. |
 | `lastVerifiedAt` | `string` | `YYYY-MM-DD` date when a maintainer last checked the official source. |
 | `policyYearFlag` | `{ isPolicyYearSensitive: boolean, policyYearNote: string }` | Flags rules that change across policy years (e.g. TPA partner, fee circulars, sub-limits, UDID consent). |
-| `translations` | `object` (optional) | Reviewed translations keyed by locale (`hi`, `bn`, `ta`). |
+| `translations` | `object` (optional) | Translations keyed by locale (`hi`, `bn`, `ta`). |
 
 ---
 
-## 2. Source-Verification & Policy-Year Staleness Process
+## 2. Source checks and policy years
 
-1. **Official sources only:** Verify rules against `thenationaltrust.gov.in`, `swavlambancard.gov.in`, `depwd.gov.in`, or official TPA notices linked from `thenationaltrust.gov.in`.
-2. **Never invent or guarantee:** Do not invent state co-contributions, deadlines, or local contacts, and never promise reimbursement. `evaluateNiramayaEligibility` always attaches `NON_GUARANTEE_DISCLAIMER`.
-3. **180-day staleness threshold (`STALE_SOURCE_MAX_AGE_DAYS = 180`):**
-   - `isSourceStale(lastVerifiedAt, referenceDate)` flags records older than 180 days.
-   - `getEffectiveRuleState()` marks stale active records as `awaiting_reverification` with `canShowVerifiedDetails: false` and displays a re-verification warning.
-4. **Annual policy-year refresh:** At each policy-year transition, check `thenationaltrust.gov.in` for:
-   - Appointed insurance company and TPA partner (currently The Oriental Insurance Company Ltd. & Medi Assist Insurance TPA Pvt. Ltd.)
-   - Annual BPL/APL premium contribution (currently ₹250 / ₹500)
-   - Coverage sub-limit chart (including alternative medicine & transportation caps)
-   - UDID data-sharing consent and renewal window notices
+The guide uses a bundled snapshot checked on 2026-12-23. Active means a usable reference. It cannot establish coverage on a specific card. Leave unknown publication and effective dates null. Never derive them from a PDF filename.
 
----
+- Check [scheme categories](https://thenationaltrust.in/content/innerpage/schemes.php) and [beneficiary terms](https://cdnbbsr.s3waas.gov.in/s3300891a62162b960cf02ce3827bb363c/uploads/2025/12/202512191727137408.pdf). Review page 2 for the under-seven exception, pages 3–4 for claim timing and exclusions, and pages 6–9 for evidence and limits.
+- Compare the [enrolment](https://thenationaltrust.in/auth/beneficiary_ind.php) and [renewal](https://thenationaltrust.in/auth/renew_gen.php) notices with the [Trust contact directory](https://thenationaltrust.in/content/innerpage/office-address-and-location-map.php). Both notices reference older cycles. Current nationwide fees, renewal dates and a live empanelled list remain unverified.
+- Keep [Kerala assistance](https://sjd.kerala.gov.in/scheme-info.php?scheme_id=NjY%3D) scoped to Kerala. Other states show national routes only. Previous unverified state placeholders and mailing addresses were removed.
+- Guide maintainers should check every source before changing the shared verification date, at each new policy year and within 180 days. Use individual dates for partial updates. Missing, future or older checks suppress time-sensitive details. Keep expired notices separate from active references.
 
-## 3. How Maintainers Add Another State or Union Territory
+## 3. Adding jurisdictions
 
-1. **Use canonical state names:** Pick the exact name from `INDIAN_STATES_AND_UTS` in `src/data/jurisdictions.js`.
-2. **Verify an official source:** Confirm the State/UT Social Welfare / Differently Abled Department portal or National Trust Registered Organisation (RO) / Local Level Committee (LLC) directory.
-3. **Add a record to `NIRAMAYA_SUPPORT_RECORDS` in `src/data/niramayaGuideData.js`:**
-   - Set `jurisdiction: stateJurisdiction('<State Name>')`.
-   - Set `status: 'active'` only if verified against a current dated official notice; otherwise set `status: 'awaiting_verification'`.
-   - Provide `issuingAuthority`, `officialSourceUrl`, `portalUrl`, `publicationDate` (or `null`), `effectiveDate` (or `null`), and `lastVerifiedAt`.
-4. **Run provenance tests:**
-   ```bash
-   npx vitest run src/services/niramayaGuideService.test.js
-   ```
-   `validateRuleProvenance()` automatically checks every entry in `NIRAMAYA_SCHEME_RULES` and `NIRAMAYA_SUPPORT_RECORDS`.
+Use an exact state name from `INDIAN_STATES_AND_UTS`. Add an entry to `NIRAMAYA_SUPPORT_RECORDS` with a unique ID, `stateJurisdiction(name)`, issuing department and dated source metadata. Review the host before extending the allowlist in `validateRuleProvenance`. Verify inclusion for that state and exclusion elsewhere. Category, chart and checklist rows use `sourceId` to identify their parent rule or support record. Preserve checklist IDs across edits only when the same evidence is needed.
 
----
+## 4. Privacy
 
-## 4. Privacy Boundaries & Local Notes
-
-- **Minimum data collection:** No Aadhaar, UDID number, PAN, phone number, email, or bank/IFSC details are requested or stored.
-- **Share URL & analytics isolation:** `buildSafeNiramayaShareUrl()` allowlists only `category`, `state`, `status`, and non-PII `q`. Optional `incomeTier`, `note`, checklist state, and PII-like search text are excluded.
-- **Browser-local storage (`niramayaGuideStorage.js`):** Stored solely in `localStorage` under `civic_niramaya_guide_notes_v1`, with PII rejection before saving, JSON export, and delete-all controls.
-
----
+Eligibility answers stay in component memory. Sharing permits only known topics, states and statuses. Searches, income and disability details are excluded. Checklist changes save separately from unsaved text. Notes and stages save on explicit request in unencrypted browser storage under `civic_niramaya_guide_notes_v1`. Anyone with browser profile access may see them until deleted. Pattern checks cannot catch all personal data. Export contains saved progress only. Browser deletion cannot remove downloaded copies.
 
 ## 5. Automated & Manual Verification
 
