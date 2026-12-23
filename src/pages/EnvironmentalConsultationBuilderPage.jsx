@@ -1,3 +1,5 @@
+import CrzReview from '../components/crz/CrzReview';
+import { crzTabs } from '../components/crz/model';
 import { useMemo, useRef, useState } from 'react';
 import {
   CONSULTATION_JURISDICTIONS,
@@ -32,7 +34,7 @@ import {
 import { clearConsultationStorage } from '../services/environmentalConsultationStorage.js';
 import './EnvironmentalConsultationBuilderPage.css';
 
-const TAB_KEYS = ['overview', 'builder', 'observations', 'guidance', 'chronology', 'review'];
+const TAB_KEYS = ['overview', 'builder', 'observations', 'guidance', 'chronology', 'crz', 'review'];
 const REFERENCE_DATE = new Date('2026-12-01T10:00:00Z');
 
 export default function EnvironmentalConsultationBuilderPage() {
@@ -88,7 +90,10 @@ export default function EnvironmentalConsultationBuilderPage() {
   const [reviewFeedback, setReviewFeedback] = useState(null);
 
   const tabRefs = useRef([]);
-  const copy = useMemo(() => getConsultationCopy(language), [language]);
+  const copy = useMemo(() => {
+    const base = getConsultationCopy(language);
+    return { ...base, tabs: { ...base.tabs, crz: crzTabs[language] } };
+  }, [language]);
 
   const contextResult = useMemo(() => {
     void revision;
@@ -341,6 +346,7 @@ export default function EnvironmentalConsultationBuilderPage() {
       </header>
 
       <section aria-label="Consultation controls" className="ecb-controls-grid">
+        {activeTab !== 'crz' && <>
         <div className="ecb-field">
           <label htmlFor="ecb-jurisdiction-select">{copy.jurisdictionLabel}</label>
           <select
@@ -399,6 +405,7 @@ export default function EnvironmentalConsultationBuilderPage() {
           />
         </div>
 
+        </>}
         <div className="ecb-field">
           <label htmlFor="ecb-language-select">{copy.languageLabel}</label>
           <select
@@ -470,7 +477,13 @@ export default function EnvironmentalConsultationBuilderPage() {
         ))}
       </div>
 
-      {!contextResult.ok && (
+      {activeTab === 'crz' && (
+        <section id="panel-crz" role="tabpanel" aria-labelledby="tab-crz" className="ecb-panel">
+          <CrzReview language={language} onQueue={bump} />
+        </section>
+      )}
+
+      {activeTab !== 'crz' && !contextResult.ok && (
         <div className="ecb-alert ecb-alert-error" role="alert">
           <strong>Lookup Error ({contextResult.errorCode}):</strong> {contextResult.errorMessage}
         </div>

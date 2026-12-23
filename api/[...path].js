@@ -49,15 +49,19 @@ import crematorium from "./_lib/handlers/crematorium-corrections.js";
 import emailPreferences from "./_lib/handlers/email/preferences.js";
 import emailVerify from "./_lib/handlers/email/verify.js";
 import fireCompliance from "./_lib/handlers/fire-compliance-feedback.js";
+import internshipDisclosures from "./_lib/handlers/internship-disclosures.js";
+import schemeRuleReview from "./_lib/handlers/scheme-rule-review.js";
 import knowledgeProvenance from "./_lib/handlers/knowledge-provenance.js";
 import libraryCorrections from "./_lib/handlers/library-corrections.js";
 import formFieldTranslationMemory from "./_lib/handlers/form-field-translation-memory.js";
 import libraryResourceDirectory from "./_lib/handlers/library-resource-directory.js";
+import pdsReview from "./_lib/handlers/pds-review.js";
 import pdsObservations from "./_lib/handlers/pds-observations.js";
 import pensionLifeCertificate from "./_lib/handlers/pension-life-certificate.js";
 import parkMaintenanceSchedule from "./_lib/handlers/park-maintenance-schedule.js";
 import counterAppointments from "./_lib/handlers/counter-appointments.js";
 import officeServiceHours from "./_lib/handlers/office-service-hours.js";
+import officeTokenDisruptionMonitor from "./_lib/handlers/office-token-disruption-monitor.js";
 import officeComparison from "./_lib/handlers/office-comparison.js";
 import officeVerificationCampaigns from "./_lib/handlers/office-verification-campaigns.js";
 import officeQueueObservatory from "./_lib/handlers/office-queue-observatory.js";
@@ -82,6 +86,8 @@ import openContractingAnalytics from "./_lib/handlers/open-contracting-analytics
 import wardBudgetProposals from "./_lib/handlers/ward-budget-proposals.js";
 import wardAnalytics from "./_lib/handlers/ward-analytics.js";
 import waterTankerReports from "./_lib/handlers/water-tanker-reports.js";
+import educationBarriers from "./_lib/handlers/education-barriers.js";
+import studentJourney from "./_lib/handlers/student-journey.js";
 import workflowCompletionAnalytics from "./_lib/handlers/workflow-completion-analytics.js";
 import wasteCollectionReliability from "./_lib/handlers/waste-collection-reliability.js";
 import waterMeterDispute from "./_lib/handlers/water-meter-dispute.js";
@@ -106,6 +112,7 @@ import performanceBudgetChecks from "./_lib/handlers/performance-budget-checks.j
 import privacySafeAnalytics from "./_lib/handlers/privacy-safe-analytics.js";
 import contentChangeSummary from "./_lib/handlers/content-change-summary.js";
 import privacySafeServiceFeedback from "./_lib/handlers/privacy-safe-service-feedback.js";
+import worksReviews from "./_lib/handlers/works-reviews.js";
 import publicNoticeArchive from "./_lib/handlers/public-notice-archive.js";
 import catalogCompletenessScore from "./_lib/handlers/catalog-completeness-score.js";
 import officialUrlValidator from "./_lib/handlers/official-url-validator.js";
@@ -151,6 +158,7 @@ import streetlightOutageReports from "./_lib/handlers/streetlight-outage-reports
 import signalOutageReports from "./_lib/handlers/signal-outage-reports.js";
 import eligibilityPolicies from "./_lib/handlers/eligibility-policies.js";
 import weighbridgeCalibration from "./_lib/handlers/weighbridge-calibration.js";
+import benefitPaymentReversals from "./_lib/handlers/benefit-payment-reversals.js";
 import heatReliefObservations from "./_lib/handlers/heat-relief-observations.js";
 
 import { GET as graphGET, POST as graphPOST } from "./_lib/graphRoute.js";
@@ -171,6 +179,7 @@ import formOcrReview from "./_lib/handlers/form-ocr-review.js";
 import pedestrianBarriers from "./_lib/handlers/pedestrian-barriers.js";
 import accessibilityBarrierSla from "./_lib/handlers/accessibility-barrier-sla.js";
 import waterQualityRegister from "./_lib/handlers/water-quality-register.js";
+import wetlandReviews from "./_lib/handlers/wetland-reviews.js";
 import waterbodyRestoration from "./_lib/handlers/waterbody-restoration.js";
 import roadworkNotices from "./_lib/handlers/roadwork-notices.js";
 import waterPointLocator from "./_lib/handlers/water-point-locator.js";
@@ -290,6 +299,8 @@ const baseHandlers = {
   "heat-relief-observations": heatReliefObservations,
   "heatwave-cooling-directory": heatReliefObservations,
   "knowledge-provenance": knowledgeProvenance,
+  "internship-disclosures": internshipDisclosures,
+  "scheme-rule-review": schemeRuleReview,
   "civic-release-ledger": civicReleaseLedger,
   "library-corrections": libraryCorrections,
   "form-field-translation-memory": formFieldTranslationMemory,
@@ -299,9 +310,11 @@ const baseHandlers = {
   "office-verification-campaigns": officeVerificationCampaigns,
   "open-contracting-analytics": openContractingAnalytics,
   "pds-observations": pdsObservations,
+  "pds-review": pdsReview,
   "park-maintenance-schedule": parkMaintenanceSchedule,
   "counter-appointments": counterAppointments,
   "office-service-hours": officeServiceHours,
+  "office-token-disruption-monitor": officeTokenDisruptionMonitor,
   "pedestrian-barriers": pedestrianBarriers,
   "accessibility-barrier-sla": accessibilityBarrierSla,
   "accessibility-accommodation": accessibilityAccommodation,
@@ -324,6 +337,7 @@ const baseHandlers = {
   "pension-life-certificate": pensionLifeCertificate,
   "privacy-safe-analytics": privacySafeAnalytics,
   "public-notice-archive": publicNoticeArchive,
+  "works-reviews": worksReviews,
   "property-tax-objection": propertyTaxObjection,
   "catalog-completeness-score": catalogCompletenessScore,
   "certificate-readiness": certificateReadiness,
@@ -363,11 +377,14 @@ const baseHandlers = {
   "ward-budget-proposals": wardBudgetProposals,
   "water-quality-register": waterQualityRegister,
   "waterbody-restoration": waterbodyRestoration,
+  "wetland-reviews": wetlandReviews,
   "roadwork-notices": roadworkNotices,
   "water-point-locator": waterPointLocator,
   "ward-issue-heatmap": wardIssueHeatmap,
   "water-tanker-reports": waterTankerReports,
   "workflow-completion-analytics": workflowCompletionAnalytics,
+  "education-barriers": educationBarriers,
+  "student-journey": studentJourney,
   "waste-collection-reliability": wasteCollectionReliability,
   "water-meter-dispute": waterMeterDispute,
   "weighbridge-calibration": weighbridgeCalibration,
@@ -383,6 +400,7 @@ const baseHandlers = {
   "streetlight-outage-reports": streetlightOutageReports,
   "signal-outage-reports": signalOutageReports,
   "eligibility-policies": eligibilityPolicies,
+  "benefit-payment-reversals": benefitPaymentReversals,
   "public-projects": publicProjects,
   "tenant-administration": tenantAdministration,
   "ghg-inventory": ghgInventory,
@@ -678,6 +696,7 @@ export function createApiDispatcher({
       "park-maintenance-schedule",
       "counter-appointments",
       "office-service-hours",
+      "office-token-disruption-monitor",
       "library-resource-directory",
       "anganwadi-calendar",
       "school-defect-register",
@@ -689,6 +708,7 @@ export function createApiDispatcher({
       "illegal-dumping-hotspots",
       "signal-outage-reports",
       "eligibility-policies",
+      "benefit-payment-reversals",
       "workflow-completion-analytics",
       "contact-verification-campaign",
       "public-contact-directory",
@@ -745,6 +765,11 @@ export function createApiDispatcher({
     }
 
     try {
+// Do not cache or replay anonymous accessibility reports.
+      if (routeHandler === educationBarriers) return await educationBarriers(req, res);
+      // Keep anonymous reports out of cache and request replay storage.
+      if (routeHandler === studentJourney) return await studentJourney(req, res);
+
       // Initialize cache system on first request
       await initializeCacheSystem();
 

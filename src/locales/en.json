@@ -4,6 +4,7 @@
     "services": "Services",
     "translationWorkspace": "Translation Workspace",
     "nearby": "Nearby Centers",
+    "officeTokenMonitor": "Office Token & Disruption Monitor",
     "track": "Track Status",
     "assistant": "AI Assistant",
     "vault": "Doc Vault",
@@ -49,6 +50,7 @@
     "migrantWelfarePortability": "Migrant Welfare Portability",
     "labourRightsScenario": "Labour Rights Scenario Engine",
     "weighbridgeCalibration": "Weighbridge & Market Measurement",
+    "benefitPaymentReversal": "Benefit Payment Reversal Assistant",
     "signIn": "Sign In",
     "signOut": "Sign Out",
     "toggleTheme": "Toggle Theme"
@@ -444,6 +446,31 @@
       "sources": "3. Authorities & Rules Search",
       "summary": "4. Summary, Review & Glossary",
       "moderation": "5. Review Queue & Appeals"
+    }
+  },
+  "benefitReversal": {
+    "eyebrow": "Cross-Scheme DBT Reconciliation",
+    "badge": "Source-Verified • Privacy-First • No Registration Required",
+    "title": "Government Benefit Payment Reversal & Failed Credit Assistant",
+    "plainTitle": "Fix Failed, Returned, Delayed, or Misdirected Benefit Payments",
+    "subtitle": "Prepare a cross-scheme evidence checklist for failed, returned, delayed, or misdirected DBT payments, inspect official authorities across all levels, verify files privately, and hand off cleanly to government portals.",
+    "plainSubtitle": "Follow clear steps to gather proof for bounced or delayed government benefit money without sharing OTPs, PINs, or full bank numbers.",
+    "unofficialTranslationLabel": "Unofficial UI Translation Notice: Interface labels are translated for convenience; authoritative government rules and source quotes remain in their original English wording.",
+    "tabs": {
+      "checklist": "1. Triage & Evidence Checklist",
+      "authorities": "2. Authorities & Official Sources",
+      "filesSummary": "3. Safe Files & Review Summary",
+      "moderationGlossary": "4. Corrections, Review Queue & Glossary"
+    }
+  },
+  "otm": {
+    "title": "Public Office Appointment Token & Counter Disruption Monitor",
+    "subtitle": "Check published office timings, appointment or token requirements, counter availability notices, and safely log repeated service disruptions.",
+    "tabs": {
+      "browse": "Office Timings & Notices",
+      "report": "Report Disruption (Private)",
+      "checklist": "Checklist & Summary",
+      "moderation": "Source Review & Appeals"
     }
   }
 }
