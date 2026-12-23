@@ -1,6 +1,6 @@
 export default {
   "id": "4858",
-  "title": "[NSOC26][level2][feature] Student University Anti-Ragging Complaint Process and Support Directory",
+  "title": "Student University Anti-Ragging Complaint Process and Support Directory",
   "summary": "A safety-first guide to official anti-ragging reporting channels, institutional committees and student support resources.",
   "focus": "Helps students find urgent and formal support channels; it does not investigate incidents or replace emergency services.",
   "jurisdictionNote": "Reporting channels, institutional contacts, inquiry procedures and support measures must be verified against current UGC regulations and institution notices.",
