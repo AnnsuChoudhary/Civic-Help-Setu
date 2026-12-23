@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import guide from '../public-recruitment-exam-scribe-compensatory-time-request.js';
 
-describe('NSOC26 issue 4841 guide module', () => {
+describe('public-recruitment-exam-scribe-compensatory-time-request', () => {
   it('provides a notice-specific recruitment workflow', () => {
     expect(guide.id).toBe('4841');
     expect(guide.title).toContain('Student');
