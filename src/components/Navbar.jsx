@@ -2094,6 +2094,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({ to: '/mess-food-safety', label: "Student Mess Food Safety and Hygiene Complaint Route", activeTarget: '/mess-food-safety' })}
               {renderNavLink({ to: '/government-hostel-admission', label: "Student Government Hostel Admission and Waiting-List Process Guide", activeTarget: '/government-hostel-admission' })}
 
+              {renderNavLink({ to: '/railway-divyangjan-assistance', label: "Railway Divyangjan Assistance & Station Accessibility Guide", activeTarget: '/railway-divyangjan-assistance' })}
               {renderNavLink({ to: '/public-ferry-disruption-board', label: "Public Ferry & Inland Water Transport Disruption Board", activeTarget: '/public-ferry-disruption-board' })}
               {renderNavLink({ to: '/e-waste-collection-locator', label: "E-Waste Collection & Take-Back Locator", activeTarget: '/e-waste-collection-locator' })}
               {renderNavLink({ to: '/biomedical-waste-authorisation', label: "Biomedical Waste Facility Authorisation Guide", activeTarget: '/biomedical-waste-authorisation' })}
