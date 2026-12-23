@@ -154,6 +154,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/medicine-price-control') {
+        return (
+          normalizedPath === '/medicine-price-control' ||
+          normalizedPath === '/essential-drug-price-comparison' ||
+          normalizedPath === '/services/medicine-price-control'
+        );
+      }
+
       if (normalizedTarget === '/product-recalls') {
         return (
           normalizedPath === '/product-recalls' ||
@@ -1797,6 +1805,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({
                 to: '/clinical-establishment-workspace',
                 label: 'Clinical Establishment & Patient Rights',
+                icon: HeartPulse
+              })}
+
+              {renderNavLink({
+                to: '/medicine-price-control',
+                activeTarget: '/medicine-price-control',
+                label: 'Medicine Price-Control & Essential Drugs',
                 icon: HeartPulse
               })}
 
