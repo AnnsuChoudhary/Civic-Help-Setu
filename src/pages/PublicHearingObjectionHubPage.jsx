@@ -1,3 +1,5 @@
+import WorksNotices from '../components/worksNotices/WorksNotices';
+import { worksLabels } from '../components/worksNotices/catalog';
 import { useCallback, useContext, useMemo, useRef, useState } from 'react';
 import {
   AUTHORITATIVE_GUARDRAIL_NOTICE,
@@ -36,7 +38,7 @@ import { LanguageContext } from '../context/LanguageContext';
 import { useOptionalAuth } from '../context/AuthContext';
 import './PublicHearingObjectionHubPage.css';
 
-const TAB_IDS = ['catalogue', 'guidance', 'drafter', 'chronology', 'observations', 'review'];
+const TAB_IDS = ['catalogue', 'guidance', 'drafter', 'chronology', 'observations', 'review', 'works'];
 
 function browserStorage() {
   try {
@@ -557,10 +559,16 @@ export default function PublicHearingObjectionHubPage({
               onClick={() => setActiveTab(tabId)}
               onKeyDown={(e) => handleTabKeyDown(e, idx)}
             >
-              {copy.tabs[tabId]}
+              {tabId === 'works' ? worksLabels[activeLang] : copy.tabs[tabId]}
             </button>
           ))}
         </div>
+
+        {activeTab === 'works' && (
+          <section id="phoh-panel-works" role="tabpanel" aria-labelledby="phoh-tab-works">
+            <WorksNotices key={actorId} auth={auth} language={activeLang} />
+          </section>
+        )}
 
         {/* TAB 1: NOTICE CATALOGUE & HEARINGS */}
         {activeTab === 'catalogue' && (
