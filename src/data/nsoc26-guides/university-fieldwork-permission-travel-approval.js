@@ -2,7 +2,7 @@ export default {
   "id": "4811",
   "title": "Student University Fieldwork Permission and Travel Approval Guide",
   "summary": "Help students prepare institutional permission for surveys, field visits and academic travel, including safety planning, consent and expense-rule checks.",
-  "focus": "Permission requirements depend on the university, department, research ethics review, field location, participant group and funding conditions. A university approval does not replace any separate local permit, ethics clearance or participant consent that applies.",
+  "focus": "Permission requirements depend on the university, department, research ethics review, field location, participant group and funding conditions. A university approval does not replace any separate local permit, ethics clearance or participant consent that applies. Do not include participant personal data in public enquiries.",
   "jurisdictionNote": "The department, research supervisor, institutional ethics committee, university administration and relevant local authority may each have a distinct role. Verify requirements before travel or data collection.",
   "steps": [
     {
