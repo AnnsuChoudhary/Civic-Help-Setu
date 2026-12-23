@@ -6,16 +6,19 @@ import { MemoryRouter } from 'react-router-dom';
 import InclusiveEducationLocator from './InclusiveEducationLocator.jsx';
 import { LanguageProvider } from '../context/LanguageContext.jsx';
 import { NetworkProvider } from '../context/NetworkContext.jsx';
+import { LANGUAGE_KEY } from '../utils/languagePreference.js';
 import { INCLUSIVE_EDU_NOTES_STORAGE_KEY } from '../services/inclusiveEducationLocatorStorage.js';
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
 let container;
 let root;
+const NOW_FRESH_MS = Date.parse('2026-12-23T12:00:00.000Z');
+const NOW_STALE_MS = Date.parse('2027-07-15T12:00:00.000Z');
 
 const flush = () => act(async () => { await new Promise((r) => setTimeout(r, 10)); });
 
-const renderLocator = async ({ initialEntry = '/inclusive-education-locator', fetchImpl } = {}) => {
+const renderLocator = async ({ initialEntry = '/inclusive-education-locator', fetchImpl, nowMs = NOW_FRESH_MS } = {}) => {
   container = document.createElement('div');
   document.body.appendChild(container);
   root = createRoot(container);
@@ -24,7 +27,7 @@ const renderLocator = async ({ initialEntry = '/inclusive-education-locator', fe
       <MemoryRouter initialEntries={[initialEntry]}>
         <NetworkProvider>
           <LanguageProvider>
-            <InclusiveEducationLocator fetchImpl={fetchImpl} />
+            <InclusiveEducationLocator fetchImpl={fetchImpl} nowMs={nowMs} />
           </LanguageProvider>
         </NetworkProvider>
       </MemoryRouter>
@@ -57,8 +60,8 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe('InclusiveEducationLocator page (#3699)', () => {
-  it('shows loading state before directory sync resolves, then renders all lifecycle statuses and explicit labels', async () => {
+describe('InclusiveEducationLocator page (#3699, #3719)', () => {
+  it('shows loading state before directory sync resolves, renders lifecycle labels, provenance, and accessible controls', async () => {
     let resolveFetch;
     const deferredFetch = vi.fn(
       () =>
@@ -75,7 +78,7 @@ describe('InclusiveEducationLocator page (#3699)', () => {
         <MemoryRouter>
           <NetworkProvider>
             <LanguageProvider>
-              <InclusiveEducationLocator fetchImpl={deferredFetch} />
+              <InclusiveEducationLocator fetchImpl={deferredFetch} nowMs={NOW_FRESH_MS} />
             </LanguageProvider>
           </NetworkProvider>
         </MemoryRouter>
@@ -98,6 +101,8 @@ describe('InclusiveEducationLocator page (#3699)', () => {
     expect(container.textContent).toContain('Paused (Temporarily Suspended)');
     expect(container.textContent).toContain('Unavailable / Coverage Gap');
     expect(container.textContent).toContain('Awaiting Verification');
+    expect(container.textContent).toContain('Ministry of Education, Project Approval Board');
+    expect(container.querySelector('a[href*="haridwar.nic.in"]')).toBeTruthy();
 
     for (const control of container.querySelectorAll('input, select, textarea')) {
       expect(container.querySelector(`label[for="${control.id}"]`), control.id).toBeTruthy();
@@ -108,7 +113,7 @@ describe('InclusiveEducationLocator page (#3699)', () => {
     }
   });
 
-  it('supports jurisdiction filtering, empty state recovery, and schematic coverage toggle without personal data', async () => {
+  it('supports jurisdiction filtering, empty state recovery, and non-overlapping district coverage view', async () => {
     const okFetch = vi.fn(async () => ({ ok: true, json: async () => ({}) }));
     await renderLocator({ fetchImpl: okFetch });
 
@@ -119,14 +124,32 @@ describe('InclusiveEducationLocator page (#3699)', () => {
       b.textContent.includes('Reset all filters')
     );
     await act(async () => { resetBtn.click(); });
-    expect(container.querySelectorAll('[data-testid="facility-card"]').length).toBeGreaterThan(5);
+    expect(container.querySelectorAll('[data-testid="facility-card"]').length).toBe(16);
+
+    await setControlValue(container.querySelector('#iel-state'), 'Uttarakhand');
+    await setControlValue(container.querySelector('#iel-district'), 'Haridwar');
+    expect(container.querySelectorAll('[data-testid="facility-card"]').length).toBe(6);
 
     const schematicBtn = [...container.querySelectorAll('button')].find((b) =>
       b.textContent.includes('District Coverage View')
     );
     await act(async () => { schematicBtn.click(); });
     expect(schematicBtn.getAttribute('aria-pressed')).toBe('true');
-    expect(container.querySelector('.iel-schematic-map').textContent).toContain('no private notes or student data');
+    const coverageMap = container.querySelector('.iel-schematic-map');
+    expect(coverageMap.textContent).toContain('no private notes or student data');
+    const firstPin = coverageMap.querySelector('.iel-schematic-pin');
+    await act(async () => { firstPin.click(); });
+    expect(firstPin.getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('withholds operational schedules for stale (>180 days) sources and shows English fallback banner in Hindi', async () => {
+    localStorage.setItem(LANGUAGE_KEY, 'hi');
+    const okFetch = vi.fn(async () => ({ ok: true, json: async () => ({}) }));
+    await renderLocator({ fetchImpl: okFetch, nowMs: NOW_STALE_MS });
+
+    expect(container.textContent).toContain('समावेशी शिक्षा संसाधन केंद्र');
+    expect(container.textContent).toContain('अंग्रेज़ी');
+    expect(container.textContent).toContain('Withheld — re-verify current schedule');
   });
 
   it('handles offline and service-unavailable states with retry recovery', async () => {
@@ -193,17 +216,22 @@ describe('InclusiveEducationLocator page (#3699)', () => {
     );
     await act(async () => { deleteAllBtn.click(); });
     expect(localStorage.getItem(INCLUSIVE_EDU_NOTES_STORAGE_KEY)).toBeNull();
+    expect(container.querySelector('.iel-export-preview')).toBeNull();
 
-    // Correction form validation & submission
+    // Validation alert renders on empty correction submit (noValidate)
+    const submitCorrBtn = [...container.querySelectorAll('button')].find((b) =>
+      b.textContent.includes('Submit Correction for Review')
+    );
+    await act(async () => { submitCorrBtn.click(); });
+    expect(container.querySelector('#iel-correction-errors').textContent).toContain('Select a valid State');
+
+    // Correction form submission
     await setControlValue(container.querySelector('#iel-corr-state'), 'Bihar');
     await setControlValue(container.querySelector('#iel-corr-district'), 'Patna');
     await setControlValue(container.querySelector('#iel-corr-change'), 'Requesting verification of BRC resource room.');
     const gapConfirm = container.querySelector('#iel-corr-gap-confirm');
     await act(async () => { gapConfirm.click(); });
 
-    const submitCorrBtn = [...container.querySelectorAll('button')].find((b) =>
-      b.textContent.includes('Submit Correction for Review')
-    );
     await act(async () => { submitCorrBtn.click(); });
     await flush();
 

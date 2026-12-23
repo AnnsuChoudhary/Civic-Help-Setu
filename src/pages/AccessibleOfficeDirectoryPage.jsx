@@ -1,4 +1,5 @@
 import DdrsDirectory from '../components/ddrs/DdrsDirectory';
+import SipdaGuide from '../components/sipda/SipdaGuide';
 import { useState } from 'react';
 import {
   FACILITIES,
@@ -34,6 +35,8 @@ export default function AccessibleOfficeDirectoryPage() {
           See what is recorded about each office. Records can be out of date, so phone the office
           before you travel. Your filters are not saved or sent anywhere.
         </p>
+
+        <SipdaGuide />
 
         <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
           <label>
