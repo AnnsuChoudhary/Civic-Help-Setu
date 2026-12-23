@@ -1,6 +1,6 @@
 export default {
   "id": "4844",
-  "title": "[NSOC26][level2][feature] Student Public Internship Travel Reimbursement Claim Guide",
+  "title": "Student Public Internship Travel Reimbursement Claim Guide",
   "summary": "A claim-readiness workflow for travel undertaken under a public internship programme, including policy checks, expense evidence and official follow-up.",
   "focus": "Helps interns organise a claim according to the published scheme rules; it does not calculate entitlement or guarantee reimbursement.",
   "jurisdictionNote": "Permitted journeys, fare classes, caps, approvals, deadlines and payment timelines vary by programme, cohort and host department.",
