@@ -50,6 +50,7 @@
     "migrantWelfarePortability": "Migrant Welfare Portability",
     "labourRightsScenario": "Labour Rights Scenario Engine",
     "benefitPaymentReversal": "Benefit Payment Reversal Assistant",
+    "womenDisabilitySupport": "Women & Disability Support",
     "signIn": "Sign In",
     "signOut": "Sign Out",
     "toggleTheme": "Toggle Theme"
@@ -457,5 +458,20 @@
       "checklist": "Checklist & Summary",
       "moderation": "Source Review & Appeals"
     }
+  },
+  "womenDisabilityDirectory": {
+    "eyebrow": "Verified Welfare & Protection Guidance",
+    "badge": "Disability & Women Support",
+    "title": "Financial Support Directory for Girls & Women with Disabilities",
+    "subtitle": "Explore education continuation, safety, livelihood, residential support, and state-specific assistance. Disability-specific benefits are clearly separated from general women schemes.",
+    "trackLabel": "Filter by scheme track",
+    "trackDisability": "Disability-specific",
+    "trackGeneralWomen": "General women scheme (inclusive)",
+    "kindFacility": "Facility / Helpline",
+    "kindScheme": "Financial / Support Scheme",
+    "filtersHeading": "Filter by jurisdiction, support area, age band & status",
+    "searchLabel": "Keyword search",
+    "stateLabel": "State / Union Territory",
+    "domainLabel": "Support domain"
   }
 }
