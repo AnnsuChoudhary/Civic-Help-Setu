@@ -14,6 +14,7 @@ const ROUTE_METADATA = [
   { test: /^\/open-source\/?$/, title: 'Open Source Community | Civic Help Setu', description: 'Learn about the Civic Help Setu project and its open-source community.' },
   { test: /^\/structured-feedback\/?$/, title: 'Share Feedback | Civic Help Setu', description: 'Share feedback about the Civic Help Setu experience.' },
   { test: /^\/(?:bus-pass-navigator|bus-pass-eligibility-renewal|bus-concession-dispute)\/?$/, title: 'Government Bus Pass Eligibility, Renewal & Concession Dispute Navigator | Civic Help Setu', description: 'Compare verified SRTC bus pass concession rules, track renewals, inspect rejection reasons, and prepare privacy-safe grievance packets.' },
+  { test: /^\/(?:benefit-payment-reversal|failed-credit-reconciliation|dbt-payment-reversal)\/?$/, title: 'Benefit Payment Reversal & Failed Credit Assistant | Civic Help Setu', description: 'Prepare a cross-scheme DBT payment reversal evidence checklist and find official grievance channels.' },
 ];
 
 export const resolveRouteMetadata = (pathname = '/') => {
