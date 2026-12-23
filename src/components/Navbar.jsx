@@ -147,6 +147,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/ddrs-directory') {
+        return (
+          normalizedPath === '/ddrs-directory' ||
+          normalizedPath === '/services/ddrs-directory'
+        );
+      }
+
       if (normalizedTarget === '/public-health-insurance-guide') {
         return (
           normalizedPath === '/public-health-insurance-guide' ||
@@ -1538,6 +1545,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 activeTarget: '/early-intervention-directory',
                 label: t('nav.earlyInterventionDirectory', 'Early Intervention & Support'),
                 icon: HeartPulse
+              })}
+
+              {renderNavLink({
+                to: '/ddrs-directory',
+                activeTarget: '/ddrs-directory',
+                label: t('nav.ddrsDirectory', 'DDRS Service Provider Directory'),
+                icon: HeartHandshake
               })}
 
               {renderNavLink({

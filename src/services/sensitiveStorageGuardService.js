@@ -570,7 +570,7 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated overseas service checklist progress, non-PII preparation notes, and revocable share grant metadata (zero passwords, OTPs, Aadhaar, PAN, passport/visa numbers, phone, emails, or document scans)'
   },
-'chs_family_emergency_vault_v1': {
+  'chs_family_emergency_vault_v1': {
     owner: 'Civic/FamilyEmergencyVault',
     storageType: 'localStorage',
     classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
@@ -586,7 +586,7 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated cross-border scam evidence checklist progress, minimised chronology entries, and non-PII prep notes (zero OTPs, PINs, CVVs, passwords, full card numbers, Aadhaar, PAN, phone, emails, or remote-access codes)'
   },
-'chs_climate_town_planner_v1': {
+  'chs_climate_town_planner_v1': {
     owner: 'Learn/ClimateAdaptationTownPlanner',
     storageType: 'localStorage',
     classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
@@ -625,6 +625,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Only stored when explicit device-local consent is enabled; supports JSON draft export, immediate deletion, and full purge on consent withdrawal',
     consentRequired: true,
     description: 'Consent-gated private medicine price-control journey stage, checklist progress, and sanitized non-PII notes (zero OTPs, passwords, Aadhaar, ABHA, PAN, phone, email, or prescription files)'
+  },
+  'chs_ddrs_directory_notes_v1': {
+    owner: 'Civic/DdrsServiceProviderDirectory',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit device-local consent; supports per-entry delete, delete-all, JSON export, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated private DDRS enquiry checklists and non-PII preparation notes (zero Aadhaar, UDID numbers, PAN, phone, email, IFSC/bank details, or clinical records)'
   },
   'chs_gharaunda_guide_v1': {
     owner: 'Services/GharaundaGuide',
