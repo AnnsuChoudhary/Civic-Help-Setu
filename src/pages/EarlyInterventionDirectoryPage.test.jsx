@@ -11,7 +11,7 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
 let root;
 let host;
-const NOW_FRESH = Date.parse('2026-12-01T00:00:00Z');
+const NOW_FRESH = Date.parse('2026-12-23T00:00:00Z');
 
 function mount(ui, initialUrl = '/early-intervention-directory') {
   host = document.createElement('div');
@@ -181,5 +181,27 @@ describe('EarlyInterventionDirectoryPage (#3700)', () => {
     expect(host.querySelector('#ei-corr-url-err').getAttribute('role')).toBe('alert');
     expect(host.querySelector('#ei-corr-date-err').getAttribute('role')).toBe('alert');
     expect(host.querySelector('#ei-corr-text-err').getAttribute('role')).toBe('alert');
+  });
+
+  it('shows both sources for district guidance and retains filter focus', () => {
+    mount(<EarlyInterventionDirectoryPage nowMs={NOW_FRESH} />);
+    const state = host.querySelector('select[aria-label="State / Union Territory"]');
+    act(() => setInputValue(state, 'Kerala'));
+    const district = host.querySelector('select[aria-label="District"]');
+    district.focus();
+    act(() => setInputValue(district, 'Kollam'));
+    expect(document.activeElement).toBe(district);
+    const card = host.querySelector('#ei-title-kl-deic-kollam').closest('article');
+    expect(card.textContent).toContain('Victoria Hospital');
+    expect(card.querySelector('a[href*="arogyakeralam.gov.in"]')).toBeTruthy();
+    expect(card.querySelector('a[href*="nhm.gov.in"]')).toBeTruthy();
+    expect(card.textContent).toContain('Local admission criteria are unverified');
+    expect(host.querySelector('#ei-title-kl-deic-idukki')).toBeNull();
+  });
+
+  it('withholds stale operating instructions and avoids positive match messages', () => {
+    mount(<EarlyInterventionDirectoryPage nowMs={Date.parse('2027-07-01')} />);
+    expect(host.querySelector('.ei-rules-block')).toBeNull();
+    expect(host.querySelector('.ei-cards').textContent).not.toContain('Active (Source Verified)');
   });
 });
