@@ -80,5 +80,60 @@ export default {
     "Sports Authority of India: https://sportsauthorityofindia.nic.in/ — official sports programmes and notices.",
     "Ministry of Youth Affairs and Sports: https://yas.nic.in/ — government sports policy and programme information.",
     "Use the relevant State Sports Department, recognised federation or event organiser's official trial notification."
-  ]
+  ],
+  "workflow": {
+    "heading": "Sports trial registration tracker",
+    "description": "Track the official trial notice, eligibility requirements and published selection updates for a specific sport and cycle.",
+    "fields": [
+      {
+        "name": "sport",
+        "label": "Sport and event category",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "organiser",
+        "label": "Government department or federation",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "trialCycle",
+        "label": "Trial year or cycle",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "noticeUrl",
+        "label": "Official trial notice URL",
+        "type": "url",
+        "required": true
+      },
+      {
+        "name": "registrationStatus",
+        "label": "Registration stage",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Not started",
+          "Preparing documents",
+          "Submitted",
+          "Acknowledged",
+          "Closed"
+        ]
+      },
+      {
+        "name": "trialDate",
+        "label": "Published trial date",
+        "type": "date",
+        "required": false
+      }
+    ],
+    "nextSteps": [
+      "Verify the current trial notification and its issuing authority.",
+      "Check age, residency, category, medical and event-specific eligibility in the notice.",
+      "Register only through the official channel and save the acknowledgement.",
+      "Monitor the organiser's official notice board for schedule and result updates."
+    ]
+  }
 };
