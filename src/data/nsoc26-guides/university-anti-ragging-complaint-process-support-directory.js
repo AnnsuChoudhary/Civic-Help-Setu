@@ -81,4 +81,6 @@ export default {
     "University Grants Commission: https://www.ugc.gov.in/ — anti-ragging regulations and circulars.",
     "Use the university's official anti-ragging committee, squad and nodal-officer notices. Check the notice publication date, academic year and last-verified date."
   ]
+,
+  workflow:{heading:"Anti-ragging complaint preparation",description:"Prepare a safe report route. This workspace does not submit a complaint.",fields:[{name:"institution",label:"University / institution",required:true},{name:"urgency",label:"Immediate safety",type:"select",options:["Immediate danger — contact emergency support now","No immediate danger","Unsure"],required:true},{name:"route",label:"Verified reporting route",type:"select",options:["National Anti-Ragging Helpline","Institution committee","Nodal officer","Not verified"],required:true},{name:"date",label:"Incident date",type:"date"},{name:"summary",label:"Factual summary without unnecessary names",type:"textarea",required:true}],nextSteps:["For immediate danger, contact emergency services or campus emergency support first.","Verify current helpline and committee details on official websites.","Submit through the verified channel and retain acknowledgement privately."]}
 };
