@@ -1,6 +1,6 @@
 export default {
   "id": "4849",
-  "title": "[NSOC26][level2][feature] Student Government Innovation Hub Membership and Mentorship Directory",
+  "title": "Student Government Innovation Hub Membership and Mentorship Directory",
   "summary": "A directory-oriented guide for locating government innovation hubs, verifying membership processes and checking published mentor support.",
   "focus": "Helps students discover official hub information; it does not guarantee membership, mentor allocation, funding or access to facilities.",
   "jurisdictionNote": "Hub availability, membership eligibility, mentor schedules, access rules and programme benefits depend on the operating institution and current programme notice.",
