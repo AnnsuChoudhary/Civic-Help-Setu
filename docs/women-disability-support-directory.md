@@ -1,4 +1,4 @@
-# Financial Support Directory for Girls and Women with Disabilities (#3696)
+# Financial Support Directory for Girls and Women with Disabilities (#3696, #3716)
 
 A source-grounded, jurisdiction-aware directory of government financial benefits, education continuation schemes, safety support, livelihood programs, and residential facilities supporting girls and women with disabilities.
 
@@ -56,12 +56,12 @@ Every factual rule (`eligibility`, `ageBand`, `benefitAmount`, `applicationChann
 
 ## 2. Source-Verification & Staleness Process
 
-1. **Official sources only:** Verify rules against `.gov.in`, `.nic.in`, `s3waas.gov.in`, or statutory portals (e.g., `depwd.gov.in`, `scholarships.gov.in`, `adip.depwd.gov.in`, `missionshakti.wcd.gov.in`, `nsap.nic.in`, `thenationaltrust.gov.in`, or official State Government portals).
-2. **Never invent missing facts:** If a circular prints no publication date or effective date, keep `publicationDate: null` / `effectiveDate: null`. If rupee amounts, deadlines, or local contacts have not been checked against a dated official notice, leave `summary: null` and set `status` to `'unavailable'` or `'awaiting_verification'`.
+1. **Official HTTPS domains only:** `isOfficialSupportUrl()` enforces `https://` URLs on `.gov.in`, `.nic.in`, `.edu.in`, `.ac.in`, or `.org.in` (e.g., `depwd.gov.in`, `scholarships.gov.in`, `adip.depwd.gov.in`, `aicte.gov.in`, `missionshakti.wcd.gov.in`, `nsap.nic.in`, `thenationaltrust.gov.in`, `ugc.gov.in`, or official State Government portals), rejecting HTTP, IP hosts, and URL shorteners.
+2. **Never invent missing facts:** If a circular prints no publication date or effective date, keep `publicationDate: null` / `effectiveDate: null`. If rupee amounts, continuation notices (e.g., ADIP 15th Finance Commission period ending `2026-03-31`), deadlines, or local contacts have not been checked against a dated official notice, leave `summary: null` and set `status` to `'unavailable'` or `'awaiting_verification'` (displayed as `Unverified / Awaiting verification`).
 3. **Never guarantee outcomes:** `evaluateRecordEligibility` always attaches `NON_GUARANTEE_DISCLAIMER` and never claims sanction or approval.
-4. **180-day staleness threshold (`STALE_SOURCE_MAX_AGE_DAYS = 180`):**
+4. **180-day staleness & future-date guard (`STALE_SOURCE_MAX_AGE_DAYS = 180`):**
    - `isSourceStale(lastVerifiedAt, referenceDate)` flags any record verified more than 180 days ago.
-   - `getEffectiveRecordState()` marks stale active records with `canShowVerifiedDetails: false` and displays a **"Needs re-verification"** banner while concealing/cautioning un-rechecked benefit figures.
+   - `getEffectiveRecordState()` marks stale active records with `canShowVerifiedDetails: false`, downgrades missing or future `lastVerifiedAt` dates to `awaiting_verification`, and withholds/cautions un-rechecked rule summaries while directing users to the official source URL.
    - To refresh a stale record, inspect the live official portal/circular, update the affected `rules.*` fields, and update `lastVerifiedAt` to today's ISO date (`YYYY-MM-DD`).
 
 ---
@@ -79,15 +79,15 @@ Every factual rule (`eligibility`, `ageBand`, `benefitAmount`, `applicationChann
    ```bash
    npx vitest run src/services/womenDisabilitySupportService.test.js src/pages/WomenDisabilitySupportDirectory.test.jsx
    ```
-   `validateRecordProvenance(record)` runs automatically across every entry in `WOMEN_DISABILITY_SUPPORT_RECORDS` and fails if any rule is missing an authority, valid URL, valid jurisdiction, status, or `lastVerifiedAt` date.
+   `validateDirectoryDataset(WOMEN_DISABILITY_SUPPORT_RECORDS)` and `validateRecordProvenance(record)` run automatically across every entry in `WOMEN_DISABILITY_SUPPORT_RECORDS` and fail if any record, rule, or `duplicateBenefitSafeguard` is missing an authority, official HTTPS URL, valid jurisdiction, status, `lastVerifiedAt` date, or has dangling `cannotCombineWith` references.
 
 ---
 
 ## 4. Privacy Boundaries & Local Notes
 
 - **Minimum data collection:** No Aadhaar, UDID number, PAN, phone number, email address, name, or bank/IFSC details are requested or stored.
-- **URL & analytics isolation:** `buildSafeSupportShareUrl` allowlists only coarse non-PII filters (`track`, `domain`, `kind`, `state`, `ageBand`, `status`, and non-PII `q`). Exact optional age checks, private notes, and any PII-like search text are excluded and never placed in URLs or analytics.
-- **Browser-local notes (`womenDisabilitySupportStorage.js`):** Stored solely in `localStorage` under `civic_women_disability_support_notes_v1`, with PII validation before saving, per-entry delete, delete-all, and JSON export controls.
+- **URL & analytics isolation:** `buildSafeSupportShareUrl` and `buildSafeSupportAnalyticsEvent` allowlist only coarse non-PII enum filters (`track`/`classification`, `domain`/`supportDomain`, `kind`/`recordKind`, `state`, `ageBand`, `status`, and non-PII `q` for URLs). Exact optional age checks, private notes, checklists, and any PII-like search text are excluded and never placed in URLs, public maps, or analytics.
+- **Browser-local notes (`womenDisabilitySupportStorage.js`):** Stored solely in `localStorage` under `civic_women_disability_support_notes_v1`, with PII validation before saving, per-entry delete, delete-all, corrupted-storage recovery, and JSON export preview/download controls.
 
 ---
 
@@ -101,7 +101,6 @@ npx vitest run \
   src/services/womenDisabilitySupportStorage.test.js \
   src/pages/WomenDisabilitySupportDirectory.test.jsx \
   src/utils/translationCoverage.test.js \
-  src/pages/Services.test.jsx \
   src/components/Navbar.test.jsx
 ```
 
@@ -109,9 +108,9 @@ npx vitest run \
 
 1. **Desktop & mobile responsive layout:** Visit `/women-disability-support` at 1280px and 375px viewports; verify filters stack cleanly and buttons meet 44px minimum touch height with zero horizontal overflow.
 2. **Keyboard-only navigation & screen reader checks:**
-   - Tab through skip links (`Jump to filters`, `Disability-specific benefits`, `General women schemes`, `Duplicate-benefit checker`), track buttons, filter controls, cards, and private notes toggles.
+   - Tab through skip links (`Jump to filters`, `Disability-specific benefits`, `General women schemes`, `Duplicate-benefit checker`), track buttons, reading-mode toggle, filter controls, rule-source links, cards, and private notes toggles.
    - Confirm visible focus rings (`:focus-visible`), `aria-pressed` states, `role="alert"` on invalid age (`150`) or PII input (`9876543210`), and `role="status"` / `aria-live="polite"` announcements.
-3. **High contrast & scalable text:** Toggle high contrast and 200% / extra-large text size from Civic Help Setu's Accessibility Toolbar and confirm badges, provenance tables, and URLs wrap cleanly without clipping.
-4. **Track separation & duplicate-benefit safeguard:** Select `AICTE Saksham` and `AICTE Pragati` using *"Compare for duplicate-benefit check"* and confirm the Duplicate-Benefit Safeguard panel warns about non-stacking.
-5. **Language fallback:** Switch to Hindi (`hi`), Bengali (`bn`), or Tamil (`ta`) in the language switcher and confirm the language fallback banner and untranslated-scheme English fallback label appear cleanly.
-6. **Offline & privacy checks:** Toggle browser offline mode to confirm the cached directory and local notes remain available; save a note, export JSON, copy a safe share link (confirming notes/exact age are excluded), and delete all saved notes.
+3. **High contrast & scalable text:** Toggle high contrast (`html[data-high-contrast="true"]`) across both light and dark themes and `xlarge` text scaling from Civic Help Setu's Accessibility Toolbar; confirm badges, rule metadata, and URLs wrap cleanly without clipping.
+4. **Track separation & duplicate-benefit safeguard:** Select `AICTE Saksham` and `AICTE Pragati` (or `DEPwD Pre-Matric` and `DEPwD Post-Matric`) using *"Compare for duplicate-benefit check"* and confirm the Duplicate-Benefit Safeguard panel warns about non-stacking with an official `Source rule` link.
+5. **Language fallback:** Switch to Hindi (`hi`), Bengali (`bn`), or Tamil (`ta`) in the language switcher and confirm `UntranslatedBadge`, the language fallback banner, and untranslated-scheme English fallback label appear cleanly.
+6. **Offline & privacy checks:** Toggle browser offline mode to confirm the cached directory and local notes remain available; save a note, export JSON (inspect inline preview and file download), copy a safe share link (confirming notes/exact age are excluded), and delete all saved notes.
