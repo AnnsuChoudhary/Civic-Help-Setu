@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import guide from '../research-ethics-student-project-permission.js';
 
-describe('NSOC26 issue 4847 guide module', () => {
+describe('research-ethics-student-project-permission', () => {
   it('provides a complete safety or research approval workflow', () => {
     expect(guide.id).toBe('4847');
     expect(guide.title).toContain('Student');
