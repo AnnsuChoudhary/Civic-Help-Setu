@@ -1,0 +1,84 @@
+export default {
+  "id": "4859",
+  "title": "[NSOC26][level2][feature] Student Campus Internal Complaints Committee Contact and Process Directory",
+  "summary": "A privacy-conscious guide to finding the institution's official Internal Committee, understanding published procedures and preparing a safe request for support.",
+  "focus": "Explains where to find official committee information and procedural notices; it does not collect a complaint or provide legal findings.",
+  "jurisdictionNote": "Committee names, contact channels, complaint procedures, time limits and support arrangements must be verified against the institution's current policy and applicable law.",
+  "steps": [
+    {
+      "title": "Confirm immediate safety and the relevant campus",
+      "detail": "Identify the institution and campus where the concern arose; different campuses may publish separate committee contacts."
+    },
+    {
+      "title": "Find the official reporting authority",
+      "detail": "Find the institution's official Internal Committee or equivalent statutory committee page and verify the listed contact details."
+    },
+    {
+      "title": "Read the current procedure and safeguards",
+      "detail": "Read the current policy for complaint channels, confidentiality, support persons, interim measures and procedural stages."
+    },
+    {
+      "title": "Prepare a factual, private record",
+      "detail": "Prepare a private chronology of relevant events and preserve original communications without editing or publicly posting them."
+    },
+    {
+      "title": "Use the verified official reporting channel",
+      "detail": "Contact the committee through its verified official channel and ask how to submit information securely."
+    },
+    {
+      "title": "Retain acknowledgement and follow the escalation route",
+      "detail": "Retain the acknowledgement and use the institution's published escalation or external authority route if the committee contact is unavailable."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "item-1",
+      "label": "Confirm the relevant campus and immediate support needs",
+      "detail": "Identify the institution and campus where the concern arose; different campuses may publish separate committee contacts."
+    },
+    {
+      "id": "item-2",
+      "label": "Locate the current official committee or helpline",
+      "detail": "Find the institution's official Internal Committee or equivalent statutory committee page and verify the listed contact details."
+    },
+    {
+      "id": "item-3",
+      "label": "Read the reporting and confidentiality procedure",
+      "detail": "Read the current policy for complaint channels, confidentiality, support persons, interim measures and procedural stages."
+    },
+    {
+      "id": "item-4",
+      "label": "Preserve relevant information privately",
+      "detail": "Prepare a private chronology of relevant events and preserve original communications without editing or publicly posting them."
+    },
+    {
+      "id": "item-5",
+      "label": "Submit only through a verified official channel",
+      "detail": "Contact the committee through its verified official channel and ask how to submit information securely."
+    },
+    {
+      "id": "item-6",
+      "label": "Record acknowledgement and follow-up details",
+      "detail": "Retain the acknowledgement and use the institution's published escalation or external authority route if the committee contact is unavailable."
+    }
+  ],
+  "scenarios": [
+    {
+      "title": "Committee contact details appear outdated",
+      "response": "Verify the contact through the institution's official directory or registrar and request the current designated contact."
+    },
+    {
+      "title": "A student is unsure whether to make a formal complaint",
+      "response": "Ask the committee about its confidential information and support process; this guide does not require disclosure here."
+    },
+    {
+      "title": "There is an immediate safety concern",
+      "response": "Use the institution's emergency or safeguarding process and appropriate local emergency support rather than waiting for a directory response."
+    }
+  ],
+  "sourceHints": [
+    "University Grants Commission: https://www.ugc.gov.in/ — higher-education regulations and institutional guidance.",
+    "SHe-Box: https://shebox.wcd.gov.in/ — Government of India workplace sexual-harassment complaint portal; check scope and applicability.",
+    "Use the institution's official Internal Committee policy, contact directory and current procedural notice."
+  ]
+};
