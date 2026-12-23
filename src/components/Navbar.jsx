@@ -2124,6 +2124,11 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: FileText
               })}
               {renderNavLink({
+                to: '/water-bill-arrears-rebate',
+                label: 'Municipal Water Bill Arrears & Rebate Guide',
+                icon: FileText
+              })}
+              {renderNavLink({
                 to: '/international-support',
                 activeTarget: '/international-support',
                 label: 'International Support Navigator',
