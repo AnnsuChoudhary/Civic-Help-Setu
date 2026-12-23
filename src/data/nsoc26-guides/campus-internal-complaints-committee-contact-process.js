@@ -81,4 +81,6 @@ export default {
     "SHe-Box: https://shebox.wcd.gov.in/ — Government of India workplace sexual-harassment complaint portal; check scope and applicability.",
     "Use the institution's official Internal Committee policy, contact directory and current procedural notice. Check publication date, applicable academic year and last-verified date."
   ]
+,
+  workflow:{heading:"Institutional complaints committee contact workspace",description:"Identify the correct committee and prepare a confidential contact request.",fields:[{name:"institution",label:"Institution / campus",required:true},{name:"committee",label:"Committee sought",type:"select",options:["Internal Complaints Committee","Student grievance committee","Equal opportunity cell","Other","Not identified"],required:true},{name:"source",label:"Official contact page URL",type:"url",required:true},{name:"request",label:"Type of enquiry",type:"select",options:["Procedure information","Appointment request","Confidentiality / support","Follow-up","Other"],required:true},{name:"access",label:"Accessible or confidential contact arrangement",type:"textarea"}],nextSteps:["Confirm committee membership and contact details on the official institution site.","Review confidentiality and interim support procedures before sharing details.","Retain acknowledgement and use the published escalation route."]}
 };
