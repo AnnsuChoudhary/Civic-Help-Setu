@@ -1,6 +1,6 @@
 export default {
   "id": "4864",
-  "title": "[NSOC26][level2][feature] Student Public Scholarship Application Withdrawal and Duplicate Record Resolution",
+  "title": "Student Public Scholarship Application Withdrawal and Duplicate Record Resolution",
   "summary": "A guided workflow for students who need to withdraw a public scholarship application or resolve duplicate application records without creating conflicting submissions.",
   "focus": "Helps applicants identify the scheme authority and prepare a correction request; it cannot withdraw an application, merge records or guarantee recovery of a benefit.",
   "jurisdictionNote": "Withdrawal windows, duplicate-record rules, correction permissions, refund consequences and grievance routes differ by scholarship scheme, State/UT and application cycle.",
