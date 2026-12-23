@@ -75,8 +75,6 @@ const OccupancyCompletionCertificateGuide = lazy(() => import('./pages/Occupancy
 const LandMutationFollowupGuide = lazy(() => import('./pages/LandMutationFollowupGuide'));
 const LandMapDiscrepancyGuide = lazy(() => import('./pages/LandMapDiscrepancyGuide'));
 const WaterBillArrearsRebateGuide = lazy(() => import('./pages/WaterBillArrearsRebateGuide'));
-const RooftopSolarNetMeteringGuidePage = lazy(() => import('./pages/RooftopSolarNetMeteringGuidePage'));
-const ElectricityMeterTestingGuidePage = lazy(() => import('./pages/ElectricityMeterTestingGuidePage'));
 const SepticWorkerSafetyGuide = lazy(() => import('./pages/SepticWorkerSafetyGuide'));
 const PublicToiletAccessibilityAudit = lazy(() => import('./pages/PublicToiletAccessibilityAudit'));
 const CommunityFacilityBookingGuide = lazy(() => import('./pages/CommunityFacilityBookingGuide'));
