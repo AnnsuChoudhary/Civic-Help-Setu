@@ -1,0 +1,23 @@
+.student-journey {
+  overflow-wrap: anywhere;
+  margin-block: 1rem;
+}
+.student-journey fieldset {
+  min-width: 0;
+  display: grid;
+  gap: 1rem;
+  margin-block: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+.student-journey select {
+  display: block;
+  width: 100%;
+  font: inherit;
+}
+.student-journey :is(select, button) {
+  min-height: 44px;
+  padding: .5rem;
+}
+.student-journey li {
+  margin-block: .75rem;
+}
