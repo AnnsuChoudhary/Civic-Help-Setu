@@ -1,0 +1,313 @@
+.ume-workspace {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  box-sizing: border-box;
+  width: 100%;
+  overflow-x: hidden;
+  color: var(--text-primary, #0f172a);
+}
+
+.ume-workspace *,
+.ume-workspace *::before,
+.ume-workspace *::after {
+  box-sizing: border-box;
+}
+
+.ume-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--accent-main, #0284c7);
+  color: #ffffff;
+  padding: 0.65rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ume-skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+.ume-workspace :is(button, a, input, select, textarea):focus-visible {
+  outline: 3px solid var(--accent-main, #0284c7);
+  outline-offset: 2px;
+}
+
+.ume-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border-main, #cbd5e1);
+  background: var(--bg-surface, #ffffff);
+}
+
+.ume-toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.ume-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.85rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  border: 1px solid var(--border-main, #cbd5e1);
+}
+
+.ume-banner-info {
+  background: rgba(2, 132, 199, 0.08);
+  border-color: rgba(2, 132, 199, 0.35);
+}
+
+.ume-banner-warning {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(217, 119, 6, 0.45);
+}
+
+.ume-banner-danger {
+  background: rgba(220, 38, 38, 0.1);
+  border-color: rgba(220, 38, 38, 0.45);
+}
+
+.ume-banner-offline {
+  background: rgba(71, 85, 105, 0.12);
+  border-color: rgba(71, 85, 105, 0.4);
+}
+
+.ume-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-main, #cbd5e1);
+  padding-bottom: 0.75rem;
+}
+
+.ume-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.95rem;
+  border-radius: 0.65rem;
+  border: 1px solid var(--border-main, #cbd5e1);
+  background: var(--bg-surface, #ffffff);
+  color: var(--text-primary, #0f172a);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.ume-tab[aria-selected='true'] {
+  background: var(--accent-main, #0284c7);
+  border-color: var(--accent-main, #0284c7);
+  color: #ffffff;
+}
+
+.ume-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.ume-card {
+  border: 1px solid var(--border-main, #cbd5e1);
+  border-radius: 0.9rem;
+  padding: 1rem 1.1rem;
+  background: var(--bg-surface, #ffffff);
+  min-width: 0;
+}
+
+.ume-card h2,
+.ume-card h3 {
+  margin-top: 0;
+  margin-bottom: 0.65rem;
+}
+
+.ume-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.ume-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.ume-field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.ume-field input,
+.ume-field select,
+.ume-field textarea {
+  width: 100%;
+  max-width: 100%;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--border-main, #94a3b8);
+  background: var(--bg-primary, #ffffff);
+  color: var(--text-primary, #0f172a);
+  font: inherit;
+}
+
+.ume-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--border-main, #94a3b8);
+  background: var(--bg-surface, #ffffff);
+  color: var(--text-primary, #0f172a);
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.ume-btn-primary {
+  background: var(--accent-main, #0284c7);
+  border-color: var(--accent-main, #0284c7);
+  color: #ffffff;
+}
+
+.ume-btn-danger {
+  background: rgba(220, 38, 38, 0.1);
+  border-color: rgba(220, 38, 38, 0.4);
+  color: #b91c1c;
+}
+
+.ume-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.ume-badge-binding {
+  background: rgba(16, 185, 129, 0.14);
+  color: #065f46;
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.ume-badge-note {
+  background: rgba(2, 132, 199, 0.12);
+  color: #075985;
+  border-color: rgba(2, 132, 199, 0.3);
+}
+
+.ume-badge-unverified {
+  background: rgba(245, 158, 11, 0.16);
+  color: #92400e;
+  border-color: rgba(217, 119, 6, 0.4);
+}
+
+.ume-badge-stale {
+  background: rgba(220, 38, 38, 0.12);
+  color: #991b1b;
+  border-color: rgba(220, 38, 38, 0.35);
+}
+
+.ume-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.ume-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.ume-table th,
+.ume-table td {
+  text-align: left;
+  padding: 0.55rem 0.65rem;
+  border-bottom: 1px solid var(--border-main, #e2e8f0);
+  vertical-align: top;
+}
+
+.ume-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ume-item-card {
+  border: 1px solid var(--border-main, #cbd5e1);
+  border-radius: 0.75rem;
+  padding: 0.85rem 1rem;
+  background: var(--bg-primary, #f8fafc);
+}
+
+.ume-sr-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.ume-low-bandwidth .ume-decorative {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .ume-grid,
+  .ume-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .ume-workspace {
+    padding: 1rem 0.65rem 2.5rem;
+  }
+
+  .ume-tab {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media print {
+  .ume-no-print {
+    display: none !important;
+  }
+
+  .ume-workspace {
+    max-width: 100%;
+    padding: 0;
+  }
+}

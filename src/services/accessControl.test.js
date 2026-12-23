@@ -58,6 +58,7 @@ import {
 } from './publicProjectService';
 import { createDraftSource, reviewAndPublishSource } from './legalSourceService';
 import { executeGenerationJob, migrateSyntheticStores, runSyntheticValidation, listProfiles } from './syntheticDatasetService';
+import { createSourceGovernanceEngine } from './utilityMeterEvidenceService';
 
 const memoryStorage = () => {
   const data = new Map();
@@ -147,6 +148,15 @@ const CALLS = {
   'synthetic.audit': () => runSyntheticValidation([]),
   'legalSources.manage': () => createDraftSource({ title: 'Test', actName: 'Test Act', provision: 'Sec 1' }, moduleStorage),
   'legalSources.review': () => reviewAndPublishSource('src-rera-sec18', { reviewerNotes: 'Reviewed' }, moduleStorage),
+  'utilityMeterEvidence.review': () =>
+    createSourceGovernanceEngine({ enforceClientPermission: true }).moderateItem(undefined, {
+      targetKind: 'source',
+      targetId: 'src-merc-supply-code',
+      decision: 'approved',
+      reason: 'Verified against MERC order',
+    }),
+  'utilityMeterEvidence.audit': () =>
+    createSourceGovernanceEngine({ enforceClientPermission: true }).getAuditLog(),
 
 };
 

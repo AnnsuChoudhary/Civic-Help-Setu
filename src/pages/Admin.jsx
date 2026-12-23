@@ -39,6 +39,8 @@ import ServiceSubmissionReviewModal from '../components/admin/ServiceSubmissionR
 import CrematoriumCorrectionQueue from '../components/admin/CrematoriumCorrectionQueue';
 import PdsObservationQueue from '../components/admin/PdsObservationQueue';
 import WaterTankerReviewQueue from '../components/admin/WaterTankerReviewQueue';
+import PatientRightsReviewQueue from '../components/admin/PatientRightsReviewQueue';
+import StudentGrievanceReviewQueue from '../components/admin/StudentGrievanceReviewQueue';
 import MedicinePriceReviewQueue from '../components/admin/MedicinePriceReviewQueue';
 import GroundwaterReviewQueue from '../components/groundwater/ReviewQueue';
 import TenderCorrectionQueue from '../components/admin/TenderCorrectionQueue';
@@ -1258,6 +1260,8 @@ const Admin = () => {
                 <div style={{ marginTop: '2rem' }}>
   <WaterTankerReviewQueue />
 </div>
+<PatientRightsReviewQueue />
+<StudentGrievanceReviewQueue />
 <MedicinePriceReviewQueue />
 <GroundwaterReviewQueue />
 <div style={{ marginTop: '2rem' }}>
