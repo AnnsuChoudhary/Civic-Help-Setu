@@ -94,6 +94,8 @@ export const ROUTE_PATTERNS = [
   '/services/water-quality-register',
   '/water-quality',
   '/water-quality-register',
+  '/groundwater-compliance',
+  '/borewell-compliance',
   '/rental-checklist',
   '/rental-transition',
   '/rental-records',
