@@ -169,6 +169,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/university-grievance-ombudsperson') {
+        return (
+          normalizedPath === '/university-grievance-ombudsperson' ||
+          normalizedPath === '/student-grievance-tracker' ||
+          normalizedPath === '/services/university-grievance-ombudsperson'
+        );
+      }
+
       if (normalizedTarget === '/tenders') {
         return (
           normalizedPath === '/tenders' ||
@@ -426,6 +434,20 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         return (
           normalizedPath === '/disability-tax-deduction' ||
           normalizedPath === '/services/disability-tax-deduction'
+        );
+      }
+
+      if (normalizedTarget === '/gharaunda-guide') {
+        return (
+          normalizedPath === '/gharaunda-guide' ||
+          normalizedPath === '/services/gharaunda-guide'
+        );
+      }
+
+      if (normalizedTarget === '/legal-guardianship-planner') {
+        return (
+          normalizedPath === '/legal-guardianship-planner' ||
+          normalizedPath === '/services/legal-guardianship-planner'
         );
       }
 
@@ -1360,6 +1382,20 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/gharaunda-guide',
+                activeTarget: '/gharaunda-guide',
+                label: t('nav.gharaundaGuide', 'Gharaunda Adult Group-Home Guide'),
+                icon: Building2
+              })}
+
+              {renderNavLink({
+                to: '/legal-guardianship-planner',
+                activeTarget: '/legal-guardianship-planner',
+                label: t('nav.legalGuardianshipPlanner', 'Legal Guardianship LLC Planner'),
+                icon: Scale
+              })}
+
+              {renderNavLink({
                 to: '/scholarship-reconciliation',
                 activeTarget: '/scholarship-reconciliation',
                 label: t('nav.scholarshipReconciliation', 'Scholarship Reconciliation'),
@@ -2111,6 +2147,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
 
               {renderNavLink({ to: '/campus-harassment-options', label: "Student Sexual Harassment at Higher-Education Institution Reporting Guide", activeTarget: '/campus-harassment-options' })}
               {renderNavLink({ to: '/anti-ragging-support', label: "Student Anti-Ragging Complaint and Support Route Finder", activeTarget: '/anti-ragging-support' })}
+              {renderNavLink({
+                to: '/university-grievance-ombudsperson',
+                activeTarget: '/university-grievance-ombudsperson',
+                label: 'University Student Grievance & Ombudsperson Tracker',
+                icon: GraduationCap
+              })}
               {renderNavLink({ to: '/abc-credit-transfer', label: "Student Academic Bank of Credits (ABC) Account and Credit Transfer Guide", activeTarget: '/abc-credit-transfer' })}
               {renderNavLink({ to: '/student-record-mismatch', label: "Student Name and Date-of-Birth Record Mismatch Resolution Guide", activeTarget: '/student-record-mismatch' })}
 
@@ -2283,7 +2325,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: 'International Support Navigator',
                 icon: Globe2
               })}
-              {renderNavLink({ to: '/nsoc26-guides', activeTarget: '/nsoc26-guides', label: 'NSOC26 Public Service Guides', icon: BookOpen })}
+              {renderNavLink({ to: '/nsoc26-guides', activeTarget: '/nsoc26-guides', label: 'Guide', icon: BookOpen })}
             </div>
 
             {/* PERSONAL ACCOUNT */}
