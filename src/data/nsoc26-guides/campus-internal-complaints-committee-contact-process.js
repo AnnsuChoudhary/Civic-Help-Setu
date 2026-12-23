@@ -1,6 +1,6 @@
 export default {
   "id": "4859",
-  "title": "[NSOC26][level2][feature] Student Campus Internal Complaints Committee Contact and Process Directory",
+  "title": "Student Campus Internal Complaints Committee Contact and Process Directory",
   "summary": "A confidential, safety-aware guide to locating an institution's Internal Committee, understanding its published procedure and identifying alternate support where the committee is unavailable.",
   "focus": "Provides process navigation only; it does not investigate complaints or determine facts. Do not enter names or allegations in this public guide.",
   "jurisdictionNote": "Committee constitution, jurisdiction, filing procedure, time limits, interim measures and appeal routes must be checked against current law and institution policy.",
