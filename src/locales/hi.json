@@ -128,7 +128,15 @@
     "compareHeading": "राज्य / केंद्र शासित प्रदेश तुलना तालिका",
     "directoryHeading": "अधिकार क्षेत्र लाभ विवरण",
     "prepHeading": "प्रारंभिक तैयारी जांच (कोई व्यक्तिगत डेटा नहीं)",
-    "notesHeading": "निजी आवेदन नोट्स (केवल इस डिवाइस पर)"
+    "notesHeading": "निजी आवेदन नोट्स (केवल इस डिवाइस पर)",
+    "retrySync": "सिंक पुनः प्रयास करें",
+    "refreshDirectory": "निर्देशिका रीफ़्रेश करें",
+    "clearComparison": "तुलना साफ़ करें",
+    "savePrivateNote": "निजी नोट सहेजें",
+    "exportPrivateNotes": "निजी नोट्स निर्यात करें (JSON)",
+    "deleteStateNote": "राज्य नोट हटाएं",
+    "deleteAllNotes": "सभी नोट्स हटाएं",
+    "relatedGuidesHeading": "संबद्ध सिविक हेल्प सेतु निर्देशिकाएं एवं शिकायत माध्यम"
   },
   "womenDisabilityDirectory": {
     "eyebrow": "सत्यापित कल्याण एवं सुरक्षा मार्गदर्शन",

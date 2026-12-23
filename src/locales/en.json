@@ -50,6 +50,7 @@
     "migrantWelfarePortability": "Migrant Welfare Portability",
     "labourRightsScenario": "Labour Rights Scenario Engine",
     "benefitPaymentReversal": "Benefit Payment Reversal Assistant",
+    "caregiverBenefits": "Caregiver Benefit Directory",
     "signIn": "Sign In",
     "signOut": "Sign Out",
     "toggleTheme": "Toggle Theme"
@@ -447,6 +448,32 @@
       "filesSummary": "3. Safe Files & Review Summary",
       "moderationGlossary": "4. Corrections, Review Queue & Glossary"
     }
+  },
+  "caregiverBenefits": {
+    "eyebrow": "Disability & High-Support Welfare",
+    "badge": "State-by-State Evidence",
+    "title": "State-Wise Caregiver & Personal Assistance Benefit Directory",
+    "subtitle": "Compare verified state and UT caregiver allowances, attendant support, and high-support financial assistance from official orders without assuming a universal national allowance.",
+    "noUniversalHeading": "Important Reality Check:",
+    "filterHeading": "Filter by State, UT, or Verification Status",
+    "searchLabel": "Search State, UT, or Scheme",
+    "jurisdictionTypeLabel": "Jurisdiction Type",
+    "statusLabel": "Verification Status",
+    "categoryLabel": "Support Type",
+    "resetFilters": "Reset Filters",
+    "copyShareLink": "Copy Shareable Filter Link",
+    "compareHeading": "Side-by-Side State / UT Comparison",
+    "directoryHeading": "Jurisdiction Benefit Records",
+    "prepHeading": "Indicative Preparedness Check (No Personal Data)",
+    "notesHeading": "Private Application Notes (Device-Only)",
+    "retrySync": "Retry Sync",
+    "refreshDirectory": "Refresh Directory",
+    "clearComparison": "Clear Comparison",
+    "savePrivateNote": "Save Private Note",
+    "exportPrivateNotes": "Export Private Notes (JSON)",
+    "deleteStateNote": "Delete State Note",
+    "deleteAllNotes": "Delete All Notes",
+    "relatedGuidesHeading": "Related Civic Help Setu Directories & Grievance Tools"
   },
   "otm": {
     "title": "Public Office Appointment Token & Counter Disruption Monitor",

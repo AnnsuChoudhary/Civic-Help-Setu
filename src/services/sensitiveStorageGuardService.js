@@ -170,6 +170,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: false,
     description: 'PII-blocked local family/care enquiry notes for National Trust Samarth Navigator (no Aadhaar, PAN, phone, email, or medical IDs)'
   },
+  'civicbridge_caregiver_benefit_notes_v1': {
+    owner: 'Services/CaregiverBenefitsDirectory',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user deletes state note or clears all notes',
+    consentRequired: false,
+    description: 'PII-blocked browser-local caregiver benefit preparation notes and application stages (no Aadhaar, PAN, phone, email, OTP, or bank account numbers)'
+  },
   'civicbridge_ward_boundary_sim_v1': {
     owner: 'Learn/WardBoundarySimulator',
     storageType: 'localStorage',
