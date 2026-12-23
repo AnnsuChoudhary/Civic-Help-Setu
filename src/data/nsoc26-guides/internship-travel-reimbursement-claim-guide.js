@@ -6,7 +6,7 @@ export default {
   "jurisdictionNote": "Permitted journeys, fare classes, caps, approvals, deadlines and payment timelines vary by programme, cohort and host department.",
   "steps": [
     {
-      "title": "Identify the programme or recruitment notice",
+      "title": "Identify the internship programme and travel policy",
       "detail": "Identify the internship programme, host department, cohort and applicable travel-support notice."
     },
     {
@@ -33,7 +33,7 @@ export default {
   "checklist": [
     {
       "id": "item-1",
-      "label": "Confirm the responsible authority and notice number",
+      "label": "Confirm the internship programme and travel policy",
       "detail": "Identify the internship programme, host department, cohort and applicable travel-support notice."
     },
     {
