@@ -1,6 +1,6 @@
 export default {
   "id": "4853",
-  "title": "[NSOC26][level2][feature] Student Government Sports Trial Registration and Selection Notice Tracker",
+  "title": "Student Government Sports Trial Registration and Selection Notice Tracker",
   "summary": "A notice-tracking workspace for public sports trials, registration requirements, eligibility documents and published selection updates.",
   "focus": "Organises official notices and status references; it does not predict selection, verify athletic performance or claim live trial availability.",
   "jurisdictionNote": "Trial schedules, age groups, eligibility, documents, selection criteria and result publication are sport-, federation-, department- and year-specific.",
