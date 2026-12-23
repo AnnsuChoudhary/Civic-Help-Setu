@@ -2081,6 +2081,26 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({ to: '/campus-electricity-complaint', label: "Student Campus Electricity and Power-Outage Service Complaint Guide", activeTarget: '/campus-electricity-complaint' })}
               {renderNavLink({ to: '/campus-water-sanitation', label: "Student Campus Drinking Water and Sanitation Complaint Tracker", activeTarget: '/campus-water-sanitation' })}
 
+{renderNavLink({
+                to: '/heatwave-shelter-directory',
+                label: 'Heatwave & Cold-Wave Shelter Directory',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/public-crematorium-booking',
+                label: 'Public Crematorium & Burial Ground Booking',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/birth-registration-correction',
+                label: 'Birth Registration Correction Guide',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/disaster-relief-compensation',
+                label: 'Disaster Relief Compensation Guide',
+                icon: FileText
+              })}
               {renderNavLink({
                 to: '/fire-noc-renewal',
                 label: 'Fire NOC Renewal & Inspection Guide',
