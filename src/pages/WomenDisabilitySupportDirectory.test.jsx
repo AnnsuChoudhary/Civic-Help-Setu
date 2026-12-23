@@ -81,14 +81,19 @@ describe('WomenDisabilitySupportDirectory integration & accessibility flows', ()
     expect(container.textContent).toContain('Expired');
     expect(container.textContent).toContain('Paused');
     expect(container.textContent).toContain('Unavailable');
-    expect(container.textContent).toContain('Awaiting verification');
+    expect(container.textContent).toContain('Unverified / Awaiting verification');
     expect(container.textContent).toContain('Stale source');
     expect(container.textContent).toContain('Issuing authority:');
     expect(container.textContent).toContain('Last verified:');
+    expect(container.textContent).toContain('Rule source');
     expect(container.textContent).toContain('(opens in a new tab)');
+    expect(container.querySelector('a[href="/niramaya-guide"]')).not.toBeNull();
+
+    const nhfdcCard = container.querySelector('[data-testid="support-card-nhfdc-swavalamban-livelihood-women"]');
+    expect(nhfdcCard.textContent).toContain('Cautioned / withheld: source verification is stale (>180 days)');
   });
 
-  it('filters by state jurisdiction and shows validation alert on invalid age', async () => {
+  it('filters by state jurisdiction, surfaces unverified state-coverage notice, and validates age input', async () => {
     await renderPage();
 
     const stateSelect = container.querySelector('#wds-state');
@@ -96,6 +101,9 @@ describe('WomenDisabilitySupportDirectory integration & accessibility flows', ()
 
     expect(container.querySelector('[data-testid="support-card-state-tamil-nadu-differently-abled-assistance"]')).not.toBeNull();
     expect(container.querySelector('[data-testid="support-card-state-uttar-pradesh-divyangjan-pension"]')).toBeNull();
+
+    await setInputValue(stateSelect, 'Kerala');
+    expect(container.textContent).toContain('State coverage note (Kerala)');
 
     const ageInput = container.querySelector('#wds-age-input');
     await setInputValue(ageInput, '150');
@@ -126,6 +134,7 @@ describe('WomenDisabilitySupportDirectory integration & accessibility flows', ()
     expect(checker.textContent).toContain('Potential duplicate-benefit overlap detected');
     expect(checker.textContent).toContain('AICTE Saksham');
     expect(checker.textContent).toContain('AICTE Pragati');
+    expect(checker.textContent).toContain('Source rule');
   });
 
   it('enforces PII privacy boundary in search, share link, and private notes, and supports delete/export', async () => {
@@ -175,6 +184,9 @@ describe('WomenDisabilitySupportDirectory integration & accessibility flows', ()
       exportBtn.click();
     });
     expect(container.textContent).toContain('Private notes exported as JSON');
+    const preview = container.querySelector('pre[aria-label="Exported private notes JSON preview"]');
+    expect(preview).not.toBeNull();
+    expect(preview.textContent).toContain('Verify NSP portal opening in July');
 
     const deleteAllBtn = Array.from(container.querySelectorAll('button')).find((b) =>
       b.textContent.includes('Delete all saved notes')
@@ -183,6 +195,7 @@ describe('WomenDisabilitySupportDirectory integration & accessibility flows', ()
       deleteAllBtn.click();
     });
     expect(container.textContent).toContain('All saved application notes deleted');
+    expect(container.querySelector('pre[aria-label="Exported private notes JSON preview"]')).toBeNull();
   });
 
   it('renders loading, service-unavailable with retry recovery, empty, offline, and language fallback states', async () => {
@@ -220,7 +233,24 @@ describe('WomenDisabilitySupportDirectory integration & accessibility flows', ()
 
     localStorage.setItem(LANGUAGE_KEY, 'ta');
     await renderPage();
+    expect(container.textContent).toContain('Service guidance shown in English');
     expect(container.textContent).toContain('Only interface labels are translated');
     expect(container.textContent).toContain('Shown in English (official translation unavailable in selected language).');
+  });
+
+  it('surfaces corrupted local notes error and supports one-click recovery', async () => {
+    localStorage.setItem('civic_women_disability_support_notes_v1', '{invalid-json');
+    await renderPage();
+
+    expect(container.textContent).toContain('corrupted and could not be read');
+    const clearBtn = Array.from(container.querySelectorAll('button')).find((b) =>
+      b.textContent.includes('Clear corrupted local notes')
+    );
+    expect(clearBtn).not.toBeNull();
+
+    await act(async () => {
+      clearBtn.click();
+    });
+    expect(container.textContent).toContain('All saved application notes deleted');
   });
 });

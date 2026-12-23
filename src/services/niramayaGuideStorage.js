@@ -4,6 +4,7 @@
  * progress and personal notes (#3702). Never syncs to analytics, public maps, or share URLs.
  */
 
+import { NIRAMAYA_CLAIM_CHECKLIST_ITEMS } from '../data/niramayaGuideData.js';
 import { sanitizePlainText } from '../utils/safeContent.js';
 import { hasSensitivePersonalData } from './niramayaGuideService.js';
 
@@ -63,7 +64,7 @@ export function readNiramayaProgress(storage = getStorage()) {
     !Array.isArray(parsed.completedChecklist)
       ? Object.fromEntries(
           Object.entries(parsed.completedChecklist).filter(
-            ([k, done]) => typeof k === 'string' && typeof done === 'boolean'
+            ([k, done]) => NIRAMAYA_CLAIM_CHECKLIST_ITEMS.some(item => item.id === k) && typeof done === 'boolean'
           )
         )
       : {};
@@ -103,7 +104,7 @@ export function saveNiramayaProgress(entry, storage = getStorage()) {
       !Array.isArray(entry.completedChecklist)
         ? Object.fromEntries(
             Object.entries(entry.completedChecklist).filter(
-              ([k, done]) => typeof k === 'string' && typeof done === 'boolean'
+              ([k, done]) => NIRAMAYA_CLAIM_CHECKLIST_ITEMS.some(item => item.id === k) && typeof done === 'boolean'
             )
           )
         : {},
@@ -115,11 +116,12 @@ export function saveNiramayaProgress(entry, storage = getStorage()) {
 }
 
 export function deleteNiramayaProgress(storage = getStorage()) {
-  if (!storage) return;
+  if (!storage) throw new Error('Storage unavailable');
   storage.removeItem(NIRAMAYA_NOTES_STORAGE_KEY);
 }
 
 export function exportNiramayaProgress(storage = getStorage()) {
+  if (!storage) throw new Error('Storage unavailable');
   const data = readNiramayaProgress(storage);
   return JSON.stringify(
     {
