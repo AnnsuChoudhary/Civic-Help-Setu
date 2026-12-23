@@ -1,0 +1,61 @@
+.llc {
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+  scroll-margin-top: 6rem;
+}
+.llc .llc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+}
+.llc label {
+  min-width: 0;
+  display: block;
+  padding-block: 0.65rem;
+}
+.llc select {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 2.8rem;
+  font: inherit;
+  padding: 0.5rem;
+}
+.llc .sn-btn {
+  white-space: normal;
+  min-height: 2.8rem;
+  max-width: 100%;
+  font-size: 1rem;
+}
+.llc a {
+  color: inherit;
+  text-decoration: underline;
+}
+.llc li {
+  border-block-start: 1px solid currentColor;
+  padding-block: 0.75rem;
+}
+.llc ol {
+  padding-inline-start: 1.6rem;
+}
+.llc .llc-source {
+  font-size: 0.95rem;
+}
+.llc :focus-visible,
+.llc:focus-visible {
+  outline: 3px solid #b45309;
+  outline-offset: 3px;
+}
+@media (forced-colors: active) {
+  .llc :focus-visible {
+    outline-color: Highlight;
+  }
+  .llc a {
+    color: LinkText;
+  }
+}
+@media print {
+  #llc-planner {
+    display: none;
+  }
+}
