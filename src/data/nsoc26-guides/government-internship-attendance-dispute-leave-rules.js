@@ -1,6 +1,6 @@
 export default {
   "id": "4845",
-  "title": "[NSOC26][level2][feature] Student Government Internship Attendance Dispute and Leave Rules Guide",
+  "title": "Student Government Internship Attendance Dispute and Leave Rules Guide",
   "summary": "A notice-based guide to checking attendance calculations, permitted leave, supervisor records and official dispute routes for government internships.",
   "focus": "Helps interns organise attendance evidence and ask for a review; it does not determine attendance eligibility or promise stipend payment.",
   "jurisdictionNote": "Attendance thresholds, leave entitlements, holidays, absence regularisation and grievance channels vary by internship scheme and cohort notice.",
