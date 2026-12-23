@@ -150,6 +150,7 @@ import illegalDumpingHotspots from "./_lib/handlers/illegal-dumping-hotspots.js"
 import streetlightOutageReports from "./_lib/handlers/streetlight-outage-reports.js";
 import signalOutageReports from "./_lib/handlers/signal-outage-reports.js";
 import eligibilityPolicies from "./_lib/handlers/eligibility-policies.js";
+import cooperativeHousing from "./_lib/handlers/cooperative-housing.js";
 import heatReliefObservations from "./_lib/handlers/heat-relief-observations.js";
 
 import { GET as graphGET, POST as graphPOST } from "./_lib/graphRoute.js";
@@ -369,6 +370,7 @@ const baseHandlers = {
   "workflow-completion-analytics": workflowCompletionAnalytics,
   "waste-collection-reliability": wasteCollectionReliability,
   "water-meter-dispute": waterMeterDispute,
+  "cooperative-housing": cooperativeHousing,
 
   "zk-attribute-proof-verify": zkAttributeProofVerify,
 
@@ -699,6 +701,7 @@ export function createApiDispatcher({
       "building-accessibility-audits",
       "waste-collection-reliability",
       "water-meter-dispute",
+      "cooperative-housing",
       "property-tax-objection",
       "voter-roll-assistant",
       "birth-death-correction",

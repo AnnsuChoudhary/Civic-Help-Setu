@@ -13,6 +13,7 @@ const ROUTE_METADATA = [
   { test: /^\/assistant\/?$/, title: 'Civic Assistant | Civic Help Setu', description: 'Ask civic questions in everyday language and explore relevant service guidance.' },
   { test: /^\/open-source\/?$/, title: 'Open Source Community | Civic Help Setu', description: 'Learn about the Civic Help Setu project and its open-source community.' },
   { test: /^\/structured-feedback\/?$/, title: 'Share Feedback | Civic Help Setu', description: 'Share feedback about the Civic Help Setu experience.' },
+  { test: /^\/(?:cooperative-housing|cooperative-housing-records|registrar-complaint-prep)\/?$/, title: 'Cooperative Housing Society Records & Registrar Prep | Civic Help Setu', description: 'Organise cooperative housing society registration details, AGM/audit records, member notices, and Registrar complaint packets.' },
 ];
 
 export const resolveRouteMetadata = (pathname = '/') => {

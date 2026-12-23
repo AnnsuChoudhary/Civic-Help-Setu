@@ -301,6 +301,7 @@ const BuildingAccessibilityAuditWorkspace = lazy(() => import('./pages/BuildingA
 const WasteCollectionReliabilityWorkspace = lazy(() => import('./pages/WasteCollectionReliabilityWorkspace'));
 const IllegalDumpingHotspotWorkspace = lazy(() => import('./pages/IllegalDumpingHotspotWorkspace'));
 const WaterMeterDisputeWorkspace = lazy(() => import('./pages/WaterMeterDisputeWorkspace'));
+const CooperativeHousingWorkspace = lazy(() => import('./pages/CooperativeHousingWorkspace'));
 const PropertyTaxObjectionWorkspace = lazy(() => import('./pages/PropertyTaxObjectionWorkspace'));
 const PropertyTaxReassessmentPlannerPage = lazy(() => import('./pages/PropertyTaxReassessmentPlannerPage'));
 const VoterRollAssistantWorkspace = lazy(() => import('./pages/VoterRollAssistantWorkspace'));
@@ -762,6 +763,9 @@ function AppRoot() {
                             <Route path="/scholarship-appeal" element={<ScholarshipDelayTrackerWorkspace />} />
                             <Route path="/scholarship-reconciliation" element={<ScholarshipReconciliationWorkspace />} />
                             <Route path="/scholarship-verification" element={<ScholarshipReconciliationWorkspace />} />
+                            <Route path="/cooperative-housing" element={<CooperativeHousingWorkspace />} />
+                            <Route path="/cooperative-housing-records" element={<CooperativeHousingWorkspace />} />
+                            <Route path="/registrar-complaint-prep" element={<CooperativeHousingWorkspace />} />
                             <Route path="/grievance-sla" element={<GrievanceSlaForecastingWorkspace />} />
                             <Route path="/grievance-sla-forecasting" element={<GrievanceSlaForecastingWorkspace />} />
                             <Route path="/bottleneck-analytics" element={<GrievanceSlaForecastingWorkspace />} />

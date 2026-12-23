@@ -102,6 +102,8 @@ export const PERMISSIONS = {
   'legalSources.manage': { roles: ['admin'], resource: 'civicbridge_legal_sources_v1', description: 'Create, edit, or supersede legal sources' },
   'legalSources.review': { roles: ['admin'], resource: 'civicbridge_legal_sources_v1', description: 'Review, approve, publish or roll back legal source versions' },
   'glossary.write': { roles: ['admin'], resource: 'civicbridge_custom_glossary_v1', description: 'Add, edit, verify, or review plain-language glossary terminology entries' },
+  'cooperativeHousing.review': { roles: ['admin'], resource: 'chs_cooperative_housing_v1', description: 'Approve, mark needs_correction, reject, or retire cooperative housing sources and public records' },
+  'cooperativeHousing.audit': { roles: ['admin'], resource: 'chs_cooperative_housing_v1', description: 'Inspect cooperative housing society source moderation audit trails' },
 };
 
 export class PermissionDeniedError extends Error {

@@ -57,6 +57,7 @@ import {
   getProjectAuditTrail,
 } from './publicProjectService';
 import { createDraftSource, reviewAndPublishSource } from './legalSourceService';
+import { createSourceGovernanceEngine } from './cooperativeHousingService';
 import { executeGenerationJob, migrateSyntheticStores, runSyntheticValidation, listProfiles } from './syntheticDatasetService';
 
 const memoryStorage = () => {
@@ -147,6 +148,8 @@ const CALLS = {
   'synthetic.audit': () => runSyntheticValidation([]),
   'legalSources.manage': () => createDraftSource({ title: 'Test', actName: 'Test Act', provision: 'Sec 1' }, moduleStorage),
   'legalSources.review': () => reviewAndPublishSource('src-rera-sec18', { reviewerNotes: 'Reviewed' }, moduleStorage),
+  'cooperativeHousing.review': () => createSourceGovernanceEngine({ enforceClientPermission: true }).moderateItem(getCurrentActor(), { targetKind: 'source', targetId: 'src-mh-mcs-act-1960', decision: 'approved', reason: 'Verified statutory text' }),
+  'cooperativeHousing.audit': () => createSourceGovernanceEngine({ enforceClientPermission: true }).getAuditLog(getCurrentActor()),
 
 };
 

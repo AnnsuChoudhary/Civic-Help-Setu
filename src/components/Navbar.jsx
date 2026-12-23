@@ -132,6 +132,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/cooperative-housing') {
+        return (
+          normalizedPath === '/cooperative-housing' ||
+          normalizedPath === '/cooperative-housing-records' ||
+          normalizedPath === '/registrar-complaint-prep'
+        );
+      }
+
       if (normalizedTarget === '/early-intervention-directory') {
         return (
           normalizedPath === '/early-intervention-directory' ||
@@ -1385,6 +1393,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/water-tanker',
                 label: 'Water Tanker Tracker',
                 icon: Droplets
+              })}
+
+              {renderNavLink({
+                to: '/cooperative-housing',
+                activeTarget: '/cooperative-housing',
+                label: t('nav.cooperativeHousing', 'Cooperative Housing & Registrar'),
+                icon: Building2
               })}
 
               {renderNavLink({
