@@ -15,7 +15,7 @@ export default {
     },
     {
       "title": "Document the barrier without exposing private information",
-      "detail": "Record the location, type of barrier, impact on access and date observed; avoid photographing identifiable people or private records."
+      "detail": "If the online form is inaccessible, use the institution's published phone, email or in-person alternative. Record the barrier location and date without photographing identifiable people."
     },
     {
       "title": "Review the applicable accessibility policy",
@@ -43,7 +43,7 @@ export default {
     },
     {
       "id": "item-3",
-      "label": "Check whether an accessible reporting alternative is available",
+      "label": "Choose an accessible reporting channel or alternative",
       "detail": "Record the location, type of barrier, impact on access and date observed; avoid photographing identifiable people or private records."
     },
     {
@@ -53,12 +53,12 @@ export default {
     },
     {
       "id": "item-5",
-      "label": "Prepare minimum relevant evidence",
+      "label": "Prepare a barrier description and non-sensitive supporting evidence",
       "detail": "Submit a concise report through the verified official channel and request a reference number or accessible alternative if the form is unusable."
     },
     {
       "id": "item-6",
-      "label": "Save the report acknowledgement",
+      "label": "Record the facilities report reference and published escalation route",
       "detail": "Follow up using the published escalation route and record status updates without assuming a service-level deadline."
     }
   ],
@@ -79,6 +79,6 @@ export default {
   "sourceHints": [
     "Department of Empowerment of Persons with Disabilities: https://depwd.gov.in/ — official disability-rights and accessibility information.",
     "Accessible India Campaign: https://accessibleindia.gov.in/ — government accessibility initiative information.",
-    "Use the institution's official accessibility policy, disability support cell and facilities grievance channel."
+    "Use the institution's official accessibility policy, disability support cell and facilities grievance channel. Check each source's publication date, applicable academic year and last-verified date."
   ]
 };
