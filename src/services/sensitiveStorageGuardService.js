@@ -601,6 +601,22 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Only stored when explicit device-local consent is enabled; supports JSON draft export, immediate deletion, and full purge on consent withdrawal',
     consentRequired: true,
     description: 'Consent-gated private student grievance checklist progress, confidential chronology entries, non-identifying evidence index metadata, and acknowledgement window tracking (zero OTPs, passwords, Aadhaar/APAAR, PAN, full roll/enrolment numbers, phone, email, bank/IFSC, or document scans)'
+  },
+  'chs_tenant_deposit_dispute_v1': {
+    owner: 'Civic/TenantDepositDisputeLedger',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Consent-gated local device storage; supports deletion and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Private local tenant deposit dispute evidence ledger metadata, masked application references, notice/response/appeal chronology, checklist progress, and device-only private notes (zero OTPs, passwords, Aadhaar, PAN, phone, email, bank account/IFSC, or document scans)'
+  },
+  'chs_medicine_price_control_progress_v1': {
+    owner: 'Civic/MedicinePriceControlComparison',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored when explicit device-local consent is enabled; supports JSON draft export, immediate deletion, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated private medicine price-control journey stage, checklist progress, and sanitized non-PII notes (zero OTPs, passwords, Aadhaar, ABHA, PAN, phone, email, or prescription files)'
   }
 };
 

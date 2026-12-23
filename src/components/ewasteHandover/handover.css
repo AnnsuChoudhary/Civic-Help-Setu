@@ -1,0 +1,57 @@
+.takeback {
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.takeback .tb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+.takeback label {
+  display: block;
+  min-width: 0;
+  margin-block: 0.65rem;
+}
+.takeback fieldset {
+  min-width: 0;
+  margin: 1rem 0;
+  border: 1px solid var(--border-main, #aaa);
+  border-radius: 0.7rem;
+}
+.takeback :is(select, textarea, input[type='file']) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0.65rem;
+  font: inherit;
+  color: inherit;
+  background: var(--bg-surface, white);
+}
+.takeback input[type='checkbox'] {
+  margin-inline-end: 0.6rem;
+}
+.takeback :is(button, summary) {
+  cursor: pointer;
+  padding: 0.7rem;
+  margin: 0.25rem;
+  max-width: 100%;
+}
+.takeback button {
+  color: white;
+  background: #145d51;
+  border: 0;
+  border-radius: 0.45rem;
+}
+.takeback .tb-lang {
+  float: right;
+}
+.takeback :focus-visible {
+  outline: 3px solid #b45309;
+  outline-offset: 2px;
+}
+@media print {
+  .takeback {
+    display: none;
+  }
+}
