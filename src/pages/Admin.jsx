@@ -46,6 +46,7 @@ import RentalCorrectionQueue from '../components/admin/RentalCorrectionQueue';
 import RoadHazardReviewQueue from '../components/admin/RoadHazardReviewQueue';
 import PedestrianBarrierReviewQueue from '../components/admin/PedestrianBarrierReviewQueue';
 import AddressChangeCorrectionQueue from '../components/admin/AddressChangeCorrectionQueue';
+import RuleConsole from '../components/admin/schemeRules/RuleConsole';
 import ProvenanceReviewQueue from '../components/admin/ProvenanceReviewQueue';
 import CivicReleaseProvenanceLedgerPanel from '../components/admin/CivicReleaseProvenanceLedgerPanel';
 import CivicChaosResiliencePanel from '../components/admin/CivicChaosResiliencePanel';
@@ -184,7 +185,7 @@ const Admin = () => {
   const [actionError, setActionError] = useState('');
   const [actionGuard] = useState(createActionGuard);
 
-  const { user, logout } = useAuth();
+  const { user, logout, getSessionToken } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
   const canImportServices = can('services.import', user);
@@ -1992,6 +1993,7 @@ const Admin = () => {
             {/* Knowledge Provenance Review Queue Tab (#777) */}
             {activeTab === 'provenance-reviews' && (
               <div>
+                <RuleConsole key={user?.id} getToken={getSessionToken} />
                 <ProvenanceReviewQueue />
               </div>
             )}
