@@ -1,6 +1,6 @@
 export default {
   "id": "4863",
-  "title": "[NSOC26][level2][feature] Student Public University Fee Receipt Correction and Duplicate Receipt Guide",
+  "title": "Student Public University Fee Receipt Correction and Duplicate Receipt Guide",
   "summary": "A self-service preparation guide for correcting errors on university fee receipts and resolving duplicate, missing or mismatched payment acknowledgements.",
   "focus": "Helps students reconcile receipt details with the payment gateway and university accounts office; it does not initiate refunds or confirm that a payment has settled.",
   "jurisdictionNote": "Receipt reissue, duplicate handling, correction authority, payment reconciliation and refund rules vary by university and payment provider.",
