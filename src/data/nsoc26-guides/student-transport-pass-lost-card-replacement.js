@@ -1,0 +1,84 @@
+export default {
+  "id": "4856",
+  "title": "[NSOC26][level2][feature] Student Public Transport Pass Lost Card Replacement Guide",
+  "summary": "A practical checklist for reporting a lost student transport pass, checking whether blocking is supported and applying for replacement through the issuing operator.",
+  "focus": "Explains the steps to verify with the pass issuer; it does not block a card or quote a universal replacement fee.",
+  "jurisdictionNote": "Lost-card blocking, replacement charges, concession eligibility and application channels vary by transport operator, State/UT and pass type.",
+  "steps": [
+    {
+      "title": "Identify the pass issuer and card type",
+      "detail": "Identify the issuing transport authority and the pass type (bus, metro, rail or local concession card)."
+    },
+    {
+      "title": "Check the official loss-reporting procedure",
+      "detail": "Check the issuer's official lost-card instructions to see whether a card can be blocked, suspended or transferred."
+    },
+    {
+      "title": "Protect account access and personal information",
+      "detail": "If the pass is linked to a student account, use only the official account recovery route; never share login credentials or OTPs."
+    },
+    {
+      "title": "Verify replacement requirements and charges",
+      "detail": "Check the current replacement application, required proof, fee (if any), collection method and expected processing information in the operator's notice."
+    },
+    {
+      "title": "Prepare only the required evidence",
+      "detail": "Prepare the minimum evidence required, such as a pass reference or institution confirmation, without entering full identifiers in this guide."
+    },
+    {
+      "title": "Submit the request and retain proof",
+      "detail": "Submit the replacement request through the official operator channel and retain the acknowledgement and collection instructions."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "item-1",
+      "label": "Confirm the issuer and pass type",
+      "detail": "Identify the issuing transport authority and the pass type (bus, metro, rail or local concession card)."
+    },
+    {
+      "id": "item-2",
+      "label": "Find the current lost-card instructions",
+      "detail": "Check the issuer's official lost-card instructions to see whether a card can be blocked, suspended or transferred."
+    },
+    {
+      "id": "item-3",
+      "label": "Check whether blocking is supported",
+      "detail": "If the pass is linked to a student account, use only the official account recovery route; never share login credentials or OTPs."
+    },
+    {
+      "id": "item-4",
+      "label": "Verify replacement documents and fee",
+      "detail": "Check the current replacement application, required proof, fee (if any), collection method and expected processing information in the operator's notice."
+    },
+    {
+      "id": "item-5",
+      "label": "Prepare minimum required evidence",
+      "detail": "Prepare the minimum evidence required, such as a pass reference or institution confirmation, without entering full identifiers in this guide."
+    },
+    {
+      "id": "item-6",
+      "label": "Save the replacement acknowledgement",
+      "detail": "Submit the replacement request through the official operator channel and retain the acknowledgement and collection instructions."
+    }
+  ],
+  "scenarios": [
+    {
+      "title": "The pass may have been used after it was lost",
+      "response": "Ask the issuing authority whether blocking is available and how to report unauthorised use; do not assume the card is already disabled."
+    },
+    {
+      "title": "The operator requires a student verification letter",
+      "response": "Request the current letter from the institution and confirm the required format before submitting."
+    },
+    {
+      "title": "No replacement fee is published",
+      "response": "Do not estimate the charge; ask the operator for the current official fee schedule before payment."
+    }
+  ],
+  "sourceHints": [
+    "Ministry of Housing and Urban Affairs: https://mohua.gov.in/ — urban transport policy information.",
+    "National Government Services Portal: https://services.india.gov.in/ — discover official transport services.",
+    "Use the issuing bus corporation, metro rail corporation or transport department's official student-pass replacement notice."
+  ]
+};
