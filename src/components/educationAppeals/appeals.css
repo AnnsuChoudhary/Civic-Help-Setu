@@ -1,0 +1,7 @@
+.education-appeals { margin-block: 1.25rem; overflow-wrap: anywhere; line-height: 1.55; }
+.appeal-filters { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); margin-block: 1rem; }
+.appeal-filters label { min-width: 0; font-weight: 600; }
+.appeal-filters select { display: block; width: 100%; min-height: 44px; }
+.education-appeals article { margin-block: 1rem; padding: 1rem; border: 1px solid #78909c; border-inline-start: .3rem solid #128474; border-radius: .6rem; }
+.education-appeals a { text-decoration: underline; }
+.education-appeals :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
