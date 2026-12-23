@@ -1,0 +1,13 @@
+.pds-monitor { overflow-wrap: anywhere; margin-block: 1rem; }
+.pds-monitor fieldset { min-width: 0; margin-block: 1rem; padding: .8rem; }
+.pds-monitor legend { max-width: 100%; }
+.pds-monitor label { display: block; margin-block: 1rem; }
+.pds-monitor :is(input:not([type=checkbox]), select, textarea) {
+  display: block; width: 100%; max-width: 36rem; min-width: 0; box-sizing: border-box; font: inherit; min-height: 44px;
+}
+.pds-monitor button {
+  padding: .6rem; margin: .25rem; min-height: 44px; border-radius: .5rem;
+  background: var(--accent-main, #075985); color: white; cursor: pointer;
+}
+.pds-monitor button:disabled { opacity: .65; cursor: default; }
+.pds-monitor :focus-visible { outline: 3px solid var(--accent-main, #075985); outline-offset: 3px; }
