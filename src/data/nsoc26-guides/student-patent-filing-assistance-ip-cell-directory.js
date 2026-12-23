@@ -1,6 +1,6 @@
 export default {
   "id": "4851",
-  "title": "[NSOC26][level2][feature] Student Patent Filing Assistance and Intellectual Property Cell Directory",
+  "title": "Student Patent Filing Assistance and Intellectual Property Cell Directory",
   "summary": "A referral and preparation guide for locating institutional intellectual-property cells and public patent assistance resources.",
   "focus": "Explains where to seek support and how to prepare an initial enquiry; it is not patentability advice or a substitute for a registered patent professional.",
   "jurisdictionNote": "Patent filing routes, fees, forms, applicant categories and assistance eligibility depend on current Indian patent rules and the relevant support programme.",
