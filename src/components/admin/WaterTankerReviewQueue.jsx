@@ -121,15 +121,22 @@ export default function WaterTankerReviewQueue() {
         body: JSON.stringify({ id, status: newStatus, reason }),
       });
 
-      if (res.status === 401 || res.status === 403) {
+      if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        const msg = data.error || 'Maintainer permissions are enforced server-side.';
+        const msg =
+          data.error ||
+          (res.status === 401 || res.status === 403
+            ? 'Maintainer permissions are enforced server-side.'
+            : `Unable to record verification decision (HTTP ${res.status}).`);
         setStatusError(msg);
         toast?.error?.(msg);
         return;
       }
     } catch {
-      // Allow local UI review preview when API is unavailable
+      const msg = 'Verification server unreachable. No review decision was saved.';
+      setStatusError(msg);
+      toast?.error?.(msg);
+      return;
     }
 
     setItems((prev) =>
@@ -337,7 +344,7 @@ export default function WaterTankerReviewQueue() {
                     )}
                   </div>
                   <span style={{ fontSize: '0.74rem', color: 'var(--text-secondary, #475569)' }}>
-                    Ward: {item.ward} • Submitted: {new Date(item.submittedAt).toLocaleDateString('en-IN')}
+                    Ward: {item.ward}{item.noticeId ? ` • Notice: ${item.noticeId}${item.revision ? ` (Rev ${item.revision})` : ''}` : ''} • Submitted: {new Date(item.submittedAt).toLocaleDateString('en-IN')}
                   </span>
                 </div>
               </div>

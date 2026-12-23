@@ -374,6 +374,7 @@ const SolidWasteAuditWorkspace = lazy(() => import('./pages/SolidWasteAuditWorks
 const RoutePlanningWorkspace = lazy(() => import('./pages/RoutePlanningWorkspace'));
 const OpenContractingWorkspace = lazy(() => import('./pages/OpenContractingWorkspace'));
 const ClinicalEstablishmentWorkspace = lazy(() => import('./pages/ClinicalEstablishmentWorkspace'));
+const MedicinePriceControlPage = lazy(() => import('./pages/MedicinePriceControlPage'));
 const ElectricityConsumerWorkspace = lazy(() => import('./pages/ElectricityConsumerWorkspace'));
 const CatalogueVisualQaWorkspace = lazy(() => import('./pages/CatalogueVisualQaWorkspace'));
 const StreetVendorWorkspace = lazy(() => import('./pages/StreetVendorWorkspace'));
@@ -463,6 +464,7 @@ const MisinformationTriageArenaPage = lazy(() => import('./pages/MisinformationT
 const PublicHearingRoleplayStudioPage = lazy(() => import('./pages/PublicHearingRoleplayStudioPage'));
 
 const WaterCommonsSimulatorPage = lazy(() => import('./pages/WaterCommonsSimulatorPage'));
+const GroundwaterCompliancePage = lazy(() => import('./pages/GroundwaterCompliancePage'));
 
 const CyberSafetyEscapeRoomPage = lazy(() => import('./pages/CyberSafetyEscapeRoomPage'));
 const OutbreakInfoSimulatorPage = lazy(() => import('./pages/OutbreakInfoSimulatorPage'));
@@ -1007,6 +1009,9 @@ function AppRoot() {
                             <Route path="/route-planning" element={<RoutePlanningWorkspace />} />
                             <Route path="/planning" element={<RoutePlanningWorkspace />} />
                             <Route path="/clinical-establishment-workspace" element={<ClinicalEstablishmentWorkspace />} />
+                            <Route path="/medicine-price-control" element={<MedicinePriceControlPage />} />
+                            <Route path="/essential-drug-price-comparison" element={<MedicinePriceControlPage />} />
+                            <Route path="/services/medicine-price-control" element={<MedicinePriceControlPage />} />
                             <Route path="/patient-rights-charter" element={<ClinicalEstablishmentWorkspace />} />
                             <Route path="/hospital-billing-audit" element={<ClinicalEstablishmentWorkspace />} />
                             <Route path="/electricity-consumer-workspace" element={<ElectricityConsumerWorkspace />} />
@@ -1022,6 +1027,8 @@ function AppRoot() {
                             <Route path="/water-commons-simulator" element={<WaterCommonsSimulatorPage />} />
                             <Route path="/water-commons" element={<WaterCommonsSimulatorPage />} />
                             <Route path="/watershed-simulation" element={<WaterCommonsSimulatorPage />} />
+                            <Route path="/groundwater-compliance" element={<GroundwaterCompliancePage />} />
+                            <Route path="/borewell-compliance" element={<GroundwaterCompliancePage />} />
 
                             <Route path="/cyber-safety-escape-room" element={<CyberSafetyEscapeRoomPage />} />
                             <Route path="/defend-service-account" element={<CyberSafetyEscapeRoomPage />} />

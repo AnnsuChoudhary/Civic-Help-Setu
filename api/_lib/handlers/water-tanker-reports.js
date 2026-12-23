@@ -37,7 +37,7 @@ const PAN_REGEX = /\b[A-Z]{5}[0-9]{4}[A-Z]\b/i;
 const PHONE_REGEX = /(?<![\d])(?:\+?91[\s-]?|0)?[6-9]\d{4}[\s-]?\d{5}(?![\d])/;
 const EMAIL_REGEX = /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/;
 const DOOR_REGEX = /\b(?:flat\s*(?:no\.?|#)?\s*[a-z0-9-]+|door\s*(?:no\.?|#)?\s*[a-z0-9/-]+|house\s*(?:no\.?|#)?\s*[a-z0-9/-]+)\b/i;
-const CREDENTIAL_REGEX = /\b(?:password|cvv|upi\s*pin|otp|bank\s*account)\s*[:=]?\s*\S+/i;
+const CREDENTIAL_REGEX = /\b(?:password|passcode|cvv|upi\s*pin|mpin|otp|one[\s-]?time[\s-]?password|bank\s*account)\b(?:\s*[:=]\s*\S+)?/i;
 
 const isHttpsUrl = (v) => {
   if (typeof v !== 'string' || v.trim().length === 0) return true;
@@ -78,6 +78,12 @@ export async function defaultVerifyWaterTankerActor(req) {
     const { verifyToken, createClerkClient } = await import('@clerk/backend');
     const claims = await verifyToken(token, { secretKey });
     const clerk = createClerkClient({ secretKey });
+    if (claims.sid) {
+      const session = await clerk.sessions.getSession(claims.sid);
+      if (session.status !== 'active' || session.userId !== claims.sub) {
+        return { ok: false, status: 401, error: 'Authentication session is not active.' };
+      }
+    }
     const user = await clerk.users.getUser(claims.sub);
     return {
       ok: true,
@@ -170,10 +176,20 @@ export function validateWaterTankerReportPayload(body) {
     errors.push('officialSourceUrl: Evidence link must use secure https:// protocol.');
   }
 
-  // 4. Optional incident date sanity check
+  // 4. Optional incident date & notice revision sanity check
   if (body.incidentDate !== undefined && body.incidentDate !== null && body.incidentDate !== '') {
     if (typeof body.incidentDate !== 'string' || Number.isNaN(Date.parse(body.incidentDate))) {
       errors.push('incidentDate: Must be a valid date string when provided.');
+    }
+  }
+  if (body.noticeId !== undefined && body.noticeId !== null && body.noticeId !== '') {
+    if (typeof body.noticeId !== 'string' || !/^[a-z0-9-]{1,100}$/i.test(body.noticeId.trim())) {
+      errors.push('noticeId: Must be a valid notice slug when provided.');
+    }
+  }
+  if (body.revision !== undefined && body.revision !== null) {
+    if (!Number.isInteger(body.revision) || body.revision < 1) {
+      errors.push('revision: Must be a positive integer when provided.');
     }
   }
 
@@ -369,6 +385,8 @@ export function createWaterTankerReportsHandler({
         authorityId: body.authorityId.trim(),
         ward: sanitizeText(body.ward, 120),
         reportType: body.reportType,
+        noticeId: body.noticeId ? sanitizeText(body.noticeId, 100) : null,
+        revision: Number.isInteger(body.revision) ? body.revision : null,
         incidentDate: body.incidentDate ? sanitizeText(body.incidentDate, 32) : null,
         details: sanitizeText(body.details, 1500),
         officialSourceUrl: body.officialSourceUrl ? body.officialSourceUrl.trim() : null,
