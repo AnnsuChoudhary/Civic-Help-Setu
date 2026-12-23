@@ -43,6 +43,7 @@ import {
 import { addNotice, updateNotice, changeNoticeStatus, resetNoticesToDefault } from './noticeDigestService';
 import { moderateBarrierReport } from './barrierReportService';
 import { recordServiceReview } from './dataFreshnessTrustService';
+import { createSourceGovernanceEngine } from './weighbridgeCalibrationService';
 import { saveLinkCheck } from './linkHealthService';
 import {
   saveContinuityPlan,
@@ -147,6 +148,8 @@ const CALLS = {
   'synthetic.audit': () => runSyntheticValidation([]),
   'legalSources.manage': () => createDraftSource({ title: 'Test', actName: 'Test Act', provision: 'Sec 1' }, moduleStorage),
   'legalSources.review': () => reviewAndPublishSource('src-rera-sec18', { reviewerNotes: 'Reviewed' }, moduleStorage),
+  'weighbridgeCalibration.review': () => createSourceGovernanceEngine().getReviewQueue(),
+  'weighbridgeCalibration.audit': () => createSourceGovernanceEngine().getAuditLog(),
 
 };
 
