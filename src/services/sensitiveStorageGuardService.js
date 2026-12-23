@@ -593,6 +593,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Consent-gated local storage with bounded retention (7/30/90 days), auto-expiry on read, revocable share grants, and immediate full purge on consent withdrawal',
     consentRequired: true,
     description: 'Consent-gated overseas tax residency & DTAA checklist ticks, evidence status labels, non-PII preparation timelines, and revocable share grant metadata (zero passwords, OTPs, PAN, Aadhaar, SSN/ITIN, passport numbers, phone/email, IFSC, or document scans)'
+  },
+  'chs_university_grievance_tracker_v1': {
+    owner: 'Civic/UniversityGrievanceOmbudspersonTracker',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored when explicit device-local consent is enabled; supports JSON draft export, immediate deletion, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated private student grievance checklist progress, confidential chronology entries, non-identifying evidence index metadata, and acknowledgement window tracking (zero OTPs, passwords, Aadhaar/APAAR, PAN, full roll/enrolment numbers, phone, email, bank/IFSC, or document scans)'
   }
 };
 

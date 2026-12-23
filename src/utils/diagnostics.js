@@ -284,6 +284,9 @@ export const ROUTE_PATTERNS = [
   '/cross-border-scam-guide',
   '/overseas-scam-reporting',
   '/services/cross-border-scam-guide',
+  '/university-grievance-ombudsperson',
+  '/student-grievance-tracker',
+  '/services/university-grievance-ombudsperson',
 ];
 
 export const UNKNOWN_ROUTE = '/[other]';
