@@ -80,5 +80,60 @@ export default {
     "Insurance Regulatory and Development Authority of India: https://irdai.gov.in/ — insurer and policyholder grievance information.",
     "National Consumer Helpline: https://consumerhelpline.gov.in/ — consumer grievance support where applicable.",
     "Use the institution's current group policy, event notice and insurer's official claim documents."
-  ]
+  ],
+  "workflow": {
+    "heading": "Sports injury insurance claim preparation",
+    "description": "Organise the incident, policy details and insurer follow-up without sharing medical records here.",
+    "fields": [
+      {
+        "name": "institution",
+        "label": "Institution or sports organiser",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "policy",
+        "label": "Policy or group cover reference (masked)",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "incidentDate",
+        "label": "Incident date",
+        "type": "date",
+        "required": true
+      },
+      {
+        "name": "activity",
+        "label": "Sport or institution-supported activity",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "claimStage",
+        "label": "Current claim stage",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Not notified",
+          "Notice sent",
+          "Documents requested",
+          "Under review",
+          "Queried or declined"
+        ]
+      },
+      {
+        "name": "questions",
+        "label": "Questions for insurer or institution",
+        "type": "textarea",
+        "required": false
+      }
+    ],
+    "nextSteps": [
+      "Obtain the current policy wording and claim form from the institution or insurer.",
+      "Confirm covered activity, exclusions and notification deadlines directly with the insurer.",
+      "Submit only required evidence through the insurer's secure official channel.",
+      "Keep the claim acknowledgement and request written reasons for any query or rejection."
+    ]
+  }
 };
