@@ -86,6 +86,8 @@ import openContractingAnalytics from "./_lib/handlers/open-contracting-analytics
 import wardBudgetProposals from "./_lib/handlers/ward-budget-proposals.js";
 import wardAnalytics from "./_lib/handlers/ward-analytics.js";
 import waterTankerReports from "./_lib/handlers/water-tanker-reports.js";
+import patientRightsReports from "./_lib/handlers/patient-rights-reports.js";
+import studentGrievanceReports from "./_lib/handlers/student-grievance-reports.js";
 import medicinePriceReports from "./_lib/handlers/medicine-price-reports.js";
 import educationBarriers from "./_lib/handlers/education-barriers.js";
 import studentJourney from "./_lib/handlers/student-journey.js";
@@ -159,6 +161,7 @@ import illegalDumpingHotspots from "./_lib/handlers/illegal-dumping-hotspots.js"
 import streetlightOutageReports from "./_lib/handlers/streetlight-outage-reports.js";
 import signalOutageReports from "./_lib/handlers/signal-outage-reports.js";
 import eligibilityPolicies from "./_lib/handlers/eligibility-policies.js";
+import utilityMeterEvidence from "./_lib/handlers/utility-meter-evidence.js";
 import benefitPaymentReversals from "./_lib/handlers/benefit-payment-reversals.js";
 import heatReliefObservations from "./_lib/handlers/heat-relief-observations.js";
 
@@ -386,12 +389,15 @@ const baseHandlers = {
   "water-point-locator": waterPointLocator,
   "ward-issue-heatmap": wardIssueHeatmap,
   "water-tanker-reports": waterTankerReports,
+  "patient-rights-reports": patientRightsReports,
+  "student-grievance-reports": studentGrievanceReports,
   "medicine-price-reports": medicinePriceReports,
   "workflow-completion-analytics": workflowCompletionAnalytics,
   "education-barriers": educationBarriers,
   "student-journey": studentJourney,
   "waste-collection-reliability": wasteCollectionReliability,
   "water-meter-dispute": waterMeterDispute,
+  "utility-meter-evidence": utilityMeterEvidence,
 
   "zk-attribute-proof-verify": zkAttributeProofVerify,
 
@@ -725,6 +731,7 @@ export function createApiDispatcher({
       "building-accessibility-audits",
       "waste-collection-reliability",
       "water-meter-dispute",
+      "utility-meter-evidence",
       "property-tax-objection",
       "voter-roll-assistant",
       "birth-death-correction",
