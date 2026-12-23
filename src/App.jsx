@@ -32,6 +32,7 @@ import WardAnalyticsDashboard from './pages/WardAnalyticsDashboard';
 
 
 const ResourceExchangePage = lazy(() => import('./components/resource-exchange/ResourceExchangePage'));
+const NSOC26GuideCatalogue = lazy(() => import('./pages/NSOC26GuideCatalogue'));
 const StudentGuide4531 = lazy(() => import('./pages/StudentGuide4531'));
 const StudentGuide4530 = lazy(() => import('./pages/StudentGuide4530'));
 const StudentGuide4529 = lazy(() => import('./pages/StudentGuide4529'));
@@ -1346,6 +1347,8 @@ function AppRoot() {
                             <Route path="/internship-stipend-navigator" element={<InternshipStipendNavigatorPage />} />
                             <Route path="/internship-work-hours-safety" element={<InternshipWorkHoursSafetyPage />} />
                             <Route path="/internship-certificate-resolution" element={<InternshipCertificateLetterPage />} />
+                            <Route path="/nsoc26-guides" element={<NSOC26GuideCatalogue />} />
+                            <Route path="/nsoc26-guides/:issueId" element={<NSOC26GuideCatalogue />} />
                             <Route path="*" element={<NotFound />} />
                           </Routes>
                         </Suspense>
