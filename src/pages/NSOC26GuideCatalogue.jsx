@@ -23,7 +23,7 @@ function downloadText(filename, content) {
 }
 
 function getPublicGuideName(guide) {
-  return guide.title.replace(/^\\[NSOC26\\]\\[level\\d+\\]\\[feature\\]\\s*/i, '').replace(/\\s+/g, ' ').trim();
+  return guide.title.replace(/^\[NSOC26\]\[level\d+\]\[feature\]\s*/i, '').replace(/\s+/g, ' ').trim();
 }
 
 function GuideCard({ guide }) {
