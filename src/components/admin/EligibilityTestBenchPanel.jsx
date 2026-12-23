@@ -1,3 +1,4 @@
+import EducationLab from "../educationRules/EducationLab";
 import { useMemo, useState } from "react";
 import { SHIPPED_CASES } from "../../data/eligibilityTestCases";
 import {
@@ -388,6 +389,7 @@ export default function EligibilityTestBenchPanel() {
         anyone&apos;s saved check.
       </p>
 
+      <EducationLab />
       <h4 className="etb-subhead">Coverage</h4>
       <ul className="etb-coverage">
         {coverage.map((c) => (
