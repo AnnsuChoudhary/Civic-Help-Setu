@@ -13,18 +13,18 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../context/AuthContext.jsx';
+import NoticeConsistency from '../components/noticeConsistency/NoticeConsistency.jsx';
 import NoticeTranslationSideBySide from '../components/NoticeTranslationSideBySide.jsx';
 import {
   submitTranslationProposal,
   getAllTranslationProposals,
-  getTranslationProposal,
 } from '../services/civicNoticeTranslationService.js';
 import {
   detectStaleTranslation,
   addStaleTranslationCacheEntry,
-  clearAllTranslationData,
 } from '../services/civicNoticeTranslationService.js';
-import { CIVIC_GLOSSARY } from '../data/civicGlossary.js';
+const SAFE_BG = 'var(--surface, transparent)';
+const SAFE_BORDER = '1px solid var(--border-light)';
 
 /**
  * Main notice translation review page.
@@ -35,7 +35,7 @@ export default function NoticeTranslationReviewPage() {
   const { user } = useAuth();
   const [noticeId, setNoticeId] = useState('');
   const [languageCode, setLanguageCode] = useState('en');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [revision, refresh] = useState(0);
   const [showNewProposalForm, setShowNewProposalForm] = useState(false);
   const [newProposalPayload, setNewProposalPayload] = useState({
     noticeId: '',
@@ -71,7 +71,7 @@ export default function NoticeTranslationReviewPage() {
     };
 
     loadRecentProposals();
-  }, [noticeId, languageCode]);
+  }, [noticeId, languageCode, revision]);
 
   // Detect stale translations when proposals change
   useEffect(() => {
@@ -124,7 +124,7 @@ export default function NoticeTranslationReviewPage() {
         sourceReference: '',
       });
       // Re-fetch recent proposals
-      loadRecentProposals();
+      refresh(value => value + 1);
       // Detect stale translations
       if (recentProposals.length > 0) {
         detectStaleTranslation(recentProposals[0].id, undefined);
@@ -144,14 +144,14 @@ export default function NoticeTranslationReviewPage() {
   ) : null;
 
   return (
-    <div className="section" style={{ maxWidth: '1200px', margin: '0 auto' }}>
+    <div className="section" aria-busy={loading} style={{ maxWidth: '1200px', margin: '0 auto' }}>
       <div className="container" style={{ maxWidth: '1200px' }}>
         <header style={{ marginBottom: '2rem', paddingBottom: '1rem', borderBottom: '1px solid var(--border-light)' }}>
           <h1 style={{ fontSize: '1.75rem', marginBottom: '0.5rem' }}>
             Public Notice Plain-Language Translation Review
           </h1>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.9375rem' }}>
-            Side-by-side official and translated notices with approved civic glossary; bilingual human review and outdated translation detection.
+            Select a notice ID and language for translation review, or compare published internship and fellowship notices below.
           </p>
         </header>
 
@@ -420,6 +420,7 @@ export default function NoticeTranslationReviewPage() {
         ) : (
           <NoticeTranslationSideBySide noticeId={noticeId} languageCode={languageCode} />
         )}
+        <NoticeConsistency reviewer={['admin', 'editor', 'reviewer'].includes(user?.role)} />
       </div>
     </div>
   );
