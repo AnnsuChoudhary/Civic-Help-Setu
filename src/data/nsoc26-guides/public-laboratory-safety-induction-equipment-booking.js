@@ -1,6 +1,6 @@
 export default {
   "id": "4848",
-  "title": "[NSOC26][level2][feature] Student Public Laboratory Safety Induction and Equipment Booking Guide",
+  "title": "Student Public Laboratory Safety Induction and Equipment Booking Guide",
   "summary": "A practical readiness checklist for public educational laboratories covering induction, supervision, equipment access and published safety requirements.",
   "focus": "Supports safe preparation and official booking enquiries; it does not authorise laboratory access or replace local safety training.",
   "jurisdictionNote": "Induction, permitted activities, supervision, PPE, equipment booking and emergency procedures are determined by the laboratory operator and institution.",
