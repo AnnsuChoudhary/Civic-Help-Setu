@@ -2134,6 +2134,11 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: FileText
               })}
               {renderNavLink({
+                to: '/land-mutation-followup',
+                label: 'Land Record Mutation Application & Status Follow-up',
+                icon: FileText
+              })}
+              {renderNavLink({
                 to: '/international-support',
                 activeTarget: '/international-support',
                 label: 'International Support Navigator',

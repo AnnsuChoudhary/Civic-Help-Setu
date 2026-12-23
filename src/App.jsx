@@ -32,6 +32,7 @@ import WardAnalyticsDashboard from './pages/WardAnalyticsDashboard';
 
 
 const ResourceExchangePage = lazy(() => import('./components/resource-exchange/ResourceExchangePage'));
+const LandMutationFollowupGuide = lazy(() => import('./pages/LandMutationFollowupGuide'));
 const LandMapDiscrepancyGuide = lazy(() => import('./pages/LandMapDiscrepancyGuide'));
 const WaterBillArrearsRebateGuide = lazy(() => import('./pages/WaterBillArrearsRebateGuide'));
 const RooftopSolarNetMeteringGuidePage = lazy(() => import('./pages/RooftopSolarNetMeteringGuidePage'));
@@ -1360,6 +1361,7 @@ function AppRoot() {
                             <Route path="/internship-stipend-navigator" element={<InternshipStipendNavigatorPage />} />
                             <Route path="/internship-work-hours-safety" element={<InternshipWorkHoursSafetyPage />} />
                             <Route path="/internship-certificate-resolution" element={<InternshipCertificateLetterPage />} />
+                            <Route path="/land-mutation-followup" element={<LandMutationFollowupGuide />} />
                             <Route path="/land-map-discrepancy" element={<LandMapDiscrepancyGuide />} />
                             <Route path="/water-bill-arrears-rebate" element={<WaterBillArrearsRebateGuide />} />
                             <Route path="/septic-worker-safety" element={<SepticWorkerSafetyGuide />} />
