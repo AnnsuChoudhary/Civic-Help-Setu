@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import guide from '../government-internship-attendance-dispute-leave-rules.js';
 
-describe('NSOC26 issue 4845 guide module', () => {
+describe('government-internship-attendance-dispute-leave-rules', () => {
   it('provides an issue-specific internship workflow', () => {
     expect(guide.id).toBe('4845');
     expect(guide.title).toContain('Student');
