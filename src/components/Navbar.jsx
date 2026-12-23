@@ -1352,6 +1352,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/benefit-payment-reversal',
+                activeTarget: '/benefit-payment-reversal',
+                label: t('nav.benefitPaymentReversal', 'Benefit Payment Reversal'),
+                icon: ReceiptText
+              })}
+
+              {renderNavLink({
                 to: '/offline-emergency-card',
                 activeTarget: '/offline-emergency-card',
                 label: t('nav.offlineEmergencyCard', 'Offline Emergency Card'),
