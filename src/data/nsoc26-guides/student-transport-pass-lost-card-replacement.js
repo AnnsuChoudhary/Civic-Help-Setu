@@ -81,4 +81,6 @@ export default {
     "National Government Services Portal: https://services.india.gov.in/ — discover official transport services.",
     "Use the issuing bus corporation, metro rail corporation or transport department's official student-pass replacement notice. Check its publication date, applicable academic year and the date you last verified it."
   ]
+,
+  workflow:{heading:"Lost student pass replacement tracker",description:"Record the issuing operator, loss report and replacement steps. Confirm all fees and blocking options with the operator.",fields:[{name:"issuer",label:"Issuing operator",required:true},{name:"type",label:"Pass type",type:"select",options:["Bus","Metro","Rail","State transport","Other"],required:true},{name:"lost",label:"Date noticed missing",type:"date",required:true},{name:"block",label:"Blocking status",type:"select",options:["Requested","Available but not requested","Not available","Unconfirmed"],required:true},{name:"notice",label:"Official replacement URL",type:"url"},{name:"ref",label:"Masked request reference"}],nextSteps:["Report the loss using the operator's official channel and ask whether blocking is possible.","Confirm evidence, replacement fee and collection instructions from the current notice.","Retain acknowledgement and follow up with the operator."]}
 };
