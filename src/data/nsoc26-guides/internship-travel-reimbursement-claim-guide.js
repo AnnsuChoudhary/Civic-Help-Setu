@@ -80,5 +80,71 @@ export default {
     "Ministry of Skill Development and Entrepreneurship: https://www.msde.gov.in/ — public skill and internship programme information.",
     "National Government Services Portal: https://services.india.gov.in/ — discover official public programme channels.",
     "Use the internship cohort's travel policy, approval notice and host department's claim instructions."
-  ]
+  ],
+  "workflow": {
+    "heading": "Internship travel reimbursement claim preparation",
+    "description": "Organise a reimbursement enquiry for approved internship travel and verify the applicable scheme rules.",
+    "fields": [
+      {
+        "name": "host",
+        "label": "Host department or institution",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "programme",
+        "label": "Internship programme and cohort",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "travelPeriod",
+        "label": "Travel dates",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "travelType",
+        "label": "Travel category",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Official duty travel",
+          "Joining or reporting travel",
+          "Training or field visit",
+          "Other"
+        ]
+      },
+      {
+        "name": "approval",
+        "label": "Prior travel approval status",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Written approval",
+          "Verbal guidance only",
+          "No approval yet",
+          "Not applicable or unclear"
+        ]
+      },
+      {
+        "name": "claimUrl",
+        "label": "Official reimbursement policy or portal URL",
+        "type": "url",
+        "required": true
+      },
+      {
+        "name": "claimSummary",
+        "label": "Expense heads and clarification needed",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "nextSteps": [
+      "Check the internship order and written travel reimbursement policy before making a claim.",
+      "Verify eligible travel class, fare caps, approval requirements and submission deadlines.",
+      "Prepare only the receipts and proof explicitly required by the host authority.",
+      "Submit through the official finance channel and retain the claim acknowledgement."
+    ]
+  }
 };
