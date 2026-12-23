@@ -609,6 +609,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Only stored when explicit device-local consent is enabled; supports JSON draft export, immediate deletion, and full purge on consent withdrawal',
     consentRequired: true,
     description: 'Consent-gated private medicine price-control journey stage, checklist progress, and sanitized non-PII notes (zero OTPs, passwords, Aadhaar, ABHA, PAN, phone, email, or prescription files)'
+  },
+  'chs_legal_guardianship_prep_v1': {
+    owner: 'Services/LegalGuardianshipPlanner',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored when explicit browser-local consent is enabled; supports JSON export, immediate deletion, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated National Trust Legal Guardianship LLC checklist ticks, preparation stage, coarse State/UT reference, and sanitized non-PII prep notes (zero Aadhaar, UDID numbers, PAN, phone, email, bank/IFSC, or case files)'
   }
 };
 
