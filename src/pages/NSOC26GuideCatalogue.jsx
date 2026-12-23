@@ -22,8 +22,20 @@ function downloadText(filename, content) {
   URL.revokeObjectURL(url);
 }
 
+function publicText(value = '') {
+  return String(value)
+    .replace(/^\s*\[NSOC26\]\[level\d+\]\[feature\]\s*/i, '')
+    .replace(/\[NSOC26\]/gi, '')
+    .replace(/\[level\s*\d+\]/gi, '')
+    .replace(/\bNSOC26\b/gi, '')
+    .replace(/\bLevel\s*[123]\b/gi, '')
+    .replace(/\bIssue\s*#?\d+\b/gi, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 function getPublicGuideName(guide) {
-  return guide.title.replace(/^\[NSOC26\]\[level\d+\]\[feature\]\s*/i, '').replace(/\s+/g, ' ').trim();
+  return publicText(guide.title);
 }
 
 function GuideCard({ guide }) {
@@ -99,7 +111,7 @@ function GuideDetail({ guide }) {
 
     <section className="ng-panel">
       <h2>Suggested service journey</h2>
-      <ol className="ng-steps">{guide.steps.map((step, index) => <li key={step.title}>
+      <ol className="ng-steps">{guide.steps.map((step, index) => <li key={publicText(step.title)}>
         <span className="ng-step-number">{index + 1}</span>
         <div><h3>{publicText(step.title)}</h3><p>{publicText(step.detail)}</p></div>
       </li>)}</ol>
@@ -107,7 +119,7 @@ function GuideDetail({ guide }) {
 
     <section className="ng-panel">
       <h2>Common situations and next steps</h2>
-      <div className="ng-scenarios">{guide.scenarios.map((scenario) => <article className="ng-scenario" key={scenario.title}>
+      <div className="ng-scenarios">{guide.scenarios.map((scenario) => <article className="ng-scenario" key={publicText(scenario.title)}>
         <h3>{publicText(scenario.title)}</h3><p>{publicText(scenario.response)}</p>
       </article>)}</div>
     </section>
