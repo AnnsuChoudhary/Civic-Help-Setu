@@ -1,4 +1,5 @@
-{
+// Guide data module. Export the object so Vite can load it through import.meta.glob.
+export default {
   "id": "4837",
   "title": "Student Industrial Training Institute Trade Change and Seat Vacancy Guide",
   "summary": "Understand ITI trade-change requests, published vacancy notices and the official counselling or institute route before making a change.",
@@ -144,4 +145,4 @@
       "Wait for written approval and confirm the trade record is updated before acting."
     ]
   }
-}
+};
