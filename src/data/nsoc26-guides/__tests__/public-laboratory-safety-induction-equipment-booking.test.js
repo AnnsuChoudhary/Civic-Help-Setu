@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import guide from '../public-laboratory-safety-induction-equipment-booking.js';
 
-describe('NSOC26 issue 4848 guide module', () => {
+describe('public-laboratory-safety-induction-equipment-booking', () => {
   it('provides a complete safety or research approval workflow', () => {
     expect(guide.id).toBe('4848');
     expect(guide.title).toContain('Student');
