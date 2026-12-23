@@ -32,6 +32,7 @@ import WardAnalyticsDashboard from './pages/WardAnalyticsDashboard';
 
 
 const ResourceExchangePage = lazy(() => import('./components/resource-exchange/ResourceExchangePage'));
+const SepticWorkerSafetyGuide = lazy(() => import('./pages/SepticWorkerSafetyGuide'));
 const PublicToiletAccessibilityAudit = lazy(() => import('./pages/PublicToiletAccessibilityAudit'));
 const CommunityFacilityBookingGuide = lazy(() => import('./pages/CommunityFacilityBookingGuide'));
 const FireNocRenewalGuide = lazy(() => import('./pages/FireNocRenewalGuide'));
@@ -1353,6 +1354,7 @@ function AppRoot() {
                             <Route path="/internship-stipend-navigator" element={<InternshipStipendNavigatorPage />} />
                             <Route path="/internship-work-hours-safety" element={<InternshipWorkHoursSafetyPage />} />
                             <Route path="/internship-certificate-resolution" element={<InternshipCertificateLetterPage />} />
+                            <Route path="/septic-worker-safety" element={<SepticWorkerSafetyGuide />} />
                             <Route path="/public-toilet-accessibility-audit" element={<PublicToiletAccessibilityAudit />} />
                             <Route path="/community-facility-booking" element={<CommunityFacilityBookingGuide />} />
                             <Route path="/fire-noc-renewal" element={<FireNocRenewalGuide />} />
