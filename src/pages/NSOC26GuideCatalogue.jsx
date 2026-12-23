@@ -88,6 +88,8 @@ function GuideDetail({ guide }) {
       <strong>Jurisdiction and accuracy:</strong> {guide.jurisdictionNote} Requirements, fees, deadlines, forms and competent offices can differ by State/UT and local authority. This guide is a preparation aid, not a live government service or legal determination.
     </section>
 
+    {guide.workflow && <NSOC26GuideWorkflow guide={guide} />}
+
     <section className="ng-panel">
       <div className="ng-panel-head"><div><h2>Preparation checklist</h2><p className="ng-muted">Tick items as you complete them. Progress remains in this page session only.</p></div><strong>{completed}/{guide.checklist.length} · {percent}%</strong></div>
       <div className="ng-progress" role="progressbar" aria-label="Checklist completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow={percent}><span style={{ width: percent + '%' }} /></div>
