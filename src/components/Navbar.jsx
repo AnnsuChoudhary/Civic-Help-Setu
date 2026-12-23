@@ -132,6 +132,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/office-token-monitor') {
+        return (
+          normalizedPath === '/office-token-monitor' ||
+          normalizedPath === '/counter-disruption-monitor' ||
+          normalizedPath === '/services/office-token-monitor'
+        );
+      }
+
       if (normalizedTarget === '/early-intervention-directory') {
         return (
           normalizedPath === '/early-intervention-directory' ||
@@ -1377,6 +1385,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/office-token-monitor',
+                activeTarget: '/office-token-monitor',
+                label: t('nav.officeTokenMonitor', 'Office Token & Disruption Monitor'),
+                icon: MonitorCheck
+              })}
+
+              {renderNavLink({
                 to: '/crematorium-directory',
                 label: 'Crematorium Directory',
                 icon: Users
@@ -2029,6 +2044,176 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: KeyRound
               })}
 
+              {renderNavLink({ to: '/student-income-certificate-guide', label: 'Student Income Certificate Guide', icon: GraduationCap })}
+
+              {renderNavLink({ to: '/campus-road-safety', label: "Student Road Safety and Traffic Hazard Reporting Near Institutions", activeTarget: '/campus-road-safety' })}
+
+              {renderNavLink({ to: '/first-time-voter-guide', label: "Student Voter Registration and Electoral Literacy Guide for First-Time Voters", activeTarget: '/first-time-voter-guide' })}
+
+              {renderNavLink({ to: '/aadhaar-update', label: "Student Aadhaar Update Appointment and Document Checklist", activeTarget: '/aadhaar-update' })}
+
+              {renderNavLink({ to: '/student-community-certificate-guide', label: 'Student Community Certificate Guide', icon: GraduationCap })}
+
+              {renderNavLink({ to: '/student-domicile-residence-guide', label: 'Student Domicile & Residence Guide', icon: GraduationCap })}
+
+              {renderNavLink({ to: '/student-transport-concession-assistant', label: 'Student Transport Concession Assistant', icon: GraduationCap })}
+
+              {renderNavLink({ to: '/campus-harassment-reporting-guide', activeTarget: '/campus-harassment-reporting-guide', label: 'Campus Harassment Reporting Guide', icon: ShieldAlert })}
+
+              {renderNavLink({ to: '/coaching-edtech-complaint-guide', activeTarget: '/coaching-edtech-complaint-guide', label: 'Coaching and Ed-Tech Consumer Complaint Guide', icon: GraduationCap })}
+
+              {renderNavLink({ to: '/internship-offer-verification', activeTarget: '/internship-offer-verification', label: 'Internship Offer Verification', icon: GraduationCap })}
+
+              {renderNavLink({ to: '/internship-stipend-navigator', activeTarget: '/internship-stipend-navigator', label: 'Internship Stipend Delay Navigator', icon: GraduationCap })}
+
+              {renderNavLink({ to: '/internship-work-hours-safety', activeTarget: '/internship-work-hours-safety', label: 'Internship Work-Hours, Leave and Safety Guide', icon: GraduationCap })}
+
+              {renderNavLink({ to: '/internship-certificate-resolution', activeTarget: '/internship-certificate-resolution', label: 'Internship Certificate Resolution', icon: GraduationCap })}
+
+              {renderNavLink({
+                to: '/internship-agreement-bond',
+                activeTarget: '/internship-agreement-bond',
+                label: "Internship Agreement and Unfair Bond Clause Explainer",
+                icon: GraduationCap
+              })}
+
+              {renderNavLink({ to: '/hostel-deposit-mess-billing', label: "Student Hostel Deposit Refund and Mess Billing Complaint Guide", activeTarget: '/hostel-deposit-mess-billing' })}
+              {renderNavLink({ to: '/bus-stop-accessibility', label: "Student Bus Stop and Last-Mile Accessibility Reporting Tool", activeTarget: '/bus-stop-accessibility' })}
+              {renderNavLink({ to: '/disability-udid-navigator', label: "Student Disability Certificate and UDID Access Navigator", activeTarget: '/disability-udid-navigator' })}
+
+              {renderNavLink({ to: '/campus-harassment-options', label: "Student Sexual Harassment at Higher-Education Institution Reporting Guide", activeTarget: '/campus-harassment-options' })}
+              {renderNavLink({ to: '/anti-ragging-support', label: "Student Anti-Ragging Complaint and Support Route Finder", activeTarget: '/anti-ragging-support' })}
+              {renderNavLink({ to: '/abc-credit-transfer', label: "Student Academic Bank of Credits (ABC) Account and Credit Transfer Guide", activeTarget: '/abc-credit-transfer' })}
+              {renderNavLink({ to: '/student-record-mismatch', label: "Student Name and Date-of-Birth Record Mismatch Resolution Guide", activeTarget: '/student-record-mismatch' })}
+
+              {renderNavLink({ to: '/internship-hours-safety', label: "Internship Work-Hours, Leave and Safety Concern Guide", activeTarget: '/internship-hours-safety' })}
+              {renderNavLink({ to: '/internship-stipend-delay', label: "Internship Stipend Delay and Non-Payment Rights Navigator", activeTarget: '/internship-stipend-delay' })}
+
+              {renderNavLink({ to: '/internship-agreement-review', label: "Internship Agreement and Unfair Bond Clause Explainer", activeTarget: '/internship-agreement-review' })}
+
+              {renderNavLink({ to: '/mess-food-safety', label: "Student Mess Food Safety and Hygiene Complaint Route", activeTarget: '/mess-food-safety' })}
+              {renderNavLink({ to: '/government-hostel-admission', label: "Student Government Hostel Admission and Waiting-List Process Guide", activeTarget: '/government-hostel-admission' })}
+
+              {renderNavLink({ to: '/public-health-facility-board', label: "Public Health Facility Service & Referral Board", activeTarget: '/public-health-facility-board' })}
+              {renderNavLink({ to: '/animal-birth-control-schedule', label: "Animal Birth Control Schedule & Coverage", activeTarget: '/animal-birth-control-schedule' })}
+              {renderNavLink({ to: '/clinical-establishment-lookup', label: "Clinical Establishment Registration Lookup Guide", activeTarget: '/clinical-establishment-lookup' })}
+              {renderNavLink({ to: '/public-tree-permission-guide', label: "Public Tree Pruning & Felling Permission Guide", activeTarget: '/public-tree-permission-guide' })}
+              {renderNavLink({ to: '/municipal-desilting-schedule', label: "Municipal Drain Desilting Schedule", activeTarget: '/municipal-desilting-schedule' })}
+              {renderNavLink({ to: '/public-toilet-feedback', label: "Public Toilet Condition & Feedback", activeTarget: '/public-toilet-feedback' })}
+              {renderNavLink({ to: '/sewer-septic-service-guide', label: "Sewer Connection & Septic Service Guide", activeTarget: '/sewer-septic-service-guide' })}
+              {renderNavLink({ to: '/municipal-water-connection-guide', label: "Municipal Water Connection & Meter Guide", activeTarget: '/municipal-water-connection-guide' })}
+              {renderNavLink({ to: '/rooftop-solar-net-metering', label: "Rooftop Solar Net-Metering Application Guide", activeTarget: '/rooftop-solar-net-metering' })}
+              {renderNavLink({ to: '/electricity-meter-testing-dispute', label: "Electricity Meter Testing & Billing Dispute Guide", activeTarget: '/electricity-meter-testing-dispute' })}
+              {renderNavLink({ to: '/public-library-access', label: "Student Public Library Membership and Digital Resource Access Guide", activeTarget: '/public-library-access' })}
+              {renderNavLink({ to: '/municipal-stormwater-reporting', label: "Stormwater Drain Blockage Reporting Guide", activeTarget: '/municipal-stormwater-reporting' })}
+              {renderNavLink({ to: '/placement-fee-fraud', label: "Student Recruitment Drive Fee and Placement Fraud Awareness", activeTarget: '/placement-fee-fraud' })}
+              {renderNavLink({ to: '/placement-cell-standards', label: "Student Placement Cell Service Standards and Complaint Route", activeTarget: '/placement-cell-standards' })}
+              {renderNavLink({ to: '/apprenticeship-profile-correction', label: "Student Apprenticeship Portal Profile and Contract Correction Guide", activeTarget: '/apprenticeship-profile-correction' })}
+              {renderNavLink({ to: '/internship-agreement-review', label: "Internship Agreement and Unfair Bond Clause Explainer", activeTarget: '/internship-agreement-review' })}
+
+              {renderNavLink({ to: '/campus-electricity-complaint', label: "Student Campus Electricity and Power-Outage Service Complaint Guide", activeTarget: '/campus-electricity-complaint' })}
+              {renderNavLink({ to: '/campus-water-sanitation', label: "Student Campus Drinking Water and Sanitation Complaint Tracker", activeTarget: '/campus-water-sanitation' })}
+
+{renderNavLink({
+                to: '/heatwave-shelter-directory',
+                label: 'Heatwave & Cold-Wave Shelter Directory',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/public-crematorium-booking',
+                label: 'Public Crematorium & Burial Ground Booking',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/birth-registration-correction',
+                label: 'Birth Registration Correction Guide',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/disaster-relief-compensation',
+                label: 'Disaster Relief Compensation Guide',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/fire-noc-renewal',
+                label: 'Fire NOC Renewal & Inspection Guide',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/community-facility-booking',
+                label: 'Public Park & Community Facility Booking',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/public-toilet-accessibility-audit',
+                label: 'Public Toilet Accessibility Audit Reporter',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/septic-worker-safety',
+                label: 'Septic Tank Worker Safety & Provider Verification',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/water-bill-arrears-rebate',
+                label: 'Municipal Water Bill Arrears & Rebate Guide',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/land-map-discrepancy',
+                label: 'Digitised Land Map Boundary Discrepancy Reporting',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/land-mutation-followup',
+                label: 'Land Record Mutation Application & Status Follow-up',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/occupancy-completion-certificate',
+                label: 'Occupancy & Completion Certificate Navigator',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/building-plan-approval',
+                label: 'Municipal Building Plan Approval Status Guide',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/property-tax-objection',
+                label: 'Municipal Property Tax Assessment Objection',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/vendor-digital-payment-grievance',
+                label: 'Street Vendor Digital Payment Grievance',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/migrant-worker-continuity',
+                label: 'Migrant Worker Inter-State Document & Benefit Continuity',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/domestic-worker-welfare',
+                label: 'Domestic Worker Welfare & Complaint Authority Finder',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/street-vendor-certificate',
+                label: 'Street Vendor Certificate of Vending Process',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/gig-worker-security',
+                label: 'Gig & Platform Worker Social-Security Directory',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/eshram-profile-correction',
+                label: 'e-Shram Profile Correction & Service Handoff',
+                icon: FileText
+              })}
               {renderNavLink({
                 to: '/international-support',
                 activeTarget: '/international-support',

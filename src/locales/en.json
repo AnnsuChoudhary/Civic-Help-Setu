@@ -4,6 +4,7 @@
     "services": "Services",
     "translationWorkspace": "Translation Workspace",
     "nearby": "Nearby Centers",
+    "officeTokenMonitor": "Office Token & Disruption Monitor",
     "track": "Track Status",
     "assistant": "AI Assistant",
     "vault": "Doc Vault",
@@ -445,6 +446,16 @@
       "authorities": "2. Authorities & Official Sources",
       "filesSummary": "3. Safe Files & Review Summary",
       "moderationGlossary": "4. Corrections, Review Queue & Glossary"
+    }
+  },
+  "otm": {
+    "title": "Public Office Appointment Token & Counter Disruption Monitor",
+    "subtitle": "Check published office timings, appointment or token requirements, counter availability notices, and safely log repeated service disruptions.",
+    "tabs": {
+      "browse": "Office Timings & Notices",
+      "report": "Report Disruption (Private)",
+      "checklist": "Checklist & Summary",
+      "moderation": "Source Review & Appeals"
     }
   }
 }
