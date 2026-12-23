@@ -15,7 +15,7 @@ export default {
     },
     {
       "title": "Protect account access and personal information",
-      "detail": "If the pass is linked to a student account, use only the official account recovery route; never share login credentials or OTPs."
+      "detail": "Ask the issuer whether blocking is supported and use its official account recovery route if needed; never share login credentials or OTPs."
     },
     {
       "title": "Verify replacement requirements and charges",
@@ -43,12 +43,12 @@ export default {
     },
     {
       "id": "item-3",
-      "label": "Check whether blocking is supported",
+      "label": "Confirm whether the issuer can block or suspend the lost pass",
       "detail": "If the pass is linked to a student account, use only the official account recovery route; never share login credentials or OTPs."
     },
     {
       "id": "item-4",
-      "label": "Verify replacement documents and fee",
+      "label": "Check replacement form, evidence, fee and collection method",
       "detail": "Check the current replacement application, required proof, fee (if any), collection method and expected processing information in the operator's notice."
     },
     {
@@ -58,7 +58,7 @@ export default {
     },
     {
       "id": "item-6",
-      "label": "Save the replacement acknowledgement",
+      "label": "Record the replacement request reference and collection instructions",
       "detail": "Submit the replacement request through the official operator channel and retain the acknowledgement and collection instructions."
     }
   ],
@@ -79,6 +79,6 @@ export default {
   "sourceHints": [
     "Ministry of Housing and Urban Affairs: https://mohua.gov.in/ — urban transport policy information.",
     "National Government Services Portal: https://services.india.gov.in/ — discover official transport services.",
-    "Use the issuing bus corporation, metro rail corporation or transport department's official student-pass replacement notice."
+    "Use the issuing bus corporation, metro rail corporation or transport department's official student-pass replacement notice. Check its publication date, applicable academic year and the date you last verified it."
   ]
 };
