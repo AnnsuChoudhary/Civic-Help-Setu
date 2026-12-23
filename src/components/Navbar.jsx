@@ -169,6 +169,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/clinical-establishment-explorer') {
+        return (
+          normalizedPath === '/clinical-establishment-explorer' ||
+          normalizedPath === '/facility-disclosure-explorer' ||
+          normalizedPath === '/services/clinical-establishment-explorer'
+        );
+      }
+
       if (normalizedTarget === '/patient-rights-workflow') {
         return (
           normalizedPath === '/patient-rights-workflow' ||
@@ -1882,6 +1890,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/clinical-establishment-explorer',
+                activeTarget: '/clinical-establishment-explorer',
+                label: 'Clinical Establishment & Facility Explorer',
+                icon: HeartPulse
+              })}
+
+              {renderNavLink({
                 to: '/patient-rights-workflow',
                 activeTarget: '/patient-rights-workflow',
                 label: 'Patient Rights & Medical Record Access',
@@ -2243,7 +2258,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({ to: '/campus-electricity-complaint', label: "Student Campus Electricity and Power-Outage Service Complaint Guide", activeTarget: '/campus-electricity-complaint' })}
               {renderNavLink({ to: '/campus-water-sanitation', label: "Student Campus Drinking Water and Sanitation Complaint Tracker", activeTarget: '/campus-water-sanitation' })}
 
-{renderNavLink({
+              {renderNavLink({
                 to: '/heatwave-shelter-directory',
                 label: 'Heatwave & Cold-Wave Shelter Directory',
                 icon: FileText
