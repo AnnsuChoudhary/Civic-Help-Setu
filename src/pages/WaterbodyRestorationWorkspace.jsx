@@ -7,6 +7,7 @@
  * community evidence, preserves corrections, and blocks unsupported health claims.
  */
 
+import WetlandReview from '../components/wetlands/WetlandReview';
 import { useEffect, useState } from 'react';
 import {
   AlertTriangle,
@@ -128,6 +129,8 @@ export default function WaterbodyRestorationWorkspace() {
             <span><strong>Offline Mode:</strong> Cached restoration milestones and observations are available offline.</span>
           </div>
         )}
+
+        <WetlandReview offline={isOffline} />
 
         {errorMsg && (
           <div role="alert" className="glass-panel" style={{ padding: '0.9rem 1.2rem', marginBottom: '1rem', borderLeft: '4px solid #ef4444', display: 'flex', alignItems: 'center', gap: '0.6rem' }}>

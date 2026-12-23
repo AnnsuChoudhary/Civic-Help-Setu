@@ -104,6 +104,9 @@ export const PERMISSIONS = {
   'glossary.write': { roles: ['admin'], resource: 'civicbridge_custom_glossary_v1', description: 'Add, edit, verify, or review plain-language glossary terminology entries' },
   'cooperativeHousing.review': { roles: ['admin'], resource: 'chs_cooperative_housing_v1', description: 'Approve, mark needs_correction, reject, or retire cooperative housing sources and public records' },
   'cooperativeHousing.audit': { roles: ['admin'], resource: 'chs_cooperative_housing_v1', description: 'Inspect cooperative housing society source moderation audit trails' },
+  'benefitReversal.submit': { roles: ['citizen', 'admin'], resource: 'chs_benefit_payment_reversal_v1', description: 'Submit source staleness, conflict, or correction flags for review' },
+  'benefitReversal.review': { roles: ['admin'], resource: 'chs_benefit_payment_reversal_v1', description: 'Approve, request correction, reject, or retire benefit payment reversal sources and submissions' },
+  'benefitReversal.audit': { roles: ['admin'], resource: 'chs_benefit_payment_reversal_v1', description: 'Inspect benefit payment reversal source moderation audit logs' },
 };
 
 export class PermissionDeniedError extends Error {

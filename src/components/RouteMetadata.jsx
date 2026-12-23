@@ -14,6 +14,7 @@ const ROUTE_METADATA = [
   { test: /^\/open-source\/?$/, title: 'Open Source Community | Civic Help Setu', description: 'Learn about the Civic Help Setu project and its open-source community.' },
   { test: /^\/structured-feedback\/?$/, title: 'Share Feedback | Civic Help Setu', description: 'Share feedback about the Civic Help Setu experience.' },
   { test: /^\/(?:cooperative-housing|cooperative-housing-records|registrar-complaint-prep)\/?$/, title: 'Cooperative Housing Society Records & Registrar Prep | Civic Help Setu', description: 'Organise cooperative housing society registration details, AGM/audit records, member notices, and Registrar complaint packets.' },
+  { test: /^\/(?:benefit-payment-reversal|failed-credit-reconciliation|dbt-payment-reversal)\/?$/, title: 'Benefit Payment Reversal & Failed Credit Assistant | Civic Help Setu', description: 'Prepare a cross-scheme DBT payment reversal evidence checklist and find official grievance channels.' },
 ];
 
 export const resolveRouteMetadata = (pathname = '/') => {
