@@ -1,3 +1,4 @@
+import CareerHandoff from '../components/careerHandoff/CareerHandoff';
 import { useMemo, useState } from 'react';
 
 const GUIDE={"title":"Student Internship Learning-Plan and Supervisor Feedback Record Template","intro":"A customisable, non-official learning record for objectives, tasks, supervisor feedback and reflection. Keep employer-confidential information out of the template.","steps":["Agree learning objectives with the supervisor and map them to the institution's internship rubric, required hours or assessment format.","Write objectives as observable skills or outcomes. Avoid copying proprietary code, customer details, internal documents or confidential project data.","Record task dates and concise learning outcomes. Keep a separate record of feedback and follow-up actions without confidential employer content.","Review the record with the supervisor at the agreed cadence and capture only feedback that may be shared under the employer's policy.","Before submission, check the institution's format, required signatures, attendance evidence and report deadline."],"docs":["Institution's internship handbook or assessment rubric","Agreed learning objectives","Dated task and learning log","Supervisor feedback and action items","Final reflection and completion evidence"],"sources":[["AICTE","https://www.aicte-india.org/"],["University Grants Commission","https://www.ugc.gov.in/"]],"note":"This is a non-official template, not an employer or institution form. Entries stay in page memory until exported; nothing is uploaded. Do not record trade secrets, source code, client data, personal data or confidential employer information."};
@@ -97,6 +98,7 @@ return <main
 </ul>
 <p>Programme-specific notice date: not recorded here. Check and record the date on the current notice.</p>
 </section>
+<CareerHandoff />
 <aside
   className="card"
   role="note">
