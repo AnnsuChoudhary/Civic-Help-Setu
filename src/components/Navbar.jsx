@@ -154,6 +154,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/clinical-establishment-explorer') {
+        return (
+          normalizedPath === '/clinical-establishment-explorer' ||
+          normalizedPath === '/facility-disclosure-explorer' ||
+          normalizedPath === '/services/clinical-establishment-explorer'
+        );
+      }
+
       if (normalizedTarget === '/product-recalls') {
         return (
           normalizedPath === '/product-recalls' ||
@@ -1784,6 +1792,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({
                 to: '/clinical-establishment-workspace',
                 label: 'Clinical Establishment & Patient Rights',
+                icon: HeartPulse
+              })}
+
+              {renderNavLink({
+                to: '/clinical-establishment-explorer',
+                activeTarget: '/clinical-establishment-explorer',
+                label: 'Clinical Establishment & Facility Explorer',
                 icon: HeartPulse
               })}
 

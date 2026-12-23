@@ -374,6 +374,7 @@ const SolidWasteAuditWorkspace = lazy(() => import('./pages/SolidWasteAuditWorks
 const RoutePlanningWorkspace = lazy(() => import('./pages/RoutePlanningWorkspace'));
 const OpenContractingWorkspace = lazy(() => import('./pages/OpenContractingWorkspace'));
 const ClinicalEstablishmentWorkspace = lazy(() => import('./pages/ClinicalEstablishmentWorkspace'));
+const ClinicalEstablishmentExplorerPage = lazy(() => import('./pages/ClinicalEstablishmentExplorerPage'));
 const ElectricityConsumerWorkspace = lazy(() => import('./pages/ElectricityConsumerWorkspace'));
 const CatalogueVisualQaWorkspace = lazy(() => import('./pages/CatalogueVisualQaWorkspace'));
 const StreetVendorWorkspace = lazy(() => import('./pages/StreetVendorWorkspace'));
@@ -1006,6 +1007,9 @@ function AppRoot() {
                             <Route path="/route-planning" element={<RoutePlanningWorkspace />} />
                             <Route path="/planning" element={<RoutePlanningWorkspace />} />
                             <Route path="/clinical-establishment-workspace" element={<ClinicalEstablishmentWorkspace />} />
+                            <Route path="/clinical-establishment-explorer" element={<ClinicalEstablishmentExplorerPage />} />
+                            <Route path="/facility-disclosure-explorer" element={<ClinicalEstablishmentExplorerPage />} />
+                            <Route path="/services/clinical-establishment-explorer" element={<ClinicalEstablishmentExplorerPage />} />
                             <Route path="/patient-rights-charter" element={<ClinicalEstablishmentWorkspace />} />
                             <Route path="/hospital-billing-audit" element={<ClinicalEstablishmentWorkspace />} />
                             <Route path="/electricity-consumer-workspace" element={<ElectricityConsumerWorkspace />} />
