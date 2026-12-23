@@ -32,6 +32,7 @@ import WardAnalyticsDashboard from './pages/WardAnalyticsDashboard';
 
 
 const ResourceExchangePage = lazy(() => import('./components/resource-exchange/ResourceExchangePage'));
+const MigrantWorkerContinuityChecklist = lazy(() => import('./pages/MigrantWorkerContinuityChecklist'));
 const VendorDigitalPaymentGrievance = lazy(() => import('./pages/VendorDigitalPaymentGrievance'));
 const PropertyTaxObjectionGuide = lazy(() => import('./pages/PropertyTaxObjectionGuide'));
 const SewerSepticServiceGuidePage = lazy(() => import('./pages/SewerSepticServiceGuidePage'));
@@ -1375,6 +1376,7 @@ function AppRoot() {
                             <Route path="/internship-stipend-navigator" element={<InternshipStipendNavigatorPage />} />
                             <Route path="/internship-work-hours-safety" element={<InternshipWorkHoursSafetyPage />} />
                             <Route path="/internship-certificate-resolution" element={<InternshipCertificateLetterPage />} />
+                            <Route path="/migrant-worker-continuity" element={<MigrantWorkerContinuityChecklist />} />
                             <Route path="/vendor-digital-payment-grievance" element={<VendorDigitalPaymentGrievance />} />
                             <Route path="/property-tax-objection" element={<PropertyTaxObjectionGuide />} />
                             <Route path="/building-plan-approval" element={<BuildingPlanApprovalGuide />} />
