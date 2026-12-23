@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from 'react';
+import DisclosurePortal from '../components/internshipDisclosures/DisclosurePortal';
+import { useMemo, useState } from 'react';
 
 const WORKFLOW = [
   {
@@ -538,6 +539,7 @@ export default function InternshipWorkHoursSafetyPage() {
   return (
     <main className="container" style={{ maxWidth: 1080, padding: '2rem 1rem' }}>
       <header className="page-header"><p className="eyebrow">Student and intern support</p><h1>Internship Work-Hours, Leave and Safety Guide</h1><p>A practical planner for recording working hours, leave requests, workplace safety concerns and escalation steps.</p></header>
+      <DisclosurePortal />
       <section className="card"><h2>Scope and safe use</h2><p>This workspace organises facts and communications; it does not decide legal rights, calculate a final entitlement or replace a qualified adviser. Rules differ by jurisdiction, role, agreement and institution.</p><p>Do not enter account credentials, full bank details, government identity numbers, private health details or confidential workplace records. Keep originals in secure personal storage.</p></section>
       <section className="card"><h2>Case details</h2><div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(220px,1fr))',gap:'1rem'}}>
         <label>Organisation<input value={organisation} maxLength={120} onChange={(e)=>setOrganisation(e.target.value)}/></label>
