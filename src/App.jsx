@@ -378,6 +378,7 @@ const SolidWasteAuditWorkspace = lazy(() => import('./pages/SolidWasteAuditWorks
 const RoutePlanningWorkspace = lazy(() => import('./pages/RoutePlanningWorkspace'));
 const OpenContractingWorkspace = lazy(() => import('./pages/OpenContractingWorkspace'));
 const ClinicalEstablishmentWorkspace = lazy(() => import('./pages/ClinicalEstablishmentWorkspace'));
+const PatientRightsWorkflowPage = lazy(() => import('./pages/PatientRightsWorkflowPage'));
 const MedicinePriceControlPage = lazy(() => import('./pages/MedicinePriceControlPage'));
 const ElectricityConsumerWorkspace = lazy(() => import('./pages/ElectricityConsumerWorkspace'));
 const CatalogueVisualQaWorkspace = lazy(() => import('./pages/CatalogueVisualQaWorkspace'));
@@ -1026,6 +1027,9 @@ function AppRoot() {
                             <Route path="/route-planning" element={<RoutePlanningWorkspace />} />
                             <Route path="/planning" element={<RoutePlanningWorkspace />} />
                             <Route path="/clinical-establishment-workspace" element={<ClinicalEstablishmentWorkspace />} />
+                            <Route path="/patient-rights-workflow" element={<PatientRightsWorkflowPage />} />
+                            <Route path="/medical-record-access-workflow" element={<PatientRightsWorkflowPage />} />
+                            <Route path="/services/patient-rights-workflow" element={<PatientRightsWorkflowPage />} />
                             <Route path="/medicine-price-control" element={<MedicinePriceControlPage />} />
                             <Route path="/essential-drug-price-comparison" element={<MedicinePriceControlPage />} />
                             <Route path="/services/medicine-price-control" element={<MedicinePriceControlPage />} />
