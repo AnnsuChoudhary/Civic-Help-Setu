@@ -80,5 +80,65 @@ export default {
     "Department of Science and Technology: https://dst.gov.in/ — public science and research programme information.",
     "University Grants Commission: https://www.ugc.gov.in/ — higher-education institutional guidance.",
     "Use the laboratory operator's official safety manual, induction notice, equipment SOP and booking system."
-  ]
+  ],
+  "workflow": {
+    "heading": "Laboratory induction and equipment access planner",
+    "description": "Prepare an authorised access request and safety induction checklist before using shared laboratory facilities.",
+    "fields": [
+      {
+        "name": "institution",
+        "label": "Institution and laboratory",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "facility",
+        "label": "Facility or equipment requested",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "userRole",
+        "label": "User category",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Student",
+          "Research scholar",
+          "Faculty",
+          "External collaborator"
+        ]
+      },
+      {
+        "name": "induction",
+        "label": "Safety induction status",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Not completed",
+          "Booked",
+          "Completed",
+          "Renewal required"
+        ]
+      },
+      {
+        "name": "supervisor",
+        "label": "Authorised supervisor or lab manager",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "request",
+        "label": "Access or booking purpose",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "nextSteps": [
+      "Contact the laboratory manager and confirm the facility's authorised user process.",
+      "Complete the required safety induction and equipment-specific competency checks.",
+      "Review local PPE, supervision, booking, emergency and incident-reporting rules.",
+      "Use equipment only after the responsible authority confirms access and retain the booking record."
+    ]
+  }
 };
