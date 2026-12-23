@@ -1,6 +1,6 @@
 export default {
   "id": "4842",
-  "title": "[NSOC26][level2][feature] Student Public Recruitment Exam City Change and Centre Correction Guide",
+  "title": "Student Public Recruitment Exam City Change and Centre Correction Guide",
   "summary": "A notice-specific guide to checking exam-city preferences, correcting centre-allocation errors and using official recruitment-board help channels.",
   "focus": "Helps applicants document an allocation issue; it does not change an exam centre or promise a correction window.",
   "jurisdictionNote": "Correction windows, city preferences, centre allocation and permitted changes depend on the recruitment authority, examination notice and current cycle.",
