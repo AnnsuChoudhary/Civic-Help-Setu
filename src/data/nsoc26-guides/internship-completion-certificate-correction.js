@@ -80,5 +80,67 @@ export default {
     "Ministry of Skill Development and Entrepreneurship: https://www.msde.gov.in/ — public skill and internship programme information.",
     "National Apprenticeship Promotion Scheme: https://www.apprenticeshipindia.gov.in/ — official apprenticeship portal, where applicable.",
     "Use the issuing programme's official certificate policy, internship portal and host-institution contact."
-  ]
+  ],
+  "workflow": {
+    "heading": "Internship completion certificate correction request",
+    "description": "Prepare a concise correction or reissue request for an internship completion certificate.",
+    "fields": [
+      {
+        "name": "issuer",
+        "label": "Issuing institution or employer",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "internship",
+        "label": "Internship programme or department",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "completionDate",
+        "label": "Internship completion date",
+        "type": "date",
+        "required": true
+      },
+      {
+        "name": "errorType",
+        "label": "Certificate discrepancy",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Name spelling",
+          "Dates or duration",
+          "Role or department",
+          "Supervisor details",
+          "Missing certificate",
+          "Other"
+        ]
+      },
+      {
+        "name": "reference",
+        "label": "Certificate or internship reference (masked)",
+        "type": "text",
+        "required": false
+      },
+      {
+        "name": "correction",
+        "label": "Describe the correction needed",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "officialUrl",
+        "label": "Official issuer or HR contact URL",
+        "type": "url",
+        "required": true
+      }
+    ],
+    "nextSteps": [
+      "Compare the certificate with the offer, attendance and completion records.",
+      "Identify the office authorised to issue or correct the certificate.",
+      "Submit only the evidence requested through the issuer's official channel.",
+      "Retain the ticket or email acknowledgement and verify the corrected certificate before use."
+    ]
+  }
 };
