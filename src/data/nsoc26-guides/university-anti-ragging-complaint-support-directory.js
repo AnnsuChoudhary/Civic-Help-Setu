@@ -80,5 +80,65 @@ export default {
     "National Anti-Ragging Helpline: https://www.antiragging.in/ — official reporting portal.",
     "University Grants Commission: https://www.ugc.gov.in/ — anti-ragging regulations and higher-education guidance.",
     "Use the institution's current anti-ragging policy, nodal officer and emergency support contacts."
-  ]
+  ],
+  "workflow": {
+    "heading": "University anti-ragging complaint and support planner",
+    "description": "Prepare a safe enquiry about the institution's anti-ragging committee, official reporting route and immediate support options.",
+    "fields": [
+      {
+        "name": "institution",
+        "label": "University or institution",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "campus",
+        "label": "Campus or location",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "safety",
+        "label": "Immediate safety situation",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Safe now; need reporting guidance",
+          "Need urgent institutional support",
+          "Immediate danger or threat",
+          "Prefer confidential contact"
+        ]
+      },
+      {
+        "name": "reportRoute",
+        "label": "Official anti-ragging reporting route",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Institution anti-ragging committee",
+          "National anti-ragging helpline or portal",
+          "UGC or regulator channel",
+          "Route not yet verified"
+        ]
+      },
+      {
+        "name": "officialUrl",
+        "label": "Official institution or regulator URL",
+        "type": "url",
+        "required": true
+      },
+      {
+        "name": "summary",
+        "label": "Brief factual summary without sensitive details",
+        "type": "textarea",
+        "required": false
+      }
+    ],
+    "nextSteps": [
+      "If there is immediate danger, contact local emergency services or a trusted responsible person first.",
+      "Locate the institution's anti-ragging committee and the current regulator reporting route.",
+      "Ask about confidentiality, interim protection, support and the process for submitting a complaint.",
+      "Retain the acknowledgement and use the published escalation route if the matter is not addressed."
+    ]
+  }
 };
