@@ -327,3 +327,23 @@
     padding: 1rem;
   }
 }
+
+.niramaya-guide-page {
+  overflow-wrap: anywhere;
+}
+
+.niramaya-guide-page :is(.niramaya-field, select, .niramaya-card, .niramaya-card-header > *) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.niramaya-guide-page :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  .niramaya-guide-page :is(.niramaya-badge, .niramaya-alert) {
+    border: 1px solid CanvasText;
+  }
+}
