@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import guide from '../campus-accessibility-barrier-reporting-resolution.js';
 
-describe('NSOC26 issue 4857 guide module', () => {
+describe('campus-accessibility-barrier-reporting-resolution', () => {
   it('provides a catalogue-compatible replacement workflow', () => {
     expect(guide.id).toBe('4857');
     expect(guide.title).toContain('Student');
