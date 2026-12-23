@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import guide from '../public-science-fair-olympiad-participation-support.js';
 
-describe('NSOC26 issue 4852 guide module', () => {
+describe('public-science-fair-olympiad-participation-support', () => {
   it('provides a complete catalogue-compatible support guide', () => {
     expect(guide.id).toBe('4852');
     expect(guide.title).toContain('Student');
