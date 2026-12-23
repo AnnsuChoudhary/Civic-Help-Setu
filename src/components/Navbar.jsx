@@ -2094,6 +2094,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({ to: '/mess-food-safety', label: "Student Mess Food Safety and Hygiene Complaint Route", activeTarget: '/mess-food-safety' })}
               {renderNavLink({ to: '/government-hostel-admission', label: "Student Government Hostel Admission and Waiting-List Process Guide", activeTarget: '/government-hostel-admission' })}
 
+              {renderNavLink({ to: '/electricity-connection-navigator', label: "Electricity Connection, Load & Name Transfer Navigator", activeTarget: '/electricity-connection-navigator' })}
               {renderNavLink({ to: '/plastic-producer-responsibility', label: "Plastic Waste Producer Responsibility Explainer", activeTarget: '/plastic-producer-responsibility' })}
               {renderNavLink({ to: '/rooftop-solar-net-metering', label: "Rooftop Solar Net-Metering Application Guide", activeTarget: '/rooftop-solar-net-metering' })}
               {renderNavLink({ to: '/lpg-connection-transfer-surrender', label: "LPG Connection Transfer & Surrender Guide", activeTarget: '/lpg-connection-transfer-surrender' })}
