@@ -1,6 +1,6 @@
 export default {
   "id": "4843",
-  "title": "[NSOC26][level2][feature] Student Public Recruitment Document Verification Appointment Checklist",
+  "title": "Student Public Recruitment Document Verification Appointment Checklist",
   "summary": "A neutral appointment-preparation checklist for public recruitment document verification, including originals, copies and official discrepancy handling.",
   "focus": "Helps applicants prepare from the actual recruitment notice; it does not certify document validity or guarantee appointment.",
   "jurisdictionNote": "Required originals, copies, formats, self-attestation, appointment windows and verification procedures vary by recruitment board and notice.",
