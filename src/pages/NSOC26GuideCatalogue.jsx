@@ -75,7 +75,7 @@ function GuideDetail({ guide }) {
   }
 
   return <div className="ng-detail">
-    <div className="ng-back"><Link to="/nsoc26-guides">← All NSOC26 guides</Link></div>
+    <div className="ng-back"><Link to="/nsoc26-guides">← All service guides</Link></div>
     <header className="ng-hero">
       <span className="ng-tag">Civic service guide</span>
       <h1>{getPublicGuideName(guide)}</h1>
@@ -83,7 +83,7 @@ function GuideDetail({ guide }) {
     </header>
 
     <section className="ng-notice" role="note">
-      <strong>Jurisdiction and accuracy:</strong> {guide.jurisdictionNote} Requirements, fees, deadlines, forms and competent offices can differ by State/UT and local authority. This guide is a preparation aid, not a live government service or legal determination.
+      <strong>Jurisdiction and accuracy:</strong> {publicText(guide.jurisdictionNote)} Requirements, fees, deadlines, forms and competent offices can differ by State/UT and local authority. This guide is a preparation aid, not a live government service or legal determination.
     </section>
 
     <section className="ng-panel">
@@ -92,7 +92,7 @@ function GuideDetail({ guide }) {
       <div className="ng-checklist">
         {guide.checklist.map((item) => <label className="ng-check" key={item.id}>
           <input type="checkbox" checked={Boolean(done[item.id])} onChange={(event) => setDone((current) => ({ ...current, [item.id]: event.target.checked }))} />
-          <span><strong>{item.label}</strong><small>{item.detail}</small></span>
+          <span><strong>{publicText(item.label)}</strong><small>{publicText(item.detail)}</small></span>
         </label>)}
       </div>
     </section>
@@ -101,14 +101,14 @@ function GuideDetail({ guide }) {
       <h2>Suggested service journey</h2>
       <ol className="ng-steps">{guide.steps.map((step, index) => <li key={step.title}>
         <span className="ng-step-number">{index + 1}</span>
-        <div><h3>{step.title}</h3><p>{step.detail}</p></div>
+        <div><h3>{publicText(step.title)}</h3><p>{publicText(step.detail)}</p></div>
       </li>)}</ol>
     </section>
 
     <section className="ng-panel">
       <h2>Common situations and next steps</h2>
       <div className="ng-scenarios">{guide.scenarios.map((scenario) => <article className="ng-scenario" key={scenario.title}>
-        <h3>{scenario.title}</h3><p>{scenario.response}</p>
+        <h3>{publicText(scenario.title)}</h3><p>{publicText(scenario.response)}</p>
       </article>)}</div>
     </section>
 
@@ -119,7 +119,7 @@ function GuideDetail({ guide }) {
         <li><a href="https://services.india.gov.in/" target="_blank" rel="noreferrer">National Government Services Portal</a> — discover government services and the responsible department.</li>
         <li><a href="https://www.india.gov.in/" target="_blank" rel="noreferrer">National Portal of India</a> — locate official ministry and State/UT websites.</li>
         <li><a href="https://pgportal.gov.in/" target="_blank" rel="noreferrer">CPGRAMS</a> — central public grievance channel; use only where the matter falls within its scope.</li>
-        {guide.sourceHints.map((hint) => <li key={hint}>{hint}</li>)}
+        {guide.sourceHints.map((hint) => <li key={hint}>{publicText(hint)}</li>)}
       </ul>
       <div className="ng-fields">
         <label>State / UT / district<input value={jurisdiction} onChange={(e) => setJurisdiction(e.target.value)} placeholder="Enter the relevant jurisdiction" /></label>
