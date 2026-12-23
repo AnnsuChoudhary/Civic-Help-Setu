@@ -32,6 +32,7 @@ import WardAnalyticsDashboard from './pages/WardAnalyticsDashboard';
 
 
 const ResourceExchangePage = lazy(() => import('./components/resource-exchange/ResourceExchangePage'));
+const BuildingPlanApprovalGuide = lazy(() => import('./pages/BuildingPlanApprovalGuide'));
 const OccupancyCompletionCertificateGuide = lazy(() => import('./pages/OccupancyCompletionCertificateGuide'));
 const LandMutationFollowupGuide = lazy(() => import('./pages/LandMutationFollowupGuide'));
 const LandMapDiscrepancyGuide = lazy(() => import('./pages/LandMapDiscrepancyGuide'));
@@ -1362,6 +1363,7 @@ function AppRoot() {
                             <Route path="/internship-stipend-navigator" element={<InternshipStipendNavigatorPage />} />
                             <Route path="/internship-work-hours-safety" element={<InternshipWorkHoursSafetyPage />} />
                             <Route path="/internship-certificate-resolution" element={<InternshipCertificateLetterPage />} />
+                            <Route path="/building-plan-approval" element={<BuildingPlanApprovalGuide />} />
                             <Route path="/occupancy-completion-certificate" element={<OccupancyCompletionCertificateGuide />} />
                             <Route path="/land-mutation-followup" element={<LandMutationFollowupGuide />} />
                             <Route path="/land-map-discrepancy" element={<LandMapDiscrepancyGuide />} />
