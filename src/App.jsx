@@ -464,6 +464,7 @@ const MisinformationTriageArenaPage = lazy(() => import('./pages/MisinformationT
 const PublicHearingRoleplayStudioPage = lazy(() => import('./pages/PublicHearingRoleplayStudioPage'));
 
 const WaterCommonsSimulatorPage = lazy(() => import('./pages/WaterCommonsSimulatorPage'));
+const GroundwaterCompliancePage = lazy(() => import('./pages/GroundwaterCompliancePage'));
 
 const CyberSafetyEscapeRoomPage = lazy(() => import('./pages/CyberSafetyEscapeRoomPage'));
 const OutbreakInfoSimulatorPage = lazy(() => import('./pages/OutbreakInfoSimulatorPage'));
@@ -1025,6 +1026,8 @@ function AppRoot() {
                             <Route path="/water-commons-simulator" element={<WaterCommonsSimulatorPage />} />
                             <Route path="/water-commons" element={<WaterCommonsSimulatorPage />} />
                             <Route path="/watershed-simulation" element={<WaterCommonsSimulatorPage />} />
+                            <Route path="/groundwater-compliance" element={<GroundwaterCompliancePage />} />
+                            <Route path="/borewell-compliance" element={<GroundwaterCompliancePage />} />
 
                             <Route path="/cyber-safety-escape-room" element={<CyberSafetyEscapeRoomPage />} />
                             <Route path="/defend-service-account" element={<CyberSafetyEscapeRoomPage />} />
