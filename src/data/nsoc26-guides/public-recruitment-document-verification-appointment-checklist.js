@@ -80,5 +80,65 @@ export default {
     "Union Public Service Commission: https://upsc.gov.in/ — official recruitment notices and candidate instructions.",
     "Staff Selection Commission: https://ssc.gov.in/ — official examination and recruitment notices.",
     "Use the specific recruiting board's latest document-verification notice and candidate portal."
-  ]
+  ],
+  "workflow": {
+    "heading": "Recruitment document verification appointment planner",
+    "description": "Prepare for a document-verification appointment using the current recruiting authority's official instructions.",
+    "fields": [
+      {
+        "name": "authority",
+        "label": "Recruiting authority and post",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "advertisement",
+        "label": "Advertisement or recruitment cycle",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "appointment",
+        "label": "Appointment date and reporting time",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "venue",
+        "label": "Published verification venue",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "candidateCategory",
+        "label": "Candidate category if relevant to the notice",
+        "type": "select",
+        "required": false,
+        "options": [
+          "General",
+          "Reserved category",
+          "PwBD",
+          "Other or not stated"
+        ]
+      },
+      {
+        "name": "noticeUrl",
+        "label": "Official document-verification notice URL",
+        "type": "url",
+        "required": true
+      },
+      {
+        "name": "queries",
+        "label": "Missing document or accommodation query",
+        "type": "textarea",
+        "required": false
+      }
+    ],
+    "nextSteps": [
+      "Download the exact document-verification notice for the recruitment cycle.",
+      "Check original/copy requirements, format, validity dates and self-attestation instructions.",
+      "Contact the recruiting authority promptly about missing records or accessibility arrangements.",
+      "Carry the required documents and retain the appointment acknowledgement; never submit originals except as expressly directed."
+    ]
+  }
 };
