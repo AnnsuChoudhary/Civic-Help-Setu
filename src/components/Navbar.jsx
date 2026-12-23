@@ -132,6 +132,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/utility-meter-evidence') {
+        return (
+          normalizedPath === '/utility-meter-evidence' ||
+          normalizedPath === '/meter-bill-correction' ||
+          normalizedPath === '/estimated-bill-evidence'
+        );
+      }
+
       if (normalizedTarget === '/office-token-monitor') {
         return (
           normalizedPath === '/office-token-monitor' ||
@@ -1465,6 +1473,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/water-tanker',
                 label: 'Water Tanker Tracker',
                 icon: Droplets
+              })}
+
+              {renderNavLink({
+                to: '/utility-meter-evidence',
+                activeTarget: '/utility-meter-evidence',
+                label: t('nav.utilityMeterEvidence', 'Meter & Estimated Bill Evidence'),
+                icon: ReceiptText
               })}
 
               {renderNavLink({

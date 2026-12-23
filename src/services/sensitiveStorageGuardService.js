@@ -530,6 +530,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated local BOCW worker registration dates, 4-stage checklist progress, and masked grievance evidence log (zero sensitive uploads, Aadhaar, PAN, bank/IFSC, or credentials)'
   },
+  'chs_utility_meter_evidence_v1': {
+    owner: 'Civic/UtilityMeterEvidenceWorkspace',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent and scoped per account reference; supports export, immediate deletion, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated, account-isolated private meter reading comparisons, inspection records, edited summaries, and cleaned attachment metadata (zero raw files, Aadhaar, PAN, full consumer account numbers, phone numbers, or credentials)'
+  },
   'chs_benefit_payment_reversal_v1': {
     owner: 'Civic/BenefitPaymentReversalAssistant',
     storageType: 'localStorage',

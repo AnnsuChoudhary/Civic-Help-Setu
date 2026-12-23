@@ -49,6 +49,7 @@
     "migrantWelfarePortability": "Migrant Welfare Portability",
     "gharaundaGuide": "Gharaunda Adult Group-Home Guide",
     "labourRightsScenario": "Labour Rights Scenario Engine",
+    "utilityMeterEvidence": "Meter & Estimated Bill Evidence",
     "benefitPaymentReversal": "Benefit Payment Reversal Assistant",
     "womenDisabilitySupport": "Women & Disability Support",
     "caregiverBenefits": "Caregiver Benefit Directory",
@@ -431,6 +432,19 @@
     "pageTitle_plain": "Plan a Cool, Safe & Accessible Neighbourhood",
     "subtitle": "Place shade, drainage, drinking water points, accessible routes, and cooling spaces across a synthetic ward under budget and climate constraints.",
     "pageSubtitle_plain": "Practice placing trees, drains, water taps, smooth paths, and cool rooms inside a pretend ward budget."
+  },
+  "utilityMeter": {
+    "eyebrow": "Public Utility Billing & Evidence Workspace",
+    "badge": "Electricity & Water • No Registration Export • Local Privacy Check",
+    "title": "Public Utility Meter Reading & Estimated Bill Correction Workspace",
+    "subtitle": "Compare chronological meter readings, estimated/provisional bills, photographs, inspection records, and statutory electricity or water grievance stages.",
+    "subtitlePlain": "Compare your real meter readings with estimated bills, safely check meter photos on your device, and prepare a clear evidence packet for official offices.",
+    "tabs": {
+      "compare": "1. Readings, Bills & Checklist",
+      "evidence": "2. Safe Photos & Inspections",
+      "sources": "3. Authorities & Official Rules",
+      "summaryModeration": "4. Summary, Review & Glossary"
+    }
   },
   "benefitReversal": {
     "eyebrow": "Cross-Scheme DBT Reconciliation",
