@@ -2095,6 +2095,11 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({ to: '/government-hostel-admission', label: "Student Government Hostel Admission and Waiting-List Process Guide", activeTarget: '/government-hostel-admission' })}
 
               {renderNavLink({ to: '/plastic-producer-responsibility', label: "Plastic Waste Producer Responsibility Explainer", activeTarget: '/plastic-producer-responsibility' })}
+              {renderNavLink({ to: '/rooftop-solar-net-metering', label: "Rooftop Solar Net-Metering Application Guide", activeTarget: '/rooftop-solar-net-metering' })}
+              {renderNavLink({ to: '/lpg-connection-transfer-surrender', label: "LPG Connection Transfer & Surrender Guide", activeTarget: '/lpg-connection-transfer-surrender' })}
+              {renderNavLink({ to: '/public-bus-pass-comparison', label: "Public Bus Pass Eligibility & Renewal Comparison", activeTarget: '/public-bus-pass-comparison' })}
+              {renderNavLink({ to: '/railway-divyangjan-assistance', label: "Railway Divyangjan Assistance & Station Accessibility Guide", activeTarget: '/railway-divyangjan-assistance' })}
+              {renderNavLink({ to: '/public-ferry-disruption-board', label: "Public Ferry & Inland Water Transport Disruption Board", activeTarget: '/public-ferry-disruption-board' })}
               {renderNavLink({ to: '/e-waste-collection-locator', label: "E-Waste Collection & Take-Back Locator", activeTarget: '/e-waste-collection-locator' })}
               {renderNavLink({ to: '/biomedical-waste-authorisation', label: "Biomedical Waste Facility Authorisation Guide", activeTarget: '/biomedical-waste-authorisation' })}
               {renderNavLink({ to: '/noise-permission-information', label: "Noise Permission & Public Notice Viewer", activeTarget: '/noise-permission-information' })}

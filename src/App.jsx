@@ -33,6 +33,11 @@ import WardAnalyticsDashboard from './pages/WardAnalyticsDashboard';
 
 const ResourceExchangePage = lazy(() => import('./components/resource-exchange/ResourceExchangePage'));
 const PlasticProducerResponsibilityGuidePage = lazy(() => import('./pages/PlasticProducerResponsibilityGuidePage'));
+const RooftopSolarNetMeteringGuidePage = lazy(() => import('./pages/RooftopSolarNetMeteringGuidePage'));
+const LPGConnectionTransferGuidePage = lazy(() => import('./pages/LPGConnectionTransferGuidePage'));
+const PublicBusPassComparisonPage = lazy(() => import('./pages/PublicBusPassComparisonPage'));
+const RailwayDivyangjanAssistancePage = lazy(() => import('./pages/RailwayDivyangjanAssistancePage'));
+const PublicFerryDisruptionBoardPage = lazy(() => import('./pages/PublicFerryDisruptionBoardPage'));
 const PdsInspectionDisclosureViewer = lazy(() => import('./pages/PdsInspectionDisclosureViewer'));
 const SeniorPensionLifeCertificateGuide = lazy(() => import('./pages/SeniorPensionLifeCertificateGuide'));
 const NSOC26GuideCatalogue = lazy(() => import('./pages/NSOC26GuideCatalogue'));
@@ -1388,6 +1393,11 @@ function AppRoot() {
                             <Route path="/disability-udid-navigator" element={<StudentGuide4511 />} />
 
                             <Route path="/plastic-producer-responsibility" element={<PlasticProducerResponsibilityGuidePage />} />
+                            <Route path="/rooftop-solar-net-metering" element={<RooftopSolarNetMeteringGuidePage />} />
+                            <Route path="/lpg-connection-transfer-surrender" element={<LPGConnectionTransferGuidePage />} />
+                            <Route path="/public-bus-pass-comparison" element={<PublicBusPassComparisonPage />} />
+                            <Route path="/railway-divyangjan-assistance" element={<RailwayDivyangjanAssistancePage />} />
+                            <Route path="/public-ferry-disruption-board" element={<PublicFerryDisruptionBoardPage />} />
                             <Route path="/e-waste-collection-locator" element={<EWasteCollectionLocatorPage />} />
                             <Route path="/biomedical-waste-authorisation" element={<BiomedicalWasteAuthorisationGuidePage />} />
                             <Route path="/noise-permission-information" element={<NoisePermissionInformationPage />} />
