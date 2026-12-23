@@ -31,10 +31,7 @@
     "energySimulator": "Community Energy Simulator",
     "misinformationTriage": "Misinformation Triage Arena",
     "accessibilityRouteBuilder": "Accessibility Route Builder",
-
     "climateTownPlanner": "Climate Adaptation Town Planner",
-
-
     "waterCommonsSimulator": "Local Water Commons Simulation",
     "cyberSafetyEscapeRoom": "Cyber-Safety Escape Room",
     "outbreakSimulator": "Outbreak Info Simulator",
@@ -45,12 +42,16 @@
     "civicLanguageDecoder": "Civic Language Decoder",
     "municipalContractMonitor": "Municipal Contract Monitor",
     "disabilityGrievanceNavigator": "Disability Grievance & Commissioner Navigator",
+    "ddrsDirectory": "DDRS Service Provider Directory",
+    "legalGuardianshipPlanner": "Legal Guardianship LLC Planner",
     "pwdDisasterSupport": "PwD Disaster & Device Support",
     "publicHealthEntitlementGuide": "Disability Public Health Coverage",
     "migrantWelfarePortability": "Migrant Welfare Portability",
+    "gharaundaGuide": "Gharaunda Adult Group-Home Guide",
     "labourRightsScenario": "Labour Rights Scenario Engine",
     "benefitPaymentReversal": "Benefit Payment Reversal Assistant",
     "womenDisabilitySupport": "Women & Disability Support",
+    "caregiverBenefits": "Caregiver Benefit Directory",
     "signIn": "Sign In",
     "signOut": "Sign Out",
     "toggleTheme": "Toggle Theme"
@@ -313,7 +314,6 @@
     "exportMarkdownBtn": "Download Markdown Summary",
     "exportJsonBtn": "Download JSON Summary"
   },
-
   "routeBuilder": {
     "eyebrow": "Universal Design & Civic Journey Literacy",
     "badge": "Fictional Map • Untimed Practice • Multi-Need",
@@ -329,7 +329,6 @@
     "stage4Title": "Stage 4: Multi-Need Journey Testing & Audit Follow-Up",
     "stage4Title_plain": "Stage 4: Test the Route for Everyone & Finish Audit"
   },
-
   "outbreakSim": {
     "eyebrow": "Public Health Literacy & Rumour Verification",
     "badge": "Fictional • Non-Clinical • Untimed",
@@ -424,14 +423,13 @@
       "pdsSummary": "Scenario temporarily paused while state Food & Civil Supplies grievance notification timelines undergo source-date verification.",
       "pdsSummary_plain": "This practice notice is paused while reviewers confirm the latest official timelines."
     }
-
   },
   "climateTownPlanner": {
     "eyebrow": "Inclusive Urban Resilience Simulation",
     "badge": "Fictional Ward • Untimed Practice • Localised Adapters",
     "pageTitle": "Climate Adaptation Town Planner",
     "pageTitle_plain": "Plan a Cool, Safe & Accessible Neighbourhood",
-    "pageSubtitle": "Place shade, drainage, drinking water points, accessible routes, and cooling spaces across a synthetic ward under budget and climate constraints.",
+    "subtitle": "Place shade, drainage, drinking water points, accessible routes, and cooling spaces across a synthetic ward under budget and climate constraints.",
     "pageSubtitle_plain": "Practice placing trees, drains, water taps, smooth paths, and cool rooms inside a pretend ward budget."
   },
   "benefitReversal": {
@@ -448,6 +446,32 @@
       "filesSummary": "3. Safe Files & Review Summary",
       "moderationGlossary": "4. Corrections, Review Queue & Glossary"
     }
+  },
+  "caregiverBenefits": {
+    "eyebrow": "Disability & High-Support Welfare",
+    "badge": "State-by-State Evidence",
+    "title": "State-Wise Caregiver & Personal Assistance Benefit Directory",
+    "subtitle": "Compare verified state and UT caregiver allowances, attendant support, and high-support financial assistance from official orders without assuming a universal national allowance.",
+    "noUniversalHeading": "Important Reality Check:",
+    "filterHeading": "Filter by State, UT, or Verification Status",
+    "searchLabel": "Search State, UT, or Scheme",
+    "jurisdictionTypeLabel": "Jurisdiction Type",
+    "statusLabel": "Verification Status",
+    "categoryLabel": "Support Type",
+    "resetFilters": "Reset Filters",
+    "copyShareLink": "Copy Shareable Filter Link",
+    "compareHeading": "Side-by-Side State / UT Comparison",
+    "directoryHeading": "Jurisdiction Benefit Records",
+    "prepHeading": "Indicative Preparedness Check (No Personal Data)",
+    "notesHeading": "Private Application Notes (Device-Only)",
+    "retrySync": "Retry Sync",
+    "refreshDirectory": "Refresh Directory",
+    "clearComparison": "Clear Comparison",
+    "savePrivateNote": "Save Private Note",
+    "exportPrivateNotes": "Export Private Notes (JSON)",
+    "deleteStateNote": "Delete State Note",
+    "deleteAllNotes": "Delete All Notes",
+    "relatedGuidesHeading": "Related Civic Help Setu Directories & Grievance Tools"
   },
   "otm": {
     "title": "Public Office Appointment Token & Counter Disruption Monitor",
@@ -473,5 +497,45 @@
     "searchLabel": "Keyword search",
     "stateLabel": "State / Union Territory",
     "domainLabel": "Support domain"
+  },
+  "gharaundaGuide": {
+    "eyebrow": "National Trust Act, 1999 • Lifelong Adult Care",
+    "badge": "Source-Verified • Privacy-First",
+    "title": "National Trust Gharaunda Group-Home Availability & Admission Guide",
+    "subtitle": "Understand adult group-home eligibility (18+), support standards, Individual Assessment, family/guardian documents, published grant norms, vacancy confirmation, and official vs unverified centres.",
+    "offlineNotice": "You are offline. Bundled Gharaunda scheme rules, checklist, and consent-gated browser notes remain available; live RO confirmation requires connectivity.",
+    "retrySync": "Retry Sync",
+    "rulesHeading": "1. Official Gharaunda Rules, Eligibility & Vacancy Norms",
+    "rulesSubheading": "Every factual claim shows its issuing authority, official source URL, publication basis, last-verified date, and verification status.",
+    "allTopics": "All Topics",
+    "costsHeading": "2. Published Costs, Grant Norms & Above-LIG Paid Seats",
+    "directoryHeading": "3. Directory: Official Registered Centres vs Unverified Organisations",
+    "directorySubheading": "Official National Trust Registered Centre references are strictly separated from unverified organisations and unconfirmed State/UT rosters.",
+    "searchLabel": "Search state, centre type, or keyword",
+    "stateFilterLabel": "State / UT / Central",
+    "typeFilterLabel": "Jurisdiction Type",
+    "tierFilterLabel": "Verification Tier",
+    "statusFilterLabel": "Record Status",
+    "resetFilters": "Reset Filters",
+    "copyShareLink": "Copy Shareable Filter Link",
+    "admissionHeading": "4. Admission Journey, Documents & Readiness Check",
+    "admissionSubheading": "Use this non-identifying checklist during RO verification, vacancy confirmation, and the Individual PwD Assessment Test.",
+    "preparednessHeading": "Adult Admission Readiness Check (No Personal Data)",
+    "reportHeading": "5. Report an Outdated or Inaccessible Listing",
+    "notesHeading": "6. Private Family / Guardian Notes (Browser-Only)"
+  },
+  "legalGuardianshipPlanner": {
+    "eyebrow": "The National Trust Act, 1999 · Sections 13–17",
+    "badge": "Source-Verified · Not Legal Advice",
+    "title": "National Trust Legal Guardianship: Local Level Committee Application Planner",
+    "subtitle": "Step-by-step procedural planner for Local Level Committee (LLC) jurisdiction, Form A preparation, supporting documents, guardian role limits, Form C/D returns, review/renewal, and Section 17 grievance routes.",
+    "plannerHeading": "1. Step-by-Step LLC Application Planner",
+    "plannerSubheading": "Select coarse, non-identifying options to build a procedural preparation plan. Do not enter names, dates of birth, Aadhaar, or UDID numbers.",
+    "generatePlanBtn": "Build Step-by-Step LLC Plan",
+    "rulesHeading": "2. Verified National Trust Rules, Forms & Provenance",
+    "documentsHeading": "3. Supporting Documents & Post-Appointment Checklist",
+    "directoryHeading": "4. Local Level Committee Jurisdiction Directory",
+    "grievanceHeading": "5. Role Boundaries, Review & Grievance Routes",
+    "notesHeading": "6. Private Preparation Notes (Browser-Only & Consent-Gated)"
   }
 }

@@ -1,4 +1,7 @@
 // @vitest-environment jsdom
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import process from 'node:process';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { act } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -6,8 +9,11 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { LanguageProvider } from '../context/LanguageContext';
 import CaregiverBenefitsDirectory from './CaregiverBenefitsDirectory';
+import { CAREGIVER_NOTES_STORAGE_KEY } from '../services/caregiverBenefitsDirectoryService';
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+
+const REF_DATE = new Date('2026-12-23T12:00:00+05:30');
 
 let host;
 let root;
@@ -20,7 +26,7 @@ function mountPage(props = {}, initialEntry = '/caregiver-benefits') {
     root.render(
       <MemoryRouter initialEntries={[initialEntry]}>
         <LanguageProvider>
-          <CaregiverBenefitsDirectory {...props} />
+          <CaregiverBenefitsDirectory referenceDate={REF_DATE} {...props} />
         </LanguageProvider>
       </MemoryRouter>
     );
@@ -32,14 +38,14 @@ function setInputValue(el, value) {
     el.tagName === 'TEXTAREA'
       ? HTMLTextAreaElement.prototype
       : el.tagName === 'SELECT'
-      ? HTMLSelectElement.prototype
-      : HTMLInputElement.prototype;
+        ? HTMLSelectElement.prototype
+        : HTMLInputElement.prototype;
   const setter = Object.getOwnPropertyDescriptor(proto, 'value')?.set;
   setter.call(el, value);
   el.dispatchEvent(new Event(el.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true }));
 }
 
-describe('CaregiverBenefitsDirectory UI & Accessibility (#3693)', () => {
+describe('CaregiverBenefitsDirectory UI & Accessibility (#3693, #3713)', () => {
   beforeEach(() => {
     localStorage.clear();
   });
@@ -56,47 +62,55 @@ describe('CaregiverBenefitsDirectory UI & Accessibility (#3693)', () => {
     vi.restoreAllMocks();
   });
 
-  it('renders semantic comparison table, provenance, and unverified transparency in SSR', () => {
+  it('renders semantic comparison table, skip links, per-rule provenance, related guides, and unverified transparency in SSR', () => {
     const html = renderToStaticMarkup(
       <MemoryRouter initialEntries={['/caregiver-benefits']}>
         <LanguageProvider>
-          <CaregiverBenefitsDirectory />
+          <CaregiverBenefitsDirectory referenceDate={REF_DATE} />
         </LanguageProvider>
       </MemoryRouter>
     );
 
     expect(html).toContain('State-Wise Caregiver &amp; Personal Assistance Benefit Directory');
     expect(html).toContain('There is no universal all-India caregiver cash allowance');
+    expect(html).toContain('Skip to filters');
+    expect(html).toContain('Skip to state comparison');
     expect(html).toContain('scope="col"');
     expect(html).toContain('scope="row"');
-    expect(html).toContain('Awaiting Verification');
-    expect(html).toContain('Official Source');
-    expect(html).toContain('Last Verified');
+    expect(html).toContain('Rule provenance:');
+    expect(html).toContain('Not Found / Awaiting Verification');
+    expect(html).toContain('Personal Assistance Allowance to Differently Abled Persons with High Support Need');
+    expect(html).toContain('/caregiver-checklist');
+    expect(html).toContain('/samarth-navigator');
+    expect(html).toContain('States &amp; UTs tracked: 36');
   });
 
-  it('shows Hindi UI translations and falls back cleanly to English with UntranslatedBadge in Tamil', () => {
+  it('shows Hindi UI translations and falls back cleanly to English with UntranslatedBadge in Hindi, Tamil, and Bengali', () => {
     localStorage.setItem('civicbridge_lang', 'hi');
     const hiHtml = renderToStaticMarkup(
       <MemoryRouter initialEntries={['/caregiver-benefits']}>
         <LanguageProvider>
-          <CaregiverBenefitsDirectory />
+          <CaregiverBenefitsDirectory referenceDate={REF_DATE} />
         </LanguageProvider>
       </MemoryRouter>
     );
     expect(hiHtml).toContain('राज्य-वार देखभालकर्ता एवं व्यक्तिगत सहायता लाभ निर्देशिका');
-    expect(hiHtml).toContain('English only, not translated');
+    expect(hiHtml).toContain('Service guidance shown in English');
+    expect(hiHtml).toContain('Only interface labels are translated. Service guides and official text stay in English.');
 
-    localStorage.setItem('civicbridge_lang', 'ta');
-    const taHtml = renderToStaticMarkup(
-      <MemoryRouter initialEntries={['/caregiver-benefits']}>
-        <LanguageProvider>
-          <CaregiverBenefitsDirectory />
-        </LanguageProvider>
-      </MemoryRouter>
-    );
-    // Tamil lacks caregiverBenefits keys, so it falls back cleanly to English + shows fallback note
-    expect(taHtml).toContain('State-Wise Caregiver &amp; Personal Assistance Benefit Directory');
-    expect(taHtml).toContain('Only interface labels are translated. Service guides and official text stay in English.');
+    for (const code of ['ta', 'bn']) {
+      localStorage.setItem('civicbridge_lang', code);
+      const html = renderToStaticMarkup(
+        <MemoryRouter initialEntries={['/caregiver-benefits']}>
+          <LanguageProvider>
+            <CaregiverBenefitsDirectory referenceDate={REF_DATE} />
+          </LanguageProvider>
+        </MemoryRouter>
+      );
+      expect(html).toContain('State-Wise Caregiver &amp; Personal Assistance Benefit Directory');
+      expect(html).toContain('Service guidance shown in English');
+      expect(html).toContain('Only interface labels are translated. Service guides and official text stay in English.');
+    }
   });
 
   it('handles loading, service-unavailable + retry recovery, and offline states', async () => {
@@ -105,7 +119,7 @@ describe('CaregiverBenefitsDirectory UI & Accessibility (#3693)', () => {
       .fn()
       .mockImplementationOnce(
         () =>
-          new Promise((resolve, reject) => {
+          new Promise((_, reject) => {
             resolveLoad = () => reject(new Error('Network down'));
           })
       )
@@ -123,7 +137,7 @@ describe('CaregiverBenefitsDirectory UI & Accessibility (#3693)', () => {
           publicationDate: null,
           publicationBasis: 'Published on Delhi portal.',
           effectiveDate: null,
-          lastVerifiedDate: '2026-12-18',
+          lastVerifiedDate: '2026-12-23',
           plainLanguageSummary: 'Delhi high support scheme.',
         },
       ]);
@@ -138,8 +152,8 @@ describe('CaregiverBenefitsDirectory UI & Accessibility (#3693)', () => {
     const alert = host.querySelector('[role="alert"]');
     expect(alert?.textContent).toContain('Live directory sync is temporarily unavailable');
     expect(host.textContent).toContain('DEPwD');
+    expect(host.textContent).toContain('The National Trust');
 
-    // Retry Sync clears error alert
     const retryBtn = [...host.querySelectorAll('button')].find((b) =>
       b.textContent.includes('Retry Sync')
     );
@@ -148,15 +162,30 @@ describe('CaregiverBenefitsDirectory UI & Accessibility (#3693)', () => {
     });
     expect(host.querySelector('[role="alert"]')).toBeNull();
 
-    // Trigger offline event
     await act(async () => {
       window.dispatchEvent(new Event('offline'));
     });
     expect(host.textContent).toContain('Offline mode:');
   });
 
-  it('shows empty filter state with reset recovery and rejects PII in search', () => {
+  it('supports jurisdiction filters, plain-language toggle, compare limits, empty state reset, and PII blocking in search', () => {
     mountPage();
+
+    const plainBtn = [...host.querySelectorAll('button')].find((b) =>
+      b.textContent.includes('Plain Language:')
+    );
+    expect(plainBtn?.getAttribute('aria-pressed')).toBe('false');
+    act(() => {
+      plainBtn.click();
+    });
+    expect(plainBtn?.getAttribute('aria-pressed')).toBe('true');
+
+    const statusSelect = host.querySelector('#cb-status-select');
+    act(() => {
+      setInputValue(statusSelect, 'awaiting_verification');
+    });
+    expect(host.textContent).toContain('Karnataka (KA)');
+    expect(host.textContent).toContain('Uttar Pradesh (UP)');
 
     const searchInput = host.querySelector('#cb-search-input');
     act(() => {
@@ -176,17 +205,31 @@ describe('CaregiverBenefitsDirectory UI & Accessibility (#3693)', () => {
       resetBtn.click();
     });
     expect(host.textContent).toContain('Aswasakiranam Caregiver Pension Scheme');
+
+    // Default has 2 compared (DL, KL); adding 3 more reaches max 4 and raises validation alert
+    const addButtons = [...host.querySelectorAll('button')].filter(
+      (b) => b.textContent.startsWith('Add ') && b.textContent.endsWith(' to Compare')
+    );
+    act(() => {
+      addButtons[0].click();
+      addButtons[1].click();
+    });
+    act(() => {
+      addButtons[2].click();
+    });
+    expect(host.querySelector('[role="alert"]')?.textContent).toContain('compare up to 4');
   });
 
-  it('enforces private notes boundaries, export, delete, and excludes notes from share links', () => {
+  it('enforces private notes boundaries, corrupted storage warning, export, delete, and excludes notes from share links', async () => {
+    localStorage.setItem(CAREGIVER_NOTES_STORAGE_KEY, '{broken');
     mountPage();
+    expect(host.textContent).toContain('Saved private caregiver notes could not be read');
 
     const textarea = host.querySelector('#notes-textarea');
     const saveBtn = [...host.querySelectorAll('button')].find(
       (b) => b.textContent.trim() === 'Save Private Note'
     );
 
-    // Reject PII in private note
     act(() => {
       setInputValue(textarea, 'Aadhaar 1234 5678 9012');
     });
@@ -195,7 +238,6 @@ describe('CaregiverBenefitsDirectory UI & Accessibility (#3693)', () => {
     });
     expect(host.querySelector('[role="alert"]')?.textContent).toContain('Rejected:');
 
-    // Save clean note
     act(() => {
       setInputValue(textarea, 'Visit DSWO office on Tuesday morning');
     });
@@ -204,17 +246,15 @@ describe('CaregiverBenefitsDirectory UI & Accessibility (#3693)', () => {
     });
     expect(host.textContent).toContain('Private note saved locally for DL');
 
-    // Shareable link must NOT contain the private note
     const shareBtn = [...host.querySelectorAll('button')].find((b) =>
       b.textContent.includes('Copy Shareable Filter Link')
     );
-    act(() => {
+    await act(async () => {
       shareBtn.click();
     });
     expect(host.textContent).toContain('private notes excluded');
     expect(host.textContent).not.toContain('/caregiver-benefits?.*Tuesday');
 
-    // Export preview
     const exportBtn = [...host.querySelectorAll('button')].find((b) =>
       b.textContent.includes('Export Private Notes')
     );
@@ -225,7 +265,6 @@ describe('CaregiverBenefitsDirectory UI & Accessibility (#3693)', () => {
     expect(pre?.textContent).toContain('Visit DSWO office on Tuesday morning');
     expect(pre?.textContent).toContain('"doNotSharePublicly": true');
 
-    // Delete note
     const deleteBtn = [...host.querySelectorAll('button')].find((b) =>
       b.textContent.includes('Delete State Note')
     );
@@ -234,5 +273,39 @@ describe('CaregiverBenefitsDirectory UI & Accessibility (#3693)', () => {
     });
     expect(host.textContent).toContain('Deleted local note for DL');
     expect(localStorage.length).toBe(0);
+  });
+
+  it('provides high-contrast CSS rules, forced-colors support, and optional Read Aloud speech integration', () => {
+    const css = readFileSync(
+      resolve(process.cwd(), 'src/pages/CaregiverBenefitsDirectory.css'),
+      'utf8'
+    );
+    expect(css).toContain('html[data-high-contrast=\'true\']');
+    expect(css).toContain('@media (forced-colors: active)');
+    expect(css).toContain('overflow-wrap: anywhere');
+
+    const speakMock = vi.fn();
+    const cancelMock = vi.fn();
+    vi.stubGlobal('speechSynthesis', { speak: speakMock, cancel: cancelMock });
+    vi.stubGlobal('SpeechSynthesisUtterance', function MockUtterance(text) {
+      this.text = text;
+    });
+
+    mountPage();
+    const readBtn = [...host.querySelectorAll('button')].find((b) =>
+      b.textContent.includes('Read Aloud')
+    );
+    expect(readBtn).toBeTruthy();
+    act(() => {
+      readBtn.click();
+    });
+    expect(speakMock).toHaveBeenCalledTimes(1);
+    expect(readBtn.getAttribute('aria-pressed')).toBe('true');
+
+    act(() => {
+      root.unmount();
+      root = null;
+    });
+    vi.unstubAllGlobals();
   });
 });
