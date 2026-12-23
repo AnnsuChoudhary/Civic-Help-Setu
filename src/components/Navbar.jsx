@@ -2082,6 +2082,11 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({ to: '/campus-water-sanitation', label: "Student Campus Drinking Water and Sanitation Complaint Tracker", activeTarget: '/campus-water-sanitation' })}
 
               {renderNavLink({
+                to: '/public-crematorium-booking',
+                label: 'Public Crematorium & Burial Ground Booking',
+                icon: FileText
+              })}
+              {renderNavLink({
                 to: '/birth-registration-correction',
                 label: 'Birth Registration Correction Guide',
                 icon: FileText
