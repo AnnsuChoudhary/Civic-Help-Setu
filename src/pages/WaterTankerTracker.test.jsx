@@ -41,6 +41,7 @@ describe('WaterTankerTracker & Components (#724, #4311)', () => {
     expect(html).toContain('Safeguards &amp; Boundaries');
     expect(html).toContain('role="tablist"');
     expect(html).toContain('Authorities &amp; Schedules');
+    expect(html).toContain('Interruption Notices &amp; Transparency Board');
     expect(html).toContain('Ward-Level Transparency');
     expect(html).toContain('Workflow &amp; Authority Map');
     expect(html).toContain('Delhi Jal Board');
@@ -84,6 +85,8 @@ describe('WaterTankerTracker & Components (#724, #4311)', () => {
     expect(html).toContain('Explanatory Citizen Tip (Not an Official Requirement)');
     expect(html).toContain('Maintainer Note:');
     expect(html).toContain('Source Title:');
+    expect(html).toContain('Jurisdiction:');
+    expect(html).toContain('Effective:');
     expect(html).toContain('Issuing Authority:');
     expect(html).toContain('leaves Civic Help Setu');
     expect(html).toContain('not eligibility');
@@ -175,6 +178,18 @@ describe('WaterTankerTracker & Components (#724, #4311)', () => {
     expect(html).toContain('Optional Private Evidence Photo');
     expect(html).toContain('Missed / Undelivered Scheduled Tanker');
     expect(html).toContain('Submit Observation for Review');
+  });
+
+  it('renders integrated Interruption Notices & Transparency Board when initialTab is board', () => {
+    const html = renderToStaticMarkup(
+      <MemoryRouter>
+        <ToastProvider>
+          <WaterTankerTracker initialTab="board" />
+        </ToastProvider>
+      </MemoryRouter>
+    );
+    expect(html).toContain('Public Water Supply Interruption Notice &amp; Tanker Allocation Transparency Board');
+    expect(html).toContain('2026-27');
   });
 });
 
