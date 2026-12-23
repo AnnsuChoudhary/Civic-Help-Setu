@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import guide from '../government-innovation-hub-membership-mentorship-directory.js';
 
-describe('NSOC26 issue 4849 guide module', () => {
+describe('government-innovation-hub-membership-mentorship-directory', () => {
   it('provides an issue-specific catalogue workflow', () => {
     expect(guide.id).toBe('4849');
     expect(guide.title).toContain('Student');
