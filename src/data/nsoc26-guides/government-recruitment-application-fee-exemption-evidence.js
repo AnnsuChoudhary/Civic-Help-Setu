@@ -1,6 +1,6 @@
 export default {
   "id": "4840",
-  "title": "[NSOC26][level2][feature] Student Government Job Application Fee Exemption Evidence Guide",
+  "title": "Student Government Job Application Fee Exemption Evidence Guide",
   "summary": "A checklist for applicants checking whether a public recruitment notice provides an application-fee exemption and what evidence the authority requires.",
   "focus": "Helps applicants interpret the current notice and prepare evidence; it does not determine eligibility or guarantee a fee waiver or refund.",
   "jurisdictionNote": "Fee exemptions, applicant categories, certificate formats, cut-off dates and refund rules vary by recruiting authority, post and notification.",
