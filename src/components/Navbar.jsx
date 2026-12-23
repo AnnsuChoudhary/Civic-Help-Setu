@@ -2224,6 +2224,11 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: FileText
               })}
               {renderNavLink({
+                to: '/ration-portability-troubleshooter',
+                label: 'One Nation One Ration Card Portability Troubleshooter',
+                icon: FileText
+              })}
+              {renderNavLink({
                 to: '/international-support',
                 activeTarget: '/international-support',
                 label: 'International Support Navigator',
