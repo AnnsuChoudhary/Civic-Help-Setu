@@ -39,6 +39,7 @@ import ServiceSubmissionReviewModal from '../components/admin/ServiceSubmissionR
 import CrematoriumCorrectionQueue from '../components/admin/CrematoriumCorrectionQueue';
 import PdsObservationQueue from '../components/admin/PdsObservationQueue';
 import WaterTankerReviewQueue from '../components/admin/WaterTankerReviewQueue';
+import GroundwaterReviewQueue from '../components/groundwater/ReviewQueue';
 import TenderCorrectionQueue from '../components/admin/TenderCorrectionQueue';
 import CommunityFacilityCorrectionQueue from '../components/admin/CommunityFacilityCorrectionQueue';
 import LibraryCorrectionQueue from '../components/admin/LibraryCorrectionQueue';
@@ -1256,6 +1257,7 @@ const Admin = () => {
                 <div style={{ marginTop: '2rem' }}>
                   <WaterTankerReviewQueue />
                 </div>
+                <GroundwaterReviewQueue />
                 <div style={{ marginTop: '2rem' }}>
                   <RentalCorrectionQueue />
                 </div>

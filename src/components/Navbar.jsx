@@ -208,6 +208,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/groundwater-compliance') {
+        return (
+          normalizedPath === '/groundwater-compliance' ||
+          normalizedPath === '/borewell-compliance'
+        );
+      }
+
       if (normalizedTarget === '/cyber-safety-escape-room') {
         return (
           normalizedPath === '/cyber-safety-escape-room' ||
@@ -1443,6 +1450,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({
                 to: '/water-commons-simulator',
                 label: t('nav.waterCommonsSimulator', 'Local Water Commons Simulation'),
+                icon: Droplets
+              })}
+
+              {renderNavLink({
+                to: '/groundwater-compliance',
+                label: 'Groundwater & Borewell Compliance',
                 icon: Droplets
               })}
 
