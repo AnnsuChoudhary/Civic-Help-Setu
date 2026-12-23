@@ -80,5 +80,67 @@ export default {
     "IP India: https://ipindia.gov.in/ — official patent, design and trademark information and e-filing access.",
     "Cell for IPR Promotion and Management: https://cipam.gov.in/ — public IPR awareness and support information.",
     "Use the institution's official IPR cell or incubation centre page for current local assistance details."
-  ]
+  ],
+  "workflow": {
+    "heading": "Patent and intellectual-property support enquiry",
+    "description": "Prepare a non-confidential request to an institutional IPR cell or public patent assistance office.",
+    "fields": [
+      {
+        "name": "institution",
+        "label": "Institution or incubator",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "ipType",
+        "label": "Type of intellectual property",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Patent",
+          "Industrial design",
+          "Trademark",
+          "Copyright",
+          "Not sure"
+        ]
+      },
+      {
+        "name": "inventionStage",
+        "label": "Invention disclosure stage",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Idea only",
+          "Prototype",
+          "Research completed",
+          "Already disclosed or published",
+          "Application already filed"
+        ]
+      },
+      {
+        "name": "supportOffice",
+        "label": "IPR cell or support office",
+        "type": "text",
+        "required": false
+      },
+      {
+        "name": "supportQuestion",
+        "label": "Non-confidential support question",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "officialUrl",
+        "label": "Official IPR cell or Patent Office URL",
+        "type": "url",
+        "required": true
+      }
+    ],
+    "nextSteps": [
+      "Locate the institution's IPR cell or an official public patent support programme.",
+      "Use a non-confidential summary for initial contact; avoid public disclosure of enabling technical details.",
+      "Ask about confidentiality, ownership, inventor attribution, fees and any facilitator arrangement.",
+      "Use the official Patent Office portal and qualified professional advice for formal filings."
+    ]
+  }
 };
