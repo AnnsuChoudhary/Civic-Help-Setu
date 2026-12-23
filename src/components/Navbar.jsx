@@ -2094,6 +2094,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({ to: '/mess-food-safety', label: "Student Mess Food Safety and Hygiene Complaint Route", activeTarget: '/mess-food-safety' })}
               {renderNavLink({ to: '/government-hostel-admission', label: "Student Government Hostel Admission and Waiting-List Process Guide", activeTarget: '/government-hostel-admission' })}
 
+              {renderNavLink({ to: '/wildlife-rescue-routing', label: "Wildlife Rescue & Forest Department Routing", activeTarget: '/wildlife-rescue-routing' })}
               {renderNavLink({ to: '/patient-medical-record-request', label: "Patient Medical Record Copy Request Guide", activeTarget: '/patient-medical-record-request' })}
               {renderNavLink({ to: '/hospital-grievance-escalation', label: "Public Hospital Grievance & Escalation Guide", activeTarget: '/hospital-grievance-escalation' })}
               {renderNavLink({ to: '/blood-bank-licence-directory', label: "Blood Bank Licence & Availability Sources", activeTarget: '/blood-bank-licence-directory' })}

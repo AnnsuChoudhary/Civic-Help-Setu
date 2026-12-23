@@ -32,6 +32,7 @@ import WardAnalyticsDashboard from './pages/WardAnalyticsDashboard';
 
 
 const ResourceExchangePage = lazy(() => import('./components/resource-exchange/ResourceExchangePage'));
+const WildlifeRescueRoutingGuidePage = lazy(() => import('./pages/WildlifeRescueRoutingGuidePage'));
 const PatientMedicalRecordRequestPage = lazy(() => import('./pages/PatientMedicalRecordRequestPage'));
 const HospitalGrievanceEscalationGuidePage = lazy(() => import('./pages/HospitalGrievanceEscalationGuidePage'));
 const BloodBankLicenceSourceGuidePage = lazy(() => import('./pages/BloodBankLicenceSourceGuidePage'));
@@ -1397,6 +1398,7 @@ function AppRoot() {
                             <Route path="/bus-stop-accessibility" element={<StudentGuide4532 />} />
                             <Route path="/disability-udid-navigator" element={<StudentGuide4511 />} />
 
+                            <Route path="/wildlife-rescue-routing" element={<WildlifeRescueRoutingGuidePage />} />
                             <Route path="/patient-medical-record-request" element={<PatientMedicalRecordRequestPage />} />
                             <Route path="/hospital-grievance-escalation" element={<HospitalGrievanceEscalationGuidePage />} />
                             <Route path="/blood-bank-licence-directory" element={<BloodBankLicenceSourceGuidePage />} />
