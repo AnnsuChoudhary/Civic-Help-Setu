@@ -1,3 +1,4 @@
+import EducationBarriers from '../components/educationBarriers/EducationBarriers';
 import { useState } from 'react';
 import {
   CRITERIA,
@@ -54,6 +55,8 @@ export default function AccessibilityConformanceTrackerPage() {
       <div className="container" style={{ maxWidth: 900 }}>
         <h1>Accessibility conformance tracker</h1>
         <p>{NO_CLAIM_NOTICE}</p>
+        <EducationBarriers />
+        <h2>Local accessibility findings</h2>
         <p aria-live="polite">
           <strong>
             {totals.open} open, {totals.fixed} fixed awaiting check, {totals.verified} verified.{' '}
