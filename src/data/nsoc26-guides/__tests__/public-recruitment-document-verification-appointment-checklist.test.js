@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import guide from '../public-recruitment-document-verification-appointment-checklist.js';
 
-describe('NSOC26 issue 4843 guide module', () => {
+describe('public-recruitment-document-verification-appointment-checklist', () => {
   it('provides a complete official-notice workflow', () => {
     expect(guide.id).toBe('4843');
     expect(guide.title).toContain('Student');
