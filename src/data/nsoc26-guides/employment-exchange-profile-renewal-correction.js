@@ -1,6 +1,6 @@
 export default {
   "id": "4839",
-  "title": "[NSOC26][level2][feature] Student Public Employment Exchange Profile Renewal and Correction Guide",
+  "title": "Student Public Employment Exchange Profile Renewal and Correction Guide",
   "summary": "A State/UT-aware guide to renewing an employment-exchange registration, correcting profile details and finding the responsible district office.",
   "focus": "Helps jobseekers identify official renewal and correction routes; it does not guarantee registration validity, job matching or placement.",
   "jurisdictionNote": "Renewal periods, correction rules, required documents and district employment-office contacts are administered by the relevant State/UT employment service.",
