@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { WATER_NOTICES } from '../data/waterNotices.js';
 import { NOTICE_KINDS, buildBoard, forArea } from '../services/waterNoticeService.js';
+import WaterSupplyTransparencyBoard from '../features/3838-water-supply-notice-tanker-board/WaterSupplyTransparencyBoard.jsx';
 
 const field = { display: 'block', width: '100%', maxWidth: '100%', padding: '0.5em', margin: '0.25em 0 1em' };
 const kindLabel = (id) => NOTICE_KINDS.find((kind) => kind.id === id)?.label;
@@ -71,7 +72,15 @@ export default function WaterNoticesPage({ notices = WATER_NOTICES, now }) {
         {board.rejected.length > 0 && (
           <p>{board.rejected.length} record(s) are hidden because the source, area or times are missing or invalid.</p>
         )}
-        <p><Link to="/">Back to home</Link></p>
+
+        <div style={{ marginTop: '1.5rem' }}>
+          <WaterSupplyTransparencyBoard referenceNow={now} />
+        </div>
+
+        <p style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '1.25rem' }}>
+          <Link to="/water-tanker">Open Municipal Water Tanker Tracker</Link>
+          <Link to="/">Back to home</Link>
+        </p>
       </div>
     </div>
   );
