@@ -4,7 +4,7 @@ import guide from '../government-recruitment-application-fee-exemption-evidence.
 describe('government-recruitment-application-fee-exemption-evidence', () => {
   it('exposes a complete guide to the existing NSOC26 catalogue', () => {
     expect(guide.id).toBe('4840');
-    expect(guide.title).toBe('[NSOC26][level2][feature] Student Government Job Application Fee Exemption Evidence Guide');
+    expect(guide.title).toBe('Student Government Job Application Fee Exemption Evidence Guide');
     expect(guide.steps).toHaveLength(6);
     expect(guide.checklist).toHaveLength(6);
     expect(guide.scenarios.length).toBeGreaterThanOrEqual(3);
