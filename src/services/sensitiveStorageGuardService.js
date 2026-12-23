@@ -530,6 +530,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated, account-isolated private meter reading comparisons, inspection records, edited summaries, and cleaned attachment metadata (zero raw files, Aadhaar, PAN, full consumer account numbers, phone numbers, or credentials)'
   },
+  'chs_benefit_payment_reversal_v1': {
+    owner: 'Civic/BenefitPaymentReversalAssistant',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent and scoped per account reference; supports export, immediate deletion, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated, account-isolated private benefit payment reversal checklist progress, masked intake details, edited summary drafts, and cleaned attachment metadata (zero raw files, Aadhaar, PAN, full bank accounts, OTPs, or credentials)'
+  },
   'chs_fra_claim_workspace_v1': {
     owner: 'Civic/ForestRightsWorkspace',
     storageType: 'localStorage',

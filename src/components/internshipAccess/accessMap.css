@@ -1,0 +1,43 @@
+.internship-access {
+  overflow-wrap: anywhere;
+}
+.internship-access .access-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  align-items: center;
+  gap: 1rem;
+  margin-block: 1rem;
+}
+.internship-access svg {
+  display: block;
+  width: 100%;
+  background: #eef6f5;
+  border-radius: 1rem;
+  fill: #152944;
+  font: 600 15px system-ui;
+}
+.internship-access button {
+  display: block;
+  width: 100%;
+  padding: .8rem;
+  margin-block: .4rem;
+  text-align: left;
+  border: 1px solid currentColor;
+  border-radius: .5rem;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.internship-access button[aria-pressed=true] {
+  background: #126054;
+  color: white;
+}
+.internship-access summary {
+  cursor: pointer;
+  padding-block: .8rem;
+  font-weight: 600;
+}
+.internship-access :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
