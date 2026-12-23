@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import guide from '../employment-exchange-profile-renewal-correction.js';
 
-describe('NSOC26 issue 4839 guide module', () => {
+describe('employment-exchange-profile-renewal-correction', () => {
   it('provides a complete State/UT-aware catalogue workflow', () => {
     expect(guide.id).toBe('4839');
     expect(guide.title).toContain('Student');
