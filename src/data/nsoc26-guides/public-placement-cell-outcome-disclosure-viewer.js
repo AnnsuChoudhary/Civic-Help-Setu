@@ -80,5 +80,65 @@ export default {
     "National Institutional Ranking Framework: https://www.nirfindia.org/ — institutional data and methodology.",
     "University Grants Commission: https://www.ugc.gov.in/ — higher-education information.",
     "Use the institution's official placement report, annual report and accreditation disclosures."
-  ]
+  ],
+  "workflow": {
+    "heading": "Placement outcome disclosure review",
+    "description": "Review institution-published placement outcomes with clear cohort, period and metric definitions.",
+    "fields": [
+      {
+        "name": "institution",
+        "label": "Institution and campus",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "programme",
+        "label": "Programme or graduating cohort",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "period",
+        "label": "Reporting academic year",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "reportUrl",
+        "label": "Official placement report URL",
+        "type": "url",
+        "required": true
+      },
+      {
+        "name": "placedCount",
+        "label": "Published placed-student count",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "cohortCount",
+        "label": "Published eligible cohort denominator",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "metric",
+        "label": "Metric definition and exclusions",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "query",
+        "label": "Clarification needed from placement cell",
+        "type": "textarea",
+        "required": false
+      }
+    ],
+    "nextSteps": [
+      "Locate the institution's official placement disclosure or annual report.",
+      "Check the reporting period, eligible cohort and definitions for placed students, offers and compensation.",
+      "Record exclusions, off-campus outcomes and methodology caveats before comparing figures.",
+      "Ask the placement cell for clarification when denominators or definitions are missing; do not infer individual outcomes."
+    ]
+  }
 };
