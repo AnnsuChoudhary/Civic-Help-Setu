@@ -80,5 +80,66 @@ export default {
     "Ministry of Women and Child Development: https://wcd.gov.in/ — official policy information.",
     "National Commission for Women: https://ncw.nic.in/ — public complaint and support information.",
     "Use the institution's current Internal Committee policy and applicable statutory authority guidance."
-  ]
+  ],
+  "workflow": {
+    "heading": "Campus Internal Complaints Committee contact and process",
+    "description": "Prepare a safe enquiry about the institution's Internal Complaints Committee (ICC), reporting route and support arrangements.",
+    "fields": [
+      {
+        "name": "institution",
+        "label": "Institution and campus",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "committee",
+        "label": "ICC or designated contact",
+        "type": "text",
+        "required": false
+      },
+      {
+        "name": "issueType",
+        "label": "Enquiry type",
+        "type": "select",
+        "required": true,
+        "options": [
+          "How to contact ICC",
+          "Confidentiality and process",
+          "Interim support measures",
+          "Accessibility arrangement",
+          "Status or next step"
+        ]
+      },
+      {
+        "name": "preferredChannel",
+        "label": "Safe contact channel",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Official email",
+          "In-person appointment",
+          "Institution portal",
+          "Other published route"
+        ]
+      },
+      {
+        "name": "officialUrl",
+        "label": "Official institution ICC page or policy URL",
+        "type": "url",
+        "required": true
+      },
+      {
+        "name": "support",
+        "label": "Non-sensitive support or accessibility request",
+        "type": "textarea",
+        "required": false
+      }
+    ],
+    "nextSteps": [
+      "Locate the institution's official ICC page, policy and currently published contact details.",
+      "Ask about confidentiality, complaint format, support person, interim measures and expected process.",
+      "Use a safe official channel and share sensitive details only with the authorised committee.",
+      "Keep acknowledgements and seek emergency or specialist support where immediate safety is at risk."
+    ]
+  }
 };
