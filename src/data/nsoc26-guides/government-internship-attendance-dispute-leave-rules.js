@@ -80,5 +80,60 @@ export default {
     "Ministry of Skill Development and Entrepreneurship: https://www.msde.gov.in/ — official skill and internship programme information.",
     "National Career Service: https://www.ncs.gov.in/ — official career and employment services.",
     "Use the specific internship cohort notice, host department's attendance policy and published grievance procedure."
-  ]
+  ],
+  "workflow": {
+    "heading": "Internship attendance and leave clarification",
+    "description": "Prepare a documented query about attendance entries, leave rules or an internship attendance dispute.",
+    "fields": [
+      {
+        "name": "department",
+        "label": "Government department or host institution",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "programme",
+        "label": "Internship programme and cohort",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "period",
+        "label": "Attendance period in question",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "issue",
+        "label": "Attendance or leave issue",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Incorrect attendance entry",
+          "Leave request",
+          "Medical or authorised absence",
+          "Attendance shortfall notice",
+          "Portal mismatch"
+        ]
+      },
+      {
+        "name": "policyUrl",
+        "label": "Official internship policy or notice URL",
+        "type": "url",
+        "required": true
+      },
+      {
+        "name": "summary",
+        "label": "Factual summary and dates",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "nextSteps": [
+      "Retrieve the current internship order, attendance policy and leave provisions.",
+      "Compare attendance records with approved leave or supervisor communications.",
+      "Raise a factual correction request with the designated internship coordinator.",
+      "Keep the written response and follow the published review or appeal route if available."
+    ]
+  }
 };
