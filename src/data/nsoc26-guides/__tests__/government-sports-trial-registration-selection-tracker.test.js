@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import guide from '../government-sports-trial-registration-selection-tracker.js';
 
-describe('NSOC26 issue 4853 guide module', () => {
+describe('government-sports-trial-registration-selection-tracker', () => {
   it('provides an issue-specific catalogue workflow', () => {
     expect(guide.id).toBe('4853');
     expect(guide.title).toContain('Student');
