@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import guide from '../internship-completion-certificate-correction.js';
 
-describe('NSOC26 issue 4846 guide module', () => {
+describe('internship-completion-certificate-correction', () => {
   it('provides an issue-specific internship workflow', () => {
     expect(guide.id).toBe('4846');
     expect(guide.title).toContain('Student');
