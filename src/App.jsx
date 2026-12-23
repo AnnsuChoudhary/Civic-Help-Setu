@@ -33,6 +33,24 @@ import WardAnalyticsDashboard from './pages/WardAnalyticsDashboard';
 
 const ResourceExchangePage = lazy(() => import('./components/resource-exchange/ResourceExchangePage'));
 const PropertyTaxObjectionGuide = lazy(() => import('./pages/PropertyTaxObjectionGuide'));
+const SewerSepticServiceGuidePage = lazy(() => import('./pages/SewerSepticServiceGuidePage'));
+const MunicipalWaterConnectionGuidePage = lazy(() => import('./pages/MunicipalWaterConnectionGuidePage'));
+const MunicipalStormwaterGuidePage = lazy(() => import('./pages/MunicipalStormwaterGuidePage'));
+const BuildingPlanApprovalGuide = lazy(() => import('./pages/BuildingPlanApprovalGuide'));
+const OccupancyCompletionCertificateGuide = lazy(() => import('./pages/OccupancyCompletionCertificateGuide'));
+const LandMutationFollowupGuide = lazy(() => import('./pages/LandMutationFollowupGuide'));
+const LandMapDiscrepancyGuide = lazy(() => import('./pages/LandMapDiscrepancyGuide'));
+const WaterBillArrearsRebateGuide = lazy(() => import('./pages/WaterBillArrearsRebateGuide'));
+const RooftopSolarNetMeteringGuidePage = lazy(() => import('./pages/RooftopSolarNetMeteringGuidePage'));
+const ElectricityMeterTestingGuidePage = lazy(() => import('./pages/ElectricityMeterTestingGuidePage'));
+const SepticWorkerSafetyGuide = lazy(() => import('./pages/SepticWorkerSafetyGuide'));
+const PublicToiletAccessibilityAudit = lazy(() => import('./pages/PublicToiletAccessibilityAudit'));
+const CommunityFacilityBookingGuide = lazy(() => import('./pages/CommunityFacilityBookingGuide'));
+const FireNocRenewalGuide = lazy(() => import('./pages/FireNocRenewalGuide'));
+const DisasterReliefCompensationGuide = lazy(() => import('./pages/DisasterReliefCompensationGuide'));
+const HeatwaveShelterDirectory = lazy(() => import('./pages/HeatwaveShelterDirectory'));
+const PublicCrematoriumBooking = lazy(() => import('./pages/PublicCrematoriumBooking'));
+const BirthRegistrationCorrectionGuide = lazy(() => import('./pages/BirthRegistrationCorrectionGuide'));
 const StudentGuide4531 = lazy(() => import('./pages/StudentGuide4531'));
 const StudentGuide4530 = lazy(() => import('./pages/StudentGuide4530'));
 const StudentGuide4529 = lazy(() => import('./pages/StudentGuide4529'));
@@ -380,6 +398,7 @@ const AccessibilityAccommodationDirectoryWorkspace = lazy(() => import('./pages/
 const OfficeClosureCalendarPage = lazy(() => import('./pages/OfficeClosureCalendarPage'));
 const CounterAppointmentWorkspace = lazy(() => import('./pages/CounterAppointmentWorkspace'));
 const OfficeServiceHoursWorkspace = lazy(() => import('./pages/OfficeServiceHoursWorkspace'));
+const OfficeTokenDisruptionMonitorPage = lazy(() => import('./pages/OfficeTokenDisruptionMonitorPage'));
 const OfficeQueueObservatoryWorkspace = lazy(() => import('./pages/OfficeQueueObservatoryWorkspace'));
 const QueueTokenFairnessFeedbackPage = lazy(() => import('./pages/QueueTokenFairnessFeedbackPage'));
 const TransportLostAndFoundWorkspace = lazy(() => import('./pages/TransportLostAndFoundWorkspace'));
@@ -850,6 +869,9 @@ function AppRoot() {
                             <Route path="/queue-staffing" element={<CounterDemandForecastingWorkspace />} />
                             <Route path="/office-queue-observatory" element={<OfficeQueueObservatoryWorkspace />} />
                             <Route path="/queue-observatory" element={<OfficeQueueObservatoryWorkspace />} />
+                            <Route path="/office-token-monitor" element={<OfficeTokenDisruptionMonitorPage />} />
+                            <Route path="/counter-disruption-monitor" element={<OfficeTokenDisruptionMonitorPage />} />
+                            <Route path="/services/office-token-monitor" element={<OfficeTokenDisruptionMonitorPage />} />
                             <Route path="/queue-feedback" element={<QueueTokenFairnessFeedbackPage />} />
                             <Route path="/queue-token-fairness" element={<QueueTokenFairnessFeedbackPage />} />
                             <Route path="/transport-lost-and-found" element={<TransportLostAndFoundWorkspace />} />
@@ -1338,6 +1360,11 @@ function AppRoot() {
                             <Route path="/bus-stop-accessibility" element={<StudentGuide4532 />} />
                             <Route path="/disability-udid-navigator" element={<StudentGuide4511 />} />
 
+                            <Route path="/sewer-septic-service-guide" element={<SewerSepticServiceGuidePage />} />
+                            <Route path="/municipal-water-connection-guide" element={<MunicipalWaterConnectionGuidePage />} />
+                            <Route path="/municipal-stormwater-reporting" element={<MunicipalStormwaterGuidePage />} />
+                            <Route path="/rooftop-solar-net-metering" element={<RooftopSolarNetMeteringGuidePage />} />
+                            <Route path="/electricity-meter-testing-dispute" element={<ElectricityMeterTestingGuidePage />} />
                             <Route path="/campus-road-safety" element={<StudentGuide4533 />} />
                             <Route path="/first-time-voter-guide" element={<StudentGuide4534 />} />
                             <Route path="/aadhaar-update" element={<StudentGuide4535 />} />
@@ -1348,6 +1375,19 @@ function AppRoot() {
                             <Route path="/internship-work-hours-safety" element={<InternshipWorkHoursSafetyPage />} />
                             <Route path="/internship-certificate-resolution" element={<InternshipCertificateLetterPage />} />
                             <Route path="/property-tax-objection" element={<PropertyTaxObjectionGuide />} />
+                            <Route path="/building-plan-approval" element={<BuildingPlanApprovalGuide />} />
+                            <Route path="/occupancy-completion-certificate" element={<OccupancyCompletionCertificateGuide />} />
+                            <Route path="/land-mutation-followup" element={<LandMutationFollowupGuide />} />
+                            <Route path="/land-map-discrepancy" element={<LandMapDiscrepancyGuide />} />
+                            <Route path="/water-bill-arrears-rebate" element={<WaterBillArrearsRebateGuide />} />
+                            <Route path="/septic-worker-safety" element={<SepticWorkerSafetyGuide />} />
+                            <Route path="/public-toilet-accessibility-audit" element={<PublicToiletAccessibilityAudit />} />
+                            <Route path="/community-facility-booking" element={<CommunityFacilityBookingGuide />} />
+                            <Route path="/fire-noc-renewal" element={<FireNocRenewalGuide />} />
+                            <Route path="/disaster-relief-compensation" element={<DisasterReliefCompensationGuide />} />
+                            <Route path="/heatwave-shelter-directory" element={<HeatwaveShelterDirectory />} />
+                            <Route path="/public-crematorium-booking" element={<PublicCrematoriumBooking />} />
+                            <Route path="/birth-registration-correction" element={<BirthRegistrationCorrectionGuide />} />
                             <Route path="*" element={<NotFound />} />
                           </Routes>
                         </Suspense>

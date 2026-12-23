@@ -1,0 +1,8 @@
+.internship-calendar { margin-block: 1rem; line-height: 1.55; overflow-wrap: anywhere; }
+.programme-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap: 1rem; }
+.internship-calendar article, .internship-calendar fieldset { border: 1px solid #78909c; border-radius: .75rem; min-width: 0; padding: 1rem; margin-block: .75rem; }
+.internship-calendar label { display: block; padding-block: .45rem; cursor: pointer; }
+.internship-calendar :is(select,input[type=date]) { display: block; max-width: 100%; font: inherit; min-height: 44px; }
+.internship-calendar :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.internship-calendar a { text-decoration: underline; }
+.calendar-alert { display: block; border-inline-start: .3rem solid #bb6200; padding-inline-start: .65rem; }

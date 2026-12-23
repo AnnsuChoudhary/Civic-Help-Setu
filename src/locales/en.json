@@ -4,6 +4,7 @@
     "services": "Services",
     "translationWorkspace": "Translation Workspace",
     "nearby": "Nearby Centers",
+    "officeTokenMonitor": "Office Token & Disruption Monitor",
     "track": "Track Status",
     "assistant": "AI Assistant",
     "vault": "Doc Vault",
@@ -430,5 +431,15 @@
     "pageTitle_plain": "Plan a Cool, Safe & Accessible Neighbourhood",
     "pageSubtitle": "Place shade, drainage, drinking water points, accessible routes, and cooling spaces across a synthetic ward under budget and climate constraints.",
     "pageSubtitle_plain": "Practice placing trees, drains, water taps, smooth paths, and cool rooms inside a pretend ward budget."
+  },
+  "otm": {
+    "title": "Public Office Appointment Token & Counter Disruption Monitor",
+    "subtitle": "Check published office timings, appointment or token requirements, counter availability notices, and safely log repeated service disruptions.",
+    "tabs": {
+      "browse": "Office Timings & Notices",
+      "report": "Report Disruption (Private)",
+      "checklist": "Checklist & Summary",
+      "moderation": "Source Review & Appeals"
+    }
   }
 }
