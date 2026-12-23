@@ -118,12 +118,14 @@ export function deleteAllPrepNotes(storage = getStorage()) {
  * Exports device-only notes as a clean JSON string with a privacy disclaimer.
  */
 export function exportPrepNotesJson(storage = getStorage()) {
-  const entries = readPrepNotesMap(storage);
+  const store = getStorage(storage);
+  if (!store) throw new Error('Browser storage is unavailable on this device.');
+  const entries = readPrepNotesMap(store);
   return JSON.stringify(
     {
       exportedAt: new Date().toISOString(),
       privacyNotice:
-        'Device-only preparation notes from Civic Help Setu Inclusive Education Locator. Contains no child records or server-side identifiers.',
+        'Device-only preparation notes from Civic Help Setu Inclusive Education Locator. Private export stored unencrypted in your browser — check before sharing and clear shared devices.',
       entries,
     },
     null,
