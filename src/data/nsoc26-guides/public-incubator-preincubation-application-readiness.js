@@ -1,6 +1,6 @@
 export default {
   "id": "4850",
-  "title": "[NSOC26][level2][feature] Student Public Incubator Pre-Incubation Application Readiness Guide",
+  "title": "Student Public Incubator Pre-Incubation Application Readiness Guide",
   "summary": "A preparation workflow for students applying to public incubators and pre-incubation programmes, covering notices, pitch materials and official selection follow-up.",
   "focus": "Helps applicants prepare and verify requirements; it does not score ventures, predict selection or promise incubation support.",
   "jurisdictionNote": "Programme eligibility, application windows, intellectual-property terms, facilities, grants and selection criteria vary by incubator and cohort.",
