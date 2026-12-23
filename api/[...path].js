@@ -110,6 +110,7 @@ import performanceBudgetChecks from "./_lib/handlers/performance-budget-checks.j
 import privacySafeAnalytics from "./_lib/handlers/privacy-safe-analytics.js";
 import contentChangeSummary from "./_lib/handlers/content-change-summary.js";
 import privacySafeServiceFeedback from "./_lib/handlers/privacy-safe-service-feedback.js";
+import worksReviews from "./_lib/handlers/works-reviews.js";
 import publicNoticeArchive from "./_lib/handlers/public-notice-archive.js";
 import catalogCompletenessScore from "./_lib/handlers/catalog-completeness-score.js";
 import officialUrlValidator from "./_lib/handlers/official-url-validator.js";
@@ -329,6 +330,7 @@ const baseHandlers = {
   "pension-life-certificate": pensionLifeCertificate,
   "privacy-safe-analytics": privacySafeAnalytics,
   "public-notice-archive": publicNoticeArchive,
+  "works-reviews": worksReviews,
   "property-tax-objection": propertyTaxObjection,
   "catalog-completeness-score": catalogCompletenessScore,
   "certificate-readiness": certificateReadiness,
