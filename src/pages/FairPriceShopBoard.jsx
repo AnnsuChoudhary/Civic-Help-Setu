@@ -1,3 +1,4 @@
+import PdsMonitor from '../components/pds/monitor/PdsMonitor';
 import { useState, useMemo } from 'react';
 import StandardPageHeader from '../components/common/StandardPageHeader';
 import PdsShopCard from '../components/pds/PdsShopCard';
@@ -164,6 +165,8 @@ export default function FairPriceShopBoard() {
           onReset={handleResetFilters}
           totalResults={filteredShops.length}
         />
+
+        <PdsMonitor shops={filteredShops} failed={Boolean(loadError)} />
 
         {/* Results Section */}
         <div style={{ marginBottom: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
