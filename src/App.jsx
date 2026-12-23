@@ -32,6 +32,7 @@ import WardAnalyticsDashboard from './pages/WardAnalyticsDashboard';
 
 
 const ResourceExchangePage = lazy(() => import('./components/resource-exchange/ResourceExchangePage'));
+const SewerSepticServiceGuidePage = lazy(() => import('./pages/SewerSepticServiceGuidePage'));
 const MunicipalWaterConnectionGuidePage = lazy(() => import('./pages/MunicipalWaterConnectionGuidePage'));
 const MunicipalStormwaterGuidePage = lazy(() => import('./pages/MunicipalStormwaterGuidePage'));
 const BuildingPlanApprovalGuide = lazy(() => import('./pages/BuildingPlanApprovalGuide'));
@@ -1358,6 +1359,7 @@ function AppRoot() {
                             <Route path="/bus-stop-accessibility" element={<StudentGuide4532 />} />
                             <Route path="/disability-udid-navigator" element={<StudentGuide4511 />} />
 
+                            <Route path="/sewer-septic-service-guide" element={<SewerSepticServiceGuidePage />} />
                             <Route path="/municipal-water-connection-guide" element={<MunicipalWaterConnectionGuidePage />} />
                             <Route path="/municipal-stormwater-reporting" element={<MunicipalStormwaterGuidePage />} />
                             <Route path="/rooftop-solar-net-metering" element={<RooftopSolarNetMeteringGuidePage />} />
