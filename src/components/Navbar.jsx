@@ -2283,7 +2283,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: 'International Support Navigator',
                 icon: Globe2
               })}
-              {renderNavLink({ to: '/nsoc26-guides', activeTarget: '/nsoc26-guides', label: 'NSOC26 Public Service Guides', icon: BookOpen })}
+              {renderNavLink({ to: '/nsoc26-guides', activeTarget: '/nsoc26-guides', label: 'Guide', icon: BookOpen })}
             </div>
 
             {/* PERSONAL ACCOUNT */}
