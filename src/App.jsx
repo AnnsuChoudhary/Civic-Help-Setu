@@ -32,6 +32,7 @@ import WardAnalyticsDashboard from './pages/WardAnalyticsDashboard';
 
 
 const ResourceExchangePage = lazy(() => import('./components/resource-exchange/ResourceExchangePage'));
+const BiomedicalWasteAuthorisationGuidePage = lazy(() => import('./pages/BiomedicalWasteAuthorisationGuidePage'));
 const ConstructionWorkerWelfareGuide = lazy(() => import('./pages/ConstructionWorkerWelfareGuide'));
 const NoisePermissionInformationPage = lazy(() => import('./pages/NoisePermissionInformationPage'));
 const ConstructionDustEvidenceGuidePage = lazy(() => import('./pages/ConstructionDustEvidenceGuidePage'));
@@ -1379,6 +1380,7 @@ function AppRoot() {
                             <Route path="/bus-stop-accessibility" element={<StudentGuide4532 />} />
                             <Route path="/disability-udid-navigator" element={<StudentGuide4511 />} />
 
+                            <Route path="/biomedical-waste-authorisation" element={<BiomedicalWasteAuthorisationGuidePage />} />
                             <Route path="/noise-permission-information" element={<NoisePermissionInformationPage />} />
                             <Route path="/construction-dust-complaint-guide" element={<ConstructionDustEvidenceGuidePage />} />
                             <Route path="/public-health-facility-board" element={<PublicHealthFacilityBoardPage />} />
