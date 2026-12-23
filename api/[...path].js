@@ -55,6 +55,7 @@ import knowledgeProvenance from "./_lib/handlers/knowledge-provenance.js";
 import libraryCorrections from "./_lib/handlers/library-corrections.js";
 import formFieldTranslationMemory from "./_lib/handlers/form-field-translation-memory.js";
 import libraryResourceDirectory from "./_lib/handlers/library-resource-directory.js";
+import pdsReview from "./_lib/handlers/pds-review.js";
 import pdsObservations from "./_lib/handlers/pds-observations.js";
 import pensionLifeCertificate from "./_lib/handlers/pension-life-certificate.js";
 import parkMaintenanceSchedule from "./_lib/handlers/park-maintenance-schedule.js";
@@ -307,6 +308,7 @@ const baseHandlers = {
   "office-verification-campaigns": officeVerificationCampaigns,
   "open-contracting-analytics": openContractingAnalytics,
   "pds-observations": pdsObservations,
+  "pds-review": pdsReview,
   "park-maintenance-schedule": parkMaintenanceSchedule,
   "counter-appointments": counterAppointments,
   "office-service-hours": officeServiceHours,
