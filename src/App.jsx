@@ -32,6 +32,8 @@ import WardAnalyticsDashboard from './pages/WardAnalyticsDashboard';
 
 
 const ResourceExchangePage = lazy(() => import('./components/resource-exchange/ResourceExchangePage'));
+const SeniorPensionLifeCertificateGuide = lazy(() => import('./pages/SeniorPensionLifeCertificateGuide'));
+const NSOC26GuideCatalogue = lazy(() => import('./pages/NSOC26GuideCatalogue'));
 const RationHouseholdCorrectionGuide = lazy(() => import('./pages/RationHouseholdCorrectionGuide'));
 const RationPortabilityTroubleshooter = lazy(() => import('./pages/RationPortabilityTroubleshooter'));
 const EWasteCollectionLocatorPage = lazy(() => import('./pages/EWasteCollectionLocatorPage'));
@@ -1407,6 +1409,9 @@ function AppRoot() {
                             <Route path="/internship-stipend-navigator" element={<InternshipStipendNavigatorPage />} />
                             <Route path="/internship-work-hours-safety" element={<InternshipWorkHoursSafetyPage />} />
                             <Route path="/internship-certificate-resolution" element={<InternshipCertificateLetterPage />} />
+                            <Route path="/nsoc26-guides" element={<NSOC26GuideCatalogue />} />
+                            <Route path="/nsoc26-guides/:issueId" element={<NSOC26GuideCatalogue />} />
+                            <Route path="/senior-pension-life-certificate" element={<SeniorPensionLifeCertificateGuide />} />
                             <Route path="/ration-household-correction" element={<RationHouseholdCorrectionGuide />} />
                             <Route path="/ration-portability-troubleshooter" element={<RationPortabilityTroubleshooter />} />
                             <Route path="/construction-worker-welfare" element={<ConstructionWorkerWelfareGuide />} />
