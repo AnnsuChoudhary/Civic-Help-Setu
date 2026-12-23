@@ -1,6 +1,6 @@
 export default {
   "id": "4847",
-  "title": "[NSOC26][level2][feature] Student Public Research Ethics Approval and Student Project Permission Guide",
+  "title": "Student Public Research Ethics Approval and Student Project Permission Guide",
   "summary": "A pre-research checklist to help students identify the appropriate ethics review body, institutional permissions and official application materials.",
   "focus": "Explains how to prepare for institutional review; it does not grant ethics approval, assess a protocol or authorise data collection.",
   "jurisdictionNote": "Ethics review requirements depend on research design, participants, data sensitivity, institution, discipline and applicable regulatory guidance.",
