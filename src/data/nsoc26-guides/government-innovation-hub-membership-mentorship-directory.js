@@ -80,5 +80,66 @@ export default {
     "Atal Innovation Mission: https://aim.gov.in/ — public innovation hub and programme information.",
     "Startup India: https://www.startupindia.gov.in/ — public startup ecosystem resources.",
     "Use the host institution's official innovation hub membership, mentor directory and access policy."
-  ]
+  ],
+  "workflow": {
+    "heading": "Innovation hub membership and mentorship enquiry",
+    "description": "Prepare a targeted enquiry to a government-supported innovation hub or institutional mentorship office.",
+    "fields": [
+      {
+        "name": "hub",
+        "label": "Innovation hub and host institution",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "state",
+        "label": "State / UT and district",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "supportType",
+        "label": "Support requested",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Membership",
+          "Mentorship",
+          "Workspace",
+          "Prototype support",
+          "Funding referral"
+        ]
+      },
+      {
+        "name": "applicantStage",
+        "label": "Applicant or project stage",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Student idea",
+          "Prototype",
+          "Registered startup",
+          "Research project"
+        ]
+      },
+      {
+        "name": "officialUrl",
+        "label": "Official hub or programme URL",
+        "type": "url",
+        "required": true
+      },
+      {
+        "name": "questions",
+        "label": "Questions for the hub",
+        "type": "textarea",
+        "required": false
+      }
+    ],
+    "nextSteps": [
+      "Confirm the hub through the host institution or government department's official directory.",
+      "Check membership eligibility, fees, facilities, mentor selection and programme dates.",
+      "Ask how mentor matching, confidentiality and intellectual-property ownership are handled.",
+      "Keep the official application acknowledgement and written programme terms."
+    ]
+  }
 };
