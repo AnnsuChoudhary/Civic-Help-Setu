@@ -81,4 +81,6 @@ export default {
     "National Government Services Portal: https://services.india.gov.in/ — discover State/UT public programme channels.",
     "Use the official State/UT department, university or programme operator's current centre directory and intake notice. Check publication date, academic year and last-verified date."
   ]
+,
+  workflow:{heading:"Public coaching centre search and intake tracker",description:"Track public coaching options and published intake notices without assuming seats or open applications.",fields:[{name:"state",label:"State / UT",required:true},{name:"exam",label:"Target examination",required:true},{name:"subject",label:"Subject / course"},{name:"centre",label:"Centre / programme name"},{name:"authority",label:"Responsible department",type:"select",options:["State department","Central programme","Public university","Other","Not verified"],required:true},{name:"notice",label:"Official intake notice URL",type:"url"},{name:"status",label:"Published intake status",type:"select",options:["Open as notice states","Closed","Upcoming","No notice found","Unverified"],required:true}],nextSteps:["Check official notice for eligibility, dates, schedule and seats.","Confirm centre operation and enrolment channel with the responsible public institution.","Record notice date and recheck before travelling or submitting documents."]}
 };
