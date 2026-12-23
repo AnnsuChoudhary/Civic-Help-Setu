@@ -1,6 +1,6 @@
 export default {
   "id": "4846",
-  "title": "[NSOC26][level2][feature] Student Public Internship Completion Certificate Correction Guide",
+  "title": "Student Public Internship Completion Certificate Correction Guide",
   "summary": "A correction workflow for errors in publicly supported internship completion certificates, including verification of the issuing authority and evidence preparation.",
   "focus": "Helps students request correction through the issuer; it does not create certificates or verify internship completion independently.",
   "jurisdictionNote": "Certificate formats, correction eligibility, issuing offices and supporting documents vary by programme, host institution and academic year.",
