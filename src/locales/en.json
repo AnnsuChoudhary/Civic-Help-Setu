@@ -45,6 +45,7 @@
     "civicLanguageDecoder": "Civic Language Decoder",
     "municipalContractMonitor": "Municipal Contract Monitor",
     "disabilityGrievanceNavigator": "Disability Grievance & Commissioner Navigator",
+    "legalGuardianshipPlanner": "Legal Guardianship LLC Planner",
     "pwdDisasterSupport": "PwD Disaster & Device Support",
     "publicHealthEntitlementGuide": "Disability Public Health Coverage",
     "migrantWelfarePortability": "Migrant Welfare Portability",
@@ -457,5 +458,19 @@
       "checklist": "Checklist & Summary",
       "moderation": "Source Review & Appeals"
     }
+  },
+  "legalGuardianshipPlanner": {
+    "eyebrow": "The National Trust Act, 1999 · Sections 13–17",
+    "badge": "Source-Verified · Not Legal Advice",
+    "title": "National Trust Legal Guardianship: Local Level Committee Application Planner",
+    "subtitle": "Step-by-step procedural planner for Local Level Committee (LLC) jurisdiction, Form A preparation, supporting documents, guardian role limits, Form C/D returns, review/renewal, and Section 17 grievance routes.",
+    "plannerHeading": "1. Step-by-Step LLC Application Planner",
+    "plannerSubheading": "Select coarse, non-identifying options to build a procedural preparation plan. Do not enter names, dates of birth, Aadhaar, or UDID numbers.",
+    "generatePlanBtn": "Build Step-by-Step LLC Plan",
+    "rulesHeading": "2. Verified National Trust Rules, Forms & Provenance",
+    "documentsHeading": "3. Supporting Documents & Post-Appointment Checklist",
+    "directoryHeading": "4. Local Level Committee Jurisdiction Directory",
+    "grievanceHeading": "5. Role Boundaries, Review & Grievance Routes",
+    "notesHeading": "6. Private Preparation Notes (Browser-Only & Consent-Gated)"
   }
 }
