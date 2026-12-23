@@ -132,6 +132,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/office-token-monitor') {
+        return (
+          normalizedPath === '/office-token-monitor' ||
+          normalizedPath === '/counter-disruption-monitor' ||
+          normalizedPath === '/services/office-token-monitor'
+        );
+      }
+
       if (normalizedTarget === '/early-intervention-directory') {
         return (
           normalizedPath === '/early-intervention-directory' ||
@@ -1370,6 +1378,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/office-token-monitor',
+                activeTarget: '/office-token-monitor',
+                label: t('nav.officeTokenMonitor', 'Office Token & Disruption Monitor'),
+                icon: MonitorCheck
+              })}
+
+              {renderNavLink({
                 to: '/crematorium-directory',
                 label: 'Crematorium Directory',
                 icon: Users
@@ -2072,7 +2087,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({ to: '/mess-food-safety', label: "Student Mess Food Safety and Hygiene Complaint Route", activeTarget: '/mess-food-safety' })}
               {renderNavLink({ to: '/government-hostel-admission', label: "Student Government Hostel Admission and Waiting-List Process Guide", activeTarget: '/government-hostel-admission' })}
 
+              {renderNavLink({ to: '/sewer-septic-service-guide', label: "Sewer Connection & Septic Service Guide", activeTarget: '/sewer-septic-service-guide' })}
+              {renderNavLink({ to: '/municipal-water-connection-guide', label: "Municipal Water Connection & Meter Guide", activeTarget: '/municipal-water-connection-guide' })}
+              {renderNavLink({ to: '/rooftop-solar-net-metering', label: "Rooftop Solar Net-Metering Application Guide", activeTarget: '/rooftop-solar-net-metering' })}
+              {renderNavLink({ to: '/electricity-meter-testing-dispute', label: "Electricity Meter Testing & Billing Dispute Guide", activeTarget: '/electricity-meter-testing-dispute' })}
               {renderNavLink({ to: '/public-library-access', label: "Student Public Library Membership and Digital Resource Access Guide", activeTarget: '/public-library-access' })}
+              {renderNavLink({ to: '/municipal-stormwater-reporting', label: "Stormwater Drain Blockage Reporting Guide", activeTarget: '/municipal-stormwater-reporting' })}
               {renderNavLink({ to: '/placement-fee-fraud', label: "Student Recruitment Drive Fee and Placement Fraud Awareness", activeTarget: '/placement-fee-fraud' })}
               {renderNavLink({ to: '/placement-cell-standards', label: "Student Placement Cell Service Standards and Complaint Route", activeTarget: '/placement-cell-standards' })}
               {renderNavLink({ to: '/apprenticeship-profile-correction', label: "Student Apprenticeship Portal Profile and Contract Correction Guide", activeTarget: '/apprenticeship-profile-correction' })}
@@ -2081,6 +2101,81 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({ to: '/campus-electricity-complaint', label: "Student Campus Electricity and Power-Outage Service Complaint Guide", activeTarget: '/campus-electricity-complaint' })}
               {renderNavLink({ to: '/campus-water-sanitation', label: "Student Campus Drinking Water and Sanitation Complaint Tracker", activeTarget: '/campus-water-sanitation' })}
 
+{renderNavLink({
+                to: '/heatwave-shelter-directory',
+                label: 'Heatwave & Cold-Wave Shelter Directory',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/public-crematorium-booking',
+                label: 'Public Crematorium & Burial Ground Booking',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/birth-registration-correction',
+                label: 'Birth Registration Correction Guide',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/disaster-relief-compensation',
+                label: 'Disaster Relief Compensation Guide',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/fire-noc-renewal',
+                label: 'Fire NOC Renewal & Inspection Guide',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/community-facility-booking',
+                label: 'Public Park & Community Facility Booking',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/public-toilet-accessibility-audit',
+                label: 'Public Toilet Accessibility Audit Reporter',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/septic-worker-safety',
+                label: 'Septic Tank Worker Safety & Provider Verification',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/water-bill-arrears-rebate',
+                label: 'Municipal Water Bill Arrears & Rebate Guide',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/land-map-discrepancy',
+                label: 'Digitised Land Map Boundary Discrepancy Reporting',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/land-mutation-followup',
+                label: 'Land Record Mutation Application & Status Follow-up',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/occupancy-completion-certificate',
+                label: 'Occupancy & Completion Certificate Navigator',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/building-plan-approval',
+                label: 'Municipal Building Plan Approval Status Guide',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/property-tax-objection',
+                label: 'Municipal Property Tax Assessment Objection',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/vendor-digital-payment-grievance',
+                label: 'Street Vendor Digital Payment Grievance',
+                icon: FileText
+              })}
               {renderNavLink({
                 to: '/migrant-worker-continuity',
                 label: 'Migrant Worker Inter-State Document & Benefit Continuity',
