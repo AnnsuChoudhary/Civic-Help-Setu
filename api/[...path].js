@@ -49,6 +49,7 @@ import crematorium from "./_lib/handlers/crematorium-corrections.js";
 import emailPreferences from "./_lib/handlers/email/preferences.js";
 import emailVerify from "./_lib/handlers/email/verify.js";
 import fireCompliance from "./_lib/handlers/fire-compliance-feedback.js";
+import internshipDisclosures from "./_lib/handlers/internship-disclosures.js";
 import schemeRuleReview from "./_lib/handlers/scheme-rule-review.js";
 import knowledgeProvenance from "./_lib/handlers/knowledge-provenance.js";
 import libraryCorrections from "./_lib/handlers/library-corrections.js";
@@ -290,6 +291,7 @@ const baseHandlers = {
   "heat-relief-observations": heatReliefObservations,
   "heatwave-cooling-directory": heatReliefObservations,
   "knowledge-provenance": knowledgeProvenance,
+  "internship-disclosures": internshipDisclosures,
   "scheme-rule-review": schemeRuleReview,
   "civic-release-ledger": civicReleaseLedger,
   "library-corrections": libraryCorrections,
