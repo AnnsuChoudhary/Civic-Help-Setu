@@ -1,6 +1,6 @@
 export default {
   "id": "4852",
-  "title": "[NSOC26][level2][feature] Student Public Science Fair and Olympiad Participation Support Directory",
+  "title": "Student Public Science Fair and Olympiad Participation Support Directory",
   "summary": "A source-led directory framework for government-supported science fairs and olympiads, including nomination routes, calendars and participation notices.",
   "focus": "Helps students locate official participation information; it does not guarantee entry, funding, travel support or selection.",
   "jurisdictionNote": "Competition eligibility, nomination rules, age bands, deadlines, event dates and support vary by organiser, State/UT and edition.",
