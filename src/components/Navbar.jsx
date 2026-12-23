@@ -429,6 +429,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/legal-guardianship-planner') {
+        return (
+          normalizedPath === '/legal-guardianship-planner' ||
+          normalizedPath === '/services/legal-guardianship-planner'
+        );
+      }
+
       if (normalizedTarget === '/learn/facility-maintenance-priority') {
         return (
           normalizedPath === '/learn/facility-maintenance-priority' ||
@@ -1360,6 +1367,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/legal-guardianship-planner',
+                activeTarget: '/legal-guardianship-planner',
+                label: t('nav.legalGuardianshipPlanner', 'Legal Guardianship LLC Planner'),
+                icon: Scale
+              })}
+
+              {renderNavLink({
                 to: '/scholarship-reconciliation',
                 activeTarget: '/scholarship-reconciliation',
                 label: t('nav.scholarshipReconciliation', 'Scholarship Reconciliation'),
@@ -2283,7 +2297,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: 'International Support Navigator',
                 icon: Globe2
               })}
-              {renderNavLink({ to: '/nsoc26-guides', activeTarget: '/nsoc26-guides', label: 'NSOC26 Public Service Guides', icon: BookOpen })}
+              {renderNavLink({ to: '/nsoc26-guides', activeTarget: '/nsoc26-guides', label: 'Guide', icon: BookOpen })}
             </div>
 
             {/* PERSONAL ACCOUNT */}
