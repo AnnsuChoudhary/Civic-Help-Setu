@@ -162,6 +162,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/medicine-price-control') {
+        return (
+          normalizedPath === '/medicine-price-control' ||
+          normalizedPath === '/essential-drug-price-comparison' ||
+          normalizedPath === '/services/medicine-price-control'
+        );
+      }
+
       if (normalizedTarget === '/product-recalls') {
         return (
           normalizedPath === '/product-recalls' ||
@@ -213,6 +221,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
           normalizedPath === '/water-commons-simulator' ||
           normalizedPath === '/water-commons' ||
           normalizedPath === '/watershed-simulation'
+        );
+      }
+
+      if (normalizedTarget === '/groundwater-compliance') {
+        return (
+          normalizedPath === '/groundwater-compliance' ||
+          normalizedPath === '/borewell-compliance'
         );
       }
 
@@ -1455,6 +1470,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/groundwater-compliance',
+                label: 'Groundwater & Borewell Compliance',
+                icon: Droplets
+              })}
+
+              {renderNavLink({
                 to: '/pds-shops',
                 label: 'Fair Price Shops (PDS)',
                 icon: Store
@@ -1799,6 +1820,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/clinical-establishment-explorer',
                 activeTarget: '/clinical-establishment-explorer',
                 label: 'Clinical Establishment & Facility Explorer',
+                icon: HeartPulse
+              })}
+
+              {renderNavLink({
+                to: '/medicine-price-control',
+                activeTarget: '/medicine-price-control',
+                label: 'Medicine Price-Control & Essential Drugs',
                 icon: HeartPulse
               })}
 

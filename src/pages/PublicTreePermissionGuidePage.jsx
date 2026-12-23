@@ -1,4 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import TreeRecords from '../components/treeRecords/TreeRecords';
+import { useEffect, useMemo, useState } from 'react';
 
 const CONFIG = {
   title: 'Public Tree Pruning & Felling Permission Guide',
@@ -265,11 +266,12 @@ export default function PublicTreePermissionGuidePage() {
     return () => window.clearTimeout(timer);
   }, [copied]);
 
+  const [openedAt] = useState(Date.now);
   const stale = useMemo(() => {
     const parsed = parseDateLocal(checkedOn);
     if (!parsed) return true;
-    return Date.now() - parsed.getTime() > 90 * 86400000;
-  }, [checkedOn]);
+    return parsed.getTime() > openedAt || openedAt - parsed.getTime() > 90 * 86400000;
+  }, [checkedOn, openedAt]);
 
   const note = useMemo(
     () =>
@@ -319,6 +321,8 @@ export default function PublicTreePermissionGuidePage() {
         <strong>Important:</strong> {CONFIG.warning} No live municipal or regulator feed is
         connected.
       </div>
+
+      <TreeRecords />
 
       <div className="civic-grid">
         <section className="civic-card">
