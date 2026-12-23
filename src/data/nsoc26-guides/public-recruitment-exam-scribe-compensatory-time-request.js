@@ -80,5 +80,66 @@ export default {
     "Department of Empowerment of Persons with Disabilities: https://depwd.gov.in/ — official disability-rights and accessibility information.",
     "National Testing Agency: https://nta.ac.in/ — examination notices and candidate accommodation instructions.",
     "Use the recruiting board's current examination notice, prescribed forms and official candidate helpdesk."
-  ]
+  ],
+  "workflow": {
+    "heading": "Scribe and compensatory-time request planner",
+    "description": "Prepare an accommodation request using the examination authority's current rules and published deadline.",
+    "fields": [
+      {
+        "name": "authority",
+        "label": "Examining authority",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "exam",
+        "label": "Examination and cycle",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "candidateType",
+        "label": "Accommodation requested",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Scribe",
+          "Compensatory time",
+          "Both",
+          "Other permitted accommodation"
+        ]
+      },
+      {
+        "name": "noticeUrl",
+        "label": "Official examination accommodation notice URL",
+        "type": "url",
+        "required": true
+      },
+      {
+        "name": "requestStage",
+        "label": "Request stage",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Not started",
+          "Documents being prepared",
+          "Submitted",
+          "Clarification requested",
+          "Approved or declined"
+        ]
+      },
+      {
+        "name": "arrangement",
+        "label": "Accessibility or examination arrangement query",
+        "type": "textarea",
+        "required": false
+      }
+    ],
+    "nextSteps": [
+      "Read the current examination notice and accommodation rules for the candidate category.",
+      "Check the prescribed certificate, format, scribe eligibility and application deadline.",
+      "Submit the request and supporting documents only through the authority's official channel.",
+      "Retain written approval and confirm the permitted arrangement before examination day."
+    ]
+  }
 };
