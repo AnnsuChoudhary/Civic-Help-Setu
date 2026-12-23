@@ -699,6 +699,22 @@ const Services = () => {
             >
               Scholarship reconciliation &amp; verification
             </Link>
+            <Link
+              to="/utility-meter-evidence"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Meter reading &amp; bill correction evidence
+            </Link>
             <DirectoryKeyboardHelp />
             <SelectedServicesCsvExportControl services={filteredServices} />
           </div>

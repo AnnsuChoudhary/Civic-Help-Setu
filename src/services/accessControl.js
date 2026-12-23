@@ -102,6 +102,8 @@ export const PERMISSIONS = {
   'legalSources.manage': { roles: ['admin'], resource: 'civicbridge_legal_sources_v1', description: 'Create, edit, or supersede legal sources' },
   'legalSources.review': { roles: ['admin'], resource: 'civicbridge_legal_sources_v1', description: 'Review, approve, publish or roll back legal source versions' },
   'glossary.write': { roles: ['admin'], resource: 'civicbridge_custom_glossary_v1', description: 'Add, edit, verify, or review plain-language glossary terminology entries' },
+  'utilityMeterEvidence.review': { roles: ['admin'], resource: 'chs_utility_meter_evidence_v1', description: 'Approve, request correction, reject, or retire utility meter evidence sources and submissions' },
+  'utilityMeterEvidence.audit': { roles: ['admin'], resource: 'chs_utility_meter_evidence_v1', description: 'Inspect utility meter evidence source moderation audit logs' },
 };
 
 export class PermissionDeniedError extends Error {
