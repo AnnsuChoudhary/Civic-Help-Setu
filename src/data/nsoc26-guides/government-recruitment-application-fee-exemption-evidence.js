@@ -80,5 +80,66 @@ export default {
     "Union Public Service Commission: https://upsc.gov.in/ — official recruitment notifications and fee instructions.",
     "Staff Selection Commission: https://ssc.gov.in/ — official recruitment application notices.",
     "Use the exact recruitment advertisement and official candidate helpdesk for the current cycle."
-  ]
+  ],
+  "workflow": {
+    "heading": "Recruitment application fee exemption evidence planner",
+    "description": "Check a specific recruitment notice for fee exemption rules and prepare only the evidence it requires.",
+    "fields": [
+      {
+        "name": "authority",
+        "label": "Recruiting authority",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "post",
+        "label": "Post and advertisement number",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "category",
+        "label": "Candidate category in the notice",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "clause",
+        "label": "Exact exemption clause",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "noticeUrl",
+        "label": "Official recruitment notice URL",
+        "type": "url",
+        "required": true
+      },
+      {
+        "name": "feeStatus",
+        "label": "Application fee status",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Not paid",
+          "Paid",
+          "Payment pending",
+          "Exemption claimed",
+          "Refund query"
+        ]
+      },
+      {
+        "name": "evidence",
+        "label": "Evidence requested by notice",
+        "type": "textarea",
+        "required": false
+      }
+    ],
+    "nextSteps": [
+      "Read the fee section of the exact advertisement and any corrigenda.",
+      "Verify that the candidate category and circumstances match the published exemption clause.",
+      "Submit only the requested evidence through the official application portal.",
+      "Retain the application and payment or exemption acknowledgement; do not assume a refund or exemption."
+    ]
+  }
 };
