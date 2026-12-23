@@ -429,6 +429,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/legal-guardianship-planner') {
+        return (
+          normalizedPath === '/legal-guardianship-planner' ||
+          normalizedPath === '/services/legal-guardianship-planner'
+        );
+      }
+
       if (normalizedTarget === '/learn/facility-maintenance-priority') {
         return (
           normalizedPath === '/learn/facility-maintenance-priority' ||
@@ -1357,6 +1364,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 activeTarget: '/samarth-navigator',
                 label: t('nav.samarthNavigator', 'Samarth Respite-Care Navigator'),
                 icon: Home
+              })}
+
+              {renderNavLink({
+                to: '/legal-guardianship-planner',
+                activeTarget: '/legal-guardianship-planner',
+                label: t('nav.legalGuardianshipPlanner', 'Legal Guardianship LLC Planner'),
+                icon: Scale
               })}
 
               {renderNavLink({
