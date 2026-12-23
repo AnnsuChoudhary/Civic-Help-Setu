@@ -102,6 +102,9 @@ export const PERMISSIONS = {
   'legalSources.manage': { roles: ['admin'], resource: 'civicbridge_legal_sources_v1', description: 'Create, edit, or supersede legal sources' },
   'legalSources.review': { roles: ['admin'], resource: 'civicbridge_legal_sources_v1', description: 'Review, approve, publish or roll back legal source versions' },
   'glossary.write': { roles: ['admin'], resource: 'civicbridge_custom_glossary_v1', description: 'Add, edit, verify, or review plain-language glossary terminology entries' },
+  'benefitReversal.submit': { roles: ['citizen', 'admin'], resource: 'chs_benefit_payment_reversal_v1', description: 'Submit source staleness, conflict, or correction flags for review' },
+  'benefitReversal.review': { roles: ['admin'], resource: 'chs_benefit_payment_reversal_v1', description: 'Approve, request correction, reject, or retire benefit payment reversal sources and submissions' },
+  'benefitReversal.audit': { roles: ['admin'], resource: 'chs_benefit_payment_reversal_v1', description: 'Inspect benefit payment reversal source moderation audit logs' },
 };
 
 export class PermissionDeniedError extends Error {
