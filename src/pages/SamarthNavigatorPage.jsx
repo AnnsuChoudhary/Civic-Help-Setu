@@ -1,3 +1,4 @@
+import GuardianshipPlanner from '../components/guardianship/GuardianshipPlanner';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
@@ -368,6 +369,8 @@ export default function SamarthNavigatorPage({
         <div className="sn-sr-only" role="status" aria-live="polite">
           {liveAnnouncement}
         </div>
+
+        <GuardianshipPlanner language={language} offline={isOffline} />
 
         {/* 1. Scheme Guide */}
         <section className="sn-panel" aria-labelledby="samarth-rules-heading">
@@ -777,6 +780,8 @@ export default function SamarthNavigatorPage({
             </ul>
           </div>
         </section>
+
+        <p><a href="#llc-planner">Plan a National Trust guardianship application</a></p>
 
         {/* 4. Private Family / Care Notes (Local-Only) */}
         <section className="sn-panel" aria-labelledby="samarth-notes-heading">
