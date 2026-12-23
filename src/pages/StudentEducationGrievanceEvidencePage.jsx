@@ -1,3 +1,4 @@
+import DelayDashboard from '../components/studentDelays/DelayDashboard';
 import AppealIndex from '../components/educationAppeals/AppealIndex';
 import { useMemo, useState } from 'react';
 
@@ -64,6 +65,7 @@ URL.revokeObjectURL(url);
 <p
   role="note">Authority-specific information only. Confirm the current notice before acting.</p>
 </header>
+<DelayDashboard />
 <AppealIndex />
  <section
   className="card">
