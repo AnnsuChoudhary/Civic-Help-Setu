@@ -1,4 +1,5 @@
-{
+// Guide data module. Export the object so Vite can load it through import.meta.glob.
+export default {
   "id": "4836",
   "title": "Student Apprenticeship Contract Modification and Early Exit Checklist",
   "summary": "Prepare a safe, documented route for requesting apprenticeship contract amendments or ending an apprenticeship before its scheduled completion.",
@@ -137,4 +138,4 @@
       "Obtain written confirmation of the final contract status and any training-record or settlement steps."
     ]
   }
-}
+};
