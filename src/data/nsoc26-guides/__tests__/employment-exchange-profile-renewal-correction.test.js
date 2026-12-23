@@ -2,17 +2,17 @@ import { describe, expect, it } from 'vitest';
 import guide from '../employment-exchange-profile-renewal-correction.js';
 
 describe('employment-exchange-profile-renewal-correction', () => {
-  it('provides a complete State/UT-aware catalogue workflow', () => {
+  it('exposes a complete guide to the existing NSOC26 catalogue', () => {
     expect(guide.id).toBe('4839');
-    expect(guide.title).toContain('Student');
-    expect(guide.steps.length).toBeGreaterThanOrEqual(5);
-    expect(guide.checklist.length).toBeGreaterThanOrEqual(5);
-    expect(guide.scenarios.length).toBeGreaterThanOrEqual(2);
+    expect(guide.title).toBe('Student Public Employment Exchange Profile Renewal and Correction Guide');
+    expect(guide.steps).toHaveLength(6);
+    expect(guide.checklist).toHaveLength(6);
+    expect(guide.scenarios.length).toBeGreaterThanOrEqual(3);
     expect(guide.sourceHints.some((source) => source.includes('https://'))).toBe(true);
   });
-  it('does not invent registration validity or fee exemption outcomes', () => {
-    const text = JSON.stringify(guide).toLowerCase();
-    expect(text).toMatch(/does not|do not|not assume|varies/);
-    expect(text).toMatch(/official|authority|portal/);
+  it('contains no promise of an official decision or live transaction', () => {
+    const content = JSON.stringify(guide).toLowerCase();
+    expect(content).toMatch(/does not|do not|not guarantee|not assume/);
+    expect(content).toMatch(/official|authority|notice|policy/);
   });
 });

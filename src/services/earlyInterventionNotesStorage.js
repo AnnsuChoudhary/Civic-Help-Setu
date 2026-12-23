@@ -143,13 +143,14 @@ export function deleteAllCaregiverNotes(storage = getStorage()) {
 }
 
 export function exportCaregiverNotesJson(storage = getStorage(), exportedAt = new Date().toISOString()) {
+  if (!storage) throw new Error('Browser storage unavailable.');
   const notes = readAllCaregiverNotes(storage);
   const payload = {
     schemaVersion: 1,
     scope: 'civic-help-setu-early-intervention-caregiver-notes',
     exportedAt,
     privacyNotice:
-      'Device-local preparation notes only. Contains no child PII, diagnosis, or medical records.',
+      'Device-local preparation notes only. Private export. Check for personal information before sharing.',
     entries: notes,
   };
   return JSON.stringify(payload, null, 2);

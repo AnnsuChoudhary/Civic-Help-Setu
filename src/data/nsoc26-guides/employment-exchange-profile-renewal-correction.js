@@ -1,85 +1,85 @@
 export default {
   "id": "4839",
   "title": "Student Public Employment Exchange Profile Renewal and Correction Guide",
-  "summary": "A State/UT-aware guide to renewing an employment-exchange registration, correcting profile details and finding the responsible district office.",
-  "focus": "Helps jobseekers identify official renewal and correction routes; it does not guarantee registration validity, job matching or placement.",
-  "jurisdictionNote": "Renewal periods, correction rules, required documents and district employment-office contacts are administered by the relevant State/UT employment service.",
+  "summary": "A practical guide for students to verify public employment-exchange registration, update profile details and check renewal requirements.",
+  "focus": "Helps users locate the correct State/UT employment service and prepare profile updates; it does not renew a registration or guarantee job referrals.",
+  "jurisdictionNote": "Registration validity, renewal intervals, profile fields, required documents and job-matching services vary by State/UT employment department and portal.",
   "steps": [
     {
-      "title": "Identify the responsible authority and record",
-      "detail": "Identify the State/UT employment exchange where the registration is held and the district office responsible for the profile."
+      "title": "Identify the registration authority",
+      "detail": "Check whether the employment exchange is operated by the State/UT employment department or another authorised public body."
     },
     {
-      "title": "Locate the current official portal or notice",
-      "detail": "Find the official State/UT employment portal and confirm whether renewal is online, in person or supported by both routes."
+      "title": "Retrieve the official registration record",
+      "detail": "Use the official portal's secure login or the local exchange office to locate the registration reference."
     },
     {
-      "title": "Check the applicable renewal or exemption rule",
-      "detail": "Check the portal's current renewal period, grace or lapse instructions and whether a new registration is required after expiry."
+      "title": "Check renewal and validity rules",
+      "detail": "Read the current State/UT instructions for renewal windows, late renewal, inactivity and re-registration."
     },
     {
-      "title": "Prepare the required evidence safely",
-      "detail": "Review the profile fields that need correction, such as qualification, experience, contact or district, and identify the proof requested by the authority."
+      "title": "Review profile information",
+      "detail": "Check education, skills, contact details and employment preferences; update only through the official authenticated channel."
     },
     {
-      "title": "Use the official correction, renewal or payment route",
-      "detail": "Use the official account recovery route if access is lost; never share passwords, OTPs or full identity numbers with an intermediary."
+      "title": "Prepare correction evidence",
+      "detail": "Use the documents requested by the portal or exchange office and avoid sharing passwords, OTPs or full identity numbers."
     },
     {
-      "title": "Retain acknowledgement and verify the updated record",
-      "detail": "Submit the renewal or correction request through the authorised portal or district office and retain the registration acknowledgement and updated profile confirmation."
+      "title": "Save the renewed or corrected acknowledgement",
+      "detail": "Retain the reference and verify the updated status; separately check whether the portal offers vacancies or referrals."
     }
   ],
   "checklist": [
     {
-      "id": "item-1",
-      "label": "Confirm the authority, district and current cycle",
-      "detail": "Identify the State/UT employment exchange where the registration is held and the district office responsible for the profile."
+      "id": "employment-exchange-profile-renewal-correction-1",
+      "label": "Identify the registration authority",
+      "detail": "Check whether the employment exchange is operated by the State/UT employment department or another authorised public body."
     },
     {
-      "id": "item-2",
-      "label": "Save the current official notice or portal instructions",
-      "detail": "Find the official State/UT employment portal and confirm whether renewal is online, in person or supported by both routes."
+      "id": "employment-exchange-profile-renewal-correction-2",
+      "label": "Retrieve the official registration record",
+      "detail": "Use the official portal's secure login or the local exchange office to locate the registration reference."
     },
     {
-      "id": "item-3",
-      "label": "Check the relevant eligibility, renewal or fee rule",
-      "detail": "Check the portal's current renewal period, grace or lapse instructions and whether a new registration is required after expiry."
+      "id": "employment-exchange-profile-renewal-correction-3",
+      "label": "Check renewal and validity rules",
+      "detail": "Read the current State/UT instructions for renewal windows, late renewal, inactivity and re-registration."
     },
     {
-      "id": "item-4",
-      "label": "Prepare only the required supporting evidence",
-      "detail": "Review the profile fields that need correction, such as qualification, experience, contact or district, and identify the proof requested by the authority."
+      "id": "employment-exchange-profile-renewal-correction-4",
+      "label": "Review profile information",
+      "detail": "Check education, skills, contact details and employment preferences; update only through the official authenticated channel."
     },
     {
-      "id": "item-5",
-      "label": "Submit through the authorised channel",
-      "detail": "Use the official account recovery route if access is lost; never share passwords, OTPs or full identity numbers with an intermediary."
+      "id": "employment-exchange-profile-renewal-correction-5",
+      "label": "Prepare correction evidence",
+      "detail": "Use the documents requested by the portal or exchange office and avoid sharing passwords, OTPs or full identity numbers."
     },
     {
-      "id": "item-6",
-      "label": "Save acknowledgement and written confirmation",
-      "detail": "Submit the renewal or correction request through the authorised portal or district office and retain the registration acknowledgement and updated profile confirmation."
+      "id": "employment-exchange-profile-renewal-correction-6",
+      "label": "Save the renewed or corrected acknowledgement",
+      "detail": "Retain the reference and verify the updated status; separately check whether the portal offers vacancies or referrals."
     }
   ],
   "scenarios": [
     {
       "title": "Registration appears expired",
-      "response": "Check the State/UT portal's current lapse and renewal policy; do not assume the old registration remains active."
+      "response": "Check the State/UT rule for renewal or fresh registration before creating a second account."
     },
     {
-      "title": "The district or qualification is incorrect",
-      "response": "Use the portal's published correction route or ask the district employment exchange which supporting proof is required."
+      "title": "Education details cannot be edited online",
+      "response": "Contact the official employment exchange and ask which supporting certificate or in-person verification is required."
     },
     {
-      "title": "The portal is unavailable",
-      "response": "Use the State/UT department's official contact directory to ask about an in-person or alternate channel and record the enquiry."
+      "title": "A profile update is complete but no vacancy appears",
+      "response": "Profile registration is not a job offer; check the portal's vacancy and referral process separately."
     }
   ],
   "sourceHints": [
-    "National Career Service: https://www.ncs.gov.in/ — Government of India employment services and career support.",
-    "Ministry of Labour and Employment: https://labour.gov.in/ — official employment policy and department information.",
-    "Use the relevant State/UT employment exchange portal and district employment office's current renewal/correction instructions."
+    "National Career Service: https://www.ncs.gov.in/ — Government of India's career and employment services portal.",
+    "National Government Services Portal: https://services.india.gov.in/ — discover State/UT employment exchange services.",
+    "Use the relevant State/UT employment department and employment exchange's current registration rules."
   ],
   "workflow": {
     "heading": "Employment exchange profile renewal and correction planner",
