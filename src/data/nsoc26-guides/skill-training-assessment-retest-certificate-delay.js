@@ -1,4 +1,5 @@
-{
+// Guide data module. Export the object so Vite can load it through import.meta.glob.
+export default {
   "id": "4838",
   "title": "Student Skill Training Assessment Re-Test and Certificate Delay Guide",
   "summary": "A practical route for checking skill-assessment results, understanding the awarding body's re-test process and following up on delayed certificates.",
@@ -143,4 +144,4 @@
       "Record the publication date and last-verified date; do not rely on an unofficial promised release date."
     ]
   }
-}
+};
