@@ -2072,6 +2072,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({ to: '/mess-food-safety', label: "Student Mess Food Safety and Hygiene Complaint Route", activeTarget: '/mess-food-safety' })}
               {renderNavLink({ to: '/government-hostel-admission', label: "Student Government Hostel Admission and Waiting-List Process Guide", activeTarget: '/government-hostel-admission' })}
 
+              {renderNavLink({ to: '/public-health-facility-board', label: "Public Health Facility Service & Referral Board", activeTarget: '/public-health-facility-board' })}
               {renderNavLink({ to: '/public-library-access', label: "Student Public Library Membership and Digital Resource Access Guide", activeTarget: '/public-library-access' })}
               {renderNavLink({ to: '/placement-fee-fraud', label: "Student Recruitment Drive Fee and Placement Fraud Awareness", activeTarget: '/placement-fee-fraud' })}
               {renderNavLink({ to: '/placement-cell-standards', label: "Student Placement Cell Service Standards and Complaint Route", activeTarget: '/placement-cell-standards' })}
