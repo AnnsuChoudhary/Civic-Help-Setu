@@ -1,6 +1,6 @@
 export default {
   "id": "4856",
-  "title": "[NSOC26][level2][feature] Student Public Transport Pass Lost Card Replacement Guide",
+  "title": "Student Public Transport Pass Lost Card Replacement Guide",
   "summary": "A practical checklist for reporting a lost student transport pass, checking whether blocking is supported and applying for replacement through the issuing operator.",
   "focus": "Explains the steps to verify with the pass issuer; it does not block a card or quote a universal replacement fee.",
   "jurisdictionNote": "Lost-card blocking, replacement charges, concession eligibility and application channels vary by transport operator, State/UT and pass type.",
