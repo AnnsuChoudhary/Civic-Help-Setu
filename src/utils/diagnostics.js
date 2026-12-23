@@ -292,6 +292,8 @@ export const ROUTE_PATTERNS = [
   '/cross-border-scam-guide',
   '/overseas-scam-reporting',
   '/services/cross-border-scam-guide',
+  '/ddrs-directory',
+  '/services/ddrs-directory',
 ];
 
 export const UNKNOWN_ROUTE = '/[other]';

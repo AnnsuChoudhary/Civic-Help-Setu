@@ -270,6 +270,7 @@ const CorrectionBannerWorkflowPage = lazy(() => import('./pages/CorrectionBanner
 const TransitConcessionsDirectory = lazy(() => import('./pages/TransitConcessionsDirectory'));
 const FareRevisionExplainerPage = lazy(() => import('./pages/FareRevisionExplainerPage'));
 const EarlyInterventionDirectoryPage = lazy(() => import('./pages/EarlyInterventionDirectoryPage'));
+const DdrsDirectoryPage = lazy(() => import('./pages/DdrsDirectoryPage'));
 const ProductRecallAggregatorPage = lazy(() => import('./pages/ProductRecallAggregatorPage'));
 const InclusiveEducationLocator = lazy(() => import('./pages/InclusiveEducationLocator'));
 const UnclaimedPropertyGuidePage = lazy(() => import('./pages/UnclaimedPropertyGuidePage'));
@@ -783,6 +784,8 @@ function AppRoot() {
                             <Route path="/services/fare-revision-explainer" element={<FareRevisionExplainerPage />} />
                             <Route path="/early-intervention-directory" element={<EarlyInterventionDirectoryPage />} />
                             <Route path="/services/early-intervention-directory" element={<EarlyInterventionDirectoryPage />} />
+                            <Route path="/ddrs-directory" element={<DdrsDirectoryPage />} />
+                            <Route path="/services/ddrs-directory" element={<DdrsDirectoryPage />} />
                             <Route path="/product-recalls" element={<ProductRecallAggregatorPage />} />
                             <Route path="/services/product-recalls" element={<ProductRecallAggregatorPage />} />
                             <Route path="/inclusive-education-locator" element={<InclusiveEducationLocator />} />

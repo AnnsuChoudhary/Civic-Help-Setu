@@ -609,6 +609,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Only stored when explicit device-local consent is enabled; supports JSON draft export, immediate deletion, and full purge on consent withdrawal',
     consentRequired: true,
     description: 'Consent-gated private medicine price-control journey stage, checklist progress, and sanitized non-PII notes (zero OTPs, passwords, Aadhaar, ABHA, PAN, phone, email, or prescription files)'
+  },
+  'chs_ddrs_directory_notes_v1': {
+    owner: 'Civic/DdrsServiceProviderDirectory',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit device-local consent; supports per-entry delete, delete-all, JSON export, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated private DDRS enquiry checklists and non-PII preparation notes (zero Aadhaar, UDID numbers, PAN, phone, email, IFSC/bank details, or clinical records)'
   }
 };
 
