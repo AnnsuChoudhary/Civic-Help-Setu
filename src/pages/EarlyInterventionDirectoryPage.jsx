@@ -70,18 +70,21 @@ const referralLabel = (id) => REFERRAL_ROUTE_TYPES.find((r) => r.id === id)?.lab
 const appointmentLabel = (id) => APPOINTMENT_POLICIES.find((a) => a.id === id)?.label || id;
 
 function parseInitialParams(searchParams) {
+  const { states } = getDirectoryJurisdictionOptions();
+  const state = states.includes(searchParams.get('state')) ? searchParams.get('state') : 'All';
+  const { districts } = getDirectoryJurisdictionOptions(EARLY_INTERVENTION_RECORDS, state);
   const rawStream = searchParams.get('stream') || 'All';
   const rawStatus = searchParams.get('status') || 'All';
   return {
     stream: Object.values(SERVICE_STREAMS).includes(rawStream) ? rawStream : 'All',
-    state: searchParams.get('state') || 'All',
-    district: searchParams.get('district') || 'All',
-    category: searchParams.get('cat') || 'All',
+    state,
+    district: districts.includes(searchParams.get('district')) ? searchParams.get('district') : 'All',
+    category: SERVICE_CATEGORIES.find(c => c.id === searchParams.get('cat'))?.id || 'All',
     referralRoute: 'All',
     appointmentPolicy: 'All',
     status: VERIFICATION_STATUSES.includes(rawStatus) ? rawStatus : 'All',
     ageYears: '',
-    query: searchParams.get('q') || '',
+    query: '',
   };
 }
 
@@ -189,7 +192,7 @@ export default function EarlyInterventionDirectoryPage({
       setLoadStatus('loading');
       try {
         const loaded = await loadRecords();
-        if (!Array.isArray(loaded)) {
+        if (!Array.isArray(loaded) || loaded.some(item => !item?.id || !item.name || !item.jurisdiction)) {
           throw new Error('Invalid directory payload');
         }
         setRecords(loaded);
@@ -222,7 +225,7 @@ export default function EarlyInterventionDirectoryPage({
       .then(() => loadRecords())
       .then((loaded) => {
         if (!active) return;
-        if (!Array.isArray(loaded)) {
+        if (!Array.isArray(loaded) || loaded.some(item => !item?.id || !item.name || !item.jurisdiction)) {
           throw new Error('Invalid directory payload');
         }
         setRecords(loaded);
@@ -248,6 +251,7 @@ export default function EarlyInterventionDirectoryPage({
   }, [loadStatus]);
 
   const handleSelectEntryForNotes = (nextId) => {
+    setExportedJsonPreview('');
     setSelectedEntryId(nextId);
     const existing = notesMap[nextId] || { checklist: {}, note: '' };
     setDraftNoteText(existing.note || '');
@@ -284,6 +288,8 @@ export default function EarlyInterventionDirectoryPage({
       next.district = 'All';
     }
     setFilters(next);
+    setShareFeedback('');
+    if (key === 'query' || key === 'ageYears') return;
     const { urlPath } = buildShareableEarlyInterventionUrl('', next);
     const queryPart = urlPath.includes('?') ? urlPath.split('?')[1] : '';
     setSearchParams(new URLSearchParams(queryPart), { replace: true });
@@ -349,6 +355,7 @@ export default function EarlyInterventionDirectoryPage({
         checklist: draftChecklist,
         note: draftNoteText,
       });
+      setExportedJsonPreview('');
       setNotesMap(readAllCaregiverNotes());
       setNoteFeedback('Saved preparation note locally on this device only.');
     } catch (err) {
@@ -361,6 +368,7 @@ export default function EarlyInterventionDirectoryPage({
     setNoteFeedback('');
     try {
       deleteCaregiverNote(effectiveSelectedEntryId);
+      setExportedJsonPreview('');
       setNotesMap(readAllCaregiverNotes());
       setDraftNoteText('');
       setDraftChecklist({});
@@ -387,8 +395,14 @@ export default function EarlyInterventionDirectoryPage({
 
   const handleExportNotes = () => {
     setNoteError('');
-    const json = exportCaregiverNotesJson();
-    setExportedJsonPreview(json);
+    try {
+      setExportedJsonPreview(exportCaregiverNotesJson());
+    } catch {
+      setExportedJsonPreview('');
+      setNoteFeedback('');
+      setNoteError('Could not read saved notes. Check browser storage.');
+      return;
+    }
     setNoteFeedback('Exported device-local preparation notes as JSON below.');
   };
 
@@ -408,7 +422,7 @@ export default function EarlyInterventionDirectoryPage({
   const ageNumeric = filters.ageYears !== '' ? Number(filters.ageYears) : null;
   const ageInvalid =
     filters.ageYears !== '' &&
-    (!Number.isFinite(ageNumeric) || ageNumeric < 0 || ageNumeric > MAX_CHILD_AGE_YEARS);
+    (!Number.isInteger(ageNumeric) || ageNumeric < 0 || ageNumeric > MAX_CHILD_AGE_YEARS);
 
   return (
     <div className="ei-directory section">
@@ -478,6 +492,9 @@ export default function EarlyInterventionDirectoryPage({
           <div className="ei-notice-box ei-notice-box--warning">
             <h2>{msg('notice.informationalTitle')}</h2>
             <p>{msg('notice.informationalBody')}</p>
+            <a href="https://www.spniwcd.wcd.gov.in/child-helpline" rel="noreferrer">
+              Mission Vatsalya · 1098 and 112 · 2026-12-23
+            </a>
           </div>
           <div className="ei-notice-box">
             <h2>Medical Care vs. Scheme Navigation</h2>
@@ -724,7 +741,8 @@ export default function EarlyInterventionDirectoryPage({
             >
               <h2 id="ei-results-heading">{msg('results.heading')}</h2>
               <p role="status" aria-live="polite" className="ei-status-text">
-                {filteredEntries.length} matching {filteredEntries.length === 1 ? 'entry' : 'entries'} shown.
+                {filteredEntries.length} {filteredEntries.length === 1 ? 'entry' : 'entries'} shown.
+                {filters.ageYears && !ageInvalid && msg('filters.unknownAge')}
               </p>
 
               {filteredEntries.length === 0 ? (
@@ -758,6 +776,7 @@ export default function EarlyInterventionDirectoryPage({
                 <div className="ei-cards">
                   {filteredEntries.map((entry) => {
                     const { verification } = entry;
+                    const { visibleStatus } = verification;
                     const eligibilityEval = evaluateChildSupportEligibility(
                       entry,
                       {
@@ -767,6 +786,7 @@ export default function EarlyInterventionDirectoryPage({
                       },
                       renderNow
                     );
+                    const framework = entry.frameworkId && records.find(r => r.id === entry.frameworkId);
                     const sourceHref = safeHttpUrl(entry.officialSourceUrl);
                     const isSelectedForNotes = effectiveSelectedEntryId === entry.id;
 
@@ -782,13 +802,13 @@ export default function EarlyInterventionDirectoryPage({
                           >
                             {msg(STREAM_LABELS[entry.stream])}
                           </span>
-                          <span className={`ei-badge ei-badge--${verification.effectiveStatus}`}>
+                          <span className={`ei-badge ei-badge--${visibleStatus}`}>
                             {verification.effectiveStatus === 'active' && !verification.isStale ? (
                               <ShieldCheck size={14} aria-hidden="true" />
                             ) : (
                               <ShieldAlert size={14} aria-hidden="true" />
                             )}
-                            <span>{msg(`status.${verification.effectiveStatus}`)}</span>
+                            <span>{msg(`status.${visibleStatus}`)}</span>
                           </span>
                           {verification.isStale && verification.effectiveStatus === 'active' && (
                             <span className="ei-badge ei-badge--stale">{msg('status.staleTag')}</span>
@@ -799,9 +819,7 @@ export default function EarlyInterventionDirectoryPage({
                           {entry.name}
                         </h3>
                         <p style={{ margin: '0 0 0.65rem', color: 'var(--text-secondary)' }}>
-                          {plainMode || !verification.canShowOperationalRules
-                            ? entry.plainLanguageExplanation
-                            : entry.plainLanguageExplanation}
+                          {verification.canShowOperationalRules && entry.plainLanguageExplanation}
                         </p>
 
                         <dl className="ei-meta-grid">
@@ -818,7 +836,7 @@ export default function EarlyInterventionDirectoryPage({
                             <dd>
                               {sourceHref ? (
                                 <a href={sourceHref} target="_blank" rel="noopener noreferrer">
-                                  <span>{sourceHref}</span>
+                                  <span>{msg('source.open')} — {entry.issuingAuthority}</span>
                                   <ExternalLink size={14} aria-hidden="true" />
                                   <span className="sr-only"> (opens in a new tab)</span>
                                 </a>
@@ -839,13 +857,18 @@ export default function EarlyInterventionDirectoryPage({
 
                         {!verification.canShowOperationalRules ? (
                           <div className="ei-eligibility-box" role="status">
-                            <strong>Operational details withheld ({msg(`status.${verification.effectiveStatus}`)}): </strong>
+                            <strong>Operational details withheld ({msg(`status.${visibleStatus}`)}): </strong>
                             <span>{verification.statusMessage}</span>
                           </div>
                         ) : (
                           <div className="ei-rules-block">
                             <p>
-                              <strong>Age range:</strong>{' '}
+                              {framework && (
+                                <a href={safeHttpUrl(framework.officialSourceUrl)} target="_blank" rel="noreferrer">
+                                  {framework.issuingAuthority} · {framework.publicationOrEffectiveDate} · {framework.lastVerifiedDate}
+                                </a>
+                              )}
+                              <strong> Age range:</strong>{' '}
                               {entry.ageRange?.label || 'Unavailable — confirm with issuing authority'}
                             </p>
                             <p>
@@ -909,7 +932,7 @@ export default function EarlyInterventionDirectoryPage({
             <section className="ei-panel" aria-labelledby="ei-notes-heading">
               <h2 id="ei-notes-heading">{msg('notes.heading')}</h2>
               <p className="ei-field-hint">
-                Saved only in your browser’s localStorage. Do not enter a child’s name, DOB, Aadhaar, UDID number, phone, email, or diagnostic/medical records.
+                Saved unencrypted in this browser until deleted. Avoid shared devices. Do not enter a child’s name, DOB, Aadhaar, UDID number, phone, email, or diagnostic/medical records.
               </p>
 
               <form onSubmit={handleSaveNote} noValidate>

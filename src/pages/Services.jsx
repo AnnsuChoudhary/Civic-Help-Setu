@@ -460,6 +460,22 @@ const Services = () => {
               Early intervention &amp; disability support
             </Link>
             <Link
+              to="/ddrs-directory"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              DDRS rehabilitation providers
+            </Link>
+            <Link
               to="/product-recalls"
               style={{
                 padding: '0.55rem 1.25rem',
@@ -570,6 +586,38 @@ const Services = () => {
               }}
             >
               Samarth residential &amp; respite care
+            </Link>
+            <Link
+              to="/gharaunda-guide"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Gharaunda adult group-home guide
+            </Link>
+            <Link
+              to="/legal-guardianship-planner"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              National Trust legal guardianship (LLC)
             </Link>
             <Link
               to="/women-disability-support"
@@ -698,6 +746,22 @@ const Services = () => {
               }}
             >
               Scholarship reconciliation &amp; verification
+            </Link>
+            <Link
+              to="/utility-meter-evidence"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Meter reading &amp; bill correction evidence
             </Link>
             <Link
               to="/benefit-payment-reversal"
