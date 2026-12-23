@@ -2082,6 +2082,11 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({ to: '/campus-water-sanitation', label: "Student Campus Drinking Water and Sanitation Complaint Tracker", activeTarget: '/campus-water-sanitation' })}
 
               {renderNavLink({
+                to: '/ration-household-correction',
+                label: 'Ration Card Household Member Correction Workflow',
+                icon: FileText
+              })}
+              {renderNavLink({
                 to: '/international-support',
                 activeTarget: '/international-support',
                 label: 'International Support Navigator',
