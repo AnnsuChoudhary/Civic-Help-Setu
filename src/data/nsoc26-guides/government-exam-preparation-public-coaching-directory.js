@@ -80,5 +80,66 @@ export default {
     "National Career Service: https://www.ncs.gov.in/ — public career and employment resources.",
     "Ministry of Social Justice and Empowerment: https://socialjustice.gov.in/ — public welfare and coaching scheme information.",
     "Use the relevant State/UT welfare department and recruiting authority's current notices."
-  ]
+  ],
+  "workflow": {
+    "heading": "Government exam preparation and public coaching search",
+    "description": "Identify official exam resources and verify the terms of government-supported coaching programmes.",
+    "fields": [
+      {
+        "name": "exam",
+        "label": "Examination and recruiting authority",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "state",
+        "label": "State / UT",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "subject",
+        "label": "Subject or exam stage",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "scheme",
+        "label": "Public coaching scheme or centre",
+        "type": "text",
+        "required": false
+      },
+      {
+        "name": "eligibility",
+        "label": "Eligibility category or criteria to verify",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "noticeUrl",
+        "label": "Official exam or coaching scheme URL",
+        "type": "url",
+        "required": true
+      },
+      {
+        "name": "batch",
+        "label": "Published batch or admission status",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Open",
+          "Upcoming",
+          "Closed",
+          "Not announced",
+          "Unknown"
+        ]
+      }
+    ],
+    "nextSteps": [
+      "Download the current syllabus and candidate notices from the examination authority.",
+      "Locate coaching support through the relevant State/UT department or public institution.",
+      "Verify residence, category, income, selection, fees and attendance criteria in the current notice.",
+      "Apply only through the official centre or department channel and retain acknowledgement."
+    ]
+  }
 };
