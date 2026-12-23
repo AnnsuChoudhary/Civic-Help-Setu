@@ -32,6 +32,7 @@ import WardAnalyticsDashboard from './pages/WardAnalyticsDashboard';
 
 
 const ResourceExchangePage = lazy(() => import('./components/resource-exchange/ResourceExchangePage'));
+const ConstructionWorkerWelfareGuide = lazy(() => import('./pages/ConstructionWorkerWelfareGuide'));
 const NoisePermissionInformationPage = lazy(() => import('./pages/NoisePermissionInformationPage'));
 const ConstructionDustEvidenceGuidePage = lazy(() => import('./pages/ConstructionDustEvidenceGuidePage'));
 const PublicHealthFacilityBoardPage = lazy(() => import('./pages/PublicHealthFacilityBoardPage'));
@@ -1400,6 +1401,7 @@ function AppRoot() {
                             <Route path="/internship-stipend-navigator" element={<InternshipStipendNavigatorPage />} />
                             <Route path="/internship-work-hours-safety" element={<InternshipWorkHoursSafetyPage />} />
                             <Route path="/internship-certificate-resolution" element={<InternshipCertificateLetterPage />} />
+                            <Route path="/construction-worker-welfare" element={<ConstructionWorkerWelfareGuide />} />
                             <Route path="/eshram-profile-correction" element={<EShramProfileCorrectionGuide />} />
                             <Route path="/gig-worker-security" element={<GigWorkerSecurityDirectory />} />
                             <Route path="/street-vendor-certificate" element={<StreetVendorCertificateGuide />} />

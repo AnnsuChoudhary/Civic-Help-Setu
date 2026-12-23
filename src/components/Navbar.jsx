@@ -2217,6 +2217,11 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: FileText
               })}
               {renderNavLink({
+                to: '/construction-worker-welfare',
+                label: 'Construction Worker Welfare Board Renewal',
+                icon: FileText
+              })}
+              {renderNavLink({
                 to: '/international-support',
                 activeTarget: '/international-support',
                 label: 'International Support Navigator',
