@@ -1,5 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import {
+  NIRAMAYA_CLAIM_CHECKLIST_ITEMS,
+  NIRAMAYA_COVERAGE_SCHEDULE,
+  NIRAMAYA_ELIGIBLE_CATEGORIES,
   NIRAMAYA_SCHEME_RULES,
   NIRAMAYA_SUPPORT_RECORDS,
   NON_GUARANTEE_DISCLAIMER,
@@ -38,24 +41,24 @@ describe('niramayaGuideService', () => {
       disabilityCategory: 'other_rpwd',
       hasUdidOrCertificate: 'yes',
     });
-    expect(nonNationalTrust.eligible).toBe(false);
+    expect(nonNationalTrust.status).toBe('needs_review');
     expect(nonNationalTrust.disclaimer).toBe(NON_GUARANTEE_DISCLAIMER);
 
     const needsUdid = evaluateNiramayaEligibility({
       disabilityCategory: 'autism',
       hasUdidOrCertificate: 'no',
-      incomeTier: 'bpl',
+      referenceDate: '2026-12-23',
     });
     expect(needsUdid.status).toBe('prerequisite_needed');
-    expect(needsUdid.annualContribution).toContain('₹250');
+    expect(needsUdid.annualContribution).toBeNull();
 
     const eligibleApl = evaluateNiramayaEligibility({
       disabilityCategory: 'cerebral_palsy',
       hasUdidOrCertificate: 'yes',
-      incomeTier: 'apl',
+      referenceDate: '2026-12-23',
     });
     expect(eligibleApl.eligible).toBe(true);
-    expect(eligibleApl.annualContribution).toContain('₹500');
+    expect(eligibleApl.annualContribution).toBeNull();
     expect(eligibleApl.disclaimer).toBe(NON_GUARANTEE_DISCLAIMER);
   });
 
@@ -86,7 +89,7 @@ describe('niramayaGuideService', () => {
     const keralaSupport = filterSupportRecords({ state: 'Kerala', referenceDate: '2026-12-19' });
     expect(keralaSupport.some((r) => r.id === 'national-tpa-medi-assist')).toBe(true);
     expect(keralaSupport.some((r) => r.id === 'state-kerala-niramaya-facilitation')).toBe(true);
-    expect(keralaSupport.some((r) => r.id === 'state-delhi-llc-ro-facilitation')).toBe(false);
+    expect(filterSupportRecords({ state: 'Delhi' }).some(r => r.jurisdiction.level === 'state')).toBe(false);
   });
 
   it('provides localized content with clean English fallback', () => {
@@ -123,4 +126,38 @@ describe('niramayaGuideService', () => {
     });
     expect(analytics).toEqual({ event: 'niramaya_filter', category: 'renewal' });
   });
+});
+
+describe('Niramaya policy boundaries', () => {
+  it('limits the alternative document route to the explicit child option', () => {
+    const check = hasUdidOrCertificate => evaluateNiramayaEligibility({
+      disabilityCategory: 'autism', hasUdidOrCertificate, referenceDate: '2026-12-23',
+    });
+    expect(check('under_seven').explanation).toContain('under-seven');
+    expect(check('unknown').eligible).toBeNull();
+    expect(check('certificate_only').status).toBe('invalid');
+  });
+
+  it('rejects future checks and demotes old references in status filters', () => {
+    expect(isSourceStale('2026-12-23', '2026-12-22')).toBe(true);
+    expect(isSourceStale('2026-12-23', '2027-06-21')).toBe(false);
+    expect(filterNiramayaRules({ status: 'active', referenceDate: '2027-06-22' })).toEqual([]);
+    expect(validateRuleProvenance({ ...NIRAMAYA_SCHEME_RULES[0],
+      officialSourceUrl: 'https://thenationaltrust.in.example.org/'
+    }).valid).toBe(false);
+  });
+
+  it('drops free text from URLs and analytics even in permitted keys', () => {
+    const privateText = 'private health notes';
+    const fields = { q: privateText, category: privateText, state: privateText, status: privateText };
+    expect(buildSafeNiramayaShareUrl(undefined, fields).path).toBe('/niramaya-guide');
+    expect(JSON.stringify(buildSafeNiramayaAnalyticsEvent(privateText, fields))).not.toContain(privateText);
+  });
+});
+
+it('keeps every document, category and benefit linked to its source', () => {
+  const parents = [...NIRAMAYA_SCHEME_RULES, ...NIRAMAYA_SUPPORT_RECORDS];
+  for (const row of [...NIRAMAYA_CLAIM_CHECKLIST_ITEMS, ...NIRAMAYA_ELIGIBLE_CATEGORIES, ...NIRAMAYA_COVERAGE_SCHEDULE]) {
+    expect(parents.filter(parent => parent.id === row.sourceId)).toHaveLength(1);
+  }
 });
