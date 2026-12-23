@@ -153,6 +153,8 @@ export const ROUTE_PATTERNS = [
   '/services/samarth-navigator',
   '/gharaunda-guide',
   '/services/gharaunda-guide',
+  '/legal-guardianship-planner',
+  '/services/legal-guardianship-planner',
   '/services/bulk-waste-pickup',
   '/ngt-compensation',
   '/clinical-establishment-workspace',
