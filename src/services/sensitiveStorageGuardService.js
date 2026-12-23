@@ -170,6 +170,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: false,
     description: 'PII-blocked local family/care enquiry notes for National Trust Samarth Navigator (no Aadhaar, PAN, phone, email, or medical IDs)'
   },
+  'civicbridge_caregiver_benefit_notes_v1': {
+    owner: 'Services/CaregiverBenefitsDirectory',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user deletes state note or clears all notes',
+    consentRequired: false,
+    description: 'PII-blocked browser-local caregiver benefit preparation notes and application stages (no Aadhaar, PAN, phone, email, OTP, or bank account numbers)'
+  },
   'civicbridge_ward_boundary_sim_v1': {
     owner: 'Learn/WardBoundarySimulator',
     storageType: 'localStorage',
@@ -562,7 +570,7 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated overseas service checklist progress, non-PII preparation notes, and revocable share grant metadata (zero passwords, OTPs, Aadhaar, PAN, passport/visa numbers, phone, emails, or document scans)'
   },
-'chs_family_emergency_vault_v1': {
+  'chs_family_emergency_vault_v1': {
     owner: 'Civic/FamilyEmergencyVault',
     storageType: 'localStorage',
     classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
@@ -578,7 +586,7 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated cross-border scam evidence checklist progress, minimised chronology entries, and non-PII prep notes (zero OTPs, PINs, CVVs, passwords, full card numbers, Aadhaar, PAN, phone, emails, or remote-access codes)'
   },
-'chs_climate_town_planner_v1': {
+  'chs_climate_town_planner_v1': {
     owner: 'Learn/ClimateAdaptationTownPlanner',
     storageType: 'localStorage',
     classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
@@ -594,7 +602,15 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated overseas tax residency & DTAA checklist ticks, evidence status labels, non-PII preparation timelines, and revocable share grant metadata (zero passwords, OTPs, PAN, Aadhaar, SSN/ITIN, passport numbers, phone/email, IFSC, or document scans)'
   },
-'chs_tenant_deposit_dispute_v1': {
+  'chs_university_grievance_tracker_v1': {
+    owner: 'Civic/UniversityGrievanceOmbudspersonTracker',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored when explicit device-local consent is enabled; supports JSON draft export, immediate deletion, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated private student grievance checklist progress, confidential chronology entries, non-identifying evidence index metadata, and acknowledgement window tracking (zero OTPs, passwords, Aadhaar/APAAR, PAN, full roll/enrolment numbers, phone, email, bank/IFSC, or document scans)'
+  },
+  'chs_tenant_deposit_dispute_v1': {
     owner: 'Civic/TenantDepositDisputeLedger',
     storageType: 'localStorage',
     classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
@@ -617,6 +633,22 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Only stored with explicit device-local consent; supports per-entry delete, delete-all, JSON export, and full purge on consent withdrawal',
     consentRequired: true,
     description: 'Consent-gated private DDRS enquiry checklists and non-PII preparation notes (zero Aadhaar, UDID numbers, PAN, phone, email, IFSC/bank details, or clinical records)'
+  },
+  'chs_gharaunda_guide_v1': {
+    owner: 'Services/GharaundaGuide',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Consent-gated browser-local storage; supports JSON export, per-entry deletion, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated Gharaunda admission checklist progress, private non-PII family/guardian enquiry notes, and local outdated/inaccessible listing report drafts (zero Aadhaar, PAN, UDID numbers, phone, email, or medical IDs)'
+  },
+  'chs_legal_guardianship_prep_v1': {
+    owner: 'Services/LegalGuardianshipPlanner',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored when explicit browser-local consent is enabled; supports JSON export, immediate deletion, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated National Trust Legal Guardianship LLC checklist ticks, preparation stage, coarse State/UT reference, and sanitized non-PII prep notes (zero Aadhaar, UDID numbers, PAN, phone, email, bank/IFSC, or case files)'
   }
 };
 

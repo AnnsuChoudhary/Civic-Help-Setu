@@ -151,6 +151,13 @@ export const ROUTE_PATTERNS = [
   '/bulk-waste-pickup',
   '/samarth-navigator',
   '/services/samarth-navigator',
+  '/caregiver-benefits',
+  '/services/caregiver-benefits',
+  '/caregiver-allowance-directory',
+  '/gharaunda-guide',
+  '/services/gharaunda-guide',
+  '/legal-guardianship-planner',
+  '/services/legal-guardianship-planner',
   '/services/bulk-waste-pickup',
   '/ngt-compensation',
   '/clinical-establishment-workspace',
@@ -294,6 +301,9 @@ export const ROUTE_PATTERNS = [
   '/services/cross-border-scam-guide',
   '/ddrs-directory',
   '/services/ddrs-directory',
+  '/university-grievance-ombudsperson',
+  '/student-grievance-tracker',
+  '/services/university-grievance-ombudsperson',
 ];
 
 export const UNKNOWN_ROUTE = '/[other]';
