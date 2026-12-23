@@ -73,6 +73,7 @@ export function createInclusiveEducationLocatorHandler({
       const schemeEvaluation = evaluateEligibilityAndReferral(
         {
           state: filters.state,
+          district: filters.district,
           serviceCategory: filters.category,
           ageBand: filters.ageBand,
         },
