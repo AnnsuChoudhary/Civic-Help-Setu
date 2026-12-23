@@ -31,10 +31,7 @@
     "energySimulator": "Community Energy Simulator",
     "misinformationTriage": "Misinformation Triage Arena",
     "accessibilityRouteBuilder": "Accessibility Route Builder",
-
     "climateTownPlanner": "Climate Adaptation Town Planner",
-
-
     "waterCommonsSimulator": "Local Water Commons Simulation",
     "cyberSafetyEscapeRoom": "Cyber-Safety Escape Room",
     "outbreakSimulator": "Outbreak Info Simulator",
@@ -53,6 +50,7 @@
     "gharaundaGuide": "Gharaunda Adult Group-Home Guide",
     "labourRightsScenario": "Labour Rights Scenario Engine",
     "benefitPaymentReversal": "Benefit Payment Reversal Assistant",
+    "womenDisabilitySupport": "Women & Disability Support",
     "caregiverBenefits": "Caregiver Benefit Directory",
     "signIn": "Sign In",
     "signOut": "Sign Out",
@@ -316,7 +314,6 @@
     "exportMarkdownBtn": "Download Markdown Summary",
     "exportJsonBtn": "Download JSON Summary"
   },
-
   "routeBuilder": {
     "eyebrow": "Universal Design & Civic Journey Literacy",
     "badge": "Fictional Map • Untimed Practice • Multi-Need",
@@ -332,7 +329,6 @@
     "stage4Title": "Stage 4: Multi-Need Journey Testing & Audit Follow-Up",
     "stage4Title_plain": "Stage 4: Test the Route for Everyone & Finish Audit"
   },
-
   "outbreakSim": {
     "eyebrow": "Public Health Literacy & Rumour Verification",
     "badge": "Fictional • Non-Clinical • Untimed",
@@ -427,14 +423,13 @@
       "pdsSummary": "Scenario temporarily paused while state Food & Civil Supplies grievance notification timelines undergo source-date verification.",
       "pdsSummary_plain": "This practice notice is paused while reviewers confirm the latest official timelines."
     }
-
   },
   "climateTownPlanner": {
     "eyebrow": "Inclusive Urban Resilience Simulation",
     "badge": "Fictional Ward • Untimed Practice • Localised Adapters",
     "pageTitle": "Climate Adaptation Town Planner",
     "pageTitle_plain": "Plan a Cool, Safe & Accessible Neighbourhood",
-    "pageSubtitle": "Place shade, drainage, drinking water points, accessible routes, and cooling spaces across a synthetic ward under budget and climate constraints.",
+    "subtitle": "Place shade, drainage, drinking water points, accessible routes, and cooling spaces across a synthetic ward under budget and climate constraints.",
     "pageSubtitle_plain": "Practice placing trees, drains, water taps, smooth paths, and cool rooms inside a pretend ward budget."
   },
   "benefitReversal": {
@@ -487,6 +482,21 @@
       "checklist": "Checklist & Summary",
       "moderation": "Source Review & Appeals"
     }
+  },
+  "womenDisabilityDirectory": {
+    "eyebrow": "Verified Welfare & Protection Guidance",
+    "badge": "Disability & Women Support",
+    "title": "Financial Support Directory for Girls & Women with Disabilities",
+    "subtitle": "Explore education continuation, safety, livelihood, residential support, and state-specific assistance. Disability-specific benefits are clearly separated from general women schemes.",
+    "trackLabel": "Filter by scheme track",
+    "trackDisability": "Disability-specific",
+    "trackGeneralWomen": "General women scheme (inclusive)",
+    "kindFacility": "Facility / Helpline",
+    "kindScheme": "Financial / Support Scheme",
+    "filtersHeading": "Filter by jurisdiction, support area, age band & status",
+    "searchLabel": "Keyword search",
+    "stateLabel": "State / Union Territory",
+    "domainLabel": "Support domain"
   },
   "gharaundaGuide": {
     "eyebrow": "National Trust Act, 1999 • Lifelong Adult Care",
