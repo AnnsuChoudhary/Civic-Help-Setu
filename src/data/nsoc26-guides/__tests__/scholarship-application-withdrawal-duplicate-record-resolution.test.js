@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import guide from '../scholarship-application-withdrawal-duplicate-record-resolution.js';
 
-describe('NSOC26 issue 4864 scholarship withdrawal guide', () => {
+describe('scholarship-application-withdrawal-duplicate-record-resolution', () => {
   it('exposes a complete catalogue-compatible guide', () => {
     expect(guide.id).toBe('4864');
     expect(guide.title).toContain('Scholarship Application Withdrawal');
