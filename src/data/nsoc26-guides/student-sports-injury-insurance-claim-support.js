@@ -6,7 +6,7 @@ export default {
   "jurisdictionNote": "Coverage, exclusions, notification periods, approved providers and claim documents depend on the actual policy, insurer, institution and event.",
   "steps": [
     {
-      "title": "Identify the sport, organiser and trial/policy cycle",
+      "title": "Prioritise medical care and identify the incident",
       "detail": "Prioritise medical attention and follow the treating clinician's advice; do not delay care to complete paperwork."
     },
     {
@@ -33,7 +33,7 @@ export default {
   "checklist": [
     {
       "id": "item-1",
-      "label": "Confirm the responsible authority and event/policy",
+      "label": "Prioritise medical care and record the incident",
       "detail": "Prioritise medical attention and follow the treating clinician's advice; do not delay care to complete paperwork."
     },
     {
