@@ -169,6 +169,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/university-grievance-ombudsperson') {
+        return (
+          normalizedPath === '/university-grievance-ombudsperson' ||
+          normalizedPath === '/student-grievance-tracker' ||
+          normalizedPath === '/services/university-grievance-ombudsperson'
+        );
+      }
+
       if (normalizedTarget === '/tenders') {
         return (
           normalizedPath === '/tenders' ||
@@ -2139,6 +2147,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
 
               {renderNavLink({ to: '/campus-harassment-options', label: "Student Sexual Harassment at Higher-Education Institution Reporting Guide", activeTarget: '/campus-harassment-options' })}
               {renderNavLink({ to: '/anti-ragging-support', label: "Student Anti-Ragging Complaint and Support Route Finder", activeTarget: '/anti-ragging-support' })}
+              {renderNavLink({
+                to: '/university-grievance-ombudsperson',
+                activeTarget: '/university-grievance-ombudsperson',
+                label: 'University Student Grievance & Ombudsperson Tracker',
+                icon: GraduationCap
+              })}
               {renderNavLink({ to: '/abc-credit-transfer', label: "Student Academic Bank of Credits (ABC) Account and Credit Transfer Guide", activeTarget: '/abc-credit-transfer' })}
               {renderNavLink({ to: '/student-record-mismatch', label: "Student Name and Date-of-Birth Record Mismatch Resolution Guide", activeTarget: '/student-record-mismatch' })}
 
