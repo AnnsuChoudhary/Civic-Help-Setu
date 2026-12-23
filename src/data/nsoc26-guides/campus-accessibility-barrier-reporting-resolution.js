@@ -14,7 +14,7 @@ export default {
       "detail": "Locate the institution's accessibility office, disability support cell, facilities desk or grievance channel."
     },
     {
-      "title": "Protect account access and personal information",
+      "title": "Document the barrier without exposing private information",
       "detail": "Record the location, type of barrier, impact on access and date observed; avoid photographing identifiable people or private records."
     },
     {
