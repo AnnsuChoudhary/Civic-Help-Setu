@@ -1,0 +1,14 @@
+.works-notices { overflow-wrap: anywhere; min-width: 0; }
+.works-notices article { border-top: 1px solid currentColor; padding-block: 1rem; }
+.works-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .75rem; }
+.works-notices label { display: block; min-width: 0; margin-block: .5rem; }
+.works-notices :is(input:not([type=checkbox]), textarea, select) {
+  display: block; width: 100%; min-width: 0; box-sizing: border-box; min-height: 44px; font: inherit;
+}
+.works-notices button { min-height: 44px; padding: .5rem; margin: .25rem; max-width: 100%; white-space: normal; }
+.works-notices :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.works-source, .works-preview { white-space: pre-wrap; }
+@media print {
+  body:has(.works-notices) :is(header, footer, nav, button, .works-controls, fieldset, .works-draft > :not(.reviewed)) { display: none !important; }
+  .works-preview.reviewed { display: block; }
+}
