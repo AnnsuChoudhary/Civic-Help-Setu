@@ -1,0 +1,24 @@
+.education-barriers {
+  overflow-wrap: anywhere;
+  margin-block: 1rem;
+}
+.education-barriers :is(label, details) {
+  display: block;
+  margin-block: 1rem;
+}
+.education-barriers :is(select, textarea) {
+  display: block;
+  width: 100%;
+  max-width: 32rem;
+  min-height: 44px;
+  padding: .5rem;
+  font: inherit;
+}
+.education-barriers summary {
+  cursor: pointer;
+  padding-block: .75rem;
+}
+.education-barriers :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
