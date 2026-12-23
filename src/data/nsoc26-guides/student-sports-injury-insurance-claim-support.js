@@ -1,6 +1,6 @@
 export default {
   "id": "4854",
-  "title": "[NSOC26][level2][feature] Student Sports Injury Insurance Claim and Institution Support Guide",
+  "title": "Student Sports Injury Insurance Claim and Institution Support Guide",
   "summary": "A claim-preparation checklist for students injured during institution-supported sports activity, including policy verification and official insurer escalation.",
   "focus": "Helps organise policy and incident evidence; it does not determine coverage, liability, reimbursement or medical fitness.",
   "jurisdictionNote": "Coverage, exclusions, notification periods, approved providers and claim documents depend on the actual policy, insurer, institution and event.",
