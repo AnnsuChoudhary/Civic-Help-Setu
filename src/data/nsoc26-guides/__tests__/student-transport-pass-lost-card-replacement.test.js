@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import guide from '../student-transport-pass-lost-card-replacement.js';
 
-describe('NSOC26 issue 4856 guide module', () => {
+describe('student-transport-pass-lost-card-replacement', () => {
   it('provides a catalogue-compatible replacement workflow', () => {
     expect(guide.id).toBe('4856');
     expect(guide.title).toContain('Student');
