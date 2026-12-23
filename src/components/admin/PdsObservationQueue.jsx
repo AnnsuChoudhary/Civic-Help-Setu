@@ -1,3 +1,4 @@
+import ReviewQueue from '../pds/monitor/ReviewQueue';
 import { useState, useEffect } from 'react';
 import {
   CheckCircle2,
@@ -80,6 +81,7 @@ export default function PdsObservationQueue() {
         marginTop: '1.5rem',
       }}
     >
+      <ReviewQueue />
       <div
         style={{
           display: 'flex',
