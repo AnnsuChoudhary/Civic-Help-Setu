@@ -1,3 +1,4 @@
+import DdrsDirectory from '../components/ddrs/DdrsDirectory';
 import SipdaGuide from '../components/sipda/SipdaGuide';
 import { useState } from 'react';
 import {
@@ -29,6 +30,7 @@ export default function AccessibleOfficeDirectoryPage() {
     <div className="section">
       <div className="container" style={{ maxWidth: 900 }}>
         <h1>Office accessibility and facility directory</h1>
+        <p><a href="#ddrs">Find DDRS rehabilitation projects</a></p>
         <p>
           See what is recorded about each office. Records can be out of date, so phone the office
           before you travel. Your filters are not saved or sent anywhere.
@@ -111,6 +113,7 @@ export default function AccessibleOfficeDirectoryPage() {
             {office.isStale && <p>This record is more than 180 days old or undated. Confirm it by phone.</p>}
           </article>
         ))}
+        <DdrsDirectory />
       </div>
     </div>
   );
