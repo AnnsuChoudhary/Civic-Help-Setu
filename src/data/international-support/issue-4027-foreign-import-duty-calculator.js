@@ -1,11 +1,12 @@
-import { createElement as h, useState } from 'react';
+import { createElement as h } from 'react';
+import ImportLandedCostCalculator from '../../components/ImportLandedCostCalculator.jsx';
 
 const journey = {
   issue: 4027,
   id: 'foreign-import-duty-calculator-4027',
   title: 'Foreign Import Duty and Landed-Cost Learning Calculator for Indian Buyers',
   category: 'Trade & Business',
-  summary: 'Guided checklist, official starting points, and session-only planner for Foreign Import Duty and Landed-Cost Learning Calculator for Indian Buyers.',
+  summary: 'Estimate an Indian import shipment cost from goods value, freight, insurance, user-entered customs rates, import IGST and local handling charges.',
   lastVerified: '2026-12-22',
   status: 'active',
   tasks: [
@@ -19,9 +20,21 @@ const journey = {
   resources: [
     {
       name: 'CBIC (Central Board of Indirect Taxes & Customs)',
-      jurisdiction: 'Verify destination applicability',
+      jurisdiction: 'India',
       url: 'https://www.cbic.gov.in/',
-      note: 'Confirm current scope, eligibility, and procedure on the official portal.'
+      note: 'Check current customs notifications, tariff guidance and applicable tax rules.'
+    },
+    {
+      name: 'ICEGATE',
+      jurisdiction: 'India',
+      url: 'https://www.icegate.gov.in/',
+      note: 'Official customs electronic services and shipment-related information.'
+    },
+    {
+      name: 'Directorate General of Foreign Trade',
+      jurisdiction: 'India',
+      url: 'https://www.dgft.gov.in/',
+      note: 'Check import policy, restrictions and trade notifications for the product.'
     }
   ],
   workflow: {
@@ -44,60 +57,8 @@ const journey = {
     ]
   },
 
-  tool: function Issue4027Tool() {
-    const [values, setValues] = useState({});
-    const [generated, setGenerated] = useState('');
-    const [error, setError] = useState('');
-    const fields = journey.workflow.fields || [];
-    const setValue = (id, value) => {
-      setValues((current) => ({ ...current, [id]: value }));
-      setError('');
-      setGenerated('');
-    };
-    const generate = (event) => {
-      event.preventDefault();
-      const missing = fields.filter((field) => field.required && !String(values[field.id] || '').trim());
-      if (missing.length) {
-        setError('Please complete: ' + missing.map((field) => field.label).join(', '));
-        return;
-      }
-      const lines = [
-        'FOREIGN IMPORT DUTY AND LANDED-COST LEARNING CALCULATOR FOR INDIAN BUYERS',
-        '',
-        'CASE SUMMARY',
-        ...fields.map((field) => '- ' + field.label + ': ' + (values[field.id] || 'Not provided')),
-        '',
-        'DOCUMENTS TO PREPARE',
-        ...(journey.workflow.documents || []).map((entry) => '- [ ] ' + entry),
-        '',
-        'NEXT STEPS',
-        ...(journey.workflow.actions || []).map((entry, idx) => (idx + 1) + '. ' + entry)
-      ];
-      setGenerated(lines.join('\n'));
-      setError('');
-    };
-    return h('section', { className: 'ish-dedicated-tool', 'aria-label': journey.workflow.title },
-      h('h3', null, journey.workflow.title),
-      h('p', null, journey.workflow.description),
-      h('form', { onSubmit: generate },
-        ...fields.map((field) => h('label', { className: 'ish-tool-field', key: field.id },
-          h('span', null, field.label + (field.required ? ' *' : '')),
-          field.type === 'select'
-            ? h('select', { value: values[field.id] || '', onChange: (e) => setValue(field.id, e.target.value), required: Boolean(field.required) },
-                h('option', { value: '' }, 'Choose an option'),
-                ...(field.options || []).map((option) => h('option', { key: option, value: option }, option)))
-            : h('input', { type: field.type === 'date' ? 'date' : 'text', value: values[field.id] || '', onChange: (e) => setValue(field.id, e.target.value), required: Boolean(field.required), placeholder: 'Non-sensitive details only' })
-        )),
-        h('div', { className: 'ish-tool-actions' },
-          h('button', { type: 'submit' }, 'Generate preparation plan'),
-          h('button', { type: 'button', onClick: () => { setValues({}); setGenerated(''); setError(''); } }, 'Reset fields'),
-          h('button', { type: 'button', onClick: () => window.print(), disabled: !generated }, 'Print plan')
-        )
-      ),
-      error ? h('p', { className: 'ish-tool-status', role: 'status' }, error) : null,
-      generated ? h('div', { className: 'ish-tool-result' }, h('pre', null, generated)) : null,
-      h('p', { className: 'ish-tool-privacy' }, 'Values stay in the current page session only. Do not enter sensitive personal identifiers.')
-    );
+  tool: function Issue4007Tool() {
+    return h(ImportLandedCostCalculator);
   }
 };
 
