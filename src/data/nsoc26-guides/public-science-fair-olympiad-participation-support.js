@@ -80,5 +80,65 @@ export default {
     "Vigyan Prasar: https://vigyanprasar.gov.in/ — science communication and outreach information.",
     "National Council of Science Museums: https://ncsm.gov.in/ — public science museum and outreach programmes.",
     "Use the official organiser, State/UT education department or recognised olympiad body's current edition notice."
-  ]
+  ],
+  "workflow": {
+    "heading": "Science fair and Olympiad participation planner",
+    "description": "Prepare a verified participation enquiry for a specific event edition, subject and nomination route.",
+    "fields": [
+      {
+        "name": "event",
+        "label": "Science fair or Olympiad",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "subject",
+        "label": "Subject or discipline",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "edition",
+        "label": "Event edition or academic year",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "school",
+        "label": "School or institution",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "nomination",
+        "label": "Nomination route",
+        "type": "select",
+        "required": true,
+        "options": [
+          "School nomination",
+          "Institution nomination",
+          "Individual registration",
+          "Not stated in notice"
+        ]
+      },
+      {
+        "name": "noticeUrl",
+        "label": "Official organiser notice URL",
+        "type": "url",
+        "required": true
+      },
+      {
+        "name": "supportNeed",
+        "label": "Travel, fee or accessibility support enquiry",
+        "type": "textarea",
+        "required": false
+      }
+    ],
+    "nextSteps": [
+      "Find the organiser's current edition notice and verify the nomination route.",
+      "Check age band, school verification, team rules, deadlines and required project materials.",
+      "Ask the institution or organiser about any published travel or participation support.",
+      "Save registration acknowledgements and monitor official shortlist and schedule notices."
+    ]
+  }
 };
