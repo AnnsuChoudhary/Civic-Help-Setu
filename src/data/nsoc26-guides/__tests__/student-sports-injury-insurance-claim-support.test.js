@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import guide from '../student-sports-injury-insurance-claim-support.js';
 
-describe('NSOC26 issue 4854 guide module', () => {
+describe('student-sports-injury-insurance-claim-support', () => {
   it('provides an issue-specific catalogue workflow', () => {
     expect(guide.id).toBe('4854');
     expect(guide.title).toContain('Student');
