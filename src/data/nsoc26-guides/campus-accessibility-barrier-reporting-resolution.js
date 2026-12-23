@@ -1,6 +1,6 @@
 export default {
   "id": "4857",
-  "title": "[NSOC26][level2][feature] Student Campus Accessibility Barrier Reporting and Resolution Guide",
+  "title": "Student Campus Accessibility Barrier Reporting and Resolution Guide",
   "summary": "An accessible, privacy-aware workflow for reporting campus access barriers such as broken lifts, inaccessible toilets, missing ramps and blocked routes.",
   "focus": "Helps users prepare a non-sensitive facilities report and track its acknowledgement; it does not promise repair timelines or store medical details.",
   "jurisdictionNote": "Facilities responsibility, reporting contacts, accessibility standards and response processes vary by institution, campus and public authority.",
