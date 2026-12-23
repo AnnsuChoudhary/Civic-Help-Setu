@@ -48,6 +48,7 @@
     "pwdDisasterSupport": "PwD Disaster & Device Support",
     "publicHealthEntitlementGuide": "Disability Public Health Coverage",
     "migrantWelfarePortability": "Migrant Welfare Portability",
+    "gharaundaGuide": "Gharaunda Adult Group-Home Guide",
     "labourRightsScenario": "Labour Rights Scenario Engine",
     "benefitPaymentReversal": "Benefit Payment Reversal Assistant",
     "signIn": "Sign In",
@@ -457,5 +458,31 @@
       "checklist": "Checklist & Summary",
       "moderation": "Source Review & Appeals"
     }
+  },
+  "gharaundaGuide": {
+    "eyebrow": "National Trust Act, 1999 • Lifelong Adult Care",
+    "badge": "Source-Verified • Privacy-First",
+    "title": "National Trust Gharaunda Group-Home Availability & Admission Guide",
+    "subtitle": "Understand adult group-home eligibility (18+), support standards, Individual Assessment, family/guardian documents, published grant norms, vacancy confirmation, and official vs unverified centres.",
+    "offlineNotice": "You are offline. Bundled Gharaunda scheme rules, checklist, and consent-gated browser notes remain available; live RO confirmation requires connectivity.",
+    "retrySync": "Retry Sync",
+    "rulesHeading": "1. Official Gharaunda Rules, Eligibility & Vacancy Norms",
+    "rulesSubheading": "Every factual claim shows its issuing authority, official source URL, publication basis, last-verified date, and verification status.",
+    "allTopics": "All Topics",
+    "costsHeading": "2. Published Costs, Grant Norms & Above-LIG Paid Seats",
+    "directoryHeading": "3. Directory: Official Registered Centres vs Unverified Organisations",
+    "directorySubheading": "Official National Trust Registered Centre references are strictly separated from unverified organisations and unconfirmed State/UT rosters.",
+    "searchLabel": "Search state, centre type, or keyword",
+    "stateFilterLabel": "State / UT / Central",
+    "typeFilterLabel": "Jurisdiction Type",
+    "tierFilterLabel": "Verification Tier",
+    "statusFilterLabel": "Record Status",
+    "resetFilters": "Reset Filters",
+    "copyShareLink": "Copy Shareable Filter Link",
+    "admissionHeading": "4. Admission Journey, Documents & Readiness Check",
+    "admissionSubheading": "Use this non-identifying checklist during RO verification, vacancy confirmation, and the Individual PwD Assessment Test.",
+    "preparednessHeading": "Adult Admission Readiness Check (No Personal Data)",
+    "reportHeading": "5. Report an Outdated or Inaccessible Listing",
+    "notesHeading": "6. Private Family / Guardian Notes (Browser-Only)"
   }
 }
