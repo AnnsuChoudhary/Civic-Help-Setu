@@ -4,7 +4,7 @@ import guide from '../public-placement-cell-outcome-disclosure-viewer.js';
 describe('public-placement-cell-outcome-disclosure-viewer', () => {
   it('exposes a complete guide to the existing NSOC26 catalogue', () => {
     expect(guide.id).toBe('4862');
-    expect(guide.title).toBe('[NSOC26][level2][feature] Student Public Career Placement Cell Outcome Disclosure Viewer');
+    expect(guide.title).toBe('Student Public Career Placement Cell Outcome Disclosure Viewer');
     expect(guide.steps).toHaveLength(6);
     expect(guide.checklist).toHaveLength(6);
     expect(guide.scenarios.length).toBeGreaterThanOrEqual(3);
