@@ -124,6 +124,7 @@ import voterRollAssistant from "./_lib/handlers/voter-roll-assistant.js";
 
 import digitalTwinSimulations from "./_lib/handlers/digital-twin-simulations.js";
 import temporalPolicy from "./_lib/handlers/temporal-policy.js";
+import treeRecordReviews from "./_lib/handlers/tree-record-reviews.js";
 import treePlantationSurvival from "./_lib/handlers/tree-plantation-survival.js";
 import treeHealthReports from "./_lib/handlers/tree-health-reports.js";
 import utilityOutageAssistance from "./_lib/handlers/utility-outage-assistance.js";
@@ -351,6 +352,7 @@ const baseHandlers = {
   "share-by-email": shareByEmail,
   "temporal-policy": temporalPolicy,
   "tree-plantation-survival": treePlantationSurvival,
+  "tree-record-reviews": treeRecordReviews,
   "tree-health-reports": treeHealthReports,
   "utility-outage-assistance": utilityOutageAssistance,
   "udid-journey-navigator": udidJourneyNavigator,
