@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import guide from '../public-incubator-preincubation-application-readiness.js';
 
-describe('NSOC26 issue 4850 guide module', () => {
+describe('public-incubator-preincubation-application-readiness', () => {
   it('provides an issue-specific catalogue workflow', () => {
     expect(guide.id).toBe('4850');
     expect(guide.title).toContain('Student');
