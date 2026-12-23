@@ -2087,6 +2087,11 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: FileText
               })}
               {renderNavLink({
+                to: '/birth-registration-correction',
+                label: 'Birth Registration Correction Guide',
+                icon: FileText
+              })}
+              {renderNavLink({
                 to: '/international-support',
                 activeTarget: '/international-support',
                 label: 'International Support Navigator',
