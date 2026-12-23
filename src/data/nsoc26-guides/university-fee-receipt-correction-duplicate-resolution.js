@@ -80,5 +80,67 @@ export default {
     "University Grants Commission: https://www.ugc.gov.in/ — higher-education institutional information.",
     "National Government Services Portal: https://services.india.gov.in/ — locate public university services.",
     "Use the university's official fee portal, finance office and payment gateway help page."
-  ]
+  ],
+  "workflow": {
+    "heading": "University fee receipt correction and reconciliation",
+    "description": "Prepare a reconciliation request for a missing, duplicate or inaccurate university fee receipt.",
+    "fields": [
+      {
+        "name": "institution",
+        "label": "University or college",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "term",
+        "label": "Academic year and term",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "feeHead",
+        "label": "Fee head",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "issue",
+        "label": "Receipt or payment issue",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Name or course error",
+          "Wrong amount",
+          "Duplicate receipt",
+          "Payment deducted, receipt missing",
+          "Transaction pending",
+          "Refund or reversal query"
+        ]
+      },
+      {
+        "name": "paymentDate",
+        "label": "Payment date",
+        "type": "date",
+        "required": true
+      },
+      {
+        "name": "reference",
+        "label": "Payment reference (masked)",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "financeUrl",
+        "label": "Official finance portal or accounts office URL",
+        "type": "url",
+        "required": true
+      }
+    ],
+    "nextSteps": [
+      "Compare the receipt with the payment gateway acknowledgement and university portal record.",
+      "Check the institution's current correction, duplicate receipt and reconciliation process.",
+      "Avoid paying again while a transaction remains unresolved; contact the official accounts office.",
+      "Retain the ticket and verify all corrected fields on the reissued receipt."
+    ]
+  }
 };
