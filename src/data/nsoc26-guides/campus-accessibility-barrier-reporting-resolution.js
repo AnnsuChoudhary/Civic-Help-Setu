@@ -6,20 +6,20 @@ export default {
   "jurisdictionNote": "Facilities responsibility, reporting contacts, accessibility standards and response processes vary by institution, campus and public authority.",
   "steps": [
     {
-      "title": "Identify the pass issuer and card type",
-      "detail": "Identify the campus building or public facility and describe the barrier in functional terms without disclosing a diagnosis."
+      "title": "Identify the affected facility and access barrier",
+      "detail": "Identify the campus building or public facility and describe the access barrier in functional terms without disclosing a diagnosis."
     },
     {
-      "title": "Check the official loss-reporting procedure",
-      "detail": "Check whether the institution publishes an accessibility office, disability support cell, facilities desk or grievance channel."
+      "title": "Find the official accessibility reporting channel",
+      "detail": "Locate the institution's accessibility office, disability support cell, facilities desk or grievance channel."
     },
     {
       "title": "Protect account access and personal information",
       "detail": "Record the location, type of barrier, impact on access and date observed; avoid photographing identifiable people or private records."
     },
     {
-      "title": "Verify replacement requirements and charges",
-      "detail": "Review the institution's published accessibility policy and any official complaint or maintenance workflow."
+      "title": "Review the applicable accessibility policy",
+      "detail": "Review the institution's published accessibility policy and official complaint or maintenance workflow."
     },
     {
       "title": "Prepare only the required evidence",
@@ -33,32 +33,32 @@ export default {
   "checklist": [
     {
       "id": "item-1",
-      "label": "Confirm the issuer and pass type",
+      "label": "Confirm the affected facility and access barrier",
       "detail": "Identify the campus building or public facility and describe the barrier in functional terms without disclosing a diagnosis."
     },
     {
       "id": "item-2",
-      "label": "Find the current lost-card instructions",
+      "label": "Find the current accessibility reporting instructions",
       "detail": "Check whether the institution publishes an accessibility office, disability support cell, facilities desk or grievance channel."
     },
     {
       "id": "item-3",
-      "label": "Check whether blocking is supported",
+      "label": "Check whether an accessible reporting alternative is available",
       "detail": "Record the location, type of barrier, impact on access and date observed; avoid photographing identifiable people or private records."
     },
     {
       "id": "item-4",
-      "label": "Verify replacement documents and fee",
+      "label": "Review the applicable accessibility policy",
       "detail": "Review the institution's published accessibility policy and any official complaint or maintenance workflow."
     },
     {
       "id": "item-5",
-      "label": "Prepare minimum required evidence",
+      "label": "Prepare minimum relevant evidence",
       "detail": "Submit a concise report through the verified official channel and request a reference number or accessible alternative if the form is unusable."
     },
     {
       "id": "item-6",
-      "label": "Save the replacement acknowledgement",
+      "label": "Save the report acknowledgement",
       "detail": "Follow up using the published escalation route and record status updates without assuming a service-level deadline."
     }
   ],
