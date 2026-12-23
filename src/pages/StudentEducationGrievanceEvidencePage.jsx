@@ -1,4 +1,5 @@
 import DelayDashboard from '../components/studentDelays/DelayDashboard';
+import AppealIndex from '../components/educationAppeals/AppealIndex';
 import { useMemo, useState } from 'react';
 
 const GUIDE={"title":"Student Public Education Grievance Evidence and Acknowledgement Checklist","intro":"Organise a factual timeline and safe evidence checklist before contacting the institution or responsible public authority. This is a private drafting aid, not a grievance-submission portal.","steps":["Choose the authority by service provider: institution or college, affiliating university or board, state education department, or central regulator. Confirm the responsible office on its official website.","Record dates and events in chronological order. Use neutral factual wording and separate what you observed from what you were told.","Keep copies of notices, fee receipts, correspondence and acknowledgement numbers. Redact Aadhaar, bank details, personal phone numbers, signatures and unrelated student records before sharing.","Ask the receiving office for an acknowledgement or diary number, expected response route and the correct escalation contact.","Follow up using the authority's published procedure. This worksheet makes no legal determination and does not submit a complaint."],"docs":["Relevant notice, circular or service description","Dated fee receipt or transaction proof, if relevant","Copies of prior correspondence","Chronology with factual dates and events","Grievance acknowledgement / diary number","Redacted copy prepared for any permitted sharing"],"sources":[["University Grants Commission","https://www.ugc.gov.in/"],["National Government Services Portal","https://services.india.gov.in/"],["Ministry of Education","https://www.education.gov.in/"]],"note":"Do not enter Aadhaar numbers, bank details, passwords, OTPs, medical information or full identity documents. Draft entries remain in page memory only; exporting is a deliberate local download. No automatic submission occurs."};
@@ -65,6 +66,7 @@ URL.revokeObjectURL(url);
   role="note">Authority-specific information only. Confirm the current notice before acting.</p>
 </header>
 <DelayDashboard />
+<AppealIndex />
  <section
   className="card">
 <h2>Find the relevant step</h2>
