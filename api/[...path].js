@@ -60,6 +60,7 @@ import pensionLifeCertificate from "./_lib/handlers/pension-life-certificate.js"
 import parkMaintenanceSchedule from "./_lib/handlers/park-maintenance-schedule.js";
 import counterAppointments from "./_lib/handlers/counter-appointments.js";
 import officeServiceHours from "./_lib/handlers/office-service-hours.js";
+import officeTokenDisruptionMonitor from "./_lib/handlers/office-token-disruption-monitor.js";
 import officeComparison from "./_lib/handlers/office-comparison.js";
 import officeVerificationCampaigns from "./_lib/handlers/office-verification-campaigns.js";
 import officeQueueObservatory from "./_lib/handlers/office-queue-observatory.js";
@@ -308,6 +309,7 @@ const baseHandlers = {
   "park-maintenance-schedule": parkMaintenanceSchedule,
   "counter-appointments": counterAppointments,
   "office-service-hours": officeServiceHours,
+  "office-token-disruption-monitor": officeTokenDisruptionMonitor,
   "pedestrian-barriers": pedestrianBarriers,
   "accessibility-barrier-sla": accessibilityBarrierSla,
   "accessibility-accommodation": accessibilityAccommodation,
@@ -686,6 +688,7 @@ export function createApiDispatcher({
       "park-maintenance-schedule",
       "counter-appointments",
       "office-service-hours",
+      "office-token-disruption-monitor",
       "library-resource-directory",
       "anganwadi-calendar",
       "school-defect-register",

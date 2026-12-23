@@ -132,6 +132,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/office-token-monitor') {
+        return (
+          normalizedPath === '/office-token-monitor' ||
+          normalizedPath === '/counter-disruption-monitor' ||
+          normalizedPath === '/services/office-token-monitor'
+        );
+      }
+
       if (normalizedTarget === '/early-intervention-directory') {
         return (
           normalizedPath === '/early-intervention-directory' ||
@@ -1367,6 +1375,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 activeTarget: '/nearby',
                 label: t('nav.nearby', 'Nearby Centers'),
                 icon: MapPin
+              })}
+
+              {renderNavLink({
+                to: '/office-token-monitor',
+                activeTarget: '/office-token-monitor',
+                label: t('nav.officeTokenMonitor', 'Office Token & Disruption Monitor'),
+                icon: MonitorCheck
               })}
 
               {renderNavLink({
