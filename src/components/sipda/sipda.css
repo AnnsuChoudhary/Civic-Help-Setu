@@ -1,0 +1,78 @@
+.sipda {
+  margin-block: 1.5rem;
+  border: 1px solid currentColor;
+  border-radius: 1rem;
+  padding: clamp(0.75rem, 3vw, 1.5rem);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.sipda h2 {
+  margin-top: 0;
+}
+.sipda .sipda-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+}
+.sipda label {
+  display: block;
+  min-width: 0;
+}
+.sipda select,
+.sipda button {
+  max-width: 100%;
+  min-height: 2.75rem;
+  font: inherit;
+  padding: 0.55rem;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+}
+.sipda select {
+  display: block;
+  width: 100%;
+}
+.sipda button {
+  cursor: pointer;
+  background: #154859;
+  color: #fff;
+  white-space: normal;
+}
+.sipda article {
+  padding-block: 1rem;
+  border-bottom: 1px solid currentColor;
+}
+.sipda article h3 {
+  margin-top: 0;
+}
+.sipda article footer {
+  background: transparent;
+  color: inherit;
+  font-size: 0.95rem;
+  padding: 0;
+  text-align: left;
+}
+.sipda a {
+  text-decoration: underline;
+  color: inherit;
+}
+.sipda nav {
+  display: grid;
+  gap: 0.75rem;
+  margin-block: 1rem;
+}
+.sipda .sipda-note {
+  border-inline-start: 0.3rem solid currentColor;
+  padding-inline-start: 1rem;
+}
+.sipda :focus-visible {
+  outline: 3px solid #b45309;
+  outline-offset: 3px;
+}
+@media (forced-colors: active) {
+  .sipda :focus-visible {
+    outline-color: Highlight;
+  }
+  .sipda a {
+    color: LinkText;
+  }
+}
