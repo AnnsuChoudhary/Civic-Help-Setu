@@ -154,6 +154,10 @@ export const ROUTE_PATTERNS = [
   '/caregiver-benefits',
   '/services/caregiver-benefits',
   '/caregiver-allowance-directory',
+  '/gharaunda-guide',
+  '/services/gharaunda-guide',
+  '/legal-guardianship-planner',
+  '/services/legal-guardianship-planner',
   '/services/bulk-waste-pickup',
   '/ngt-compensation',
   '/clinical-establishment-workspace',
@@ -295,6 +299,9 @@ export const ROUTE_PATTERNS = [
   '/cross-border-scam-guide',
   '/overseas-scam-reporting',
   '/services/cross-border-scam-guide',
+  '/university-grievance-ombudsperson',
+  '/student-grievance-tracker',
+  '/services/university-grievance-ombudsperson',
 ];
 
 export const UNKNOWN_ROUTE = '/[other]';
