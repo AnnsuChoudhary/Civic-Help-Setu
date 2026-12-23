@@ -57,27 +57,68 @@ export default function NSOC26GuideWorkflow({ guide }) {
             <label key={field.name}>
               {field.label}{field.required ? ' *' : ''}
               {field.type === 'select' ? (
-                <select required={Boolean(field.required)} value={values[field.name]} onChange={(event) => update(field.name, event.target.value)}>
+                <select
+                  required={Boolean(field.required)}
+                  value={values[field.name]}
+                  onChange={(event) => update(field.name, event.target.value)}
+                >
                   <option value="">Choose an option</option>
-                  {field.options.map((option) => <option key={option} value={option}>{option}</option>)}
+                  {field.options.map((option) => (
+                    <option key={option} value={option}>{option}</option>
+                  ))}
                 </select>
               ) : field.type === 'textarea' ? (
-                <textarea required={Boolean(field.required)} maxLength={600} value={values[field.name]} onChange={(event) => update(field.name, event.target.value)} placeholder={field.placeholder || ''} />
+                <textarea
+                  required={Boolean(field.required)}
+                  maxLength={600}
+                  value={values[field.name]}
+                  onChange={(event) => update(field.name, event.target.value)}
+                  placeholder={field.placeholder || ''}
+                />
               ) : (
-                <input type={field.type || 'text'} required={Boolean(field.required)} maxLength={160} value={values[field.name]} onChange={(event) => update(field.name, event.target.value)} placeholder={field.placeholder || ''} />
+                <input
+                  type={field.type || 'text'}
+                  required={Boolean(field.required)}
+                  maxLength={160}
+                  value={values[field.name]}
+                  onChange={(event) => update(field.name, event.target.value)}
+                  placeholder={field.placeholder || ''}
+                />
               )}
             </label>
           ))}
         </div>
         <div className="ng-actions">
           <button type="submit">Prepare action plan</button>
-          <button type="button" className="ng-secondary" onClick={() => { setValues(initial); setShowPlan(false); setMessage('Form cleared.'); }}>Clear</button>
+          <button
+            type="button"
+            className="ng-secondary"
+            onClick={() => {
+              setValues(initial);
+              setShowPlan(false);
+              setMessage('Form cleared.');
+            }}
+          >
+            Clear
+          </button>
         </div>
       </form>
-      <p className="ng-status" role="status" aria-live="polite">{message || 'Session-only preparation. Do not enter passwords, OTPs, bank credentials or unnecessary personal records.'}</p>
-      {showPlan && <div className="ng-workflow-result"><h3>Prepared action plan</h3><pre style={{ whiteSpace: 'pre-wrap' }}>{plan}</pre><button type="button" onClick={download}>Download plan</button></div>}
+      <p className="ng-status" role="status" aria-live="polite">
+        {message || 'Session-only preparation. Do not enter passwords, OTPs, bank credentials or unnecessary personal records.'}
+      </p>
+      {showPlan && (
+        <div className="ng-workflow-result">
+          <h3>Prepared action plan</h3>
+          <pre style={{ whiteSpace: 'pre-wrap' }}>{plan}</pre>
+          <button type="button" onClick={download}>Download plan</button>
+        </div>
+      )}
       <h3>Official follow-up steps</h3>
-      <ol>{workflow.nextSteps.map((step) => <li key={step}>{step}</li>)}</ol>
+      <ol>
+        {workflow.nextSteps.map((step) => (
+          <li key={step}>{step}</li>
+        ))}
+      </ol>
     </section>
   );
 }
