@@ -10,7 +10,7 @@ describe('government-sports-trial-registration-selection-tracker', () => {
     expect(guide.scenarios.length).toBeGreaterThanOrEqual(2);
     expect(guide.sourceHints.some((source) => source.includes('https://'))).toBe(true);
   });
-  it('does not promise coverage, selection or real-time availability', () => {
+  it('does not predict selection or claim live trial availability', () => {
     const text = JSON.stringify(guide).toLowerCase();
     expect(text).toMatch(/does not|do not|not assume|not promise/);
     expect(text).toMatch(/official|policy|notice/);
