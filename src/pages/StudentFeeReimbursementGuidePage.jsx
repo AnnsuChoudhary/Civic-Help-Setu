@@ -1,3 +1,4 @@
+import JourneyAnalytics from '../components/studentJourney/JourneyAnalytics';
 import { useMemo, useState } from 'react';
 
 const STEPS = [
@@ -53,6 +54,7 @@ export default function StudentFeeReimbursementGuidePage() {
         <ul>{SOURCES.map(([name, url]) => <li key={url}><a href={url} target="_blank" rel="noopener noreferrer">{name}</a></li>)}</ul>
         <p>Scheme-specific source review date: not yet recorded. Verify the current notice before acting.</p>
       </section>
+      <JourneyAnalytics />
       <aside className="card" role="note">
         <h2>Privacy and eligibility</h2>
         <p>Do not enter Aadhaar, bank account numbers, passwords or OTPs here. The exact checklist must come from the selected state's current notice; no payment or eligibility guarantee is made.</p>

@@ -82,6 +82,7 @@ import openContractingAnalytics from "./_lib/handlers/open-contracting-analytics
 import wardBudgetProposals from "./_lib/handlers/ward-budget-proposals.js";
 import wardAnalytics from "./_lib/handlers/ward-analytics.js";
 import waterTankerReports from "./_lib/handlers/water-tanker-reports.js";
+import studentJourney from "./_lib/handlers/student-journey.js";
 import workflowCompletionAnalytics from "./_lib/handlers/workflow-completion-analytics.js";
 import wasteCollectionReliability from "./_lib/handlers/waste-collection-reliability.js";
 import waterMeterDispute from "./_lib/handlers/water-meter-dispute.js";
@@ -367,6 +368,7 @@ const baseHandlers = {
   "ward-issue-heatmap": wardIssueHeatmap,
   "water-tanker-reports": waterTankerReports,
   "workflow-completion-analytics": workflowCompletionAnalytics,
+  "student-journey": studentJourney,
   "waste-collection-reliability": wasteCollectionReliability,
   "water-meter-dispute": waterMeterDispute,
 
@@ -742,6 +744,9 @@ export function createApiDispatcher({
     }
 
     try {
+      // Keep anonymous reports out of cache and request replay storage.
+      if (routeHandler === studentJourney) return await studentJourney(req, res);
+
       // Initialize cache system on first request
       await initializeCacheSystem();
 
