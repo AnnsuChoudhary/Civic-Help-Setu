@@ -80,5 +80,73 @@ export default {
     "National Legal Services Authority: https://nalsa.gov.in/ — public legal aid and Lok Adalat information.",
     "Department of Higher Education: https://www.education.gov.in/ — higher-education policy and institutional information.",
     "Use the relevant State Legal Services Authority and District Legal Services Authority official directory."
-  ]
+  ],
+  "workflow": {
+    "heading": "Education rights and public legal aid referral planner",
+    "description": "Prepare a referral enquiry to the appropriate legal services authority or recognised education-rights support clinic.",
+    "fields": [
+      {
+        "name": "state",
+        "label": "State / UT",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "district",
+        "label": "District",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "issue",
+        "label": "Education-related issue",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Admission or exclusion",
+          "Scholarship or fee dispute",
+          "Discrimination or harassment",
+          "Disability accommodation",
+          "Academic record or certificate",
+          "Other"
+        ]
+      },
+      {
+        "name": "urgency",
+        "label": "Urgency",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Immediate safety concern",
+          "Deadline approaching",
+          "Ongoing dispute",
+          "General advice"
+        ]
+      },
+      {
+        "name": "office",
+        "label": "Legal Services Authority or clinic",
+        "type": "text",
+        "required": false
+      },
+      {
+        "name": "officialUrl",
+        "label": "Official legal aid or authority URL",
+        "type": "url",
+        "required": true
+      },
+      {
+        "name": "summary",
+        "label": "Brief non-sensitive issue summary",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "nextSteps": [
+      "Identify the District Legal Services Authority, State Legal Services Authority or recognised clinic for the jurisdiction.",
+      "Check current eligibility and whether the matter falls within the authority's legal aid remit.",
+      "Prepare a concise timeline and non-sensitive supporting document list for the first enquiry.",
+      "Use official contact details and share sensitive case records only through an authorised channel."
+    ]
+  }
 };
