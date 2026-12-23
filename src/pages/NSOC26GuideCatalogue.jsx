@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import NSOC26GuideWorkflow from '../components/NSOC26GuideWorkflow';
 import { Link, useParams } from 'react-router-dom';
 
 const GUIDE_MODULES = import.meta.glob('../data/nsoc26-guides/*.js', { eager: true, import: 'default' });
