@@ -80,5 +80,68 @@ export default {
     "Department of Health Research: https://dhr.gov.in/ — official health-research policy and ethics information.",
     "Indian Council of Medical Research: https://www.icmr.gov.in/ — national biomedical and health research ethics guidance.",
     "Use the institution's official research ethics committee, institutional review board and project-permission SOP."
-  ]
+  ],
+  "workflow": {
+    "heading": "Research ethics and project permission request",
+    "description": "Organise the approvals and institutional permissions that may be required before a student project begins.",
+    "fields": [
+      {
+        "name": "institution",
+        "label": "Institution and department",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "projectType",
+        "label": "Project or research type",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Human participants",
+          "Human data or records",
+          "Animal study",
+          "Laboratory or field work",
+          "Secondary/public data only",
+          "Other"
+        ]
+      },
+      {
+        "name": "reviewStatus",
+        "label": "Ethics review status",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Not assessed",
+          "Guidance requested",
+          "Submitted for review",
+          "Approval received",
+          "Revision requested"
+        ]
+      },
+      {
+        "name": "supervisor",
+        "label": "Faculty supervisor or project guide",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "approvalUrl",
+        "label": "Official ethics committee or policy URL",
+        "type": "url",
+        "required": true
+      },
+      {
+        "name": "questions",
+        "label": "Questions about consent, data or permissions",
+        "type": "textarea",
+        "required": false
+      }
+    ],
+    "nextSteps": [
+      "Ask the supervisor and institution to classify the project and identify the competent review body.",
+      "Check current institutional ethics, safety, data-protection and external-site permission rules.",
+      "Prepare only the documents requested by the review body, including consent materials where applicable.",
+      "Do not begin regulated research or data collection until the required written approvals are in place."
+    ]
+  }
 };
