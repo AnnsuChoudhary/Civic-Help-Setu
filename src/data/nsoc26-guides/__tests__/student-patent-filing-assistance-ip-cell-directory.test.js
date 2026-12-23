@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import guide from '../student-patent-filing-assistance-ip-cell-directory.js';
 
-describe('NSOC26 issue 4851 guide module', () => {
+describe('student-patent-filing-assistance-ip-cell-directory', () => {
   it('provides a complete catalogue-compatible support guide', () => {
     expect(guide.id).toBe('4851');
     expect(guide.title).toContain('Student');
