@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import guide from '../public-recruitment-exam-city-centre-correction.js';
 
-describe('NSOC26 issue 4842 guide module', () => {
+describe('public-recruitment-exam-city-centre-correction', () => {
   it('provides a notice-specific recruitment workflow', () => {
     expect(guide.id).toBe('4842');
     expect(guide.title).toContain('Student');
