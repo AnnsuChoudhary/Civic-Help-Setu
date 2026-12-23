@@ -1,6 +1,6 @@
 export default {
   "id": "4841",
-  "title": "[NSOC26][level2][feature] Student Public Recruitment Exam Scribe and Compensatory Time Request Guide",
+  "title": "Student Public Recruitment Exam Scribe and Compensatory Time Request Guide",
   "summary": "A safe preparation guide for requesting examination accommodations, including scribe arrangements, compensatory time and official supporting documentation.",
   "focus": "Explains how to find the notice-specific accommodation route; it does not assess disability, certify eligibility or guarantee approval.",
   "jurisdictionNote": "Accommodation eligibility, certificates, request windows, scribe qualifications and compensatory time are governed by the current examination notice and applicable rules.",
