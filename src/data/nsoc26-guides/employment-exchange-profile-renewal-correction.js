@@ -80,5 +80,67 @@ export default {
     "National Career Service: https://www.ncs.gov.in/ — Government of India's career and employment services portal.",
     "National Government Services Portal: https://services.india.gov.in/ — discover State/UT employment exchange services.",
     "Use the relevant State/UT employment department and employment exchange's current registration rules."
-  ]
+  ],
+  "workflow": {
+    "heading": "Employment exchange profile renewal and correction planner",
+    "description": "Prepare a State/UT-specific renewal or correction enquiry for an employment exchange registration.",
+    "fields": [
+      {
+        "name": "state",
+        "label": "State / UT",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "district",
+        "label": "District employment exchange",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "registration",
+        "label": "Registration reference (masked)",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "task",
+        "label": "Service needed",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Renewal",
+          "Qualification update",
+          "Experience correction",
+          "Contact detail correction",
+          "District or exchange transfer",
+          "Account recovery"
+        ]
+      },
+      {
+        "name": "expiry",
+        "label": "Registration expiry date if known",
+        "type": "date",
+        "required": false
+      },
+      {
+        "name": "portalUrl",
+        "label": "Official State/UT employment portal URL",
+        "type": "url",
+        "required": true
+      },
+      {
+        "name": "details",
+        "label": "Profile fields to correct or renew",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "nextSteps": [
+      "Identify the State/UT exchange and district office holding the registration.",
+      "Check the portal's current renewal window, lapse rule and correction evidence requirements.",
+      "Use the official account recovery or profile update process; never share OTPs or passwords.",
+      "Save the acknowledgement and verify the updated registration record."
+    ]
+  }
 };
