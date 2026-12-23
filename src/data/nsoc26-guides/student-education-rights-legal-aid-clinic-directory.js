@@ -1,6 +1,6 @@
 export default {
   "id": "4860",
-  "title": "[NSOC26][level2][feature] Student Public Legal Aid Clinic and Education Rights Support Directory",
+  "title": "Student Public Legal Aid Clinic and Education Rights Support Directory",
   "summary": "A referral guide to public legal services, legal aid clinics and education-rights support channels for students facing institutional or access disputes.",
   "focus": "Helps students find an appropriate public support route; it is not legal advice, does not assess case merits and does not create a lawyer-client relationship.",
   "jurisdictionNote": "Legal aid eligibility, clinic availability, subject-matter jurisdiction and complaint routes depend on the State Legal Services Authority, district and facts of the matter.",
