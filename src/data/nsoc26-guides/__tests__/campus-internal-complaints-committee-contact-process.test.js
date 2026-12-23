@@ -4,7 +4,7 @@ import guide from '../campus-internal-complaints-committee-contact-process.js';
 describe('campus-internal-complaints-committee-contact-process', () => {
   it('exposes a complete guide to the existing NSOC26 catalogue', () => {
     expect(guide.id).toBe('4859');
-    expect(guide.title).toBe('[NSOC26][level2][feature] Student Campus Internal Complaints Committee Contact and Process Directory');
+    expect(guide.title).toBe('Student Campus Internal Complaints Committee Contact and Process Directory');
     expect(guide.steps).toHaveLength(6);
     expect(guide.checklist).toHaveLength(6);
     expect(guide.scenarios.length).toBeGreaterThanOrEqual(3);
