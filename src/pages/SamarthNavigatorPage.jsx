@@ -1,3 +1,4 @@
+import GharaundaDirectory from '../components/gharaunda/GharaundaDirectory';
 import GuardianshipPlanner from '../components/guardianship/GuardianshipPlanner';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
@@ -332,6 +333,8 @@ export default function SamarthNavigatorPage({
           badge={t('samarthNavigator.badge', 'Statutory Scheme Guide')}
         />
 
+        <p><a href="#gharaunda">Explore Gharaunda group homes and admission steps</a></p>
+
         {showLanguageFallback && (
           <div className="sn-banner sn-banner--info" role="note">
             <UntranslatedBadge />
@@ -473,6 +476,8 @@ export default function SamarthNavigatorPage({
             ))}
           </div>
         </section>
+
+        <GharaundaDirectory language={language} offline={isOffline} />
 
         {/* 2. Jurisdiction & Facility Directory */}
         <section className="sn-panel" aria-labelledby="samarth-directory-heading">
