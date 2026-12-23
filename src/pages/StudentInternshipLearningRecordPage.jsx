@@ -1,3 +1,4 @@
+import CareerHandoff from '../components/careerHandoff/CareerHandoff';
 import CreditPlanner from '../components/internshipCredit/CreditPlanner';
 import { useMemo, useState } from 'react';
 
@@ -98,6 +99,7 @@ return <main
 </ul>
 <p>Programme-specific notice date: not recorded here. Check and record the date on the current notice.</p>
 </section>
+<CareerHandoff />
 <aside
   className="card"
   role="note">
