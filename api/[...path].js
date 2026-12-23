@@ -49,6 +49,8 @@ import crematorium from "./_lib/handlers/crematorium-corrections.js";
 import emailPreferences from "./_lib/handlers/email/preferences.js";
 import emailVerify from "./_lib/handlers/email/verify.js";
 import fireCompliance from "./_lib/handlers/fire-compliance-feedback.js";
+import internshipDisclosures from "./_lib/handlers/internship-disclosures.js";
+import schemeRuleReview from "./_lib/handlers/scheme-rule-review.js";
 import knowledgeProvenance from "./_lib/handlers/knowledge-provenance.js";
 import libraryCorrections from "./_lib/handlers/library-corrections.js";
 import formFieldTranslationMemory from "./_lib/handlers/form-field-translation-memory.js";
@@ -82,6 +84,8 @@ import openContractingAnalytics from "./_lib/handlers/open-contracting-analytics
 import wardBudgetProposals from "./_lib/handlers/ward-budget-proposals.js";
 import wardAnalytics from "./_lib/handlers/ward-analytics.js";
 import waterTankerReports from "./_lib/handlers/water-tanker-reports.js";
+import educationBarriers from "./_lib/handlers/education-barriers.js";
+import studentJourney from "./_lib/handlers/student-journey.js";
 import workflowCompletionAnalytics from "./_lib/handlers/workflow-completion-analytics.js";
 import wasteCollectionReliability from "./_lib/handlers/waste-collection-reliability.js";
 import waterMeterDispute from "./_lib/handlers/water-meter-dispute.js";
@@ -289,6 +293,8 @@ const baseHandlers = {
   "heat-relief-observations": heatReliefObservations,
   "heatwave-cooling-directory": heatReliefObservations,
   "knowledge-provenance": knowledgeProvenance,
+  "internship-disclosures": internshipDisclosures,
+  "scheme-rule-review": schemeRuleReview,
   "civic-release-ledger": civicReleaseLedger,
   "library-corrections": libraryCorrections,
   "form-field-translation-memory": formFieldTranslationMemory,
@@ -367,6 +373,8 @@ const baseHandlers = {
   "ward-issue-heatmap": wardIssueHeatmap,
   "water-tanker-reports": waterTankerReports,
   "workflow-completion-analytics": workflowCompletionAnalytics,
+  "education-barriers": educationBarriers,
+  "student-journey": studentJourney,
   "waste-collection-reliability": wasteCollectionReliability,
   "water-meter-dispute": waterMeterDispute,
 
@@ -742,6 +750,11 @@ export function createApiDispatcher({
     }
 
     try {
+// Do not cache or replay anonymous accessibility reports.
+      if (routeHandler === educationBarriers) return await educationBarriers(req, res);
+      // Keep anonymous reports out of cache and request replay storage.
+      if (routeHandler === studentJourney) return await studentJourney(req, res);
+
       // Initialize cache system on first request
       await initializeCacheSystem();
 
