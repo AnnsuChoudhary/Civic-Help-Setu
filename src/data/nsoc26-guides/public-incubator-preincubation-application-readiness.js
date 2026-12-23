@@ -80,5 +80,59 @@ export default {
     "Startup India: https://www.startupindia.gov.in/ — public startup ecosystem and programme information.",
     "Atal Innovation Mission: https://aim.gov.in/ — public innovation and incubation initiatives.",
     "Use the host institution or incubator's official cohort call, application form and programme terms."
-  ]
+  ],
+  "workflow": {
+    "heading": "Pre-incubation application readiness",
+    "description": "Build a practical readiness record for a named public incubator and programme cohort.",
+    "fields": [
+      {
+        "name": "incubator",
+        "label": "Public incubator and host institution",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "programme",
+        "label": "Programme or cohort name",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "cycle",
+        "label": "Application cycle",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "ventureStage",
+        "label": "Current venture stage",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Problem exploration",
+          "Idea validation",
+          "Prototype",
+          "Early pilot"
+        ]
+      },
+      {
+        "name": "applicationUrl",
+        "label": "Official programme call URL",
+        "type": "url",
+        "required": true
+      },
+      {
+        "name": "terms",
+        "label": "Questions about IP, fees, equity or confidentiality",
+        "type": "textarea",
+        "required": false
+      }
+    ],
+    "nextSteps": [
+      "Verify the current programme call and application deadline on the incubator's official website.",
+      "Check eligibility, team rules, selection stages and any published charges.",
+      "Review confidentiality, intellectual-property, equity and funding terms before accepting an offer.",
+      "Submit only through the official channel and retain the acknowledgement."
+    ]
+  }
 };
