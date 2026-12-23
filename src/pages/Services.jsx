@@ -428,6 +428,22 @@ const Services = () => {
               Public transport concessions
             </Link>
             <Link
+              to="/bus-pass-navigator"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Bus pass eligibility, renewal &amp; dispute navigator
+            </Link>
+            <Link
               to="/fare-revision-explainer"
               style={{
                 padding: '0.55rem 1.25rem',

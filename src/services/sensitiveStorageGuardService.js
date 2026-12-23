@@ -538,6 +538,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated browser-local disability tax deduction filing checklist and private non-PII prep notes (zero PAN, Aadhaar, UDID numbers, IFSC/bank details, or credentials)'
   },
+  'chs_bus_pass_navigator_v1': {
+    owner: 'Civic/BusPassNavigatorWorkspace',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent and isolated per account scope; supports immediate deletion, snapshot rollback, and consent withdrawal purge',
+    consentRequired: true,
+    description: 'Consent-gated, account-isolated private bus pass intake drafts, checklist state, sanitized attachment metadata, and reviewed dispute summaries (zero raw binaries, Aadhaar, PAN, phone, email, IFSC, or passwords)'
+  },
   'chs_international_access_v1': {
     owner: 'Civic/InternationalServicesAccessLayer',
     storageType: 'localStorage',

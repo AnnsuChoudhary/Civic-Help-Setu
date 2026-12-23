@@ -43,6 +43,7 @@ import {
 import { addNotice, updateNotice, changeNoticeStatus, resetNoticesToDefault } from './noticeDigestService';
 import { moderateBarrierReport } from './barrierReportService';
 import { recordServiceReview } from './dataFreshnessTrustService';
+import { createSourceGovernanceEngine as createBusPassGovernanceEngine } from './busPassNavigatorService';
 import { saveLinkCheck } from './linkHealthService';
 import {
   saveContinuityPlan,
@@ -147,6 +148,8 @@ const CALLS = {
   'synthetic.audit': () => runSyntheticValidation([]),
   'legalSources.manage': () => createDraftSource({ title: 'Test', actName: 'Test Act', provision: 'Sec 1' }, moduleStorage),
   'legalSources.review': () => reviewAndPublishSource('src-rera-sec18', { reviewerNotes: 'Reviewed' }, moduleStorage),
+  'busPassNavigator.review': () => createBusPassGovernanceEngine().getReviewQueue(),
+  'busPassNavigator.audit': () => createBusPassGovernanceEngine().getAuditLog(),
 
 };
 

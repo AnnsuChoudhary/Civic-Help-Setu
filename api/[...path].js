@@ -68,6 +68,7 @@ import sendEmail from "./_lib/handlers/send-email.js";
 import shareByEmail from "./_lib/handlers/share-by-email.js";
 import tenderCorrections from "./_lib/handlers/tender-corrections.js";
 import transitConcessions from "./_lib/handlers/transit-concessions.js";
+import busPassNavigator from "./_lib/handlers/bus-pass-navigator.js";
 import fareRevisionExplainer from "./_lib/handlers/fare-revision-explainer.js";
 import inclusiveEducationLocator from "./_lib/handlers/inclusive-education-locator.js";
 import unclaimedPropertyGuide from "./_lib/handlers/unclaimed-property-guide.js";
@@ -350,6 +351,7 @@ const baseHandlers = {
   "verifiable-evidence-bundles": verifiableEvidenceBundles,
   "ward-analytics": wardAnalytics,
   "transit-concessions": transitConcessions,
+  "bus-pass-navigator": busPassNavigator,
   "fare-revision-explainer": fareRevisionExplainer,
   "inclusive-education-locator": inclusiveEducationLocator,
   "unclaimed-property-guide": unclaimedPropertyGuide,
@@ -694,6 +696,7 @@ export function createApiDispatcher({
       "utility-outage-assistance",
       "office-queue-observatory",
       "transport-lost-and-found",
+      "bus-pass-navigator",
       "bus-stop-accessibility-audit",
       "bus-stop-amenity-defects",
       "building-accessibility-audits",

@@ -48,6 +48,7 @@
     "publicHealthEntitlementGuide": "Disability Public Health Coverage",
     "migrantWelfarePortability": "Migrant Welfare Portability",
     "labourRightsScenario": "Labour Rights Scenario Engine",
+    "busPassNavigator": "Bus Pass & Concession Navigator",
     "signIn": "Sign In",
     "signOut": "Sign Out",
     "toggleTheme": "Toggle Theme"
@@ -430,5 +431,19 @@
     "pageTitle_plain": "Plan a Cool, Safe & Accessible Neighbourhood",
     "pageSubtitle": "Place shade, drainage, drinking water points, accessible routes, and cooling spaces across a synthetic ward under budget and climate constraints.",
     "pageSubtitle_plain": "Practice placing trees, drains, water taps, smooth paths, and cool rooms inside a pretend ward budget."
+  },
+  "busPassNavigator": {
+    "eyebrow": "Public Bus Pass & Concession Governance",
+    "badge": "No-Login Export • Local Metadata Strip • 5-Tier Authorities",
+    "title": "Government Bus Pass Eligibility, Renewal & Concession Dispute Navigator",
+    "subtitle": "Compare verified operator-specific concession rules, track pass renewal status, diagnose rejection reasons, sanitize local evidence files, and prepare neutral grievance packets across Central, State, District, Municipal, and Institutional channels.",
+    "subtitlePlain": "Check bus pass rules by state operator, understand why a pass was rejected or blocked, strip photo metadata locally, and export a clear grievance packet.",
+    "tabs": {
+      "eligibility": "1. Eligibility, Renewal & Disputes",
+      "evidence": "2. Private Evidence & Metadata Strip",
+      "sources": "3. Authorities & Rules Search",
+      "summary": "4. Summary, Review & Glossary",
+      "moderation": "5. Review Queue & Appeals"
+    }
   }
 }
