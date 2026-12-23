@@ -1,6 +1,6 @@
 export default {
   "id": "4861",
-  "title": "[NSOC26][level2][feature] Student Government Exam Preparation Resource and Public Coaching Centre Directory",
+  "title": "Student Government Exam Preparation Resource and Public Coaching Centre Directory",
   "summary": "A discovery and verification guide for public examination-preparation resources, government-supported coaching centres and official candidate learning material.",
   "focus": "Helps students distinguish public resources from private coaching advertisements; it does not guarantee admission, free seats, exam success or current batch availability.",
   "jurisdictionNote": "Centre eligibility, course availability, fee concessions, admission windows and examination syllabi vary by State/UT, department, category and exam cycle.",
