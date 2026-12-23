@@ -307,6 +307,7 @@ const StudentCampusWaterSanitationGuidePage = lazy(() => import('./pages/Student
 const CaregiverChecklistWorkspace = lazy(() => import('./pages/CaregiverChecklistWorkspace'));
 const CaregiverBenefitsDirectory = lazy(() => import('./pages/CaregiverBenefitsDirectory'));
 const SamarthNavigatorPage = lazy(() => import('./pages/SamarthNavigatorPage'));
+const GharaundaGuidePage = lazy(() => import('./pages/GharaundaGuidePage'));
 const LegalGuardianshipPlannerPage = lazy(() => import('./pages/LegalGuardianshipPlannerPage'));
 const SeniorProxyAssistanceWorkspace = lazy(() => import('./pages/SeniorProxyAssistanceWorkspace'));
 const MgnregaEvidenceWorkspace = lazy(() => import('./pages/MgnregaEvidenceWorkspace'));
@@ -839,6 +840,8 @@ function AppRoot() {
                             <Route path="/caregiver-allowance-directory" element={<CaregiverBenefitsDirectory />} />
                             <Route path="/samarth-navigator" element={<SamarthNavigatorPage />} />
                             <Route path="/services/samarth-navigator" element={<SamarthNavigatorPage />} />
+                            <Route path="/gharaunda-guide" element={<GharaundaGuidePage />} />
+                            <Route path="/services/gharaunda-guide" element={<GharaundaGuidePage />} />
                             <Route path="/legal-guardianship-planner" element={<LegalGuardianshipPlannerPage />} />
                             <Route path="/services/legal-guardianship-planner" element={<LegalGuardianshipPlannerPage />} />
                             <Route path="/status" element={<ServiceAvailabilityStatusPage />} />

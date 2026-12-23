@@ -610,6 +610,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated private medicine price-control journey stage, checklist progress, and sanitized non-PII notes (zero OTPs, passwords, Aadhaar, ABHA, PAN, phone, email, or prescription files)'
   },
+  'chs_gharaunda_guide_v1': {
+    owner: 'Services/GharaundaGuide',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Consent-gated browser-local storage; supports JSON export, per-entry deletion, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated Gharaunda admission checklist progress, private non-PII family/guardian enquiry notes, and local outdated/inaccessible listing report drafts (zero Aadhaar, PAN, UDID numbers, phone, email, or medical IDs)'
+  },
   'chs_legal_guardianship_prep_v1': {
     owner: 'Services/LegalGuardianshipPlanner',
     storageType: 'localStorage',

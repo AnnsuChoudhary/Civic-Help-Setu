@@ -429,6 +429,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/gharaunda-guide') {
+        return (
+          normalizedPath === '/gharaunda-guide' ||
+          normalizedPath === '/services/gharaunda-guide'
+        );
+      }
+
       if (normalizedTarget === '/legal-guardianship-planner') {
         return (
           normalizedPath === '/legal-guardianship-planner' ||
@@ -1364,6 +1371,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 activeTarget: '/samarth-navigator',
                 label: t('nav.samarthNavigator', 'Samarth Respite-Care Navigator'),
                 icon: Home
+              })}
+
+              {renderNavLink({
+                to: '/gharaunda-guide',
+                activeTarget: '/gharaunda-guide',
+                label: t('nav.gharaundaGuide', 'Gharaunda Adult Group-Home Guide'),
+                icon: Building2
               })}
 
               {renderNavLink({
