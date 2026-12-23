@@ -4,7 +4,7 @@ import guide from '../student-education-rights-legal-aid-clinic-directory.js';
 describe('student-education-rights-legal-aid-clinic-directory', () => {
   it('exposes a complete guide to the existing NSOC26 catalogue', () => {
     expect(guide.id).toBe('4860');
-    expect(guide.title).toBe('[NSOC26][level2][feature] Student Public Legal Aid Clinic and Education Rights Support Directory');
+    expect(guide.title).toBe('Student Public Legal Aid Clinic and Education Rights Support Directory');
     expect(guide.steps).toHaveLength(6);
     expect(guide.checklist).toHaveLength(6);
     expect(guide.scenarios.length).toBeGreaterThanOrEqual(3);
