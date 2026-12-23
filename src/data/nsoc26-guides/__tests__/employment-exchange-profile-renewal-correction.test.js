@@ -4,7 +4,7 @@ import guide from '../employment-exchange-profile-renewal-correction.js';
 describe('employment-exchange-profile-renewal-correction', () => {
   it('exposes a complete guide to the existing NSOC26 catalogue', () => {
     expect(guide.id).toBe('4839');
-    expect(guide.title).toBe('[NSOC26][level2][feature] Student Public Employment Exchange Profile Renewal and Correction Guide');
+    expect(guide.title).toBe('Student Public Employment Exchange Profile Renewal and Correction Guide');
     expect(guide.steps).toHaveLength(6);
     expect(guide.checklist).toHaveLength(6);
     expect(guide.scenarios.length).toBeGreaterThanOrEqual(3);
