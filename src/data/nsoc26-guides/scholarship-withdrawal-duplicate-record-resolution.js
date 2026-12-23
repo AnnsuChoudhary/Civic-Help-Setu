@@ -80,5 +80,74 @@ export default {
     "National Scholarship Portal: https://scholarships.gov.in/ — official central scholarship portal, where applicable.",
     "National Government Services Portal: https://services.india.gov.in/ — discover State/UT scholarship services.",
     "Use the exact scheme guidelines, current academic-year notice and designated nodal officer."
-  ]
+  ],
+  "workflow": {
+    "heading": "Scholarship withdrawal and duplicate record resolution",
+    "description": "Prepare a safe correction or withdrawal enquiry without creating another conflicting scholarship application.",
+    "fields": [
+      {
+        "name": "scheme",
+        "label": "Scholarship scheme and authority",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "year",
+        "label": "Academic year",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "reference",
+        "label": "Application reference (masked)",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "stage",
+        "label": "Current application stage",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Draft",
+          "Submitted",
+          "Under verification",
+          "Approved",
+          "Payment pending",
+          "Closed"
+        ]
+      },
+      {
+        "name": "issue",
+        "label": "Issue to resolve",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Withdraw application",
+          "Duplicate record",
+          "Wrong scheme or year",
+          "Correction request",
+          "Status conflict"
+        ]
+      },
+      {
+        "name": "portal",
+        "label": "Official scheme portal URL",
+        "type": "url",
+        "required": true
+      },
+      {
+        "name": "summary",
+        "label": "Short factual explanation",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "nextSteps": [
+      "Read the current scheme rules for withdrawal, edits and duplicate applications.",
+      "Compare acknowledgements and dates to identify the record that should remain active.",
+      "Contact the scheme helpdesk before creating another application or changing records.",
+      "Retain the ticket number and verify the written outcome in the official portal."
+    ]
+  }
 };
