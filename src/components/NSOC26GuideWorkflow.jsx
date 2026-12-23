@@ -1,8 +1,83 @@
 import React, { useMemo, useState } from 'react';
+
+function buildPlan(guide, values) {
+  return [
+    guide.title,
+    '',
+    ...guide.workflow.fields.map((field) => field.label + ': ' + (values[field.name] || 'Not provided')),
+    '',
+    'Next steps:',
+    ...guide.workflow.nextSteps.map((step, index) => (index + 1) + '. ' + step),
+    '',
+    'This is a locally prepared note only. It is not submitted to an authority and does not confirm eligibility, service availability or official status.'
+  ].join('\n');
+}
+
 export default function NSOC26GuideWorkflow({ guide }) {
- const config=guide.workflow; const initial=useMemo(()=>Object.fromEntries(config.fields.map(f=>[f.name,''])),[config]);
- const [values,setValues]=useState(initial); const [result,setResult]=useState('');
- function prepare(e){e.preventDefault();const missing=config.fields.filter(f=>f.required&&!String(values[f.name]||'').trim());if(missing.length){setResult('Please complete: '+missing.map(f=>f.label).join(', '));return;}setResult(config.fields.map(f=>f.label+': '+(values[f.name]||'Not supplied')).join('\n')+'\n\nNext steps:\n'+config.nextSteps.map((s,i)=>(i+1)+'. '+s).join('\n')+'\n\nLocal preparation only. No application is submitted and no official status is confirmed.');}
- function download(){const blob=new Blob([result],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='service-action-plan.txt';a.click();URL.revokeObjectURL(url);}
- return <section className="ng-panel" aria-labelledby="ng-feature-workflow"><h2 id="ng-feature-workflow">{config.heading}</h2><p className="ng-muted">{config.description}</p><form onSubmit={prepare}><div className="ng-fields">{config.fields.map(f=><label key={f.name}>{f.label}{f.required?' *':''}{f.type==='select'?<select required={!!f.required} value={values[f.name]} onChange={e=>setValues(v=>({...v,[f.name]:e.target.value}))}><option value="">Choose</option>{f.options.map(o=><option key={o}>{o}</option>)}</select>:f.type==='textarea'?<textarea required={!!f.required} maxLength={600} value={values[f.name]} onChange={e=>setValues(v=>({...v,[f.name]:e.target.value}))} placeholder={f.placeholder||''}/>:<input type={f.type||'text'} required={!!f.required} maxLength={160} value={values[f.name]} onChange={e=>setValues(v=>({...v,[f.name]:e.target.value}))} placeholder={f.placeholder||''}/>}</label>)}</div><div className="ng-actions"><button type="submit">Prepare action plan</button><button type="button" className="ng-secondary" onClick={()=>{setValues(initial);setResult('Form cleared.');}}>Clear</button></div></form>{result&&<div className="ng-status" role="status" aria-live="polite"><pre style={{whiteSpace:'pre-wrap'}}>{result}</pre><button type="button" onClick={download}>Download plan</button></div>}<h3>Official follow-up steps</h3><ol>{config.nextSteps.map(s=><li key={s}>{s}</li>)}</ol><p className="ng-privacy">Privacy: data remains in this page session. Do not enter passwords, OTPs, bank credentials or unnecessary personal records.</p></section>;
+  const workflow = guide.workflow;
+  const initial = useMemo(() => Object.fromEntries(workflow.fields.map((field) => [field.name, ''])), [workflow]);
+  const [values, setValues] = useState(initial);
+  const [message, setMessage] = useState('');
+  const [showPlan, setShowPlan] = useState(false);
+  const plan = useMemo(() => buildPlan(guide, values), [guide, values]);
+
+  function prepare(event) {
+    event.preventDefault();
+    const missing = workflow.fields.filter((field) => field.required && !String(values[field.name] || '').trim());
+    if (missing.length) {
+      setMessage('Complete the required fields: ' + missing.map((field) => field.label).join(', '));
+      setShowPlan(false);
+      return;
+    }
+    setMessage('Preparation plan created locally. Review it before using an official channel.');
+    setShowPlan(true);
+  }
+
+  function download() {
+    const blob = new Blob([plan], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = 'service-preparation-plan.txt';
+    anchor.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function update(name, value) {
+    setValues((current) => ({ ...current, [name]: value }));
+  }
+
+  return (
+    <section className="ng-panel" aria-labelledby="ng-feature-workflow-title">
+      <h2 id="ng-feature-workflow-title">{workflow.heading}</h2>
+      <p className="ng-muted">{workflow.description}</p>
+      <form onSubmit={prepare}>
+        <div className="ng-fields">
+          {workflow.fields.map((field) => (
+            <label key={field.name}>
+              {field.label}{field.required ? ' *' : ''}
+              {field.type === 'select' ? (
+                <select required={Boolean(field.required)} value={values[field.name]} onChange={(event) => update(field.name, event.target.value)}>
+                  <option value="">Choose an option</option>
+                  {field.options.map((option) => <option key={option} value={option}>{option}</option>)}
+                </select>
+              ) : field.type === 'textarea' ? (
+                <textarea required={Boolean(field.required)} maxLength={600} value={values[field.name]} onChange={(event) => update(field.name, event.target.value)} placeholder={field.placeholder || ''} />
+              ) : (
+                <input type={field.type || 'text'} required={Boolean(field.required)} maxLength={160} value={values[field.name]} onChange={(event) => update(field.name, event.target.value)} placeholder={field.placeholder || ''} />
+              )}
+            </label>
+          ))}
+        </div>
+        <div className="ng-actions">
+          <button type="submit">Prepare action plan</button>
+          <button type="button" className="ng-secondary" onClick={() => { setValues(initial); setShowPlan(false); setMessage('Form cleared.'); }}>Clear</button>
+        </div>
+      </form>
+      <p className="ng-status" role="status" aria-live="polite">{message || 'Session-only preparation. Do not enter passwords, OTPs, bank credentials or unnecessary personal records.'}</p>
+      {showPlan && <div className="ng-workflow-result"><h3>Prepared action plan</h3><pre style={{ whiteSpace: 'pre-wrap' }}>{plan}</pre><button type="button" onClick={download}>Download plan</button></div>}
+      <h3>Official follow-up steps</h3>
+      <ol>{workflow.nextSteps.map((step) => <li key={step}>{step}</li>)}</ol>
+    </section>
+  );
 }
