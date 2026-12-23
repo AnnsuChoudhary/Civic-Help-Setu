@@ -378,6 +378,7 @@ const SignalOutageReportWorkspace = lazy(() => import('./pages/SignalOutageRepor
 const AccessibilityAccommodationDirectoryWorkspace = lazy(() => import('./pages/AccessibilityAccommodationDirectoryWorkspace'));
 const OfficeClosureCalendarPage = lazy(() => import('./pages/OfficeClosureCalendarPage'));
 const CounterAppointmentWorkspace = lazy(() => import('./pages/CounterAppointmentWorkspace'));
+const CommunityHallDisputeWorkspace = lazy(() => import('./pages/CommunityHallDisputeWorkspace'));
 const OfficeServiceHoursWorkspace = lazy(() => import('./pages/OfficeServiceHoursWorkspace'));
 const OfficeQueueObservatoryWorkspace = lazy(() => import('./pages/OfficeQueueObservatoryWorkspace'));
 const QueueTokenFairnessFeedbackPage = lazy(() => import('./pages/QueueTokenFairnessFeedbackPage'));
@@ -652,6 +653,9 @@ function AppRoot() {
                             <Route path="/contract-anomaly-simulator" element={<MunicipalContractMonitorPage />} />
                             <Route path="/student-support/service-fee-exemptions" element={<StudentServiceFeeExemptionGuidePage />} />
                             <Route path="/community-facilities" element={<CommunityFacilityDirectory />} />
+                            <Route path="/community-hall-dispute-assistant" element={<CommunityHallDisputeWorkspace />} />
+                            <Route path="/community-hall-booking-rules" element={<CommunityHallDisputeWorkspace />} />
+                            <Route path="/hall-fee-cancellation-dispute" element={<CommunityHallDisputeWorkspace />} />
                             <Route path="/senior-pathway" element={<SeniorCitizenPathwayPage />} />
                             <Route path="/document-authenticity" element={<DocumentAuthenticityPage />} />
                             <Route path="/water-notices" element={<WaterNoticesPage />} />

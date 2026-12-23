@@ -13,6 +13,7 @@ const ROUTE_METADATA = [
   { test: /^\/assistant\/?$/, title: 'Civic Assistant | Civic Help Setu', description: 'Ask civic questions in everyday language and explore relevant service guidance.' },
   { test: /^\/open-source\/?$/, title: 'Open Source Community | Civic Help Setu', description: 'Learn about the Civic Help Setu project and its open-source community.' },
   { test: /^\/structured-feedback\/?$/, title: 'Share Feedback | Civic Help Setu', description: 'Share feedback about the Civic Help Setu experience.' },
+  { test: /^\/(?:community-hall-dispute-assistant|community-hall-booking-rules|hall-fee-cancellation-dispute)\/?$/, title: 'Public Community Hall Booking, Fee & Cancellation Dispute Assistant | Civic Help Setu', description: 'Verify municipal community hall booking terms, tariffs, deposits, cancellation slabs, receipts, and 5-tier dispute escalation channels.' },
 ];
 
 export const resolveRouteMetadata = (pathname = '/') => {

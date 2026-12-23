@@ -538,6 +538,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated browser-local disability tax deduction filing checklist and private non-PII prep notes (zero PAN, Aadhaar, UDID numbers, IFSC/bank details, or credentials)'
   },
+  'chs_community_hall_dispute_v1': {
+    owner: 'Civic/CommunityHallDisputeWorkspace',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent and isolated per account scope; supports immediate purge, snapshot rollback, and consent withdrawal wipe',
+    consentRequired: true,
+    description: 'Consent-gated, account-isolated private community hall booking/fee/cancellation dispute drafts, checklist progress, sanitized local attachment metadata, and reviewed summaries (zero raw binaries, Aadhaar, PAN, phone, email, IFSC/bank, UPI, or OTP)'
+  },
   'chs_international_access_v1': {
     owner: 'Civic/InternationalServicesAccessLayer',
     storageType: 'localStorage',

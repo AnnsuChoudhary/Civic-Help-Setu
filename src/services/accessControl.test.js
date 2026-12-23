@@ -58,6 +58,7 @@ import {
 } from './publicProjectService';
 import { createDraftSource, reviewAndPublishSource } from './legalSourceService';
 import { executeGenerationJob, migrateSyntheticStores, runSyntheticValidation, listProfiles } from './syntheticDatasetService';
+import { moderateCommunityHallSource, readCommunityHallAuditLog } from './communityHallDisputeService';
 
 const memoryStorage = () => {
   const data = new Map();
@@ -147,6 +148,12 @@ const CALLS = {
   'synthetic.audit': () => runSyntheticValidation([]),
   'legalSources.manage': () => createDraftSource({ title: 'Test', actName: 'Test Act', provision: 'Sec 1' }, moduleStorage),
   'legalSources.review': () => reviewAndPublishSource('src-rera-sec18', { reviewerNotes: 'Reviewed' }, moduleStorage),
+  'communityHallDispute.review': () =>
+    moderateCommunityHallSource(null, 'src-up-enagarsewa-unverified', {
+      nextStatus: 'approved',
+      reason: 'Verified against official state portal circular',
+    }),
+  'communityHallDispute.audit': () => readCommunityHallAuditLog(),
 
 };
 

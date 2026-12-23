@@ -160,6 +160,18 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/community-facilities') {
+        return normalizedPath === '/community-facilities' || normalizedPath === '/facility-directory';
+      }
+
+      if (normalizedTarget === '/community-hall-dispute-assistant') {
+        return (
+          normalizedPath === '/community-hall-dispute-assistant' ||
+          normalizedPath === '/community-hall-booking-rules' ||
+          normalizedPath === '/hall-fee-cancellation-dispute'
+        );
+      }
+
       if (normalizedTarget === '/rental-checklist') {
         return (
           normalizedPath === '/rental-checklist' ||
@@ -1434,6 +1446,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/community-facilities',
                 label: 'Community Facilities',
                 icon: Home
+              })}
+
+              {renderNavLink({
+                to: '/community-hall-dispute-assistant',
+                activeTarget: '/community-hall-dispute-assistant',
+                label: t('nav.communityHallDispute', 'Community Hall Fee & Dispute Assistant'),
+                icon: Landmark
               })}
 
               {renderNavLink({
