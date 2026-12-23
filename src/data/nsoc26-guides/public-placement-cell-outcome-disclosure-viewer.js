@@ -1,6 +1,6 @@
 export default {
   "id": "4862",
-  "title": "[NSOC26][level2][feature] Student Public Career Placement Cell Outcome Disclosure Viewer",
+  "title": "Student Public Career Placement Cell Outcome Disclosure Viewer",
   "summary": "A structured viewer for reviewing published placement-cell outcomes, cohort definitions, reporting periods and disclosure limitations.",
   "focus": "Supports transparent reading of institution-published aggregate outcomes; it does not verify individual offers, rank students or infer missing placement figures.",
   "jurisdictionNote": "Disclosure practices, cohort coverage, placement definitions, salary metrics and publication obligations vary by institution and reporting year.",
