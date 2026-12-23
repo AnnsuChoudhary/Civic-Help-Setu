@@ -40,6 +40,8 @@ import CrematoriumCorrectionQueue from '../components/admin/CrematoriumCorrectio
 import PdsObservationQueue from '../components/admin/PdsObservationQueue';
 import WaterTankerReviewQueue from '../components/admin/WaterTankerReviewQueue';
 import PatientRightsReviewQueue from '../components/admin/PatientRightsReviewQueue';
+import MedicinePriceReviewQueue from '../components/admin/MedicinePriceReviewQueue';
+import GroundwaterReviewQueue from '../components/groundwater/ReviewQueue';
 import TenderCorrectionQueue from '../components/admin/TenderCorrectionQueue';
 import CommunityFacilityCorrectionQueue from '../components/admin/CommunityFacilityCorrectionQueue';
 import LibraryCorrectionQueue from '../components/admin/LibraryCorrectionQueue';
@@ -1258,6 +1260,8 @@ const Admin = () => {
                   <WaterTankerReviewQueue />
                 </div>
                 <PatientRightsReviewQueue />
+                <MedicinePriceReviewQueue />
+                <GroundwaterReviewQueue />
                 <div style={{ marginTop: '2rem' }}>
                   <RentalCorrectionQueue />
                 </div>

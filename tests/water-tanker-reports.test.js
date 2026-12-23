@@ -60,6 +60,27 @@ describe('api/water-tanker-reports (#724, #4311)', () => {
     expect(validateWaterTankerReportPayload({ ...validPayload, details: 'Email me at resident@example.org about issue.' }).some((e) => e.includes('email'))).toBe(true);
     expect(validateWaterTankerReportPayload({ ...validPayload, details: 'Supply delivered to Flat No 102 instead of public tank.' }).some((e) => e.includes('flat/door'))).toBe(true);
     expect(validateWaterTankerReportPayload({ ...validPayload, details: 'Driver asked for password=secret123 during booking.' }).some((e) => e.includes('credentials'))).toBe(true);
+    expect(validateWaterTankerReportPayload({ ...validPayload, details: 'Caller asked for OTP before arrival.' }).some((e) => e.includes('credentials'))).toBe(true);
+  });
+
+  it('supports #3838 notice correction, stale link, and conflict report types with noticeId and revision', async () => {
+    const handler = createWaterTankerReportsHandler({ queue: [] });
+    const { res, out } = makeRes();
+    await handler(
+      {
+        method: 'POST',
+        headers: { 'x-vercel-forwarded-for': '203.0.113.44' },
+        body: {
+          ...validPayload,
+          reportType: 'outage_notice_correction',
+          noticeId: 'djb-karolbagh-outage-2026-v2',
+          revision: 2,
+        },
+      },
+      res
+    );
+    expect(out.statusCode).toBe(201);
+    expect(out.body.classification).toBe('reported_observation');
   });
 
   it('validates optional evidence metadata safely', () => {
