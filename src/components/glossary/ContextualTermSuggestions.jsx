@@ -12,7 +12,7 @@ export default function ContextualTermSuggestions({ query = '' }) {
     if (!words.length) return [];
     return CIVIC_ACRONYMS
       .map((entry) => {
-        const searchable = [entry.acronym, entry.expansion, entry.meaning, entry.description]
+        const searchable = [entry.acronym, entry.expandedForm, entry.plainLanguageExplanation]
           .filter(Boolean).join(' ').toLowerCase();
         const score = words.reduce((total, word) => total + (searchable.includes(word) ? 1 : 0), 0);
         return { entry, score };
@@ -33,7 +33,7 @@ export default function ContextualTermSuggestions({ query = '' }) {
         {suggestions.map(({ entry }) => (
           <li key={entry.id}>
             <a href={`#acronym-${entry.id}`} style={{ display: 'inline-flex', gap: '0.35rem', padding: '0.35rem 0.55rem', borderRadius: '0.5rem', border: '1px solid var(--border-light)', color: 'var(--accent-main)' }}>
-              <strong>{entry.acronym}</strong><span>{entry.expansion || entry.meaning}</span>
+              <strong>{entry.acronym}</strong><span>{entry.expandedForm || entry.plainLanguageExplanation}</span>
             </a>
           </li>
         ))}
