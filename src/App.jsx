@@ -47,7 +47,6 @@ const PublicFerryDisruptionBoardPage = lazy(() => import('./pages/PublicFerryDis
 const PdsInspectionDisclosureViewer = lazy(() => import('./pages/PdsInspectionDisclosureViewer'));
 const SeniorPensionLifeCertificateGuide = lazy(() => import('./pages/SeniorPensionLifeCertificateGuide'));
 const NSOC26GuideCatalogue = lazy(() => import('./pages/NSOC26GuideCatalogue'));
-const WaterInterruptionSupportWorkspace = lazy(() => import('./pages/WaterInterruptionSupportWorkspace'));
 const RationHouseholdCorrectionGuide = lazy(() => import('./pages/RationHouseholdCorrectionGuide'));
 const RationPortabilityTroubleshooter = lazy(() => import('./pages/RationPortabilityTroubleshooter'));
 const EWasteCollectionLocatorPage = lazy(() => import('./pages/EWasteCollectionLocatorPage'));
@@ -274,6 +273,7 @@ const EarlyInterventionDirectoryPage = lazy(() => import('./pages/EarlyIntervent
 const ProductRecallAggregatorPage = lazy(() => import('./pages/ProductRecallAggregatorPage'));
 const InclusiveEducationLocator = lazy(() => import('./pages/InclusiveEducationLocator'));
 const UnclaimedPropertyGuidePage = lazy(() => import('./pages/UnclaimedPropertyGuidePage'));
+const WaterInterruptionSupportWorkspace = lazy(() => import('./pages/WaterInterruptionSupportWorkspace'));
 const SchoolTransferEquivalenceGuide = lazy(() => import('./pages/SchoolTransferEquivalenceGuide'));
 const ExamAccommodationPlannerPage = lazy(() => import('./pages/ExamAccommodationPlannerPage'));
 const WomenDisabilitySupportDirectory = lazy(() => import('./pages/WomenDisabilitySupportDirectory'));
@@ -988,6 +988,7 @@ function AppRoot() {
                             <Route path="/accessibility-route-challenge" element={<AccessibilityRouteBuilderPage />} />
                             <Route path="/repair-public-journey" element={<AccessibilityRouteBuilderPage />} />
                             <Route path="/bench-inventory" element={<BenchRestPointInventoryWorkspace />} />
+                            <Route path="/water-interruption-tanker-request-directory" element={<WaterInterruptionSupportWorkspace />} />
                             <Route path="/rest-points" element={<BenchRestPointInventoryWorkspace />} />
                             <Route path="/continuity-planner" element={<ContinuityPlannerWorkspace />} />
                             <Route path="/continuity-planner/:id" element={<ContinuityPlannerWorkspace />} />
@@ -1447,7 +1448,6 @@ function AppRoot() {
                             <Route path="/pds-inspection-disclosure" element={<PdsInspectionDisclosureViewer />} />
                             <Route path="/nsoc26-guides" element={<NSOC26GuideCatalogue />} />
                             <Route path="/nsoc26-guides/:issueId" element={<NSOC26GuideCatalogue />} />
-                            <Route path="/water-interruption-tanker-request-directory" element={<WaterInterruptionSupportWorkspace />} />
                             <Route path="/senior-pension-life-certificate" element={<SeniorPensionLifeCertificateGuide />} />
                             <Route path="/ration-household-correction" element={<RationHouseholdCorrectionGuide />} />
                             <Route path="/ration-portability-troubleshooter" element={<RationPortabilityTroubleshooter />} />
