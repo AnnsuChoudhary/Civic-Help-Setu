@@ -1346,6 +1346,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/rural-internet-access',
+                activeTarget: '/rural-internet-access',
+                label: 'Rural Internet Access',
+                icon: WifiOff
+              })}
+
+              {renderNavLink({
                 to: '/caregiver-benefits',
                 activeTarget: '/caregiver-benefits',
                 label: t('nav.caregiverBenefits', 'Caregiver Benefit Directory'),
