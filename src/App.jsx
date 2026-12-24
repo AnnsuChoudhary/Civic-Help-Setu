@@ -1389,7 +1389,7 @@ function AppRoot() {
                             <Route path="/rent-authority-routes" element={<TenantDepositDisputePage />} />
 
                             <Route path="/migrant-welfare-portability" element={<MigrantWelfarePortabilityPage />} />
-                            <Route path="/interstate-welfare-handover" element={<MigrantWelfarePortabilityPage />} />
+                            <Route path="/interstate-welfare-handover" element={<MigrantWelfarePortabilityPage initialTab="graph" />} />
                             <Route path="/migrant-case-handover" element={<MigrantWelfarePortabilityPage />} />
                             <Route path="/gig-worker-registration-journey" element={<GigWorkerJourneyPage />} />
                             <Route path="/gig-platform-worker-journey" element={<GigWorkerJourneyPage />} />
