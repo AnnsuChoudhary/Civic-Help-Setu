@@ -36,6 +36,7 @@ const HOME_ACTIONS = [
   { id: 'check-eligibility', label: 'Check eligibility', hint: 'Explore services that may fit your situation.', to: '/eligibility' },
   { id: 'locate-office', label: 'Nearby offices', hint: 'Find a service office near you.', to: '/nearby' },
   { id: 'track-application', label: 'Track an application', hint: 'Review your saved application journey.', to: '/track' },
+  { id: 'pension-workspace', label: 'Pension family and payment workspace', hint: 'Prepare dependency, nominee and payment records.', to: '/pension-life-certificate' },
   { id: 'civic-assistant', label: 'AI assistant', hint: 'Ask a question in everyday language.', to: '/assistant' },
 ];
 
