@@ -224,3 +224,75 @@
     outline: 2px solid Highlight;
   }
 }
+
+/* Secondary-content contrast improvements for service cards in both themes. */
+.service-card-responsive .service-card-desc,
+.service-card-responsive .service-card-dept,
+.service-card-responsive .service-card-dept span,
+.service-card-responsive [class*="text-secondary"],
+.service-card-responsive [class*="text-tertiary"] {
+  color: var(--service-card-secondary, #475569);
+  opacity: 1;
+}
+
+.dark .service-card-responsive .service-card-desc,
+.dark .service-card-responsive .service-card-dept,
+.dark .service-card-responsive .service-card-dept span,
+.dark .service-card-responsive [class*="text-secondary"],
+.dark .service-card-responsive [class*="text-tertiary"] {
+  color: var(--service-card-secondary-dark, #cbd5e1);
+  opacity: 1;
+}
+
+.service-card-responsive .service-card-dept svg {
+  color: currentColor;
+  opacity: 0.9;
+}
+
+.service-card-responsive .service-card-desc {
+  font-weight: 450;
+  text-shadow: none;
+}
+
+.service-card-responsive .service-card-action,
+.service-card-responsive .compare-toggle {
+  color: var(--text-primary, #0f172a);
+}
+
+.dark .service-card-responsive .service-card-action,
+.dark .service-card-responsive .compare-toggle {
+  color: var(--text-primary, #f8fafc);
+}
+
+@media (prefers-contrast: more) {
+  .service-card-responsive .service-card-desc,
+  .service-card-responsive .service-card-dept,
+  .service-card-responsive [class*="text-secondary"],
+  .service-card-responsive [class*="text-tertiary"] {
+    color: CanvasText !important;
+    opacity: 1 !important;
+  }
+  .service-card-responsive { border-color: currentColor; }
+}
+
+@media (forced-colors: active) {
+  .service-card-responsive .service-card-desc,
+  .service-card-responsive .service-card-dept { color: CanvasText; }
+  .service-card-responsive .service-card-action { border-color: ButtonText; }
+}
+/* Keep the card's secondary copy readable when nested badges are rendered. */
+.service-card-responsive .service-card-desc strong,
+.service-card-responsive .service-card-dept strong {
+  color: var(--text-primary, #0f172a);
+  font-weight: 650;
+}
+
+.service-card-responsive .service-card-desc a {
+  color: var(--link-color, #1d4ed8);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.dark .service-card-responsive .service-card-desc a {
+  color: var(--link-color-dark, #93c5fd);
+}
