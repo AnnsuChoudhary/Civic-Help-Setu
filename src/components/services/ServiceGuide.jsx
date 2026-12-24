@@ -94,7 +94,8 @@ const ServiceGuide = ({ service, focusMode = false, onToggleFocusMode, onMakeChe
         <p style={{margin:0,fontSize:'.82rem',color:'var(--text-secondary)'}}>The directory link below is the safe next step when this content cannot be loaded.</p>
         <p style={{margin:0,fontSize:'.82rem',color:'var(--text-secondary)'}}>Please do not treat the absence of a guide as confirmation that an application route is closed.
           Check the responsible department's current official portal for updated instructions.
-          The directory is the starting point for locating available service guidance.</p>
+          The directory is the starting point for locating available service guidance.
+          Try again later if the guide is temporarily unavailable.</p>
         <Link to="/services" className="btn btn-secondary" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', width: 'fit-content' }}><ArrowLeft size={15} aria-hidden="true" /> Back to services</Link>
       </section>
     );
