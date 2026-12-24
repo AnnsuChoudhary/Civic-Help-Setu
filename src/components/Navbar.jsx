@@ -1542,6 +1542,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/parking-fee-dispute',
+                activeTarget: '/parking-fee-dispute',
+                label: t('nav.parkingFeeDispute', 'Parking Fee & Receipt Check'),
+                icon: ReceiptText
+              })}
+
+              {renderNavLink({
                 to: '/rental-checklist',
                 label: t('nav.rentalChecklist', 'Rental Checklist'),
                 icon: KeyRound

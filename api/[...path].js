@@ -82,6 +82,7 @@ import openContractingAnalytics from "./_lib/handlers/open-contracting-analytics
 import wardBudgetProposals from "./_lib/handlers/ward-budget-proposals.js";
 import wardAnalytics from "./_lib/handlers/ward-analytics.js";
 import waterTankerReports from "./_lib/handlers/water-tanker-reports.js";
+import parkingFeeDispute from "./_lib/handlers/parking-fee-dispute.js";
 import workflowCompletionAnalytics from "./_lib/handlers/workflow-completion-analytics.js";
 import wasteCollectionReliability from "./_lib/handlers/waste-collection-reliability.js";
 import waterMeterDispute from "./_lib/handlers/water-meter-dispute.js";
@@ -366,6 +367,7 @@ const baseHandlers = {
   "water-point-locator": waterPointLocator,
   "ward-issue-heatmap": wardIssueHeatmap,
   "water-tanker-reports": waterTankerReports,
+  "parking-fee-dispute": parkingFeeDispute,
   "workflow-completion-analytics": workflowCompletionAnalytics,
   "waste-collection-reliability": wasteCollectionReliability,
   "water-meter-dispute": waterMeterDispute,
@@ -671,6 +673,7 @@ export function createApiDispatcher({
       "waterbody-restoration",
       "roadwork-notices",
       "water-point-locator",
+      "parking-fee-dispute",
       "tree-plantation-survival",
       "tree-health-reports",
       "park-maintenance-schedule",

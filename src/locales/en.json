@@ -46,6 +46,7 @@
     "publicHealthEntitlementGuide": "Disability Public Health Coverage",
     "migrantWelfarePortability": "Migrant Welfare Portability",
     "labourRightsScenario": "Labour Rights Scenario Engine",
+    "parkingFeeDispute": "Parking Fee & Receipt Check",
     "signIn": "Sign In",
     "signOut": "Sign Out",
     "toggleTheme": "Toggle Theme"
@@ -405,5 +406,19 @@
       "pdsSummary_plain": "This practice notice is paused while reviewers confirm the latest official timelines."
     }
 
+  },
+  "parkingDispute": {
+    "eyebrow": "Parking Fee & Receipt Check",
+    "badge": "No complaints submitted here",
+    "title": "Municipal Parking Fee Dispute & Digital Receipt Assistant",
+    "subtitle": "Verify posted parking tariffs against authoritative public sources, keep private receipt and board evidence locally, flag discrepancies neutrally, and prepare checklists for the responsible authority.",
+    "subtitlePlain": "Check official parking fee rules, keep photos of your receipt private on your device, spot possible overcharges, and get a draft note for the right government office.",
+    "tabSources": "Tariffs & Authorities",
+    "tabReceipt": "Receipt & Evidence Check",
+    "tabSummary": "Draft Summary & Checklist",
+    "tabCorrection": "Report Record Issue",
+    "tabReview": "Maintainer Review",
+    "sourcesHeading": "Search Official Parking Tariffs & Grievance Channels",
+    "searchLabel": "Search phrase, authority, city, or ID"
   }
 }
