@@ -36,6 +36,13 @@ const LanguageSelectorHint = ({ languageName = 'the selected language' }) => (
 @media(prefers-contrast:more){.language-selector-hint{border:2px solid currentColor;color:var(--text-primary)}}
 @media(prefers-reduced-motion:reduce){.language-selector-hint *{scroll-behavior:auto!important;transition:none!important}}
 @media(forced-colors:active){.language-selector-hint{background:Canvas;color:CanvasText;border:1px solid CanvasText}}
+
+.language-selector-hint{border-radius:.55rem}
+.language-selector-hint span+span{margin-top:.15rem}
+.language-selector-hint strong{color:var(--text-primary)}
+@media(max-width:420px){.language-selector-hint{padding:.5rem}}
+@media(prefers-contrast:more){.language-selector-hint{border-width:2px}}
+@media(forced-colors:active){.language-selector-hint{forced-color-adjust:auto}}
 `}</style>
     <span style={{fontWeight:700,color:'var(--text-primary)',marginBottom:'.2rem'}}>
       Interface language: {languageName}
