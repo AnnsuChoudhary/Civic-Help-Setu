@@ -374,6 +374,7 @@ const Acronyms = () => {
 
             return (
               <div
+                id={`acronym-${entry.id}`}
                 key={entry.id}
                 style={{
                   padding: '1.1rem 1.25rem',
