@@ -1345,7 +1345,6 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
-              {renderNavLink({to: '/fire-safety-certificate-renewal-guide', activeTarget: '/fire-safety-certificate-renewal-guide', label: 'Fire Safety Certificate Renewal Information for Small Establishments', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/caregiver-benefits',
@@ -2164,6 +2163,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: 'Heatwave & Cold-Wave Shelter Directory',
                 icon: FileText
               })}
+              {renderNavLink({to: '/fire-safety-certificate-renewal-guide', activeTarget: '/fire-safety-certificate-renewal-guide', label: 'Fire Safety Certificate Renewal Guide', icon: BookOpen})}
               {renderNavLink({
                 to: '/public-crematorium-booking',
                 label: 'Public Crematorium & Burial Ground Booking',
