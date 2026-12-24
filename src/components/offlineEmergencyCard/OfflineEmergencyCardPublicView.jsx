@@ -92,6 +92,22 @@ export default function OfflineEmergencyCardPublicView({
 
   return (
     <section aria-labelledby="offline-card-public-heading">
+<style>{`
+      .offline-card-install-feedback{box-sizing:border-box;width:100%;overflow-wrap:anywhere;display:flex;align-items:flex-start;gap:.5rem}
+      .offline-card-install-feedback p{margin:0;line-height:1.55}
+      .offline-card-install-feedback strong{font-weight:800}
+      .offline-card-install-feedback button{min-height:2.75rem}
+      .offline-card-install-feedback[role="alert"]{border-inline-start:4px solid #dc2626}
+      .offline-card-install-feedback[role="status"]{border-inline-start:4px solid #16a34a}
+      @media(max-width:640px){
+        .offline-card-install-feedback{padding:.7rem .8rem;font-size:.85rem}
+        .offline-card-install-feedback button{width:100%}
+      }
+      @media(prefers-contrast:more){.offline-card-install-feedback{border-width:2px!important}}
+      @media(prefers-reduced-motion:reduce){.offline-card-install-feedback *{transition:none!important}}
+      @media(forced-colors:active){.offline-card-install-feedback{border:1px solid CanvasText;background:Canvas;color:CanvasText}}
+    `}</style>
+
       <aside
         aria-label="Save or print this emergency card"
         style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', marginBottom: '0.9rem', padding: '0.8rem 1rem', border: '1px solid var(--border-main)', borderRadius: '0.75rem', background: 'var(--bg-surface)' }}
@@ -412,20 +428,3 @@ export default function OfflineEmergencyCardPublicView({
     </section>
   );
 }
-<style>{`
-.offline-card-install-feedback{box-sizing:border-box;width:100%;overflow-wrap:anywhere}
-.offline-card-install-feedback p{margin:0;line-height:1.55}
-.offline-card-install-feedback strong{font-weight:800}
-.offline-card-install-feedback button{min-height:2.75rem}
-.offline-card-install-feedback [aria-live]{display:block}
-@media(max-width:640px){
- .offline-card-install-feedback{padding:.7rem .8rem}
- .offline-card-install-feedback button{width:100%}
-}
-@media(prefers-contrast:more){
- .offline-card-install-feedback{border-width:2px!important}
-}
-@media(forced-colors:active){
- .offline-card-install-feedback{border:1px solid CanvasText;background:Canvas;color:CanvasText}
-}
-`}</style>
