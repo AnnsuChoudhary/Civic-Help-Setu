@@ -327,6 +327,7 @@ const EXPLORE_LINKS = [
   { to: '/scholarship-reconciliation', labelKey: 'nav.scholarshipReconciliation', fallback: 'Scholarship Reconciliation', icon: GraduationCap },
   { to: '/benefit-payment-reversal', labelKey: 'nav.benefitPaymentReversal', fallback: 'Benefit Payment Reversal', icon: ReceiptText },
   { to: '/offline-emergency-card', labelKey: 'nav.offlineEmergencyCard', fallback: 'Offline Emergency Card', icon: ShieldCheck },
+  { to: '/government-office-holiday-closure-guide', label: "Government Office Public Holiday and Citizen Service Closure Notice", icon: Calendar },
   { to: '/acronyms', label: 'Acronyms', icon: FileText },
   { to: '/eligibility', label: 'Eligibility Checker', icon: Shield },
   { to: '/nearby', labelKey: 'nav.nearby', fallback: 'Nearby Centers', icon: MapPin },
