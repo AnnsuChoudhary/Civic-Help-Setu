@@ -48,6 +48,7 @@ const PublicFerryDisruptionBoardPage = lazy(() => import('./pages/PublicFerryDis
 const PdsInspectionDisclosureViewer = lazy(() => import('./pages/PdsInspectionDisclosureViewer'));
 const SeniorPensionLifeCertificateGuide = lazy(() => import('./pages/SeniorPensionLifeCertificateGuide'));
 const NSOC26GuideCatalogue = lazy(() => import('./pages/NSOC26GuideCatalogue'));
+const SoilHealthCardCorrectionWorkspace = lazy(() => import('./pages/SoilHealthCardCorrectionWorkspace'));
 const RationHouseholdUpdateWorkspace = lazy(() => import('./pages/RationHouseholdUpdateWorkspace'));
 const RuralInternetAccessWorkspace = lazy(() => import('./pages/RuralInternetAccessWorkspace'));
 const InternshipStipendFollowupWorkspace = lazy(() => import('./pages/InternshipStipendFollowupWorkspace'));
@@ -1590,6 +1591,7 @@ function AppRoot() {
                             <Route path="/pds-inspection-disclosure" element={<PdsInspectionDisclosureViewer />} />
                             <Route path="/nsoc26-guides" element={<NSOC26GuideCatalogue />} />
                             <Route path="/nsoc26-guides/:issueId" element={<NSOC26GuideCatalogue />} />
+                            <Route path="/soil-health-card-correction" element={<SoilHealthCardCorrectionWorkspace />} />
                             <Route path="/ration-household-update" element={<RationHouseholdUpdateWorkspace />} />
                             <Route path="/rural-internet-access" element={<RuralInternetAccessWorkspace />} />
                             <Route path="/internship-stipend-followup" element={<InternshipStipendFollowupWorkspace />} />
