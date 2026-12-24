@@ -508,7 +508,67 @@ const NearbyOffices = () => {
         />
 
         {!userCoords && (
-          <LocationPermissionPanel
+          {locationStatus === LOCATION_STATUS.DENIED && (
+  <aside role="status" aria-labelledby="location-permission-help-title" className="mb-4 rounded-xl border border-blue-200 bg-blue-50 p-4 text-blue-950">
+    <h2 id="location-permission-help-title" className="font-semibold">Location access is optional</h2>
+    <p className="mt-1 text-sm leading-6">Your browser has blocked precise location access. Nearby centres can still be searched by locality, district or PIN area. This page will not repeatedly prompt for location.</p>
+    <div className="mt-3 rounded-lg border border-blue-200 bg-white/70 p-3 text-xs leading-5">
+      <strong className="block">Manual search works without location permission</strong>
+      <p className="mt-1">Enter a locality, district, city or PIN area in the search controls. Results may be less precise than GPS-based results, so verify the address and operating hours before travelling.</p>
+      <p className="mt-2">If the browser permission was denied accidentally:</p>
+      <ol className="mt-1 list-decimal space-y-1 pl-4">
+        <li>Open the browser menu and choose site settings or permissions.</li>
+        <li>Find the location permission for this website.</li>
+        <li>Change the setting only if you want to share approximate device location.</li>
+        <li>Return to this page and reload it to refresh the permission state.</li>
+      </ol>
+      <p className="mt-2">The page does not need your street address to explain this permission state.</p>
+      <p className="mt-2">
+        If manual search returns no office, confirm the service jurisdiction and contact the department's published helpline.
+      </p>
+      <p className="mt-2">
+        Do not use a public computer to save a personal browser location preference.
+      </p>
+      <p className="mt-2">
+        Location permission can be revoked later from the same browser site settings.
+      </p>
+    </div>
+    <ul className="mt-2 list-disc space-y-1 pl-5 text-xs leading-5">
+      <li>Use the locality search field to continue without GPS.</li>
+      <li>To change the decision, open your browser site settings and allow location for this site.</li>
+      <li>Reload this page after changing the browser setting.</li>
+      <li>Do not share your full home address in public feedback.</li>
+    </ul>
+    <p className="mt-2 text-xs leading-5">Location permission is used only to calculate nearby results. You can keep it disabled and use manual search instead.</p>
+    <div className="mt-3 border-t border-blue-200 pt-3 text-xs leading-5">
+      <strong className="block">What happens when you keep location turned off?</strong>
+      <ul className="mt-1 list-disc space-y-1 pl-4">
+        <li>The directory can continue to show offices that match your manual search.</li>
+        <li>Distance sorting and the user's current-position marker may be unavailable.</li>
+        <li>Opening hours and contact details should be checked with the centre before a visit.</li>
+        <li>Changing this permission later is optional and can be done through browser settings.</li>
+      </ul>
+      <p className="mt-2">If a centre is not found, broaden the locality or district search before changing any privacy setting.</p>
+    </div>
+      <div className="mt-3 rounded-lg border border-blue-200 bg-white/70 p-3 text-xs leading-5">
+      <strong className="block">Manual search checklist</strong>
+      <ol className="mt-2 list-decimal space-y-1 pl-4">
+        <li>Enter a locality, district, city or PIN area in the search controls.</li>
+        <li>Select the relevant service or office category if that filter is available.</li>
+        <li>Broaden the search radius or remove a narrow filter if no results appear.</li>
+        <li>Review the address and contact details shown for each result.</li>
+        <li>Call the centre or check its official page before travelling.</li>
+      </ol>
+      <p className="mt-2">Manual search may not calculate your exact distance from a centre.</p>
+      <p className="mt-2">The map can show a general area without receiving your precise device location.</p>
+      <p className="mt-2">You can return to browser settings at any time to review the permission.</p>
+    </div>
+    </aside>
+)}
+{permissionState === 'prompt' && !userCoords && (
+  <p role="note" className="mb-4 rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-600">Location has not been requested. Search by locality or choose the location button only when you are ready.</p>
+)}
+<LocationPermissionPanel
             status={locationStatus}
             permissionState={permissionState}
             onRequestLocation={handleRequestLocation}
