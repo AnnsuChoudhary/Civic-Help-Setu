@@ -1,0 +1,18 @@
+.legal-aid-case-guide { overflow-wrap: anywhere; line-height: 1.55; }
+.legal-aid-case-guide section { border-top: 1px solid #94a3b8; margin-top: 1.25rem; padding-top: .75rem; }
+.legal-aid-case-guide .lag-fields { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
+.legal-aid-case-guide .lag-fields label { display: grid; gap: .3rem; min-width: 0; max-width: 100%; }
+.legal-aid-case-guide select, .legal-aid-case-guide input[type="date"], .legal-aid-case-guide button {
+  font: inherit; max-width: 100%; box-sizing: border-box; padding: .5rem;
+  color: #172033; background: #fff; border: 1px solid #64748b; border-radius: .3rem;
+}
+.legal-aid-case-guide button { cursor: pointer; }
+.legal-aid-case-guide button:disabled { cursor: not-allowed; opacity: .65; }
+.legal-aid-case-guide :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+.legal-aid-case-guide .lag-route { margin-top: .75rem; }
+.legal-aid-case-guide .lag-check { display: flex; gap: .5rem; align-items: baseline; margin: .4rem 0; }
+.legal-aid-case-guide .lag-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.legal-aid-case-guide .lag-source { font-size: .9em; }
+@media (max-width: 36rem) {
+  .legal-aid-case-guide .lag-fields { align-items: stretch; flex-direction: column; }
+}

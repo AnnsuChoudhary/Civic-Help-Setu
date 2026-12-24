@@ -39,6 +39,9 @@ import ServiceSubmissionReviewModal from '../components/admin/ServiceSubmissionR
 import CrematoriumCorrectionQueue from '../components/admin/CrematoriumCorrectionQueue';
 import PdsObservationQueue from '../components/admin/PdsObservationQueue';
 import WaterTankerReviewQueue from '../components/admin/WaterTankerReviewQueue';
+import ClinicalEstablishmentReviewQueue from '../components/admin/ClinicalEstablishmentReviewQueue';
+import PatientRightsReviewQueue from '../components/admin/PatientRightsReviewQueue';
+import StudentGrievanceReviewQueue from '../components/admin/StudentGrievanceReviewQueue';
 import MedicinePriceReviewQueue from '../components/admin/MedicinePriceReviewQueue';
 import GroundwaterReviewQueue from '../components/groundwater/ReviewQueue';
 import TenderCorrectionQueue from '../components/admin/TenderCorrectionQueue';
@@ -57,6 +60,7 @@ import SurveyAuditQueue from '../components/admin/SurveyAuditQueue';
 import PublicToiletReviewQueue from '../components/admin/PublicToiletReviewQueue';
 import TransitConcessionReviewQueue from '../components/admin/TransitConcessionReviewQueue';
 import FareRevisionReviewQueue from '../components/admin/FareRevisionReviewQueue';
+import VeterinaryReviewQueue from '../components/veterinary/ReviewQueue';
 import InclusiveEducationCorrectionReviewQueue from '../components/admin/InclusiveEducationCorrectionReviewQueue';
 import UnclaimedPropertyReviewQueue from '../components/admin/UnclaimedPropertyReviewQueue';
 import TradeLicenceNocCorrectionQueue from '../components/admin/TradeLicenceNocCorrectionQueue';
@@ -1255,19 +1259,23 @@ const Admin = () => {
                   <TenderCorrectionQueue />
                 </div>
                 <CommunityFacilityCorrectionQueue />
-                <div style={{ marginTop: '2rem' }}>
-  <WaterTankerReviewQueue />
-</div>
-<MedicinePriceReviewQueue />
-<GroundwaterReviewQueue />
 <div style={{ marginTop: '2rem' }}>
-  <RentalCorrectionQueue />
-</div>
+            <WaterTankerReviewQueue />
+          </div>
+          <ClinicalEstablishmentReviewQueue />
+          <PatientRightsReviewQueue />
+          <StudentGrievanceReviewQueue />
+          <MedicinePriceReviewQueue />
+          <GroundwaterReviewQueue />
+          <div style={{ marginTop: '2rem' }}>
+            <RentalCorrectionQueue />
+          </div>
                 <div style={{ marginTop: '2rem' }}>
                   <LibraryCorrectionQueue />
                 </div>
                 <TransitConcessionReviewQueue />
                 <FareRevisionReviewQueue />
+                <VeterinaryReviewQueue />
                 <InclusiveEducationCorrectionReviewQueue />
                 <UnclaimedPropertyReviewQueue />
                 <TradeLicenceNocCorrectionQueue />

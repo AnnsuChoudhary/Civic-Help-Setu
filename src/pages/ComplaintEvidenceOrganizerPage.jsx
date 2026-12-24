@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import EvidenceRedactionGuide from '../components/grievance/EvidenceRedactionGuide';
 import {
   CHANNELS,
   EVIDENCE_CATEGORIES,
@@ -146,6 +147,8 @@ export default function ComplaintEvidenceOrganizerPage() {
             </ul>
           </section>
         ))}
+
+        <EvidenceRedactionGuide />
 
         <label>
           <input type="checkbox" checked={includeNotes} onChange={(e) => setIncludeNotes(e.target.checked)} />{' '}
