@@ -304,6 +304,7 @@ const PREFIX_TARGETS = new Set([
 const EXPLORE_LINKS = [
   { to: '/services', labelKey: 'nav.services', fallback: 'Services', icon: BookOpen },
   { to: '/guides/student-state-transport-concession', label: 'Student Transport Concession', icon: Route },
+  { to: '/guides/student-fee-concession-renewal', label: 'Fee Concession Renewal', icon: GraduationCap },
   { to: '/guides/student-exam-revaluation', label: 'Exam Revaluation Guide', icon: GraduationCap },
   { to: '/utility-bill-correction', activeTarget: '/utility-bill-correction', label: 'Utility Bill Correction', icon: ReceiptText },
   { to: '/disability-pension-verification', activeTarget: '/disability-pension-verification', label: 'Disability Pension Verification', icon: HeartPulse },
