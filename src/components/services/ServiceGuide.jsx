@@ -66,6 +66,13 @@ const ServiceGuide = ({ service, focusMode = false, onToggleFocusMode, onMakeChe
           @media(max-width:560px){.service-guide--unavailable{padding:.9rem!important}.service-guide--unavailable a{width:100%;justify-content:center}}
           @media(prefers-reduced-motion:reduce){.service-guide--unavailable *{transition:none!important}}
           @media(forced-colors:active){.service-guide--unavailable{border:1px solid CanvasText;background:Canvas;color:CanvasText}}
+
+          .service-guide--unavailable h2{overflow-wrap:anywhere}
+          .service-guide--unavailable p{font-size:.94rem}
+          .service-guide--unavailable a{touch-action:manipulation}
+          .service-guide--unavailable a:active{transform:translateY(1px)}
+          @media(max-width:380px){.service-guide--unavailable h2{font-size:1rem}}
+          @media(prefers-contrast:more){.service-guide--unavailable{border-width:2px}}
 </style>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
           <AlertCircle size={20} aria-hidden="true" color="var(--warning, #d97706)" />
