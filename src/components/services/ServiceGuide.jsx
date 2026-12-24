@@ -73,6 +73,13 @@ const ServiceGuide = ({ service, focusMode = false, onToggleFocusMode, onMakeChe
           .service-guide--unavailable a:active{transform:translateY(1px)}
           @media(max-width:380px){.service-guide--unavailable h2{font-size:1rem}}
           @media(prefers-contrast:more){.service-guide--unavailable{border-width:2px}}
+
+          .service-guide--unavailable{margin-block:1rem}
+          .service-guide--unavailable h2{color:var(--text-primary)}
+          .service-guide--unavailable a{white-space:normal}
+          .service-guide--unavailable a svg{flex:0 0 auto}
+          @media(max-width:480px){.service-guide--unavailable p{font-size:.88rem}}
+          @media(forced-colors:active){.service-guide--unavailable a{border:1px solid LinkText}}
 </style>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
           <AlertCircle size={20} aria-hidden="true" color="var(--warning, #d97706)" />
