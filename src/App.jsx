@@ -241,6 +241,7 @@ const StudentDomicileResidenceGuide = lazy(() => import('./pages/StudentDomicile
 const StudentTransportConcessionAssistant = lazy(() => import('./pages/StudentTransportConcessionAssistant'));
 const AccommodationRequestGuidePage = lazy(() => import('./pages/AccommodationRequestGuidePage'));
 const InternationalStudentFraudPage = lazy(() => import('./features/international-student-fraud/pages/InternationalStudentFraudPage'));
+const AmbulanceServiceFeedbackWorkspace = lazy(() => import('./pages/AmbulanceServiceFeedbackWorkspace'));
 const LearnRoutes = lazy(() => import('./learn/LearnRoutes'));
 const StudentFirstTimeVoterGuidePage = lazy(() => import('./pages/StudentFirstTimeVoterGuidePage'));
 const PropertyTaxNoDuesGuidePage = lazy(() => import('./pages/PropertyTaxNoDuesGuidePage'));
@@ -967,6 +968,7 @@ function AppRoot() {
                             <Route path="/bus-missed-trip-evidence" element={<BusContractPerformancePortal />} />
                             <Route path="/building-accessibility-audits" element={<BuildingAccessibilityAuditWorkspace />} />
                             <Route path="/public-building-accessibility-audit" element={<BuildingAccessibilityAuditWorkspace />} />
+                            <Route path="/public-ambulance-service-feedback" element={<AmbulanceServiceFeedbackWorkspace />} />
                             <Route path="/waste-collection-reliability" element={<WasteCollectionReliabilityWorkspace />} />
                             <Route path="/missed-pickup-tracker" element={<WasteCollectionReliabilityWorkspace />} />
                             <Route path="/illegal-dumping" element={<IllegalDumpingHotspotWorkspace />} />
