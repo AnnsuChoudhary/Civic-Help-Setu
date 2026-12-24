@@ -1345,7 +1345,6 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
-              {renderNavLink({to: '/electricity-meter-reading-dispute', activeTarget: '/electricity-meter-reading-dispute', label: 'Electricity Meter Reading Dispute Preparation Guide', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/caregiver-benefits',
@@ -2047,6 +2046,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: t('nav.streetlights', 'Streetlight Outages'),
                 icon: Lightbulb
               })}
+              {renderNavLink({to: '/electricity-meter-reading-dispute', activeTarget: '/electricity-meter-reading-dispute', label: 'Electricity Meter Reading Dispute', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/relief-operations',
