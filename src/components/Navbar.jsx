@@ -1345,6 +1345,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
+              {renderNavLink({to: '/public-hospital-referral-follow-up', activeTarget: '/public-hospital-referral-follow-up', label: 'Government Hospital Referral Letter and Follow-Up Checklist', icon: BookOpen})}
+
               {renderNavLink({
                 to: '/caregiver-benefits',
                 activeTarget: '/caregiver-benefits',
