@@ -46,11 +46,13 @@ export const DIGITAL_ACCESS_TYPES = [
   'open_access',
   'card_required',
   'intranet_only',
+  'mixed_access',
 ];
 
 export const DIGITAL_ACCESS_TYPE_LABELS = {
   open_access: 'Open Public Access (Free for all citizens)',
   card_required: 'Library Membership Card Required',
+  mixed_access: 'Mixed access • some resources require registration or a licence',
   intranet_only: 'On-Premises Dedicated Workstations Only',
 };
 
@@ -238,7 +240,7 @@ export function validateLibraryRecord(record) {
     } else {
       record.digitalLearningResources.forEach((res, idx) => {
         if (!isObject(res) || !isText(res.name) || !DIGITAL_ACCESS_TYPES.includes(res.accessType)) {
-          fail(`digitalLearningResources[${idx}]`, 'must have name and valid accessType (open_access, card_required, intranet_only)');
+          fail(`digitalLearningResources[${idx}]`, 'must have name and valid accessType (open_access, card_required, intranet_only, mixed_access)');
         }
         if (res.url !== undefined && !isHttpsUrl(res.url)) {
           fail(`digitalLearningResources[${idx}].url`, 'must be a valid https URL when provided');
@@ -278,7 +280,7 @@ export function validateLibraryRecord(record) {
     if (!isHttpsUrl(record.auditMetadata.sourceUrl)) {
       fail('auditMetadata.sourceUrl', 'must be a valid https URL pointing to official authority/gazette');
     }
-    if (!isRealDate(record.auditMetadata.effectiveDate)) {
+    if (record.auditMetadata.effectiveDate !== null && !isRealDate(record.auditMetadata.effectiveDate)) {
       fail('auditMetadata.effectiveDate', 'must be a valid date in YYYY-MM-DD format');
     }
     if (!isRealDate(record.auditMetadata.lastVerified)) {
