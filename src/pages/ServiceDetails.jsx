@@ -762,7 +762,7 @@ const ServiceDetails = ({ previewService = null }) => {
             </div>
           </div>
 
-          <ExternalPortalLinkNotice serviceName={service.name} />
+          <ExternalPortalLinkNotice serviceName={service.name} portalUrl={service.officialUrl || service.applyUrl || service.sourceUrl} />
 
           <div
             style={{
