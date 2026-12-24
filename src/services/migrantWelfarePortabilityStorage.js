@@ -11,6 +11,7 @@
 
 import { getCurrentActor } from './accessControl.js';
 import { safeStorageWrite } from './sensitiveStorageGuardService.js';
+import { initialHandoff } from './familyServiceHandoff.js';
 import {
   SCHEMA_VERSION,
   validateNoCredentialsOrSensitivePII,
@@ -154,6 +155,7 @@ export function saveMigrantPortabilityState(
         handoverItems: Array.isArray(workspaceState.handoverItems)
           ? workspaceState.handoverItems
           : [],
+        ...(workspaceState.familyHandoff ? { familyHandoff: initialHandoff(workspaceState.familyHandoff) } : {}),
         updatedAt: new Date().toISOString(),
       },
     },

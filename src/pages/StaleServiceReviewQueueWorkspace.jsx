@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import SourceReviewExpiryPanel from '../components/admin/SourceReviewExpiryPanel';
 import {
   DEFAULT_STALE_DAYS,
   listStaleServiceQueue,
@@ -74,6 +75,7 @@ export default function StaleServiceReviewQueueWorkspace({ initialServices = nul
 
   return (
     <main className="page-container" style={{ maxWidth: '1120px', margin: '0 auto', padding: '1.5rem' }}>
+      <SourceReviewExpiryPanel />
       <header style={{ marginBottom: '1.25rem' }}>
         <h1 style={{ fontSize: '1.6rem', fontWeight: 700, marginBottom: '0.35rem' }}>
           Admin Review Queue for Stale Service Records
