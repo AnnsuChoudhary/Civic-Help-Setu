@@ -31,6 +31,7 @@ import roadHazards from "./_lib/road-hazards.js";
  */
 import bottleneckFeedback from "./_lib/handlers/bottleneck-feedback.js";
 import accessibilityAccommodation from "./_lib/handlers/accessibility-accommodation.js";
+import deviceSourceReview from "./_lib/handlers/device-source-review.js";
 import civilSourceReview from "./_lib/handlers/civil-source-review.js";
 import birthDeathCorrection from "./_lib/handlers/birth-death-correction.js";
 import grievanceDepartmentRouting from "./_lib/handlers/grievance-department-routing.js";
@@ -47,6 +48,7 @@ import contactVerificationCampaign from "./_lib/handlers/contact-verification-ca
 import publicContactDirectory from "./_lib/handlers/public-contact-directory.js";
 import civicContributionPipeline from "./_lib/handlers/civic-contribution-pipeline.js";
 import counterDemandReports from "./_lib/handlers/counter-demand-reports.js";
+import bereavement from "./_lib/handlers/bereavement.js";
 import crematorium from "./_lib/handlers/crematorium-corrections.js";
 import emailPreferences from "./_lib/handlers/email/preferences.js";
 import emailVerify from "./_lib/handlers/email/verify.js";
@@ -92,13 +94,18 @@ import wardAnalytics from "./_lib/handlers/ward-analytics.js";
 import gigWelfare from "./_lib/handlers/gig-worker-welfare.js";
 import migrantPortabilitySourceReviews from "./_lib/handlers/migrant-portability-source-reviews.js";
 import waterTankerReports from "./_lib/handlers/water-tanker-reports.js";
+
+import parkingFeeDispute from "./_lib/handlers/parking-fee-dispute.js";
+
 import clinicalEstablishmentReports from "./_lib/handlers/clinical-establishment-reports.js";
 import patientRightsReports from "./_lib/handlers/patient-rights-reports.js";
 import studentGrievanceReports from "./_lib/handlers/student-grievance-reports.js";
 import shelterReadiness from "./_lib/handlers/shelter-readiness.js";
 import medicinePriceReports from "./_lib/handlers/medicine-price-reports.js";
+import childcare from "./_lib/handlers/childcare.js";
 import educationBarriers from "./_lib/handlers/education-barriers.js";
 import studentJourney from "./_lib/handlers/student-journey.js";
+
 import workflowCompletionAnalytics from "./_lib/handlers/workflow-completion-analytics.js";
 import wasteCollectionReliability from "./_lib/handlers/waste-collection-reliability.js";
 import waterMeterDispute from "./_lib/handlers/water-meter-dispute.js";
@@ -187,6 +194,7 @@ import {
 import accessibilityInspector from "./_lib/handlers/accessibility-inspector.js";
 
 import publicToilets from "./_lib/handlers/public-toilets.js";
+import publicToiletAuditNetwork from "./_lib/handlers/public-toilet-audit-network.js";
 import documentVerification from "./_lib/handlers/document-verification.js";
 import duplicateGrievances from "./_lib/handlers/duplicate-grievances.js";
 import toiletInspections from "./_lib/handlers/toilet-inspections.js";
@@ -304,6 +312,7 @@ const baseHandlers = {
   "community-hall-dispute": communityHallDispute,
   "civic-contribution-pipeline": civicContributionPipeline,
   "counter-demand-reports": counterDemandReports,
+  "bereavement": bereavement,
   "crematorium-corrections": crematorium,
   "digital-twin-simulations": digitalTwinSimulations,
   "email/preferences": emailPreferences,
@@ -343,6 +352,7 @@ const baseHandlers = {
   "scholarship-delay-tracker": scholarshipDelayTracker,
   "service-availability-status": serviceAvailabilityStatus,
   "office-queue-observatory": officeQueueObservatory,
+  "device-source-review": deviceSourceReview,
   "civil-source-review": civilSourceReview,
   "birth-death-correction": birthDeathCorrection,
   "draft-retention-cleanup": draftRetentionCleanup,
@@ -363,6 +373,7 @@ const baseHandlers = {
   "document-verification": documentVerification,
   "official-url-validator": officialUrlValidator,
   "public-toilets": publicToilets,
+  "public-toilet-audit-network": publicToiletAuditNetwork,
   "duplicate-grievances": duplicateGrievances,
   "toilet-inspections": toiletInspections,
   "form-ocr-review": formOcrReview,
@@ -408,12 +419,17 @@ const baseHandlers = {
   "gig-worker-welfare": gigWelfare,
   "migrant-portability-source-reviews": migrantPortabilitySourceReviews,
   "water-tanker-reports": waterTankerReports,
+
+  "parking-fee-dispute": parkingFeeDispute,
+
   "clinical-establishment-reports": clinicalEstablishmentReports,
   "patient-rights-reports": patientRightsReports,
   "student-grievance-reports": studentGrievanceReports,
   "shelter-readiness": shelterReadiness,
   "medicine-price-reports": medicinePriceReports,
+
   "workflow-completion-analytics": workflowCompletionAnalytics,
+  "childcare": childcare,
   "education-barriers": educationBarriers,
   "student-journey": studentJourney,
   "waste-collection-reliability": wasteCollectionReliability,
@@ -719,6 +735,7 @@ export function createApiDispatcher({
       "waterbody-restoration",
       "roadwork-notices",
       "water-point-locator",
+      "parking-fee-dispute",
       "tree-plantation-survival",
       "tree-health-reports",
       "park-maintenance-schedule",
@@ -733,6 +750,7 @@ export function createApiDispatcher({
       "public-asset-damage",
       "flood-depth-reports",
       "toilet-inspections",
+      "public-toilet-audit-network",
       "illegal-dumping-hotspots",
       "signal-outage-reports",
       "eligibility-policies",
@@ -798,15 +816,20 @@ export function createApiDispatcher({
     }
 
     try {
+      // Private checklist codes and snapshots must never enter cache or replay storage.
+      if (routeHandler === bereavement) return await bereavement(req, res);
       // Private veterinary moderation must never enter shared cache or replay storage.
       if (routeHandler === veterinaryReports) return await veterinaryReports(req, res);
       // Do not cache or replay anonymous accessibility reports.
+      if (routeHandler === childcare) return await childcare(req, res);
       if (routeHandler === educationBarriers) return await educationBarriers(req, res);
       // Keep anonymous reports out of cache and request replay storage.
       if (routeHandler === studentJourney) return await studentJourney(req, res);
       if (routeHandler === shelterReadiness) return await shelterReadiness(req, res);
 
       if (routeHandler === civilSourceReview) return await civilSourceReview(req, res);
+
+      if (routeHandler === deviceSourceReview) return await deviceSourceReview(req, res);
 
       await initializeCacheSystem();
 

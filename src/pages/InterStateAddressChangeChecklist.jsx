@@ -8,7 +8,7 @@ const CONFIG = {
     "Confirm the destination state's ordinary residence and the authority responsible for each record.",
     'Inventory ration/PDS, voter, education, utility, welfare and local service records.',
     'Check whether the service supports transfer, portability, fresh enrolment or correction.',
-    'Read the destination authority's current rules and confirm residence/document requirements.',
+    "Read the destination authority's current rules and confirm residence/document requirements.",
     'Keep acknowledgements privately; do not enter full identity numbers here.',
     'After each official response, record the date and source consulted.'
   ],

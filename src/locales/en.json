@@ -49,6 +49,9 @@
     "migrantWelfarePortability": "Migrant Welfare Portability",
     "gharaundaGuide": "Gharaunda Adult Group-Home Guide",
     "labourRightsScenario": "Labour Rights Scenario Engine",
+
+    "parkingFeeDispute": "Parking Fee & Receipt Check",
+
     "cooperativeHousing": "Cooperative Housing & Registrar",
     "dataQualityPortal": "Public Data Quality & Lineage",
     "weighbridgeCalibration": "Weighbridge & Market Measurement",
@@ -58,6 +61,7 @@
     "benefitPaymentReversal": "Benefit Payment Reversal Assistant",
     "womenDisabilitySupport": "Women & Disability Support",
     "caregiverBenefits": "Caregiver Benefit Directory",
+
     "signIn": "Sign In",
     "signOut": "Sign Out",
     "toggleTheme": "Toggle Theme"
@@ -429,6 +433,22 @@
       "pdsSummary": "Scenario temporarily paused while state Food & Civil Supplies grievance notification timelines undergo source-date verification.",
       "pdsSummary_plain": "This practice notice is paused while reviewers confirm the latest official timelines."
     }
+
+  },
+  "parkingDispute": {
+    "eyebrow": "Parking Fee & Receipt Check",
+    "badge": "No complaints submitted here",
+    "title": "Municipal Parking Fee Dispute & Digital Receipt Assistant",
+    "subtitle": "Verify posted parking tariffs against authoritative public sources, keep private receipt and board evidence locally, flag discrepancies neutrally, and prepare checklists for the responsible authority.",
+    "subtitlePlain": "Check official parking fee rules, keep photos of your receipt private on your device, spot possible overcharges, and get a draft note for the right government office.",
+    "tabSources": "Tariffs & Authorities",
+    "tabReceipt": "Receipt & Evidence Check",
+    "tabSummary": "Draft Summary & Checklist",
+    "tabCorrection": "Report Record Issue",
+    "tabReview": "Maintainer Review",
+    "sourcesHeading": "Search Official Parking Tariffs & Grievance Channels",
+    "searchLabel": "Search phrase, authority, city, or ID"
+
   },
   "climateTownPlanner": {
     "eyebrow": "Inclusive Urban Resilience Simulation",
@@ -624,6 +644,19 @@
       "validation": "2. Validation & Visual Summaries",
       "lineage": "3. Version Lineage & Diffs",
       "correction": "4. Correction Prep & Governance"
+    }
+
+  },
+  "toiletAuditNetwork": {
+    "eyebrow": "Civic Sanitation Audit Network · #4317",
+    "badge": "Source-Verified · Zero-PII · Not a Submission Portal",
+    "title": "Public Toilet Availability, Accessibility & Maintenance Audit Network",
+    "subtitle": "Search authoritative public toilet standards, multi-state facility audit records, and official authority pathways; prepare neutral checklists and private local evidence; and queue source corrections for maintainer review.",
+    "tabs": {
+      "directory": "1. Directory & Source Audit",
+      "checklist": "2. Checklist & Private Evidence",
+      "summary": "3. Summary, Export & Corrections",
+      "review": "4. Maintainer Review Queue"
     }
   }
 }

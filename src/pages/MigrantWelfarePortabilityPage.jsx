@@ -1,3 +1,4 @@
+import FamilyHandoff from '../components/familyHandoff/FamilyHandoff';
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import {
   BENEFIT_CATEGORIES,
@@ -823,6 +824,8 @@ export default function MigrantWelfarePortabilityPage({
             {corridorInputError}
           </div>
         )}
+        <FamilyHandoff origin={originState} destination={destinationState} language={language}
+          conflicts={comparison.stats.conflictingCount} />
 
         <div className="mwp-fixture-bar">
           <span className="mwp-fixture-label">{copy.sampleFixtureLabel}:</span>
