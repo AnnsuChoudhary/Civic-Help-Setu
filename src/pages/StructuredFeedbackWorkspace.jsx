@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import GuideCorrectionReportPanel from '../components/services/GuideCorrectionReportPanel';
 import {
   FEEDBACK_CATEGORIES,
   getStructuredFeedbackSummary,
@@ -95,6 +96,8 @@ export default function StructuredFeedbackWorkspace({ initialServices = null }) 
           and verification dates are displayed separately from user-submitted reports.
         </p>
       </header>
+
+      <GuideCorrectionReportPanel serviceName={activeService?.name || 'selected service guide'} />
 
       {error && (
         <div role="alert" style={{ padding: '1rem', border: '1px solid #fecaca', borderRadius: '0.75rem', marginBottom: '1rem' }}>

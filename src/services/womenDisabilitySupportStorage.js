@@ -148,6 +148,7 @@ export function exportPrivateSupportNotesPayload(storage = getStorage()) {
   return {
     exportedAt: new Date().toISOString(),
     scope: 'browser-local-only',
+    entryCount: Object.keys(notes).length,
     privacyNotice:
       'Contains only browser-local application status and notes. Never uploaded or shared in URLs.',
     entries: notes,

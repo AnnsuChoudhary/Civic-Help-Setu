@@ -77,7 +77,7 @@ const LanguageSwitcher = ({ variant = 'default', defaultOpen = false }) => {
           {activeLang.badge}
         </span>
       </button>
-      <LanguageSelectorHint />
+      <LanguageSelectorHint languageName={activeLang.label} />
 
       {isOpen && (
         <div
