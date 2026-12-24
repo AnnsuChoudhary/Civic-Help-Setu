@@ -22,7 +22,7 @@ import {
   savePrivateCareNote,
 } from './samarthNavigatorService.js';
 
-const FRESH_NOW = new Date('2026-12-19T12:00:00Z');
+const FRESH_NOW = new Date('2026-12-23T12:00:00Z');
 const STALE_NOW = new Date('2027-06-01T12:00:00Z');
 
 function createMockStorage() {
@@ -73,8 +73,8 @@ describe('samarthNavigatorService (#3705)', () => {
   it('filters scheme rules by category and jurisdictions by type, state, status, and query', () => {
     const capacityRules = filterSamarthRules(SAMARTH_SCHEME_RULES, 'capacity', FRESH_NOW);
     expect(capacityRules).toHaveLength(1);
-    expect(capacityRules[0].rule.details.join(' ')).toContain('30 PwDs');
-    expect(capacityRules[0].rule.details.join(' ')).toContain('39 PwDs');
+    expect(capacityRules[0].rule.plainLanguageSummary).toContain('maximum batch of 30');
+    expect(capacityRules[0].rule.details.join(' ')).toContain('extended limit of 39');
 
     const centralOnly = filterSamarthRecords(
       SAMARTH_FACILITY_RECORDS,
@@ -108,11 +108,11 @@ describe('samarthNavigatorService (#3705)', () => {
     expect(covered.status).toBe('ready_for_centre_enquiry');
     expect(covered.disclaimer).toBe(NO_VACANCY_GUARANTEE_DISCLAIMER);
     expect(covered.documents.join(' ')).toContain('Legal Guardianship Certificate');
-    expect(covered.steps.join(' ')).toContain('Niramaya');
+    expect(covered.steps.join(' ')).toContain('urgent support');
 
     const outside = evaluateSamarthPreparedness({ disabilityCovered: 'no' });
-    expect(outside.status).toBe('outside_national_trust_act');
-    expect(outside.summary).toContain('Autism, Cerebral Palsy, Intellectual Disability');
+    expect(outside.status).toBe('needs_confirmation');
+    expect(outside.summary).toContain('do not determine eligibility');
   });
 
   it('enforces privacy boundaries on search, notes storage, export/delete, share URLs, and analytics', () => {
@@ -171,5 +171,27 @@ describe('samarthNavigatorService (#3705)', () => {
       familyEmail: 'a@b.com',
     });
     expect(analytics).toEqual({ event: 'samarth_filter', stateFilter: 'KL' });
+  });
+});
+
+describe('Samarth roster and privacy (#3725)', () => {
+  it('scopes historical organisations by district and state and suppresses stale data', () => {
+    const find = (jurisdictionCode, now) => filterSamarthRecords(
+      SAMARTH_FACILITY_RECORDS, { jurisdictionCode, query: 'cachar' }, now
+    ).items;
+    expect(find('TN', FRESH_NOW)).toHaveLength(0);
+    expect(find('AS', FRESH_NOW)[0].evaluation.displayStatus).toBe('awaiting_verification');
+    expect(find('AS', STALE_NOW)[0].evaluation.provenanceValid).toBe(false);
+    const places = SAMARTH_FACILITY_RECORDS.flatMap(r => r.facilities);
+    expect(new Set(places.map(f => f.id)).size).toBe(10);
+  });
+
+  it('excludes arbitrary free text even without recognizable ID patterns', () => {
+    const secret = 'private family history';
+    expect(buildShareableSamarthPath(undefined, { q: secret, state: secret }).urlPath)
+      .toBe('/samarth-navigator');
+    expect(buildSafeSamarthAnalyticsEvent(secret, { stateFilter: secret, query: secret }))
+      .toEqual({ event: 'samarth_navigator_interaction' });
+    expect(evaluateSamarthPreparedness({}).status).toBe('needs_confirmation');
   });
 });
