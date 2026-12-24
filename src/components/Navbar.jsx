@@ -1345,7 +1345,6 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
-              {renderNavLink({to: '/public-ambulance-service-feedback', activeTarget: '/public-ambulance-service-feedback', label: 'Public Ambulance Service Complaint and Feedback', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/caregiver-benefits',
@@ -1901,6 +1900,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: 'Evidence Dossier & Integrity',
                 icon: FolderLock
               })}
+              {renderNavLink({to: '/public-ambulance-service-feedback', activeTarget: '/public-ambulance-service-feedback', label: 'Public Ambulance Service Feedback', icon: BookOpen})}
               {renderNavLink({
                 to: '/legal-sources',
                 label: 'Legal Source Review',
