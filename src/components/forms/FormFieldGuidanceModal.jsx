@@ -154,6 +154,16 @@ export default function FormFieldGuidanceModal({
           than guessing. You can close this panel without changing or submitting the form.
         </p>
         <div style={{ padding: '1.25rem 1.5rem', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+          <div role="note" aria-label="Using contextual field explanations" style={{
+            display:'grid',gap:'.35rem',padding:'.7rem .85rem',border:'1px solid #dbeafe',
+            borderRadius:'.55rem',background:'#f8fbff',color:'#334155',fontSize:'.8rem',lineHeight:1.55
+          }}>
+            <strong>How to use this help</strong>
+            <span>Match the wording on your application form to the field name shown in this guide.</span>
+            <span>Compare the explanation with the official instructions before entering a value.</span>
+            <span>If the field asks for a document or identifier you do not have, contact the issuing authority rather than entering unrelated details.</span>
+            <span>These explanations are general language support and do not establish eligibility or guarantee acceptance of an application.</span>
+          </div>
           {/* Safety & Non-Submission Disclaimer */}
           <div
             style={{
