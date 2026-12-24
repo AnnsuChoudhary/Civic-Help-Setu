@@ -1345,6 +1345,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
+              {renderNavLink({to: '/government-office-appointment-rescheduling', activeTarget: '/government-office-appointment-rescheduling', label: 'Government Office Appointment Rescheduling and Missed Slot', icon: BookOpen})}
+
               {renderNavLink({
                 to: '/caregiver-benefits',
                 activeTarget: '/caregiver-benefits',
