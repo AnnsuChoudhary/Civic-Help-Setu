@@ -141,6 +141,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/mediation-directory') {
+        return (
+          normalizedPath === '/mediation-directory' ||
+          normalizedPath === '/mediation-suitability' ||
+          normalizedPath === '/community-mediation-directory'
+        );
+      }
+
       if (normalizedTarget === '/utility-meter-evidence') {
         return (
           normalizedPath === '/utility-meter-evidence' ||
@@ -1540,6 +1548,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 activeTarget: '/cooperative-housing',
                 label: t('nav.cooperativeHousing', 'Cooperative Housing & Registrar'),
                 icon: Building2
+              })}
+
+              {renderNavLink({
+                to: '/mediation-directory',
+                activeTarget: '/mediation-directory',
+                label: t('nav.mediationDirectory', 'Mediation Directory & Triage'),
+                icon: Scale
               })}
 
               {renderNavLink({
