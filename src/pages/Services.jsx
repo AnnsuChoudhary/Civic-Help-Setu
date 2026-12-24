@@ -388,6 +388,11 @@ const Services = () => {
         .service-search-loading-status span{white-space:normal}
         .service-search-loading-status .service-search-loading-dot{margin-inline-end:.1rem}
         @media(max-width:360px){.service-search-loading-status{font-size:.72rem}}
+
+        .service-search-loading-status[aria-live="polite"]{contain:layout style}
+        .service-search-loading-status .service-search-loading-dot{vertical-align:middle}
+        @media(prefers-contrast:more){.service-search-loading-status{font-weight:700}}
+        @media(forced-colors:active){.service-search-loading-status{color:CanvasText}}
 </style>
       <div className="container">
         {/* Standard Page Header */}
