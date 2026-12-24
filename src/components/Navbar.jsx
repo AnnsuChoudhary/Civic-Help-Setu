@@ -1346,6 +1346,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/ration-household-update',
+                activeTarget: '/ration-household-update',
+                label: 'Ration Card Household Updates',
+                icon: Store
+              })}
+
+              {renderNavLink({
                 to: '/caregiver-benefits',
                 activeTarget: '/caregiver-benefits',
                 label: t('nav.caregiverBenefits', 'Caregiver Benefit Directory'),
