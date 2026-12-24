@@ -42,35 +42,6 @@ export const buildGuideSections = (service) => {
 // Full application guide for a service. The same content renders in both
 // layouts; focus mode only swaps the presentation class.
 const ServiceGuide = ({ service, focusMode = false, onToggleFocusMode, onMakeChecklist }) => {
-  if (!service || typeof service !== 'object') {
-    return (
-      <section className="service-guide service-guide--unavailable" role="alert"
-        aria-labelledby="service-guide-unavailable-title"
-        style={{
-          display:'grid',gap:'.75rem',padding:'1.25rem',
-          border:'1px solid var(--border-main)',borderRadius:'.85rem',
-          background:'var(--glass-bg)',color:'var(--text-primary)'
-        }}>
-        <div style={{display:'flex',alignItems:'center',gap:'.6rem'}}>
-          <AlertCircle size={20} aria-hidden="true" color="var(--warning, #d97706)"/>
-          <h2 id="service-guide-unavailable-title" style={{margin:0,fontSize:'1.15rem'}}>
-            This service guide is temporarily unavailable
-          </h2>
-        </div>
-        <p style={{margin:0,color:'var(--text-secondary)',lineHeight:1.6}}>
-          The guide content could not be displayed. This does not mean that the service has
-          been withdrawn or that you are ineligible. Return to the directory to choose another
-          guide or try this page again later.
-        </p>
-        <div>
-          <Link to="/services" className="btn btn-secondary"
-            style={{display:'inline-flex',alignItems:'center',gap:'.45rem'}}>
-            <ArrowLeft size={15} aria-hidden="true"/> Back to services
-          </Link>
-        </div>
-      </section>
-    );
-  }
   const { eligibility, documents, steps, fees, processingTime, warnings, dateGuidance, validityNote } = service;
   const benefitItems = getBenefitItems(service.benefits);
   const requirements = getDocumentRequirements(service);
