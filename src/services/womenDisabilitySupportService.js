@@ -19,6 +19,8 @@ export const PRIVATE_OMITTED_URL_NOTE =
   'Private application notes, exact age checks, and any text resembling personal identifiers are never placed into shareable URLs or analytics.';
 
 const ISO_DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+const OFFICIAL_DOMAIN_SUFFIXES = Object.freeze(['.gov.in', '.nic.in', '.edu.in', '.ac.in', '.org.in']);
+const BLOCKED_SHORTENER_RE = /^(?:bit\.ly|tinyurl\.com|t\.co|goo\.gl|rb\.gy|cutt\.ly|is\.gd)$/i;
 
 const EXTRA_SENSITIVE_PATTERNS = [
   // UDID-like 18-char state+digits card number (e.g. DL0123456789012345)
@@ -26,6 +28,24 @@ const EXTRA_SENSITIVE_PATTERNS = [
   // Explicit UDID / Aadhaar / bank / IFSC / case labels followed by identifiers
   /\b(?:udid|aadhaar|aadhar|ifsc|account|bank|passbook|ration|epic)\s*[:#=-]?\s*[A-Z0-9-]{5,}/i,
 ];
+
+export function isOfficialSupportUrl(value) {
+  const safe = safeHttpUrl(value);
+  if (!safe) return false;
+  try {
+    const parsed = new URL(safe);
+    if (parsed.protocol !== 'https:') return false;
+    const host = parsed.hostname.toLowerCase();
+    if (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(host) || BLOCKED_SHORTENER_RE.test(host)) {
+      return false;
+    }
+    return OFFICIAL_DOMAIN_SUFFIXES.some(
+      (suffix) => host === suffix.slice(1) || host.endsWith(suffix)
+    );
+  } catch {
+    return false;
+  }
+}
 
 export function hasSensitivePersonalData(value) {
   if (typeof value !== 'string' || !value.trim()) return false;
@@ -76,11 +96,25 @@ export function getEffectiveRecordState(
   referenceDate = new Date(),
   maxAgeDays = STALE_SOURCE_MAX_AGE_DAYS
 ) {
-  const status = DIRECTORY_STATUSES.includes(record?.status) ? record.status : 'unavailable';
+  const rawStatus = DIRECTORY_STATUSES.includes(record?.status) ? record.status : 'unavailable';
   const ageDays = getVerificationAgeDays(record?.lastVerifiedAt, referenceDate);
+  const isFutureVerification = ageDays !== null && ageDays < 0;
+  const isMissingVerification = ageDays === null;
   const isStale = isSourceStale(record?.lastVerifiedAt, referenceDate, maxAgeDays);
+  const status =
+    rawStatus === 'active' && (isFutureVerification || isMissingVerification)
+      ? 'awaiting_verification'
+      : rawStatus;
   const isActive = status === 'active';
-  const canShowVerifiedDetails = isActive && !isStale;
+  const canShowVerifiedDetails = isActive && !isStale && !isFutureVerification && !isMissingVerification;
+
+  const ruleEntries = Object.values(record?.rules || {});
+  const hasUnverifiedRules = ruleEntries.some(
+    (rule) =>
+      !rule ||
+      rule.status !== 'active' ||
+      isSourceStale(rule.lastVerifiedAt, referenceDate, maxAgeDays)
+  );
 
   let transparencyNotice = '';
   if (status === 'expired') {
@@ -92,23 +126,28 @@ export function getEffectiveRecordState(
   } else if (status === 'unavailable') {
     transparencyNotice =
       'Unavailable: Detailed eligibility, amounts, or local facility rules have not been verified here and are not inferred.';
+  } else if (isFutureVerification || isMissingVerification) {
+    transparencyNotice =
+      'Unverified: Source verification date is missing, invalid, or in the future. Confirm current rules directly on the official portal.';
   } else if (status === 'awaiting_verification') {
     transparencyNotice =
-      'Awaiting verification: Key amounts, age rules, or local centre details require confirmation against a dated official order.';
+      'Unverified / Awaiting verification: Key amounts, age rules, continuation orders, or local centre details require confirmation against a dated official order.';
   } else if (isStale) {
-    transparencyNotice = `Needs re-verification: Last verified ${ageDays ?? 'unknown'} days ago (more than ${maxAgeDays} days). Recheck the official source before relying on amounts or deadlines.`;
+    transparencyNotice = `Needs re-verification: Last verified ${ageDays ?? 'unknown'} days ago (more than ${maxAgeDays} days). Operational rules are cautioned until rechecked on the official source.`;
   }
 
   return {
     status,
     isStale,
+    isFutureVerification,
     ageDays,
     canShowVerifiedDetails,
+    hasUnverifiedRules,
     transparencyNotice,
   };
 }
 
-export function validateRecordProvenance(record) {
+export function validateRecordProvenance(record, referenceDate = null) {
   const errors = [];
   if (!record || typeof record !== 'object') {
     return ['Record must be an object.'];
@@ -124,13 +163,31 @@ export function validateRecordProvenance(record) {
   if (!record.issuingAuthority || typeof record.issuingAuthority !== 'string') {
     errors.push('Missing issuingAuthority.');
   }
-  if (!safeHttpUrl(record.officialSourceUrl)) errors.push('Invalid officialSourceUrl.');
+  if (!isOfficialSupportUrl(record.officialSourceUrl)) {
+    errors.push('Invalid or non-official HTTPS officialSourceUrl.');
+  }
+  if (record.applicationPortalUrl && !isOfficialSupportUrl(record.applicationPortalUrl)) {
+    errors.push('Invalid or non-official HTTPS applicationPortalUrl.');
+  }
   if (!isValidIsoDate(record.lastVerifiedAt)) errors.push('Invalid lastVerifiedAt date.');
   if (record.publicationDate !== null && !isValidIsoDate(record.publicationDate)) {
     errors.push('publicationDate must be YYYY-MM-DD or null.');
   }
   if (record.effectiveDate !== null && !isValidIsoDate(record.effectiveDate)) {
     errors.push('effectiveDate must be YYYY-MM-DD or null.');
+  }
+  if (
+    isValidIsoDate(record.publicationDate) &&
+    isValidIsoDate(record.lastVerifiedAt) &&
+    record.lastVerifiedAt < record.publicationDate
+  ) {
+    errors.push('lastVerifiedAt cannot be earlier than publicationDate.');
+  }
+  if (referenceDate) {
+    const ageDays = getVerificationAgeDays(record.lastVerifiedAt, referenceDate);
+    if (ageDays !== null && ageDays < 0) {
+      errors.push('lastVerifiedAt cannot be in the future.');
+    }
   }
 
   const jErrors = validateJurisdiction(record.jurisdiction);
@@ -144,14 +201,79 @@ export function validateRecordProvenance(record) {
       continue;
     }
     if (!rule.issuingAuthority) errors.push(`Rule "${key}" missing issuingAuthority.`);
-    if (!safeHttpUrl(rule.officialSourceUrl)) errors.push(`Rule "${key}" invalid officialSourceUrl.`);
+    if (!isOfficialSupportUrl(rule.officialSourceUrl)) {
+      errors.push(`Rule "${key}" invalid or non-official HTTPS officialSourceUrl.`);
+    }
     if (!isValidIsoDate(rule.lastVerifiedAt)) errors.push(`Rule "${key}" invalid lastVerifiedAt.`);
+    if (rule.publicationDate !== null && !isValidIsoDate(rule.publicationDate)) {
+      errors.push(`Rule "${key}" publicationDate must be YYYY-MM-DD or null.`);
+    }
+    if (rule.effectiveDate !== null && !isValidIsoDate(rule.effectiveDate)) {
+      errors.push(`Rule "${key}" effectiveDate must be YYYY-MM-DD or null.`);
+    }
+    if (
+      isValidIsoDate(rule.publicationDate) &&
+      isValidIsoDate(rule.lastVerifiedAt) &&
+      rule.lastVerifiedAt < rule.publicationDate
+    ) {
+      errors.push(`Rule "${key}" lastVerifiedAt cannot be earlier than publicationDate.`);
+    }
     if (!DIRECTORY_STATUSES.includes(rule.status)) errors.push(`Rule "${key}" invalid status.`);
     const ruleJErrors = validateJurisdiction(rule.jurisdiction);
     ruleJErrors.forEach((msg) => errors.push(`Rule "${key}" jurisdiction: ${msg}`));
   }
 
+  const safeguard = record.duplicateBenefitSafeguard;
+  if (!safeguard || typeof safeguard !== 'object') {
+    errors.push('Missing duplicateBenefitSafeguard.');
+  } else {
+    if (!safeguard.issuingAuthority) errors.push('duplicateBenefitSafeguard missing issuingAuthority.');
+    if (!isOfficialSupportUrl(safeguard.officialSourceUrl)) {
+      errors.push('duplicateBenefitSafeguard invalid or non-official HTTPS officialSourceUrl.');
+    }
+    if (!isValidIsoDate(safeguard.lastVerifiedAt)) {
+      errors.push('duplicateBenefitSafeguard invalid lastVerifiedAt.');
+    }
+    if (!Array.isArray(safeguard.cannotCombineWith)) {
+      errors.push('duplicateBenefitSafeguard.cannotCombineWith must be an array.');
+    }
+  }
+
   return errors;
+}
+
+export function validateDirectoryDataset(
+  records = WOMEN_DISABILITY_SUPPORT_RECORDS,
+  referenceDate = null
+) {
+  const errors = [];
+  const ids = new Set();
+  for (const record of records) {
+    if (record?.id) {
+      if (ids.has(record.id)) errors.push(`Duplicate record id "${record.id}".`);
+      ids.add(record.id);
+    }
+    const recErrors = validateRecordProvenance(record, referenceDate);
+    recErrors.forEach((err) => errors.push(`${record?.id || 'unknown'}: ${err}`));
+  }
+  for (const record of records) {
+    const blocked = record?.duplicateBenefitSafeguard?.cannotCombineWith || [];
+    for (const targetId of blocked) {
+      if (!ids.has(targetId)) {
+        errors.push(`${record.id}: dangling cannotCombineWith reference "${targetId}".`);
+      }
+    }
+  }
+  return errors;
+}
+
+export function hasStateSpecificCoverage(records = WOMEN_DISABILITY_SUPPORT_RECORDS, stateName = 'All') {
+  if (!stateName || stateName === 'All') return true;
+  return records.some((record) => {
+    const level = getApplicabilityLevel(record);
+    if (level !== 'state' && level !== 'district' && level !== 'local') return false;
+    return matchesJurisdiction(record, { state: stateName, district: 'All' });
+  });
 }
 
 export function validateAgeInput(rawAge) {
@@ -383,26 +505,37 @@ export function checkDuplicateBenefitConflicts(
         const pairKey = [a.id, b.id].sort().join('::');
         if (!seenPairs.has(pairKey)) {
           seenPairs.add(pairKey);
+          const sourceSafeguard = aBlocksB ? a.duplicateBenefitSafeguard : b.duplicateBenefitSafeguard;
           conflicts.push({
             pairIds: [a.id, b.id],
             titles: [a.title, b.title],
             reason:
-              (aBlocksB ? a.duplicateBenefitSafeguard.summary : b.duplicateBenefitSafeguard.summary) ||
-              'These schemes have non-stacking rules.',
+              sourceSafeguard?.summary || 'These schemes have non-stacking rules.',
             plainLanguage:
-              (aBlocksB ? a.duplicateBenefitSafeguard.plainLanguage : b.duplicateBenefitSafeguard.plainLanguage) ||
+              sourceSafeguard?.plainLanguage ||
               'Do not apply for both at the same time without checking official non-duplication rules.',
-            officialSourceUrl: a.duplicateBenefitSafeguard?.officialSourceUrl || b.officialSourceUrl,
+            issuingAuthority: sourceSafeguard?.issuingAuthority || a.issuingAuthority,
+            officialSourceUrl: sourceSafeguard?.officialSourceUrl || b.officialSourceUrl,
           });
         }
       }
     }
   }
 
+  const individualSafeguards = selected.map((rec) => ({
+    id: rec.id,
+    title: rec.title,
+    stackingStatus: rec.duplicateBenefitSafeguard?.stackingStatus || 'awaiting_verification',
+    summary: rec.duplicateBenefitSafeguard?.summary || '',
+    plainLanguage: rec.duplicateBenefitSafeguard?.plainLanguage || '',
+    officialSourceUrl: rec.duplicateBenefitSafeguard?.officialSourceUrl || rec.officialSourceUrl,
+  }));
+
   return {
     selectedCount: selected.length,
     hasConflicts: conflicts.length > 0,
     conflicts,
+    individualSafeguards,
     guidance:
       conflicts.length > 0
         ? 'Potential duplicate-benefit overlap detected. Review the non-stacking rules below before submitting multiple forms.'
@@ -475,5 +608,22 @@ export function buildSafeSupportShareUrl(basePath = '/women-disability-support',
   return {
     path: qs ? `${basePath}?${qs}` : basePath,
     omitted,
+  };
+}
+
+export function buildSafeSupportAnalyticsEvent(action = 'directory_filter', payload = {}) {
+  const safeAction =
+    typeof action === 'string' && /^[a-z0-9_]{1,48}$/i.test(action.trim())
+      ? action.trim().toLowerCase()
+      : 'directory_filter';
+
+  return {
+    event: safeAction,
+    classification: pickAllowed(payload.classification, ['all', ...SCHEME_CLASSIFICATIONS], 'all'),
+    supportDomain: pickAllowed(payload.supportDomain, ['all', ...SUPPORT_DOMAINS], 'all'),
+    recordKind: pickAllowed(payload.recordKind, ['all', ...RECORD_KINDS], 'all'),
+    state: pickAllowed(payload.state, ['All', ...INDIAN_STATES_AND_UTS], 'All'),
+    ageBand: pickAllowed(payload.ageBand, VALID_AGE_BAND_IDS, 'all'),
+    status: pickAllowed(payload.status, ['all', ...DIRECTORY_STATUSES], 'all'),
   };
 }
