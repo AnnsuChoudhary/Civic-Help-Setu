@@ -47,7 +47,6 @@ const PublicFerryDisruptionBoardPage = lazy(() => import('./pages/PublicFerryDis
 const PdsInspectionDisclosureViewer = lazy(() => import('./pages/PdsInspectionDisclosureViewer'));
 const SeniorPensionLifeCertificateGuide = lazy(() => import('./pages/SeniorPensionLifeCertificateGuide'));
 const NSOC26GuideCatalogue = lazy(() => import('./pages/NSOC26GuideCatalogue'));
-const EmploymentExchangeRenewalWorkspace = lazy(() => import('./pages/EmploymentExchangeRenewalWorkspace'));
 const RationHouseholdCorrectionGuide = lazy(() => import('./pages/RationHouseholdCorrectionGuide'));
 const RationPortabilityTroubleshooter = lazy(() => import('./pages/RationPortabilityTroubleshooter'));
 const EWasteCollectionLocatorPage = lazy(() => import('./pages/EWasteCollectionLocatorPage'));
@@ -144,6 +143,7 @@ const StudentTransportSafetyGuidePage = lazy(() => import('./pages/StudentTransp
 const WaterBillVisualizerPage = lazy(() => import('./pages/WaterBillVisualizerPage'));
 const StudentConnectivityGuidePage = lazy(() => import('./pages/StudentConnectivityGuidePage'));
 const ServiceDetails = lazy(() => import('./pages/ServiceDetails'));
+const EmploymentExchangeRenewalWorkspace = lazy(() => import('./pages/EmploymentExchangeRenewalWorkspace'));
 const StudentExamFeeRefundGuidePage = lazy(() => import('./pages/StudentExamFeeRefundGuidePage'));
 const StudentInternshipCalendarGuidePage = lazy(() => import('./pages/StudentInternshipCalendarGuidePage'));
 const Acronyms = lazy(() => import('./pages/Acronyms'));
@@ -762,6 +762,7 @@ function AppRoot() {
                             <Route path="/services/:serviceId/complaint-coach" element={<ComplaintQualityCoachWorkspace />} />
                             {/* Civic case collaboration space with granular, revocable sharing */}
                             <Route path="/case-collaboration" element={<CaseCollaborationWorkspace />} />
+                            <Route path="/employment-exchange-registration-renewal" element={<EmploymentExchangeRenewalWorkspace />} />
                             <Route path="/student-support/bus-stop-accessibility-reporting" element={<StudentBusStopAccessibilityReportPage />} />
                             {/* Civic service change sandbox with shadow traffic evaluation */}
                             <Route path="/service-change-sandbox" element={<ServiceChangeSandboxWorkspace />} />
@@ -1447,7 +1448,6 @@ function AppRoot() {
                             <Route path="/pds-inspection-disclosure" element={<PdsInspectionDisclosureViewer />} />
                             <Route path="/nsoc26-guides" element={<NSOC26GuideCatalogue />} />
                             <Route path="/nsoc26-guides/:issueId" element={<NSOC26GuideCatalogue />} />
-                            <Route path="/employment-exchange-registration-renewal" element={<EmploymentExchangeRenewalWorkspace />} />
                             <Route path="/senior-pension-life-certificate" element={<SeniorPensionLifeCertificateGuide />} />
                             <Route path="/ration-household-correction" element={<RationHouseholdCorrectionGuide />} />
                             <Route path="/ration-portability-troubleshooter" element={<RationPortabilityTroubleshooter />} />
