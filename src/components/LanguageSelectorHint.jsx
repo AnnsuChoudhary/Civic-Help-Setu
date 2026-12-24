@@ -26,7 +26,17 @@ const LanguageSelectorHint = ({ languageName = 'the selected language' }) => (
       @media(prefers-contrast:more){.language-selector-hint{border:2px solid currentColor;color:var(--text-primary)}}
       @media(prefers-reduced-motion:reduce){.language-selector-hint *{scroll-behavior:auto!important;transition:none!important}}
       @media(forced-colors:active){.language-selector-hint{background:Canvas;color:CanvasText;border:1px solid CanvasText}}
-    `}</style>
+    
+.language-selector-hint{box-sizing:border-box;display:grid;gap:.25rem;max-width:100%;text-align:start}
+.language-selector-hint span{display:block;max-width:100%;line-height:1.55;overflow-wrap:anywhere}
+.language-selector-hint strong{font-size:.76rem;font-weight:800}
+.language-selector-hint:focus-within{outline:2px solid var(--accent-main);outline-offset:2px}
+@media(max-width:640px){.language-selector-hint{width:100%;max-width:22rem;font-size:.74rem}}
+@media(max-width:420px){.language-selector-hint{font-size:.7rem;padding:.5rem}}
+@media(prefers-contrast:more){.language-selector-hint{border:2px solid currentColor;color:var(--text-primary)}}
+@media(prefers-reduced-motion:reduce){.language-selector-hint *{scroll-behavior:auto!important;transition:none!important}}
+@media(forced-colors:active){.language-selector-hint{background:Canvas;color:CanvasText;border:1px solid CanvasText}}
+`}</style>
     <span style={{fontWeight:700,color:'var(--text-primary)',marginBottom:'.2rem'}}>
       Interface language: {languageName}
     </span>
