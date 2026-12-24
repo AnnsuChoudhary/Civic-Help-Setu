@@ -136,6 +136,7 @@ import udidJourneyNavigator from "./_lib/handlers/udid-journey-navigator.js";
 import portalChangeMonitor from "./_lib/handlers/portal-change-monitor.js";
 import agentReviewStudio from "./_lib/handlers/agent-review-studio.js";
 import agentToolRegistry from "./_lib/handlers/agent-tool-registry.js";
+import boardClaims from "./_lib/handlers/construction-worker-claims.js";
 import agentMemoryScope from "./_lib/handlers/agent-memory-scope.js";
 import agentApprovalInbox from "./_lib/handlers/agent-approval-inbox.js";
 import civicAgentEval from "./_lib/handlers/civic-agent-eval.js";
@@ -274,6 +275,7 @@ const baseHandlers = {
   "anganwadi-calendar": anganwadiCalendar,
   "agent-review-studio": agentReviewStudio,
   "agent-tool-registry": agentToolRegistry,
+  "construction-worker-claims": boardClaims,
   "agent-memory-scope": agentMemoryScope,
   "agent-approval-inbox": agentApprovalInbox,
   "civic-agent-eval": civicAgentEval,
