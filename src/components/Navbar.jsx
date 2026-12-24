@@ -342,6 +342,7 @@ const EXPLORE_LINKS = [
   { to: '/birth-record-parent-detail-correction', label: 'Birth Record Parent Detail Correction', icon: BookOpen },
   { to: '/office-token-monitor', labelKey: 'nav.officeTokenMonitor', fallback: 'Office Token & Disruption Monitor', icon: MonitorCheck },
   { to: '/crematorium-directory', label: 'Crematorium Directory', icon: Users },
+  { to: '/public-cemetery-burial-record-maintenance-guide', label: 'Public Cemetery Burial Records & Maintenance', icon: FileText },
   { to: '/cremation-booking-fee-audit', label: 'Cremation Fee & Receipt Audit', icon: ReceiptText },
   { to: '/weighbridge-calibration-guide', labelKey: 'nav.weighbridgeCalibration', fallback: 'Weighbridge & Market Measurement', icon: Scale },
   { to: '/water-tanker', label: 'Water Tanker Tracker', icon: Droplets },
