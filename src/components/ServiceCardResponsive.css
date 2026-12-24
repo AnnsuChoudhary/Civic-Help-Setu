@@ -273,3 +273,14 @@
  .service-card-responsive{width:100%;padding:.85rem}
  .service-card-responsive .service-card-action{border-top:1px solid var(--border-light);padding-top:.65rem}
 }
+
+.service-card-responsive .service-card-title{min-height:3.4rem;display:block}
+.service-card-responsive .service-card-desc{flex-grow:1;min-height:4.4rem}
+.service-card-responsive .service-card-dept{margin-top:auto}
+.service-card-responsive .service-card-action{margin-top:auto}
+@media(min-width:768px){.service-card-responsive{height:100%;display:flex;flex-direction:column}}
+@media(min-width:768px){.service-card-responsive>div:first-child{flex:1 1 auto}}
+@media(min-width:768px){.service-card-responsive>div:last-child{margin-top:auto}}
+@media(max-width:640px){.service-card-responsive .service-card-title{min-height:0}}
+@media(max-width:640px){.service-card-responsive .service-card-desc{min-height:0}}
+@media(max-width:640px){.service-card-responsive .service-card-dept{margin-top:0}}
