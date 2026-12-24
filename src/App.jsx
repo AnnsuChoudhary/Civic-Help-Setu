@@ -421,6 +421,7 @@ const GhgInventoryWorkspace = lazy(() => import('./pages/GhgInventoryWorkspace')
 const OfflineEmergencyCardWorkspace = lazy(() => import('./pages/OfflineEmergencyCardWorkspace'));
 const PublicContactDirectoryPage = lazy(() => import('./pages/PublicContactDirectoryPage'));
 const WaterQualityRegister = lazy(() => import('./pages/WaterQualityRegister'));
+const WaterSampleCollectionGuide = lazy(() => import('./pages/WaterSampleCollectionGuide'));
 const PublicProjectsWorkspace = lazy(() => import('./pages/PublicProjectsWorkspace'));
 const WardIssueHeatmapWorkspace = lazy(() => import('./pages/WardIssueHeatmapWorkspace'));
 const PublicBuildingLiftReportWorkspace = lazy(() => import('./pages/PublicBuildingLiftReportWorkspace'));
@@ -900,6 +901,7 @@ function AppRoot() {
                             <Route path="/water-quality" element={<WaterQualityRegister />} />
                             <Route path="/appointment-prep" element={<AppointmentPrepChecklistPage />} />
                             <Route path="/water-quality-register" element={<WaterQualityRegister />} />
+                            <Route path="/public-water-sample-collection-request-guide" element={<WaterSampleCollectionGuide />} />
 
                             <Route path="/rental-checklist" element={<RentalTransitionWorkspace />} />
                             <Route path="/rental-transition" element={<RentalTransitionWorkspace />} />
