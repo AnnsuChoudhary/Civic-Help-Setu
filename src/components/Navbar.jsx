@@ -1345,7 +1345,6 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
-              {renderNavLink({to: '/public-building-lift-breakdown-report', activeTarget: '/public-building-lift-breakdown-report', label: 'Public Building Lift Breakdown Reporting and Follow-Up', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/caregiver-benefits',
@@ -2164,6 +2163,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: 'Heatwave & Cold-Wave Shelter Directory',
                 icon: FileText
               })}
+              {renderNavLink({to: '/public-building-lift-breakdown-report', activeTarget: '/public-building-lift-breakdown-report', label: 'Public Building Lift Breakdown Report', icon: BookOpen})}
               {renderNavLink({
                 to: '/public-crematorium-booking',
                 label: 'Public Crematorium & Burial Ground Booking',
