@@ -1345,6 +1345,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
+              {renderNavLink({to: '/municipal-animal-birth-control-directory', activeTarget: '/municipal-animal-birth-control-directory', label: 'Municipal Dog Sterilisation and Animal Birth Control Information', icon: BookOpen})}
+
               {renderNavLink({
                 to: '/caregiver-benefits',
                 activeTarget: '/caregiver-benefits',
