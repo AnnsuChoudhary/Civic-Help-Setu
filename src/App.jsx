@@ -312,6 +312,7 @@ const WaterPointLocator = lazy(() => import('./pages/WaterPointLocator'));
 const WaterStandpostRepairWorkspace = lazy(() => import('./pages/WaterStandpostRepairWorkspace'));
 const SeniorCitizenPathwayPage = lazy(() => import('./pages/SeniorCitizenPathwayPage'));
 const DocumentAuthenticityPage = lazy(() => import('./pages/DocumentAuthenticityPage'));
+const ElectricityMeterDisputeWorkspace = lazy(() => import('./pages/ElectricityMeterDisputeWorkspace'));
 const WaterNoticesPage = lazy(() => import('./pages/WaterNoticesPage'));
 const ScamTriagePage = lazy(() => import('./pages/ScamTriagePage'));
 const HealthDirectoryPage = lazy(() => import('./pages/HealthDirectoryPage'));
@@ -1126,6 +1127,7 @@ function AppRoot() {
                             <Route path="/route-planning" element={<RoutePlanningWorkspace />} />
                             <Route path="/planning" element={<RoutePlanningWorkspace />} />
                             <Route path="/clinical-establishment-workspace" element={<ClinicalEstablishmentWorkspace />} />
+                            <Route path="/electricity-meter-reading-dispute" element={<ElectricityMeterDisputeWorkspace />} />
                             <Route path="/clinical-establishment-explorer" element={<ClinicalEstablishmentExplorerPage />} />
                             <Route path="/facility-disclosure-explorer" element={<ClinicalEstablishmentExplorerPage />} />
                             <Route path="/services/clinical-establishment-explorer" element={<ClinicalEstablishmentExplorerPage />} />
