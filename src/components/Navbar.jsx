@@ -1345,7 +1345,6 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
-              {renderNavLink({to: '/scholarship-payment-troubleshooter', activeTarget: '/scholarship-payment-troubleshooter', label: 'Government Scholarship Bank Account Seeding and Payment Failure', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/caregiver-benefits',
@@ -1512,6 +1511,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: t('nav.productRecalls', 'Product Recalls & Alerts'),
                 icon: ShieldAlert
               })}
+              {renderNavLink({to: '/scholarship-payment-troubleshooter', activeTarget: '/scholarship-payment-troubleshooter', label: 'Scholarship Payment Troubleshooter', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/inclusive-education-locator',
