@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { MapPin, Phone, Search, Smartphone } from 'lucide-react';
 import {
   CONTACT_FRESHNESS,
@@ -38,6 +38,8 @@ export default function OfflineEmergencyCardPublicView({
   canInstall = true,
 }) {
   const contacts = useMemo(() => card?.contacts || [], [card]);
+  const [selectedLanguage, setSelectedLanguage] = useState('all');
+  const availableLanguages = useMemo(() => Array.from(new Set(contacts.flatMap((contact) => contact.languages || []))).sort((a, b) => a.localeCompare(b)), [contacts]);
   const selected = useMemo(() => new Set(selectedRefs || []), [selectedRefs]);
 
   const filtered = useMemo(() => {
@@ -45,6 +47,7 @@ export default function OfflineEmergencyCardPublicView({
     return contacts.filter((contact) => {
       if (category !== 'all' && contact.category !== category) return false;
       if (freshness !== 'all' && contact.freshness?.state !== freshness) return false;
+      if (selectedLanguage !== 'all' && !(contact.languages || []).includes(selectedLanguage)) return false;
       if (!cleanQuery) return true;
       const haystack = [
         contact.name,
@@ -61,7 +64,7 @@ export default function OfflineEmergencyCardPublicView({
         .join(' ');
       return haystack.includes(cleanQuery);
     });
-  }, [contacts, query, category, freshness]);
+  }, [contacts, query, category, freshness, selectedLanguage]);
 
   const staleContacts = filtered.filter((contact) => contact.isStale);
   const allSelected = filtered.length > 0 && filtered.every((contact) => selected.has(contact.publicRef));
@@ -79,10 +82,21 @@ export default function OfflineEmergencyCardPublicView({
             The visible card content will be printed. Check that no private details are displayed before printing.
           </p>
         </div>
-        <button type="button" className="btn btn-secondary" onClick={() => window.print()} aria-label="Print offline emergency card">
+        <button type="button" className="btn btn-secondary" onClick={handlePrint} aria-label="Print offline emergency card">
           Print emergency card
         </button>
       </div>
+      <label className="offline-card-language-filter" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', margin: '0.5rem 0', fontSize: '0.85rem' }}>
+        Filter contacts by available language
+        <select value={selectedLanguage} onChange={(event) => setSelectedLanguage(event.target.value)} aria-label="Filter emergency contacts by available language">
+          <option value="all">All available languages</option>
+          {availableLanguages.map((language) => <option key={language} value={language}>{language}</option>)}
+        </select>
+      </label>
+      <p className="offline-card-language-availability" style={{ margin: '0.25rem 0 0.75rem', fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+        {availableLanguages.length ? `Language filters are based on the languages recorded for each contact (${availableLanguages.join(', ')}).` : 'No contact language metadata is currently recorded.'}
+        {' '}Filtering does not translate contact details or emergency instructions.
+      </p>
       <p role="note" className="offline-card-language-note" style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
         Language availability: this card displays the language supplied by its verified content record. If a translated version is not shown, use the original source or ask a trusted interpreter; this page does not automatically translate emergency instructions.
       </p>
