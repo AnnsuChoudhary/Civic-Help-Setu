@@ -1,0 +1,337 @@
+.chd-workspace {
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+  padding-inline: var(--page-gutter, clamp(1rem, 4vw, 2rem));
+  max-width: var(--page-max-width, 1200px);
+  margin-inline: auto;
+  overflow-x: clip;
+}
+
+.chd-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-main);
+}
+
+.chd-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.chd-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-main);
+  background: var(--bg-surface);
+  margin-bottom: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  font-size: 0.92rem;
+}
+
+.chd-banner strong {
+  color: var(--text-primary);
+}
+
+.chd-banner-warn {
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.chd-banner-error {
+  border-color: rgba(239, 68, 68, 0.45);
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.chd-banner-info {
+  border-color: rgba(59, 130, 246, 0.4);
+  background: rgba(59, 130, 246, 0.08);
+}
+
+.chd-banner-success {
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.chd-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-main);
+}
+
+.chd-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--border-interactive, var(--border-main));
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.chd-tab[aria-selected='true'] {
+  background: var(--accent-main);
+  color: #ffffff;
+  border-color: var(--accent-main);
+}
+
+.chd-tab:focus-visible,
+.chd-btn:focus-visible,
+.chd-input:focus-visible,
+.chd-select:focus-visible,
+.chd-textarea:focus-visible,
+.chd-link:focus-visible {
+  outline: 3px solid var(--accent-main);
+  outline-offset: 3px;
+}
+
+.chd-panel {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.chd-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-main);
+  border-radius: 0.85rem;
+  padding: 1.25rem;
+  min-width: 0;
+}
+
+.chd-card h2,
+.chd-card h3 {
+  margin-top: 0;
+  color: var(--text-primary);
+}
+
+.chd-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.chd-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.chd-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.chd-field label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.chd-input,
+.chd-select,
+.chd-textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--border-interactive, var(--border-main));
+  background: var(--bg-main, var(--bg-surface));
+  color: var(--text-primary);
+  font-size: 0.92rem;
+}
+
+.chd-field-error {
+  color: #dc2626;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.chd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.6rem 1.05rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--border-interactive, var(--border-main));
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.chd-btn-primary {
+  background: var(--accent-main);
+  border-color: var(--accent-main);
+  color: #ffffff;
+}
+
+.chd-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.chd-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border: 1px solid var(--border-main);
+}
+
+.chd-badge-binding {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.chd-badge-note {
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(59, 130, 246, 0.45);
+}
+
+.chd-badge-unverified {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.5);
+}
+
+.chd-badge-stale {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.45);
+}
+
+.chd-metric-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.chd-metric-box {
+  padding: 0.8rem;
+  border-radius: 0.65rem;
+  border: 1px solid var(--border-main);
+  background: var(--bg-main, var(--bg-surface));
+}
+
+.chd-metric-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.chd-metric-val {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 0.2rem;
+}
+
+.chd-checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--border-main);
+}
+
+.chd-source-card {
+  border: 1px solid var(--border-main);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  background: var(--bg-main, var(--bg-surface));
+  display: grid;
+  gap: 0.55rem;
+}
+
+.chd-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.chd-hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.chd-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.chd-link {
+  color: var(--accent-main);
+  font-weight: 600;
+  text-decoration: underline;
+  word-break: break-word;
+}
+
+@media (max-width: 992px) {
+  .chd-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .chd-metric-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .chd-grid-2,
+  .chd-grid-3,
+  .chd-metric-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .chd-tab {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media print {
+  .chd-toolbar,
+  .chd-tablist,
+  .chd-no-print {
+    display: none !important;
+  }
+  .chd-card {
+    border: 1px solid #999;
+    break-inside: avoid;
+  }
+}
