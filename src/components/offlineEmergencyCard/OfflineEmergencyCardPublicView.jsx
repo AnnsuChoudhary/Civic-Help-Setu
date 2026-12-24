@@ -412,3 +412,20 @@ export default function OfflineEmergencyCardPublicView({
     </section>
   );
 }
+<style>{`
+.offline-card-install-feedback{box-sizing:border-box;width:100%;overflow-wrap:anywhere}
+.offline-card-install-feedback p{margin:0;line-height:1.55}
+.offline-card-install-feedback strong{font-weight:800}
+.offline-card-install-feedback button{min-height:2.75rem}
+.offline-card-install-feedback [aria-live]{display:block}
+@media(max-width:640px){
+ .offline-card-install-feedback{padding:.7rem .8rem}
+ .offline-card-install-feedback button{width:100%}
+}
+@media(prefers-contrast:more){
+ .offline-card-install-feedback{border-width:2px!important}
+}
+@media(forced-colors:active){
+ .offline-card-install-feedback{border:1px solid CanvasText;background:Canvas;color:CanvasText}
+}
+`}</style>
