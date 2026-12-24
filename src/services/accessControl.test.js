@@ -60,6 +60,7 @@ import {
 } from './publicProjectService';
 import { createDraftSource, reviewAndPublishSource } from './legalSourceService';
 import { createSourceGovernanceEngine as createCooperativeHousingGovernanceEngine } from './cooperativeHousingService';
+import { createCemeteryGovernanceEngine } from './cemeteryNavigatorService';
 import { executeGenerationJob, migrateSyntheticStores, runSyntheticValidation, listProfiles } from './syntheticDatasetService';
 import { moderateCommunityHallSource, readCommunityHallAuditLog } from './communityHallDisputeService';
 import { createSourceGovernanceEngine as createUtilityMeterGovernanceEngine } from './utilityMeterEvidenceService';
@@ -161,6 +162,15 @@ const CALLS = {
     }),
   'cooperativeHousing.audit': () =>
     createCooperativeHousingGovernanceEngine({ enforceClientPermission: true }).getAuditLog(getCurrentActor()),
+  'cemeteryNavigator.review': () =>
+    createCemeteryGovernanceEngine({ enforceClientPermission: true }).moderateItem(getCurrentActor(), {
+      targetKind: 'source',
+      targetId: 'src-cem-mcd-register-rules',
+      decision: 'approved',
+      reason: 'Verified against official MCD circular',
+    }),
+  'cemeteryNavigator.audit': () =>
+    createCemeteryGovernanceEngine({ enforceClientPermission: true }).getAuditLog(getCurrentActor()),
   'weighbridgeCalibration.review': () => createSourceGovernanceEngine().getReviewQueue(),
   'weighbridgeCalibration.audit': () => createSourceGovernanceEngine().getAuditLog(),
 

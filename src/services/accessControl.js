@@ -115,6 +115,8 @@ export const PERMISSIONS = {
   'benefitReversal.submit': { roles: ['citizen', 'admin'], resource: 'chs_benefit_payment_reversal_v1', description: 'Submit source staleness, conflict, or correction flags for review' },
   'benefitReversal.review': { roles: ['admin'], resource: 'chs_benefit_payment_reversal_v1', description: 'Approve, request correction, reject, or retire benefit payment reversal sources and submissions' },
   'benefitReversal.audit': { roles: ['admin'], resource: 'chs_benefit_payment_reversal_v1', description: 'Inspect benefit payment reversal source moderation audit logs' },
+  'cemeteryNavigator.review': { roles: ['admin'], resource: 'chs_cemetery_navigator_v1', description: 'Approve, mark needs_correction, reject, or retire cemetery authorities, rules, and submissions' },
+  'cemeteryNavigator.audit': { roles: ['admin'], resource: 'chs_cemetery_navigator_v1', description: 'Inspect cemetery navigator source moderation audit logs' },
 };
 
 export class PermissionDeniedError extends Error {

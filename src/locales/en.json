@@ -50,6 +50,7 @@
     "gharaundaGuide": "Gharaunda Adult Group-Home Guide",
     "labourRightsScenario": "Labour Rights Scenario Engine",
     "cooperativeHousing": "Cooperative Housing & Registrar",
+    "cemeteryNavigator": "Cemetery Land Record & Grievance",
     "weighbridgeCalibration": "Weighbridge & Market Measurement",
     "busPassNavigator": "Bus Pass & Concession Navigator",
     "communityHallDispute": "Community Hall Fee & Dispute Assistant",
@@ -610,5 +611,20 @@
     "directoryHeading": "4. Local Level Committee Jurisdiction Directory",
     "grievanceHeading": "5. Role Boundaries, Review & Grievance Routes",
     "notesHeading": "6. Private Preparation Notes (Browser-Only & Consent-Gated)"
+  },
+  "cemeteryNavigator": {
+    "skipLink": "Skip to cemetery evidence navigator",
+    "eyebrow": "Civic Public Records & Grievance Prep · #4901",
+    "badge": "No Uploads Required · Non-Title Guidance",
+    "title": "Public Cemetery Land Record, Plot Allocation & Maintenance Grievance Navigator",
+    "plainTitle": "Find Who Manages a Public Cemetery and Prepare Your Evidence Without Uploads",
+    "subtitle": "Jurisdiction-specific authority catalogue, source-backed procedures with review dates, upload-free checklists for receipts and reference numbers, and handoff milestone tracking.",
+    "subtitlePlain": "Identify the likely managing authority, separate record enquiries from repairs, access, or fee complaints, track handoffs, and protect family privacy.",
+    "tabs": {
+      "authorities": "1. Authority & Rules",
+      "workflows": "2. Issue Tracks & Checklists",
+      "handoffs": "3. Handoffs & Milestones",
+      "summary": "4. Summary, Privacy & Governance"
+    }
   }
 }

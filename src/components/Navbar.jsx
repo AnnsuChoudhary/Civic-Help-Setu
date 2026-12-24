@@ -141,6 +141,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/cemetery-navigator') {
+        return (
+          normalizedPath === '/cemetery-navigator' ||
+          normalizedPath === '/cemetery-land-records' ||
+          normalizedPath === '/cemetery-grievance-guide'
+        );
+      }
+
       if (normalizedTarget === '/utility-meter-evidence') {
         return (
           normalizedPath === '/utility-meter-evidence' ||
@@ -1520,6 +1528,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/cremation-booking-fee-audit',
                 label: 'Cremation Fee & Receipt Audit',
                 icon: ReceiptText
+              })}
+
+              {renderNavLink({
+                to: '/cemetery-navigator',
+                activeTarget: '/cemetery-navigator',
+                label: t('nav.cemeteryNavigator', 'Cemetery Land Record & Grievance'),
+                icon: Landmark
               })}
 
               {renderNavLink({
