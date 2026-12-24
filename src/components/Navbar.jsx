@@ -1345,6 +1345,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
+              {renderNavLink({to: '/school-disability-accommodation-planner', activeTarget: '/school-disability-accommodation-planner', label: 'School Disability Accommodation Request Preparation', icon: BookOpen})}
+
               {renderNavLink({
                 to: '/caregiver-benefits',
                 activeTarget: '/caregiver-benefits',
