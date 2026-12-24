@@ -1,3 +1,4 @@
+import ContractTrace from '../components/contractTrace/ContractTrace';
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import {
   ShieldAlert,
@@ -176,6 +177,8 @@ export default function OpenContractingWorkspace() {
 
   return (
     <div className="open-contracting-workspace container" style={{ padding: '2rem 1rem', maxWidth: '1200px', margin: '0 auto' }}>
+      <ContractTrace />
+
       {/* Page Header */}
       <header style={{ marginBottom: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>
         <div>

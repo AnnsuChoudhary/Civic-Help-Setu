@@ -1,0 +1,78 @@
+.gh-guide {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  scroll-margin-top: 6rem;
+}
+.gh-guide .gh-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 1rem;
+}
+.gh-guide article {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid currentColor;
+  border-radius: 0.8rem;
+}
+.gh-guide label,
+.gh-guide summary {
+  display: block;
+  min-width: 0;
+  padding-block: 0.65rem;
+  font-weight: 600;
+}
+.gh-guide summary {
+  cursor: pointer;
+  text-decoration: underline;
+  display: list-item;
+}
+.gh-guide select {
+  width: 100%;
+  display: block;
+  min-height: 2.8rem;
+  font: inherit;
+  padding: 0.5rem;
+  box-sizing: border-box;
+}
+.gh-guide .sn-btn {
+  max-width: 100%;
+  min-height: 2.8rem;
+  white-space: normal;
+  font-size: 1rem;
+}
+.gh-guide pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+}
+.gh-guide a {
+  color: inherit;
+  text-decoration: underline;
+}
+.gh-guide ol {
+  padding-inline-start: 1.5rem;
+}
+.gh-guide li p {
+  margin-top: 0;
+}
+.gh-guide .gh-source {
+  font-size: 0.95rem;
+}
+.gh-guide :focus-visible,
+.gh-guide:focus-visible {
+  outline: 3px solid #b45309;
+  outline-offset: 3px;
+}
+@media (forced-colors: active) {
+  .gh-guide :focus-visible {
+    outline-color: Highlight;
+  }
+  .gh-guide a {
+    color: LinkText;
+  }
+}
+@media print {
+  #gharaunda {
+    display: none;
+  }
+}
