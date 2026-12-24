@@ -450,6 +450,7 @@ const EXPLORE_LINKS = [
   { to: '/disability-benefit-simulator', labelKey: 'nav.disabilitySimulator', fallback: 'Disability Benefit Simulator', icon: HeartHandshake },
   { to: '/dark-patterns-workspace', label: 'Dark Patterns & Consumer Redressal', icon: Scale },
   { to: '/street-vendor-workspace', label: 'Street Vendor Rights & TVC', icon: Store },
+  { to: '/municipal-hawker-stall-allocation-notice-guide', label: "Municipal Hawker Market Stall Allocation Notice Verification", icon: Store },
   { to: '/rte-quota-workspace', label: 'RTE Quota & Child Rights', icon: GraduationCap },
   { to: '/evidence-dossier', label: 'Evidence Dossier & Integrity', icon: FolderLock },
   { to: '/public-ambulance-service-feedback', label: 'Public Ambulance Service Feedback', icon: BookOpen },
