@@ -1345,7 +1345,6 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
-              {renderNavLink({to: '/official-scheme-notice-archive', activeTarget: '/official-scheme-notice-archive', label: 'Scheme Notice Archive', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/caregiver-benefits',
@@ -2264,6 +2263,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: 'Construction Worker Welfare Board Renewal',
                 icon: FileText
               })}
+              {renderNavLink({to: '/official-scheme-notice-archive', activeTarget: '/official-scheme-notice-archive', label: 'Official Scheme Notice Archive', icon: BookOpen})}
               {renderNavLink({
                 to: '/ration-portability-troubleshooter',
                 label: 'One Nation One Ration Card Portability Troubleshooter',
