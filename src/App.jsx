@@ -372,6 +372,7 @@ const ContinuityPlannerWorkspace = lazy(() => import('./pages/ContinuityPlannerW
 const SeniorCitizenTribunalWorkspace = lazy(() => import('./pages/SeniorCitizenTribunalWorkspace'));
 const ReraDisputeWorkspace = lazy(() => import('./pages/ReraDisputeWorkspace'));
 const StrayAnimalAbcWorkspace = lazy(() => import('./pages/StrayAnimalAbcWorkspace'));
+const VeterinaryGuide = lazy(() => import('./components/veterinary/VeterinaryGuide'));
 const AnimalCarcassRemovalWorkspace = lazy(() => import('./pages/AnimalCarcassRemovalWorkspace'));
 const NoisePollutionWorkspace = lazy(() => import('./pages/NoisePollutionWorkspace'));
 const SolidWasteAuditWorkspace = lazy(() => import('./pages/SolidWasteAuditWorkspace'));
@@ -1033,6 +1034,7 @@ function AppRoot() {
                             <Route path="/stray-animal-workspace" element={<StrayAnimalAbcWorkspace />} />
                             <Route path="/rabies-pep-tracker" element={<StrayAnimalAbcWorkspace />} />
                             <Route path="/animal-birth-control" element={<StrayAnimalAbcWorkspace />} />
+                            <Route path="/veterinary-services" element={<VeterinaryGuide />} />
                             <Route path="/animal-carcass-removal" element={<AnimalCarcassRemovalWorkspace />} />
                             <Route path="/services/animal-carcass-removal" element={<AnimalCarcassRemovalWorkspace />} />
                             <Route path="/noise-pollution-workspace" element={<NoisePollutionWorkspace />} />
