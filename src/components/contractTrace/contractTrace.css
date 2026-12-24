@@ -1,0 +1,10 @@
+.contract-trace { padding: 1rem; border: 1px solid var(--border-main, currentColor); border-radius: .75rem; margin-block: 1rem; overflow-wrap: anywhere; }
+.contract-trace :is(label, select, input) { display: block; margin-block: .6rem; max-width: 100%; }
+.contract-trace :is(select, input) { font: inherit; padding: .5rem; box-sizing: border-box; }
+.contract-trace li { margin-block: .5rem; }
+.contract-trace > ol > li { border-top: 1px solid currentColor; padding-block: 1rem; }
+.contract-trace dt { font-weight: 700; }
+.contract-trace dd { margin-inline-start: 1rem; }
+.contract-trace button { margin: .3rem; white-space: normal; }
+.contract-trace a { color: inherit; text-decoration: underline; }
+.contract-trace :focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
