@@ -41,6 +41,7 @@ import businessLicence from "./_lib/handlers/business-licence-feedback.js";
 import catalogueVisualQa from "./_lib/handlers/catalogue-visual-qa.js";
 import certificateReadiness from "./_lib/handlers/certificate-readiness.js";
 import communityFacility from "./_lib/handlers/community-facility-corrections.js";
+import communityHallDispute from "./_lib/handlers/community-hall-dispute.js";
 import contactVerificationCampaign from "./_lib/handlers/contact-verification-campaign.js";
 import publicContactDirectory from "./_lib/handlers/public-contact-directory.js";
 import civicContributionPipeline from "./_lib/handlers/civic-contribution-pipeline.js";
@@ -87,6 +88,10 @@ import openContractingAnalytics from "./_lib/handlers/open-contracting-analytics
 import wardBudgetProposals from "./_lib/handlers/ward-budget-proposals.js";
 import wardAnalytics from "./_lib/handlers/ward-analytics.js";
 import waterTankerReports from "./_lib/handlers/water-tanker-reports.js";
+import clinicalEstablishmentReports from "./_lib/handlers/clinical-establishment-reports.js";
+import patientRightsReports from "./_lib/handlers/patient-rights-reports.js";
+import studentGrievanceReports from "./_lib/handlers/student-grievance-reports.js";
+import medicinePriceReports from "./_lib/handlers/medicine-price-reports.js";
 import educationBarriers from "./_lib/handlers/education-barriers.js";
 import studentJourney from "./_lib/handlers/student-journey.js";
 import workflowCompletionAnalytics from "./_lib/handlers/workflow-completion-analytics.js";
@@ -118,13 +123,12 @@ import publicNoticeArchive from "./_lib/handlers/public-notice-archive.js";
 import catalogCompletenessScore from "./_lib/handlers/catalog-completeness-score.js";
 import officialUrlValidator from "./_lib/handlers/official-url-validator.js";
 
-
-
 import verifiablePresentations from "./_lib/handlers/verifiable-presentations.js";
 import voterRollAssistant from "./_lib/handlers/voter-roll-assistant.js";
 
 import digitalTwinSimulations from "./_lib/handlers/digital-twin-simulations.js";
 import temporalPolicy from "./_lib/handlers/temporal-policy.js";
+import treeRecordReviews from "./_lib/handlers/tree-record-reviews.js";
 import treePlantationSurvival from "./_lib/handlers/tree-plantation-survival.js";
 import treeHealthReports from "./_lib/handlers/tree-health-reports.js";
 import utilityOutageAssistance from "./_lib/handlers/utility-outage-assistance.js";
@@ -139,11 +143,9 @@ import aiHallucinationReports from "./_lib/handlers/ai-hallucination-reports.js"
 
 import verifiableEvidenceBundles from "./_lib/handlers/verifiable-evidence-bundles.js";
 
-
 import zkAttributeProofVerify from "./_lib/handlers/zk-attribute-proof-verify.js";
 import federatedCivicQuery from "./_lib/handlers/federated-civic-query.js";
 import searchQueryRecovery from "./_lib/handlers/search-query-recovery.js";
-
 
 import civicDataCleanRoom from "./_lib/handlers/civic-data-clean-room.js";
 
@@ -158,6 +160,7 @@ import illegalDumpingHotspots from "./_lib/handlers/illegal-dumping-hotspots.js"
 import streetlightOutageReports from "./_lib/handlers/streetlight-outage-reports.js";
 import signalOutageReports from "./_lib/handlers/signal-outage-reports.js";
 import eligibilityPolicies from "./_lib/handlers/eligibility-policies.js";
+import utilityMeterEvidence from "./_lib/handlers/utility-meter-evidence.js";
 import benefitPaymentReversals from "./_lib/handlers/benefit-payment-reversals.js";
 import heatReliefObservations from "./_lib/handlers/heat-relief-observations.js";
 
@@ -179,6 +182,7 @@ import formOcrReview from "./_lib/handlers/form-ocr-review.js";
 import pedestrianBarriers from "./_lib/handlers/pedestrian-barriers.js";
 import accessibilityBarrierSla from "./_lib/handlers/accessibility-barrier-sla.js";
 import waterQualityRegister from "./_lib/handlers/water-quality-register.js";
+import groundwaterReviews from "./_lib/handlers/groundwater-reviews.js";
 import wetlandReviews from "./_lib/handlers/wetland-reviews.js";
 import waterbodyRestoration from "./_lib/handlers/waterbody-restoration.js";
 import roadworkNotices from "./_lib/handlers/roadwork-notices.js";
@@ -239,7 +243,6 @@ import { createCacheMiddleware, getCacheSystem } from "./_lib/cacheMiddleware.js
 import { createCacheFeatureFlagEngine } from "../src/services/distributedCache/index.js";
 import { createDefaultBackpressureMiddleware } from "./_lib/backpressureMiddleware.js";
 
-
 const baseHandlers = {
   "bottleneck-feedback": bottleneckFeedback,
   "content-change-summary": contentChangeSummary,
@@ -274,16 +277,14 @@ const baseHandlers = {
   "civic-agent-eval": civicAgentEval,
   "ai-hallucination-reports": aiHallucinationReports,
   "business-licence-feedback": businessLicence,
-
   "civic-data-clean-room": civicDataCleanRoom,
-
   "catalogue-visual-qa": catalogueVisualQa,
   "contact-verification-campaign": contactVerificationCampaign,
   "public-contact-directory": publicContactDirectory,
-
   "civic-surveys": civicSurveys,
   "accessibility-inspector": accessibilityInspector,
   "community-facility-corrections": communityFacility,
+  "community-hall-dispute": communityHallDispute,
   "civic-contribution-pipeline": civicContributionPipeline,
   "counter-demand-reports": counterDemandReports,
   "crematorium-corrections": crematorium,
@@ -353,6 +354,7 @@ const baseHandlers = {
   "share-by-email": shareByEmail,
   "temporal-policy": temporalPolicy,
   "tree-plantation-survival": treePlantationSurvival,
+  "tree-record-reviews": treeRecordReviews,
   "tree-health-reports": treeHealthReports,
   "utility-outage-assistance": utilityOutageAssistance,
   "udid-journey-navigator": udidJourneyNavigator,
@@ -378,19 +380,23 @@ const baseHandlers = {
   "ward-budget-proposals": wardBudgetProposals,
   "water-quality-register": waterQualityRegister,
   "waterbody-restoration": waterbodyRestoration,
+  "groundwater-reviews": groundwaterReviews,
   "wetland-reviews": wetlandReviews,
   "roadwork-notices": roadworkNotices,
   "water-point-locator": waterPointLocator,
   "ward-issue-heatmap": wardIssueHeatmap,
   "water-tanker-reports": waterTankerReports,
+  "clinical-establishment-reports": clinicalEstablishmentReports,
+  "patient-rights-reports": patientRightsReports,
+  "student-grievance-reports": studentGrievanceReports,
+  "medicine-price-reports": medicinePriceReports,
   "workflow-completion-analytics": workflowCompletionAnalytics,
   "education-barriers": educationBarriers,
   "student-journey": studentJourney,
   "waste-collection-reliability": wasteCollectionReliability,
   "water-meter-dispute": waterMeterDispute,
-
+  "utility-meter-evidence": utilityMeterEvidence,
   "zk-attribute-proof-verify": zkAttributeProofVerify,
-
   "school-zone-audits": schoolZoneAudits,
   "civic-draft-sync": civicDraftSync,
   "school-defect-register": schoolDefectRegister,
@@ -490,7 +496,6 @@ const graphPostRoutes = {
   "graph/review": reviewPOST,
   "graph/review/approve": approvePOST,
   "graph/review/reject": rejectPOST,
-
 };
 
 function getRoute(req) {
@@ -532,7 +537,6 @@ async function initializeCacheSystem() {
   if (cacheSystemPromise) return cacheSystemPromise;
 
   cacheSystemPromise = (async () => {
-    // Create feature flag engine for cache rollout
     const ffEngine = createCacheFeatureFlagEngine({
       initialFlags: {
         'civic.cache.distributed': { defaultEnabled: true, rolloutPercentage: 100, killSwitch: false, exposure: 'server' },
@@ -542,9 +546,8 @@ async function initializeCacheSystem() {
 
     const cacheSystem = await getCacheSystem({
       featureFlagEngine: ffEngine,
-      featureFlagContext: {}, // Will be populated per-request
+      featureFlagContext: {},
       onMetric: (metric) => {
-        // In production, send to metrics system
         if (process.env.NODE_ENV !== 'test') {
           console.debug('[Cache Metric]', JSON.stringify(metric));
         }
@@ -642,7 +645,6 @@ export function createApiDispatcher({
       if (res.writableEnded) return;
     }
 
-    // Backpressure middleware (after gateway, before route handler)
     if (backpressureMiddleware) {
       await new Promise((resolve, reject) => {
         let settled = false;
@@ -714,6 +716,7 @@ export function createApiDispatcher({
       "public-contact-directory",
       "public-notice-archive",
       "utility-outage-assistance",
+      "community-hall-dispute",
       "office-queue-observatory",
       "transport-lost-and-found",
       "bus-pass-navigator",
@@ -722,6 +725,7 @@ export function createApiDispatcher({
       "building-accessibility-audits",
       "waste-collection-reliability",
       "water-meter-dispute",
+      "utility-meter-evidence",
       "property-tax-objection",
       "voter-roll-assistant",
       "birth-death-correction",
@@ -765,15 +769,13 @@ export function createApiDispatcher({
     }
 
     try {
-// Do not cache or replay anonymous accessibility reports.
+      // Do not cache or replay anonymous accessibility reports.
       if (routeHandler === educationBarriers) return await educationBarriers(req, res);
       // Keep anonymous reports out of cache and request replay storage.
       if (routeHandler === studentJourney) return await studentJourney(req, res);
 
-      // Initialize cache system on first request
       await initializeCacheSystem();
 
-      // Apply cache middleware to attach cache helpers to request
       await new Promise((resolve, reject) => {
         cacheMiddleware(req, res, (err) => {
           if (err) reject(err);

@@ -1,4 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import NoiseCases from '../components/noiseCases/NoiseCases';
+import { useEffect, useMemo, useState } from 'react';
 
 const CONFIG = {
   title: 'Noise Permission & Public Notice Viewer',
@@ -267,13 +268,14 @@ export default function NoisePermissionInformationPage() {
     return () => window.clearTimeout(timer);
   }, [copied]);
 
+  const [openedAt] = useState(Date.now);
   const freshness = useMemo(() => {
     const parsed = parseDateLocal(verified);
     if (!parsed) return 'not recorded';
-    return Date.now() - parsed.getTime() > 90 * 86400000
+    return parsed.getTime() > openedAt || openedAt - parsed.getTime() > 90 * 86400000
       ? 'potentially stale'
       : 'date entered; not independently verified';
-  }, [verified]);
+  }, [verified, openedAt]);
 
   const note = useMemo(
     () =>
@@ -320,6 +322,8 @@ export default function NoisePermissionInformationPage() {
         <strong>Data limitation:</strong> {CONFIG.warning} The page does not connect to an
         official live registry or inventory feed.
       </div>
+
+      <NoiseCases />
 
       <div className="ew-grid">
         <section className="ew-card">

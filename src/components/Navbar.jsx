@@ -133,6 +133,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/utility-meter-evidence') {
+        return (
+          normalizedPath === '/utility-meter-evidence' ||
+          normalizedPath === '/meter-bill-correction' ||
+          normalizedPath === '/estimated-bill-evidence'
+        );
+      }
+
       if (normalizedTarget === '/office-token-monitor') {
         return (
           normalizedPath === '/office-token-monitor' ||
@@ -148,6 +156,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/ddrs-directory') {
+        return (
+          normalizedPath === '/ddrs-directory' ||
+          normalizedPath === '/services/ddrs-directory'
+        );
+      }
+
       if (normalizedTarget === '/public-health-insurance-guide') {
         return (
           normalizedPath === '/public-health-insurance-guide' ||
@@ -155,10 +170,42 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/clinical-establishment-explorer') {
+        return (
+          normalizedPath === '/clinical-establishment-explorer' ||
+          normalizedPath === '/facility-disclosure-explorer' ||
+          normalizedPath === '/services/clinical-establishment-explorer'
+        );
+      }
+
+      if (normalizedTarget === '/patient-rights-workflow') {
+        return (
+          normalizedPath === '/patient-rights-workflow' ||
+          normalizedPath === '/medical-record-access-workflow' ||
+          normalizedPath === '/services/patient-rights-workflow'
+        );
+      }
+
+      if (normalizedTarget === '/medicine-price-control') {
+        return (
+          normalizedPath === '/medicine-price-control' ||
+          normalizedPath === '/essential-drug-price-comparison' ||
+          normalizedPath === '/services/medicine-price-control'
+        );
+      }
+
       if (normalizedTarget === '/product-recalls') {
         return (
           normalizedPath === '/product-recalls' ||
           normalizedPath === '/services/product-recalls'
+        );
+      }
+
+      if (normalizedTarget === '/university-grievance-ombudsperson') {
+        return (
+          normalizedPath === '/university-grievance-ombudsperson' ||
+          normalizedPath === '/student-grievance-tracker' ||
+          normalizedPath === '/services/university-grievance-ombudsperson'
         );
       }
 
@@ -174,6 +221,18 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
           normalizedPath === '/bus-pass-navigator' ||
           normalizedPath === '/bus-pass-eligibility-renewal' ||
           normalizedPath === '/bus-concession-dispute'
+        );
+      }
+
+      if (normalizedTarget === '/community-facilities') {
+        return normalizedPath === '/community-facilities' || normalizedPath === '/facility-directory';
+      }
+
+      if (normalizedTarget === '/community-hall-dispute-assistant') {
+        return (
+          normalizedPath === '/community-hall-dispute-assistant' ||
+          normalizedPath === '/community-hall-booking-rules' ||
+          normalizedPath === '/hall-fee-cancellation-dispute'
         );
       }
 
@@ -214,6 +273,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
           normalizedPath === '/water-commons-simulator' ||
           normalizedPath === '/water-commons' ||
           normalizedPath === '/watershed-simulation'
+        );
+      }
+
+      if (normalizedTarget === '/groundwater-compliance') {
+        return (
+          normalizedPath === '/groundwater-compliance' ||
+          normalizedPath === '/borewell-compliance'
         );
       }
 
@@ -420,6 +486,20 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         return (
           normalizedPath === '/disability-tax-deduction' ||
           normalizedPath === '/services/disability-tax-deduction'
+        );
+      }
+
+      if (normalizedTarget === '/gharaunda-guide') {
+        return (
+          normalizedPath === '/gharaunda-guide' ||
+          normalizedPath === '/services/gharaunda-guide'
+        );
+      }
+
+      if (normalizedTarget === '/legal-guardianship-planner') {
+        return (
+          normalizedPath === '/legal-guardianship-planner' ||
+          normalizedPath === '/services/legal-guardianship-planner'
         );
       }
 
@@ -1354,6 +1434,20 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/gharaunda-guide',
+                activeTarget: '/gharaunda-guide',
+                label: t('nav.gharaundaGuide', 'Gharaunda Adult Group-Home Guide'),
+                icon: Building2
+              })}
+
+              {renderNavLink({
+                to: '/legal-guardianship-planner',
+                activeTarget: '/legal-guardianship-planner',
+                label: t('nav.legalGuardianshipPlanner', 'Legal Guardianship LLC Planner'),
+                icon: Scale
+              })}
+
+              {renderNavLink({
                 to: '/scholarship-reconciliation',
                 activeTarget: '/scholarship-reconciliation',
                 label: t('nav.scholarshipReconciliation', 'Scholarship Reconciliation'),
@@ -1419,6 +1513,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/utility-meter-evidence',
+                activeTarget: '/utility-meter-evidence',
+                label: t('nav.utilityMeterEvidence', 'Meter & Estimated Bill Evidence'),
+                icon: ReceiptText
+              })}
+
+              {renderNavLink({
                 to: '/up-heatwave-relief',
                 label: t('nav.heatwaveRelief', 'UP Heatwave & Cooling Map'),
                 icon: Sun
@@ -1456,6 +1557,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/groundwater-compliance',
+                label: 'Groundwater & Borewell Compliance',
+                icon: Droplets
+              })}
+
+              {renderNavLink({
                 to: '/pds-shops',
                 label: 'Fair Price Shops (PDS)',
                 icon: Store
@@ -1465,6 +1572,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/community-facilities',
                 label: 'Community Facilities',
                 icon: Home
+              })}
+
+              {renderNavLink({
+                to: '/community-hall-dispute-assistant',
+                activeTarget: '/community-hall-dispute-assistant',
+                label: t('nav.communityHallDispute', 'Community Hall Fee & Dispute Assistant'),
+                icon: Landmark
               })}
 
               {renderNavLink({
@@ -1490,6 +1604,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 activeTarget: '/early-intervention-directory',
                 label: t('nav.earlyInterventionDirectory', 'Early Intervention & Support'),
                 icon: HeartPulse
+              })}
+
+              {renderNavLink({
+                to: '/ddrs-directory',
+                activeTarget: '/ddrs-directory',
+                label: t('nav.ddrsDirectory', 'DDRS Service Provider Directory'),
+                icon: HeartHandshake
               })}
 
               {renderNavLink({
@@ -1804,6 +1925,27 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/clinical-establishment-explorer',
+                activeTarget: '/clinical-establishment-explorer',
+                label: 'Clinical Establishment & Facility Explorer',
+                icon: HeartPulse
+              })}
+
+              {renderNavLink({
+                to: '/patient-rights-workflow',
+                activeTarget: '/patient-rights-workflow',
+                label: 'Patient Rights & Medical Record Access',
+                icon: HeartPulse
+              })}
+
+              {renderNavLink({
+                to: '/medicine-price-control',
+                activeTarget: '/medicine-price-control',
+                label: 'Medicine Price-Control & Essential Drugs',
+                icon: HeartPulse
+              })}
+
+              {renderNavLink({
                 to: '/learn/discharge-continuity-simulator',
                 activeTarget: '/learn/discharge-continuity-simulator',
                 label: t('nav.dischargeContinuitySimulator', 'Discharge Continuity Simulator'),
@@ -2099,6 +2241,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
 
               {renderNavLink({ to: '/campus-harassment-options', label: "Student Sexual Harassment at Higher-Education Institution Reporting Guide", activeTarget: '/campus-harassment-options' })}
               {renderNavLink({ to: '/anti-ragging-support', label: "Student Anti-Ragging Complaint and Support Route Finder", activeTarget: '/anti-ragging-support' })}
+              {renderNavLink({
+                to: '/university-grievance-ombudsperson',
+                activeTarget: '/university-grievance-ombudsperson',
+                label: 'University Student Grievance & Ombudsperson Tracker',
+                icon: GraduationCap
+              })}
               {renderNavLink({ to: '/abc-credit-transfer', label: "Student Academic Bank of Credits (ABC) Account and Credit Transfer Guide", activeTarget: '/abc-credit-transfer' })}
               {renderNavLink({ to: '/student-record-mismatch', label: "Student Name and Date-of-Birth Record Mismatch Resolution Guide", activeTarget: '/student-record-mismatch' })}
 
@@ -2145,7 +2293,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({ to: '/campus-electricity-complaint', label: "Student Campus Electricity and Power-Outage Service Complaint Guide", activeTarget: '/campus-electricity-complaint' })}
               {renderNavLink({ to: '/campus-water-sanitation', label: "Student Campus Drinking Water and Sanitation Complaint Tracker", activeTarget: '/campus-water-sanitation' })}
 
-{renderNavLink({
+              {renderNavLink({
                 to: '/heatwave-shelter-directory',
                 label: 'Heatwave & Cold-Wave Shelter Directory',
                 icon: FileText
@@ -2271,7 +2419,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: 'International Support Navigator',
                 icon: Globe2
               })}
-              {renderNavLink({ to: '/nsoc26-guides', activeTarget: '/nsoc26-guides', label: 'NSOC26 Public Service Guides', icon: BookOpen })}
+              {renderNavLink({ to: '/nsoc26-guides', activeTarget: '/nsoc26-guides', label: 'Guide', icon: BookOpen })}
             </div>
 
             {/* PERSONAL ACCOUNT */}
