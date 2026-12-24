@@ -262,7 +262,7 @@ export function validateWorkspace(workspace) {
   };
 }
 
-export function loadPensionWorkspace(storage = globalThis.localStorage) {
+export function loadPensionWorkspace(storage = getDefaultStorage()) {
   try {
     const raw = storage?.getItem(PENSION_WORKSPACE_STORAGE_KEY);
     if (!raw) return createEmptyPensionWorkspace();
@@ -272,7 +272,7 @@ export function loadPensionWorkspace(storage = globalThis.localStorage) {
   }
 }
 
-export function savePensionWorkspace(workspace, storage = globalThis.localStorage, now = new Date()) {
+export function savePensionWorkspace(workspace, storage = getDefaultStorage(), now = new Date()) {
   const safe = validateWorkspace({ ...workspace, updatedAt: now.toISOString() });
   try {
     storage?.setItem(PENSION_WORKSPACE_STORAGE_KEY, JSON.stringify(safe));
@@ -282,7 +282,7 @@ export function savePensionWorkspace(workspace, storage = globalThis.localStorag
   }
 }
 
-export function clearPensionWorkspace(storage = globalThis.localStorage) {
+export function clearPensionWorkspace(storage = getDefaultStorage()) {
   try {
     storage?.removeItem(PENSION_WORKSPACE_STORAGE_KEY);
     return true;
