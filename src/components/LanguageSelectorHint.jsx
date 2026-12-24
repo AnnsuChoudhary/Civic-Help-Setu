@@ -36,6 +36,14 @@ const LanguageSelectorHint = ({ languageName = 'the selected language' }) => (
       translations are available; it does not confirm that every service guide or official
       document has been translated or reviewed.
     </span>
+    <style>{`
+      .language-selector-hint .language-selector-availability-label{font-size:.7rem;font-weight:700;color:var(--text-primary)}
+      .language-selector-hint span{max-width:100%;line-height:1.55}
+      .language-selector-hint strong{display:block}
+      @media(max-width:560px){.language-selector-hint{width:100%;max-width:22rem}}
+      @media(prefers-contrast:more){.language-selector-hint{border:2px solid currentColor}}
+      @media(forced-colors:active){.language-selector-hint{background:Canvas;color:CanvasText;border-color:CanvasText}}
+    `}</style>
     <span style={{ display: 'block', marginTop: '0.35rem' }}>
       Service names, requirements and official instructions remain in the language supplied by
       their source. Check the original source when wording is important.
