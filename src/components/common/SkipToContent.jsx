@@ -49,26 +49,7 @@ const SkipToContent = () => {
     <div
       ref={containerRef}
 
-<style>{`
-  .skip-links-banner .skip-link-action--main{order:-1}
-  .skip-links-banner .skip-link-action:focus-visible{outline:3px solid var(--accent-hover,#7dd3fc);outline-offset:3px}
-  .skip-links-banner .skip-link-action:hover{filter:brightness(1.08);transform:translateY(-1px)}
-  .skip-links-banner .skip-link-action kbd{font:inherit;font-size:.68rem}
-  @media(max-width:600px){
-    .skip-links-banner{left:.5rem!important;right:.5rem!important;transform:none!important;max-width:none!important}
-    .skip-links-banner nav{width:100%;display:grid!important;grid-template-columns:1fr}
-    .skip-links-banner .skip-link-action{justify-content:space-between;min-height:2.75rem}
-    .skip-links-banner>span{margin-left:0!important;padding-left:0!important}
-  }
-  @media(prefers-reduced-motion:reduce){
-    .skip-links-banner,.skip-links-banner *{transition:none!important;scroll-behavior:auto!important}
-  }
-  @media(forced-colors:active){
-    .skip-links-banner{border:2px solid CanvasText;background:Canvas;color:CanvasText}
-    .skip-links-banner .skip-link-action{border:1px solid LinkText;color:LinkText}
-    .skip-links-banner .skip-link-action:focus-visible{outline:3px solid Highlight}
-  }
-`}</style>
+
       className={`skip-links-banner ${isFocused ? 'is-focused' : ''}`}
       role="region"
       aria-label="Accessibility Skip Links"
