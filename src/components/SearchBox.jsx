@@ -81,7 +81,16 @@ const SearchBox = ({
           .search-box-clear{border:1px solid ButtonText;color:ButtonText}
           .search-box-clear:focus-visible{outline:3px solid Highlight}
         }
-      `}</style>
+      `}
+        .search-box-clear{line-height:1;white-space:nowrap}
+        .search-box-clear svg{width:1rem;height:1rem;flex:0 0 auto}
+        .search-box-clear:hover{background:var(--glass-bg-hover)}
+        .search-box-clear:active{background:var(--glass-bg)}
+        .search-box-clear:focus-visible{position:relative;z-index:2}
+        @media(max-width:420px){.search-box-clear{padding:.4rem;min-width:2.75rem}}
+        @media(prefers-contrast:more){.search-box-clear{border-width:2px}}
+        @media(forced-colors:active){.search-box-clear:hover{background:Highlight;color:HighlightText}}
+</style>
       <form onSubmit={handleSearch} style={{ position: 'relative', width: '100%' }}>
         <div
           style={{
