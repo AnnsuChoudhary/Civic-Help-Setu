@@ -184,7 +184,19 @@ export default function MultilingualGlossaryPage() {
           .civic-glossary-entry{border:1px solid CanvasText;border-inline-start-width:4px}
           .civic-glossary-entry .glossary-example{border:1px solid CanvasText}
         }
-      `}</style><style>{`
+              .civic-glossary-entry{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+        .civic-glossary-entry h2{overflow-wrap:anywhere}
+        .civic-glossary-entry .glossary-term-meta{display:flex;align-items:center;justify-content:flex-start;gap:.45rem;flex-wrap:wrap}
+        .civic-glossary-entry .glossary-definition-label{display:block;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--text-secondary)}
+        .civic-glossary-entry .glossary-example{margin-top:.6rem;padding:.65rem .8rem;border-inline-start:3px solid var(--border-main);border-radius:.5rem;background:var(--glass-bg)}
+        .civic-glossary-entry .glossary-example p{margin:0;line-height:1.65}
+        .civic-glossary-entry ul{padding-inline-start:1.2rem;line-height:1.65}
+        .civic-glossary-entry a{overflow-wrap:anywhere}
+        .civic-glossary-entry button{min-width:2.75rem}
+        @media(max-width:480px){.civic-glossary-entry{padding:.75rem!important}.civic-glossary-entry h2{font-size:1.05rem}.civic-glossary-entry p{font-size:.9rem}}
+        @media(prefers-contrast:more){.civic-glossary-entry{border-width:2px}.civic-glossary-entry .glossary-example{border:1px solid currentColor}}
+        @media(forced-colors:active){.civic-glossary-entry{forced-color-adjust:auto;border:1px solid CanvasText;border-inline-start-width:4px}}
+`}</style><style>{`
 .civic-glossary-entry{min-width:0;overflow-wrap:anywhere}
 .civic-glossary-entry h2{margin:0 0 .35rem;font-weight:800}
 .civic-glossary-entry .glossary-term-meta{display:flex;justify-content:flex-start;align-items:center;gap:.45rem;flex-wrap:wrap}
