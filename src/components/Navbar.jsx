@@ -2349,6 +2349,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: 'Heatwave & Cold-Wave Shelter Directory',
                 icon: FileText
               })}
+              {renderNavLink({to: '/rti-fee-payment-receipt-troubleshooter', activeTarget: '/rti-fee-payment-receipt-troubleshooter', label: 'Rti Fee Payment Receipt Troubleshooter', icon: BookOpen})}
               {renderNavLink({
                 to: '/public-crematorium-booking',
                 label: 'Public Crematorium & Burial Ground Booking',

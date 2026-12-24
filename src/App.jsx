@@ -427,6 +427,7 @@ const CaseCollaborationWorkspace = lazy(() => import('./components/caseCollabora
 const JourneyBenchmarkPage = lazy(() => import('./pages/JourneyBenchmarkPage'));
 const Services = lazy(() => import('./pages/Services'));
 const ApplicationStatusGuidePage = lazy(() => import('./pages/ApplicationStatusGuidePage'));
+const RtiFeePaymentWorkspace = lazy(() => import('./pages/RtiFeePaymentWorkspace'));
 const SearchQueryRecoveryWorkspace = lazy(() => import('./pages/SearchQueryRecoveryWorkspace'));
 const ExplainableServiceRankerWorkspace = lazy(() => import('./pages/ExplainableServiceRankerWorkspace'));
 const AbuseDashboardPage = lazy(() => import('./components/abuse-control-plane/AbuseDashboard'));
@@ -1316,6 +1317,7 @@ function AppRoot() {
                             <Route path="/waterbody-restoration" element={<WaterbodyRestorationWorkspace />} />
                             <Route path="/waterbody-tracker" element={<WaterbodyRestorationWorkspace />} />
                             <Route path="/tree-plantation-survival" element={<TreePlantationSurvivalWorkspace />} />
+                            <Route path="/rti-fee-payment-receipt-troubleshooter" element={<RtiFeePaymentWorkspace />} />
                             <Route path="/green-asset-registry" element={<TreePlantationSurvivalWorkspace />} />
                             <Route path="/park-maintenance-schedule" element={<ParkMaintenanceScheduleWorkspace />} />
                             <Route path="/park-inspections" element={<ParkMaintenanceScheduleWorkspace />} />
