@@ -1,0 +1,52 @@
+.hearing-notice-monitor {
+  max-width: 72rem;
+  overflow-wrap: anywhere;
+  color: var(--text-primary, #172033);
+  line-height: 1.5;
+}
+.hearing-notice-monitor [hidden] { display: none !important; }
+.hearing-notice-monitor section,
+.hearing-notice-monitor details {
+  border-top: 1px solid #94a3b8;
+  padding-block: 1rem;
+  margin-block: .75rem;
+}
+.hearing-notice-monitor form,
+.hearing-notice-monitor label {
+  display: grid;
+  gap: .4rem;
+}
+.hearing-notice-monitor form { gap: .8rem; max-width: 42rem; }
+.hearing-notice-monitor label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: baseline;
+  gap: .5rem;
+  margin-block: .5rem;
+}
+.hearing-notice-monitor input:not([type="checkbox"]),
+.hearing-notice-monitor select,
+.hearing-notice-monitor textarea,
+.hearing-notice-monitor button {
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: .55rem .75rem;
+  border: 1px solid #64748b;
+  border-radius: .35rem;
+  background: #fff;
+  color: #172033;
+  font: inherit;
+}
+.hearing-notice-monitor button { width: fit-content; cursor: pointer; }
+.hearing-notice-monitor button:disabled { opacity: .6; cursor: not-allowed; }
+.hearing-notice-monitor :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+.hearing-notice-monitor blockquote {
+  border-inline-start: 3px solid #64748b;
+  margin-inline: 0;
+  padding-inline-start: .8rem;
+}
+.hearing-notice-monitor summary { cursor: pointer; font-weight: 600; }
+.hearing-notice-monitor dt { font-weight: 600; }
+.hearing-notice-monitor dd { margin: 0 0 .5rem; }
+@media (max-width: 36rem) {
+  .hearing-notice-monitor button { width: 100%; }
+}

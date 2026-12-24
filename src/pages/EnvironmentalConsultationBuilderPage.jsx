@@ -2,6 +2,7 @@ import AirGrievance from '../components/airGrievance/AirGrievance';
 import { airTabs } from '../components/airGrievance/model';
 import CrzReview from '../components/crz/CrzReview';
 import { crzTabs } from '../components/crz/model';
+import SourceCommentWorkspace from '../components/environmentalConsultation/SourceCommentWorkspace';
 import { useMemo, useRef, useState } from 'react';
 import {
   CONSULTATION_JURISDICTIONS,
@@ -36,7 +37,7 @@ import {
 import { clearConsultationStorage } from '../services/environmentalConsultationStorage.js';
 import './EnvironmentalConsultationBuilderPage.css';
 
-const TAB_KEYS = ['overview', 'builder', 'observations', 'guidance', 'chronology', 'crz', 'air', 'review'];
+const TAB_KEYS = ['overview', 'builder', 'observations', 'guidance', 'chronology', 'crz', 'air', 'passages', 'review'];
 const REFERENCE_DATE = new Date('2026-12-01T10:00:00Z');
 
 export default function EnvironmentalConsultationBuilderPage() {
@@ -95,7 +96,9 @@ export default function EnvironmentalConsultationBuilderPage() {
   const tabRefs = useRef([]);
   const copy = useMemo(() => {
     const base = getConsultationCopy(language);
-    return { ...base, tabs: { ...base.tabs, crz: crzTabs[language], air: airTabs[language] } };
+    const passages = { en: 'Source comment workspace', hi: 'स्रोत टिप्पणी कार्यक्षेत्र',
+      bn: 'উৎস মন্তব্য কর্মক্ষেত্র', ta: 'ஆதாரக் கருத்துப் பணியிடம்' };
+    return { ...base, tabs: { ...base.tabs, crz: crzTabs[language], air: airTabs[language], passages: passages[language] } };
   }, [language]);
 
   const contextResult = useMemo(() => {
@@ -334,6 +337,7 @@ export default function EnvironmentalConsultationBuilderPage() {
   };
 
   const availableCitations = contextResult.ok ? contextResult.citations : [];
+  const standaloneTab = ['crz', 'air', 'passages'].includes(activeTab);
 
   return (
     <main className={`ecb-page ${lowBandwidthMode ? 'ecb-low-bandwidth' : ''}`}>
@@ -347,10 +351,12 @@ export default function EnvironmentalConsultationBuilderPage() {
         <div className="ecb-disclaimer" role="note">
           <strong>No Legal or Clearance Inference:</strong> {copy.nonInferenceBanner}
         </div>
+        <p className="ecb-disclaimer">The catalogue project examples are illustrative. Use the source comment
+          workspace to enter and check an actual project notice.</p>
       </header>
 
       <section aria-label="Consultation controls" className="ecb-controls-grid">
-        {activeTab !== 'crz' && activeTab !== 'air' && <>
+        {!standaloneTab && <>
         <div className="ecb-field">
           <label htmlFor="ecb-jurisdiction-select">{copy.jurisdictionLabel}</label>
           <select
@@ -426,7 +432,7 @@ export default function EnvironmentalConsultationBuilderPage() {
         </div>
       </section>
 
-      <div className="ecb-toggles-row">
+      {activeTab !== 'passages' && <div className="ecb-toggles-row">
         <label className="ecb-checkbox-label" htmlFor="ecb-low-bandwidth-toggle">
           <input
             id="ecb-low-bandwidth-toggle"
@@ -454,7 +460,7 @@ export default function EnvironmentalConsultationBuilderPage() {
         >
           Clear local data
         </button>
-      </div>
+      </div>}
 
       <div className="ecb-tablist" role="tablist" aria-label="Consultation workflow steps">
         {TAB_KEYS.map((key, idx) => (
@@ -484,6 +490,9 @@ export default function EnvironmentalConsultationBuilderPage() {
       <section id="panel-air" role="tabpanel" aria-labelledby="tab-air" hidden={activeTab !== 'air'}>
         <AirGrievance key={airSession} language={language} onQueue={bump} />
       </section>
+      <section id="panel-passages" role="tabpanel" aria-labelledby="tab-passages" hidden={activeTab !== 'passages'}>
+        <SourceCommentWorkspace />
+      </section>
 
       {activeTab === 'crz' && (
         <section id="panel-crz" role="tabpanel" aria-labelledby="tab-crz" className="ecb-panel">
@@ -491,7 +500,7 @@ export default function EnvironmentalConsultationBuilderPage() {
         </section>
       )}
 
-      {activeTab !== 'crz' && activeTab !== 'air' && !contextResult.ok && (
+      {!standaloneTab && !contextResult.ok && (
         <div className="ecb-alert ecb-alert-error" role="alert">
           <strong>Lookup Error ({contextResult.errorCode}):</strong> {contextResult.errorMessage}
         </div>
