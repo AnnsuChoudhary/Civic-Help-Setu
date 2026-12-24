@@ -1345,7 +1345,6 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
-              {renderNavLink({to: '/water-interruption-tanker-request-directory', activeTarget: '/water-interruption-tanker-request-directory', label: 'Water Supply Interruption Notice and Tanker Request Directory', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/caregiver-benefits',
@@ -2008,6 +2007,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: t('nav.roadSafety', 'Road Safety Blackspots'),
                 icon: AlertTriangle
               })}
+              {renderNavLink({to: '/water-interruption-tanker-request-directory', activeTarget: '/water-interruption-tanker-request-directory', label: 'Water Interruption Tanker Request Directory', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/flood-board',
