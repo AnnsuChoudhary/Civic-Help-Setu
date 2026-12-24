@@ -94,6 +94,32 @@ const SkipToContent = () => {
         flexWrap: 'wrap',
       }}
     >
+    <style>{`
+      .skip-links-banner .skip-link-action--main{order:-1;font-size:.9rem;letter-spacing:.01em}
+      .skip-links-banner .skip-link-action--main svg{flex:0 0 auto}
+      .skip-links-banner .skip-link-action:focus-visible{outline:3px solid var(--accent-hover,#7dd3fc);outline-offset:3px}
+      .skip-links-banner .skip-link-action:hover{filter:brightness(1.08);transform:translateY(-1px)}
+      .skip-links-banner nav{min-width:0}
+      .skip-links-banner nav a{max-width:100%;overflow-wrap:anywhere}
+      .skip-links-banner nav a span{line-height:1.35}
+      @media(max-width:480px){
+        .skip-links-banner{padding:.55rem!important;gap:.5rem!important}
+        .skip-links-banner nav{width:100%;display:grid!important;grid-template-columns:1fr}
+        .skip-links-banner nav a{width:100%;justify-content:space-between}
+        .skip-links-banner nav kbd{margin-left:auto}
+      }
+      @media(prefers-reduced-motion:reduce){
+        .skip-links-banner,.skip-links-banner *{transition:none!important;scroll-behavior:auto!important}
+      }
+      @media(prefers-contrast:more){
+        .skip-links-banner{border-width:3px}
+        .skip-links-banner nav a{border:1px solid currentColor}
+      }
+      @media(forced-colors:active){
+        .skip-links-banner{border:2px solid CanvasText;background:Canvas;color:CanvasText}
+        .skip-links-banner .skip-link-action{border:1px solid LinkText;color:LinkText}
+      }
+    `}</style>
       <div
         style={{
           display: 'flex',
@@ -216,22 +242,3 @@ const SkipToContent = () => {
 };
 
 export default SkipToContent;
-
-<style>{`
-.skip-links-banner .skip-link-action--main{font-size:.9rem;letter-spacing:.01em}
-.skip-links-banner .skip-link-action--main svg{flex:0 0 auto}
-.skip-links-banner .skip-link-action:focus{outline:3px solid var(--accent-hover,#7dd3fc);outline-offset:3px}
-.skip-links-banner .skip-link-action:focus-visible{outline-style:solid}
-.skip-links-banner nav{min-width:0}
-.skip-links-banner nav a{max-width:100%;overflow-wrap:anywhere}
-.skip-links-banner nav a span{line-height:1.35}
-@media(max-width:480px){
- .skip-links-banner{padding:.55rem!important;gap:.5rem!important}
- .skip-links-banner nav a{width:100%;justify-content:space-between}
- .skip-links-banner nav kbd{margin-left:auto}
-}
-@media(prefers-contrast:more){
- .skip-links-banner{border-width:3px}
- .skip-links-banner nav a{border:1px solid currentColor}
-}
-`}</style>
