@@ -1,10 +1,64 @@
-import {afterEach,beforeEach,describe,expect,it} from 'vitest';
-import {cleanup,fireEvent,render,screen} from '@testing-library/react';
-import Page from './InterStateAddressChangeChecklist';
-beforeEach(()=>localStorage.clear());afterEach(cleanup);
-describe('Inter-State Address Change and Public Service Update Checklist',()=>{
-it('renders the guide and jurisdiction selector',()=>{render(<Page/>);expect(screen.getByRole('heading',{name:'Inter-State Address Change and Public Service Update Checklist'})).toBeTruthy();expect(screen.getByLabelText(/state \/ union territory/i)).toBeTruthy();});
-it('allows a visitor to mark a step complete',()=>{render(<Page/>);const box=screen.getAllByRole('checkbox')[1];fireEvent.click(box);expect(box.checked).toBe(true);});
-it('rejects non-HTTPS source links',()=>{render(<Page/>);fireEvent.change(screen.getByLabelText(/source \/ notice title/i),{target:{value:'Department notice'}});fireEvent.change(screen.getByLabelText(/official https url/i),{target:{value:'http://example.com'}});fireEvent.click(screen.getByRole('button',{name:/add source record/i}));expect(screen.getByRole('alert').textContent).toMatch(/valid HTTPS/i);});
-it('warns against storing sensitive identifiers',()=>{render(<Page/>);expect(screen.getByText(/do not enter identity, bank, medical or case identifiers/i)).toBeTruthy();});
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import GuidePage from './InterStateAddressChangeChecklist';
+
+beforeEach(() => {
+  window.localStorage.clear();
+});
+
+afterEach(() => {
+  cleanup();
+});
+
+describe('Inter-State Address Change and Public Service Update Checklist', () => {
+  it('renders the guide title and jurisdiction selector', () => {
+    render(<GuidePage />);
+    expect(screen.getByRole('heading', { name: 'Inter-State Address Change and Public Service Update Checklist' })).toBeTruthy();
+    expect(screen.getByLabelText(/state \/ union territory/i)).toBeTruthy();
+  });
+
+  it('records completion of an actual checklist item', () => {
+    render(<GuidePage />);
+    const checklistItem = screen.getAllByRole('checkbox')[1];
+    fireEvent.click(checklistItem);
+    expect(checklistItem.checked).toBe(true);
+    expect(screen.getByText(/1 of 6 completed/)).toBeTruthy();
+  });
+
+  it('filters the checklist to pending items', () => {
+    render(<GuidePage />);
+    fireEvent.click(screen.getAllByRole('checkbox')[1]);
+    fireEvent.click(screen.getAllByRole('checkbox')[0]);
+    expect(screen.queryByText('Confirm the destination state's ordinary residence and the authority responsible for each record.')).toBeNull();
+  });
+
+  it('rejects a non-HTTPS source URL', () => {
+    render(<GuidePage />);
+    fireEvent.change(screen.getByLabelText(/source \/ notice title/i), {
+      target: { value: 'Department notice' }
+    });
+    fireEvent.change(screen.getByLabelText(/official https url/i), {
+      target: { value: 'http://example.com/notice' }
+    });
+    fireEvent.click(screen.getByRole('button', { name: /add source record/i }));
+    expect(screen.getByRole('alert').textContent).toMatch(/valid HTTPS/i);
+  });
+
+  it('stores a user-added HTTPS source as unverified', () => {
+    render(<GuidePage />);
+    fireEvent.change(screen.getByLabelText(/source \/ notice title/i), {
+      target: { value: 'Official department notice' }
+    });
+    fireEvent.change(screen.getByLabelText(/official https url/i), {
+      target: { value: 'https://example.gov.in/notice' }
+    });
+    fireEvent.click(screen.getByRole('button', { name: /add source record/i }));
+    expect(screen.getByText('Official department notice')).toBeTruthy();
+    expect(screen.getByText(/user-added; not independently verified/i)).toBeTruthy();
+  });
+
+  it('warns against entering sensitive identifiers in notes', () => {
+    render(<GuidePage />);
+    expect(screen.getByText(/do not enter identity, bank, medical or case identifiers/i)).toBeTruthy();
+  });
 });
