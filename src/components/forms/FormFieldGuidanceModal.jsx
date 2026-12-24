@@ -159,6 +159,8 @@ export default function FormFieldGuidanceModal({
             <span>Required and optional status should be visible in text as well as colour or iconography.</span>
             <span>Use the same required-field indicator throughout the form so applicants do not have to relearn it on each step.</span>
             <span>Do not infer required status from the order of fields or from an example alone.</span>
+            <span>Use the form issuer's current version when older copies show different field markers.</span>
+            <span>These reminders do not create new requirements for any government service.</span>
             <span>Read any instruction linked to a field before deciding what information to enter.</span>
             <span>Ask the department for clarification when two official instructions appear inconsistent.</span>
           </div>
