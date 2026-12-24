@@ -1755,6 +1755,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: t('nav.publicWorksTracker', 'Public Works Milestones'),
                 icon: ClipboardList
               })}
+              {renderNavLink({to: '/public-exam-access-support-request', activeTarget: '/public-exam-access-support-request', label: 'Public Exam Access Support Request', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/trade-licence-noc-planner',

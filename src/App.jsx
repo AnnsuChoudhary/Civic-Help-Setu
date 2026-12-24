@@ -121,6 +121,7 @@ const InternshipWorkHoursSafetyPage = lazy(() => import('./pages/InternshipWorkH
 const InternshipCertificateLetterPage = lazy(() => import('./pages/InternshipCertificateLetterPage'));
 const StudentCareerFairRegistrationGuidePage = lazy(() => import('./pages/StudentCareerFairRegistrationGuidePage'));
 const Home = lazy(() => import('./pages/Home'));
+const PublicExamAccessSupportWorkspace = lazy(() => import('./pages/PublicExamAccessSupportWorkspace'));
 const StudentInnovationGrantGuidePage = lazy(() => import('./pages/StudentInnovationGrantGuidePage'));
 const Login = lazy(() => import('./pages/Login'));
 const StudentResearchGrantGuidePage = lazy(() => import('./pages/StudentResearchGrantGuidePage'));
@@ -753,6 +754,7 @@ function AppRoot() {
                             <Route path="/contract-monitor" element={<MunicipalContractMonitorPage />} />
                             <Route path="/contract-anomaly-simulator" element={<MunicipalContractMonitorPage />} />
                             <Route path="/student-support/service-fee-exemptions" element={<StudentServiceFeeExemptionGuidePage />} />
+                            <Route path="/public-exam-access-support-request" element={<PublicExamAccessSupportWorkspace />} />
                             <Route path="/community-facilities" element={<CommunityFacilityDirectory />} />
                             <Route path="/community-hall-dispute-assistant" element={<CommunityHallDisputeWorkspace />} />
                             <Route path="/community-hall-booking-rules" element={<CommunityHallDisputeWorkspace />} />
