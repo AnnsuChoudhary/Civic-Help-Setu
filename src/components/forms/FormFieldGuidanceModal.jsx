@@ -118,6 +118,23 @@ export default function FormFieldGuidanceModal({
         </div>
 
         {/* Modal Body */}
+      <style>{`
+  .form-field-guidance-tooltip{display:flex;align-items:flex-start;gap:.55rem;border-radius:.55rem}
+  .form-field-guidance-tooltip strong{font-weight:800}
+  .form-field-guidance-tooltip p{margin:0;line-height:1.55}
+  .form-field-guidance-tooltip button{min-height:2.5rem}
+  .form-field-guidance-tooltip :focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+  @media(max-width:560px){
+    .form-field-guidance-tooltip{font-size:.82rem;flex-direction:column}
+    .form-field-guidance-tooltip button{width:100%;justify-content:center}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .form-field-guidance-tooltip *{transition:none!important;animation:none!important}
+  }
+  @media(forced-colors:active){
+    .form-field-guidance-tooltip{border:1px solid CanvasText;background:Canvas;color:CanvasText}
+  }
+`}</style>
         <p id="form-field-tooltip-note" style={{
           margin:'0 1.5rem',padding:'.65rem .8rem',borderLeft:'3px solid #2563eb',
           background:'#f8fafc',color:'#334155',fontSize:'.82rem',lineHeight:1.55
