@@ -412,6 +412,11 @@ const Home = () => {
               { question: 'Can I save a checklist for later?', answer: 'Some workspaces provide local preparation or saved-item features. Check the information shown by the individual tool and avoid storing sensitive identifiers.' },
               { question: 'Does feedback guarantee a correction?', answer: 'No. Feedback is reviewed by maintainers and may be prioritised based on evidence, clarity and available project capacity.' },
               { question: 'Who makes the final decision on a public benefit?', answer: 'The government department or authorised institution responsible for the scheme makes the official decision, not this information platform.' },
+              { question: 'Does the platform provide legal advice?', answer: 'No. Guides explain public information and possible preparation steps. For legal advice about an individual matter, contact a qualified professional or recognised legal aid service.' },
+              { question: 'Can I ask a department to correct my record here?', answer: 'No. Record corrections must be requested through the official authority. The platform can help you find preparation guidance and relevant official links.' },
+              { question: 'What should I do before visiting an office?', answer: 'Check the office address, opening hours, appointment requirements, accessibility arrangements and current document list using official information.' },
+              { question: 'Are nearby-centre results official endorsements?', answer: 'No. Directory results are discovery information only. Confirm that a centre provides the service you need before travelling or sharing documents.' },
+              { question: 'How can I help improve the project?', answer: 'You can report confusing guidance, broken links or accessibility barriers through the feedback link and contribute through the open-source project.' },
               { question: 'How are eligibility results calculated?', answer: 'The eligibility tools compare the answers entered with available guidance. They are indicative and do not replace official scrutiny or a written decision.' },
               { question: 'Can the platform guarantee a service deadline?', answer: 'No. Timelines depend on the responsible department, local rules, workload and the completeness of the application.' },
             ].map((item) => (
