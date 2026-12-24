@@ -162,6 +162,8 @@ export default function FormFieldGuidanceModal({
             <span>Use the form issuer's current version when older copies show different field markers.</span>
             <span>These reminders do not create new requirements for any government service.</span>
             <span>Use the issuing portal's support channel if the required marker is missing or ambiguous.</span>
+            <span>These notes explain form labels; they do not add mandatory steps to an application.</span>
+            <span>Follow the current instructions displayed by the authority at the time of submission.</span>
             <span>Read any instruction linked to a field before deciding what information to enter.</span>
             <span>Ask the department for clarification when two official instructions appear inconsistent.</span>
           </div>
