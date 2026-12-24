@@ -31,6 +31,7 @@ import roadHazards from "./_lib/road-hazards.js";
  */
 import bottleneckFeedback from "./_lib/handlers/bottleneck-feedback.js";
 import accessibilityAccommodation from "./_lib/handlers/accessibility-accommodation.js";
+import deviceSourceReview from "./_lib/handlers/device-source-review.js";
 import civilSourceReview from "./_lib/handlers/civil-source-review.js";
 import birthDeathCorrection from "./_lib/handlers/birth-death-correction.js";
 import grievanceDepartmentRouting from "./_lib/handlers/grievance-department-routing.js";
@@ -346,6 +347,7 @@ const baseHandlers = {
   "scholarship-delay-tracker": scholarshipDelayTracker,
   "service-availability-status": serviceAvailabilityStatus,
   "office-queue-observatory": officeQueueObservatory,
+  "device-source-review": deviceSourceReview,
   "civil-source-review": civilSourceReview,
   "birth-death-correction": birthDeathCorrection,
   "draft-retention-cleanup": draftRetentionCleanup,
@@ -814,6 +816,8 @@ export function createApiDispatcher({
       if (routeHandler === shelterReadiness) return await shelterReadiness(req, res);
 
       if (routeHandler === civilSourceReview) return await civilSourceReview(req, res);
+
+      if (routeHandler === deviceSourceReview) return await deviceSourceReview(req, res);
 
       await initializeCacheSystem();
 
