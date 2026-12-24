@@ -23,8 +23,6 @@ describe('ClearCategoryFilterAction', () => {
     fireEvent.click(screen.getByRole('button', { name: /clear category filter/i }));
     expect(onClear).toHaveBeenCalledTimes(1);
   });
-});
-
   it('does not display a control for an empty category value', () => {
     const { container } = render(<ClearCategoryFilterAction category="" onClear={vi.fn()} />);
     expect(container.firstChild).toBeNull();
@@ -41,3 +39,5 @@ describe('ClearCategoryFilterAction', () => {
     render(<ClearCategoryFilterAction category="Health" onClear={vi.fn()} />);
     expect(screen.getByRole('button', { name: /clear category filter/i }).tagName).toBe('BUTTON');
   });
+
+});
