@@ -360,7 +360,15 @@ const Services = () => {
           .service-search-loading-dot{border:1px solid CanvasText;background:CanvasText}
         }
         @media(max-width:640px){.service-search-loading-status{font-size:.78rem}}
-      `}</style>
+      `}
+        .service-search-loading-status{line-height:1.5}
+        .service-search-loading-status[aria-live]{contain:layout}
+        .services-page-container [aria-busy="true"] .service-search-loading-dot{animation:service-search-pulse 1s ease-in-out infinite alternate}
+        @keyframes service-search-pulse{from{opacity:.35;transform:scale(.85)}to{opacity:1;transform:scale(1.1)}}
+        @media(prefers-reduced-motion:reduce){.services-page-container [aria-busy="true"] .service-search-loading-dot{animation:none}}
+        @media(max-width:480px){.service-search-loading-status{margin-block:.35rem}}
+        @media(forced-colors:active){.service-search-loading-status{color:CanvasText}}
+</style>
       <div className="container">
         {/* Standard Page Header */}
         <StandardPageHeader
