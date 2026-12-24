@@ -1583,6 +1583,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: t('nav.heatwaveActionDashboard', 'Heatwave Action Dashboard'),
                 icon: Sun
               })}
+              {renderNavLink({to: '/school-transfer-certificate-follow-up', activeTarget: '/school-transfer-certificate-follow-up', label: 'School Transfer Certificate Follow Up', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/learn/heat-equity-detective',
