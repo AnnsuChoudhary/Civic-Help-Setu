@@ -1346,6 +1346,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/crop-insurance-claim',
+                activeTarget: '/crop-insurance-claim',
+                label: 'Crop Insurance Claims',
+                icon: ShieldCheck
+              })}
+
+              {renderNavLink({
                 to: '/caregiver-benefits',
                 activeTarget: '/caregiver-benefits',
                 label: t('nav.caregiverBenefits', 'Caregiver Benefit Directory'),
