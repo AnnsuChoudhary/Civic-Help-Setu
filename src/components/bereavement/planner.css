@@ -1,0 +1,14 @@
+.bereavement { margin: auto; max-width: 48rem; padding: 1rem; overflow-wrap: anywhere; }
+.bereavement fieldset { min-width: 0; border: 1px solid currentColor; padding: 1rem; }
+.bereavement :is(label, select, input:not([type=checkbox])) { display: block; margin-block: .6rem; }
+.bereavement :is(select, input:not([type=checkbox])) { font: inherit; width: 100%; padding: .5rem; box-sizing: border-box; }
+.bereavement button { margin: .5rem .5rem .5rem 0; padding: .65rem; white-space: normal; }
+.bereavement a { color: inherit; text-decoration: underline; }
+.bereavement :focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.bereavement :is(h2, h3) { margin-block: 1rem; }
+@media print {
+  body:has(.bereavement) :is(.paper-hide, *:not(:has(.bereavement), .bereavement, .bereavement *)) { display: none !important; }
+  .bereavement article * { color: black !important; background: white !important; }
+  .bereavement article a::after { content: " (" attr(href) ")"; font-size: 9pt; }
+  .bereavement article section > div { break-inside: avoid; }
+}
