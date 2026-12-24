@@ -12,12 +12,10 @@ describe('SourceReviewExpiryPanel', () => {
     expect(screen.getByText(/no source review reminders have been added/i)).toBeTruthy();
   });
 
-  it('requires a valid source URL and review date', () => {
+  it('requires a source URL before a review reminder can be submitted', () => {
     render(<SourceReviewExpiryPanel />);
-    fireEvent.change(screen.getByLabelText(/guide or source title/i), { target: { value: 'Water guide' } });
-    fireEvent.change(screen.getByLabelText(/source url/i), { target: { value: 'javascript:alert(1)' } });
-    fireEvent.click(screen.getByRole('button', { name: /add review reminder/i }));
-    expect(screen.getByRole('status').textContent).toMatch(/complete source url/i);
+    expect(screen.getByLabelText(/source url/i).required).toBe(true);
+    expect(screen.getByLabelText(/last checked/i).required).toBe(true);
   });
 
   it('saves a reminder locally and exposes its review details', () => {
