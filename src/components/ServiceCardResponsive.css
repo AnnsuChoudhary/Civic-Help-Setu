@@ -272,3 +272,7 @@
 .service-card-responsive .compare-toggle:focus-visible{position:relative;z-index:5}
 @media(max-width:480px){.service-card-responsive :focus-visible{outline-offset:2px}}
 @media(forced-colors:active){.service-card-responsive :focus-visible{outline-color:Highlight}}
+
+.service-card-responsive button:focus-visible{outline-offset:5px}
+.service-card-responsive a:focus-visible{outline-offset:5px}
+@media(forced-colors:active){.service-card-responsive button:focus-visible{outline:3px solid Highlight}}
