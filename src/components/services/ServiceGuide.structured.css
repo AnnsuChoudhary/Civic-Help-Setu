@@ -90,3 +90,11 @@
 @media(max-width:640px){.service-guide__block p{font-size:.93rem}}
 @media(max-width:640px){.service-guide__block li{font-size:.92rem}}
 @media(max-width:420px){.service-guide__header h2{font-size:1.2rem}}
+
+.service-guide__block{box-sizing:border-box}
+.service-guide__block :where(img,video,iframe){max-width:100%}
+.service-guide__block :where(input,select,textarea){max-width:100%}
+.service-guide__block :where(button,a){touch-action:manipulation}
+.service-guide__block :where(h3,h4){scroll-margin-top:4rem}
+@media(max-width:640px){.service-guide__block :where(table){font-size:.82rem}}
+@media(max-width:640px){.service-guide__block :where(pre,code){overflow-wrap:anywhere}}
