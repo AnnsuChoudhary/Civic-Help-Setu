@@ -6,6 +6,7 @@ import ApplicabilityBadge from './services/ApplicabilityBadge';
 import ServiceOverview from './services/ServiceOverview';
 import ServiceSearchMatchExplanation from './services/ServiceSearchMatchExplanation';
 import './services/ServiceSearchMatchExplanation.css';
+import { parseServiceReviewDate } from '../utils/serviceReviewDate';
 import './ServiceCardResponsive.css';
 import { SERVICE_ACTION_LABELS } from '../utils/serviceActionLabels';
 
@@ -184,19 +185,10 @@ const ServiceCard = ({
         </p>
         <ServiceSearchMatchExplanation service={service} query={searchQuery} />
         {(() => {
-          const rawDate = service.lastReviewedAt || service.lastUpdatedAt || service.lastUpdated;
-          const parsedDate = rawDate ? new Date(rawDate) : null;
-          const validDate = parsedDate && !Number.isNaN(parsedDate.getTime());
+          const review = parseServiceReviewDate(service);
           return (
-            <p
-              className="service-card-review-date"
-              style={{ margin: '0 0 0.65rem', fontSize: '0.74rem', color: 'var(--text-tertiary)' }}
-              aria-label={validDate ? `Last reviewed ${parsedDate.toLocaleDateString()}` : 'Review date not provided'}
-            >
-              <span aria-hidden="true">◷ </span>
-              {validDate
-                ? `Last reviewed: ${parsedDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`
-                : 'Review date not provided'}
+            <p className="service-card-review-date" style={{ margin: '0 0 0.65rem', fontSize: '0.74rem', color: 'var(--text-tertiary)' }} aria-label={review.label}>
+              <span aria-hidden="true">◷ </span>{review.label}
             </p>
           );
         })()}
