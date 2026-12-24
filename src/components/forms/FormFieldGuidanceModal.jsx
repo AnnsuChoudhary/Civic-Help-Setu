@@ -156,6 +156,9 @@ export default function FormFieldGuidanceModal({
             <span>When a form is updated, re-check the latest instructions before reusing an older saved draft.</span>
             <span>Do not leave a mandatory field blank simply because an example in this explainer does not mention it.</span>
             <span>Where the portal provides a helpdesk or official FAQ, use that channel to resolve unclear field requirements.</span>
+            <span>Required and optional status should be visible in text as well as colour or iconography.</span>
+            <span>Read any instruction linked to a field before deciding what information to enter.</span>
+            <span>Ask the department for clarification when two official instructions appear inconsistent.</span>
           </div>
         {/* Safety & Non-Submission Disclaimer */}
           <div
