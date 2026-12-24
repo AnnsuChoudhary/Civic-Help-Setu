@@ -164,7 +164,27 @@ export default function MultilingualGlossaryPage() {
   } = result;
 
   return (
-    <main className="section civic-glossary-page">
+    <style>{`
+        .civic-glossary-entry{display:grid;gap:.85rem;border-inline-start:4px solid var(--accent-main);line-height:1.65;overflow-wrap:anywhere}
+        .civic-glossary-entry h2{font-size:clamp(1.15rem,2.5vw,1.4rem);line-height:1.3;letter-spacing:-.01em;color:var(--text-primary)}
+        .civic-glossary-entry p{max-width:72ch;margin-block:.35rem;line-height:1.7}
+        .civic-glossary-entry .glossary-definition-label{display:block;margin-bottom:.2rem;color:var(--text-secondary);font-size:.74rem;font-weight:800;letter-spacing:.055em;text-transform:uppercase}
+        .civic-glossary-entry .glossary-example{padding:.65rem .8rem;border-inline-start:3px solid var(--border-main);border-radius:.35rem;background:var(--glass-bg)}
+        .civic-glossary-entry :focus-visible{outline:3px solid var(--accent-main);outline-offset:3px}
+        .civic-glossary-entry .glossary-term-meta{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+        .civic-glossary-entry .glossary-definition{font-size:1rem;color:var(--text-primary)}
+        .civic-glossary-entry .glossary-example p{margin:0;color:var(--text-secondary)}
+        @media(max-width:560px){
+          .civic-glossary-entry{padding:.9rem!important;gap:.7rem}
+          .civic-glossary-entry h2{font-size:1.1rem}
+          .civic-glossary-entry p{font-size:.92rem}
+          .civic-glossary-entry .glossary-term-meta{align-items:flex-start}
+        }
+        @media(forced-colors:active){
+          .civic-glossary-entry{border:1px solid CanvasText;border-inline-start-width:4px}
+          .civic-glossary-entry .glossary-example{border:1px solid CanvasText}
+        }
+      `}</style><main className="section civic-glossary-page">
       <div className="container civic-glossary-container" style={{ maxWidth: 880 }}>
         <h1>Civic words in plain language</h1>
         <p>
