@@ -233,3 +233,27 @@
 @media(forced-colors:active){
  .service-card-responsive:focus-visible,.service-card-responsive button:focus-visible,.service-card-responsive a:focus-visible{outline:3px solid Highlight;box-shadow:none}
 }
+
+/* Keep the focus outline visible even when card grids clip decorative overflow. */
+.service-card-responsive{overflow:visible}
+.service-card-responsive:focus{outline:2px solid var(--accent-main);outline-offset:3px}
+.service-card-responsive:focus-visible{position:relative;z-index:3}
+.service-card-responsive .service-card-action:focus-visible{border-radius:.45rem}
+.service-card-responsive .compare-toggle{position:relative;z-index:1}
+.service-card-responsive .compare-toggle:focus-visible{outline:3px solid var(--accent-main);outline-offset:4px}
+.service-card-responsive [tabindex="0"]:focus-visible{outline:3px solid var(--accent-main);outline-offset:3px}
+.service-card-responsive a:focus:not(:focus-visible){outline:none}
+.service-card-responsive button:focus:not(:focus-visible){outline:none}
+@media(max-width:640px){
+ .service-card-responsive:focus-visible{outline-offset:2px}
+ .service-card-responsive .service-card-action:focus-visible{outline-offset:2px}
+}
+@media(prefers-contrast:more){
+ .service-card-responsive:focus-visible{outline-width:4px}
+ .service-card-responsive button:focus-visible{outline-width:4px}
+}
+@media(forced-colors:active){
+ .service-card-responsive:focus-visible{outline:3px solid Highlight;forced-color-adjust:auto}
+ .service-card-responsive button:focus-visible{outline:3px solid Highlight}
+ .service-card-responsive a:focus-visible{outline:3px solid Highlight}
+}
