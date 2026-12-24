@@ -469,6 +469,7 @@ const EXPLORE_LINKS = [
   { to: '/internship-work-hours-safety', label: 'Internship Work-Hours, Leave and Safety Guide', icon: GraduationCap },
   { to: '/internship-certificate-resolution', label: 'Internship Certificate Resolution', icon: GraduationCap },
   { to: '/internship-agreement-bond', label: 'Internship Agreement and Unfair Bond Clause Explainer', icon: GraduationCap },
+  { to: '/municipal-animal-birth-control-directory', label: 'Municipal Animal Birth Control Directory', icon: BookOpen },
   { to: '/public-street-tree-hazard-reporting', label: 'Public Street Tree Hazard Reporting', icon: BookOpen },
   { to: '/hostel-deposit-mess-billing', label: 'Student Hostel Deposit Refund and Mess Billing Complaint Guide' },
   { to: '/bus-stop-accessibility', label: 'Student Bus Stop and Last-Mile Accessibility Reporting Tool' },
