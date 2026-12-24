@@ -1345,7 +1345,6 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
-              {renderNavLink({to: '/vaccination-record-correction', activeTarget: '/vaccination-record-correction', label: 'Vaccination Record Name or Date Correction', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/caregiver-benefits',
@@ -1933,6 +1932,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: 'Civic Data API',
                 icon: KeyRound
               })}
+              {renderNavLink({to: '/vaccination-record-correction', activeTarget: '/vaccination-record-correction', label: 'Vaccination Record Correction', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/track',
