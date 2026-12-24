@@ -47,7 +47,6 @@ const PublicFerryDisruptionBoardPage = lazy(() => import('./pages/PublicFerryDis
 const PdsInspectionDisclosureViewer = lazy(() => import('./pages/PdsInspectionDisclosureViewer'));
 const SeniorPensionLifeCertificateGuide = lazy(() => import('./pages/SeniorPensionLifeCertificateGuide'));
 const NSOC26GuideCatalogue = lazy(() => import('./pages/NSOC26GuideCatalogue'));
-const SchoolDisabilityAccommodationWorkspace = lazy(() => import('./pages/SchoolDisabilityAccommodationWorkspace'));
 const RationHouseholdCorrectionGuide = lazy(() => import('./pages/RationHouseholdCorrectionGuide'));
 const RationPortabilityTroubleshooter = lazy(() => import('./pages/RationPortabilityTroubleshooter'));
 const EWasteCollectionLocatorPage = lazy(() => import('./pages/EWasteCollectionLocatorPage'));
@@ -79,6 +78,7 @@ const WaterBillArrearsRebateGuide = lazy(() => import('./pages/WaterBillArrearsR
 const SepticWorkerSafetyGuide = lazy(() => import('./pages/SepticWorkerSafetyGuide'));
 const PublicToiletAccessibilityAudit = lazy(() => import('./pages/PublicToiletAccessibilityAudit'));
 const CommunityFacilityBookingGuide = lazy(() => import('./pages/CommunityFacilityBookingGuide'));
+const SchoolDisabilityAccommodationWorkspace = lazy(() => import('./pages/SchoolDisabilityAccommodationWorkspace'));
 const FireNocRenewalGuide = lazy(() => import('./pages/FireNocRenewalGuide'));
 const DisasterReliefCompensationGuide = lazy(() => import('./pages/DisasterReliefCompensationGuide'));
 const HeatwaveShelterDirectory = lazy(() => import('./pages/HeatwaveShelterDirectory'));
@@ -642,6 +642,7 @@ function AppRoot() {
                             <Route path="/student-support/public-coaching-assistance" element={<StudentPublicCoachingSupportGuidePage />} />
                             <Route path="/checklist-builder" element={<GuidedChecklistBuilderPage />} />
                             <Route path="/student-support/career-counselling-centres" element={<StudentCareerCounsellingCentreGuidePage />} />
+                            <Route path="/school-disability-accommodation-planner" element={<SchoolDisabilityAccommodationWorkspace />} />
                             <Route path="/service-feedback" element={<PrivacySafeServiceFeedbackPage />} />
                             <Route path="/services/:id/feedback" element={<PrivacySafeServiceFeedbackPage />} />
                             <Route path="/student-support/overseas-document-attestation" element={<StudentOverseasAttestationGuidePage />} />
@@ -1447,7 +1448,6 @@ function AppRoot() {
                             <Route path="/pds-inspection-disclosure" element={<PdsInspectionDisclosureViewer />} />
                             <Route path="/nsoc26-guides" element={<NSOC26GuideCatalogue />} />
                             <Route path="/nsoc26-guides/:issueId" element={<NSOC26GuideCatalogue />} />
-                            <Route path="/school-disability-accommodation-planner" element={<SchoolDisabilityAccommodationWorkspace />} />
                             <Route path="/senior-pension-life-certificate" element={<SeniorPensionLifeCertificateGuide />} />
                             <Route path="/ration-household-correction" element={<RationHouseholdCorrectionGuide />} />
                             <Route path="/ration-portability-troubleshooter" element={<RationPortabilityTroubleshooter />} />
