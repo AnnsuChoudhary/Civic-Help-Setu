@@ -816,6 +816,18 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // Municipal parking fee dispute & source review (#4318): server API only (Admin SDK transactions).
+    // Private citizen drafts reuse users/{uid}/drafts and users/{uid}/checklists (owner-only above).
+    match /parkingTariffReviews/{recordId} {
+      allow read, write: if false;
+    }
+    match /parkingCorrectionReports/{receiptCode} {
+      allow read, write: if false;
+    }
+    match /parkingReviewAudit/{auditId} {
+      allow read, write: if false;
+    }
+
     // ---------- everything else ----------
     match /{document=**} {
       allow read, write: if false;
