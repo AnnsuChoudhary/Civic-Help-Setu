@@ -387,6 +387,14 @@ const Services = () => {
 @media(prefers-reduced-motion:reduce){.service-search-loading-dot{animation:none!important}}
 @media(prefers-contrast:more){.service-search-loading-status{font-weight:800}}
 @media(forced-colors:active){.service-search-loading-dot{border:1px solid CanvasText;background:CanvasText}}
+
+.service-search-loading-status{overflow-wrap:anywhere}
+.service-search-loading-status span{max-width:100%}
+.service-search-loading-dot{vertical-align:middle}
+.services-page-container [aria-busy="true"]{cursor:progress}
+@media(max-width:360px){.service-search-loading-status{font-size:.72rem}}
+@media(prefers-reduced-motion:reduce){.service-search-loading-dot{animation:none}}
+@media(forced-colors:active){.service-search-loading-status{color:CanvasText}}
 `}</style>
       <div className="container">
         {/* Standard Page Header */}
