@@ -1345,6 +1345,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
+              {renderNavLink({to: '/maternity-benefit-readiness-planner', activeTarget: '/maternity-benefit-readiness-planner', label: 'Women Worker Maternity Benefit Application Readiness', icon: BookOpen})}
+
               {renderNavLink({
                 to: '/caregiver-benefits',
                 activeTarget: '/caregiver-benefits',
