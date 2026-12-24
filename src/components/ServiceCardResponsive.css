@@ -257,3 +257,12 @@
  .service-card-responsive button:focus-visible{outline:3px solid Highlight}
  .service-card-responsive a:focus-visible{outline:3px solid Highlight}
 }
+
+.service-card-responsive:focus-visible{outline-offset:5px}
+.service-card-responsive .service-card-action:focus-visible{outline-offset:4px}
+.service-card-responsive .compare-toggle:focus-visible{z-index:4}
+.service-card-responsive [role="button"]:focus-visible{border-radius:.45rem}
+.service-card-responsive :where(a,button,input,select,textarea){scroll-margin:5rem}
+@media(max-width:640px){.service-card-responsive:focus-visible{outline-offset:2px}}
+@media(prefers-contrast:more){.service-card-responsive:focus-visible{outline-width:4px}}
+@media(forced-colors:active){.service-card-responsive :focus-visible{outline:3px solid Highlight}}
