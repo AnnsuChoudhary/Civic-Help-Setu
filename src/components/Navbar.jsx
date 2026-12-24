@@ -1345,6 +1345,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
+              {renderNavLink({to: '/new-water-connection-application', activeTarget: '/new-water-connection-application', label: 'Water Connection New Application Preparation Guide', icon: BookOpen})}
+
               {renderNavLink({
                 to: '/caregiver-benefits',
                 activeTarget: '/caregiver-benefits',
