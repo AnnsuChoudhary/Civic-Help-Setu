@@ -1346,73 +1346,10 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
-                to: '/utility-bill-correction',
-                activeTarget: '/utility-bill-correction',
-                label: 'Utility Bill Correction',
-                icon: ReceiptText
-              })}
-
-              {renderNavLink({
                 to: '/disability-pension-verification',
                 activeTarget: '/disability-pension-verification',
                 label: 'Disability Pension Verification',
                 icon: HeartPulse
-              })}
-
-              {renderNavLink({
-                to: '/internship-stipend-followup',
-                activeTarget: '/internship-stipend-followup',
-                label: 'Internship Stipend Follow-up',
-                icon: GraduationCap
-              })}
-
-              {renderNavLink({
-                to: '/student-document-attestation',
-                activeTarget: '/student-document-attestation',
-                label: 'Student Document Attestation',
-                icon: Globe2
-              })}
-
-              {renderNavLink({
-                to: '/senior-citizen-home-visits',
-                activeTarget: '/senior-citizen-home-visits',
-                label: 'Senior Citizen Home Visits',
-                icon: Home
-              })}
-
-              {renderNavLink({
-                to: '/accessible-building-report',
-                activeTarget: '/accessible-building-report',
-                label: 'Accessible Building Reports',
-                icon: Building2
-              })}
-
-              {renderNavLink({
-                to: '/rural-internet-access',
-                activeTarget: '/rural-internet-access',
-                label: 'Rural Internet Access',
-                icon: WifiOff
-              })}
-
-              {renderNavLink({
-                to: '/soil-health-card-correction',
-                activeTarget: '/soil-health-card-correction',
-                label: 'Soil Health Card Support',
-                icon: Leaf
-              })}
-
-              {renderNavLink({
-                to: '/crop-insurance-claim',
-                activeTarget: '/crop-insurance-claim',
-                label: 'Crop Insurance Claims',
-                icon: ShieldCheck
-              })}
-
-              {renderNavLink({
-                to: '/ration-household-update',
-                activeTarget: '/ration-household-update',
-                label: 'Ration Card Household Updates',
-                icon: Store
               })}
 
               {renderNavLink({
