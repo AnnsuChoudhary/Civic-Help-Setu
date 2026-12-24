@@ -42,3 +42,11 @@ npx eslint -c eslint.security.config.js --max-warnings 0 src/data/tenantDepositD
 npm run contracts:check
 npm run build
 ```
+
+## Issue #3787 — forum guide and letters
+
+The existing ledger includes a state and arrangement-aware starting-point guide in `src/services/tenantDepositGuidance.js` and `src/components/tenantDeposit/TenantDepositRouteGuide.jsx`. Tamil Nadu, Uttar Pradesh and Maharashtra have linked state information. Other locations remain unverified. The National Legal Services Authority and National Consumer Helpline links are general support channels. Consumer jurisdiction must be confirmed. No forum or outcome is guaranteed.
+
+Agreement details and tenancy type can be unknown. Missing details, a suspected exemption, or a licence with an incompatible statutory route require confirmation. The ledger supports receipt, clause, inspection and communication entries. Its document index and chronology appear in user-initiated exports. Letter templates are editable, remain in memory, and download only after an explicit action. They do not include ledger contents automatically.
+
+Maintainers should recheck the linked authorities and update the checked dates when changing the guide. Verify local applicability before adding a state or district. Run `npx vitest run src/services/tenantDepositGuidance.test.js src/components/tenantDeposit/TenantDepositRouteGuide.test.jsx` alongside the regression tests above. Manually check keyboard navigation, screen-reader labels, narrow layouts, letter editing and download, and local-save consent and deletion.
