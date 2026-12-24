@@ -1345,7 +1345,6 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
-              {renderNavLink({to: '/apprenticeship-profile-correction', activeTarget: '/apprenticeship-profile-correction', label: 'Apprenticeship Profile Help', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/caregiver-benefits',
@@ -1624,6 +1623,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: t('nav.formExplainer', 'Form Field Explainer'),
                 icon: HelpCircle
               })}
+              {renderNavLink({to: '/apprenticeship-profile-correction', activeTarget: '/apprenticeship-profile-correction', label: 'Apprenticeship Profile Correction', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/citizen-drafts',
@@ -2153,7 +2153,6 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({ to: '/municipal-stormwater-reporting', label: "Stormwater Drain Blockage Reporting Guide", activeTarget: '/municipal-stormwater-reporting' })}
               {renderNavLink({ to: '/placement-fee-fraud', label: "Student Recruitment Drive Fee and Placement Fraud Awareness", activeTarget: '/placement-fee-fraud' })}
               {renderNavLink({ to: '/placement-cell-standards', label: "Student Placement Cell Service Standards and Complaint Route", activeTarget: '/placement-cell-standards' })}
-              {renderNavLink({ to: '/apprenticeship-profile-correction', label: "Student Apprenticeship Portal Profile and Contract Correction Guide", activeTarget: '/apprenticeship-profile-correction' })}
               {renderNavLink({ to: '/internship-agreement-review', label: "Internship Agreement and Unfair Bond Clause Explainer", activeTarget: '/internship-agreement-review' })}
 
               {renderNavLink({ to: '/campus-electricity-complaint', label: "Student Campus Electricity and Power-Outage Service Complaint Guide", activeTarget: '/campus-electricity-complaint' })}
