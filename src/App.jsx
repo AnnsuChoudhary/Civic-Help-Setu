@@ -198,6 +198,7 @@ const SubmissionReceiptsWorkspace = lazy(() => import('./pages/SubmissionReceipt
 const StudentGrievancePortalAssistantPage = lazy(() => import('./pages/StudentGrievancePortalAssistantPage'));
 const InternationalDocumentCourierWorkspace = lazy(() => import('./pages/InternationalDocumentCourierWorkspace'));
 const InternshipAgreementBondGuide = lazy(() => import('./features/internship-guides/issue-4542/GuidePage'));
+const ConstructionWorkerBenefitTracker = lazy(() => import('./pages/ConstructionWorkerBenefitTracker'));
 const InternationalSupportHub = lazy(() => import('./pages/InternationalSupportHub'));
 const ApplicationStatusAuditWorkspace = lazy(() => import('./pages/ApplicationStatusAuditWorkspace'));
 const BulkEditPreviewWorkspace = lazy(() => import('./pages/BulkEditPreviewWorkspace'));
@@ -891,6 +892,7 @@ function AppRoot() {
                             <Route path="/resolution-feedback" element={<ResolutionFeedbackWorkspace />} />
                             <Route path="/admin/resolution-feedback" element={<ResolutionFeedbackWorkspace initialIdentity="admin" />} />
                             <Route path="/next-step-guide" element={<ServiceNextStepGuideWorkspace />} />
+                            <Route path="/construction-worker-benefit-tracker" element={<ConstructionWorkerBenefitTracker />} />
                             <Route path="/service-next-steps" element={<ServiceNextStepGuideWorkspace />} />
                             <Route path="/recommendation-feedback" element={<RecommendationFeedbackLoopWorkspace />} />
                             <Route path="/feedback-loop" element={<RecommendationFeedbackLoopWorkspace />} />
