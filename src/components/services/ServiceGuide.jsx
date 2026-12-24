@@ -57,7 +57,16 @@ const ServiceGuide = ({ service, focusMode = false, onToggleFocusMode, onMakeChe
           }
           @media(prefers-reduced-motion:reduce){.service-guide--unavailable *{transition:none!important}}
           @media(forced-colors:active){.service-guide--unavailable{border:1px solid CanvasText;background:Canvas;color:CanvasText}}
-        `}</style>
+        `}
+          .service-guide--unavailable{min-width:0;overflow-wrap:anywhere}
+          .service-guide--unavailable p{max-width:70ch}
+          .service-guide--unavailable a{min-height:2.75rem}
+          .service-guide--unavailable a:hover{border-color:var(--accent-main)}
+          .service-guide--unavailable a:focus-visible{outline:3px solid var(--accent-main);outline-offset:3px}
+          @media(max-width:560px){.service-guide--unavailable{padding:.9rem!important}.service-guide--unavailable a{width:100%;justify-content:center}}
+          @media(prefers-reduced-motion:reduce){.service-guide--unavailable *{transition:none!important}}
+          @media(forced-colors:active){.service-guide--unavailable{border:1px solid CanvasText;background:Canvas;color:CanvasText}}
+</style>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
           <AlertCircle size={20} aria-hidden="true" color="var(--warning, #d97706)" />
           <p style={{margin:0,fontSize:'.82rem',color:'var(--text-secondary)',lineHeight:1.55}}>
