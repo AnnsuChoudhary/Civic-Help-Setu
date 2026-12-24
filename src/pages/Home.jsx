@@ -400,7 +400,15 @@ const Home = () => {
               { question: 'Where should I verify current requirements?', answer: 'Use the official department, regulator or authorised service portal linked from the relevant guide. Confirm deadlines, fees and document rules before acting.' },
               { question: 'Does the platform need my passwords or OTPs?', answer: 'No. Never share passwords, OTPs, Aadhaar credentials, bank login details or complete identity documents in a guide, feedback form or chat.' },
               { question: 'How can I report an outdated or confusing guide?', answer: 'Use the feedback link in the site footer or open the structured feedback workspace. Include the guide title and issue, not sensitive personal data.' },
-              { question: 'Can I use the guides on a phone or with assistive technology?', answer: 'The platform aims to support responsive layouts, keyboard navigation and accessible labels. Report any barrier through the feedback workspace.' }
+              { question: 'Can I use the guides on a phone or with assistive technology?', answer: 'The platform aims to support responsive layouts, keyboard navigation and accessible labels. Report any barrier through the feedback workspace.' },
+              { question: 'Are all service details guaranteed to be current?', answer: 'No. Government rules, fees, forms and timelines can change. Check the linked official source and its publication date before taking action.' },
+              { question: 'Does Civic Help Setu collect application fees?', answer: 'No. Payments, where applicable, must be made only through the official department or authorised service channel.' },
+              { question: 'Can I upload private documents to ask for help?', answer: 'Avoid uploading identity documents, bank statements, passwords, OTPs or sensitive records. Use general descriptions when asking for guidance.' },
+              { question: 'What should I do if a link does not work?', answer: 'Use the department name in the guide to locate its official website independently, and send feedback so maintainers can review the link.' },
+              { question: 'Does a checklist mean my application is complete?', answer: 'No. A checklist is a preparation aid only. The receiving authority decides whether the application and supporting evidence are complete.' },
+              { question: 'Can I request help without enabling location?', answer: 'Yes. Nearby-centre guidance supports manual locality searches. Precise location access is optional and should be requested only with your consent.' },
+              { question: 'How are eligibility results calculated?', answer: 'The eligibility tools compare the answers entered with available guidance. They are indicative and do not replace official scrutiny or a written decision.' },
+              { question: 'Can the platform guarantee a service deadline?', answer: 'No. Timelines depend on the responsible department, local rules, workload and the completeness of the application.' },
             ].map((item) => (
               <details key={item.question} className="rounded-xl border border-slate-200 p-4" style={{ background: 'var(--bg-surface, var(--bg-main))' }}>
                 <summary className="cursor-pointer font-semibold" style={{ color: 'var(--text-primary)' }}>{item.question}</summary>
