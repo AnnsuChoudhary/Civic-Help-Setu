@@ -266,3 +266,9 @@
 @media(max-width:640px){.service-card-responsive:focus-visible{outline-offset:2px}}
 @media(prefers-contrast:more){.service-card-responsive:focus-visible{outline-width:4px}}
 @media(forced-colors:active){.service-card-responsive :focus-visible{outline:3px solid Highlight}}
+
+.service-card-responsive :focus-visible{scroll-margin-block:5rem}
+.service-card-responsive .service-card-action:focus-visible{border-radius:.5rem}
+.service-card-responsive .compare-toggle:focus-visible{position:relative;z-index:5}
+@media(max-width:480px){.service-card-responsive :focus-visible{outline-offset:2px}}
+@media(forced-colors:active){.service-card-responsive :focus-visible{outline-color:Highlight}}
