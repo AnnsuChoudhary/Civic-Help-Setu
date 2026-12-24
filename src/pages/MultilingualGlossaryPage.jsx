@@ -184,7 +184,31 @@ export default function MultilingualGlossaryPage() {
           .civic-glossary-entry{border:1px solid CanvasText;border-inline-start-width:4px}
           .civic-glossary-entry .glossary-example{border:1px solid CanvasText}
         }
-      `}</style><main className="section civic-glossary-page">
+      `}</style><style>{`
+.civic-glossary-entry{min-width:0;overflow-wrap:anywhere}
+.civic-glossary-entry h2{margin:0 0 .35rem;font-weight:800}
+.civic-glossary-entry .glossary-term-meta{display:flex;justify-content:flex-start;align-items:center;gap:.45rem;flex-wrap:wrap}
+.civic-glossary-entry .glossary-definition-label{display:block;margin-bottom:.2rem;color:var(--text-secondary);font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.civic-glossary-entry .glossary-example{margin-top:.5rem;padding:.65rem .8rem;border-inline-start:3px solid var(--border-main);border-radius:.5rem;background:var(--glass-bg)}
+.civic-glossary-entry .glossary-example p{margin:0;line-height:1.65}
+.civic-glossary-entry ul{padding-inline-start:1.2rem;line-height:1.65}
+.civic-glossary-entry a{overflow-wrap:anywhere}
+.civic-glossary-entry button{min-height:2.5rem}
+@media(max-width:560px){
+ .civic-glossary-entry{padding:.85rem!important}
+ .civic-glossary-entry .glossary-term-meta{gap:.35rem;align-items:flex-start}
+ .civic-glossary-entry p{font-size:.92rem}
+}
+@media(prefers-contrast:more){
+ .civic-glossary-entry{border-width:2px}
+ .civic-glossary-entry .glossary-example{border:1px solid currentColor}
+}
+@media(forced-colors:active){
+ .civic-glossary-entry{border:1px solid CanvasText;border-inline-start-width:4px}
+ .civic-glossary-entry .glossary-example{border:1px solid CanvasText}
+}
+`}</style>
+<main className="section civic-glossary-page">
       <div className="container civic-glossary-container" style={{ maxWidth: 880 }}>
         <h1>Civic words in plain language</h1>
         <p>
