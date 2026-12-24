@@ -292,6 +292,12 @@ const DirectoryEmptyState = ({
       <p className="max-w-[480px] text-center text-xs leading-5" style={{ color: 'var(--text-secondary)' }}>
         A missing item in this list does not mean that a government application, benefit or public record has been cancelled.
       </p>
+      <p className="max-w-[480px] text-center text-xs leading-5" style={{ color: 'var(--text-secondary)' }}>
+        If this list represents a task queue, confirm that the correct account, category and status filter are selected before assuming the queue is empty.
+      </p>
+      <p className="max-w-[480px] text-center text-xs leading-5" style={{ color: 'var(--text-secondary)' }}>
+        Refreshing the workspace does not submit, delete or modify any application or public record.
+      </p>
     </section>
   );
 };
