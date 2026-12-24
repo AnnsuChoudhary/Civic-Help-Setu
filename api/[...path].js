@@ -87,6 +87,7 @@ import buildingAccessibilityAudits from "./_lib/handlers/building-accessibility-
 import openContractingAnalytics from "./_lib/handlers/open-contracting-analytics.js";
 import wardBudgetProposals from "./_lib/handlers/ward-budget-proposals.js";
 import wardAnalytics from "./_lib/handlers/ward-analytics.js";
+import gigWelfare from "./_lib/handlers/gig-worker-welfare.js";
 import waterTankerReports from "./_lib/handlers/water-tanker-reports.js";
 import clinicalEstablishmentReports from "./_lib/handlers/clinical-establishment-reports.js";
 import patientRightsReports from "./_lib/handlers/patient-rights-reports.js";
@@ -387,6 +388,7 @@ const baseHandlers = {
   "roadwork-notices": roadworkNotices,
   "water-point-locator": waterPointLocator,
   "ward-issue-heatmap": wardIssueHeatmap,
+  "gig-worker-welfare": gigWelfare,
   "water-tanker-reports": waterTankerReports,
   "clinical-establishment-reports": clinicalEstablishmentReports,
   "patient-rights-reports": patientRightsReports,
