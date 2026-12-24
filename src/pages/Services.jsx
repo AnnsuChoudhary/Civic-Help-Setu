@@ -1,5 +1,6 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import ApplicationChannelDirectory from '../components/services/ApplicationChannelDirectory';
+import ClearCategoryFilterAction from '../components/services/ClearCategoryFilterAction';
 import RelatedCategoryRecovery from '../components/services/RelatedCategoryRecovery';
 import MultiServicePreparationPanel from '../components/services/MultiServicePreparationPanel';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -1037,6 +1038,8 @@ const Services = () => {
           department={selectedDepartment}
           searchParams={searchParams}
         />
+        <ClearCategoryFilterAction category={activeCategory} onClear={() => handleCategoryChange('All')} />
+
 
         <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">
           {isSearchPending ? searchStatusText : ''}
