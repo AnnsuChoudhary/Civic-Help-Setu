@@ -161,6 +161,10 @@ const Services = () => {
   // The previous result set stays on screen until the deferred query has caught up.
   const deferredSearchQuery = useDeferredValue(searchQuery);
   const isSearchPending = searchQuery !== deferredSearchQuery;
+  const searchStatusText = isSearchPending
+    ? 'Updating service results…'
+    : 'Service results are up to date.';
+
 
   const selectedBeneficiary = searchParams.get('beneficiary') || 'All';
   const selectedScope = searchParams.get('scope') || 'All';
@@ -342,6 +346,61 @@ const Services = () => {
         paddingBottom: comparedServices.length > 0 ? '12rem' : '6rem',
       }}
     >
+      <style>{`
+
+.service-search-loading-status{display:block;min-height:1.25rem;line-height:1.5;overflow-wrap:anywhere;color:var(--text-secondary);font-size:.82rem}
+.service-search-loading-status span{display:inline-flex;align-items:center;gap:.45rem;max-width:100%;white-space:normal}
+.service-search-loading-dot{width:.55rem;height:.55rem;flex:0 0 auto;border-radius:50%;border:1px solid var(--accent-main);background:var(--accent-main);display:inline-block}
+.services-page-container [aria-busy="true"]{cursor:progress}
+.services-page-container [aria-busy="true"] .service-card{opacity:.78;pointer-events:none;transition:opacity .12s ease}
+.services-page-container [aria-busy="false"] .service-card{opacity:1}
+@keyframes service-search-pulse{from{opacity:.35;transform:scale(.85)}to{opacity:1;transform:scale(1.1)}}
+.services-page-container [aria-busy="true"] .service-search-loading-dot{animation:service-search-pulse 1s ease-in-out infinite alternate}
+@media(max-width:640px){.service-search-loading-status{font-size:.78rem;padding-inline:.25rem}}
+@media(max-width:420px){.service-search-loading-status{font-size:.76rem;margin-block:.35rem}}
+@media(prefers-reduced-motion:reduce){.services-page-container [aria-busy="true"] .service-card,.services-page-container [aria-busy="true"] .service-search-loading-dot{transition:none;animation:none}}
+@media(prefers-contrast:more){.service-search-loading-status{font-weight:700}}
+@media(forced-colors:active){.service-search-loading-status{color:CanvasText}.service-search-loading-dot{background:CanvasText}}
+
+      
+.service-search-loading-status{max-width:100%;overflow-wrap:anywhere}
+.service-search-loading-status span{max-width:100%;white-space:normal}
+.service-search-loading-dot{flex:0 0 auto;vertical-align:middle}
+.services-page-container [aria-busy="true"]{cursor:progress}
+.services-page-container [aria-busy="true"] .service-card{opacity:.78;pointer-events:none}
+.services-page-container [aria-busy="false"] .service-card{opacity:1}
+@keyframes service-search-pulse{from{opacity:.35;transform:scale(.85)}to{opacity:1;transform:scale(1.1)}}
+.services-page-container [aria-busy="true"] .service-search-loading-dot{animation:service-search-pulse 1s ease-in-out infinite alternate}
+@media(max-width:640px){.service-search-loading-status{font-size:.78rem;padding-inline:.25rem}}
+@media(max-width:420px){.service-search-loading-status{font-size:.76rem;margin-block:.35rem}}
+@media(prefers-reduced-motion:reduce){.services-page-container [aria-busy="true"] .service-card,.services-page-container [aria-busy="true"] .service-search-loading-dot{transition:none;animation:none}}
+@media(prefers-contrast:more){.service-search-loading-status{font-weight:700}}
+@media(forced-colors:active){.service-search-loading-status{color:CanvasText}.service-search-loading-dot{background:CanvasText;border:1px solid CanvasText}}
+.service-search-loading-status[aria-live="polite"]{contain:layout style}
+.service-search-loading-status:empty{display:block;min-height:1.25rem}
+.service-search-loading-status span{line-height:1.5;overflow-wrap:anywhere}
+
+.service-search-loading-status{min-width:0;white-space:normal}
+.service-search-loading-status span{display:inline-flex;align-items:center;gap:.45rem}
+.service-search-loading-dot{width:.55rem;height:.55rem;border-radius:50%;flex:0 0 auto}
+@media(max-width:480px){.service-search-loading-status{font-size:.76rem;line-height:1.5}}
+@media(prefers-reduced-motion:reduce){.service-search-loading-dot{animation:none!important}}
+@media(prefers-contrast:more){.service-search-loading-status{font-weight:800}}
+@media(forced-colors:active){.service-search-loading-dot{border:1px solid CanvasText;background:CanvasText}}
+
+.service-search-loading-status{overflow-wrap:anywhere}
+.service-search-loading-status span{max-width:100%}
+.service-search-loading-dot{vertical-align:middle}
+.services-page-container [aria-busy="true"]{cursor:progress}
+@media(max-width:360px){.service-search-loading-status{font-size:.72rem}}
+@media(prefers-reduced-motion:reduce){.service-search-loading-dot{animation:none}}
+@media(forced-colors:active){.service-search-loading-status{color:CanvasText}}
+
+.service-search-loading-status[role="status"]{contain:layout style}
+.service-search-loading-dot{flex:0 0 auto}
+.service-search-loading-status span{line-height:1.5}
+.service-search-loading-status:empty{display:block;min-height:1rem}
+`}</style>
       <div className="container">
         {/* Standard Page Header */}
         <StandardPageHeader
@@ -980,6 +1039,9 @@ const Services = () => {
         />
 
         {/* Services Grid or Loading / Error / Empty State */}
+        <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+          {isSearchPending ? searchStatusText : ''}
+        </span>
         <div
           ref={resultsRef}
           tabIndex={-1}
