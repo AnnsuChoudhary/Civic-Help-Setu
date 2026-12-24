@@ -984,12 +984,11 @@ const Services = () => {
         />
 
         {/* Services Grid or Loading / Error / Empty State */}
-        <div
-          <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">
-          {searchStatusText}
+        <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+          {isSearchPending ? searchStatusText : ''}
         </span>
-        aria-busy={isSearchPending}
-        ref={resultsRef}
+        <div
+          ref={resultsRef}
           tabIndex={-1}
           role="region"
           aria-label="Service directory results"
