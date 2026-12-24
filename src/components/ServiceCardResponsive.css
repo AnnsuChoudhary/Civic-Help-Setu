@@ -280,3 +280,19 @@
   .service-card-responsive .service-card-dept { color: CanvasText; }
   .service-card-responsive .service-card-action { border-color: ButtonText; }
 }
+/* Keep the card's secondary copy readable when nested badges are rendered. */
+.service-card-responsive .service-card-desc strong,
+.service-card-responsive .service-card-dept strong {
+  color: var(--text-primary, #0f172a);
+  font-weight: 650;
+}
+
+.service-card-responsive .service-card-desc a {
+  color: var(--link-color, #1d4ed8);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.dark .service-card-responsive .service-card-desc a {
+  color: var(--link-color-dark, #93c5fd);
+}
