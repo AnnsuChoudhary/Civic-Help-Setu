@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { buildCategoryBreadcrumbs } from '../../services/categoryBreadcrumbService';
 
 export default function CategoryBreadcrumbs({
@@ -8,6 +8,7 @@ export default function CategoryBreadcrumbs({
   serviceName = '',
   searchParams = null
 }) {
+  const location = useLocation();
   const items = buildCategoryBreadcrumbs({
     category,
     department,
@@ -16,14 +17,13 @@ export default function CategoryBreadcrumbs({
     searchParams
   });
 
-  if (items.length === 0) {
-    return null;
-  }
+  const normalizedItems = items.length ? items : [{ id: 'home', label: 'Home', to: '/', isCurrent: false }, { id: 'services', label: 'Civic services', to: '/services', isCurrent: location.pathname === '/services' }];
+  if (!normalizedItems.length) return null;
 
   return (
-    <nav aria-label={`Breadcrumb: ${items.map((item) => item.label).join(' / ')}`} className="mb-4 max-w-full">
+    <nav aria-label={`Breadcrumb: ${normalizedItems.map((item) => item.label).join(' / ')}`} className="mb-4 max-w-full" data-route-path={location.pathname} data-breadcrumb-depth={normalizedItems.length}>
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm">
-        {items.map((item, idx) => (
+        {normalizedItems.map((item, idx) => (
           <li key={item.id} className="flex min-w-0 max-w-full items-center gap-2">
             {idx > 0 && (
               <span aria-hidden="true" className="shrink-0 text-slate-400">
