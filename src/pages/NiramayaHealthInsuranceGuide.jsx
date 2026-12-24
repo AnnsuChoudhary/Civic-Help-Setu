@@ -28,7 +28,6 @@ import {
 } from '../data/niramayaGuideData';
 import {
   PRIVATE_OMITTED_URL_NOTE,
-  buildSafeNiramayaAnalyticsEvent,
   buildSafeNiramayaShareUrl,
   evaluateNiramayaEligibility,
   filterNiramayaRules,
@@ -62,7 +61,7 @@ const RULE_CATEGORY_LABELS = {
 
 const STATUS_LABELS = {
   all: 'All statuses',
-  active: 'Active',
+  active: 'Active reference',
   awaiting_verification: 'Awaiting verification',
   awaiting_reverification: 'Needs re-verification',
   paused: 'Paused',
@@ -96,7 +95,11 @@ export default function NiramayaHealthInsuranceGuide({
   // Eligibility quick check state (never persisted to URL or analytics)
   const [disabilityCategory, setDisabilityCategory] = useState('');
   const [hasUdidOrCertificate, setHasUdidOrCertificate] = useState('unknown');
-  const [incomeTier, setIncomeTier] = useState('unknown');
+  const coverage = NIRAMAYA_SCHEME_RULES.find(rule => rule.id === NIRAMAYA_COVERAGE_SCHEDULE[0].sourceId);
+  const eligibility = NIRAMAYA_SCHEME_RULES.find(rule => rule.id === NIRAMAYA_ELIGIBLE_CATEGORIES[0].sourceId);
+  const enrolment = NIRAMAYA_SCHEME_RULES.find(rule => rule.category === 'enrolment');
+  const claims = NIRAMAYA_SUPPORT_RECORDS.find(record => record.id === NIRAMAYA_CLAIM_CHECKLIST_ITEMS[0].sourceId);
+  const fresh = record => getEffectiveRuleState(record, referenceDate).canShowVerifiedDetails;
   const [eligibilityResult, setEligibilityResult] = useState(null);
   const [eligibilityError, setEligibilityError] = useState('');
 
@@ -104,7 +107,7 @@ export default function NiramayaHealthInsuranceGuide({
   const [categoryFilter, setCategoryFilter] = useState(searchParams.get('category') || 'all');
   const [statusFilter, setStatusFilter] = useState(searchParams.get('status') || 'all');
   const [stateFilter, setStateFilter] = useState(searchParams.get('state') || 'all');
-  const [queryFilter, setQueryFilter] = useState(searchParams.get('q') || '');
+  const [queryFilter, setQueryFilter] = useState('');
   const [shareFeedback, setShareFeedback] = useState('');
 
   // Local-only progress notes & claim checklist
@@ -136,11 +139,11 @@ export default function NiramayaHealthInsuranceGuide({
       filterSupportRecords({
         records: NIRAMAYA_SUPPORT_RECORDS,
         state: stateFilter,
-        status: 'all',
+        status: statusFilter,
         query: queryFilter,
         referenceDate,
       }),
-    [stateFilter, queryFilter, referenceDate]
+    [stateFilter, statusFilter, queryFilter, referenceDate]
   );
 
   const completedCount = useMemo(
@@ -155,7 +158,7 @@ export default function NiramayaHealthInsuranceGuide({
     const result = evaluateNiramayaEligibility({
       disabilityCategory,
       hasUdidOrCertificate,
-      incomeTier,
+      referenceDate,
     });
     if (result.validationError) {
       setEligibilityError(result.validationError);
@@ -164,10 +167,6 @@ export default function NiramayaHealthInsuranceGuide({
     }
     setEligibilityError('');
     setEligibilityResult(result);
-    buildSafeNiramayaAnalyticsEvent('niramaya_eligibility_checked', {
-      status: result.status,
-      locale: language,
-    });
   };
 
   const handleResetFilters = () => {
@@ -184,14 +183,15 @@ export default function NiramayaHealthInsuranceGuide({
       state: stateFilter,
       status: statusFilter,
       q: queryFilter,
-      note: progress.note,
-      incomeTier,
     });
     const fullUrl =
       typeof window !== 'undefined' && window.location?.origin
         ? `${window.location.origin}${path}`
         : path;
-    await copyLinkToClipboard(fullUrl);
+    if (await copyLinkToClipboard(fullUrl) !== 'copied') {
+      setShareFeedback('Copy this filter link manually: ' + fullUrl);
+      return;
+    }
     setShareFeedback(
       omitted.length > 0
         ? `Copied safe link (${path}). Excluded private/sensitive fields: ${omitted.join(', ')}.`
@@ -200,16 +200,17 @@ export default function NiramayaHealthInsuranceGuide({
   };
 
   const handleToggleChecklistItem = (itemId) => {
+    setNoteAnnouncement('');
     const nextChecklist = {
       ...(progress.completedChecklist || {}),
       [itemId]: !progress.completedChecklist?.[itemId],
     };
     try {
       const saved = saveNiramayaProgress({
-        ...progress,
+        ...readNiramayaProgress(),
         completedChecklist: nextChecklist,
       });
-      setProgress(saved);
+      setProgress({ ...progress, completedChecklist: saved.completedChecklist });
       setNoteError('');
       setNoteAnnouncement('Checklist progress saved locally on this device.');
     } catch (err) {
@@ -220,6 +221,7 @@ export default function NiramayaHealthInsuranceGuide({
   const handleSaveNotes = (event) => {
     event.preventDefault();
     try {
+      setNoteAnnouncement('');
       const saved = saveNiramayaProgress(progress);
       setProgress(saved);
       setNoteError('');
@@ -230,7 +232,15 @@ export default function NiramayaHealthInsuranceGuide({
   };
 
   const handleExportNotes = () => {
-    const payload = exportNiramayaProgress();
+    setNoteAnnouncement('');
+    let payload;
+    try {
+      payload = exportNiramayaProgress();
+      setNoteError('');
+    } catch {
+      setNoteError('Cannot export saved progress. Check browser storage.');
+      return;
+    }
     if (typeof document !== 'undefined' && typeof Blob !== 'undefined') {
       const blob = new Blob([payload], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -244,7 +254,13 @@ export default function NiramayaHealthInsuranceGuide({
   };
 
   const handleDeleteNotes = () => {
-    deleteNiramayaProgress();
+    setNoteAnnouncement('');
+    try {
+      deleteNiramayaProgress();
+    } catch {
+      setNoteError('Could not delete saved notes. Check browser storage.');
+      return;
+    }
     setProgress({ progressStatus: 'not_started', note: '', completedChecklist: {}, updatedAt: '' });
     setNoteError('');
     setNoteAnnouncement('Deleted all local Niramaya progress notes.');
@@ -274,7 +290,7 @@ export default function NiramayaHealthInsuranceGuide({
         title={t('niramaya.title', 'National Trust Niramaya Health Insurance Guide')}
         subtitle={t(
           'niramaya.subtitle',
-          'Verified eligibility, enrolment, annual premium, coverage sub-limits, claim documents, TPA process, and renewal guidance for persons covered under the National Trust Act, 1999.'
+          'Check enrolment documents, policy limits, renewal and claims. Confirm current terms with the National Trust.'
         )}
         icon={HeartPulse}
       />
@@ -291,9 +307,7 @@ export default function NiramayaHealthInsuranceGuide({
           <WifiOff size={20} aria-hidden="true" />
           <div>
             <strong>Offline mode:</strong> Scheme rules, the claim checklist, and your local progress
-            notes remain available offline. Live portal links (<code>thenationaltrust.gov.in</code> and{' '}
-            <code>mediassisttpa.in</code>) require an internet connection to submit forms or check
-            policy-year circulars.
+            notes remain available offline. Official links need an internet connection.
           </div>
         </div>
       )}
@@ -307,11 +321,11 @@ export default function NiramayaHealthInsuranceGuide({
             or retry or visit{' '}
             <a
               className="niramaya-link"
-              href="https://thenationaltrust.gov.in/content/scheme/niramaya.php"
+              href="https://thenationaltrust.in/content/innerpage/schemes.php"
               target="_blank"
               rel="noopener noreferrer"
             >
-              thenationaltrust.gov.in <ExternalLink size={14} aria-hidden="true" />
+              thenationaltrust.in <ExternalLink size={14} aria-hidden="true" />
             </a>
             .
             <div className="niramaya-actions">
@@ -320,7 +334,7 @@ export default function NiramayaHealthInsuranceGuide({
                 className="niramaya-btn"
                 onClick={() => setDismissedUnavailable(true)}
               >
-                <RefreshCw size={16} aria-hidden="true" /> Retry check
+                <RefreshCw size={16} aria-hidden="true" /> Continue with local guide
               </button>
             </div>
           </div>
@@ -347,14 +361,16 @@ export default function NiramayaHealthInsuranceGuide({
       {/* Section 1: Eligibility Quick Check */}
       <section id="niramaya-eligibility" className="niramaya-section" aria-labelledby="niramaya-elig-heading">
         <h2 id="niramaya-elig-heading" className="niramaya-section-title">
-          1. Eligibility &amp; Annual Contribution Check
+          {t('niramayaGuide.documents', '1. Eligibility and document check')}
         </h2>
         <p className="niramaya-section-subtitle">
-          Niramaya covers four specific disabilities under the National Trust Act, 1999, with no age
-          limit and no pre-insurance medical test.
+          Check the category and Unique Disability ID (UDID) documents without entering numbers.
+          {' '}<a href={eligibility.officialSourceUrl}>Scheme overview</a>
+          {' · '}<a href={enrolment.officialSourceUrl}>Application terms (PDF)</a>
+          {' · '}National Trust, India · Checked {enrolment.lastVerifiedAt}
         </p>
 
-        <form onSubmit={handleEligibilitySubmit} noValidate>
+        <form onSubmit={handleEligibilitySubmit} onChange={() => setEligibilityResult(null)} noValidate>
           <div className="niramaya-grid">
             <div className="niramaya-field">
               <label htmlFor="niramaya-disability-category" className="niramaya-label">
@@ -386,24 +402,9 @@ export default function NiramayaHealthInsuranceGuide({
                 onChange={(e) => setHasUdidOrCertificate(e.target.value)}
               >
                 <option value="unknown">Not sure yet</option>
-                <option value="yes">Yes, valid UDID / Disability Certificate</option>
+                <option value="yes">Valid UDID card</option>
+                <option value="under_seven">Child under seven with enrolment number and disability certificate</option>
                 <option value="no">No, not yet issued</option>
-              </select>
-            </div>
-
-            <div className="niramaya-field">
-              <label htmlFor="niramaya-income-tier" className="niramaya-label">
-                Family Income Tier (Optional — not shared in URLs)
-              </label>
-              <select
-                id="niramaya-income-tier"
-                className="niramaya-select"
-                value={incomeTier}
-                onChange={(e) => setIncomeTier(e.target.value)}
-              >
-                <option value="unknown">Prefer not to specify</option>
-                <option value="bpl">Below Poverty Line (BPL)</option>
-                <option value="apl">Above Poverty Line (APL)</option>
               </select>
             </div>
           </div>
@@ -425,11 +426,6 @@ export default function NiramayaHealthInsuranceGuide({
           <div className="niramaya-result-box" role="status" aria-live="polite">
             <h3 className="niramaya-card-title">{eligibilityResult.headline}</h3>
             <p>{eligibilityResult.explanation}</p>
-            {eligibilityResult.annualContribution && (
-              <p>
-                <strong>Indicative annual contribution:</strong> {eligibilityResult.annualContribution}
-              </p>
-            )}
             {eligibilityResult.nextSteps.length > 0 && (
               <ul>
                 {eligibilityResult.nextSteps.map((step) => (
@@ -445,7 +441,7 @@ export default function NiramayaHealthInsuranceGuide({
       {/* Section 2: Verified Rules, Policy-Year Alerts & Source Citations */}
       <section id="niramaya-rules" className="niramaya-section" aria-labelledby="niramaya-rules-heading">
         <h2 id="niramaya-rules-heading" className="niramaya-section-title">
-          2. Verified Scheme Rules, Policy-Year Alerts &amp; Source Citations
+          2. Scheme Rules, Policy-Year Alerts &amp; Source Citations
         </h2>
         <p className="niramaya-section-subtitle">
           Every factual rule lists its issuing authority, official source URL, jurisdiction,
@@ -570,7 +566,7 @@ export default function NiramayaHealthInsuranceGuide({
                     </div>
                   </div>
 
-                  <p>{localized.plainLanguage}</p>
+                  {!effective.isStale && <p>{localized.plainLanguage}</p>}
 
                   {localized.isFallback && (
                     <p className="niramaya-meta">
@@ -602,8 +598,8 @@ export default function NiramayaHealthInsuranceGuide({
                     </span>
                     <span>
                       <strong>Publication / Effective date:</strong>{' '}
-                      {rule.publicationDate || 'Not printed on source'} /{' '}
-                      {rule.effectiveDate || 'Not printed on source'}
+                      {rule.publicationDate || 'Unconfirmed'} /{' '}
+                      {rule.effectiveDate || 'Unconfirmed'}
                     </span>
                     <span>
                       <strong>Last verified:</strong> {rule.lastVerifiedAt}
@@ -615,7 +611,7 @@ export default function NiramayaHealthInsuranceGuide({
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        Official source <ExternalLink size={14} aria-hidden="true" />
+                        Official source for {localized.title} <ExternalLink size={14} aria-hidden="true" />
                       </a>
                     )}
                   </div>
@@ -629,15 +625,16 @@ export default function NiramayaHealthInsuranceGuide({
       {/* Section 3: Coverage Sub-Limits & Exclusions */}
       <section id="niramaya-coverage" className="niramaya-section" aria-labelledby="niramaya-cov-heading">
         <h2 id="niramaya-cov-heading" className="niramaya-section-title">
-          3. Coverage Sub-Limits (Up to ₹1,00,000/Year) &amp; Exclusions
+          {t('niramayaGuide.chart', '3. Published benefit chart')}
         </h2>
         <p className="niramaya-section-subtitle">
-          Pre-existing conditions are covered from day one. Claims are reimbursement-based only;
-          expenses above sub-limits or without original bills/prescriptions are not admissible.
+          <a href={coverage.officialSourceUrl}>National Trust benefit chart (PDF)</a> · Checked {coverage.lastVerifiedAt}.
+          {' '}{fresh(coverage) ? coverage.plainLanguage : 'Chart withheld until reverified.'}
         </p>
 
-        <div className="niramaya-table-wrap">
+        {fresh(coverage) && <div className="niramaya-table-wrap" role="region" aria-label="Benefit limits" tabIndex={0}>
           <table className="niramaya-table">
+            <caption>Published section limits, subject to your policy year</caption>
             <thead>
               <tr>
                 <th scope="col">Benefit Head</th>
@@ -648,19 +645,16 @@ export default function NiramayaHealthInsuranceGuide({
             <tbody>
               {NIRAMAYA_COVERAGE_SCHEDULE.map((row) => (
                 <tr key={row.id}>
-                  <td>
-                    <strong>{row.head}</strong>
-                  </td>
+                  <th scope="row">{row.head}</th>
                   <td>{row.maxLimit}</td>
                   <td>
                     <div>{row.details}</div>
-                    <small>{row.policyYearNote}</small>
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
-        </div>
+        </div>}
       </section>
 
       {/* Section 4: Claim Documents Checklist */}
@@ -670,10 +664,11 @@ export default function NiramayaHealthInsuranceGuide({
           {NIRAMAYA_CLAIM_CHECKLIST_ITEMS.length} ready)
         </h2>
         <p className="niramaya-section-subtitle">
-          Submit within 30 days of treatment or discharge to the appointed TPA (online or by post).
-          Checklist ticks are stored locally in your browser only.
+          <a href={claims.officialSourceUrl}>National Trust claim evidence (PDF)</a> · Checked {claims.lastVerifiedAt}.
+          Check the list for your treatment. Ticks save locally until deleted. Never upload documents here.
         </p>
 
+        {!fresh(claims) ? <p role="status">Checklist needs re-verification. Confirm current documents with the Trust.</p> :
         <ul className="niramaya-checklist">
           {NIRAMAYA_CLAIM_CHECKLIST_ITEMS.map((item) => {
             const checked = Boolean(progress.completedChecklist?.[item.id]);
@@ -688,13 +683,13 @@ export default function NiramayaHealthInsuranceGuide({
                 />
                 <label htmlFor={`check-${item.id}`}>
                   <strong>{item.step}</strong>
-                  {item.required ? ' (Required)' : ' (If applicable)'}
-                  <div>{item.detail}</div>
+
+                  <span> — {item.detail}</span>
                 </label>
               </li>
             );
           })}
-        </ul>
+        </ul>}
       </section>
 
       {/* Section 5: Jurisdiction-Aware TPA & State/UT Facilitation */}
@@ -703,10 +698,10 @@ export default function NiramayaHealthInsuranceGuide({
           5. TPA Claims Desk &amp; State/UT Facilitation ({filteredSupport.length})
         </h2>
         <p className="niramaya-section-subtitle">
-          National TPA and portal links apply across India; state-specific Registered Organisation
-          (RO) / LLC directories are marked awaiting verification until checked live.
+          National support is listed alongside available state guidance. Missing state details are unverified.
         </p>
 
+        {!filteredSupport.length && <p role="status">No matching support routes. Reset the filters above.</p>}
         <div className="niramaya-cards">
           {filteredSupport.map((rec) => {
             const effective = getEffectiveRuleState(rec, referenceDate);
@@ -719,16 +714,16 @@ export default function NiramayaHealthInsuranceGuide({
                     {STATUS_LABELS[effective.effectiveLabel] || effective.effectiveLabel}
                   </span>
                 </div>
-                <p>{rec.plainLanguage}</p>
+                <p>{effective.canShowVerifiedDetails ? rec.plainLanguage : effective.transparencyNotice}</p>
                 <p>
-                  <strong>Contact / Route:</strong> {rec.contactSummary}
+                  <strong>Contact / Route:</strong> {effective.canShowVerifiedDetails ? rec.contactSummary : 'Confirm directly'}
                 </p>
                 <div className="niramaya-meta">
                   <span>
                     <strong>Authority:</strong> {rec.issuingAuthority}
                   </span>
                   <span>
-                    <strong>Last verified:</strong> {rec.lastVerifiedAt}
+                    {rec.jurisdiction.states.join(', ') || 'All India'} · Published {rec.publicationDate || 'date unconfirmed'} · Checked {rec.lastVerifiedAt}
                   </span>
                   {portalLink && (
                     <a
@@ -737,7 +732,7 @@ export default function NiramayaHealthInsuranceGuide({
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Open official portal <ExternalLink size={14} aria-hidden="true" />
+                      Open {rec.title} <ExternalLink size={14} aria-hidden="true" />
                     </a>
                   )}
                 </div>
@@ -752,7 +747,7 @@ export default function NiramayaHealthInsuranceGuide({
         <h2 id="niramaya-notes-heading" className="niramaya-section-title">
           6. Privacy-Safe Local Progress Notes
         </h2>
-        <p className="niramaya-section-subtitle">{PRIVATE_OMITTED_URL_NOTE}</p>
+        <p className="niramaya-section-subtitle">{PRIVATE_OMITTED_URL_NOTE} Saved notes are unencrypted on this browser until deleted. Avoid shared devices. Keep downloaded files private.</p>
 
         <form onSubmit={handleSaveNotes}>
           <div className="niramaya-grid">
@@ -784,7 +779,7 @@ export default function NiramayaHealthInsuranceGuide({
               className="niramaya-textarea"
               value={progress.note}
               onChange={(e) => setProgress((prev) => ({ ...prev, note: e.target.value }))}
-              placeholder="Example: Enabled UDID consent on portal; need fresh 6-month speech therapy prescription."
+              placeholder="Example: Ask for a receipt."
             />
           </div>
 
@@ -793,7 +788,7 @@ export default function NiramayaHealthInsuranceGuide({
               <CheckCircle2 size={16} aria-hidden="true" /> Save local notes
             </button>
             <button type="button" className="niramaya-btn" onClick={handleExportNotes}>
-              <Download size={16} aria-hidden="true" /> Export JSON
+              <Download size={16} aria-hidden="true" /> Export saved JSON
             </button>
             <button type="button" className="niramaya-btn niramaya-btn--danger" onClick={handleDeleteNotes}>
               <Trash2 size={16} aria-hidden="true" /> Delete all local notes

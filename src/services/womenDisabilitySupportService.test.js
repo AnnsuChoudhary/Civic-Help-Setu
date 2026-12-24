@@ -5,6 +5,7 @@ import {
 } from '../data/womenDisabilitySupportDirectory.js';
 import {
   NON_GUARANTEE_DISCLAIMER,
+  buildSafeSupportAnalyticsEvent,
   buildSafeSupportShareUrl,
   checkDuplicateBenefitConflicts,
   evaluateRecordEligibility,
@@ -12,9 +13,12 @@ import {
   getEffectiveRecordState,
   getLocalizedField,
   hasSensitivePersonalData,
+  hasStateSpecificCoverage,
+  isOfficialSupportUrl,
   isSourceStale,
   parseSupportShareParams,
   validateAgeInput,
+  validateDirectoryDataset,
   validateRecordProvenance,
 } from './womenDisabilitySupportService.js';
 
@@ -22,10 +26,20 @@ const REF_DATE = new Date('2026-12-18T00:00:00Z');
 
 describe('womenDisabilitySupportService — schema, provenance & classification', () => {
   it('validates every record and every factual rule has authority, official URL, jurisdiction, and verified date', () => {
-    expect(WOMEN_DISABILITY_SUPPORT_RECORDS.length).toBeGreaterThanOrEqual(12);
+    expect(WOMEN_DISABILITY_SUPPORT_RECORDS.length).toBeGreaterThanOrEqual(14);
     for (const record of WOMEN_DISABILITY_SUPPORT_RECORDS) {
-      expect(validateRecordProvenance(record), record.id).toEqual([]);
+      expect(validateRecordProvenance(record, REF_DATE), record.id).toEqual([]);
     }
+    expect(validateDirectoryDataset(WOMEN_DISABILITY_SUPPORT_RECORDS, REF_DATE)).toEqual([]);
+  });
+
+  it('rejects non-official, HTTP, IP, and shortener URLs via isOfficialSupportUrl', () => {
+    expect(isOfficialSupportUrl('https://depwd.gov.in/')).toBe(true);
+    expect(isOfficialSupportUrl('https://nsap.nic.in/')).toBe(true);
+    expect(isOfficialSupportUrl('http://depwd.gov.in/')).toBe(false);
+    expect(isOfficialSupportUrl('https://example.com/scheme')).toBe(false);
+    expect(isOfficialSupportUrl('https://bit.ly/scheme')).toBe(false);
+    expect(isOfficialSupportUrl('https://127.0.0.1/scheme')).toBe(false);
   });
 
   it('separates disability-specific schemes from general women schemes', () => {
@@ -89,6 +103,23 @@ describe('womenDisabilitySupportService — stale sources & transparency', () =>
     expect(mh.rules.benefitAmount.summary).toBeNull();
     expect(getEffectiveRecordState(mh, REF_DATE).status).toBe('unavailable');
   });
+
+  it('downgrades future verification dates to unverified and blocks positive eligibility', () => {
+    const futureRecord = {
+      ...WOMEN_DISABILITY_SUPPORT_RECORDS[0],
+      lastVerifiedAt: '2027-02-01',
+    };
+    const effective = getEffectiveRecordState(futureRecord, REF_DATE);
+    expect(effective.isFutureVerification).toBe(true);
+    expect(effective.status).toBe('awaiting_verification');
+    expect(effective.canShowVerifiedDetails).toBe(false);
+    expect(evaluateRecordEligibility(futureRecord, { age: 15 }, REF_DATE).outcome).toBe(
+      'unavailable_or_unverified'
+    );
+    expect(validateRecordProvenance(futureRecord, REF_DATE)).toContain(
+      'lastVerifiedAt cannot be in the future.'
+    );
+  });
 });
 
 describe('womenDisabilitySupportService — jurisdiction filtering & eligibility rules', () => {
@@ -108,6 +139,10 @@ describe('womenDisabilitySupportService — jurisdiction filtering & eligibility
       REF_DATE
     );
     expect(tnOnly.map((r) => r.id)).toEqual(['state-tamil-nadu-differently-abled-assistance']);
+
+    expect(hasStateSpecificCoverage(WOMEN_DISABILITY_SUPPORT_RECORDS, 'Tamil Nadu')).toBe(true);
+    expect(hasStateSpecificCoverage(WOMEN_DISABILITY_SUPPORT_RECORDS, 'Kerala')).toBe(false);
+    expect(hasStateSpecificCoverage(WOMEN_DISABILITY_SUPPORT_RECORDS, 'All')).toBe(true);
   });
 
   it('never treats an unknown-jurisdiction record as matching a state filter', () => {
@@ -220,5 +255,51 @@ describe('womenDisabilitySupportService — duplicate-benefit safeguards & priva
     expect(getLocalizedField(depwd, 'title', 'hi').isFallback).toBe(false);
     expect(getLocalizedField(depwd, 'title', 'ta').isFallback).toBe(true);
     expect(getLocalizedField(depwd, 'title', 'ta').text).toBe(depwd.title);
+  });
+
+  it('strips private notes, exact age, free-text queries, and PII from analytics events', () => {
+    const event = buildSafeSupportAnalyticsEvent('Filter_Applied', {
+      classification: 'disability_specific',
+      supportDomain: 'education_continuation',
+      recordKind: 'scheme',
+      state: 'Tamil Nadu',
+      ageBand: 'child_0_17',
+      status: 'active',
+      query: '9876543210',
+      age: 15,
+      note: 'Private note text',
+      privateNotes: { a: 'secret' },
+    });
+
+    expect(event).toEqual({
+      event: 'filter_applied',
+      classification: 'disability_specific',
+      supportDomain: 'education_continuation',
+      recordKind: 'scheme',
+      state: 'Tamil Nadu',
+      ageBand: 'child_0_17',
+      status: 'active',
+    });
+    expect(JSON.stringify(event)).not.toContain('9876543210');
+    expect(JSON.stringify(event)).not.toContain('Private note');
+  });
+
+  it('includes Pre-Matric 50%-girl-slot scholarship and UGC NSPG age-30 safeguards', () => {
+    const prePostConflict = checkDuplicateBenefitConflicts([
+      'depwd-pre-matric-scholarship-swd',
+      'depwd-post-matric-scholarship-swd',
+    ]);
+    expect(prePostConflict.hasConflicts).toBe(true);
+    expect(prePostConflict.conflicts[0].officialSourceUrl).toMatch(/^https:\/\//);
+
+    const ugcNspg = WOMEN_DISABILITY_SUPPORT_RECORDS.find(
+      (r) => r.id === 'ugc-nspg-single-girl-child'
+    );
+    expect(evaluateRecordEligibility(ugcNspg, { age: 31 }, REF_DATE).outcome).toBe(
+      'age_out_of_range'
+    );
+    expect(evaluateRecordEligibility(ugcNspg, { age: 23 }, REF_DATE).outcome).toBe(
+      'may_be_applicable_verify_officially'
+    );
   });
 });
