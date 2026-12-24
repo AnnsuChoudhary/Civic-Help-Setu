@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { MapPin, Phone, Search, Smartphone } from 'lucide-react';
 import {
   CONTACT_FRESHNESS,
@@ -72,6 +72,21 @@ export default function OfflineEmergencyCardPublicView({
 
   return (
     <section aria-labelledby="offline-card-public-heading">
+      <div className="offline-card-print-toolbar" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1rem' }}>
+        <div>
+          <strong>Print-friendly emergency card</strong>
+          <p style={{ margin: '0.2rem 0', fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+            The visible card content will be printed. Check that no private details are displayed before printing.
+          </p>
+        </div>
+        <button type="button" className="btn btn-secondary" onClick={() => window.print()} aria-label="Print offline emergency card">
+          Print emergency card
+        </button>
+      </div>
+      <p role="note" className="offline-card-language-note" style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+        Language availability: this card displays the language supplied by its verified content record. If a translated version is not shown, use the original source or ask a trusted interpreter; this page does not automatically translate emergency instructions.
+      </p>
+
       <aside
         aria-label="Save or print this emergency card"
         style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', marginBottom: '0.9rem', padding: '0.8rem 1rem', border: '1px solid var(--border-main)', borderRadius: '0.75rem', background: 'var(--bg-surface)' }}
