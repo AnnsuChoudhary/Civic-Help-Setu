@@ -523,6 +523,15 @@ const NearbyOffices = () => {
         <li>Return to this page and reload it to refresh the permission state.</li>
       </ol>
       <p className="mt-2">The page does not need your street address to explain this permission state.</p>
+      <p className="mt-2">
+        If manual search returns no office, confirm the service jurisdiction and contact the department's published helpline.
+      </p>
+      <p className="mt-2">
+        Do not use a public computer to save a personal browser location preference.
+      </p>
+      <p className="mt-2">
+        Location permission can be revoked later from the same browser site settings.
+      </p>
     </div>
     <ul className="mt-2 list-disc space-y-1 pl-5 text-xs leading-5">
       <li>Use the locality search field to continue without GPS.</li>
