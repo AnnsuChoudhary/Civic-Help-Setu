@@ -3,7 +3,10 @@
  * It deliberately avoids asserting that a destination is government-operated:
  * the source record and its URL remain the authority for that determination.
  */
-export default function ExternalPortalLinkNotice({ serviceName = 'this service' }) {
+import { safeHttpUrl } from '../../utils/safeContent';
+
+export default function ExternalPortalLinkNotice({ serviceName = 'this service', portalUrl = '' }) {
+  const safePortalUrl = safeHttpUrl(portalUrl);
   return (
     <aside
       className="external-portal-link-notice"
@@ -30,6 +33,11 @@ export default function ExternalPortalLinkNotice({ serviceName = 'this service' 
         to the destination listed for {serviceName}. Check the destination address
         and the responsible authority before entering information.
         External websites have their own privacy, accessibility and security practices.
+        {safePortalUrl && (
+          <a href={safePortalUrl} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', marginLeft: '0.5rem', fontWeight: 700 }}>
+            Open official portal ↗
+          </a>
+        )}
       </span>
     </aside>
   );
