@@ -1,0 +1,84 @@
+.family-handoff {
+  color: var(--text-primary, inherit);
+  overflow-wrap: anywhere;
+  max-width: 70rem;
+}
+.family-handoff section {
+  margin-block: 1.5rem;
+  border-top: 1px solid var(--border-main, #888);
+  padding-top: 1rem;
+}
+.family-handoff label {
+  display: block;
+  margin-block: .65rem;
+}
+.family-handoff select,
+.family-handoff input:not([type="checkbox"]) {
+  display: block;
+  max-width: 100%;
+  width: min(100%, 30rem);
+  padding: .55rem;
+  border: 1px solid #777;
+  border-radius: .35rem;
+  font: inherit;
+  background: var(--bg-surface, Canvas);
+  color: var(--text-primary, CanvasText);
+}
+.family-handoff button {
+  font: inherit;
+  padding: .55rem .85rem;
+  border: 1px solid #777;
+  border-radius: .35rem;
+  cursor: pointer;
+  color: var(--text-primary, CanvasText);
+  background: var(--bg-surface, Canvas);
+}
+.family-handoff :focus-visible {
+  outline: 3px solid #2475d0;
+  outline-offset: 3px;
+}
+.family-handoff small { display: block; }
+.family-handoff a { text-decoration: underline; }
+.family-graph, .family-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.family-graph { padding-inline-start: 1.5rem; }
+.family-graph li {
+  flex: 1 1 14rem;
+  border: 1px solid var(--border-main, #888);
+  border-radius: .5rem;
+  padding: .8rem;
+}
+.family-print { display: none; }
+@media (max-width: 36rem) {
+  .family-graph { display: block; }
+  .family-graph li { margin-block: .6rem; }
+  .family-actions { flex-direction: column; }
+}
+@media (prefers-contrast: more) {
+  .family-handoff button, .family-handoff select, .family-handoff input { border: 2px solid currentColor; }
+}
+@media print {
+  body:has(#panel-graph:not([hidden])) *:not(:has(.family-print)):not(.family-print) {
+    display: none !important;
+  }
+  body:has(#panel-graph:not([hidden])) *:has(.family-print) {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body:has(#panel-graph:not([hidden])) .family-print {
+    display: block !important;
+    position: static;
+    width: 100%;
+    white-space: pre-wrap;
+    color: black;
+    background: white;
+  }
+}
