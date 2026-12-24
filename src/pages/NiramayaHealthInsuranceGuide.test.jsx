@@ -40,7 +40,7 @@ const renderGuide = async (props = {}, initialRoute = '/niramaya-guide') => {
           <AccessibilityProvider>
             <NetworkProvider>
               <LanguageProvider>
-                <NiramayaHealthInsuranceGuide referenceDate="2026-12-19" {...props} />
+                <NiramayaHealthInsuranceGuide referenceDate="2026-12-23" {...props} />
               </LanguageProvider>
             </NetworkProvider>
           </AccessibilityProvider>
@@ -88,17 +88,16 @@ describe('NiramayaHealthInsuranceGuide', () => {
 
     const catSelect = container.querySelector('#niramaya-disability-category');
     const udidSelect = container.querySelector('#niramaya-udid-status');
-    const incomeSelect = container.querySelector('#niramaya-income-tier');
+    expect(container.querySelector('#niramaya-income-tier')).toBeNull();
     await setFieldValue(catSelect, 'autism');
     await setFieldValue(udidSelect, 'yes');
-    await setFieldValue(incomeSelect, 'bpl');
 
     await act(async () => {
       form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
     });
     const result = container.querySelector('.niramaya-result-box[role="status"]');
     expect(result?.textContent).toContain('Potentially eligible');
-    expect(result?.textContent).toContain('₹250');
+    expect(result?.textContent).not.toContain('₹');
   });
 
   it('supports empty state recovery, loading, offline, and service-unavailable states', async () => {
@@ -157,5 +156,23 @@ describe('NiramayaHealthInsuranceGuide', () => {
       deleteBtn.click();
     });
     expect(container.textContent).toContain('Deleted all local Niramaya progress notes');
+  });
+
+  it('hides stale limits, clinical paperwork and time-sensitive steps', async () => {
+    await renderGuide({ referenceDate: '2027-07-01' });
+    expect(container.textContent).toContain('Chart withheld');
+    expect(container.textContent).not.toContain('₹');
+    expect(container.textContent).not.toContain('30 days');
+    expect(container.querySelector('#check-claim_form_part_a')).toBeNull();
+  });
+
+  it('keeps unsaved drafts out of checklist persistence', async () => {
+    await renderGuide();
+    const draft = container.querySelector('#niramaya-private-note');
+    await setFieldValue(draft, 'Private draft');
+    await act(async () => container.querySelector('#check-claim_form_part_a').click());
+    expect(window.localStorage.getItem('civic_niramaya_guide_notes_v1')).not.toContain('Private draft');
+    expect(draft.value).toBe('Private draft');
+    expect(container.querySelector('#niramaya-coverage a').href).toContain('.pdf#page=9');
   });
 });

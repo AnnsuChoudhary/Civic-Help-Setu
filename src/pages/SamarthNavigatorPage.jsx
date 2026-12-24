@@ -1,3 +1,5 @@
+import GharaundaDirectory from '../components/gharaunda/GharaundaDirectory';
+import GuardianshipPlanner from '../components/guardianship/GuardianshipPlanner';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
@@ -224,13 +226,11 @@ export default function SamarthNavigatorPage({
       status: statusFilter,
       state: stateFilter,
       cat: activeRuleCategory,
-      privateNotes: noteInput,
     });
     const safeEvent = buildSafeSamarthAnalyticsEvent('samarth_share_filter', {
       jurisdictionType,
       statusFilter,
       stateFilter,
-      privateNotes: noteInput,
     });
     setShareFeedback(`Shareable filter URL ready (private notes excluded): ${urlPath}`);
     setLiveAnnouncement(`Shareable filter link prepared for ${safeEvent.event}.`);
@@ -248,6 +248,7 @@ export default function SamarthNavigatorPage({
   };
 
   const handleSelectNotesJurisdiction = (code) => {
+    setExportPreview(null);
     setNotesJurisdiction(code);
     const existing = savedNotes[code];
     setNoteInput(existing?.noteText || '');
@@ -267,6 +268,7 @@ export default function SamarthNavigatorPage({
       setNoteMessage('');
       return;
     }
+    setExportPreview(null);
     setSavedNotes(res.notes);
     setNoteError('');
     setNoteMessage(`Saved local enquiry note for ${notesJurisdiction} (browser-only).`);
@@ -275,7 +277,12 @@ export default function SamarthNavigatorPage({
 
   const handleDeleteNote = () => {
     const res = deletePrivateCareNote(notesJurisdiction);
-    if (res.ok) {
+    if (!res.ok) {
+      setNoteMessage('');
+      setNoteError('Deletion failed. Check browser storage permissions and retry.');
+      return;
+    } else {
+      setExportPreview(null);
       setSavedNotes(res.notes);
       setNoteInput('');
       setEnquiryStage('not_started');
@@ -287,7 +294,11 @@ export default function SamarthNavigatorPage({
 
   const handleDeleteAllNotes = () => {
     const res = deleteAllPrivateCareNotes();
-    if (res.ok) {
+    if (!res.ok) {
+      setNoteMessage('');
+      setNoteError('Deletion failed. Check browser storage permissions and retry.');
+      return;
+    } else {
       setSavedNotes({});
       setNoteInput('');
       setEnquiryStage('not_started');
@@ -321,6 +332,8 @@ export default function SamarthNavigatorPage({
           )}
           badge={t('samarthNavigator.badge', 'Statutory Scheme Guide')}
         />
+
+        <p><a href="#gharaunda">Explore Gharaunda group homes and admission steps</a></p>
 
         {showLanguageFallback && (
           <div className="sn-banner sn-banner--info" role="note">
@@ -369,6 +382,8 @@ export default function SamarthNavigatorPage({
           {liveAnnouncement}
         </div>
 
+        <GuardianshipPlanner language={language} offline={isOffline} />
+
         {/* 1. Scheme Guide */}
         <section className="sn-panel" aria-labelledby="samarth-rules-heading">
           <h2 id="samarth-rules-heading">
@@ -381,11 +396,10 @@ export default function SamarthNavigatorPage({
             )}
           </p>
 
-          <div className="sn-tabs" role="tablist" aria-label="Scheme rule categories">
+          <div className="sn-tabs" role="group" aria-label="Scheme rule categories">
             <button
               type="button"
-              role="tab"
-              aria-selected={activeRuleCategory === 'all'}
+              aria-pressed={activeRuleCategory === 'all'}
               className="sn-tab"
               onClick={() => setActiveRuleCategory('all')}
             >
@@ -395,12 +409,11 @@ export default function SamarthNavigatorPage({
               <button
                 key={cat.id}
                 type="button"
-                role="tab"
-                aria-selected={activeRuleCategory === cat.id}
+                aria-pressed={activeRuleCategory === cat.id}
                 className="sn-tab"
                 onClick={() => setActiveRuleCategory(cat.id)}
               >
-                {cat.label}
+                {t('samarthNavigator.categories.' + cat.id, cat.label)}
               </button>
             ))}
           </div>
@@ -410,17 +423,19 @@ export default function SamarthNavigatorPage({
               <article key={rule.id} className="sn-card" aria-labelledby={`rule-${rule.id}`}>
                 <div className="sn-card-header">
                   <h3 id={`rule-${rule.id}`} style={{ margin: 0 }}>
-                    {rule.title}
+                    {t('samarthNavigator.' + rule.category + '.title', rule.title)}
                   </h3>
                   <span className={`sn-badge sn-badge--${evaluation.displayStatus}`}>
-                    {evaluation.statusLabel}
+                    {rule.historical && evaluation.detailsVisible
+                      ? 'Historical guidance · current terms unverified'
+                      : evaluation.statusLabel}
                     {evaluation.isStale ? ' (Stale)' : ''}
                   </span>
                 </div>
 
                 {evaluation.detailsVisible ? (
                   <>
-                    <p style={{ margin: 0 }}>{rule.plainLanguageSummary}</p>
+                    <p style={{ margin: 0 }}>{t('samarthNavigator.' + rule.category + '.summary', rule.plainLanguageSummary)}</p>
                     <ul style={{ margin: 0, paddingLeft: '1.2rem' }}>
                       {rule.details.map((point) => (
                         <li key={point}>{point}</li>
@@ -451,15 +466,18 @@ export default function SamarthNavigatorPage({
                   <li>
                     <strong>Official Source:</strong>{' '}
                     <a href={rule.officialSourceUrl} target="_blank" rel="noopener noreferrer">
-                      {rule.officialSourceUrl}{' '}
+                      Open source for {rule.title}{' '}
                       <ExternalLink size={14} aria-hidden="true" style={{ verticalAlign: 'middle' }} />
                     </a>
                   </li>
+                  {rule.secondarySourceUrl && <li><a href={rule.secondarySourceUrl} rel="noreferrer" target="_blank">2021 evaluation, section 2.4.3</a></li>}
                 </ul>
               </article>
             ))}
           </div>
         </section>
+
+        <GharaundaDirectory language={language} offline={isOffline} />
 
         {/* 2. Jurisdiction & Facility Directory */}
         <section className="sn-panel" aria-labelledby="samarth-directory-heading">
@@ -475,7 +493,7 @@ export default function SamarthNavigatorPage({
 
           <div className="sn-filter-grid">
             <label className="sn-field">
-              <span>{t('samarthNavigator.searchLabel', 'Search state, authority, or keyword')}</span>
+              <span>{t('samarthNavigator.searchLabel', 'Search state, district, organisation or authority')}</span>
               <input
                 type="search"
                 value={searchQuery}
@@ -591,35 +609,19 @@ export default function SamarthNavigatorPage({
                     </span>
                   </div>
 
-                  <p style={{ margin: 0 }}>{record.plainLanguageSummary}</p>
+                  <p style={{ margin: 0 }}>
+                    {evaluation.provenanceValid ? record.plainLanguageSummary : 'Source unavailable or stale. Recheck the official directory.'}
+                  </p>
 
-                  {evaluation.detailsVisible ? (
+                  {evaluation.provenanceValid && record.facilities?.length > 0 && (
                     <>
-                      {record.capacityDisclosure && (
-                        <p style={{ margin: 0 }}>
-                          <strong>Capacity Disclosure:</strong> {record.capacityDisclosure}
-                        </p>
-                      )}
-                      {record.feesDisclosure && (
-                        <p style={{ margin: 0 }}>
-                          <strong>Fees &amp; Contributions:</strong> {record.feesDisclosure}
-                        </p>
-                      )}
-                      {record.facilities.length > 0 && (
-                        <ul style={{ margin: 0, paddingLeft: '1.2rem' }}>
-                          {record.facilities.map((fac) => (
-                            <li key={fac.id}>
-                              <strong>{fac.name}</strong> — {fac.capacityText}
-                            </li>
-                          ))}
-                        </ul>
-                      )}
+                      <strong>{t('samarthNavigator.roster', 'Listed in an undated roster. Confirm before visiting.')}</strong>
+                      <ul>
+                        {record.facilities.map(fac => (
+                          <li key={fac.id}>{fac.district} — {fac.name}</li>
+                        ))}
+                      </ul>
                     </>
-                  ) : (
-                    <p className="sn-muted" style={{ margin: 0 }}>
-                      Centre-level occupancy and fee terms are not shown until verified from
-                      official National Trust / District LLC records.
-                    </p>
                   )}
 
                   <ul className="sn-meta-list sn-muted">
@@ -627,17 +629,17 @@ export default function SamarthNavigatorPage({
                       <strong>Issuing Authority:</strong> {record.issuingAuthority}
                     </li>
                     <li>
-                      <strong>Grievance Route:</strong> {record.grievanceChannel}
+                      <strong>Publication:</strong> {record.publicationDate || record.publicationBasis}
                     </li>
                     <li>
                       <strong>Last Verified:</strong> {record.lastVerifiedDate}
                     </li>
                     <li>
                       <strong>Official Portal:</strong>{' '}
-                      <a href={record.officialSourceUrl} target="_blank" rel="noopener noreferrer">
-                        {record.officialSourceUrl}{' '}
+                      {evaluation.provenanceValid ? <a href={record.officialSourceUrl} target="_blank" rel="noopener noreferrer">
+                        {record.jurisdictionType === 'central_reference' ? 'Registered centres directory' : 'Samarth roster (PDF)'}{' '}
                         <ExternalLink size={14} aria-hidden="true" style={{ verticalAlign: 'middle' }} />
-                      </a>
+                      </a> : 'Awaiting verification'}
                     </li>
                   </ul>
                 </article>
@@ -760,7 +762,7 @@ export default function SamarthNavigatorPage({
             </div>
             <p style={{ marginTop: '0.45rem' }}>{preparednessResult.summary}</p>
             <p style={{ marginBottom: '0.25rem' }}>
-              <strong>Documents to keep ready:</strong>
+              <strong>Ask which documents apply before sharing anything:</strong>
             </p>
             <ul style={{ marginTop: 0 }}>
               {preparednessResult.documents.map((doc) => (
@@ -778,13 +780,15 @@ export default function SamarthNavigatorPage({
           </div>
         </section>
 
+        <p><a href="#llc-planner">Plan a National Trust guardianship application</a></p>
+
         {/* 4. Private Family / Care Notes (Local-Only) */}
         <section className="sn-panel" aria-labelledby="samarth-notes-heading">
           <h2 id="samarth-notes-heading">
             {t('samarthNavigator.notesHeading', '4. Private Family / Care Enquiry Notes (Browser-Only)')}
           </h2>
           <p className="sn-muted">
-            Stored strictly in your browser&apos;s localStorage. Never sent to analytics, public
+            Avoid shared devices. Notes are unencrypted and remain until deleted. Stored strictly in your browser&apos;s localStorage. Never sent to analytics, public
             maps, or shareable URLs. Do not enter Aadhaar, PAN, phone numbers, emails, or medical
             record IDs.
           </p>
