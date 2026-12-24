@@ -8,6 +8,9 @@ const DirectoryEmptyState = ({
   totalServices,
   onReset,
   onClearSearch,
+  workspaceName = 'civic workspace',
+  recoveryHref = '/services',
+  recoveryLabel = 'Browse civic services',
 }) => {
   const trimmedQuery = typeof searchQuery === 'string' ? searchQuery.trim() : '';
   const hasSearch = trimmedQuery.length > 0;
@@ -29,6 +32,8 @@ const DirectoryEmptyState = ({
   const isFilterEmpty = !isCatalogueEmpty && !hasSearch && filtersActive;
 
   const handleClearSearch = onClearSearch || onReset;
+  const recoveryMessage = isCatalogueEmpty ? 'There is nothing to show in this ' + workspaceName + ' yet.' : isSearchEmpty ? 'Try a shorter phrase or remove a filter to broaden your results.' : 'Remove one or more filters to see additional records.';
+  const emptyStateContext = { catalogue: isCatalogueEmpty, search: isSearchEmpty, filtered: isFilterEmpty, hasRecoveryAction: Boolean(onReset || handleClearSearch) };
 
   let Icon = SearchX;
   let title = 'No Matching Civic Services Found';
@@ -104,6 +109,9 @@ const DirectoryEmptyState = ({
       className="glass-panel animate-fade-in"
       role="status"
       aria-live="polite" aria-atomic="true" aria-labelledby="directory-empty-title"
+      data-empty-state="civic-workspace"
+      data-empty-context={Object.keys(emptyStateContext).filter((key) => emptyStateContext[key]).join(" ")}
+      data-workspace-name={workspaceName}
       style={{
         textAlign: 'center',
         padding: 'clamp(2.5rem, 6vw, 4rem) clamp(1rem, 4vw, 2.5rem)',
@@ -234,6 +242,17 @@ const DirectoryEmptyState = ({
           )}
         </div>
       )}
+      <p style={{ color: 'var(--text-secondary)', fontSize: '0.82rem', lineHeight: 1.5, maxWidth: '480px', margin: 0 }}>
+        {recoveryMessage}
+      </p>
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.75rem', marginTop: '0.25rem' }}>
+        <a href={recoveryHref} className="btn btn-secondary" style={{ textDecoration: 'none' }}>
+          {recoveryLabel}
+        </a>
+        {onReset && !showResetFilters && !showClearSearch && (
+          <button type="button" onClick={onReset} className="btn btn-secondary">Refresh workspace</button>
+        )}
+      </div>
     </section>
   );
 };
