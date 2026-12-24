@@ -408,6 +408,9 @@ const Services = () => {
               <Building2 size={15} />
               <span>Civic Grievance &amp; Department Router</span>
             </button>
+            <Link className="btn btn-secondary" to="/device-support">
+              Assistive device repair and support
+            </Link>
             <Link
               to="/transit-concessions"
               style={{
