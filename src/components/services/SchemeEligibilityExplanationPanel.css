@@ -1,0 +1,108 @@
+.scheme-eligibility-panel {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid var(--border-light);
+  border-radius: 0.85rem;
+  background: var(--glass-bg);
+}
+.scheme-eligibility-panel__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.scheme-eligibility-panel h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1rem;
+}
+.scheme-eligibility-panel__header p {
+  margin: 0.3rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.scheme-eligibility-panel__list {
+  display: grid;
+  gap: 0.55rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.scheme-eligibility-panel__item {
+  min-width: 0;
+  padding: 0.7rem;
+  border: 1px solid var(--border-light);
+  border-radius: 0.6rem;
+  background: var(--bg-main);
+  overflow-wrap: anywhere;
+}
+.scheme-eligibility-panel__item-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.86rem;
+}
+.scheme-eligibility-panel__type {
+  margin-left: auto;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  color: var(--text-secondary);
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+.scheme-eligibility-panel__condition {
+  margin: 0.45rem 0 0;
+  padding-left: 1.35rem;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.scheme-eligibility-panel__item a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0.45rem 0 0 1.35rem;
+  font-size: 0.78rem;
+  color: var(--accent-main);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+.scheme-eligibility-panel__source-name {
+  display: block;
+  margin: 0.4rem 0 0 1.35rem;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+.scheme-eligibility-panel__disclaimer {
+  margin: 0.75rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+.scheme-eligibility-panel__item--mandatory svg {
+  color: #16a34a;
+}
+.scheme-eligibility-panel__item--conditional svg {
+  color: #d97706;
+}
+.scheme-eligibility-panel__item--informational svg {
+  color: var(--accent-main);
+}
+.scheme-eligibility-panel a:focus-visible {
+  outline: 2px solid var(--accent-main);
+  outline-offset: 2px;
+}
+@media (max-width: 520px) {
+  .scheme-eligibility-panel {
+    padding: 0.8rem;
+  }
+  .scheme-eligibility-panel__type {
+    margin-left: 0;
+  }
+}

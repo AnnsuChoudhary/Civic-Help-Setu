@@ -34,6 +34,7 @@ import useUnsavedChangesGuard from '../../hooks/useUnsavedChangesGuard';
 import { isFormDirty } from '../../utils/formDraft';
 import UnsavedChangesDialog from '../common/UnsavedChangesDialog';
 import { logDiagnostic } from '../../utils/diagnostics';
+import WizardStepProgress from './WizardStepProgress';
 
 const INDIAN_STATES = [
   'Andhra Pradesh',
@@ -74,7 +75,7 @@ const DEFAULT_PROFILE = {
 };
 
 // The answers a profile already holds win over the generic defaults, so each person starts from their own.
-const seedProfile = (applicant) => ({
+export const seedProfile = (applicant) => ({
   ...DEFAULT_PROFILE,
   ...(applicant ? toEligibilityAnswers(applicant) : {}),
 });
@@ -351,7 +352,12 @@ const UniversalEligibilityWizard = ({
   };
 
   const handleReset = () => {
-    // Start a fresh assessment while retaining the user's answers.
+    // A reset starts from the active applicant's defaults, not from stale answers.
+    // Clear derived results and validation feedback so nothing from the prior run
+    // can be mistaken for the result of the fresh form.
+    const defaults = seedProfile(applicant);
+    setProfile(defaults);
+    setBaseline({ ...defaults });
     setStep(1);
     setEvaluations(null);
     setFilterStatus('all');
@@ -359,6 +365,7 @@ const UniversalEligibilityWizard = ({
     setReviewing(false);
     setErrors({});
     pendingFocusRef.current = fieldId('age');
+    onDirtyChange(false);
   };
 
   const handleCheckboxChange = (key, checked) => {
@@ -454,51 +461,7 @@ const UniversalEligibilityWizard = ({
           )}
         </div>
 
-        <div
-          aria-label={`Step ${step} of 3`}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.5rem',
-          }}
-        >
-          {[1, 2, 3].map((currentStep) => (
-            <div
-              key={currentStep}
-              aria-current={
-                step === currentStep ? 'step' : undefined
-              }
-              style={{
-                width: '32px',
-                height: '32px',
-                borderRadius: '50%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: '0.85rem',
-                fontWeight: '700',
-                background:
-                  step === currentStep
-                    ? 'var(--accent-main)'
-                    : step > currentStep
-                      ? 'rgba(16, 185, 129, 0.2)'
-                      : 'var(--glass-bg)',
-                color:
-                  step === currentStep
-                    ? 'var(--bg-main)'
-                    : step > currentStep
-                      ? '#10b981'
-                      : 'var(--text-tertiary)',
-                border:
-                  step === currentStep
-                    ? '1px solid var(--accent-main)'
-                    : '1px solid var(--border-light)',
-              }}
-            >
-              {step > currentStep ? '✓' : currentStep}
-            </div>
-          ))}
-        </div>
+        <WizardStepProgress currentStep={step} totalSteps={3} />
       </div>
 
       {/* STEP 1: Demographics and income */}

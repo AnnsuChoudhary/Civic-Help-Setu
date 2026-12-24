@@ -39,6 +39,11 @@ import ServiceSubmissionReviewModal from '../components/admin/ServiceSubmissionR
 import CrematoriumCorrectionQueue from '../components/admin/CrematoriumCorrectionQueue';
 import PdsObservationQueue from '../components/admin/PdsObservationQueue';
 import WaterTankerReviewQueue from '../components/admin/WaterTankerReviewQueue';
+import ClinicalEstablishmentReviewQueue from '../components/admin/ClinicalEstablishmentReviewQueue';
+import PatientRightsReviewQueue from '../components/admin/PatientRightsReviewQueue';
+import StudentGrievanceReviewQueue from '../components/admin/StudentGrievanceReviewQueue';
+import MedicinePriceReviewQueue from '../components/admin/MedicinePriceReviewQueue';
+import GroundwaterReviewQueue from '../components/groundwater/ReviewQueue';
 import TenderCorrectionQueue from '../components/admin/TenderCorrectionQueue';
 import CommunityFacilityCorrectionQueue from '../components/admin/CommunityFacilityCorrectionQueue';
 import LibraryCorrectionQueue from '../components/admin/LibraryCorrectionQueue';
@@ -46,6 +51,7 @@ import RentalCorrectionQueue from '../components/admin/RentalCorrectionQueue';
 import RoadHazardReviewQueue from '../components/admin/RoadHazardReviewQueue';
 import PedestrianBarrierReviewQueue from '../components/admin/PedestrianBarrierReviewQueue';
 import AddressChangeCorrectionQueue from '../components/admin/AddressChangeCorrectionQueue';
+import RuleConsole from '../components/admin/schemeRules/RuleConsole';
 import ProvenanceReviewQueue from '../components/admin/ProvenanceReviewQueue';
 import CivicReleaseProvenanceLedgerPanel from '../components/admin/CivicReleaseProvenanceLedgerPanel';
 import CivicChaosResiliencePanel from '../components/admin/CivicChaosResiliencePanel';
@@ -54,6 +60,7 @@ import SurveyAuditQueue from '../components/admin/SurveyAuditQueue';
 import PublicToiletReviewQueue from '../components/admin/PublicToiletReviewQueue';
 import TransitConcessionReviewQueue from '../components/admin/TransitConcessionReviewQueue';
 import FareRevisionReviewQueue from '../components/admin/FareRevisionReviewQueue';
+import VeterinaryReviewQueue from '../components/veterinary/ReviewQueue';
 import InclusiveEducationCorrectionReviewQueue from '../components/admin/InclusiveEducationCorrectionReviewQueue';
 import UnclaimedPropertyReviewQueue from '../components/admin/UnclaimedPropertyReviewQueue';
 import TradeLicenceNocCorrectionQueue from '../components/admin/TradeLicenceNocCorrectionQueue';
@@ -184,7 +191,7 @@ const Admin = () => {
   const [actionError, setActionError] = useState('');
   const [actionGuard] = useState(createActionGuard);
 
-  const { user, logout } = useAuth();
+  const { user, logout, getSessionToken } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
   const canImportServices = can('services.import', user);
@@ -1252,17 +1259,23 @@ const Admin = () => {
                   <TenderCorrectionQueue />
                 </div>
                 <CommunityFacilityCorrectionQueue />
-                <div style={{ marginTop: '2rem' }}>
-                  <WaterTankerReviewQueue />
-                </div>
-                <div style={{ marginTop: '2rem' }}>
-                  <RentalCorrectionQueue />
-                </div>
+<div style={{ marginTop: '2rem' }}>
+            <WaterTankerReviewQueue />
+          </div>
+          <ClinicalEstablishmentReviewQueue />
+          <PatientRightsReviewQueue />
+          <StudentGrievanceReviewQueue />
+          <MedicinePriceReviewQueue />
+          <GroundwaterReviewQueue />
+          <div style={{ marginTop: '2rem' }}>
+            <RentalCorrectionQueue />
+          </div>
                 <div style={{ marginTop: '2rem' }}>
                   <LibraryCorrectionQueue />
                 </div>
                 <TransitConcessionReviewQueue />
                 <FareRevisionReviewQueue />
+                <VeterinaryReviewQueue />
                 <InclusiveEducationCorrectionReviewQueue />
                 <UnclaimedPropertyReviewQueue />
                 <TradeLicenceNocCorrectionQueue />
@@ -1992,6 +2005,7 @@ const Admin = () => {
             {/* Knowledge Provenance Review Queue Tab (#777) */}
             {activeTab === 'provenance-reviews' && (
               <div>
+                <RuleConsole key={user?.id} getToken={getSessionToken} />
                 <ProvenanceReviewQueue />
               </div>
             )}

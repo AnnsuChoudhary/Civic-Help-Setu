@@ -8,6 +8,9 @@ const DirectoryEmptyState = ({
   totalServices,
   onReset,
   onClearSearch,
+  workspaceName = 'civic workspace',
+  recoveryHref = '/services',
+  recoveryLabel = 'Browse civic services',
 }) => {
   const trimmedQuery = typeof searchQuery === 'string' ? searchQuery.trim() : '';
   const hasSearch = trimmedQuery.length > 0;
@@ -29,6 +32,8 @@ const DirectoryEmptyState = ({
   const isFilterEmpty = !isCatalogueEmpty && !hasSearch && filtersActive;
 
   const handleClearSearch = onClearSearch || onReset;
+  const recoveryMessage = isCatalogueEmpty ? 'There is nothing to show in this ' + workspaceName + ' yet.' : isSearchEmpty ? 'Try a shorter phrase or remove a filter to broaden your results.' : 'Remove one or more filters to see additional records.';
+  const emptyStateContext = { catalogue: isCatalogueEmpty, search: isSearchEmpty, filtered: isFilterEmpty, hasRecoveryAction: Boolean(onReset || handleClearSearch) };
 
   let Icon = SearchX;
   let title = 'No Matching Civic Services Found';
@@ -103,7 +108,10 @@ const DirectoryEmptyState = ({
     <section
       className="glass-panel animate-fade-in"
       role="status"
-      aria-labelledby="directory-empty-title"
+      aria-live="polite" aria-atomic="true" aria-labelledby="directory-empty-title"
+      data-empty-state="civic-workspace"
+      data-empty-context={Object.keys(emptyStateContext).filter((key) => emptyStateContext[key]).join(" ")}
+      data-workspace-name={workspaceName}
       style={{
         textAlign: 'center',
         padding: 'clamp(2.5rem, 6vw, 4rem) clamp(1rem, 4vw, 2.5rem)',
@@ -161,6 +169,7 @@ const DirectoryEmptyState = ({
 
       {tips.length > 0 && (
         <ul
+          aria-label="Suggestions for finding a service"
           style={{
             textAlign: 'left',
             color: 'var(--text-secondary)',
@@ -180,6 +189,22 @@ const DirectoryEmptyState = ({
         </ul>
       )}
 
+      <div
+        className="w-full rounded-lg border border-slate-200 p-4 text-left"
+        style={{ maxWidth: '480px', background: 'var(--bg-surface, var(--bg-main))' }}
+        aria-label="Workspace recovery suggestions"
+      >
+        <h3 className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>Ways to continue</h3>
+        <ul className="mt-2 space-y-2 text-xs leading-5" style={{ color: 'var(--text-secondary)' }}>
+          <li className="flex items-start gap-2"><span aria-hidden="true">1.</span><span>Check whether the selected category or department is too narrow.</span></li>
+          <li className="flex items-start gap-2"><span aria-hidden="true">2.</span><span>Remove filters that are not essential to the task.</span></li>
+          <li className="flex items-start gap-2"><span aria-hidden="true">3.</span><span>Try the official service name or a shorter search phrase.</span></li>
+          <li className="flex items-start gap-2"><span aria-hidden="true">4.</span><span>Return to the directory if you are unsure which workspace to open.</span></li>
+        </ul>
+        <p className="mt-3 border-t border-slate-200 pt-3 text-xs leading-5" style={{ color: 'var(--text-secondary)' }}>
+          Empty results do not mean that a public service is unavailable or that an application has been rejected.
+        </p>
+      </div>
       {(showClearSearch || showResetFilters) && (
         <div
           style={{
@@ -233,6 +258,46 @@ const DirectoryEmptyState = ({
           )}
         </div>
       )}
+      <p style={{ color: 'var(--text-secondary)', fontSize: '0.82rem', lineHeight: 1.5, maxWidth: '480px', margin: 0 }}>
+        {recoveryMessage}
+      </p>
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.75rem', marginTop: '0.25rem' }}>
+        <a href={recoveryHref} className="btn btn-secondary" style={{ textDecoration: 'none' }}>
+          {recoveryLabel}
+        </a>
+        {onReset && !showResetFilters && !showClearSearch && (
+          <button type="button" onClick={onReset} className="btn btn-secondary">Refresh workspace</button>
+        )}
+      </div>
+      <p className="max-w-[480px] text-center text-xs leading-5" style={{ color: 'var(--text-secondary)' }}>
+        If this workspace normally contains records, refresh the page after checking your network connection.
+        A temporary loading or connectivity issue can look similar to an empty result.
+      </p>
+      <div className="sr-only" aria-live="polite" aria-atomic="true">
+        {isCatalogueEmpty ? 'The catalogue currently has no records.' : isSearchEmpty ? 'No records match the search.' : 'No records match the selected filters.'}
+      </div>
+      <div className="flex flex-wrap justify-center gap-2 text-xs" aria-label="Workspace state explanation">
+        {isCatalogueEmpty && <span className="rounded border border-slate-300 px-2 py-1">Catalogue empty</span>}
+        {isSearchEmpty && <span className="rounded border border-slate-300 px-2 py-1">Search returned no matches</span>}
+        {isFilterEmpty && <span className="rounded border border-slate-300 px-2 py-1">Filters narrowed the results</span>}
+      </div>
+      <div className="mt-1 flex flex-wrap justify-center gap-2" aria-label="Suggested next steps">
+        <span className="rounded-full border border-slate-300 px-3 py-1 text-xs" style={{ color: 'var(--text-secondary)' }}>Check spelling</span>
+        <span className="rounded-full border border-slate-300 px-3 py-1 text-xs" style={{ color: 'var(--text-secondary)' }}>Broaden location</span>
+        <span className="rounded-full border border-slate-300 px-3 py-1 text-xs" style={{ color: 'var(--text-secondary)' }}>Clear optional filters</span>
+      </div>
+      <p className="max-w-[480px] text-center text-xs leading-5" style={{ color: 'var(--text-secondary)' }}>
+        If you expected saved or previously entered records, confirm that you are signed into the correct account and that the selected workspace is the right one.
+      </p>
+      <p className="max-w-[480px] text-center text-xs leading-5" style={{ color: 'var(--text-secondary)' }}>
+        A missing item in this list does not mean that a government application, benefit or public record has been cancelled.
+      </p>
+      <p className="max-w-[480px] text-center text-xs leading-5" style={{ color: 'var(--text-secondary)' }}>
+        If this list represents a task queue, confirm that the correct account, category and status filter are selected before assuming the queue is empty.
+      </p>
+      <p className="max-w-[480px] text-center text-xs leading-5" style={{ color: 'var(--text-secondary)' }}>
+        Refreshing the workspace does not submit, delete or modify any application or public record.
+      </p>
     </section>
   );
 };

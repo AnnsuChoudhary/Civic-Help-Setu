@@ -1,0 +1,36 @@
+.poa-guide {
+  margin-block: 1rem;
+  padding: clamp(.8rem, 3vw, 1.6rem);
+  color: #15364a;
+  background: #f3faf9;
+  border: 1px solid #8ab9b6;
+  border-radius: 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.poa-guide summary { font-size: 1.12rem; font-weight: 700; cursor: pointer; }
+.poa-guide a { color: #005c68; text-decoration: underline; }
+.poa-guide :focus-visible { outline: 3px solid #b54c00; outline-offset: 3px; }
+.poa3942-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.poa3942-fields label, .poa-guide fieldset { min-width: 0; }
+.poa3942-fields select, .poa3942-actions button {
+  font: inherit;
+  padding: .6rem;
+  border: 1px solid #52767a;
+  border-radius: .45rem;
+  background: white;
+  color: #15364a;
+}
+.poa3942-fields select { display: block; width: 100%; }
+.poa3942-fields span { display: none; }
+.poa-guide fieldset label { display: flex; align-items: baseline; padding: .5rem; gap: .6rem; }
+.poa-guide input[type=checkbox] { width: 1rem; height: 1rem; flex: none; }
+.poa3942-actions button { margin: .3rem .6rem .3rem 0; cursor: pointer; }
+.poa3942-actions button:disabled { opacity: .6; cursor: default; }
+@media print {
+  body:has(.poa-guide[open]) :is(header, footer, nav, aside, .isa-page > :not(.poa-guide)),
+  .poa-guide .poa3942-actions, .poa3942-fields select { display: none !important; }
+  .poa3942-fields span { display: block; font-weight: bold; }
+  .poa-guide li a::after { content: " (" attr(href) ")"; }
+  .poa-guide { color: black; background: white; border: none; }
+}

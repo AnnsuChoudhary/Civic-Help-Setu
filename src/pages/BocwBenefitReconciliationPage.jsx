@@ -281,6 +281,9 @@ export default function BocwBenefitReconciliationPage({
           <span className="bocw-eyebrow">{t.eyebrow}</span>
           <h1>{t.pageTitle}</h1>
           <p className="bocw-subtitle">{t.pageSubtitle}</p>
+          <a href={`/learn/construction-worker-claims?state=${encodeURIComponent(workerInput.state)}`}>
+            Compare documents with a board response and plan follow-up
+          </a>
 
           <div className="bocw-toolbar no-print">
             <label className="bocw-control-group" htmlFor="bocw-lang-select">

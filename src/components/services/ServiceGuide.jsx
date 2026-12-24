@@ -1,4 +1,5 @@
-import { Sparkles } from 'lucide-react';
+import { Sparkles, AlertCircle, ArrowLeft } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import FocusModeToggle from '../common/FocusModeToggle';
 import CopyServiceInstructions from './CopyServiceInstructions';
 import OfficialSourcesList from './OfficialSourcesList';
@@ -11,8 +12,14 @@ import TermExplainer from '../TermExplainer';
 import RequirementNote from '../RequirementNote';
 import { getDocumentRequirements } from '../../services/requirementTypes';
 import ContentTypeBadge from './ContentTypeBadge';
+import SchemeEligibilityExplanationPanel from './SchemeEligibilityExplanationPanel';
+import './ServiceGuide.documents.css';
 
 const hasItems = (list) => Array.isArray(list) && list.length > 0;
+const getBenefitItems = (value) => {
+  if (Array.isArray(value)) return value.filter((item) => typeof item === 'string' && item.trim());
+  return typeof value === 'string' && value.trim() ? [value.trim()] : [];
+};
 
 /**
  * Build the list of sections that actually appear for this service.
@@ -22,6 +29,7 @@ export const buildGuideSections = (service) => {
   const sections = [];
   if (hasItems(service.warnings)) sections.push({ id: 'guide-warnings', label: 'Before you apply' });
   if (hasItems(service.eligibility)) sections.push({ id: 'guide-eligibility', label: 'Who can apply' });
+  if (getBenefitItems(service.benefits).length > 0) sections.push({ id: 'guide-benefits', label: 'Benefits' });
   if (hasItems(service.documents)) sections.push({ id: 'guide-documents', label: 'Documents you need' });
   if (hasItems(service.steps)) sections.push({ id: 'guide-steps', label: 'Application steps' });
   if (service.fees || service.processingTime) sections.push({ id: 'guide-fees', label: 'Fees and time' });
@@ -34,13 +42,75 @@ export const buildGuideSections = (service) => {
 // Full application guide for a service. The same content renders in both
 // layouts; focus mode only swaps the presentation class.
 const ServiceGuide = ({ service, focusMode = false, onToggleFocusMode, onMakeChecklist }) => {
+  if (!service || typeof service !== 'object') {
+    return (
+      <section className="service-guide service-guide--unavailable" role="alert" aria-labelledby="service-guide-unavailable-title" style={{ display: 'grid', gap: '0.75rem', padding: '1.25rem', border: '1px solid var(--border-main)', borderRadius: '0.85rem', background: 'var(--glass-bg)' }}>
+        <style>{`
+
+.service-guide--unavailable{box-sizing:border-box;display:grid;gap:.75rem;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.service-guide--unavailable h2{font-size:clamp(1.05rem,2.5vw,1.25rem);line-height:1.35;color:var(--text-primary);overflow-wrap:anywhere}
+.service-guide--unavailable p{max-width:70ch;font-size:.94rem;line-height:1.6}
+.service-guide--unavailable a{display:inline-flex;align-items:center;gap:.45rem;min-height:2.75rem;white-space:normal;touch-action:manipulation}
+.service-guide--unavailable a:hover{border-color:var(--accent-main)}
+.service-guide--unavailable a:active{transform:translateY(1px)}
+.service-guide--unavailable a:focus-visible{outline:3px solid var(--accent-main);outline-offset:3px}
+@media(max-width:560px){.service-guide--unavailable{padding:.9rem!important}.service-guide--unavailable a{width:100%;justify-content:center}}
+@media(max-width:380px){.service-guide--unavailable h2{font-size:1rem}.service-guide--unavailable p{font-size:.88rem}}
+@media(prefers-reduced-motion:reduce){.service-guide--unavailable *{transition:none!important;animation:none!important}}
+@media(prefers-contrast:more){.service-guide--unavailable{border-width:2px}}
+@media(forced-colors:active){.service-guide--unavailable{border:1px solid CanvasText;background:Canvas;color:CanvasText}.service-guide--unavailable a{border:1px solid LinkText}}
+
+      
+.service-guide--unavailable{box-sizing:border-box;display:grid;gap:.75rem;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.service-guide--unavailable h2{font-size:clamp(1.05rem,2.5vw,1.25rem);line-height:1.35;color:var(--text-primary);overflow-wrap:anywhere}
+.service-guide--unavailable p{max-width:70ch;font-size:.94rem;line-height:1.6}
+.service-guide--unavailable a{display:inline-flex;align-items:center;gap:.45rem;min-height:2.75rem;white-space:normal;touch-action:manipulation}
+.service-guide--unavailable a:hover{border-color:var(--accent-main)}
+.service-guide--unavailable a:active{transform:translateY(1px)}
+.service-guide--unavailable a:focus-visible{outline:3px solid var(--accent-main);outline-offset:3px}
+@media(max-width:560px){.service-guide--unavailable{padding:.9rem!important}.service-guide--unavailable a{width:100%;justify-content:center}}
+@media(max-width:380px){.service-guide--unavailable h2{font-size:1rem}.service-guide--unavailable p{font-size:.88rem}}
+@media(prefers-reduced-motion:reduce){.service-guide--unavailable *{transition:none!important;animation:none!important}}
+@media(prefers-contrast:more){.service-guide--unavailable{border-width:2px}}
+@media(forced-colors:active){.service-guide--unavailable{border:1px solid CanvasText;background:Canvas;color:CanvasText}.service-guide--unavailable a{border:1px solid LinkText}}
+
+.service-guide--unavailable{margin-block:1rem}
+.service-guide--unavailable h2{overflow-wrap:anywhere}
+.service-guide--unavailable p{margin:0}
+.service-guide--unavailable a{width:fit-content}
+.service-guide--unavailable a svg{flex:0 0 auto}
+@media(max-width:560px){.service-guide--unavailable a{width:100%}}
+@media(prefers-reduced-motion:reduce){.service-guide--unavailable a{transform:none!important}}
+@media(forced-colors:active){.service-guide--unavailable a{border:1px solid LinkText}}
+`}</style>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+          <AlertCircle size={20} aria-hidden="true" color="var(--warning, #d97706)" />
+          <p style={{margin:0,fontSize:'.82rem',color:'var(--text-secondary)',lineHeight:1.55}}>
+            If you reached this page from a saved link, the service directory can help you locate
+            the current guide. Do not rely on an incomplete or blank page to make an application decision.
+          </p>
+          <h2 id="service-guide-unavailable-title" style={{ margin: 0 }}>This service guide is temporarily unavailable</h2>
+        </div>
+        <p style={{ margin: 0, color: 'var(--text-secondary)', lineHeight: 1.6 }}>The guide content could not be displayed. This does not mean the service has been withdrawn or that you are ineligible. Return to the directory to choose another guide or try this page again later.</p>
+        <p style={{margin:0,fontSize:'.82rem',color:'var(--text-secondary)'}}>No application or eligibility decision can be made from this unavailable page.</p>
+        <p style={{margin:0,fontSize:'.82rem',color:'var(--text-secondary)'}}>The directory link below is the safe next step when this content cannot be loaded.</p>
+        <p style={{margin:0,fontSize:'.82rem',color:'var(--text-secondary)'}}>Please do not treat the absence of a guide as confirmation that an application route is closed.
+          Check the responsible department's current official portal for updated instructions.
+          The directory is the starting point for locating available service guidance.
+          Try again later if the guide is temporarily unavailable.</p>
+        <Link to="/services" className="btn btn-secondary" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', width: 'fit-content' }}><ArrowLeft size={15} aria-hidden="true" /> Back to services</Link>
+      </section>
+    );
+  }
   const { eligibility, documents, steps, fees, processingTime, warnings, dateGuidance, validityNote } = service;
+  const benefitItems = getBenefitItems(service.benefits);
   const requirements = getDocumentRequirements(service);
 
   return (
     <section
       className={`service-guide${focusMode ? ' service-guide--focus' : ''}`}
       aria-labelledby="service-guide-heading"
+      aria-describedby="service-guide-introduction"
     >
       <div className="service-guide__header">
         <h2 id="service-guide-heading">How to apply</h2>
@@ -67,20 +137,25 @@ const ServiceGuide = ({ service, focusMode = false, onToggleFocusMode, onMakeChe
         </div>
       )}
 
-      {hasItems(eligibility) && (
+      {hasItems(eligibility) ? (
         <div id="guide-eligibility" className="service-guide__block" tabIndex="-1">
-          <h3>Who can apply</h3>
+          <SchemeEligibilityExplanationPanel service={service} />
+        </div>
+      ) : null}
+
+      {benefitItems.length > 0 && (
+        <div id="guide-benefits" className="service-guide__block service-guide__benefits" tabIndex="-1">
+          <h3>Benefits</h3>
           <ContentTypeBadge type="official" />
           <ul>
-            {eligibility.map((item, i) => (
-              <li key={i}>{item}</li>
-            ))}
+            {benefitItems.map((benefit, index) => <li key={index}>{benefit}</li>)}
           </ul>
         </div>
       )}
 
       {hasItems(documents) && (
         <div id="guide-documents" className="service-guide__block" tabIndex="-1">
+          <SessionDocumentReadinessChecklist service={service} />
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.4rem' }}>
             <h3 style={{ margin: 0 }}>Documents you need</h3>
             {onMakeChecklist && (
@@ -102,17 +177,19 @@ const ServiceGuide = ({ service, focusMode = false, onToggleFocusMode, onMakeChe
             )}
           </div>
           <ContentTypeBadge type="official" />
-          <p className="req-intro">
+          <p className="req-intro service-guide__document-list-intro">
             Each item is labelled as an official requirement, a conditional
             requirement, an optional suggestion, or not verified.
           </p>
-          <ul>
+          <ul className="service-guide__documents">
             {documents.map((item, i) => {
               const terms = findJargonTerms(item);
               const topTerm = terms[0];
               return (
-                <li key={i}>
-                  <span>{item}</span>
+                <li key={i} className="service-guide__document-item">
+                  <div className="service-guide__document-main">
+                    <span className="service-guide__document-text">{item}</span>
+                  </div>
                   <RequirementNote requirement={requirements[i]} />
                   {topTerm && (
                     <>

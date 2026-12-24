@@ -114,3 +114,24 @@ describe('staleServiceReviewQueueService', () => {
     ).toThrow(/personal data/i);
   });
 });
+
+describe('future-dated service source verification', () => {
+  it('treats a future verification date as critical rather than fresh', () => {
+    const result = evaluateServiceStaleness(
+      { id: 'future-service', officialUrl: 'https://example.gov.in', lastVerified: '2027-01-01' },
+      { nowMs: Date.parse('2026-12-21T00:00:00Z') }
+    );
+    expect(result.severity).toBe('critical');
+    expect(result.ageDays).toBeNull();
+    expect(result.reasons).toContain('lastVerified date is in the future and cannot be used as evidence of freshness');
+  });
+
+  it('does not clamp invalid future dates to zero-day freshness in the queue', () => {
+    const [item] = listStaleServiceQueue({
+      services: [{ id: 'future-service', name: 'Future service', officialUrl: 'https://example.gov.in', lastVerified: '2027-01-01' }],
+      nowMs: Date.parse('2026-12-21T00:00:00Z'),
+    });
+    expect(item.severity).toBe('critical');
+    expect(item.ageDays).toBeNull();
+  });
+});

@@ -1,0 +1,68 @@
+.climate-ward .container {
+  max-width: 58rem;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.climate-ward :is(h1, h2, h3, p, label, details, .ward-grid, article) {
+  margin-block: 1rem;
+  display: block;
+}
+.climate-ward .ward-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.8rem;
+  padding: 0;
+  list-style: none;
+}
+.climate-ward :is(article, li, button) {
+  border: 1px solid var(--border-main, #879aa9);
+  border-radius: 1rem;
+  padding: 1rem;
+}
+.climate-ward .ward-grid article {
+  margin: 0;
+}
+.climate-ward [aria-current] {
+  border: 3px solid currentColor;
+}
+.climate-ward button {
+  background: #07594f;
+  color: white;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  margin: 0.4rem 0.4rem 0.4rem 0;
+  max-width: 100%;
+}
+.climate-ward .ward-grid button {
+  margin: 0;
+}
+.climate-ward button:disabled {
+  background: #505968;
+  cursor: not-allowed;
+}
+.climate-ward button:hover:enabled {
+  background: #06433d;
+}
+.climate-ward summary {
+  cursor: pointer;
+  text-decoration: underline;
+  padding-block: 0.65rem;
+}
+.climate-ward :focus-visible,
+.climate-ward h2:focus {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.climate-ward button:focus-visible {
+  outline-color: #07877e;
+}
+.climate-ward h2 {
+  scroll-margin-top: 7rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .climate-ward * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

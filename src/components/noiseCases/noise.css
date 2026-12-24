@@ -1,0 +1,42 @@
+.noise-cases {
+  margin-block: 1rem;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.noise-cases .nc-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+}
+.noise-cases label {
+  display: block;
+  min-width: 0;
+  margin-block: 0.75rem;
+}
+.noise-cases :is(input, select, textarea) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0.6rem;
+  font: inherit;
+}
+.noise-cases :is(button, summary, nav a) {
+  display: inline-block;
+  padding: 0.65rem;
+  margin: 0.25rem;
+  cursor: pointer;
+  max-width: 100%;
+}
+.noise-cases button {
+  color: white;
+  background: #15566c;
+  border: 0;
+  border-radius: 0.45rem;
+}
+.noise-cases summary {
+  text-decoration: underline;
+}
+.noise-cases :focus-visible {
+  outline: 3px solid #b45309;
+  outline-offset: 2px;
+}

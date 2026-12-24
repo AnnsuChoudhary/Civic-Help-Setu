@@ -1,11 +1,12 @@
 import { useState, useMemo } from 'react';
 import { MAX_SEARCH_LENGTH, MAX_ELIGIBILITY_LENGTH } from '../../utils/searchParams';
-import { Search, X, ArrowUpDown, RotateCcw } from 'lucide-react';
+import { Search, X, ArrowUpDown, RotateCcw, Loader2 } from 'lucide-react';
 import DepartmentFilterSelect from './DepartmentFilterSelect';
 import FeeAndSpeedFilter from './FeeAndSpeedFilter';
 import JurisdictionFilterSelect from './JurisdictionFilterSelect';
 import { useVoiceSearch } from '../../hooks/useVoiceSearch';
 import VoiceSearchPanel, { VoiceMicButton } from '../common/VoiceSearchPanel';
+import './FilterToolbar.responsive.css';
 
 const FilterToolbar = ({
   searchQuery,
@@ -23,6 +24,11 @@ const FilterToolbar = ({
   selectedState = 'All',
   selectedDistrict = 'All',
   districtOptions = [],
+  beneficiaryOptions = [],
+  selectedBeneficiary = 'All',
+  onBeneficiaryChange = () => {},
+  selectedScope = 'All',
+  onScopeChange = () => {},
   onStateChange = () => {},
   onDistrictChange = () => {},
   feeType = 'All',
@@ -32,6 +38,7 @@ const FilterToolbar = ({
   sortBy,
   onSortChange,
   totalResults,
+  isSearchPending = false,
   onResetFilters,
   hasActiveFilters,
 }) => {
@@ -48,6 +55,8 @@ const FilterToolbar = ({
     if (selectedDepartment && selectedDepartment !== 'All') count += 1;
     if (selectedState && selectedState !== 'All') count += 1;
     if (selectedDistrict && selectedDistrict !== 'All') count += 1;
+    if (selectedBeneficiary && selectedBeneficiary !== 'All') count += 1;
+    if (selectedScope && selectedScope !== 'All') count += 1;
     if (feeType && feeType !== 'All') count += 1;
     if (speedFilter && speedFilter !== 'All') count += 1;
     if (selectedMode && selectedMode !== 'All') count += 1;
@@ -60,12 +69,39 @@ const FilterToolbar = ({
     selectedDepartment,
     selectedState,
     selectedDistrict,
+    selectedBeneficiary,
+    selectedScope,
     feeType,
     speedFilter,
     selectedMode,
     eligibility,
     selectedDifficulty,
     sortBy,
+  ]);
+
+  const activeFilterChips = useMemo(() => {
+    const chips = [];
+    const add = (key, label, onRemove) => chips.push({ key, label, onRemove });
+    if (searchQuery) add('search', `Search: ${searchQuery}`, () => onSearchChange(''));
+    if (selectedDepartment && selectedDepartment !== 'All') add('department', `Department: ${selectedDepartment}`, () => onDepartmentChange('All'));
+    if (selectedState && selectedState !== 'All') add('state', `State: ${selectedState}`, () => onStateChange('All'));
+    if (selectedDistrict && selectedDistrict !== 'All') add('district', `District: ${selectedDistrict}`, () => onDistrictChange('All'));
+    if (selectedBeneficiary && selectedBeneficiary !== 'All') add('beneficiary', `Beneficiary: ${selectedBeneficiary}`, () => onBeneficiaryChange('All'));
+    if (selectedScope && selectedScope !== 'All') add('scope', `Scope: ${selectedScope}`, () => onScopeChange('All'));
+    if (feeType && feeType !== 'All') add('fee', `Fee: ${feeType}`, () => onFeeTypeChange('All'));
+    if (speedFilter && speedFilter !== 'All') add('speed', `Speed: ${speedFilter}`, () => onSpeedFilterChange('All'));
+    if (selectedMode && selectedMode !== 'All') add('mode', `Mode: ${selectedMode}`, () => onModeChange('All'));
+    if (eligibility.trim()) add('eligibility', `Eligibility: ${eligibility}`, () => onEligibilityChange(''));
+    if (selectedDifficulty && selectedDifficulty !== 'All') add('difficulty', `Difficulty: ${selectedDifficulty}`, () => onDifficultyChange('All'));
+    if (sortBy && sortBy !== 'relevance') add('sort', `Sort: ${sortBy}`, () => onSortChange('relevance'));
+    return chips;
+  }, [
+    searchQuery, onSearchChange, selectedDepartment, onDepartmentChange,
+    selectedState, onStateChange, selectedDistrict, onDistrictChange,
+    selectedBeneficiary, onBeneficiaryChange, selectedScope, onScopeChange,
+    feeType, onFeeTypeChange, speedFilter, onSpeedFilterChange,
+    selectedMode, onModeChange, eligibility, onEligibilityChange,
+    selectedDifficulty, onDifficultyChange, sortBy, onSortChange,
   ]);
 
   const chooseSuggestion = (suggestion) => {
@@ -109,6 +145,7 @@ const FilterToolbar = ({
     >
       {/* Top Section: Prominent Search Input & Status Summary */}
       <div
+        className="service-search-row"
         style={{
           display: 'flex',
           flexWrap: 'wrap',
@@ -118,6 +155,7 @@ const FilterToolbar = ({
         }}
       >
         <div
+          className="service-search-control"
           style={{ position: 'relative', flex: '1 1 340px' }}
           onBlur={(event) => {
             if (!event.currentTarget.contains(event.relatedTarget)) {
@@ -155,7 +193,7 @@ const FilterToolbar = ({
             aria-expanded={suggestionsOpen && searchSuggestions.length > 0}
             aria-controls={suggestionListId}
             aria-activedescendant={activeSuggestion >= 0 ? `service-suggestion-${activeSuggestion}` : undefined}
-            className="input-field"
+            className="input-field service-search-input"
             style={{
               padding: '0.75rem 5.4rem 0.75rem 3rem',
               fontSize: '0.95rem',
@@ -176,11 +214,12 @@ const FilterToolbar = ({
               alignItems: 'center',
               gap: '0.35rem',
             }}
+            className="service-search-actions"
           >
             {searchQuery && (
               <button
                 type="button"
-                onClick={() => onSearchChange('')}
+                onClick={(event) => { onSearchChange(''); event.currentTarget.closest('.service-search-control')?.querySelector('input')?.focus(); }}
                 aria-label="Clear search"
                 style={{
                   color: 'var(--text-tertiary)',
@@ -264,7 +303,7 @@ const FilterToolbar = ({
         </div>
 
         {/* Results Counter & Reset Filter Pill */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+        <div className="service-search-summary" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
           <div
             style={{
               display: 'inline-flex',
@@ -278,6 +317,19 @@ const FilterToolbar = ({
             <span>
               Showing <strong style={{ color: 'var(--text-primary)' }}>{totalResults}</strong> {totalResults === 1 ? 'service guide' : 'service guides'}
             </span>
+            {isSearchPending && (
+              <span
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+                aria-label="Service search progress"
+                aria-busy="true"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: 'var(--accent-main)', fontSize: '0.82rem', fontWeight: 600 }}
+              >
+                <Loader2 size={14} aria-hidden="true" className="animate-spin" />
+                Updating results…
+              </span>
+            )}
             {activeFilterCount > 0 && (
               <span
                 style={{
@@ -293,17 +345,20 @@ const FilterToolbar = ({
                   marginLeft: '0.25rem',
                 }}
                 aria-label={`${activeFilterCount} active filters`}
+                aria-live="polite"
+                aria-atomic="true"
               >
                 {activeFilterCount} active
               </span>
             )}
           </div>
 
-          {hasActiveFilters && (
+          {hasActiveFilters && activeFilterChips.length <= 1 && (
             <button
               type="button"
               onClick={onResetFilters}
               aria-label="Reset all filters"
+              title="Clear the search and every selected service filter"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -325,6 +380,34 @@ const FilterToolbar = ({
           )}
         </div>
       </div>
+
+      {activeFilterChips.length > 0 && (
+        <section className="active-filter-chips" aria-label="Active service filters">
+          <div className="active-filter-chips__header">
+            <h3>Active filters</h3>
+            {activeFilterChips.length > 1 && (
+              <button type="button" className="active-filter-chips__clear" onClick={onResetFilters}>
+                Clear all
+              </button>
+            )}
+          </div>
+          <ul className="active-filter-chips__list">
+            {activeFilterChips.map((chip) => (
+              <li key={chip.key}>
+                <button
+                  type="button"
+                  className="active-filter-chip"
+                  onClick={chip.onRemove}
+                  aria-label={`Remove ${chip.label} filter`}
+                >
+                  <span>{chip.label}</span>
+                  <X size={13} aria-hidden="true" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <VoiceSearchPanel
         voice={voice}
@@ -377,6 +460,21 @@ const FilterToolbar = ({
             onStateChange={onStateChange}
             onDistrictChange={onDistrictChange}
           />
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+          <label htmlFor="service-beneficiary-filter" style={{ fontSize: '0.78rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.5px', color: 'var(--text-tertiary)' }}>Beneficiary group</label>
+          <select id="service-beneficiary-filter" value={selectedBeneficiary} onChange={(event) => onBeneficiaryChange(event.target.value)} style={{ padding: '0.45rem 0.75rem', borderRadius: '0.6rem', border: '1px solid var(--border-light)', background: 'var(--glass-bg)', color: 'var(--text-primary)' }}>
+            <option value="All">All beneficiary groups</option>
+            {beneficiaryOptions.map((option) => <option key={option} value={option}>{option}</option>)}
+          </select>
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+          <label htmlFor="service-scope-filter" style={{ fontSize: '0.78rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.5px', color: 'var(--text-tertiary)' }}>Government scope</label>
+          <select id="service-scope-filter" value={selectedScope} onChange={(event) => onScopeChange(event.target.value)} style={{ padding: '0.45rem 0.75rem', borderRadius: '0.6rem', border: '1px solid var(--border-light)', background: 'var(--glass-bg)', color: 'var(--text-primary)' }}>
+            <option value="All">Central and state</option><option value="Central">Central</option><option value="State">State / district</option><option value="Local">Local body</option>
+          </select>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>

@@ -2,6 +2,7 @@ import React from 'react';
 import { ExternalLink, CheckCircle2, ShieldCheck, Lock } from 'lucide-react';
 import { inspectOfficialSource } from '../services/sourceVerificationService';
 import { safeHttpUrl } from '../utils/safeContent';
+import './SourceCard.css';
 
 const SourceCard = ({ source }) => {
   const inspected = inspectOfficialSource(source);
@@ -28,6 +29,7 @@ const SourceCard = ({ source }) => {
 
   return (
     <a
+      className="source-card-link"
       href={safeHttpUrl(inspected.cleanUrl) || undefined}
       target="_blank"
       rel="noopener noreferrer"
@@ -39,7 +41,10 @@ const SourceCard = ({ source }) => {
         padding: '1.25rem',
         borderRadius: '1rem',
         textDecoration: 'none',
-        transition: 'all 0.3s ease',
+        transition: 'border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease',
+        gap: '1rem',
+        minWidth: 0,
+        overflowWrap: 'anywhere',
         background: 'var(--glass-bg-subtle)',
         border: '1px solid var(--border-main)',
       }}
@@ -69,9 +74,19 @@ const SourceCard = ({ source }) => {
               {inspected.domain}
             </span>
           )}
+          <span style={{display:'block',marginTop:'.2rem',color:'var(--text-secondary)',fontSize:'.72rem',lineHeight:1.4}}>
+            {inspected.isGovDomain
+              ? 'Government domain · opens official source in a new tab'
+              : inspected.verified
+                ? 'Reviewed reference · opens source in a new tab'
+                : 'External reference · check the issuing organisation before relying on it'}
+          </span>
+          <span className="sr-only">
+            Link destination: {inspected.domain || 'external website'}. Opens in a new browser tab.
+          </span>
         </div>
       </div>
-      <ExternalLink size={16} color="var(--text-tertiary)" />
+      <span className="source-card-link__open" aria-hidden="true"><ExternalLink size={16} color="var(--text-tertiary)" /></span>
     </a>
   );
 };

@@ -35,6 +35,7 @@ import {
   Gift,
   Database,
   Building2,
+  BusFront,
   Route,
   Lightbulb,
   Leaf,
@@ -70,12 +71,14 @@ import { useNetwork } from '../context/NetworkContext';
 import { logDiagnostic } from '../utils/diagnostics';
 
 import LanguageSwitcher from './LanguageSwitcher';
+import NavCurrentState from './navigation/NavCurrentState';
 import PlainLanguageToggle from './common/PlainLanguageToggle';
 import FocusModeNavToggle from './common/FocusModeNavToggle';
 import OfflineCacheStatusModal from './common/OfflineCacheStatusModal';
 import EmergencyHelplineModal from './emergency/EmergencyHelplineModal';
 import VoiceSearchInput from './common/VoiceSearchInput';
 import MultilingualVoiceNavigationModal from './navigation/MultilingualVoiceNavigationModal';
+import MobileDrawerCloseControl from './navigation/MobileDrawerCloseControl';
 
 const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
   const [isOpen, setIsOpen] = useState(
@@ -130,10 +133,49 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/cooperative-housing') {
+        return (
+          normalizedPath === '/cooperative-housing' ||
+          normalizedPath === '/cooperative-housing-records' ||
+          normalizedPath === '/registrar-complaint-prep'
+        );
+      }
+
+      if (normalizedTarget === '/data-quality-lineage') {
+        return (
+          normalizedPath === '/data-quality-lineage' ||
+          normalizedPath === '/dataset-quality-portal' ||
+          normalizedPath === '/dataset-version-lineage'
+        );
+      }
+
+      if (normalizedTarget === '/utility-meter-evidence') {
+        return (
+          normalizedPath === '/utility-meter-evidence' ||
+          normalizedPath === '/meter-bill-correction' ||
+          normalizedPath === '/estimated-bill-evidence'
+        );
+      }
+
+      if (normalizedTarget === '/office-token-monitor') {
+        return (
+          normalizedPath === '/office-token-monitor' ||
+          normalizedPath === '/counter-disruption-monitor' ||
+          normalizedPath === '/services/office-token-monitor'
+        );
+      }
+
       if (normalizedTarget === '/early-intervention-directory') {
         return (
           normalizedPath === '/early-intervention-directory' ||
           normalizedPath === '/services/early-intervention-directory'
+        );
+      }
+
+      if (normalizedTarget === '/ddrs-directory') {
+        return (
+          normalizedPath === '/ddrs-directory' ||
+          normalizedPath === '/services/ddrs-directory'
         );
       }
 
@@ -144,6 +186,30 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/clinical-establishment-explorer') {
+        return (
+          normalizedPath === '/clinical-establishment-explorer' ||
+          normalizedPath === '/facility-disclosure-explorer' ||
+          normalizedPath === '/services/clinical-establishment-explorer'
+        );
+      }
+
+      if (normalizedTarget === '/patient-rights-workflow') {
+        return (
+          normalizedPath === '/patient-rights-workflow' ||
+          normalizedPath === '/medical-record-access-workflow' ||
+          normalizedPath === '/services/patient-rights-workflow'
+        );
+      }
+
+      if (normalizedTarget === '/medicine-price-control') {
+        return (
+          normalizedPath === '/medicine-price-control' ||
+          normalizedPath === '/essential-drug-price-comparison' ||
+          normalizedPath === '/services/medicine-price-control'
+        );
+      }
+
       if (normalizedTarget === '/product-recalls') {
         return (
           normalizedPath === '/product-recalls' ||
@@ -151,10 +217,46 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/weighbridge-calibration-guide') {
+        return (
+          normalizedPath === '/weighbridge-calibration-guide' ||
+          normalizedPath === '/public-weighbridge-calibration' ||
+          normalizedPath === '/weighbridge-complaint-guide'
+        );
+      }
+
+      if (normalizedTarget === '/university-grievance-ombudsperson') {
+        return (
+          normalizedPath === '/university-grievance-ombudsperson' ||
+          normalizedPath === '/student-grievance-tracker' ||
+          normalizedPath === '/services/university-grievance-ombudsperson'
+        );
+      }
+
       if (normalizedTarget === '/tenders') {
         return (
           normalizedPath === '/tenders' ||
           normalizedPath === '/tender-readiness'
+        );
+      }
+
+      if (normalizedTarget === '/bus-pass-navigator') {
+        return (
+          normalizedPath === '/bus-pass-navigator' ||
+          normalizedPath === '/bus-pass-eligibility-renewal' ||
+          normalizedPath === '/bus-concession-dispute'
+        );
+      }
+
+      if (normalizedTarget === '/community-facilities') {
+        return normalizedPath === '/community-facilities' || normalizedPath === '/facility-directory';
+      }
+
+      if (normalizedTarget === '/community-hall-dispute-assistant') {
+        return (
+          normalizedPath === '/community-hall-dispute-assistant' ||
+          normalizedPath === '/community-hall-booking-rules' ||
+          normalizedPath === '/hall-fee-cancellation-dispute'
         );
       }
 
@@ -182,11 +284,26 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/misinformation-triage-arena') {
+        return (
+          normalizedPath === '/misinformation-triage-arena' ||
+          normalizedPath === '/civic-misinformation-triage' ||
+          normalizedPath === '/verify-before-you-share'
+        );
+      }
+
       if (normalizedTarget === '/water-commons-simulator') {
         return (
           normalizedPath === '/water-commons-simulator' ||
           normalizedPath === '/water-commons' ||
           normalizedPath === '/watershed-simulation'
+        );
+      }
+
+      if (normalizedTarget === '/groundwater-compliance') {
+        return (
+          normalizedPath === '/groundwater-compliance' ||
+          normalizedPath === '/borewell-compliance'
         );
       }
 
@@ -396,6 +513,20 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/gharaunda-guide') {
+        return (
+          normalizedPath === '/gharaunda-guide' ||
+          normalizedPath === '/services/gharaunda-guide'
+        );
+      }
+
+      if (normalizedTarget === '/legal-guardianship-planner') {
+        return (
+          normalizedPath === '/legal-guardianship-planner' ||
+          normalizedPath === '/services/legal-guardianship-planner'
+        );
+      }
+
       if (normalizedTarget === '/learn/facility-maintenance-priority') {
         return (
           normalizedPath === '/learn/facility-maintenance-priority' ||
@@ -428,6 +559,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         return (
           normalizedPath === '/learn/heat-equity-detective' ||
           normalizedPath.startsWith('/learn/heat-equity-detective/')
+        );
+      }
+
+      if (normalizedTarget === '/learn/climate-adaptation-town-planner') {
+        return (
+          normalizedPath === '/learn/climate-adaptation-town-planner' ||
+          normalizedPath.startsWith('/learn/climate-adaptation-town-planner/')
         );
       }
 
@@ -712,10 +850,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         </span>
 
         {active ? (
-          <span
-            className="nav-drawer-indicator"
-            aria-hidden="true"
-          />
+          <NavCurrentState />
         ) : (
           <ChevronRight
             size={15}
@@ -951,9 +1086,9 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
             }}
           >
             {theme === 'dark' ? (
-              <Sun size={18} />
+              <Sun size={18} aria-hidden="true" />
             ) : (
-              <Moon size={18} />
+              <Moon size={18} aria-hidden="true" />
             )}
           </button>
 
@@ -985,9 +1120,9 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
             }}
           >
             {isOpen ? (
-              <X size={24} />
+              <X size={24} aria-hidden="true" />
             ) : (
-              <Menu size={24} />
+              <Menu size={24} aria-hidden="true" />
             )}
           </button>
         </div>
@@ -1040,6 +1175,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               maxWidth: '450px'
             }}
           >
+            <MobileDrawerCloseControl onClose={() => { setIsOpen(false); menuButtonRef.current?.focus(); }} />
             {/* USER PROFILE */}
             {user && (
               <div
@@ -1308,6 +1444,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/guides/inter-state-address-change',
+                label: 'Inter-State Address Change Checklist',
+                icon: MapPin
+              })}
+
+              {renderNavLink({
                 to: '/caregiver-benefits',
                 activeTarget: '/caregiver-benefits',
                 label: t('nav.caregiverBenefits', 'Caregiver Benefit Directory'),
@@ -1320,12 +1462,34 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: t('nav.samarthNavigator', 'Samarth Respite-Care Navigator'),
                 icon: Home
               })}
+              {renderNavLink({to: '/one-nation-one-ration-card-portability', activeTarget: '/one-nation-one-ration-card-portability', label: 'One Nation One Ration Card Portability', icon: BookOpen})}
+
+              {renderNavLink({
+                to: '/gharaunda-guide',
+                activeTarget: '/gharaunda-guide',
+                label: t('nav.gharaundaGuide', 'Gharaunda Adult Group-Home Guide'),
+                icon: Building2
+              })}
+
+              {renderNavLink({
+                to: '/legal-guardianship-planner',
+                activeTarget: '/legal-guardianship-planner',
+                label: t('nav.legalGuardianshipPlanner', 'Legal Guardianship LLC Planner'),
+                icon: Scale
+              })}
 
               {renderNavLink({
                 to: '/scholarship-reconciliation',
                 activeTarget: '/scholarship-reconciliation',
                 label: t('nav.scholarshipReconciliation', 'Scholarship Reconciliation'),
                 icon: GraduationCap
+              })}
+
+              {renderNavLink({
+                to: '/benefit-payment-reversal',
+                activeTarget: '/benefit-payment-reversal',
+                label: t('nav.benefitPaymentReversal', 'Benefit Payment Reversal'),
+                icon: ReceiptText
               })}
 
               {renderNavLink({
@@ -1353,6 +1517,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: t('nav.nearby', 'Nearby Centers'),
                 icon: MapPin
               })}
+              {renderNavLink({to: '/birth-record-parent-detail-correction', activeTarget: '/birth-record-parent-detail-correction', label: 'Birth Record Parent Detail Correction', icon: BookOpen})}
+
+              {renderNavLink({
+                to: '/office-token-monitor',
+                activeTarget: '/office-token-monitor',
+                label: t('nav.officeTokenMonitor', 'Office Token & Disruption Monitor'),
+                icon: MonitorCheck
+              })}
 
               {renderNavLink({
                 to: '/crematorium-directory',
@@ -1367,9 +1539,37 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/weighbridge-calibration-guide',
+                activeTarget: '/weighbridge-calibration-guide',
+                label: t('nav.weighbridgeCalibration', 'Weighbridge & Market Measurement'),
+                icon: Scale
+              })}
+
+              {renderNavLink({
                 to: '/water-tanker',
                 label: 'Water Tanker Tracker',
                 icon: Droplets
+              })}
+
+              {renderNavLink({
+                to: '/cooperative-housing',
+                activeTarget: '/cooperative-housing',
+                label: t('nav.cooperativeHousing', 'Cooperative Housing & Registrar'),
+                icon: Building2
+              })}
+
+              {renderNavLink({
+                to: '/data-quality-lineage',
+                activeTarget: '/data-quality-lineage',
+                label: t('nav.dataQualityPortal', 'Public Data Quality & Lineage'),
+                icon: Database
+              })}
+
+              {renderNavLink({
+                to: '/utility-meter-evidence',
+                activeTarget: '/utility-meter-evidence',
+                label: t('nav.utilityMeterEvidence', 'Meter & Estimated Bill Evidence'),
+                icon: ReceiptText
               })}
 
               {renderNavLink({
@@ -1383,6 +1583,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: t('nav.heatwaveActionDashboard', 'Heatwave Action Dashboard'),
                 icon: Sun
               })}
+              {renderNavLink({to: '/school-transfer-certificate-follow-up', activeTarget: '/school-transfer-certificate-follow-up', label: 'School Transfer Certificate Follow Up', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/learn/heat-equity-detective',
@@ -1410,15 +1611,29 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/groundwater-compliance',
+                label: 'Groundwater & Borewell Compliance',
+                icon: Droplets
+              })}
+
+              {renderNavLink({
                 to: '/pds-shops',
                 label: 'Fair Price Shops (PDS)',
                 icon: Store
               })}
+              {renderNavLink({to: '/school-disability-accommodation-planner', activeTarget: '/school-disability-accommodation-planner', label: 'School Disability Accommodation Planner', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/community-facilities',
                 label: 'Community Facilities',
                 icon: Home
+              })}
+
+              {renderNavLink({
+                to: '/community-hall-dispute-assistant',
+                activeTarget: '/community-hall-dispute-assistant',
+                label: t('nav.communityHallDispute', 'Community Hall Fee & Dispute Assistant'),
+                icon: Landmark
               })}
 
               {renderNavLink({
@@ -1447,11 +1662,19 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/ddrs-directory',
+                activeTarget: '/ddrs-directory',
+                label: t('nav.ddrsDirectory', 'DDRS Service Provider Directory'),
+                icon: HeartHandshake
+              })}
+
+              {renderNavLink({
                 to: '/product-recalls',
                 activeTarget: '/product-recalls',
                 label: t('nav.productRecalls', 'Product Recalls & Alerts'),
                 icon: ShieldAlert
               })}
+              {renderNavLink({to: '/scholarship-payment-troubleshooter', activeTarget: '/scholarship-payment-troubleshooter', label: 'Scholarship Payment Troubleshooter', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/inclusive-education-locator',
@@ -1472,6 +1695,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/bus-pass-navigator',
+                activeTarget: '/bus-pass-navigator',
+                label: t('nav.busPassNavigator', 'Bus Pass & Concession Navigator'),
+                icon: BusFront,
+              })}
+
+              {renderNavLink({
                 to: '/school-transfer-guide',
                 label: 'School Transfer & Equivalence',
                 icon: GraduationCap,
@@ -1488,6 +1718,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: t('nav.womenDisabilitySupport', 'Women & Disability Support'),
                 icon: HeartHandshake,
               })}
+              {renderNavLink({to: '/college-migration-eligibility-guide', activeTarget: '/college-migration-eligibility-guide', label: 'College Migration Eligibility Guide', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/niramaya-guide',
@@ -1527,6 +1758,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: t('nav.publicWorksTracker', 'Public Works Milestones'),
                 icon: ClipboardList
               })}
+              {renderNavLink({to: '/public-exam-access-support-request', activeTarget: '/public-exam-access-support-request', label: 'Public Exam Access Support Request', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/trade-licence-noc-planner',
@@ -1571,6 +1803,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: t('nav.formExplainer', 'Form Field Explainer'),
                 icon: HelpCircle
               })}
+              {renderNavLink({to: '/apprenticeship-profile-correction', activeTarget: '/apprenticeship-profile-correction', label: 'Apprenticeship Profile Correction', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/citizen-drafts',
@@ -1650,6 +1883,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: t('nav.publicAssetMystery', 'Public Asset Mystery'),
                 icon: Landmark
               })}
+              {renderNavLink({to: '/workplace-creche-access-complaints', activeTarget: '/workplace-creche-access-complaints', label: 'Workplace Creche Access Complaints', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/learn/pollution-evidence-quest',
@@ -1689,6 +1923,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: t('nav.upJanSunwai', 'UP Jan Sunwai & Hearings'),
                 icon: Calendar
               })}
+              {renderNavLink({to: '/maternity-benefit-readiness-planner', activeTarget: '/maternity-benefit-readiness-planner', label: 'Maternity Benefit Readiness Planner', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/environmental-consultation-builder',
@@ -1726,6 +1961,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: 'Carcass Removal & Receipt',
                 icon: ShieldAlert
               })}
+              {renderNavLink({to: '/unorganised-worker-profile-update', activeTarget: '/unorganised-worker-profile-update', label: 'Unorganised Worker Profile Update', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/noise-pollution-workspace',
@@ -1758,6 +1994,28 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/clinical-establishment-explorer',
+                activeTarget: '/clinical-establishment-explorer',
+                label: 'Clinical Establishment & Facility Explorer',
+                icon: HeartPulse
+              })}
+
+              {renderNavLink({
+                to: '/patient-rights-workflow',
+                activeTarget: '/patient-rights-workflow',
+                label: 'Patient Rights & Medical Record Access',
+                icon: HeartPulse
+              })}
+
+              {renderNavLink({
+                to: '/medicine-price-control',
+                activeTarget: '/medicine-price-control',
+                label: 'Medicine Price-Control & Essential Drugs',
+                icon: HeartPulse
+              })}
+              {renderNavLink({to: '/construction-worker-benefit-tracker', activeTarget: '/construction-worker-benefit-tracker', label: 'Construction Worker Benefit Tracker', icon: BookOpen})}
+
+              {renderNavLink({
                 to: '/learn/discharge-continuity-simulator',
                 activeTarget: '/learn/discharge-continuity-simulator',
                 label: t('nav.dischargeContinuitySimulator', 'Discharge Continuity Simulator'),
@@ -1781,10 +2039,16 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: Sun
               })}
               {renderNavLink({
+                to: '/misinformation-triage-arena',
+                label: t('nav.misinformationTriage', 'Misinformation Triage Arena'),
+                icon: ShieldCheck
+              })}
+              {renderNavLink({
                 to: '/forest-commons-game',
                 label: t('nav.forestCommonsGame', 'Forest Commons Game'),
                 icon: Trees
               })}
+              {renderNavLink({to: '/public-hospital-medical-record-copy-request', activeTarget: '/public-hospital-medical-record-copy-request', label: 'Public Hospital Medical Record Copy Request', icon: BookOpen})}
               {renderNavLink({
                 to: '/transit-rescue-game',
                 label: t('nav.transitRescueGame', 'Transit Network Rescue'),
@@ -1807,6 +2071,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: t('nav.captionQuest', 'Accessibility Caption Quest'),
                 icon: Captions
               })}
+              {renderNavLink({to: '/public-hospital-referral-follow-up', activeTarget: '/public-hospital-referral-follow-up', label: 'Public Hospital Referral Follow Up', icon: BookOpen})}
               {renderNavLink({
                 to: '/accessibility-route-builder',
                 label: t('nav.accessibilityRouteBuilder', 'Accessibility Route Builder'),
@@ -1836,6 +2101,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: 'Evidence Dossier & Integrity',
                 icon: FolderLock
               })}
+              {renderNavLink({to: '/public-ambulance-service-feedback', activeTarget: '/public-ambulance-service-feedback', label: 'Public Ambulance Service Feedback', icon: BookOpen})}
               {renderNavLink({
                 to: '/legal-sources',
                 label: 'Legal Source Review',
@@ -1868,6 +2134,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: 'Civic Data API',
                 icon: KeyRound
               })}
+              {renderNavLink({to: '/vaccination-record-correction', activeTarget: '/vaccination-record-correction', label: 'Vaccination Record Correction', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/track',
@@ -1906,6 +2173,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: t('nav.volunteer', 'Volunteer Coordination'),
                 icon: KeyRound
               })}
+              {renderNavLink({to: '/new-water-connection-application', activeTarget: '/new-water-connection-application', label: 'New Water Connection Application', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/ward-budget',
@@ -1943,6 +2211,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: t('nav.roadSafety', 'Road Safety Blackspots'),
                 icon: AlertTriangle
               })}
+              {renderNavLink({to: '/water-interruption-tanker-request-directory', activeTarget: '/water-interruption-tanker-request-directory', label: 'Water Interruption Tanker Request Directory', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/flood-board',
@@ -1966,6 +2235,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/tree-health',
                 activeTarget: '/tree-health',
                 label: t('nav.treeHealth', 'Tree Health Inventory'),
+                icon: Trees
+              })}
+
+              {renderNavLink({
+                to: '/learn/climate-adaptation-town-planner',
+                activeTarget: '/learn/climate-adaptation-town-planner',
+                label: t('nav.climateTownPlanner', 'Climate Adaptation Town Planner'),
                 icon: Trees
               })}
 
@@ -2002,12 +2278,229 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: KeyRound
               })}
 
+              {renderNavLink({ to: '/student-income-certificate-guide', label: 'Student Income Certificate Guide', icon: GraduationCap })}
+
+              {renderNavLink({ to: '/campus-road-safety', label: "Student Road Safety and Traffic Hazard Reporting Near Institutions", activeTarget: '/campus-road-safety' })}
+
+              {renderNavLink({ to: '/first-time-voter-guide', label: "Student Voter Registration and Electoral Literacy Guide for First-Time Voters", activeTarget: '/first-time-voter-guide' })}
+
+              {renderNavLink({ to: '/aadhaar-update', label: "Student Aadhaar Update Appointment and Document Checklist", activeTarget: '/aadhaar-update' })}
+
+              {renderNavLink({ to: '/student-community-certificate-guide', label: 'Student Community Certificate Guide', icon: GraduationCap })}
+
+              {renderNavLink({ to: '/student-domicile-residence-guide', label: 'Student Domicile & Residence Guide', icon: GraduationCap })}
+
+              {renderNavLink({ to: '/student-transport-concession-assistant', label: 'Student Transport Concession Assistant', icon: GraduationCap })}
+
+              {renderNavLink({ to: '/campus-harassment-reporting-guide', activeTarget: '/campus-harassment-reporting-guide', label: 'Campus Harassment Reporting Guide', icon: ShieldAlert })}
+
+              {renderNavLink({ to: '/coaching-edtech-complaint-guide', activeTarget: '/coaching-edtech-complaint-guide', label: 'Coaching and Ed-Tech Consumer Complaint Guide', icon: GraduationCap })}
+
+              {renderNavLink({ to: '/internship-offer-verification', activeTarget: '/internship-offer-verification', label: 'Internship Offer Verification', icon: GraduationCap })}
+
+              {renderNavLink({ to: '/internship-stipend-navigator', activeTarget: '/internship-stipend-navigator', label: 'Internship Stipend Delay Navigator', icon: GraduationCap })}
+
+              {renderNavLink({ to: '/internship-work-hours-safety', activeTarget: '/internship-work-hours-safety', label: 'Internship Work-Hours, Leave and Safety Guide', icon: GraduationCap })}
+
+              {renderNavLink({ to: '/internship-certificate-resolution', activeTarget: '/internship-certificate-resolution', label: 'Internship Certificate Resolution', icon: GraduationCap })}
+
+              {renderNavLink({
+                to: '/internship-agreement-bond',
+                activeTarget: '/internship-agreement-bond',
+                label: "Internship Agreement and Unfair Bond Clause Explainer",
+                icon: GraduationCap
+              })}
+              {renderNavLink({to: '/public-street-tree-hazard-reporting', activeTarget: '/public-street-tree-hazard-reporting', label: 'Public Street Tree Hazard Reporting', icon: BookOpen})}
+
+              {renderNavLink({ to: '/hostel-deposit-mess-billing', label: "Student Hostel Deposit Refund and Mess Billing Complaint Guide", activeTarget: '/hostel-deposit-mess-billing' })}
+              {renderNavLink({ to: '/bus-stop-accessibility', label: "Student Bus Stop and Last-Mile Accessibility Reporting Tool", activeTarget: '/bus-stop-accessibility' })}
+              {renderNavLink({ to: '/disability-udid-navigator', label: "Student Disability Certificate and UDID Access Navigator", activeTarget: '/disability-udid-navigator' })}
+
+              {renderNavLink({ to: '/campus-harassment-options', label: "Student Sexual Harassment at Higher-Education Institution Reporting Guide", activeTarget: '/campus-harassment-options' })}
+              {renderNavLink({ to: '/anti-ragging-support', label: "Student Anti-Ragging Complaint and Support Route Finder", activeTarget: '/anti-ragging-support' })}
+              {renderNavLink({
+                to: '/university-grievance-ombudsperson',
+                activeTarget: '/university-grievance-ombudsperson',
+                label: 'University Student Grievance & Ombudsperson Tracker',
+                icon: GraduationCap
+              })}
+              {renderNavLink({ to: '/abc-credit-transfer', label: "Student Academic Bank of Credits (ABC) Account and Credit Transfer Guide", activeTarget: '/abc-credit-transfer' })}
+              {renderNavLink({ to: '/student-record-mismatch', label: "Student Name and Date-of-Birth Record Mismatch Resolution Guide", activeTarget: '/student-record-mismatch' })}
+
+              {renderNavLink({ to: '/internship-hours-safety', label: "Internship Work-Hours, Leave and Safety Concern Guide", activeTarget: '/internship-hours-safety' })}
+              {renderNavLink({ to: '/internship-stipend-delay', label: "Internship Stipend Delay and Non-Payment Rights Navigator", activeTarget: '/internship-stipend-delay' })}
+
+              {renderNavLink({ to: '/internship-agreement-review', label: "Internship Agreement and Unfair Bond Clause Explainer", activeTarget: '/internship-agreement-review' })}
+
+              {renderNavLink({ to: '/mess-food-safety', label: "Student Mess Food Safety and Hygiene Complaint Route", activeTarget: '/mess-food-safety' })}
+              {renderNavLink({ to: '/government-hostel-admission', label: "Student Government Hostel Admission and Waiting-List Process Guide", activeTarget: '/government-hostel-admission' })}
+
+              {renderNavLink({ to: '/wildlife-rescue-routing', label: "Wildlife Rescue & Forest Department Routing", activeTarget: '/wildlife-rescue-routing' })}
+              {renderNavLink({ to: '/patient-medical-record-request', label: "Patient Medical Record Copy Request Guide", activeTarget: '/patient-medical-record-request' })}
+              {renderNavLink({ to: '/hospital-grievance-escalation', label: "Public Hospital Grievance & Escalation Guide", activeTarget: '/hospital-grievance-escalation' })}
+              {renderNavLink({ to: '/blood-bank-licence-directory', label: "Blood Bank Licence & Availability Sources", activeTarget: '/blood-bank-licence-directory' })}
+              {renderNavLink({ to: '/electricity-connection-navigator', label: "Electricity Connection, Load & Name Transfer Navigator", activeTarget: '/electricity-connection-navigator' })}
+              {renderNavLink({ to: '/plastic-producer-responsibility', label: "Plastic Waste Producer Responsibility Explainer", activeTarget: '/plastic-producer-responsibility' })}
+              {renderNavLink({ to: '/rooftop-solar-net-metering', label: "Rooftop Solar Net-Metering Application Guide", activeTarget: '/rooftop-solar-net-metering' })}
+              {renderNavLink({ to: '/lpg-connection-transfer-surrender', label: "LPG Connection Transfer & Surrender Guide", activeTarget: '/lpg-connection-transfer-surrender' })}
+              {renderNavLink({ to: '/public-bus-pass-comparison', label: "Public Bus Pass Eligibility & Renewal Comparison", activeTarget: '/public-bus-pass-comparison' })}
+              {renderNavLink({ to: '/railway-divyangjan-assistance', label: "Railway Divyangjan Assistance & Station Accessibility Guide", activeTarget: '/railway-divyangjan-assistance' })}
+              {renderNavLink({ to: '/public-ferry-disruption-board', label: "Public Ferry & Inland Water Transport Disruption Board", activeTarget: '/public-ferry-disruption-board' })}
+              {renderNavLink({ to: '/e-waste-collection-locator', label: "E-Waste Collection & Take-Back Locator", activeTarget: '/e-waste-collection-locator' })}
+              {renderNavLink({ to: '/biomedical-waste-authorisation', label: "Biomedical Waste Facility Authorisation Guide", activeTarget: '/biomedical-waste-authorisation' })}
+              {renderNavLink({ to: '/noise-permission-information', label: "Noise Permission & Public Notice Viewer", activeTarget: '/noise-permission-information' })}
+              {renderNavLink({ to: '/construction-dust-complaint-guide', label: "Construction Dust Complaint Evidence Guide", activeTarget: '/construction-dust-complaint-guide' })}
+              {renderNavLink({ to: '/public-health-facility-board', label: "Public Health Facility Service & Referral Board", activeTarget: '/public-health-facility-board' })}
+              {renderNavLink({ to: '/animal-birth-control-schedule', label: "Animal Birth Control Schedule & Coverage", activeTarget: '/animal-birth-control-schedule' })}
+              {renderNavLink({ to: '/clinical-establishment-lookup', label: "Clinical Establishment Registration Lookup Guide", activeTarget: '/clinical-establishment-lookup' })}
+              {renderNavLink({ to: '/public-tree-permission-guide', label: "Public Tree Pruning & Felling Permission Guide", activeTarget: '/public-tree-permission-guide' })}
+              {renderNavLink({ to: '/municipal-desilting-schedule', label: "Municipal Drain Desilting Schedule", activeTarget: '/municipal-desilting-schedule' })}
+              {renderNavLink({ to: '/public-toilet-feedback', label: "Public Toilet Condition & Feedback", activeTarget: '/public-toilet-feedback' })}
+              {renderNavLink({ to: '/sewer-septic-service-guide', label: "Sewer Connection & Septic Service Guide", activeTarget: '/sewer-septic-service-guide' })}
+              {renderNavLink({ to: '/municipal-water-connection-guide', label: "Municipal Water Connection & Meter Guide", activeTarget: '/municipal-water-connection-guide' })}
+              {renderNavLink({ to: '/rooftop-solar-net-metering', label: "Rooftop Solar Net-Metering Application Guide", activeTarget: '/rooftop-solar-net-metering' })}
+              {renderNavLink({ to: '/electricity-meter-testing-dispute', label: "Electricity Meter Testing & Billing Dispute Guide", activeTarget: '/electricity-meter-testing-dispute' })}
+              {renderNavLink({ to: '/public-library-access', label: "Student Public Library Membership and Digital Resource Access Guide", activeTarget: '/public-library-access' })}
+              {renderNavLink({ to: '/municipal-stormwater-reporting', label: "Stormwater Drain Blockage Reporting Guide", activeTarget: '/municipal-stormwater-reporting' })}
+              {renderNavLink({ to: '/placement-fee-fraud', label: "Student Recruitment Drive Fee and Placement Fraud Awareness", activeTarget: '/placement-fee-fraud' })}
+              {renderNavLink({ to: '/placement-cell-standards', label: "Student Placement Cell Service Standards and Complaint Route", activeTarget: '/placement-cell-standards' })}
+              {renderNavLink({ to: '/internship-agreement-review', label: "Internship Agreement and Unfair Bond Clause Explainer", activeTarget: '/internship-agreement-review' })}
+
+              {renderNavLink({ to: '/campus-electricity-complaint', label: "Student Campus Electricity and Power-Outage Service Complaint Guide", activeTarget: '/campus-electricity-complaint' })}
+              {renderNavLink({ to: '/campus-water-sanitation', label: "Student Campus Drinking Water and Sanitation Complaint Tracker", activeTarget: '/campus-water-sanitation' })}
+
+              {renderNavLink({
+                to: '/heatwave-shelter-directory',
+                label: 'Heatwave & Cold-Wave Shelter Directory',
+                icon: FileText
+              })}
+              {renderNavLink({to: '/rti-fee-payment-receipt-troubleshooter', activeTarget: '/rti-fee-payment-receipt-troubleshooter', label: 'Rti Fee Payment Receipt Troubleshooter', icon: BookOpen})}
+              {renderNavLink({
+                to: '/public-crematorium-booking',
+                label: 'Public Crematorium & Burial Ground Booking',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/birth-registration-correction',
+                label: 'Birth Registration Correction Guide',
+                icon: FileText
+              })}
+              {renderNavLink({to: '/government-document-download-signature-verification', activeTarget: '/government-document-download-signature-verification', label: 'Government Document Download Signature Verification', icon: BookOpen})}
+              {renderNavLink({
+                to: '/disaster-relief-compensation',
+                label: 'Disaster Relief Compensation Guide',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/fire-noc-renewal',
+                label: 'Fire NOC Renewal & Inspection Guide',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/community-facility-booking',
+                label: 'Public Park & Community Facility Booking',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/public-toilet-accessibility-audit',
+                label: 'Public Toilet Accessibility Audit Reporter',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/septic-worker-safety',
+                label: 'Septic Tank Worker Safety & Provider Verification',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/water-bill-arrears-rebate',
+                label: 'Municipal Water Bill Arrears & Rebate Guide',
+                icon: FileText
+              })}
+              {renderNavLink({to: '/public-service-portal-accessibility-feedback', activeTarget: '/public-service-portal-accessibility-feedback', label: 'Public Service Portal Accessibility Feedback', icon: BookOpen})}
+              {renderNavLink({
+                to: '/land-map-discrepancy',
+                label: 'Digitised Land Map Boundary Discrepancy Reporting',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/land-mutation-followup',
+                label: 'Land Record Mutation Application & Status Follow-up',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/occupancy-completion-certificate',
+                label: 'Occupancy & Completion Certificate Navigator',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/building-plan-approval',
+                label: 'Municipal Building Plan Approval Status Guide',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/property-tax-objection',
+                label: 'Municipal Property Tax Assessment Objection',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/vendor-digital-payment-grievance',
+                label: 'Street Vendor Digital Payment Grievance',
+                icon: FileText
+              })}
+              {renderNavLink({to: '/multilingual-government-form-glossary', activeTarget: '/multilingual-government-form-glossary', label: 'Multilingual Government Form Glossary', icon: BookOpen})}
+              {renderNavLink({
+                to: '/migrant-worker-continuity',
+                label: 'Migrant Worker Inter-State Document & Benefit Continuity',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/domestic-worker-welfare',
+                label: 'Domestic Worker Welfare & Complaint Authority Finder',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/street-vendor-certificate',
+                label: 'Street Vendor Certificate of Vending Process',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/gig-worker-security',
+                label: 'Gig & Platform Worker Social-Security Directory',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/eshram-profile-correction',
+                label: 'e-Shram Profile Correction & Service Handoff',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/construction-worker-welfare',
+                label: 'Construction Worker Welfare Board Renewal',
+                icon: FileText
+              })}
+              {renderNavLink({to: '/official-scheme-notice-archive', activeTarget: '/official-scheme-notice-archive', label: 'Official Scheme Notice Archive', icon: BookOpen})}
+              {renderNavLink({
+                to: '/ration-portability-troubleshooter',
+                label: 'One Nation One Ration Card Portability Troubleshooter',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/ration-household-correction',
+                label: 'Ration Card Household Member Correction Workflow',
+                icon: FileText
+              })}
+              {renderNavLink({
+                to: '/pds-inspection-disclosure',
+                label: 'Public Distribution Shop Inspection & Stock Disclosure',
+                icon: FileText
+              })}
               {renderNavLink({
                 to: '/international-support',
                 activeTarget: '/international-support',
                 label: 'International Support Navigator',
                 icon: Globe2
               })}
+              {renderNavLink({ to: '/nsoc26-guides', activeTarget: '/nsoc26-guides', label: 'Guide', icon: BookOpen })}
             </div>
 
             {/* PERSONAL ACCOUNT */}

@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { Globe, Check } from 'lucide-react';
 import { useLanguage, SUPPORTED_LANGUAGES } from '../context/LanguageContext';
 import { FALLBACK_NOTE, getLanguageAnnouncement, getUiCoverage } from '../utils/translationCoverage';
+import LanguageSelectorHint from './LanguageSelectorHint';
 
 const LanguageSwitcher = ({ variant = 'default', defaultOpen = false }) => {
   const { language, setLanguage, resetLanguage } = useLanguage();
@@ -76,6 +77,7 @@ const LanguageSwitcher = ({ variant = 'default', defaultOpen = false }) => {
           {activeLang.badge}
         </span>
       </button>
+      <LanguageSelectorHint languageName={activeLang.label} />
 
       {isOpen && (
         <div

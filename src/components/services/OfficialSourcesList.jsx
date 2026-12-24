@@ -2,13 +2,15 @@ import React from 'react';
 import { ExternalLink, ShieldCheck, CheckCircle2, AlertCircle, Building2, Calendar, Lock } from 'lucide-react';
 import { getServiceSourceMetadata } from '../../services/sourceVerificationService';
 import { safeHttpUrl } from '../../utils/safeContent';
+import './OfficialSourcesList.redirects.css';
+import { SERVICE_ACTION_LABELS } from '../../utils/serviceActionLabels';
 
 const OfficialSourcesList = ({ service, onReportMissingSource }) => {
   const { sources, formattedLastVerified, freshness, hasSources } = getServiceSourceMetadata(service);
 
   return (
     <div
-      className="card"
+      className="card official-sources-list"
       style={{
         border: '1px solid var(--border-main)',
         background: 'var(--bg-surface, var(--bg-main))',
@@ -94,6 +96,7 @@ const OfficialSourcesList = ({ service, onReportMissingSource }) => {
           {sources.map((src, idx) => (
             <a
               key={idx}
+              className="official-source-card"
               href={safeHttpUrl(src.cleanUrl) || undefined}
               target="_blank"
               rel="noopener noreferrer"
@@ -164,8 +167,10 @@ const OfficialSourcesList = ({ service, onReportMissingSource }) => {
                   )}
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', color: 'var(--accent-main)' }}>
-                    <span style={{ fontSize: '0.75rem', fontWeight: '600' }}>Visit Portal</span>
-                    <ExternalLink size={13} />
+                    <span className="official-source-card__visit-label" style={{ fontSize: '0.75rem', fontWeight: '600' }}>
+                      {SERVICE_ACTION_LABELS.visitOfficialPortal}
+                    </span>
+                    <ExternalLink size={13} aria-hidden="true" focusable="false" />
                   </div>
                 </div>
 
@@ -175,7 +180,7 @@ const OfficialSourcesList = ({ service, onReportMissingSource }) => {
                 </h4>
 
                 {/* Domain & Path info */}
-                <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', fontFamily: 'monospace' }}>
+                <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', fontFamily: 'monospace' }} className="official-source-card__domain">
                   {src.domain}
                 </p>
               </div>
@@ -223,6 +228,7 @@ const OfficialSourcesList = ({ service, onReportMissingSource }) => {
 
       {/* Safety Navigation Disclaimer */}
       <div
+        className="official-source-redirect-note"
         style={{
           display: 'flex',
           alignItems: 'center',
@@ -237,7 +243,7 @@ const OfficialSourcesList = ({ service, onReportMissingSource }) => {
       >
         <Lock size={14} color="#3b82f6" style={{ flexShrink: 0 }} />
         <span>
-          <strong>Safe Navigation Notice:</strong> External links redirect to authorized government portals in a new tab. Always verify the address bar displays an authentic <code>.gov.in</code> or <code>.nic.in</code> domain before providing biometric, identity, or payment credentials.
+          <strong>Safe Navigation Notice:</strong> Selecting a portal opens an external website in a new browser tab; this Civic Help Setu page remains open. Before entering information, check that the address bar shows the expected official service domain and an authentic <code>.gov.in</code> or <code>.nic.in</code> domain before providing biometric, identity, or payment credentials.
         </span>
       </div>
     </div>

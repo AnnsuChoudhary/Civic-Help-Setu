@@ -229,7 +229,7 @@ const TermExplainer = ({
                   padding: '0.3rem',
                 }}
               >
-                <X size={20} />
+                <X size={20} aria-hidden="true" />
               </button>
             </div>
 

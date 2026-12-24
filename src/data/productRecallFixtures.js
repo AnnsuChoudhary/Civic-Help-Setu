@@ -1,6 +1,6 @@
 /**
  * Reusable domain models, realistic recall fixtures, contextual glossary, and
- * human-review seed records for Issue #3823:
+ * test-only examples for Issue #3823:
  * Consumer Product Recall and Unsafe Goods Public Alert Aggregator.
  *
  * Design principles:
@@ -12,6 +12,9 @@
  *   unverified user-submitted observations.
  */
 
+// Preserve the original catalogue export for existing consumers.
+export { PRODUCT_RECALL_RECORDS } from './productRecallNotices.js';
+
 export const RECALL_RECORD_ORIGINS = Object.freeze({
   OFFICIAL_REGULATOR: 'official_regulator',
   OFFICIAL_MANUFACTURER: 'official_manufacturer',
@@ -19,6 +22,7 @@ export const RECALL_RECORD_ORIGINS = Object.freeze({
 });
 
 export const RECALL_STATUSES = Object.freeze([
+  'published_notice',
   'active_recall',
   'amended',
   'superseded',
@@ -290,7 +294,7 @@ export const USER_JOURNEY_STEPS = Object.freeze([
 ]);
 
 /**
- * Realistic dated fixtures covering:
+ * Test data only. Never publish these examples as official recalls. Covers:
  * - National active recall with exact model/batch ranges & extracted clauses
  * - Superseded + Amended notice pair with supersession chain
  * - State-level & District-level recalls (jurisdiction differences)
@@ -299,7 +303,7 @@ export const USER_JOURNEY_STEPS = Object.freeze([
  * - Stale (>180 days) & incomplete notice (missing deadline/batch/fee)
  * - Awaiting-verification notice with missing official URL & unknown jurisdiction
  */
-export const PRODUCT_RECALL_RECORDS = Object.freeze([
+export const SYNTHETIC_RECALL_FIXTURES = Object.freeze([
   {
     id: 'recall-ccpa-2026-cooker-01',
     canonicalGroupId: 'grp-cooker-pc500-2026',
@@ -927,48 +931,5 @@ export const PRODUCT_RECALL_RECORDS = Object.freeze([
     supersededById: null,
     supersessionHistory: [],
     conflicts: [],
-  },
-]);
-
-export const INITIAL_HUMAN_REVIEW_ITEMS = Object.freeze([
-  {
-    reviewId: 'rev-conflict-cdsco-glm-01',
-    category: 'conflict_resolution',
-    relatedRecordId: 'recall-cdsco-2026-glucometer-conflict',
-    summary:
-      'Resolve batch mismatch between CDSCO Alert (GLM-26-B1..B4) and MedSense field note (GLM-26-B2 only).',
-    proposedUpdate:
-      'Keep all four batches flagged as high-caution until CDSCO publishes an official corrigendum or amendment.',
-    submittedByRole: 'triage_analyst',
-    status: 'pending_review',
-    createdAt: '2026-11-16T10:30:00.000Z',
-    auditHistory: [
-      {
-        at: '2026-11-16T10:30:00.000Z',
-        action: 'created',
-        actorRole: 'triage_analyst',
-        note: 'Conflict automatically queued after manufacturer field note diverged from CDSCO batch list.',
-      },
-    ],
-  },
-  {
-    reviewId: 'rev-clause-pc500-02',
-    category: 'extracted_clause',
-    relatedRecordId: 'recall-ccpa-2026-cooker-01',
-    summary:
-      'Verify extracted clause cl-pc500-2 confirming whether CCPA bulletin specifies any return cut-off date.',
-    proposedUpdate:
-      'Confirmed bulletin text has no cut-off date; keep deadline field null and visibly labeled "Not specified".',
-    submittedByRole: 'clause_extractor',
-    status: 'pending_review',
-    createdAt: '2026-11-28T09:15:00.000Z',
-    auditHistory: [
-      {
-        at: '2026-11-28T09:15:00.000Z',
-        action: 'created',
-        actorRole: 'clause_extractor',
-        note: 'Clause extracted from CCPA PDF summary; awaiting human check against original PDF.',
-      },
-    ],
   },
 ]);

@@ -1,0 +1,80 @@
+.ad-evidence .container {
+  max-width: 62rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.ad-evidence :is(h1, h2, h3, p, li, fieldset) {
+  margin-block: 1rem;
+}
+.ad-evidence .ad-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+}
+.ad-evidence :is(article, fieldset) {
+  min-width: 0;
+  border: 1px solid var(--border-main, #879aa9);
+  padding: 1rem;
+  border-radius: 0.8rem;
+}
+.ad-evidence article {
+  border-top: 4px solid #168577;
+}
+.ad-evidence article h3 {
+  margin-top: 0;
+}
+.ad-evidence label {
+  display: block;
+  min-width: 0;
+}
+.ad-evidence fieldset label {
+  padding: 0.5rem 0;
+  cursor: pointer;
+}
+.ad-evidence legend {
+  font-weight: bold;
+}
+.ad-evidence :is(input:not([type='checkbox']), textarea, select) {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 0.45rem;
+  padding: 0.65rem;
+  margin-top: 0.35rem;
+}
+.ad-evidence textarea {
+  resize: vertical;
+}
+.ad-evidence button {
+  font: inherit;
+  color: white;
+  background: #114d63;
+  border: 1px solid transparent;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  border-radius: 0.6rem;
+  margin: 0.4rem 0.5rem 0.4rem 0;
+  max-width: 100%;
+}
+.ad-evidence button:disabled {
+  background: #515b65;
+  cursor: not-allowed;
+}
+.ad-evidence :focus-visible {
+  outline: 3px solid #168577;
+  outline-offset: 3px;
+}
+.ad-evidence a {
+  text-decoration: underline;
+}
+.ad-evidence label {
+  margin-block: 0.8rem;
+}
+.ad-evidence .ad-grid label {
+  margin-bottom: 0;
+}

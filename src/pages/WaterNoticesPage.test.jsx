@@ -51,4 +51,10 @@ describe('WaterNoticesPage', () => {
     expect(host.querySelectorAll('article')).toHaveLength(2);
     expect(host.querySelectorAll('article a')).toHaveLength(2);
   });
+
+  it('renders the integrated #3838 transparency board alongside water notices', () => {
+    render({ notices: [] });
+    expect(host.textContent).toContain('Public Water Supply Interruption Notice & Tanker Allocation Transparency Board');
+    expect(host.textContent).toContain('Open Municipal Water Tanker Tracker');
+  });
 });

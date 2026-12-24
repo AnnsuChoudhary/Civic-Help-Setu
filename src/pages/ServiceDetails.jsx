@@ -1,14 +1,27 @@
+import ServiceShortlistControls from '../components/services/ServiceShortlistControls';
+import CopyGuideLinkButton from '../components/services/CopyGuideLinkButton';
+import ExternalPortalLinkNotice from '../components/services/ExternalPortalLinkNotice';
+import ServiceUpdateHistoryPanel from '../components/services/ServiceUpdateHistoryPanel';
+import ServiceUsefulnessPrompt from '../components/services/ServiceUsefulnessPrompt';
+import './ServiceDetails.responsive-tables.css';
 import { useEffect, useState } from 'react';
+import ServiceSourceCitationDrawer from '../components/services/ServiceSourceCitationDrawer';
+import ServiceProcessTimeline from '../components/services/ServiceProcessTimeline';
+import DocumentTypeExplainer from '../components/services/DocumentTypeExplainer';
+import EligibilityGlossaryLinks from '../components/services/EligibilityGlossaryLinks';
+import PlatformGuidanceNotice from '../components/services/PlatformGuidanceNotice';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { AlertOctagon, ArrowLeft, Bookmark, Calculator, Check, Link2, Printer, Share2, Zap, Users, Eye, CheckSquare, FileText, Sparkles, RotateCcw, Edit2, ShieldCheck, Mail, Leaf, Navigation, GitFork, ShieldAlert, Layers } from 'lucide-react';
 import { getServiceById } from '../services/serviceCatalog';
 import RetiredServiceNotice from '../components/common/RetiredServiceNotice';
 import ServiceQrHandout from '../components/services/ServiceQrHandout';
+import { recordRecentService } from '../services/recentServicesService';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import UntranslatedBadge from '../components/common/UntranslatedBadge';
 import { useFocusMode } from '../hooks/useFocusMode';
 import ServiceGuide from '../components/services/ServiceGuide';
+import ServiceDescription from '../components/services/ServiceDescription';
 import { buildGuideSections } from '../components/services/ServiceGuide';
 import ServiceSectionNav from '../components/services/ServiceSectionNav';
 import Checklist from '../components/Checklist';
@@ -130,6 +143,10 @@ const ServiceDetails = ({ previewService = null }) => {
     : (customChecklistState ?? readServiceChecklist(id));
 
   const isSaved = Boolean(service && getSavedServices().some((s) => s.id === service.id));
+
+  useEffect(() => {
+    if (!isPreview && service?.id) recordRecentService(service.id);
+  }, [isPreview, service?.id]);
 
   useEffect(() => {
     if (!linkCopied) return undefined;
@@ -352,6 +369,7 @@ const ServiceDetails = ({ previewService = null }) => {
                 {service.shortDescription}
               </p>
               <ServiceSimplifier key={service.id} service={service} />
+              <PlatformGuidanceNotice />
               <div style={{ marginTop: '0.75rem', display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
                 <UntranslatedBadge />
                 <DataFreshnessTrustBadge service={service} />
@@ -359,7 +377,12 @@ const ServiceDetails = ({ previewService = null }) => {
                 <NoticeBadge serviceId={service.id} serviceName={service.name} />
               </div>
               <ServiceAvailabilityNotice serviceId={service.id} serviceName={service.name} />
+              <ServiceSourceCitationDrawer service={service} />
+              <ServiceUpdateHistoryPanel service={service} />
+              <ServiceProcessTimeline service={service} />
 
+              <DocumentTypeExplainer service={service} />
+              <EligibilityGlossaryLinks service={service} />
               <DeadlineCalendar serviceId={service.id} />
             </div>
 
@@ -499,6 +522,9 @@ const ServiceDetails = ({ previewService = null }) => {
 
                   {linkCopied ? 'Copied' : 'Copy link'}
                 </button>
+                <span className="sr-only" role="status" aria-live="polite" aria-atomic="true" aria-label="Copy confirmation">
+                  {linkCopied ? 'Service link copied to clipboard.' : ''}
+                </span>
 
                 <button
                   type="button"
@@ -548,6 +574,8 @@ const ServiceDetails = ({ previewService = null }) => {
                   Share by email
                 </button>
               </div>
+
+              <ServiceShortlistControls service={service} />
 
               <button
                 type="button"
@@ -632,6 +660,8 @@ const ServiceDetails = ({ previewService = null }) => {
                 <Users size={16} />
                 <span>Handoff to Helper</span>
               </button>
+
+              <CopyGuideLinkButton serviceName={service.name} />
 
               <button
                 type="button"
@@ -735,6 +765,8 @@ const ServiceDetails = ({ previewService = null }) => {
             </div>
           </div>
 
+          <ExternalPortalLinkNotice serviceName={service.name} portalUrl={service.officialUrl || service.applyUrl || service.sourceUrl} />
+
           <div
             style={{
               marginTop: '2rem',
@@ -751,16 +783,10 @@ const ServiceDetails = ({ previewService = null }) => {
               Overview
             </h2>
 
-            <p
-              style={{
-                color: 'var(--text-secondary)',
-                lineHeight: '1.7',
-              }}
-            >
-              {service.description ||
-                service.shortDescription ||
-                'Details for this service are available in the programme information.'}
-            </p>
+            <ServiceDescription
+              description={service.description || service.shortDescription}
+              fallback="Details for this service are available in the programme information."
+            />
 
             {/* Explainable terms used in the service description */}
             {(() => {
@@ -1502,13 +1528,14 @@ const ServiceDetails = ({ previewService = null }) => {
                   Accessible Reader Preferences
                 </button>
               </div>
-              <div style={readerStyle}>
+              <div className="service-details__responsive-content" style={readerStyle}>
                 <ServiceGuide
                   service={service}
                   focusMode={focusMode}
                   onToggleFocusMode={toggleFocusMode}
                   onMakeChecklist={() => setShowMakeChecklistModal(true)}
                 />
+                {!isPreview && <ServiceUsefulnessPrompt serviceId={service.id} />}
               </div>
             </>
           )}

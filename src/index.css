@@ -9,11 +9,14 @@
   --bg-tag: #1c1c22;
   
   --text-primary: #ffffff;
-  --text-secondary: #a1a1aa;
-  --text-tertiary: #71717a;
+  --text-secondary: #b4b4bd;
+  --text-tertiary: #a1a1aa;
+  --text-muted: #b4b4bd;
+  --border-interactive: rgba(255, 255, 255, 0.28);
   
   --accent-light: rgba(56, 189, 248, 0.1);
   --accent-main: #38bdf8;
+  --focus-ring: #7dd3fc;
   --accent-hover: #7dd3fc;
   
   --grad-start: #38bdf8;
@@ -45,6 +48,10 @@
   --font-sans: 'Inter', system-ui, sans-serif;
   
   --max-w-content: 1200px;
+  --page-max-width: 1200px;
+  --page-gutter: clamp(1rem, 4vw, 2rem);
+  --section-space-y: clamp(3rem, 6vw, 6rem);
+  --content-gap: clamp(1rem, 2.5vw, 2rem);
 
   /* Nearby Offices map panel (InteractiveOfficeMap) */
   --map-panel-bg: #1e293b;
@@ -69,11 +76,14 @@
   --bg-tag: #f4f4f5;
   
   --text-primary: #09090b;
-  --text-secondary: #52525b;
-  --text-tertiary: #71717a;
+  --text-secondary: #45454f;
+  --text-tertiary: #52525b;
+  --text-muted: #45454f;
+  --border-interactive: rgba(0, 0, 0, 0.3);
   
   --accent-light: rgba(14, 165, 233, 0.1);
   --accent-main: #0ea5e9;
+  --focus-ring: #075985;
   --accent-hover: #0284c7;
   
   --grad-start: #0ea5e9;
@@ -129,9 +139,9 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 /* Layout & Spacing */
 .container {
   width: 100%;
-  max-width: var(--max-w-content);
+  max-width: var(--page-max-width, var(--max-w-content));
   margin: 0 auto;
-  padding: 0 2rem;
+  padding-inline: var(--page-gutter);
   box-sizing: border-box;
 }
 
@@ -154,7 +164,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 
 .section {
-  padding: 6rem 0;
+  padding-block: var(--section-space-y);
   position: relative;
   z-index: 10;
 }
@@ -177,16 +187,16 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   justify-content: space-between;
 }
 
-.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
-.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--content-gap); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--content-gap); }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--content-gap); }
 
 @media (max-width: 992px) {
   .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 768px) {
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
-  .section { padding: 4rem 0; }
+  .section { padding-block: var(--section-space-y); }
 }
 
 /* Typography */
@@ -233,10 +243,27 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: var(--border-light);
+  background: var(--glass-bg-hover);
+  border-color: var(--border-interactive);
   transform: translateY(-2px);
   box-shadow: var(--shadow-glow);
+}
+
+.btn-secondary:focus-visible,
+.btn:focus-visible {
+  outline: 3px solid var(--accent-main);
+  outline-offset: 3px;
+}
+
+.btn-secondary:disabled,
+.btn-secondary[aria-disabled="true"] {
+  color: var(--text-tertiary);
+  border-color: var(--border-light);
+  background: var(--glass-bg-subtle);
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+  opacity: 0.8;
 }
 
 /* Components */
@@ -1720,9 +1747,9 @@ p, span, h1, h2, h3, h4, h5, h6, li, dt, dd, td, th {
 
 /* Ensure mobile buttons and toolbars wrap gracefully without clipping */
 @media (max-width: 480px) {
-  .container {
-    padding-left: 1rem;
-    padding-right: 1rem;
+  :root {
+    --page-gutter: 1rem;
+    --content-gap: 1.25rem;
   }
 
   .btn {
@@ -1740,7 +1767,7 @@ p, span, h1, h2, h3, h4, h5, h6, li, dt, dd, td, th {
 
   .grid-2, .grid-3, .grid-4 {
     grid-template-columns: 1fr !important;
-    gap: 1.25rem;
+    gap: var(--content-gap);
   }
 
   .card, .glass-panel {
@@ -1751,9 +1778,8 @@ p, span, h1, h2, h3, h4, h5, h6, li, dt, dd, td, th {
 
 /* Narrow mobile viewport (320px - 360px) protection */
 @media (max-width: 360px) {
-  .container {
-    padding-left: 0.75rem;
-    padding-right: 0.75rem;
+  :root {
+    --page-gutter: 0.75rem;
   }
 
   .btn {
@@ -2779,3 +2805,195 @@ p, span, h1, h2, h3, h4, h5, h6, li, dt, dd, td, th {
   }
 }
 
+
+
+/* User-controlled reduced motion preference applies across every route. */
+:root[data-reduced-motion='true'] *,
+:root[data-reduced-motion='true'] *::before,
+:root[data-reduced-motion='true'] *::after {
+  scroll-behavior: auto !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  caret-color: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within { scroll-behavior: auto; }
+}
+
+
+/* Explicit text supplements the active navigation colour and marker. */
+.nav-current-state__label {
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.nav-drawer-link.is-active .nav-current-state__label,
+.nav-drawer-link[aria-current="page"] .nav-current-state__label {
+  color: var(--accent-main);
+}
+@media (max-width: 380px) {
+  .nav-current-state__label {
+    font-size: 0.6rem !important;
+  }
+}
+
+/* Honour the operating-system preference across routes and third-party widgets.
+   Keep state changes visible; remove only non-essential movement and animation. */
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within,
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-fade-in,
+  .glow-blob,
+  .parallax,
+  .skeleton {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .card:hover,
+  .btn-primary:hover,
+  .btn-secondary:hover {
+    transform: none !important;
+  }
+}
+
+
+/* Consistent keyboard focus for links, controls, and custom tab stops (#4171). */
+a:focus-visible {
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--focus-ring, #7dd3fc);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px var(--bg-main);
+}
+
+/* Keep focused controls legible without relying on hover or color changes. */
+.input-field:focus-visible {
+  outline: 3px solid var(--focus-ring, #7dd3fc);
+  outline-offset: 3px;
+  border-color: var(--focus-ring, #7dd3fc);
+}
+
+@media (forced-colors: active) {
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 3px;
+    box-shadow: none;
+  }
+}
+
+/* Civic service checklist print layout (#5128). Keep task content readable on paper. */
+@media print {
+  @page {
+    margin: 16mm 14mm;
+    size: auto;
+  }
+
+  body {
+    color: #111 !important;
+    background: #fff !important;
+    font-size: 10.5pt;
+    line-height: 1.45;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  nav,
+  header[role="banner"],
+  footer,
+  .navbar,
+  .footer,
+  .service-checklist__toolbar,
+  .checklist-toolbar,
+  [data-print-hidden="true"],
+  button[data-print-hidden="true"],
+  .no-print {
+    display: none !important;
+  }
+
+  main,
+  .page-container,
+  .service-detail,
+  .service-checklist,
+  .checklist-content {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #111 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+
+  h1, h2, h3, h4 {
+    color: #111 !important;
+    break-after: avoid-page;
+    page-break-after: avoid;
+  }
+
+  p, li, label, small, .checklist-step, .document-checklist-item {
+    color: #222 !important;
+  }
+
+  .checklist-step,
+  .document-checklist-item,
+  [data-checklist-item],
+  li {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 8pt;
+    overflow-wrap: anywhere;
+    color: #333 !important;
+  }
+
+  a {
+    color: #111 !important;
+    text-decoration: underline !important;
+  }
+
+  input[type="checkbox"] {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .card,
+  .glass-panel,
+  .checklist-panel {
+    border: 1px solid #aaa !important;
+    background: #fff !important;
+    break-inside: avoid;
+  }
+}

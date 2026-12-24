@@ -47,6 +47,14 @@ const list = (value) => {
   return [];
 };
 
+const extractTextList = (...values) => {
+  for (const value of values) {
+    const extracted = text(value);
+    if (extracted.length) return extracted;
+  }
+  return [];
+};
+
 const extractEligibility = (value) => {
   if (Array.isArray(value)) {
     return value.filter((v) => typeof v === 'string' && v.trim()).map((v) => v.trim());
@@ -431,6 +439,9 @@ const MATRIX_ROWS = [
   { key: 'jurisdiction', attribute: 'Jurisdiction', pick: (s) => extractJurisdictionValues(s) },
   { key: 'department', attribute: 'Department', pick: (s) => text(s.department) },
   { key: 'category', attribute: 'Category', pick: (s) => text(s.category) },
+  { key: 'purpose', attribute: 'Purpose', pick: (s) => extractTextList(s.purpose, s.objective, s.shortDescription, s.description) },
+  { key: 'beneficiaries', attribute: 'Beneficiary group', pick: (s) => extractTextList(s.beneficiaryGroup, s.targetBeneficiaries, s.beneficiaries) },
+  { key: 'benefits', attribute: 'Benefits', pick: (s) => Array.isArray(s.benefits) ? list(s.benefits) : extractTextList(s.benefits, s.benefitDescription) },
   { key: 'type', attribute: 'Application channel', pick: (s) => text(s.type) },
   { key: 'difficulty', attribute: 'Difficulty', pick: (s) => text(s.difficulty) },
   { key: 'fees', attribute: 'Fees', pick: (s) => extractFees(s) },
@@ -576,6 +587,14 @@ export const comparisonService = {
     return readIds()
       .map((id) => services.find((s) => s.id === id))
       .filter(Boolean);
+  },
+
+  replaceSelection(serviceIds) {
+    const allowed = new Set(getAllServices().map((service) => service.id));
+    const safeIds = [...new Set((Array.isArray(serviceIds) ? serviceIds : [])
+      .filter((id) => typeof id === 'string' && allowed.has(id)))].slice(0, MAX_COMPARE_LIMIT);
+    writeIds(safeIds);
+    return safeIds;
   },
 
   addService(serviceId) {

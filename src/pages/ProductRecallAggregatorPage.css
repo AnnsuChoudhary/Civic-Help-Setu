@@ -204,14 +204,14 @@
 }
 
 .recall-btn--primary {
-  background: var(--accent-main, #0369a1);
-  border-color: var(--accent-main, #0369a1);
+  background: #0369a1;
+  border-color: #0369a1;
   color: #ffffff;
 }
 
 .recall-btn--danger {
   border-color: #dc2626;
-  color: #b91c1c;
+  color: var(--text-primary);
 }
 
 .recall-main-grid {
@@ -271,7 +271,7 @@
 .recall-badge--superseded,
 .recall-badge--stale {
   border-color: #d97706;
-  color: #b45309;
+  color: var(--text-primary);
   background: rgba(245, 158, 11, 0.14);
 }
 
@@ -284,7 +284,7 @@
 
 .recall-badge--unverified {
   border-color: #475569;
-  color: #334155;
+  color: var(--text-primary);
   background: rgba(100, 116, 139, 0.15);
 }
 

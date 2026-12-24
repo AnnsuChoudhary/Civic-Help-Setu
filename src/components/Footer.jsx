@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
 import { Shield } from 'lucide-react';
+import FooterFeedbackLink from './FooterFeedbackLink';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
 import { can } from '../services/accessControl';
+import PrivacyInfoLink from './PrivacyInfoLink';
 
 const focusRingStyle = {
   outline: '2px solid var(--text-primary)',
@@ -132,6 +134,32 @@ const Footer = () => {
                   onBlur={(e) => { e.currentTarget.style.outline = ''; e.currentTarget.style.outlineOffset = ''; }}
                 >
                   {t('nav.services', 'Services')}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/grievance-preparation"
+                  style={linkBaseStyle}
+                  onFocus={(e) => Object.assign(e.currentTarget.style, focusRingStyle)}
+                  onBlur={(e) => {
+                    e.currentTarget.style.outline = '';
+                    e.currentTarget.style.outlineOffset = '';
+                  }}
+                >
+                  Grievance Preparation Worksheet
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/translation-workspace"
+                  style={linkBaseStyle}
+                  onFocus={(e) => Object.assign(e.currentTarget.style, focusRingStyle)}
+                  onBlur={(e) => {
+                    e.currentTarget.style.outline = '';
+                    e.currentTarget.style.outlineOffset = '';
+                  }}
+                >
+                  Community Translation Review
                 </Link>
               </li>
               <li>
@@ -330,6 +358,21 @@ const Footer = () => {
                   {t('footer.openSourceLink', 'Open Source')}
                 </Link>
               </li>
+              <li><FooterFeedbackLink /></li>
+              <li>
+                <Link
+                  to="/structured-feedback"
+                  aria-label="Send feedback about a civic guide"
+                  style={{ ...linkBaseStyle, fontWeight: 600 }}
+                  onFocus={(event) => Object.assign(event.currentTarget.style, focusRingStyle)}
+                  onBlur={(event) => {
+                    event.currentTarget.style.outline = '';
+                    event.currentTarget.style.outlineOffset = '';
+                  }}
+                >
+                  Feedback about a civic guide
+                </Link>
+              </li>
               <li>
                 <Link
                   to="/open-source#contributors"
@@ -351,19 +394,61 @@ const Footer = () => {
             <ul
               style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.9rem', color: 'var(--text-secondary)' }}
             >
-              <li>
-                <Link
-                  to="/privacy"
-                  style={linkBaseStyle}
-                  onFocus={(e) => Object.assign(e.currentTarget.style, focusRingStyle)}
-                  onBlur={(e) => { e.currentTarget.style.outline = ''; e.currentTarget.style.outlineOffset = ''; }}
-                >
-                  {t('footer.privacy', 'Privacy Policy')}
-                </Link>
-              </li>
+              <li><PrivacyInfoLink /></li>
             </ul>
           </div>
         </nav>
+
+        <section
+          className="w-full rounded-lg border border-slate-200 px-4 py-3"
+          style={{ maxWidth: '960px', background: 'var(--bg-surface, var(--bg-main))' }}
+          aria-label="Civic guide feedback"
+        >
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
+            <div>
+              <p style={{ margin: 0, color: 'var(--text-primary)', fontWeight: 700, fontSize: '0.9rem' }}>
+                Help improve this civic guide
+              </p>
+              <p style={{ margin: '0.2rem 0 0', color: 'var(--text-secondary)', fontSize: '0.8rem', lineHeight: 1.5 }}>
+                Report unclear steps, outdated links or accessibility issues.
+                Do not include identity documents or sensitive personal details.
+              </p>
+          <p style={{ margin: '0.35rem 0 0', fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+            Please do not include Aadhaar, PAN, bank account details, passwords or one-time codes.
+          </p>
+          <p style={{ margin: '0.25rem 0 0', fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+            Feedback is for improving this guide and is not a substitute for an official grievance filing.
+          </p>
+            </div>
+            <Link
+              to="/structured-feedback"
+              className="btn btn-secondary"
+              aria-label="Open civic guide feedback form"
+              style={{ whiteSpace: 'nowrap' }}
+            >
+              Share guide feedback
+            </Link>
+          </div>
+        </section>
+
+        <div
+          className="w-full"
+          style={{ maxWidth: '960px', color: 'var(--text-secondary)', fontSize: '0.78rem', lineHeight: 1.6 }}
+          aria-label="Feedback privacy guidance"
+        >
+          <p style={{ margin: 0, fontWeight: 700, color: 'var(--text-primary)' }}>
+            What makes useful guide feedback?
+          </p>
+          <ul style={{ margin: '0.35rem 0 0', paddingLeft: '1.25rem', display: 'grid', gap: '0.2rem' }}>
+            <li>Mention the guide heading or the step that needs clarification.</li>
+            <li>Include the name of an official source only when it is publicly available.</li>
+            <li>Describe the accessibility issue and the device or browser where it occurred.</li>
+            <li>Do not attach identity documents, bank statements, passwords or one-time codes.</li>
+          </ul>
+          <p style={{ margin: '0.5rem 0 0' }}>
+            Feedback helps maintainers review content quality; it does not create a government grievance or service application.
+          </p>
+        </div>
 
         {/* ── Copyright bar ── */}
         <div

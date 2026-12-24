@@ -2,6 +2,7 @@ import {
   AlertTriangle,
   CheckCircle2,
   Clock,
+  ExternalLink,
   HardDrive,
   Inbox,
   RefreshCw,
@@ -299,8 +300,10 @@ export function OfflineCardVerifiedLine({ contact }) {
         <span>
           Source:{' '}
           {contact.source.url && safeHttpUrl(contact.source.url) ? (
-            <a href={safeHttpUrl(contact.source.url)} target="_blank" rel="noreferrer noopener">
+            <a href={safeHttpUrl(contact.source.url)} target="_blank" rel="noreferrer noopener" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
               {contact.source.publisher || contact.source.title}
+              <ExternalLink size={12} aria-hidden="true" />
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           ) : (
             contact.source.publisher || contact.source.title

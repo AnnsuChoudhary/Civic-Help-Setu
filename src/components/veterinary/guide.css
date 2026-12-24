@@ -1,0 +1,65 @@
+.vet-guide {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.vet-guide :is(section, aside) {
+  margin-block: 1.5rem;
+}
+
+.vet-guide :is(article, aside, fieldset) {
+  padding: clamp(.8rem, 3vw, 1.4rem);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-main);
+  border-radius: 1rem;
+  min-width: 0;
+}
+
+.vet-guide aside {
+  border-inline-start: .35rem solid #d97706;
+}
+
+.vet-guide .vet-grid, .vet-guide .vet-fields, .vet-guide fieldset {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+}
+
+.vet-guide .vet-fields, .vet-guide fieldset {
+  align-items: end;
+}
+
+.vet-guide label {
+  display: block;
+  min-width: 0;
+  padding-block: .5rem;
+}
+
+.vet-guide select {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: .6rem;
+  font: inherit;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-main);
+  border-radius: .5rem;
+}
+
+.vet-guide :is(p, h3) {
+  margin-block: .65rem;
+}
+
+.vet-guide .vet-source {
+  font-size: .92rem;
+}
+
+.vet-guide a {
+  text-decoration: underline;
+}
+
+.vet-guide :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}

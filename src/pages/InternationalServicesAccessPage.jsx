@@ -1,4 +1,17 @@
+import EmergencyCertificate from '../components/emergencyCertificate/EmergencyCertificate';
+import Repatriation from '../components/repatriation/Repatriation';
+import StudentCrisis from '../components/studentCrisis/StudentCrisis';
+import JobVerification from '../components/jobVerification/JobVerification';
+import WorkerCase from '../components/workerCase/WorkerCase';
+import WorkerSafety from '../components/workerSafety/WorkerSafety';
+import PropertyPlanner from '../components/propertyPlanner/PropertyPlanner';
+import SafeReferral from '../components/safeReferral/SafeReferral';
+import ApostillePlanner from '../components/apostille/ApostillePlanner';
+import DetentionGuide from '../components/detentionGuide/DetentionGuide';
+import OciNavigator from '../components/ociNavigator/OciNavigator';
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
+import Seafarer from '../components/seafarer/Seafarer';
+import VisitComparator from '../components/visitComparator/VisitComparator';
 import {
   ALLOWED_RETENTION_DAYS,
   CONSENT_STATUS,
@@ -15,6 +28,7 @@ import {
   TRANSLATION_PROVENANCE_STATUS,
   WORKFLOW_STATES,
 } from '../data/internationalServicesAccessData';
+import BirthGuide from '../components/birthGuide/BirthGuide';
 import {
   ALLOWED_REVIEWER_ROLES,
   buildPrintableChecklistSummary,
@@ -26,6 +40,7 @@ import {
   safeRouteInternationalService,
   validateNoCredentialsOrSensitiveData,
 } from '../services/internationalServicesAccessService';
+import FamilySupport from '../components/familySupport/FamilySupport';
 import {
   getInternationalAccessConsent,
   issueStoredShareGrant,
@@ -35,9 +50,24 @@ import {
   saveInternationalUserData,
   setInternationalAccessConsent,
 } from '../services/internationalServicesAccessStorage';
+import CitizenshipGuide from '../components/citizenshipGuide/CitizenshipGuide';
 import { LanguageContext } from '../context/LanguageContext';
 import { useOptionalAuth } from '../context/AuthContext';
+import InsuranceClaim from '../components/insuranceClaim/InsuranceClaim';
+import OfferCheck from '../components/offerCheck/OfferCheck';
+import TravelResponse from '../components/travelResponse/TravelResponse';
+import MarriageNavigator from '../components/marriage/MarriageNavigator';
+import VisaMatrix from '../components/visaMatrix/VisaMatrix';
+import VisaRefusal from '../components/visaRefusal/VisaRefusal';
+import VisaExpiry from '../components/visaExpiry/VisaExpiry';
+import FeeReadiness from '../components/feeReadiness/FeeReadiness';
+import MedicalReturn from '../components/medicalReturn/MedicalReturn';
+import FellowshipNavigator from '../components/fellowshipNavigator/FellowshipNavigator';
+import Emigration from '../components/emigration/Emigration';
+import ScholarshipTracker from '../components/scholarshipTracker/ScholarshipTracker';
+import ContractCheck from '../components/contractCheck/ContractCheck';
 import './InternationalServicesAccessPage.css';
+import PoaGuide from '../components/poaGuide/PoaGuide';
 
 const TAB_IDS = ['guidance', 'checklist', 'glossary', 'privacy', 'review'];
 
@@ -557,6 +587,7 @@ export default function InternationalServicesAccessPage({
       aria-labelledby="isa-page-title"
       data-workflow-state={safeMeta.workflowState}
     >
+      <BirthGuide />
       <header className="isa-header">
         <h1 id="isa-page-title">{copy.pageTitle}</h1>
         <p className="isa-subtitle">{copy.subtitle}</p>
@@ -604,7 +635,13 @@ export default function InternationalServicesAccessPage({
             {validationError}
           </div>
         )}
-      </header>
+</header>
+<EmergencyCertificate />
+<StudentCrisis />
+<WorkerCase />
+<SafeReferral />
+<ApostillePlanner />
+<JobVerification />
 
       <section className="isa-controls-grid isa-no-print" aria-label="Jurisdiction, language and bandwidth controls">
         <div className="isa-field">
@@ -688,6 +725,11 @@ export default function InternationalServicesAccessPage({
           </label>
         </div>
       </section>
+      <TravelResponse />
+      <MarriageNavigator />
+      <VisaMatrix />
+      <VisaRefusal />
+      <VisaExpiry />
 
       {routed.workflow.warnings.length > 0 && (
         <section aria-label="Active workflow and source warnings">
@@ -709,6 +751,8 @@ export default function InternationalServicesAccessPage({
           ))}
         </section>
       )}
+
+      <FamilySupport />
 
       <div
         className="isa-tabs isa-no-print"
@@ -735,6 +779,7 @@ export default function InternationalServicesAccessPage({
           </button>
         ))}
       </div>
+      <PoaGuide />
 
       {activeTab === 'guidance' && (
         <section id="isa-panel-guidance" role="tabpanel" aria-labelledby="isa-tab-guidance">
@@ -808,6 +853,8 @@ export default function InternationalServicesAccessPage({
           )}
         </section>
       )}
+      <WorkerSafety />
+      <PropertyPlanner />
 
       {activeTab === 'checklist' && (
         <section id="isa-panel-checklist" role="tabpanel" aria-labelledby="isa-tab-checklist">
@@ -937,6 +984,8 @@ export default function InternationalServicesAccessPage({
           </div>
         </section>
       )}
+      <Seafarer />
+      <VisitComparator />
 
       {activeTab === 'glossary' && (
         <section id="isa-panel-glossary" role="tabpanel" aria-labelledby="isa-tab-glossary">
@@ -997,6 +1046,7 @@ export default function InternationalServicesAccessPage({
         </section>
       )}
 
+      <CitizenshipGuide />
       {activeTab === 'privacy' && (
         <section id="isa-panel-privacy" role="tabpanel" aria-labelledby="isa-tab-privacy">
           <div className="isa-panel" data-testid="consent-controls-panel">
@@ -1138,6 +1188,9 @@ export default function InternationalServicesAccessPage({
         </section>
       )}
 
+      <DetentionGuide />
+      <OciNavigator />
+
       {activeTab === 'review' && (
         <section id="isa-panel-review" role="tabpanel" aria-labelledby="isa-tab-review">
           <div className="isa-panel">
@@ -1238,6 +1291,14 @@ export default function InternationalServicesAccessPage({
           </div>
         </section>
       )}
+      <InsuranceClaim />
+<OfferCheck />
+      <FeeReadiness />
+      <MedicalReturn />
+      <FellowshipNavigator />
+      <Emigration />
+      <ScholarshipTracker />
+      <ContractCheck />
     </main>
   );
 }

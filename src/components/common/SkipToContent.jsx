@@ -17,6 +17,7 @@ import {
 const SkipToContent = () => {
   const [isFocused, setIsFocused] = useState(false);
   const [activeTarget, setActiveTarget] = useState(null);
+  const [focusedTarget, setFocusedTarget] = useState(null);
   const containerRef = useRef(null);
 
   // Set up global accessibility shortcut keys (Alt+M, Alt+N, Alt+F)
@@ -47,6 +48,8 @@ const SkipToContent = () => {
   return (
     <div
       ref={containerRef}
+
+
       className={`skip-links-banner ${isFocused ? 'is-focused' : ''}`}
       role="region"
       aria-label="Accessibility Skip Links"
@@ -72,6 +75,32 @@ const SkipToContent = () => {
         flexWrap: 'wrap',
       }}
     >
+    <style>{`
+      .skip-links-banner .skip-link-action--main{order:-1;font-size:.9rem;letter-spacing:.01em}
+      .skip-links-banner .skip-link-action--main svg{flex:0 0 auto}
+      .skip-links-banner .skip-link-action:focus-visible{outline:3px solid var(--accent-hover,#7dd3fc);outline-offset:3px}
+      .skip-links-banner .skip-link-action:hover{filter:brightness(1.08);transform:translateY(-1px)}
+      .skip-links-banner nav{min-width:0}
+      .skip-links-banner nav a{max-width:100%;overflow-wrap:anywhere}
+      .skip-links-banner nav a span{line-height:1.35}
+      @media(max-width:480px){
+        .skip-links-banner{padding:.55rem!important;gap:.5rem!important}
+        .skip-links-banner nav{width:100%;display:grid!important;grid-template-columns:1fr}
+        .skip-links-banner nav a{width:100%;justify-content:space-between}
+        .skip-links-banner nav kbd{margin-left:auto}
+      }
+      @media(prefers-reduced-motion:reduce){
+        .skip-links-banner,.skip-links-banner *{transition:none!important;scroll-behavior:auto!important}
+      }
+      @media(prefers-contrast:more){
+        .skip-links-banner{border-width:3px}
+        .skip-links-banner nav a{border:1px solid currentColor}
+      }
+      @media(forced-colors:active){
+        .skip-links-banner{border:2px solid CanvasText;background:Canvas;color:CanvasText}
+        .skip-links-banner .skip-link-action{border:1px solid LinkText;color:LinkText}
+      }
+    `}</style>
       <div
         style={{
           display: 'flex',
@@ -99,17 +128,40 @@ const SkipToContent = () => {
           flexWrap: 'wrap',
         }}
       >
-        {DEFAULT_SKIP_TARGETS.map((target, idx) => (
+        <a
+          href="#main-content"
+          className="skip-link-action skip-link-action--main"
+          onClick={(event) => handleSkip('main-content', 'main content', event)}
+          onFocus={() => setIsFocused(true)}
+          onBlur={(event) => {
+            if (!containerRef.current?.contains(event.relatedTarget)) setIsFocused(false);
+          }}
+          style={{
+            display:'inline-flex',alignItems:'center',gap:'0.4rem',
+            minHeight:'2.75rem',padding:'0.45rem 0.85rem',borderRadius:'0.4rem',
+            background:'var(--accent-main, #38bdf8)',color:'#07111f',
+            fontWeight:800,textDecoration:'none',outlineOffset:'3px'
+          }}
+        >
+          <ArrowDown size={14} aria-hidden="true" />
+          <span>Skip to main content</span>
+        </a>
+        {DEFAULT_SKIP_TARGETS.filter((target) => target.id !== 'main-content').map((target, idx) => (
           <a
             key={target.id}
             href={`#${target.id}`}
             className="skip-link-action"
+            aria-keyshortcuts={target.shortcut}
             onClick={(e) => handleSkip(target.id, target.label, e)}
-            onFocus={() => setIsFocused(true)}
+            onFocus={() => {
+              setIsFocused(true);
+              setFocusedTarget(target.id);
+            }}
             onBlur={(e) => {
-              // Only blur if focus leaves the whole skip container
+              // Keep the skip panel visible while focus moves between its links.
               if (!containerRef.current?.contains(e.relatedTarget)) {
                 setIsFocused(false);
+                setFocusedTarget(null);
               }
             }}
             onKeyDown={(e) => {
@@ -128,7 +180,8 @@ const SkipToContent = () => {
               fontWeight: '700',
               fontSize: '0.875rem',
               textDecoration: 'none',
-              outline: 'none',
+              outline: focusedTarget === target.id ? '3px solid var(--accent-hover, #7dd3fc)' : 'none',
+              outlineOffset: '3px',
               cursor: 'pointer',
               transition: 'background-color 0.15s ease, transform 0.15s ease',
             }}

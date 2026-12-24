@@ -1,4 +1,5 @@
 import { evaluateContentFreshness } from '../../services/contentFreshnessBadgeService';
+import './ContentFreshnessBadge.css';
 
 const STATUS_STYLE_MAP = {
   FRESH: 'border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-200',
@@ -19,7 +20,9 @@ export default function ContentFreshnessBadge({ service, policy, now }) {
       role="status"
       aria-label={`Content freshness: ${status.label}. Last reviewed: ${lastReviewedDate || 'not recorded'}.`}
       title={status.description}
-      className={`inline-flex flex-wrap items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium ${styleClass}`}
+      data-freshness-status={status.id}
+      aria-describedby="service-freshness-explanation"
+      className={`content-freshness-badge inline-flex flex-wrap items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium ${styleClass}`}
     >
       <span className="font-semibold">{status.label}</span>
       <span aria-hidden="true">·</span>

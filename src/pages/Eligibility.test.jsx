@@ -23,6 +23,7 @@ describe('Eligibility Page Vertical Slice Integration', () => {
     expect(html).toContain('Interactive Eligibility Checker');
     expect(html).toContain('Simulation &amp; Counterfactuals');
     expect(html).toContain('Scheme Matrix');
-    expect(html).toContain('Run Eligibility Wizard');
+    expect(html).toContain('Check eligibility');
+    expect(html).not.toContain('Run Eligibility Wizard');
   });
 });

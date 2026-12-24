@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { MapPin, Phone, Search, Smartphone } from 'lucide-react';
 import {
   CONTACT_FRESHNESS,
@@ -37,6 +37,26 @@ export default function OfflineEmergencyCardPublicView({
   onInstall,
   canInstall = true,
 }) {
+  const [installStatus, setInstallStatus] = useState('idle');
+  const [installMessage, setInstallMessage] = useState('');
+  const handleInstallSelected = async () => {
+    if (typeof onInstall !== 'function' || installStatus === 'saving') return;
+    setInstallStatus('saving');
+    setInstallMessage('Preparing the selected contacts for offline use…');
+    try {
+      const result = await onInstall();
+      if (result === false || result?.ok === false) {
+        throw new Error(result?.message || 'The offline copy could not be prepared.');
+      }
+      setInstallStatus('success');
+      setInstallMessage('The selected emergency contacts were prepared for offline use on this device.');
+    } catch (error) {
+      setInstallStatus('error');
+      setInstallMessage(error instanceof Error ? error.message :
+        'The offline copy could not be saved. Check device storage and try again.');
+    }
+  };
+
   const contacts = useMemo(() => card?.contacts || [], [card]);
   const selected = useMemo(() => new Set(selectedRefs || []), [selectedRefs]);
 
@@ -66,9 +86,54 @@ export default function OfflineEmergencyCardPublicView({
   const staleContacts = filtered.filter((contact) => contact.isStale);
   const allSelected = filtered.length > 0 && filtered.every((contact) => selected.has(contact.publicRef));
   const categories = Object.entries(OFFLINE_CARD_CATEGORY_LABELS);
+  const handlePrint = () => {
+    if (typeof window !== 'undefined' && typeof window.print === 'function') window.print();
+  };
 
   return (
     <section aria-labelledby="offline-card-public-heading">
+      <style>{`
+        .offline-card-install-feedback{width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+        .offline-card-install-feedback[role="status"]{border-inline-start:4px solid #16a34a}
+        .offline-card-install-feedback[role="alert"]{border-inline-start:4px solid #dc2626}
+        .offline-card-install-feedback button{min-height:2.75rem}
+        @media(max-width:560px){.offline-card-install-feedback{font-size:.82rem;line-height:1.55}}
+        @media(prefers-reduced-motion:reduce){.offline-card-install-feedback *{transition:none!important}}
+        @media(forced-colors:active){.offline-card-install-feedback{border:1px solid CanvasText}}
+      `}</style>
+<style>{`
+      .offline-card-install-feedback{box-sizing:border-box;width:100%;overflow-wrap:anywhere;display:flex;align-items:flex-start;gap:.5rem}
+      .offline-card-install-feedback p{margin:0;line-height:1.55}
+      .offline-card-install-feedback strong{font-weight:800}
+      .offline-card-install-feedback button{min-height:2.75rem}
+      .offline-card-install-feedback[role="alert"]{border-inline-start:4px solid #dc2626}
+      .offline-card-install-feedback[role="status"]{border-inline-start:4px solid #16a34a}
+      @media(max-width:640px){
+        .offline-card-install-feedback{padding:.7rem .8rem;font-size:.85rem}
+        .offline-card-install-feedback button{width:100%}
+      }
+      @media(prefers-contrast:more){.offline-card-install-feedback{border-width:2px!important}}
+      @media(prefers-reduced-motion:reduce){.offline-card-install-feedback *{transition:none!important}}
+      @media(forced-colors:active){.offline-card-install-feedback{border:1px solid CanvasText;background:Canvas;color:CanvasText}}
+    `}</style>
+
+      <aside
+        aria-label="Save or print this emergency card"
+        style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', marginBottom: '0.9rem', padding: '0.8rem 1rem', border: '1px solid var(--border-main)', borderRadius: '0.75rem', background: 'var(--bg-surface)' }}
+      >
+        <div style={{ flex: '1 1 240px' }}>
+          <strong style={{ display: 'block', fontSize: '0.88rem' }}>Keep a copy for emergencies</strong>
+          <p style={{ margin: '0.2rem 0 0', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+            Use search and category filters to narrow the contacts shown, then print this page. In your browser&apos;s print window choose a printer or &quot;Save as PDF&quot;. Store a paper or digital copy somewhere you can reach offline.
+          </p>
+          <p style={{ margin: '0.25rem 0 0', fontSize: '0.76rem', color: 'var(--text-secondary)' }}>
+            Add your own trusted personal notes separately; avoid writing Aadhaar numbers, passwords, OTPs or unnecessary medical details on a shared copy.
+          </p>
+        </div>
+        <button type="button" className="btn btn-secondary" onClick={handlePrint} aria-label="Print emergency contacts or save them as a PDF">
+          Print / Save as PDF
+        </button>
+      </aside>
       <div
         style={{
           display: 'flex',
@@ -215,11 +280,24 @@ export default function OfflineEmergencyCardPublicView({
           </span>
         </div>
         {canInstall && onInstall && (
-          <button type="button" className="btn btn-primary" onClick={onInstall} style={{ fontSize: '0.82rem' }}>
-            <Smartphone size={14} aria-hidden="true" /> Install selected
+          <button type="button" className="btn btn-primary" onClick={handleInstallSelected} disabled={installStatus === 'saving'} style={{ fontSize: '0.82rem' }}>
+            <Smartphone size={14} aria-hidden="true" /> {installStatus === 'saving' ? 'Preparing…' : 'Install selected'}
           </button>
         )}
       </div>
+
+      {installMessage && (
+        <p role={installStatus === 'error' ? 'alert' : 'status'}
+          aria-live={installStatus === 'error' ? 'assertive' : 'polite'}
+          style={{
+            margin:'0 0 .9rem',padding:'.65rem .8rem',borderRadius:'.55rem',
+            border:installStatus==='error'?'1px solid rgba(220,38,38,.4)':'1px solid rgba(34,197,94,.35)',
+            background:installStatus==='error'?'rgba(220,38,38,.08)':'rgba(34,197,94,.08)',
+            color:'var(--text-primary)',fontSize:'.82rem',lineHeight:1.5
+          }}>
+          {installMessage}
+        </p>
+      )}
 
       {filtered.length === 0 ? (
         <OfflineCardEmptyState

@@ -28,12 +28,15 @@ import { useAccessibleTypewriter } from '../hooks/useAccessibleTypewriter';
 import { useNetwork } from '../context/NetworkContext';
 import { SUPPORTED_VOICE_LANGUAGES } from '../services/multilingualVoiceNavigationService';
 import './Home.css';
+import HomeCategoryCard from '../components/HomeCategoryCard';
+import { HOME_CATEGORY_GUIDANCE } from '../data/homeCategoryGuidance';
 
 const HOME_ACTIONS = [
   { id: 'find-service', label: 'Service guides', hint: 'Find clear steps and official links.', to: '/services' },
   { id: 'check-eligibility', label: 'Check eligibility', hint: 'Explore services that may fit your situation.', to: '/eligibility' },
   { id: 'locate-office', label: 'Nearby offices', hint: 'Find a service office near you.', to: '/nearby' },
   { id: 'track-application', label: 'Track an application', hint: 'Review your saved application journey.', to: '/track' },
+  { id: 'pension-workspace', label: 'Pension family and payment workspace', hint: 'Prepare dependency, nominee and payment records.', to: '/pension-life-certificate' },
   { id: 'civic-assistant', label: 'AI assistant', hint: 'Ask a question in everyday language.', to: '/assistant' },
 ];
 
@@ -160,7 +163,7 @@ const Home = () => {
               lineHeight: '1.6' 
             }}
           >
-            Civic Help Setu turns civic processes into clear, actionable steps and links you to official sources. No jargon, just answers.
+            Civic Help Setu turns civic processes into clear, actionable steps and links you to official sources. No jargon, just answers. The platform is an independent guidance resource; applications and decisions are handled by the relevant authorities.
           </p>
 
           <div className="home-emergency-slot">
@@ -189,6 +192,19 @@ const Home = () => {
           <p className="home-independence-note">
             Civic Help Setu is an independent civic assistance platform. We link to official government portals; we do not submit applications for you.
           </p>
+
+          <section className="home-journey-intro" aria-labelledby="home-journey-title">
+            <div className="home-journey-intro__eyebrow">A simple way to get started</div>
+            <h2 id="home-journey-title">Find the right civic service with confidence</h2>
+            <p>Choose a service, check who can apply and what documents may be needed, then continue to the relevant official portal for the current instructions.</p>
+            <p className="home-journey-intro__boundary">Civic Help Setu provides guidance and links. The relevant authority—not this website—handles applications, decisions and service delivery.</p>
+            <ol className="home-journey-intro__steps" aria-label="The three steps to use Civic Help Setu">
+              <li><span className="home-journey-intro__number" aria-hidden="true">1</span><span><strong>Choose a service</strong><small>Search or browse the directory to find a guide for your need.</small></span></li>
+              <li><span className="home-journey-intro__number" aria-hidden="true">2</span><span><strong>Review the requirements</strong><small>Read the eligibility information, documents and preparation steps.</small></span></li>
+              <li><span className="home-journey-intro__number" aria-hidden="true">3</span><span><strong>Continue to the official portal</strong><small>Use the official link and follow the authority's latest instructions.</small></span></li>
+            </ol>
+            <Link className="home-journey-intro__link" to="/services">Browse service guides <ArrowRight size={17} aria-hidden="true" /></Link>
+          </section>
 
           {/* Action CTAs */}
           <div 
@@ -324,29 +340,29 @@ const Home = () => {
         <div className="container">
           <div className="animate-fade-in" style={{ textAlign: 'center', marginBottom: '4rem', maxWidth: '800px', margin: '0 auto 4rem' }}>
             <h2 style={{ fontSize: '2.5rem', fontWeight: '800', marginBottom: '1rem' }}>How Civic Help Setu Works</h2>
-            <p style={{ fontSize: '1.25rem', color: 'var(--text-secondary)' }}>We break down complex bureaucratic processes into clear, actionable steps.</p>
+            <p style={{ fontSize: '1.25rem', color: 'var(--text-secondary)' }}>Choose a service, review its eligibility and document guidance, then use the official portal to take the next step.</p>
           </div>
           <div className="grid-3">
             <div className="card animate-fade-in delay-100">
               <div style={{ width: '3.5rem', height: '3.5rem', borderRadius: '1rem', background: 'var(--glass-bg)', border: '1px solid var(--border-main)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.5rem' }}>
                 <HelpCircle size={28} color="var(--accent-main)" />
               </div>
-              <h3 style={{ fontSize: '1.5rem', fontWeight: '700', marginBottom: '1rem' }}>1. Ask the AI</h3>
-              <p style={{ color: 'var(--text-secondary)' }}>Describe your situation in plain English. Our intelligent assistant will match you with the exact service required.</p>
+              <h3 style={{ fontSize: '1.5rem', fontWeight: '700', marginBottom: '1rem' }}>1. Choose a service</h3>
+              <p style={{ color: 'var(--text-secondary)' }}>Search for a service or browse the directory by category. If you are unsure where to begin, the assistant can help you explore relevant guides.</p>
             </div>
             <div className="card animate-fade-in delay-200">
               <div style={{ width: '3.5rem', height: '3.5rem', borderRadius: '1rem', background: 'var(--glass-bg)', border: '1px solid var(--border-main)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.5rem' }}>
                 <BookOpen size={28} color="#c084fc" />
               </div>
-              <h3 style={{ fontSize: '1.5rem', fontWeight: '700', marginBottom: '1rem' }}>2. Read the Guide</h3>
-              <p style={{ color: 'var(--text-secondary)' }}>Review our simplified, step-by-step guides detailing eligibility, processing times, and required documents clearly.</p>
+              <h3 style={{ fontSize: '1.5rem', fontWeight: '700', marginBottom: '1rem' }}>2. Review eligibility and documents</h3>
+              <p style={{ color: 'var(--text-secondary)' }}>Check the guide for eligibility information, documents to prepare, useful steps and source links. Requirements can vary by authority and may change.</p>
             </div>
             <div className="card animate-fade-in delay-300">
               <div style={{ width: '3.5rem', height: '3.5rem', borderRadius: '1rem', background: 'var(--glass-bg)', border: '1px solid var(--border-main)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.5rem' }}>
                 <Shield size={28} color="#f472b6" />
               </div>
-              <h3 style={{ fontSize: '1.5rem', fontWeight: '700', marginBottom: '1rem' }}>3. Apply Safely</h3>
-              <p style={{ color: 'var(--text-secondary)' }}>We do not submit applications. Follow the links to the relevant government portal and check its current instructions.</p>
+              <h3 style={{ fontSize: '1.5rem', fontWeight: '700', marginBottom: '1rem' }}>3. Continue to the official portal</h3>
+              <p style={{ color: 'var(--text-secondary)' }}>When you are ready, open the relevant official portal and follow its latest instructions. Applications and decisions are handled by the responsible authority.</p>
             </div>
           </div>
         </div>
@@ -362,28 +378,71 @@ const Home = () => {
             </div>
             <Link to="/services" className="btn btn-secondary">View Directory <ArrowRight size={20} /></Link>
           </div>
-          <div className="grid-4">
-            <Link to="/services?cat=Identity" className="card animate-fade-in delay-100" style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: '700', marginBottom: '1rem' }}>Identity &amp; Docs</h3>
-              <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', marginBottom: '2rem' }}>Aadhaar, Passports, Voter ID, Birth &amp; Death Certificates.</p>
-              <div style={{ marginTop: 'auto', width: '2.5rem', height: '2.5rem', borderRadius: '50%', background: 'var(--glass-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><ArrowRight size={18} /></div>
-            </Link>
-            <Link to="/services?cat=Finance" className="card animate-fade-in delay-200" style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: '700', marginBottom: '1rem' }}>Finance &amp; Taxes</h3>
-              <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', marginBottom: '2rem' }}>PAN Cards, Income Tax Returns, Provident Fund (EPF).</p>
-              <div style={{ marginTop: 'auto', width: '2.5rem', height: '2.5rem', borderRadius: '50%', background: 'var(--glass-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><ArrowRight size={18} /></div>
-            </Link>
-            <Link to="/services?cat=Transport" className="card animate-fade-in delay-300" style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: '700', marginBottom: '1rem' }}>Transport &amp; Vehicles</h3>
-              <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', marginBottom: '2rem' }}>Driving Licences, Vehicle Registration (RC), Pollution Certificates.</p>
-              <div style={{ marginTop: 'auto', width: '2.5rem', height: '2.5rem', borderRadius: '50%', background: 'var(--glass-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><ArrowRight size={18} /></div>
-            </Link>
-            <Link to="/services?cat=Land" className="card animate-fade-in delay-300" style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: '700', marginBottom: '1rem' }}>Land &amp; Revenue</h3>
-              <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', marginBottom: '2rem' }}>Land Records (RoR), Mutation, Encumbrance, Property Tax.</p>
-              <div style={{ marginTop: 'auto', width: '2.5rem', height: '2.5rem', borderRadius: '50%', background: 'var(--glass-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><ArrowRight size={18} /></div>
-            </Link>
+          <div className="grid-4" aria-label="Civic service categories">
+            {HOME_CATEGORY_GUIDANCE.map((category) => (
+              <HomeCategoryCard key={category.id} category={category} />
+            ))}
           </div>
+        </div>
+      </section>
+
+      {/* About Civic Help Setu: frequently asked questions */}
+      <section className="section" aria-labelledby="about-faq-title">
+        <div className="container" style={{ maxWidth: '900px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+            <p className="text-sm font-semibold uppercase tracking-wide" style={{ color: 'var(--accent-main)' }}>About the platform</p>
+            <h2 id="about-faq-title" style={{ fontSize: '2rem', fontWeight: 800, margin: '0.5rem 0' }}>Frequently asked questions</h2>
+            <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6 }}>Understand what Civic Help Setu provides and how to use its public-service guides safely.</p>
+          </div>
+          <div className="grid gap-3">
+            {[
+              { question: 'Is Civic Help Setu a government website?', answer: 'No. Civic Help Setu is an independent civic-tech information platform and is not affiliated with or endorsed by a government department.' },
+              { question: 'Can this platform approve an application or benefit?', answer: 'No. It provides preparation guidance, checklists and links. Applications, eligibility decisions and payments remain with the responsible authority.' },
+              { question: 'Where should I verify current requirements?', answer: 'Use the official department, regulator or authorised service portal linked from the relevant guide. Confirm deadlines, fees and document rules before acting.' },
+              { question: 'Does the platform need my passwords or OTPs?', answer: 'No. Never share passwords, OTPs, Aadhaar credentials, bank login details or complete identity documents in a guide, feedback form or chat.' },
+              { question: 'How can I report an outdated or confusing guide?', answer: 'Use the feedback link in the site footer or open the structured feedback workspace. Include the guide title and issue, not sensitive personal data.' },
+              { question: 'Can I use the guides on a phone or with assistive technology?', answer: 'The platform aims to support responsive layouts, keyboard navigation and accessible labels. Report any barrier through the feedback workspace.' },
+              { question: 'Are all service details guaranteed to be current?', answer: 'No. Government rules, fees, forms and timelines can change. Check the linked official source and its publication date before taking action.' },
+              { question: 'Does Civic Help Setu collect application fees?', answer: 'No. Payments, where applicable, must be made only through the official department or authorised service channel.' },
+              { question: 'Can I upload private documents to ask for help?', answer: 'Avoid uploading identity documents, bank statements, passwords, OTPs or sensitive records. Use general descriptions when asking for guidance.' },
+              { question: 'What should I do if a link does not work?', answer: 'Use the department name in the guide to locate its official website independently, and send feedback so maintainers can review the link.' },
+              { question: 'Does a checklist mean my application is complete?', answer: 'No. A checklist is a preparation aid only. The receiving authority decides whether the application and supporting evidence are complete.' },
+              { question: 'Can I request help without enabling location?', answer: 'Yes. Nearby-centre guidance supports manual locality searches. Precise location access is optional and should be requested only with your consent.' },
+              { question: 'Can I use the platform in place of an official helpline?', answer: 'No. For urgent, emergency or time-critical matters, contact the responsible public authority or emergency service directly.' },
+              { question: 'What if I find conflicting instructions?', answer: 'Check the publication date and jurisdiction of each source. Ask the department for written clarification when the difference affects your application.' },
+              { question: 'Can I save a checklist for later?', answer: 'Some workspaces provide local preparation or saved-item features. Check the information shown by the individual tool and avoid storing sensitive identifiers.' },
+              { question: 'Does feedback guarantee a correction?', answer: 'No. Feedback is reviewed by maintainers and may be prioritised based on evidence, clarity and available project capacity.' },
+              { question: 'Who makes the final decision on a public benefit?', answer: 'The government department or authorised institution responsible for the scheme makes the official decision, not this information platform.' },
+              { question: 'Does the platform provide legal advice?', answer: 'No. Guides explain public information and possible preparation steps. For legal advice about an individual matter, contact a qualified professional or recognised legal aid service.' },
+              { question: 'Can I ask a department to correct my record here?', answer: 'No. Record corrections must be requested through the official authority. The platform can help you find preparation guidance and relevant official links.' },
+              { question: 'What should I do before visiting an office?', answer: 'Check the office address, opening hours, appointment requirements, accessibility arrangements and current document list using official information.' },
+              { question: 'Are nearby-centre results official endorsements?', answer: 'No. Directory results are discovery information only. Confirm that a centre provides the service you need before travelling or sharing documents.' },
+              { question: 'How can I help improve the project?', answer: 'You can report confusing guidance, broken links or accessibility barriers through the feedback link and contribute through the open-source project.' },
+              { question: 'Can Civic Help Setu contact an office on my behalf?', answer: 'No. The platform provides information and preparation tools. Visitors must contact the responsible office through its published official channels.' },
+              { question: 'Should I pay an agent who promises approval?', answer: 'Be cautious of unofficial guarantees. Use only fees and payment channels published by the responsible department or authorised service provider.' },
+              { question: 'What if I need an accessible way to complete a process?', answer: 'Check the relevant guide for accessibility information and contact the responsible office to confirm available accommodations before visiting.' },
+              { question: 'Does a saved checklist contain official records?', answer: 'No. A saved checklist is a personal preparation aid and should not be treated as a receipt, certificate, application acknowledgement or government record.' },
+              { question: 'Can the platform explain every local rule?', answer: 'Coverage varies by service and jurisdiction. Use the official local authority source for local forms, fees, deadlines and exceptions.' },
+              { question: 'What information should I include in feedback?', answer: 'Include the page title, the step that needs attention and a public source link if available. Leave out personal identifiers and confidential documents.' },
+              { question: 'How are eligibility results calculated?', answer: 'The eligibility tools compare the answers entered with available guidance. They are indicative and do not replace official scrutiny or a written decision.' },
+              { question: 'Can the platform guarantee a service deadline?', answer: 'No. Timelines depend on the responsible department, local rules, workload and the completeness of the application.' },
+              { question: 'Is the content a substitute for a department notification?', answer: 'No. The official notification and instructions published by the responsible authority take precedence over this guide.' },
+              { question: 'Can I use this website for another state or district?', answer: 'Some services have jurisdiction-specific requirements. Confirm that the guide applies to the state, district and authority handling your request.' },
+              { question: 'Will the platform send me a government approval message?', answer: 'No. Official acknowledgements and decisions are issued by the responsible department through its own channels.' },
+              { question: 'Does this site store my official application?', answer: 'No. This FAQ does not create or store a government application. Use the relevant official portal for submission and acknowledgement.' },
+              { question: 'Can I rely on old screenshots or forwarded messages?', answer: 'No. Verify deadlines, eligibility and fees against the current official source before acting.' },
+              { question: 'Is the FAQ itself a government notification?', answer: 'No. These answers describe the platform and its limits; they do not create legal rules or official policy.' },
+              { question: 'Does the platform guarantee a response time?', answer: 'No. Response times depend on the official department or the project maintainers receiving feedback.' },
+              { question: 'Can I use the FAQ to challenge a decision?', answer: 'No. Follow the official review or appeal process described by the authority that issued the decision.' },
+              { question: 'Does using a guide replace checking the official portal?', answer: 'No. Recheck the official portal before every submission because forms, fees and procedures can change.' },
+            ].map((item) => (
+              <details key={item.question} className="rounded-xl border border-slate-200 p-4" style={{ background: 'var(--bg-surface, var(--bg-main))' }}>
+                <summary className="cursor-pointer font-semibold" style={{ color: 'var(--text-primary)' }}>{item.question}</summary>
+                <p className="mt-3 text-sm leading-6" style={{ color: 'var(--text-secondary)' }}>{item.answer}</p>
+              </details>
+            ))}
+          </div>
+          <p className="mt-5 text-center text-xs" style={{ color: 'var(--text-secondary)' }}>Information is general guidance. Always follow the latest instructions published by the responsible authority.</p>
         </div>
       </section>
 

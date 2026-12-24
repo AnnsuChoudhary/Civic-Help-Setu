@@ -1,9 +1,18 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import ApplicationChannelDirectory from '../components/services/ApplicationChannelDirectory';
+import RelatedCategoryRecovery from '../components/services/RelatedCategoryRecovery';
+import MultiServicePreparationPanel from '../components/services/MultiServicePreparationPanel';
 import { Link, useSearchParams } from 'react-router-dom';
 import { loadDirectoryServices, retryAnnouncement } from '../services/directoryLoadService';
 import ServiceCard from '../components/ServiceCard';
 import RegionalDirectoryStatus from '../components/services/RegionalDirectoryStatus';
 import FilterToolbar from '../components/services/FilterToolbar';
+import LifeSituationDiscoveryWizard from '../components/services/LifeSituationDiscoveryWizard';
+import '../components/services/LifeSituationDiscoveryWizard.css';
+import SchemeDeadlineTracker from '../components/services/SchemeDeadlineTracker';
+import GovernmentResponsibilityExplainer from '../components/services/GovernmentResponsibilityExplainer';
+import StateServiceLandingPanel from '../components/services/StateServiceLandingPanel';
+import StateServiceCoverageMatrix from '../components/services/StateServiceCoverageMatrix';
 import QuickFilterPresets from '../components/services/QuickFilterPresets';
 import { QUICK_PRESETS } from '../components/services/quickPresets';
 import DirectoryStatePanel from '../components/services/DirectoryStatePanel';
@@ -28,7 +37,10 @@ import DirectoryKeyboardHelp from '../components/services/DirectoryKeyboardHelp'
 import SelectedServicesCsvExportControl from '../components/services/SelectedServicesCsvExportControl';
 import CategoryBreadcrumbs from '../components/services/CategoryBreadcrumbs';
 import DirectoryShareLink from '../components/services/DirectoryShareLink';
+import RecentServicesPanel from '../components/services/RecentServicesPanel';
 import { PERSONAL_DETAILS_NOTICE } from '../services/directoryShareLinkService';
+import { parseServiceComparisonUrl } from '../utils/serviceComparisonShare';
+import { getFilterAnnouncement, sanitizeServiceFilterParams } from '../utils/serviceFilterUrlState';
 
 const Services = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -95,9 +107,39 @@ const Services = () => {
     return ['All', ...new Set(allServices.map((s) => s.category))];
   }, [allServices]);
 
+  const beneficiaryOptions = useMemo(() => {
+    const values = allServices.flatMap((service) => {
+      const raw = service.beneficiaryGroup || service.targetBeneficiaries || service.beneficiaries || [];
+      return Array.isArray(raw) ? raw : [raw];
+    });
+    return [...new Set(values.filter((value) => typeof value === 'string' && value.trim()).map((value) => value.trim()))].sort();
+  }, [allServices]);
+
   const departments = useMemo(() => {
     return [...new Set(allServices.map((s) => s.department).filter(Boolean))];
   }, [allServices]);
+
+  const restoredComparisonRef = useRef('');
+  useEffect(() => {
+    const sharedValue = searchParams.get('compare');
+    if (!sharedValue || restoredComparisonRef.current === sharedValue) return;
+    restoredComparisonRef.current = sharedValue;
+    const parsed = parseServiceComparisonUrl(`/services?compare=${encodeURIComponent(sharedValue)}`, allServices.map((service) => service.id));
+    if (parsed.ids.length) {
+      comparisonService.replaceSelection(parsed.ids);
+      setComparedServices(comparisonService.getComparedServices());
+      setCompareNotice(parsed.invalid.length
+        ? 'Some unavailable service IDs were ignored while restoring this comparison.'
+        : 'Shared comparison restored from this link.');
+    }
+  }, [searchParams, allServices]);
+
+  const [lifeWizardOpen, setLifeWizardOpen] = useState(false);
+  const [filterUrlAnnouncement, setFilterUrlAnnouncement] = useState('');
+  useEffect(() => {
+    const safeParams = sanitizeServiceFilterParams(searchParams, { categories, departments });
+    setFilterUrlAnnouncement(getFilterAnnouncement(Object.fromEntries(safeParams.entries())));
+  }, [searchParams, categories, departments]);
 
   // The address bar is untrusted: unknown filter or sort values fall back to the defaults and the
   // search text is cleaned and capped (see src/utils/searchParams.js).
@@ -115,6 +157,18 @@ const Services = () => {
     () => parseServiceFilters(searchParams, { categories, departments }),
     [searchParams, categories, departments]
   );
+
+  // Keep typing responsive while React recalculates the directory ranking in the background.
+  // The previous result set stays on screen until the deferred query has caught up.
+  const deferredSearchQuery = useDeferredValue(searchQuery);
+  const isSearchPending = searchQuery !== deferredSearchQuery;
+  const searchStatusText = isSearchPending
+    ? 'Updating service results…'
+    : 'Service results are up to date.';
+
+
+  const selectedBeneficiary = searchParams.get('beneficiary') || 'All';
+  const selectedScope = searchParams.get('scope') || 'All';
 
   const {
     state: selectedState,
@@ -167,6 +221,8 @@ const Services = () => {
   const handleFeeChange = (fee) => updateParam('fee', fee, 'All');
   const handleSpeedChange = (speed) => updateParam('speed', speed, 'All');
   const handleSortChange = (sort) => updateParam('sort', sort, 'relevance');
+  const handleBeneficiaryChange = (value) => updateParam('beneficiary', value, 'All');
+  const handleScopeChange = (value) => updateParam('scope', value, 'All');
 
   const handleSelectPreset = (preset) => {
     if (!preset) {
@@ -232,7 +288,9 @@ const Services = () => {
     selectedFee !== 'All' ||
     selectedSpeed !== 'All' ||
     selectedState !== 'All' ||
-    selectedDistrict !== 'All'
+    selectedDistrict !== 'All' ||
+    selectedBeneficiary !== 'All' ||
+    selectedScope !== 'All'
   );
 
   const hasActiveFilters = Boolean(
@@ -242,8 +300,8 @@ const Services = () => {
   );
 
   const filteredServices = useMemo(() => {
-    return rankAndFilterServices(allServices, {
-      searchQuery,
+    const ranked = rankAndFilterServices(allServices, {
+      searchQuery: deferredSearchQuery,
       category: activeCategory,
       department: selectedDepartment,
       mode: selectedMode,
@@ -255,9 +313,18 @@ const Services = () => {
       district: selectedDistrict,
       sortBy,
     });
+    return ranked.filter((service) => {
+      const rawBeneficiaries = service.beneficiaryGroup || service.targetBeneficiaries || service.beneficiaries || [];
+      const beneficiaries = (Array.isArray(rawBeneficiaries) ? rawBeneficiaries : [rawBeneficiaries])
+        .filter((value) => typeof value === 'string').map((value) => value.toLowerCase());
+      const beneficiaryMatch = selectedBeneficiary === 'All' || beneficiaries.some((value) => value.includes(selectedBeneficiary.toLowerCase()));
+      const level = typeof service.jurisdiction === 'object' ? service.jurisdiction?.level : (String(service.jurisdiction || '').toLowerCase() === 'national' ? 'national' : 'state');
+      const scopeMatch = selectedScope === 'All' || (selectedScope === 'Central' ? level === 'national' : selectedScope === 'State' ? level === 'state' || level === 'district' : level === 'local');
+      return beneficiaryMatch && scopeMatch;
+    });
   }, [
     allServices,
-    searchQuery,
+    deferredSearchQuery,
     activeCategory,
     selectedDepartment,
     selectedMode,
@@ -267,6 +334,8 @@ const Services = () => {
     selectedSpeed,
     selectedState,
     selectedDistrict,
+    selectedBeneficiary,
+    selectedScope,
     sortBy,
   ]);
 
@@ -278,8 +347,62 @@ const Services = () => {
         paddingBottom: comparedServices.length > 0 ? '12rem' : '6rem',
       }}
     >
+      <style>{`
+
+.service-search-loading-status{display:block;min-height:1.25rem;line-height:1.5;overflow-wrap:anywhere;color:var(--text-secondary);font-size:.82rem}
+.service-search-loading-status span{display:inline-flex;align-items:center;gap:.45rem;max-width:100%;white-space:normal}
+.service-search-loading-dot{width:.55rem;height:.55rem;flex:0 0 auto;border-radius:50%;border:1px solid var(--accent-main);background:var(--accent-main);display:inline-block}
+.services-page-container [aria-busy="true"]{cursor:progress}
+.services-page-container [aria-busy="true"] .service-card{opacity:.78;pointer-events:none;transition:opacity .12s ease}
+.services-page-container [aria-busy="false"] .service-card{opacity:1}
+@keyframes service-search-pulse{from{opacity:.35;transform:scale(.85)}to{opacity:1;transform:scale(1.1)}}
+.services-page-container [aria-busy="true"] .service-search-loading-dot{animation:service-search-pulse 1s ease-in-out infinite alternate}
+@media(max-width:640px){.service-search-loading-status{font-size:.78rem;padding-inline:.25rem}}
+@media(max-width:420px){.service-search-loading-status{font-size:.76rem;margin-block:.35rem}}
+@media(prefers-reduced-motion:reduce){.services-page-container [aria-busy="true"] .service-card,.services-page-container [aria-busy="true"] .service-search-loading-dot{transition:none;animation:none}}
+@media(prefers-contrast:more){.service-search-loading-status{font-weight:700}}
+@media(forced-colors:active){.service-search-loading-status{color:CanvasText}.service-search-loading-dot{background:CanvasText}}
+
+      
+.service-search-loading-status{max-width:100%;overflow-wrap:anywhere}
+.service-search-loading-status span{max-width:100%;white-space:normal}
+.service-search-loading-dot{flex:0 0 auto;vertical-align:middle}
+.services-page-container [aria-busy="true"]{cursor:progress}
+.services-page-container [aria-busy="true"] .service-card{opacity:.78;pointer-events:none}
+.services-page-container [aria-busy="false"] .service-card{opacity:1}
+@keyframes service-search-pulse{from{opacity:.35;transform:scale(.85)}to{opacity:1;transform:scale(1.1)}}
+.services-page-container [aria-busy="true"] .service-search-loading-dot{animation:service-search-pulse 1s ease-in-out infinite alternate}
+@media(max-width:640px){.service-search-loading-status{font-size:.78rem;padding-inline:.25rem}}
+@media(max-width:420px){.service-search-loading-status{font-size:.76rem;margin-block:.35rem}}
+@media(prefers-reduced-motion:reduce){.services-page-container [aria-busy="true"] .service-card,.services-page-container [aria-busy="true"] .service-search-loading-dot{transition:none;animation:none}}
+@media(prefers-contrast:more){.service-search-loading-status{font-weight:700}}
+@media(forced-colors:active){.service-search-loading-status{color:CanvasText}.service-search-loading-dot{background:CanvasText;border:1px solid CanvasText}}
+.service-search-loading-status[aria-live="polite"]{contain:layout style}
+.service-search-loading-status:empty{display:block;min-height:1.25rem}
+.service-search-loading-status span{line-height:1.5;overflow-wrap:anywhere}
+
+.service-search-loading-status{min-width:0;white-space:normal}
+.service-search-loading-status span{display:inline-flex;align-items:center;gap:.45rem}
+.service-search-loading-dot{width:.55rem;height:.55rem;border-radius:50%;flex:0 0 auto}
+@media(max-width:480px){.service-search-loading-status{font-size:.76rem;line-height:1.5}}
+@media(prefers-reduced-motion:reduce){.service-search-loading-dot{animation:none!important}}
+@media(prefers-contrast:more){.service-search-loading-status{font-weight:800}}
+@media(forced-colors:active){.service-search-loading-dot{border:1px solid CanvasText;background:CanvasText}}
+
+.service-search-loading-status{overflow-wrap:anywhere}
+.service-search-loading-status span{max-width:100%}
+.service-search-loading-dot{vertical-align:middle}
+.services-page-container [aria-busy="true"]{cursor:progress}
+@media(max-width:360px){.service-search-loading-status{font-size:.72rem}}
+@media(prefers-reduced-motion:reduce){.service-search-loading-dot{animation:none}}
+@media(forced-colors:active){.service-search-loading-status{color:CanvasText}}
+
+.service-search-loading-status[role="status"]{contain:layout style}
+.service-search-loading-dot{flex:0 0 auto}
+.service-search-loading-status span{line-height:1.5}
+.service-search-loading-status:empty{display:block;min-height:1rem}
+`}</style>
       <div className="container">
-        {/* Polished Header Section */}
         {/* Standard Page Header */}
         <StandardPageHeader
           eyebrow="Verified Citizen Portals & Guides"
@@ -343,8 +466,15 @@ const Services = () => {
               }}
             >
               <Building2 size={15} />
-              <span>Civic Grievance & Department Router</span>
+              <span>Civic Grievance &amp; Department Router</span>
             </button>
+            <Link className="btn btn-secondary" to="/accessible-shelter-readiness">Accessible shelter readiness</Link>
+            <Link
+              to="/interstate-welfare-handover"
+              className="btn btn-secondary"
+            >
+              Family service handoff
+            </Link>
             <Link
               to="/transit-concessions"
               style={{
@@ -360,6 +490,38 @@ const Services = () => {
               }}
             >
               Public transport concessions
+            </Link>
+            <Link
+              to="/bus-pass-navigator"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Bus pass eligibility, renewal &amp; dispute navigator
+            </Link>
+            <Link
+              to="/community-hall-dispute-assistant"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Community hall booking, fee &amp; cancellation dispute assistant
             </Link>
             <Link
               to="/fare-revision-explainer"
@@ -394,6 +556,22 @@ const Services = () => {
               Early intervention &amp; disability support
             </Link>
             <Link
+              to="/ddrs-directory"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              DDRS rehabilitation providers
+            </Link>
+            <Link
               to="/product-recalls"
               style={{
                 padding: '0.55rem 1.25rem',
@@ -408,6 +586,9 @@ const Services = () => {
               }}
             >
               Consumer product recalls &amp; alerts
+            </Link>
+            <Link className="btn btn-secondary" to="/veterinary-services">
+              Public veterinary services
             </Link>
             <Link
               to="/inclusive-education-locator"
@@ -504,6 +685,38 @@ const Services = () => {
               }}
             >
               Samarth residential &amp; respite care
+            </Link>
+            <Link
+              to="/gharaunda-guide"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Gharaunda adult group-home guide
+            </Link>
+            <Link
+              to="/legal-guardianship-planner"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              National Trust legal guardianship (LLC)
             </Link>
             <Link
               to="/women-disability-support"
@@ -633,10 +846,91 @@ const Services = () => {
             >
               Scholarship reconciliation &amp; verification
             </Link>
+            <Link
+              to="/cooperative-housing"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Cooperative Housing &amp; Registrar Prep
+            </Link>
+            <Link
+              to="/data-quality-lineage"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Data Quality &amp; Version Lineage
+            </Link>
+            <Link
+              to="/weighbridge-calibration-guide"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Weighbridge calibration &amp; measurement guide
+            </Link>
+            <Link
+              to="/utility-meter-evidence"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Meter reading &amp; bill correction evidence
+            </Link>
+            <Link
+              to="/benefit-payment-reversal"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Benefit payment reversal &amp; failed credit assistant
+            </Link>
             <DirectoryKeyboardHelp />
             <SelectedServicesCsvExportControl services={filteredServices} />
           </div>
         </StandardPageHeader>
+        <RecentServicesPanel />
 
         {/* Category Pills Navigation with accessible label */}
         <nav
@@ -721,6 +1015,16 @@ const Services = () => {
         </p>
 
         {/* Multi-Faceted Filter & Search Toolbar */}
+        <div className="life-situation-wizard-launch">
+          <button type="button" className="btn btn-secondary" onClick={() => setLifeWizardOpen(true)}>
+            Find services by life situation
+          </button>
+        </div>
+        {lifeWizardOpen && (
+          <LifeSituationDiscoveryWizard services={allServices} onClose={() => setLifeWizardOpen(false)} />
+        )}
+        <SchemeDeadlineTracker services={allServices} />
+        <GovernmentResponsibilityExplainer />
         <FilterToolbar
           searchQuery={searchQuery}
           onSearchChange={handleSearchChange}
@@ -746,11 +1050,15 @@ const Services = () => {
           sortBy={sortBy}
           onSortChange={handleSortChange}
           totalResults={filteredServices.length}
+          isSearchPending={isSearchPending}
           onResetFilters={handleResetFilters}
           hasActiveFilters={hasActiveFilters}
         />
 
         <RegionalDirectoryStatus services={filteredServices} />
+        {selectedState !== 'All' && <StateServiceLandingPanel stateName={selectedState} services={allServices} />}
+        <StateServiceCoverageMatrix services={allServices} />
+        <ApplicationChannelDirectory services={allServices} />
         <CategoryBreadcrumbs
           category={activeCategory}
           department={selectedDepartment}
@@ -758,11 +1066,15 @@ const Services = () => {
         />
 
         {/* Services Grid or Loading / Error / Empty State */}
+        <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+          {isSearchPending ? searchStatusText : ''}
+        </span>
         <div
           ref={resultsRef}
           tabIndex={-1}
           role="region"
           aria-label="Service directory results"
+          aria-busy={isSearchPending}
         >
           {directoryState.status === 'loading' || directoryState.status === 'error' ? (
             <DirectoryStatePanel
@@ -783,6 +1095,7 @@ const Services = () => {
                 <ServiceCard
                   key={service.id}
                   service={service}
+                  searchQuery={deferredSearchQuery}
                   isCompared={comparedIds.includes(service.id)}
                   compareDisabled={compareFull && !comparedIds.includes(service.id)}
                   onToggleCompare={handleToggleCompare}
@@ -791,18 +1104,28 @@ const Services = () => {
               ))}
             </div>
           ) : (
-            <DirectoryStatePanel
-              status="empty"
-              searchQuery={searchQuery}
-              activeCategory={activeCategory}
-              hasActiveFilters={hasFilterFacets}
-              totalServices={allServices.length}
-              onReset={handleResetFilters}
-              onClearSearch={() => handleSearchChange('')}
-            />
+            <>
+              <DirectoryStatePanel
+                status="empty"
+                searchQuery={deferredSearchQuery}
+                activeCategory={activeCategory}
+                hasActiveFilters={hasFilterFacets}
+                totalServices={allServices.length}
+                onReset={handleResetFilters}
+                onClearSearch={() => handleSearchChange('')}
+              />
+              <RelatedCategoryRecovery
+                visible={directoryState.status === 'ready' && filteredServices.length === 0}
+                searchQuery={deferredSearchQuery}
+                onClear={handleResetFilters}
+              />
+            </>
           )}
         </div>
         <p className="sr-only" role="status" aria-live="polite">{directoryAnnouncement}</p>
+        <p className="sr-only" role="status" aria-live="polite">{filterUrlAnnouncement}</p>
+
+        <MultiServicePreparationPanel selectedServices={comparedServices} onRemoveService={handleRemoveCompared} />
 
         {/* Floating Comparison Tray */}
         <ComparisonFloatingTray

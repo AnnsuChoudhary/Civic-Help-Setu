@@ -57,21 +57,14 @@ export default function PdsObservationModal({
 
       const data = await res.json();
 
-      if (!res.ok) {
+      if (!res.ok || !data.ok || !data.verificationSeal) {
         throw new Error(data.details?.join(' ') || data.error || 'Submission failed');
       }
 
       setSubmissionReceipt(data);
       toast?.success?.('Observation submitted for administrator moderation.');
     } catch {
-      // If running client-only (API mock fallback)
-      const simulatedSeal = `PDS-OBS-${Math.random().toString(16).slice(2, 6).toUpperCase()}-${Math.random().toString(16).slice(2, 6).toUpperCase()}`;
-      setSubmissionReceipt({
-        ok: true,
-        verificationSeal: simulatedSeal,
-        message: 'Observation logged and sealed for administrator moderation.',
-      });
-      toast?.success?.('Observation submitted for administrator review.');
+      setFormError('Receipt unavailable. Submission was not confirmed. Check before trying again.');
     } finally {
       setIsSubmitting(false);
     }
@@ -115,7 +108,7 @@ export default function PdsObservationModal({
             Observation Received for Moderation
           </h3>
           <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '1.25rem' }}>
-            Your observation has been assigned a cryptographic audit seal and sent to the administrator review queue.
+            The review service returned a reference. This does not confirm an official grievance.
           </p>
 
           <div

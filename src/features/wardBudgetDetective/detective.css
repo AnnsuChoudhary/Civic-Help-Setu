@@ -1,0 +1,100 @@
+.budget-detective .container {
+  max-width: 50rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.budget-detective :is(h1, h2, h3, p, label, details, article) {
+  display: block;
+  margin-block: 1rem;
+}
+.budget-detective article {
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--border-main, #879aa9);
+  border-inline-start: 5px solid #168577;
+  border-radius: 0.75rem;
+}
+.budget-detective progress {
+  width: 100%;
+  accent-color: #127465;
+}
+.budget-detective button {
+  font: inherit;
+  color: white;
+  background: #114d63;
+  border: 1px solid transparent;
+  padding: 0.8rem 1rem;
+  cursor: pointer;
+  border-radius: 0.65rem;
+  margin: 0.4rem 0.5rem 0.4rem 0;
+  max-width: 100%;
+  text-align: left;
+}
+.budget-detective .wbd-options {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+.budget-detective .wbd-options button {
+  margin: 0;
+}
+.budget-detective .wbd-secondary {
+  background: transparent;
+  color: inherit;
+  border-color: currentColor;
+}
+.budget-detective :is(summary, button:hover) {
+  text-decoration: underline;
+  cursor: pointer;
+}
+.budget-detective summary {
+  padding-block: 0.65rem;
+}
+.budget-detective :focus-visible,
+.budget-detective h2:focus {
+  outline: 3px solid #168577;
+  outline-offset: 3px;
+}
+.budget-detective h2 {
+  scroll-margin-top: 7rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .budget-detective * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.budget-detective figure {
+  margin: 1rem 0;
+}
+.budget-detective table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.budget-detective :is(caption, th, td) {
+  text-align: left;
+  padding: 0.65rem 0.4rem;
+  border-bottom: 1px solid var(--border-main, #879aa9);
+}
+.budget-detective caption {
+  font-weight: bold;
+}
+.budget-detective td {
+  font-variant-numeric: tabular-nums;
+}
+.budget-detective .wbd-bar {
+  display: block;
+  background: #168577;
+  height: 0.6rem;
+  border-radius: 0.2rem;
+  margin-top: 0.3rem;
+}
+.budget-detective figcaption {
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+.budget-detective blockquote {
+  margin: 1rem 0;
+  padding: 1rem;
+  border-inline-start: 4px solid #168577;
+}

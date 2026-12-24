@@ -1,8 +1,14 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Building2, Clock, Gauge } from 'lucide-react';
+import ServiceCategoryIcon from './services/ServiceCategoryIcon';
 import UntranslatedBadge from './common/UntranslatedBadge';
 import ApplicabilityBadge from './services/ApplicabilityBadge';
 import ServiceOverview from './services/ServiceOverview';
+import ServiceSearchMatchExplanation from './services/ServiceSearchMatchExplanation';
+import './services/ServiceSearchMatchExplanation.css';
+import { parseServiceReviewDate } from '../utils/serviceReviewDate';
+import './ServiceCardResponsive.css';
+import { SERVICE_ACTION_LABELS } from '../utils/serviceActionLabels';
 
 const getDifficultyBadge = (diff = '') => {
   const d = diff.toLowerCase();
@@ -22,6 +28,7 @@ const ServiceCard = ({
   onToggleCompare,
   showOverview = false,
   previewMode = false,
+  searchQuery = '',
 }) => {
   if (!service) return null;
 
@@ -33,11 +40,12 @@ const ServiceCard = ({
     ? {
         role: 'group',
         'aria-label': `${service.name || 'Synthetic service'} card preview`,
-        className: 'card service-card service-card--preview',
+        className: 'card service-card service-card--preview service-card-responsive',
       }
     : {
         to: `/services/${service.id}`,
-        className: 'card service-card',
+        className: 'card service-card service-card-responsive',
+        'aria-label': `View service guide: ${service.name || 'service details'}`,
       };
 
   const card = (
@@ -47,6 +55,8 @@ const ServiceCard = ({
         display: 'flex',
         flexDirection: 'column',
         height: '100%',
+        minWidth: 0,
+        maxWidth: '100%',
         textDecoration: 'none',
         position: 'relative',
         transition: 'all 0.3s ease',
@@ -76,7 +86,7 @@ const ServiceCard = ({
                 border: '1px solid rgba(56, 189, 248, 0.25)',
               }}
             >
-              {service.category}
+              <ServiceCategoryIcon category={service.category} />{service.category}
             </span>
             {service.difficulty && (
               <span
@@ -173,6 +183,16 @@ const ServiceCard = ({
         >
           {service.shortDescription}
         </p>
+        <ServiceSearchMatchExplanation service={service} query={searchQuery} />
+        {(() => {
+          const review = parseServiceReviewDate(service);
+          return (
+            <p className="service-card-review-date" style={{ margin: '0 0 0.65rem', fontSize: '0.74rem', color: 'var(--text-tertiary)' }} aria-label={review.label}>
+              <span aria-hidden="true">◷ </span>{review.label}
+            </p>
+          );
+        })()}
+
 
         {/* Badges container */}
         <div style={{ marginTop: 'auto', marginBottom: '0.75rem', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
@@ -214,7 +234,7 @@ const ServiceCard = ({
           }}
         >
           <BookOpen size={16} aria-hidden="true" />
-          <span>View Guide</span>
+          <span>{SERVICE_ACTION_LABELS.openGuide}</span>
           <ArrowRight size={14} aria-hidden="true" />
         </div>
       </div>
