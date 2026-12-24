@@ -100,6 +100,7 @@ export default function FormFieldGuidanceModal({
             <span>Close the explainer to return to your form without altering any entered values.</span>
             <span>Ask the responsible office when the meaning of a field remains uncertain.</span>
             <span>Do not share private credentials while requesting clarification.</span>
+            <span>Explanations are available for reading only and do not auto-fill application fields.</span>
             <span>Select a field to see a plain-language explanation. Help text explains wording only;
                 it does not decide whether a field is compulsory or replace the official form instructions.</span>
             </div>
