@@ -52,7 +52,9 @@ const LanguageSelectorHint = ({ languageName = 'the selected language' }) => (
       You can return to the default interface language at any time using the language menu.
       <span style={{display:'block',marginTop:'.25rem'}}>A language label is not a translation-completeness badge for the page.
         <span style={{display:'block',marginTop:'.25rem'}}>Untranslated source documents remain identifiable by their original language.</span>
-        <span style={{display:'block',marginTop:'.25rem'}}>When a translation is not available, the original content remains the reference.</span></span>
+        <span style={{display:'block',marginTop:'.25rem'}}>When a translation is not available, the original content remains the reference.</span>
+        <span style={{display:'block',marginTop:'.25rem'}}>Check the source language before quoting or sharing an instruction.</span>
+        <span style={{display:'block',marginTop:'.25rem'}}>The language menu can be reopened to choose another supported interface language.</span></span>
       <span style={{display:'block',marginTop:'.35rem'}}>
         The language label describes the interface selection only; it is not a certification of
         the accuracy or legal status of translated source material.
