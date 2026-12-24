@@ -141,6 +141,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/irrigation-canal') {
+        return (
+          normalizedPath === '/irrigation-canal' ||
+          normalizedPath === '/canal-rotation-schedule' ||
+          normalizedPath === '/tail-end-water-grievance'
+        );
+      }
+
       if (normalizedTarget === '/utility-meter-evidence') {
         return (
           normalizedPath === '/utility-meter-evidence' ||
@@ -1540,6 +1548,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 activeTarget: '/cooperative-housing',
                 label: t('nav.cooperativeHousing', 'Cooperative Housing & Registrar'),
                 icon: Building2
+              })}
+
+              {renderNavLink({
+                to: '/irrigation-canal',
+                activeTarget: '/irrigation-canal',
+                label: t('nav.irrigationCanal', 'Irrigation Canal Rotation & Grievance'),
+                icon: Droplets
               })}
 
               {renderNavLink({
