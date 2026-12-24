@@ -100,7 +100,25 @@ const SkipToContent = () => {
           flexWrap: 'wrap',
         }}
       >
-        {DEFAULT_SKIP_TARGETS.map((target, idx) => (
+        <a
+          href="#main-content"
+          className="skip-link-action skip-link-action--main"
+          onClick={(event) => handleSkip('main-content', 'main content', event)}
+          onFocus={() => setIsFocused(true)}
+          onBlur={(event) => {
+            if (!containerRef.current?.contains(event.relatedTarget)) setIsFocused(false);
+          }}
+          style={{
+            display:'inline-flex',alignItems:'center',gap:'0.4rem',
+            minHeight:'2.75rem',padding:'0.45rem 0.85rem',borderRadius:'0.4rem',
+            background:'var(--accent-main, #38bdf8)',color:'#07111f',
+            fontWeight:800,textDecoration:'none',outlineOffset:'3px'
+          }}
+        >
+          <ArrowDown size={14} aria-hidden="true" />
+          <span>Skip to main content</span>
+        </a>
+        {DEFAULT_SKIP_TARGETS.filter((target) => target.id !== 'main-content').map((target, idx) => (
           <a
             key={target.id}
             href={`#${target.id}`}
