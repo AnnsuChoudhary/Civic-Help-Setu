@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   PENSION_WORKSPACE_STORAGE_KEY,
   NOMINEE_PREPARATION_TASKS,
@@ -168,7 +168,7 @@ describe('pension claim workspace domain service', () => {
     const item = createFollowUp({ title: 'Ask the pension office', dueDate: '2026-12-25' }, fixedDate);
     expect(getUpcomingFollowUps([item], '2026-12-24')).toHaveLength(1);
     expect(toggleFollowUp([item], item.id, true, fixedDate)[0].completed).toBe(true);
-    expect(getUpcomingFollowUps([item], '2026-12-26')).toHaveLength(0);
+    expect(getUpcomingFollowUps([item], '2026-12-26')).toHaveLength(1); // overdue items remain visible until completed
   });
 
   it('rejects follow-up titles containing sensitive data and invalid dates', () => {
