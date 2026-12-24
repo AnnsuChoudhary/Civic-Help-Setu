@@ -40,3 +40,19 @@ const LanguageSelectorHint = ({ languageName = 'the selected language' }) => (
   </div>
 );
 export default LanguageSelectorHint;
+
+<style>{`
+.language-selector-hint{box-sizing:border-box;max-width:100%}
+.language-selector-hint span{display:block;overflow-wrap:anywhere}
+.language-selector-hint span+span{margin-top:.25rem}
+.language-selector-hint:focus-within{outline:2px solid var(--accent-main);outline-offset:2px}
+@media(max-width:420px){
+ .language-selector-hint{font-size:.7rem;padding:.5rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .language-selector-hint *{scroll-behavior:auto!important;transition:none!important}
+}
+@media(forced-colors:active){
+ .language-selector-hint{forced-color-adjust:auto;border:1px solid CanvasText}
+}
+`}</style>
