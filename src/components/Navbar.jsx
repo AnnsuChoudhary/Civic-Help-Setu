@@ -1348,7 +1348,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({
                 to: '/guides/student-state-transport-concession',
                 label: 'Student Transport Concession',
-                icon: Bus
+                icon: Route
               })}
 
               {renderNavLink({
