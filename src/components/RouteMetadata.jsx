@@ -21,17 +21,39 @@ const ROUTE_METADATA = [
   { test: /^\/(?:benefit-payment-reversal|failed-credit-reconciliation|dbt-payment-reversal)\/?$/, title: 'Benefit Payment Reversal & Failed Credit Assistant | Civic Help Setu', description: 'Prepare a cross-scheme DBT payment reversal evidence checklist and find official grievance channels.' },
 ];
 
+const WORKSPACE_ROUTE_LABELS = Object.freeze({
+  '/nearby-offices': 'Nearby public offices',
+  '/offline-emergency-card': 'Offline emergency information card',
+  '/translation-workspace': 'Community translation workspace',
+  '/multilingual-glossary': 'Civic dictionary',
+  '/services': 'Civic service directory',
+  '/eligibility': 'Eligibility guidance',
+  '/structured-feedback': 'Civic feedback',
+  '/open-source': 'Open source community',
+  '/assistant': 'Civic assistant',
+  '/track': 'Application tracking',
+  '/privacy': 'Privacy information',
+  '/accessibility': 'Accessibility tools',
+  '/notifications': 'Civic notifications',
+  '/documents': 'Document preparation',
+  '/complaints': 'Public grievance guidance',
+});
+
+export const getWorkspaceRouteLabel = (pathname = '/') => {
+  const cleanPath = pathname.length > 1 ? pathname.replace(/\/+$/, '') : '/';
+  if (WORKSPACE_ROUTE_LABELS[cleanPath]) return WORKSPACE_ROUTE_LABELS[cleanPath];
+  const lastSegment = cleanPath.split('/').filter(Boolean).pop() || '';
+  if (!lastSegment || /^[a-f0-9-]{16,}$/i.test(lastSegment)) return 'Civic workspace';
+  return lastSegment.replace(/[-_]+/g, ' ')
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
+};
+
 export const resolveRouteMetadata = (pathname = '/') => {
   const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, '') : '/';
   const knownRoute = ROUTE_METADATA.find(({ test }) => test.test(normalized));
   if (knownRoute) return knownRoute;
 
-  const routeLabel = normalized
-    .split('/')
-    .filter(Boolean)
-    .map((segment) => segment.replace(/[-_]+/g, ' ')
-      .replace(/\b\w/g, (letter) => letter.toUpperCase()))
-    .join(' · ');
+  const routeLabel = getWorkspaceRouteLabel(normalized);
 
   return {
     title: routeLabel ? routeLabel + ' | Civic Help Setu' :
