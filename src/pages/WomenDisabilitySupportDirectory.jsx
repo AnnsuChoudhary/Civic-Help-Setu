@@ -16,6 +16,7 @@ import {
   WifiOff,
 } from 'lucide-react';
 import StandardPageHeader from '../components/common/StandardPageHeader';
+import UntranslatedBadge from '../components/common/UntranslatedBadge';
 import { LanguageContext } from '../context/LanguageContext';
 import { useAccessibility } from '../context/AccessibilityContext';
 import { useNetwork } from '../context/NetworkContext';
@@ -23,11 +24,13 @@ import { INDIAN_STATES_AND_UTS } from '../data/jurisdictions';
 import {
   AGE_BANDS,
   OFFICIAL_PORTAL_FALLBACKS,
+  RELATED_CIVIC_GUIDES,
   WOMEN_DISABILITY_SUPPORT_RECORDS,
 } from '../data/womenDisabilitySupportDirectory';
 import {
   NON_GUARANTEE_DISCLAIMER,
   PRIVATE_OMITTED_URL_NOTE,
+  buildSafeSupportAnalyticsEvent,
   buildSafeSupportShareUrl,
   checkDuplicateBenefitConflicts,
   evaluateRecordEligibility,
@@ -35,9 +38,11 @@ import {
   getEffectiveRecordState,
   getLocalizedField,
   hasSensitivePersonalData,
+  hasStateSpecificCoverage,
   parseSupportShareParams,
   validateAgeInput,
 } from '../services/womenDisabilitySupportService';
+import { getApplicabilityLabel } from '../services/jurisdictionService';
 import {
   NOTE_STATUSES,
   deleteAllPrivateSupportNotes,
@@ -65,7 +70,7 @@ const STATUS_LABELS = {
   expired: 'Expired',
   paused: 'Paused',
   unavailable: 'Unavailable',
-  awaiting_verification: 'Awaiting verification',
+  awaiting_verification: 'Unverified / Awaiting verification',
 };
 
 const STATUS_BADGE_CLASS = {
@@ -88,14 +93,16 @@ const CHECKLIST_STEPS = [
   ['official_portal_verified', 'Latest circular checked on official portal'],
 ];
 
-const formatJurisdiction = (jurisdiction) => {
-  if (!jurisdiction || !jurisdiction.level) return 'Jurisdiction unverified';
-  if (jurisdiction.level === 'national') return 'All India (National)';
-  if (jurisdiction.level === 'state') return jurisdiction.states?.join(', ') || 'State / UT';
-  return `${jurisdiction.districts?.join(', ') || ''} ${jurisdiction.states?.[0] || ''}`.trim();
-};
+const formatJurisdiction = (jurisdiction) => getApplicabilityLabel({ jurisdiction });
 
 const formatDateOrFallback = (isoDate, fallbackText) => isoDate || fallbackText;
+
+const RULE_ITEMS = [
+  ['eligibility', 'Eligibility'],
+  ['ageBand', 'Age band'],
+  ['benefitAmount', 'Benefit / support scope'],
+  ['applicationChannel', 'Application channel & deadlines'],
+];
 
 export default function WomenDisabilitySupportDirectory({
   initialRecords = WOMEN_DISABILITY_SUPPORT_RECORDS,
@@ -154,6 +161,7 @@ export default function WomenDisabilitySupportDirectory({
 
   const [compareIds, setCompareIds] = useState([]);
   const [shareFeedback, setShareFeedback] = useState('');
+  const [storageReadError, setStorageReadError] = useState('');
   const [privateNotes, setPrivateNotes] = useState(() => {
     try {
       return readPrivateSupportNotes();
@@ -164,6 +172,7 @@ export default function WomenDisabilitySupportDirectory({
   const [noteDrafts, setNoteDrafts] = useState({});
   const [noteErrors, setNoteErrors] = useState({});
   const [noteFeedback, setNoteFeedback] = useState('');
+  const [exportPreview, setExportPreview] = useState('');
   const [openNotesId, setOpenNotesId] = useState(null);
 
   const resultsRegionRef = useRef(null);
@@ -171,6 +180,15 @@ export default function WomenDisabilitySupportDirectory({
   useEffect(() => {
     document.title = `${t('womenDisabilityDirectory.title', 'Financial Support Directory for Girls & Women with Disabilities')} | Civic Help Setu`;
   }, [t]);
+
+  useEffect(() => {
+    try {
+      readPrivateSupportNotes();
+      setStorageReadError('');
+    } catch (err) {
+      setStorageReadError(err.message || 'Saved private application notes could not be read.');
+    }
+  }, []);
 
   const handleRetryLoad = useCallback(async () => {
     setDirectoryState('loading');
@@ -238,6 +256,11 @@ export default function WomenDisabilitySupportDirectory({
   const duplicateCheck = useMemo(
     () => checkDuplicateBenefitConflicts(compareIds, records),
     [compareIds, records]
+  );
+
+  const missingStateCoverage = useMemo(
+    () => selectedState !== 'All' && !hasStateSpecificCoverage(records, selectedState),
+    [records, selectedState]
   );
 
   const hasActiveFilters = Boolean(
@@ -313,6 +336,14 @@ export default function WomenDisabilitySupportDirectory({
       age: ageInput,
       hasPrivateNotes: Object.keys(privateNotes).length > 0,
     });
+    const safeEvent = buildSafeSupportAnalyticsEvent('share_filter_link', {
+      classification,
+      supportDomain,
+      recordKind,
+      state: selectedState,
+      ageBand,
+      status: statusFilter,
+    });
     const fullUrl =
       typeof window !== 'undefined' ? `${window.location.origin}${path}` : path;
     const copyResult = await copyLinkToClipboard(fullUrl);
@@ -323,6 +354,7 @@ export default function WomenDisabilitySupportDirectory({
         ? `Shareable filter link copied.${omittedText}`
         : `Shareable filter link ready: ${fullUrl}.${omittedText}`
     );
+    setAnnouncement(`Safe filter link prepared for ${safeEvent.event} without personal data.`);
   };
 
   const handleToggleCompare = (id) => {
@@ -352,6 +384,8 @@ export default function WomenDisabilitySupportDirectory({
       const saved = savePrivateSupportNote(id, draft);
       setPrivateNotes((prev) => ({ ...prev, [id]: saved }));
       setNoteErrors((prev) => ({ ...prev, [id]: '' }));
+      setExportPreview('');
+      setStorageReadError('');
       setNoteFeedback('Private application note saved locally on this device only.');
     } catch (err) {
       setNoteErrors((prev) => ({ ...prev, [id]: err.message }));
@@ -372,6 +406,7 @@ export default function WomenDisabilitySupportDirectory({
         return next;
       });
       setNoteErrors((prev) => ({ ...prev, [id]: '' }));
+      setExportPreview('');
       setNoteFeedback('Saved note deleted from this browser.');
     } catch (err) {
       setNoteErrors((prev) => ({ ...prev, [id]: err.message }));
@@ -384,6 +419,8 @@ export default function WomenDisabilitySupportDirectory({
       setPrivateNotes({});
       setNoteDrafts({});
       setNoteErrors({});
+      setExportPreview('');
+      setStorageReadError('');
       setNoteFeedback('All saved application notes deleted from this device.');
     } catch (err) {
       setNoteFeedback(err.message);
@@ -394,19 +431,25 @@ export default function WomenDisabilitySupportDirectory({
     try {
       const payload = exportPrivateSupportNotesPayload();
       const json = JSON.stringify(payload, null, 2);
+      setExportPreview(json);
       if (typeof document !== 'undefined' && typeof URL !== 'undefined' && URL.createObjectURL) {
-        const blob = new Blob([json], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = 'women-disability-support-private-notes.json';
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        URL.revokeObjectURL(url);
+        try {
+          const blob = new Blob([json], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = 'women-disability-support-private-notes.json';
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          URL.revokeObjectURL(url);
+        } catch {
+          // Headless/restricted environments fall back to the inline JSON preview below.
+        }
       }
-      setNoteFeedback('Private notes exported as JSON (local file only).');
+      setNoteFeedback('Private notes exported as JSON (local file/preview ready).');
     } catch (err) {
+      setExportPreview('');
       setNoteFeedback(err.message);
     }
   };
@@ -433,11 +476,23 @@ export default function WomenDisabilitySupportDirectory({
     const draft = getDraft(record.id);
     const hasSavedNote = Boolean(privateNotes[record.id]);
 
-    const benefitText = !effective.canShowVerifiedDetails && effective.isStale
-      ? 'Hidden/cautioned: verification is older than 180 days — re-verify current amount on official source.'
-      : record.rules.benefitAmount.summary ||
-        record.rules.benefitAmount.plainLanguage ||
-        'Unavailable — not verified from an official source.';
+    const isRuleWithheld =
+      effective.isStale || effective.isFutureVerification;
+
+    const getRuleDisplayText = (ruleKey, rule) => {
+      if (isRuleWithheld) {
+        return 'Cautioned / withheld: source verification is stale (>180 days) or unverified — recheck current rules directly on the official source below.';
+      }
+      const primary = isPlainLanguage ? rule?.plainLanguage : rule?.summary;
+      const fallback = primary || rule?.plainLanguage || rule?.summary;
+      if (!fallback) {
+        return 'Unavailable — not verified from an official source.';
+      }
+      if (ruleKey === 'applicationChannel') {
+        return `${fallback}${record.deadlineNote ? ` (${record.deadlineNote})` : ''}${record.helpline ? ` Helpline: ${record.helpline}.` : ''}`;
+      }
+      return fallback;
+    };
 
     return (
       <article
@@ -493,44 +548,46 @@ export default function WomenDisabilitySupportDirectory({
         )}
 
         <dl className="wds-rule-list">
-          <div className="wds-rule-item">
-            <dt>Eligibility</dt>
-            <dd>
-              {(isPlainLanguage
-                ? record.rules.eligibility.plainLanguage
-                : record.rules.eligibility.summary) ||
-                record.rules.eligibility.plainLanguage ||
-                'Unavailable — not verified from an official source.'}
-            </dd>
-          </div>
-
-          <div className="wds-rule-item">
-            <dt>Age band</dt>
-            <dd>
-              {(isPlainLanguage
-                ? record.rules.ageBand.plainLanguage
-                : record.rules.ageBand.summary) ||
-                record.rules.ageBand.plainLanguage ||
-                'Unavailable — verify in current official circular.'}
-            </dd>
-          </div>
-
-          <div className="wds-rule-item">
-            <dt>Benefit / support scope</dt>
-            <dd>{benefitText}</dd>
-          </div>
-
-          <div className="wds-rule-item">
-            <dt>Application channel &amp; deadlines</dt>
-            <dd>
-              {(isPlainLanguage
-                ? record.rules.applicationChannel.plainLanguage
-                : record.rules.applicationChannel.summary) ||
-                'Unavailable — check official portal.'}
-              {record.deadlineNote ? ` (${record.deadlineNote})` : ''}
-              {record.helpline ? ` Helpline: ${record.helpline}.` : ''}
-            </dd>
-          </div>
+          {RULE_ITEMS.map(([ruleKey, ruleLabel]) => {
+            const rule = record.rules?.[ruleKey];
+            const ruleStatus = rule?.status || 'unavailable';
+            const ruleLink = safeHttpUrl(rule?.officialSourceUrl);
+            return (
+              <div key={ruleKey} className="wds-rule-item">
+                <dt>
+                  <span>{ruleLabel}</span>
+                  {ruleStatus !== 'active' && (
+                    <span className={`wds-badge ${STATUS_BADGE_CLASS[ruleStatus] || ''}`}>
+                      {STATUS_LABELS[ruleStatus] || ruleStatus}
+                    </span>
+                  )}
+                </dt>
+                <dd>
+                  <p style={{ margin: 0 }}>{getRuleDisplayText(ruleKey, rule)}</p>
+                  <p className="wds-rule-meta">
+                    <span>Authority: {rule?.issuingAuthority || record.issuingAuthority}</span>
+                    <span> · Verified: {rule?.lastVerifiedAt || record.lastVerifiedAt}</span>
+                    {rule?.publicationDate && <span> · Published: {rule.publicationDate}</span>}
+                    {rule?.effectiveDate && <span> · Effective: {rule.effectiveDate}</span>}
+                    {ruleLink && (
+                      <>
+                        {' · '}
+                        <a
+                          href={ruleLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="wds-link"
+                        >
+                          Rule source
+                          <span className="sr-only"> for {ruleLabel} (opens in a new tab)</span>
+                        </a>
+                      </>
+                    )}
+                  </p>
+                </dd>
+              </div>
+            );
+          })}
         </dl>
 
         <div className="wds-safeguard-box">
@@ -769,7 +826,19 @@ export default function WomenDisabilitySupportDirectory({
 
         {showLanguageFallback && (
           <div className="wds-banner wds-banner--language" role="status">
-            <strong>Language note:</strong> {FALLBACK_NOTE} Scheme records without a reviewed translation fall back to English transparently.
+            <UntranslatedBadge />
+            <p style={{ margin: 0 }}>
+              <strong>Language note:</strong> {FALLBACK_NOTE} Scheme records without a reviewed translation fall back to English transparently.
+            </p>
+          </div>
+        )}
+
+        {storageReadError && (
+          <div className="wds-banner wds-banner--error" role="alert">
+            <strong>Local notes notice:</strong> {storageReadError}{' '}
+            <button type="button" className="wds-btn wds-btn--danger" onClick={handleDeleteAllNotes}>
+              Clear corrupted local notes
+            </button>
           </div>
         )}
 
@@ -778,39 +847,43 @@ export default function WomenDisabilitySupportDirectory({
           {PRIVATE_OMITTED_URL_NOTE}
         </div>
 
-        {/* Track Switcher */}
-        <div
-          className="wds-track-tabs"
-          role="group"
-          aria-label={t('womenDisabilityDirectory.trackLabel', 'Filter by scheme track')}
-        >
-          {[
-            ['all', `All tracks (${records.length})`],
-            ['disability_specific', 'Disability-specific benefits only'],
-            ['general_women_inclusive', 'General women schemes (inclusive)'],
-          ].map(([value, label]) => (
-            <button
-              key={value}
-              type="button"
-              className="wds-tab"
-              aria-pressed={classification === value}
-              onClick={() => {
-                setClassification(value);
-                syncUrlParams({ classification: value });
-              }}
-            >
-              {label}
-            </button>
-          ))}
+        {/* Track Switcher & Reading Mode */}
+        <div className="wds-controls-bar">
+          <div
+            className="wds-track-tabs"
+            role="group"
+            aria-label={t('womenDisabilityDirectory.trackLabel', 'Filter by scheme track')}
+          >
+            {[
+              ['all', `All tracks (${records.length})`],
+              ['disability_specific', 'Disability-specific benefits only'],
+              ['general_women_inclusive', 'General women schemes (inclusive)'],
+            ].map(([value, label]) => (
+              <button
+                key={value}
+                type="button"
+                className="wds-tab"
+                aria-pressed={classification === value}
+                onClick={() => {
+                  setClassification(value);
+                  syncUrlParams({ classification: value });
+                }}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
           {togglePlainLanguage && (
-            <button
-              type="button"
-              className="wds-tab"
-              aria-pressed={isPlainLanguage}
-              onClick={togglePlainLanguage}
-            >
-              {isPlainLanguage ? 'Plain language: On' : 'Plain language: Off'}
-            </button>
+            <div role="group" aria-label="Reading mode">
+              <button
+                type="button"
+                className="wds-tab"
+                aria-pressed={isPlainLanguage}
+                onClick={togglePlainLanguage}
+              >
+                {isPlainLanguage ? 'Plain language: On' : 'Plain language: Off'}
+              </button>
+            </div>
           )}
         </div>
 
@@ -1043,6 +1116,20 @@ export default function WomenDisabilitySupportDirectory({
               {noteFeedback}
             </p>
           )}
+
+          {exportPreview && (
+            <div style={{ marginTop: '0.85rem' }}>
+              <div className="wds-actions-row" style={{ marginTop: 0, marginBottom: '0.45rem' }}>
+                <strong style={{ fontSize: '0.9rem' }}>Exported private notes preview (device-local only)</strong>
+                <button type="button" className="wds-btn" onClick={() => setExportPreview('')}>
+                  Hide JSON preview
+                </button>
+              </div>
+              <pre className="wds-export-preview" aria-label="Exported private notes JSON preview">
+                {exportPreview}
+              </pre>
+            </div>
+          )}
         </section>
 
         {/* Duplicate-benefit safeguard panel */}
@@ -1065,10 +1152,35 @@ export default function WomenDisabilitySupportDirectory({
 
           {duplicateCheck.conflicts.length > 0 && (
             <ul className="wds-conflict-list">
-              {duplicateCheck.conflicts.map((conflict) => (
-                <li key={conflict.pairIds.join('-')}>
-                  <strong>{conflict.titles.join(' + ')}:</strong>{' '}
-                  {isPlainLanguage ? conflict.plainLanguage : conflict.reason}
+              {duplicateCheck.conflicts.map((conflict) => {
+                const sourceHref = safeHttpUrl(conflict.officialSourceUrl);
+                return (
+                  <li key={conflict.pairIds.join('-')}>
+                    <strong>{conflict.titles.join(' + ')}:</strong>{' '}
+                    {isPlainLanguage ? conflict.plainLanguage : conflict.reason}{' '}
+                    {sourceHref && (
+                      <a
+                        href={sourceHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="wds-link"
+                      >
+                        Source rule
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+
+          {duplicateCheck.individualSafeguards?.length >= 2 && !duplicateCheck.hasConflicts && (
+            <ul className="wds-conflict-list">
+              {duplicateCheck.individualSafeguards.map((item) => (
+                <li key={item.id}>
+                  <strong>{item.title}:</strong>{' '}
+                  {isPlainLanguage ? item.plainLanguage : item.summary}
                 </li>
               ))}
             </ul>
@@ -1082,6 +1194,13 @@ export default function WomenDisabilitySupportDirectory({
             </div>
           )}
         </section>
+
+        {missingStateCoverage && (
+          <div className="wds-banner wds-banner--offline" role="status" aria-live="polite">
+            <strong>State coverage note ({selectedState}):</strong> State-specific cash assistance for{' '}
+            {selectedState} is currently unavailable / not yet verified in this directory. Zero state-specific entries here does not mean no state benefit exists — check {selectedState}&apos;s Social Welfare / Differently Abled Department portal or central NSAP guidance.
+          </div>
+        )}
 
         {/* Main Results / Loading / Service-Unavailable / Empty */}
         <div
@@ -1203,6 +1322,23 @@ export default function WomenDisabilitySupportDirectory({
             </>
           )}
         </div>
+
+        <section className="wds-panel" aria-labelledby="wds-related-guides-heading">
+          <h2 id="wds-related-guides-heading">Related Civic Help Setu directories &amp; grievance tools</h2>
+          <p style={{ margin: '0 0 0.75rem', fontSize: '0.92rem' }}>
+            Use these existing Civic Help Setu guides for Niramaya health coverage, Samarth centres, caregiver assistance, or disability commissioner escalation without duplicating work:
+          </p>
+          <ul className="wds-related-guides">
+            {RELATED_CIVIC_GUIDES.map((guide) => (
+              <li key={guide.to}>
+                <Link to={guide.to} className="wds-link">
+                  {guide.title}
+                </Link>
+                <p style={{ margin: '0.2rem 0 0', fontSize: '0.86rem' }}>{guide.description}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <p className="sr-only" role="status" aria-live="polite">
           {announcement}

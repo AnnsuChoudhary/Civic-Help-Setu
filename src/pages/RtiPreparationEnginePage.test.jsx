@@ -22,7 +22,7 @@ function createMemoryStorage() {
   };
 }
 
-function renderPage(props = {}) {
+function renderPage(props = {}, openLegacy = true) {
   host = document.createElement('div');
   document.body.appendChild(host);
   root = createRoot(host);
@@ -38,6 +38,7 @@ function renderPage(props = {}) {
       />
     );
   });
+  if (openLegacy) act(() => host.querySelector('#rti-tab-authority-stage').click());
   return { store, storage };
 }
 
@@ -62,6 +63,12 @@ afterEach(() => {
 });
 
 describe('RtiPreparationEnginePage (#3809)', () => {
+  it('opens the sourced deadline planner by default', () => {
+    renderPage({}, false);
+    expect(host.querySelector('#rti-tab-deadline-planner').getAttribute('aria-selected')).toBe('true');
+    expect(host.querySelector('#rti-panel-deadline-planner').hidden).toBe(false);
+    expect(host.textContent).toContain('RTI deadline and appeal planner');
+  });
   it('registers all RTI Preparation Engine routes in ROUTE_PATTERNS', () => {
     expect(ROUTE_PATTERNS).toContain('/rti-preparation-engine');
     expect(ROUTE_PATTERNS).toContain('/rti-first-appeal');

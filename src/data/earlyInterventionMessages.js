@@ -16,6 +16,8 @@ export const DIRECTORY_SUPPORTED_LOCALES = Object.freeze(['en', 'hi', 'bn', 'ta'
 
 export const DIRECTORY_MESSAGES = Object.freeze({
   en: Object.freeze({
+    'filters.unknownAge': ' Entries without published age limits remain visible for follow-up.',
+    'source.open': 'View official source',
     'page.eyebrow': 'Child Support & Disability Referral Directory',
     'page.title': 'Early Intervention & Disability Support Directory',
     'page.subtitle':
@@ -73,6 +75,8 @@ export const DIRECTORY_MESSAGES = Object.freeze({
   }),
 
   hi: Object.freeze({
+    'filters.unknownAge': ' जिनकी आयु सीमा प्रकाशित नहीं है, वे भी दिखाई देते हैं।',
+    'source.open': 'आधिकारिक स्रोत देखें',
     'page.eyebrow': 'बाल सहायता एवं दिव्यांगजन रेफरल निर्देशिका',
     'page.title': 'प्रारंभिक हस्तक्षेप (Early Intervention) एवं दिव्यांग सहायता निर्देशिका',
     'page.subtitle':
