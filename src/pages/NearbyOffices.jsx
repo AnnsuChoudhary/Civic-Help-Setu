@@ -547,6 +547,7 @@ const NearbyOffices = () => {
                 Your current permission state and manually chosen location are preserved.
                 Use the individual filter controls again after clearing if you want a narrower search.
                 The clear action leaves the selected display mode untouched.
+                You can immediately choose new filters after the full result list is restored.
               </span>
             </div>
             <button type="button" className="btn btn-secondary"
