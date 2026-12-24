@@ -431,6 +431,7 @@ const Home = () => {
               { question: 'Does this site store my official application?', answer: 'No. This FAQ does not create or store a government application. Use the relevant official portal for submission and acknowledgement.' },
               { question: 'Can I rely on old screenshots or forwarded messages?', answer: 'No. Verify deadlines, eligibility and fees against the current official source before acting.' },
               { question: 'Is the FAQ itself a government notification?', answer: 'No. These answers describe the platform and its limits; they do not create legal rules or official policy.' },
+              { question: 'Does the platform guarantee a response time?', answer: 'No. Response times depend on the official department or the project maintainers receiving feedback.' },
             ].map((item) => (
               <details key={item.question} className="rounded-xl border border-slate-200 p-4" style={{ background: 'var(--bg-surface, var(--bg-main))' }}>
                 <summary className="cursor-pointer font-semibold" style={{ color: 'var(--text-primary)' }}>{item.question}</summary>
