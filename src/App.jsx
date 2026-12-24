@@ -432,6 +432,7 @@ const PolicySimulationWorkspace = lazy(() => import('./pages/PolicySimulationWor
 const ChaosResilienceWorkspace = lazy(() => import('./pages/ChaosResilienceWorkspace'));
 const ComplaintQualityCoachWorkspace = lazy(() => import('./pages/ComplaintQualityCoachWorkspace'));
 const ServiceChangeSandboxWorkspace = lazy(() => import('./pages/ServiceChangeSandboxWorkspace'));
+const PublicGrievanceAppealWorkspace = lazy(() => import('./pages/PublicGrievanceAppealWorkspace'));
 const PrivacySafeServiceFeedbackPage = lazy(() => import('./pages/PrivacySafeServiceFeedbackPage'));
 const DocumentChecklistPrintView = lazy(() => import('./pages/DocumentChecklistPrintView'));
 const BiharBalikaProtsahanPage = lazy(() => import('./pages/BiharBalikaProtsahanPage'));
@@ -1337,6 +1338,7 @@ function AppRoot() {
                             <Route path="/fairness-audit" element={<RecommendationFairnessAuditWorkspace />} />
                             <Route path="/ai-hallucination-reports" element={<AiHallucinationReportWorkspace />} />
                             <Route path="/report-ai-claim" element={<AiHallucinationReportWorkspace />} />
+                            <Route path="/public-grievance-appeal-escalation-deadline" element={<PublicGrievanceAppealWorkspace />} />
                             <Route path="/agent-memory-scope" element={<AgentMemoryScopeWorkspace />} />
                             <Route path="/student-support/broadband-campus-wifi" element={<StudentConnectivityGuidePage />} />
                             <Route path="/memory-isolation" element={<AgentMemoryScopeWorkspace />} />
