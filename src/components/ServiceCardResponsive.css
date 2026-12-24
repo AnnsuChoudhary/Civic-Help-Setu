@@ -280,3 +280,6 @@
 .service-card-responsive :focus-visible{outline-style:solid}
 .service-card-responsive .service-card-action:focus-visible{z-index:4}
 @media(prefers-contrast:more){.service-card-responsive :focus-visible{outline-width:4px}}
+
+.service-card-responsive .service-card-action:focus-visible{outline-color:var(--accent-main)}
+.service-card-responsive .compare-toggle:focus-visible{outline-color:var(--accent-main)}
