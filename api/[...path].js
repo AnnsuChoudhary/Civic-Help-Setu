@@ -48,6 +48,7 @@ import contactVerificationCampaign from "./_lib/handlers/contact-verification-ca
 import publicContactDirectory from "./_lib/handlers/public-contact-directory.js";
 import civicContributionPipeline from "./_lib/handlers/civic-contribution-pipeline.js";
 import counterDemandReports from "./_lib/handlers/counter-demand-reports.js";
+import bereavement from "./_lib/handlers/bereavement.js";
 import crematorium from "./_lib/handlers/crematorium-corrections.js";
 import emailPreferences from "./_lib/handlers/email/preferences.js";
 import emailVerify from "./_lib/handlers/email/verify.js";
@@ -308,6 +309,7 @@ const baseHandlers = {
   "community-hall-dispute": communityHallDispute,
   "civic-contribution-pipeline": civicContributionPipeline,
   "counter-demand-reports": counterDemandReports,
+  "bereavement": bereavement,
   "crematorium-corrections": crematorium,
   "digital-twin-simulations": digitalTwinSimulations,
   "email/preferences": emailPreferences,
@@ -807,6 +809,8 @@ export function createApiDispatcher({
     }
 
     try {
+      // Private checklist codes and snapshots must never enter cache or replay storage.
+      if (routeHandler === bereavement) return await bereavement(req, res);
       // Private veterinary moderation must never enter shared cache or replay storage.
       if (routeHandler === veterinaryReports) return await veterinaryReports(req, res);
       // Do not cache or replay anonymous accessibility reports.

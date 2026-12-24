@@ -427,6 +427,9 @@ const Services = () => {
               <span>Civic Grievance &amp; Department Router</span>
             </button>
 
+            <Link className="btn btn-secondary" to="/bereavement-planner">
+              Funeral and bereavement checklist
+            </Link>
             <Link className="btn btn-secondary" to="/public-consultation-workspace">
               Public consultation evidence workspace
             </Link>
