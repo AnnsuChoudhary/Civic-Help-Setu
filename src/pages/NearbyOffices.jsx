@@ -567,9 +567,7 @@ const NearbyOffices = () => {
           onClearFilters={handleClearAccessibilityFilters}
         />
 
-        {!userCoords && (
-          <>
-          {locationStatus === LOCATION_STATUS.DENIED && (
+        {!userCoords && locationStatus === LOCATION_STATUS.DENIED && (
   <aside role="status" aria-labelledby="location-permission-help-title" className="mb-4 rounded-xl border border-blue-200 bg-blue-50 p-4 text-blue-950">
     <h2 id="location-permission-help-title" className="font-semibold">Location access is optional</h2>
     <p className="mt-1 text-sm leading-6">Your browser has blocked precise location access. Nearby centres can still be searched by locality, district or PIN area. This page will not repeatedly prompt for location.</p>
@@ -625,16 +623,23 @@ const NearbyOffices = () => {
       <p className="mt-2">You can return to browser settings at any time to review the permission.</p>
     </div>
     </aside>
-)}
-{permissionState === 'prompt' && !userCoords && (
-  <p role="note" className="mb-4 rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-600">Location has not been requested. Search by locality or choose the location button only when you are ready.</p>
-)}
-<LocationPermissionPanel
+        )}
+
+        {!userCoords && permissionState === 'prompt' && (
+          <p
+            role="note"
+            className="mb-4 rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-600"
+          >
+            Location has not been requested. Search by locality or choose the location button only when you are ready.
+          </p>
+        )}
+
+        {!userCoords && (
+          <LocationPermissionPanel
             status={locationStatus}
             permissionState={permissionState}
             onRequestLocation={handleRequestLocation}
           />
-          </>
         )}
 
         {hasAccuracyNote && (
