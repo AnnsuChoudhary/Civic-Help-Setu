@@ -47,7 +47,6 @@ const PublicFerryDisruptionBoardPage = lazy(() => import('./pages/PublicFerryDis
 const PdsInspectionDisclosureViewer = lazy(() => import('./pages/PdsInspectionDisclosureViewer'));
 const SeniorPensionLifeCertificateGuide = lazy(() => import('./pages/SeniorPensionLifeCertificateGuide'));
 const NSOC26GuideCatalogue = lazy(() => import('./pages/NSOC26GuideCatalogue'));
-const ApprenticeshipProfileCorrectionWorkspace = lazy(() => import('./pages/ApprenticeshipProfileCorrectionWorkspace'));
 const RationHouseholdCorrectionGuide = lazy(() => import('./pages/RationHouseholdCorrectionGuide'));
 const RationPortabilityTroubleshooter = lazy(() => import('./pages/RationPortabilityTroubleshooter'));
 const EWasteCollectionLocatorPage = lazy(() => import('./pages/EWasteCollectionLocatorPage'));
@@ -131,6 +130,7 @@ const StudentMenstrualSupportGuidePage = lazy(() => import('./pages/StudentMenst
 const CounterJourney = lazy(() => import('./pages/CounterJourney'));
 const StudentNssNccGuidePage = lazy(() => import('./pages/StudentNssNccGuidePage'));
 const StudentGovernmentSkillCentreGuidePage = lazy(() => import('./pages/StudentGovernmentSkillCentreGuidePage'));
+const ApprenticeshipProfileCorrectionWorkspace = lazy(() => import('./pages/ApprenticeshipProfileCorrectionWorkspace'));
 const NationalCivicDocumentHub = lazy(() => import('./pages/NationalCivicDocumentHub'));
 const StudentResearchInternshipGuidePage = lazy(() => import('./pages/StudentResearchInternshipGuidePage'));
 const UpFloodRoutePlanner = lazy(() => import('./components/flood/UpFloodRoutePlanner'));
@@ -730,6 +730,7 @@ function AppRoot() {
                             <Route path="/neighbourhood-resource-exchange" element={<ResourceExchangePage />} />
                             <Route path="/water-tanker" element={<WaterTankerTracker />} />
                             <Route path="/water-tankers" element={<WaterTankerTracker />} />
+                            <Route path="/apprenticeship-profile-correction" element={<ApprenticeshipProfileCorrectionWorkspace />} />
                             <Route path="/roadworks" element={<RoadworkNoticeboard />} />
                             <Route path="/water-points" element={<WaterPointLocator />} />
                             <Route path="/water-standpost-repair" element={<WaterStandpostRepairWorkspace />} />
@@ -1397,7 +1398,6 @@ function AppRoot() {
                             <Route path="/public-library-access" element={<StudentGuide4526 />} />
                             <Route path="/placement-fee-fraud" element={<StudentGuide4525 />} />
                             <Route path="/placement-cell-standards" element={<StudentGuide4524 />} />
-                            <Route path="/apprenticeship-profile-correction" element={<StudentGuide4523 />} />
                             <Route path="/internship-agreement-review" element={<StudentGuide4522 />} />
                             <Route path="/internship-hours-safety" element={<StudentGuide4520 />} />
                             <Route path="/internship-stipend-delay" element={<StudentGuide4519 />} />
@@ -1447,7 +1447,6 @@ function AppRoot() {
                             <Route path="/pds-inspection-disclosure" element={<PdsInspectionDisclosureViewer />} />
                             <Route path="/nsoc26-guides" element={<NSOC26GuideCatalogue />} />
                             <Route path="/nsoc26-guides/:issueId" element={<NSOC26GuideCatalogue />} />
-                            <Route path="/apprenticeship-profile-correction" element={<ApprenticeshipProfileCorrectionWorkspace />} />
                             <Route path="/senior-pension-life-certificate" element={<SeniorPensionLifeCertificateGuide />} />
                             <Route path="/ration-household-correction" element={<RationHouseholdCorrectionGuide />} />
                             <Route path="/ration-portability-troubleshooter" element={<RationPortabilityTroubleshooter />} />
