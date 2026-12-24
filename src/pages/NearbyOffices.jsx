@@ -541,7 +541,20 @@ const NearbyOffices = () => {
       </ul>
       <p className="mt-2">If a centre is not found, broaden the locality or district search before changing any privacy setting.</p>
     </div>
-  </aside>
+      <div className="mt-3 rounded-lg border border-blue-200 bg-white/70 p-3 text-xs leading-5">
+      <strong className="block">Manual search checklist</strong>
+      <ol className="mt-2 list-decimal space-y-1 pl-4">
+        <li>Enter a locality, district, city or PIN area in the search controls.</li>
+        <li>Select the relevant service or office category if that filter is available.</li>
+        <li>Broaden the search radius or remove a narrow filter if no results appear.</li>
+        <li>Review the address and contact details shown for each result.</li>
+        <li>Call the centre or check its official page before travelling.</li>
+      </ol>
+      <p className="mt-2">Manual search may not calculate your exact distance from a centre.</p>
+      <p className="mt-2">The map can show a general area without receiving your precise device location.</p>
+      <p className="mt-2">You can return to browser settings at any time to review the permission.</p>
+    </div>
+    </aside>
 )}
 {permissionState === 'prompt' && !userCoords && (
   <p role="note" className="mb-4 rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-600">Location has not been requested. Search by locality or choose the location button only when you are ready.</p>
