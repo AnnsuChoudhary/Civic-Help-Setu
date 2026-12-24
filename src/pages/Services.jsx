@@ -396,6 +396,8 @@ const Services = () => {
         .service-search-loading-status{overflow-wrap:anywhere}
         .service-search-loading-status .service-search-loading-dot{flex:0 0 auto}
         .service-search-loading-status span{max-width:100%;overflow-wrap:anywhere}
+        .service-search-loading-status{min-width:0}
+        .service-search-loading-status span{line-height:1.5}
 </style>
       <div className="container">
         {/* Standard Page Header */}
