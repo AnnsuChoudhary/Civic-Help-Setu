@@ -110,7 +110,29 @@ export default function FormFieldGuidanceModal({
 
         {/* Modal Body */}
         <div style={{ padding: '1.25rem 1.5rem', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-          {/* Safety & Non-Submission Disclaimer */}
+          <div role="note" aria-label="How to identify required form fields" style={{
+          display:'grid',gap:'.35rem',padding:'.8rem .9rem',border:'1px solid #cbd5e1',
+          borderRadius:'.6rem',background:'#f8fafc',color:'#334155',fontSize:'.82rem',lineHeight:1.55
+        }}>
+          <strong style={{display:'flex',alignItems:'center',gap:'.4rem',color:'#0f172a'}}>
+            <Info aria-hidden="true" style={{width:'1rem',height:'1rem'}}/>
+            Required and optional fields
+          </strong>
+          <span>
+            Follow the required-field markers and validation instructions printed on the official
+            form. A star or a word such as “Required” may identify a mandatory field; only treat a
+            field as optional when the form explicitly says so.
+          </span>
+          <span>
+            This explainer does not change form validation or determine which documents or details
+            an authority requires. If instructions are unclear, confirm with the issuing department.
+          </span>
+          <span>
+            Do not enter passwords, one-time codes or unrelated personal information into
+            explanatory search fields.
+          </span>
+        </div>
+        {/* Safety & Non-Submission Disclaimer */}
           <div
             style={{
               display: 'flex',
