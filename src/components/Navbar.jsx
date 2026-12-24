@@ -308,6 +308,7 @@ const PREFIX_TARGETS = new Set([
 
 const EXPLORE_LINKS = [
   { to: '/services', labelKey: 'nav.services', fallback: 'Services', icon: BookOpen },
+  { to: '/guides/student-deposit-refund', label: 'Student Deposit Refund Tracker', icon: ReceiptText },
   { to: '/guides/student-state-transport-concession', label: 'Student Transport Concession', icon: Route },
   { to: '/guides/student-fee-concession-renewal', label: 'Fee Concession Renewal', icon: GraduationCap },
   { to: '/guides/student-exam-revaluation', label: 'Exam Revaluation Guide', icon: GraduationCap },
