@@ -1345,7 +1345,6 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
-              {renderNavLink({to: '/animal-bite-official-care-locator', activeTarget: '/animal-bite-official-care-locator', label: 'Animal Bite First-Response and Official Care Locator', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/caregiver-benefits',
@@ -2164,6 +2163,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: 'Heatwave & Cold-Wave Shelter Directory',
                 icon: FileText
               })}
+              {renderNavLink({to: '/animal-bite-official-care-locator', activeTarget: '/animal-bite-official-care-locator', label: 'Animal Bite Official Care Locator', icon: BookOpen})}
               {renderNavLink({
                 to: '/public-crematorium-booking',
                 label: 'Public Crematorium & Burial Ground Booking',
