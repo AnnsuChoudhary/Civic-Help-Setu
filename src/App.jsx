@@ -47,7 +47,6 @@ const PublicFerryDisruptionBoardPage = lazy(() => import('./pages/PublicFerryDis
 const PdsInspectionDisclosureViewer = lazy(() => import('./pages/PdsInspectionDisclosureViewer'));
 const SeniorPensionLifeCertificateGuide = lazy(() => import('./pages/SeniorPensionLifeCertificateGuide'));
 const NSOC26GuideCatalogue = lazy(() => import('./pages/NSOC26GuideCatalogue'));
-const GovernmentFormGlossaryWorkspace = lazy(() => import('./pages/GovernmentFormGlossaryWorkspace'));
 const RationHouseholdCorrectionGuide = lazy(() => import('./pages/RationHouseholdCorrectionGuide'));
 const RationPortabilityTroubleshooter = lazy(() => import('./pages/RationPortabilityTroubleshooter'));
 const EWasteCollectionLocatorPage = lazy(() => import('./pages/EWasteCollectionLocatorPage'));
@@ -456,6 +455,7 @@ const ScholarshipReconciliationWorkspace = lazy(() => import('./pages/Scholarshi
 const BenefitPaymentReversalWorkspace = lazy(() => import('./pages/BenefitPaymentReversalWorkspace'));
 const RetentionVerificationPage = lazy(() => import('./pages/RetentionVerificationPage'));
 const PolicyEngineWorkspacePage = lazy(() => import('./pages/PolicyEngineWorkspace'));
+const GovernmentFormGlossaryWorkspace = lazy(() => import('./pages/GovernmentFormGlossaryWorkspace'));
 const ContractTestMarketplaceWorkspacePage = lazy(() => import('./pages/ContractTestMarketplaceWorkspace'));
 const FreshnessPredictionWorkspacePage = lazy(() => import('./pages/FreshnessPredictionWorkspace'));
 const RbiOmbudsmanWorkspace = lazy(() => import('./pages/RbiOmbudsmanWorkspace'));
@@ -1361,6 +1361,7 @@ function AppRoot() {
                             <Route path="/fra-claim-workspace" element={<ForestRightsWorkspacePage />} />
                             <Route path="/gram-sabha-resolution-workspace" element={<ForestRightsWorkspacePage />} />
                             <Route path="/forest-commons-game" element={<ForestCommonsGamePage />} />
+                            <Route path="/multilingual-government-form-glossary" element={<GovernmentFormGlossaryWorkspace />} />
                             <Route path="/forest-commons-stewardship" element={<ForestCommonsGamePage />} />
                             <Route path="/forest-rights-map-game" element={<ForestCommonsGamePage />} />
                             <Route path="/international-services" element={<InternationalServicesAccessPage />} />
@@ -1447,7 +1448,6 @@ function AppRoot() {
                             <Route path="/pds-inspection-disclosure" element={<PdsInspectionDisclosureViewer />} />
                             <Route path="/nsoc26-guides" element={<NSOC26GuideCatalogue />} />
                             <Route path="/nsoc26-guides/:issueId" element={<NSOC26GuideCatalogue />} />
-                            <Route path="/multilingual-government-form-glossary" element={<GovernmentFormGlossaryWorkspace />} />
                             <Route path="/senior-pension-life-certificate" element={<SeniorPensionLifeCertificateGuide />} />
                             <Route path="/ration-household-correction" element={<RationHouseholdCorrectionGuide />} />
                             <Route path="/ration-portability-troubleshooter" element={<RationPortabilityTroubleshooter />} />
