@@ -1,0 +1,58 @@
+.source-comment-workspace {
+  color: var(--text-primary, #172033);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.source-comment-workspace section {
+  border-top: 1px solid #94a3b8;
+  padding-block: 1rem;
+}
+.source-comment-workspace form,
+.source-comment-workspace label {
+  display: grid;
+  gap: .4rem;
+}
+.source-comment-workspace form {
+  gap: .8rem;
+  max-width: 45rem;
+}
+.source-comment-workspace input,
+.source-comment-workspace select,
+.source-comment-workspace textarea,
+.source-comment-workspace button {
+  box-sizing: border-box;
+  max-width: 100%;
+  border: 1px solid #64748b;
+  border-radius: .35rem;
+  padding: .55rem .7rem;
+  font: inherit;
+  color: #172033;
+  background: #fff;
+}
+.source-comment-workspace textarea { resize: vertical; min-height: 5rem; }
+.source-comment-workspace button { cursor: pointer; width: fit-content; }
+.source-comment-workspace button:disabled { cursor: not-allowed; opacity: .65; }
+.source-comment-workspace :focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+.source-comment-workspace details,
+.source-comment-workspace .scw-note,
+.source-comment-workspace .scw-passage {
+  border: 1px solid #94a3b8;
+  border-radius: .4rem;
+  padding: .75rem;
+  margin-block: .8rem;
+}
+.source-comment-workspace summary { cursor: pointer; font-weight: 600; }
+.source-comment-workspace blockquote {
+  white-space: pre-wrap;
+  border-inline-start: 3px solid #64748b;
+  padding-inline-start: .8rem;
+  margin-inline: 0;
+}
+.scw-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+#panel-passages[hidden] { display: none; }
+@media print {
+  .source-comment-workspace form, .source-comment-workspace button { display: none; }
+}

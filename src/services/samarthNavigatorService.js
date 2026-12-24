@@ -33,7 +33,7 @@ export {
 export const SAMARTH_NOTES_STORAGE_KEY = 'civicbridge_samarth_care_notes_v1';
 
 export const NO_VACANCY_GUARANTEE_DISCLAIMER =
-  'No Vacancy or Admission Guarantee: Listing the Samarth scheme or a jurisdiction does NOT mean seats are currently vacant. Each Samarth Centre is capped at 30 standard residents (39 maximum) with a 1:1 BPL/LIG to Above-LIG ratio. Only the Registered Organisation and District Local Level Committee can confirm current availability and process an Individual Assessment Test.';
+  'No Vacancy or Admission Guarantee: Confirm current registration, costs and available places directly with the centre before travel.';
 
 export const STATUS_LABELS = Object.freeze({
   [SAMARTH_STATUSES.ACTIVE]: 'Active',
@@ -43,8 +43,13 @@ export const STATUS_LABELS = Object.freeze({
   [SAMARTH_STATUSES.AWAITING_VERIFICATION]: 'Awaiting Verification',
 });
 
-const EXTRA_OFFICIAL_HOSTS = Object.freeze(['myscheme.gov.in', 'depwd.gov.in']);
-const SHAREABLE_FILTER_KEYS = Object.freeze(['q', 'type', 'status', 'cat', 'state']);
+const EXTRA_OFFICIAL_HOSTS = Object.freeze(['thenationaltrust.in']);
+const filtersAllowed = {
+  state: SAMARTH_FACILITY_RECORDS.map(r => r.jurisdictionCode),
+  type: SAMARTH_FACILITY_RECORDS.map(r => r.jurisdictionType),
+  status: Object.values(SAMARTH_STATUSES),
+  cat: SAMARTH_RULE_CATEGORIES.map(c => c.id),
+};
 
 const SENSITIVE_PATTERNS = [
   /\b\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/, // Aadhaar-like 12-digit
@@ -211,7 +216,7 @@ export function filterSamarthRecords(
         record.capacityDisclosure,
         record.feesDisclosure,
         ...(Array.isArray(record.facilities)
-          ? record.facilities.map((f) => `${f.name} ${f.centreType} ${f.note || ''}`)
+          ? record.facilities.map((f) => `${f.name} ${f.district} ${f.centreType} ${f.note || ''}`)
           : []),
       ]
         .filter(Boolean)
@@ -239,86 +244,37 @@ export function evaluateSamarthPreparedness(input = {}) {
     needsLegalGuardianship = 'unsure',
   } = input;
 
-  const steps = [];
-  const documents = [
-    'Filled Samarth Centre Enrolment Form (obtained from the Registered Organisation)',
-    'Proof of Date of Birth of the person with disability',
-    'Parent / Guardian identity proof',
-  ];
-
-  if (disabilityCovered === 'no') {
-    return {
-      status: 'outside_national_trust_act',
-      headline: 'Outside the Four National Trust Act, 1999 Disabilities',
-      summary:
-        'Samarth is specifically mandated for Autism, Cerebral Palsy, Intellectual Disability (Mental Retardation), and Multiple Disabilities. Consider State Social Welfare / RPwD residential or day-care schemes instead.',
-      documents: ['Valid Disability Certificate / UDID card for RPwD Act verification'],
-      steps: [
-        'Verify whether Multiple Disabilities or one of the four National Trust Act conditions applies on the official Disability Certificate.',
-        'If not covered under the National Trust Act, check State Disability Commissioner / Social Welfare residential support directories.',
-      ],
-      disclaimer: NO_VACANCY_GUARANTEE_DISCLAIMER,
-    };
-  }
-
-  if (disabilityCovered === 'unsure') {
-    steps.push(
-      'Confirm whether the diagnosis falls under Autism, Cerebral Palsy, Intellectual Disability (Mental Retardation), or Multiple Disabilities under the National Trust Act, 1999.'
-    );
-  }
-
-  if (hasUdidOrCert === 'yes') {
-    documents.push('Valid Disability Certificate / UDID Card');
+  const steps = ['Ask the centre to confirm registration and availability for ' + jurisdictionCode + '.'];
+  const documents = ['Enrolment form and proof of age'];
+  const uncertain = disabilityCovered !== 'yes';
+  if (uncertain) steps.push('Confirm coverage with the National Trust before gathering records.');
+  if (hasUdidOrCert !== 'yes') steps.push('Ask which disability documents are accepted.');
+  documents.push('Disability certificate or UDID card');
+  if (economicCategory === 'orphan_crisis') {
+    steps.push('Ask about urgent support and alternatives to missing paperwork.');
+  } else if (economicCategory === 'bpl_lig') {
+    documents.push('Income or BPL evidence');
+    steps.push('Ask whether a funded place is available.');
   } else {
-    documents.push('Valid Disability Certificate / UDID Card (apply via swavlambancard.gov.in if not yet issued)');
-    steps.push('Obtain or update the Disability Certificate / UDID card before formal enrolment, unless applying as a district-certified orphan/abandoned/crisis case.');
+    steps.push('Confirm family contributions and refund terms in writing.');
   }
-
-  if (economicCategory === 'bpl_lig') {
-    documents.push('Income Certificate or BPL Ration Card / BPL Certificate issued by a competent authority');
-    steps.push('Request confirmation from the Samarth Centre on current BPL/LIG funded seat availability under the 1:1 seat ratio.');
-  } else if (economicCategory === 'orphan_crisis') {
-    documents.push('District authority certification of orphan, abandoned, or crisis status (minimal documentation norm applies)');
-    steps.push('Ask the Registered Organisation / District LLC to factor the case into the BPL category and initiate concurrent Niramaya health insurance enrolment.');
-  } else if (economicCategory === 'above_lig') {
-    steps.push('Request written fee terms for Above-LIG paid seats (mutually agreed between the Registered Organisation and parents/guardians/sponsors).');
-  } else {
-    documents.push('Income or BPL Certificate (if applying under LIG/BPL funded quota)');
-    steps.push('Clarify whether the placement falls under BPL/LIG funded seats or Above-LIG paid seats.');
-  }
-
-  if (needsLegalGuardianship === 'yes' || needsLegalGuardianship === 'unsure') {
-    documents.push('Legal Guardianship Certificate (LLC Form C/D under Section 13(1) of the National Trust Act, if applicable)');
-    steps.push('If the person is 18+ or parents are not formal guardians, check Local Level Committee (LLC) guardianship requirements with the District Collector office.');
-  }
-
-  if (careType === 'respite_short_term') {
-    steps.push('Specify the temporary respite duration needed and confirm emergency medical/pickup protocols with the centre.');
-  } else if (careType === 'residential_long_term') {
-    steps.push('Ask whether the centre operates as Samarth or merged Samarth-cum-Gharaunda for longer-term group-home support.');
-  }
-
-  steps.push(
-    `Look up active National Trust Registered Organisations for ${jurisdictionCode} on thenationaltrust.gov.in and schedule an Individual Assessment Test with the centre counsellor/therapist.`
-  );
-
+  if (needsLegalGuardianship !== 'no') documents.push('Legal Guardianship Certificate if applicable');
+  if (careType === 'respite_short_term') steps.push('Agree on respite dates and pickup arrangements.');
+  if (careType === 'residential_long_term') steps.push('Ask which residential programme covers the proposed stay.');
   return {
-    status: 'ready_for_centre_enquiry',
-    headline: 'Preparedness & Enquiry Guide (Subject to Centre Assessment & Vacancy)',
-    summary:
-      'Use this checklist when contacting a National Trust Registered Organisation operating a Samarth Centre. Admission depends on the Individual Assessment Test and live seat availability within the 30/39 resident cap.',
-    documents,
-    steps,
-    disclaimer: NO_VACANCY_GUARANTEE_DISCLAIMER,
+    status: uncertain ? 'needs_confirmation' : 'ready_for_centre_enquiry',
+    headline: uncertain ? 'Confirm scheme coverage' : 'Prepare your enquiry',
+    summary: 'Only the provider can confirm admission. These prompts do not determine eligibility.',
+    documents, steps, disclaimer: NO_VACANCY_GUARANTEE_DISCLAIMER,
   };
 }
 
 function getSafeStorage(storageOverride) {
-  if (storageOverride) return storageOverride;
-  if (typeof window !== 'undefined' && window.localStorage) {
-    return window.localStorage;
+  try {
+    return storageOverride || window.localStorage;
+  } catch {
+    return null;
   }
-  return null;
 }
 
 export function readPrivateCareNotes(storageOverride) {
@@ -411,7 +367,7 @@ export function buildShareableSamarthPath(basePath = '/samarth-navigator', filte
   const omitted = [];
 
   for (const [key, value] of Object.entries(filters || {})) {
-    if (!SHAREABLE_FILTER_KEYS.includes(key)) {
+    if (!Object.hasOwn(filtersAllowed, key) || !filtersAllowed[key].includes(value)) {
       omitted.push(key);
       continue;
     }
@@ -434,20 +390,13 @@ export function buildShareableSamarthPath(basePath = '/samarth-navigator', filte
 }
 
 export function buildSafeSamarthAnalyticsEvent(eventName, payload = {}) {
-  const safePayload = {};
-  for (const [key, value] of Object.entries(payload || {})) {
-    if (
-      /note|private|family|care|aadhaar|pan|phone|email|udid|medical|name/i.test(key)
-    ) {
-      continue;
-    }
-    if (hasForbiddenPersonalData(value)) {
-      continue;
-    }
-    safePayload[key] = value;
+  const event = ['samarth_share_filter', 'samarth_filter'].includes(eventName)
+    ? eventName : 'samarth_navigator_interaction';
+  const result = { event };
+  for (const [field, key] of Object.entries({
+    stateFilter: 'state', jurisdictionType: 'type', statusFilter: 'status',
+  })) {
+    if (filtersAllowed[key].includes(payload?.[field])) result[field] = payload[field];
   }
-  return {
-    event: String(eventName || 'samarth_navigator_interaction'),
-    ...safePayload,
-  };
+  return result;
 }
