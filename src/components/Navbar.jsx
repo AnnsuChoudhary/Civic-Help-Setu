@@ -141,6 +141,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/data-quality-lineage') {
+        return (
+          normalizedPath === '/data-quality-lineage' ||
+          normalizedPath === '/dataset-quality-portal' ||
+          normalizedPath === '/dataset-version-lineage'
+        );
+      }
+
       if (normalizedTarget === '/utility-meter-evidence') {
         return (
           normalizedPath === '/utility-meter-evidence' ||
@@ -1540,6 +1548,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 activeTarget: '/cooperative-housing',
                 label: t('nav.cooperativeHousing', 'Cooperative Housing & Registrar'),
                 icon: Building2
+              })}
+
+              {renderNavLink({
+                to: '/data-quality-lineage',
+                activeTarget: '/data-quality-lineage',
+                label: t('nav.dataQualityPortal', 'Public Data Quality & Lineage'),
+                icon: Database
               })}
 
               {renderNavLink({
