@@ -153,6 +153,9 @@ export default function FormFieldGuidanceModal({
               <li>Do not assume that an empty field is optional unless the official form says so.</li>
             </ul>
             <span>These reminders do not alter validation rules or replace the issuing authority's instructions.</span>
+            <span>When a form is updated, re-check the latest instructions before reusing an older saved draft.</span>
+            <span>Do not leave a mandatory field blank simply because an example in this explainer does not mention it.</span>
+            <span>Where the portal provides a helpdesk or official FAQ, use that channel to resolve unclear field requirements.</span>
           </div>
         {/* Safety & Non-Submission Disclaimer */}
           <div
