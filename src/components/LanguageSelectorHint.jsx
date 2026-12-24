@@ -50,6 +50,7 @@ const LanguageSelectorHint = ({ languageName = 'the selected language' }) => (
     </span>
     <span style={{ display: 'block', marginTop: '0.35rem' }}>
       You can return to the default interface language at any time using the language menu.
+      <span style={{display:'block',marginTop:'.25rem'}}>A language label is not a translation-completeness badge for the page.</span>
       <span style={{display:'block',marginTop:'.35rem'}}>
         The language label describes the interface selection only; it is not a certification of
         the accuracy or legal status of translated source material.
