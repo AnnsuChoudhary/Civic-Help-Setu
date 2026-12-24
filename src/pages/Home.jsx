@@ -425,6 +425,9 @@ const Home = () => {
               { question: 'What information should I include in feedback?', answer: 'Include the page title, the step that needs attention and a public source link if available. Leave out personal identifiers and confidential documents.' },
               { question: 'How are eligibility results calculated?', answer: 'The eligibility tools compare the answers entered with available guidance. They are indicative and do not replace official scrutiny or a written decision.' },
               { question: 'Can the platform guarantee a service deadline?', answer: 'No. Timelines depend on the responsible department, local rules, workload and the completeness of the application.' },
+              { question: 'Is the content a substitute for a department notification?', answer: 'No. The official notification and instructions published by the responsible authority take precedence over this guide.' },
+              { question: 'Can I use this website for another state or district?', answer: 'Some services have jurisdiction-specific requirements. Confirm that the guide applies to the state, district and authority handling your request.' },
+              { question: 'Will the platform send me a government approval message?', answer: 'No. Official acknowledgements and decisions are issued by the responsible department through its own channels.' },
             ].map((item) => (
               <details key={item.question} className="rounded-xl border border-slate-200 p-4" style={{ background: 'var(--bg-surface, var(--bg-main))' }}>
                 <summary className="cursor-pointer font-semibold" style={{ color: 'var(--text-primary)' }}>{item.question}</summary>
