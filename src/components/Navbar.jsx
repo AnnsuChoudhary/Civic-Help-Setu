@@ -1462,6 +1462,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: t('nav.samarthNavigator', 'Samarth Respite-Care Navigator'),
                 icon: Home
               })}
+              {renderNavLink({to: '/one-nation-one-ration-card-portability', activeTarget: '/one-nation-one-ration-card-portability', label: 'One Nation One Ration Card Portability', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/gharaunda-guide',

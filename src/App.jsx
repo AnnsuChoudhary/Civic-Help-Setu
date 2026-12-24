@@ -39,6 +39,7 @@ const BloodBankLicenceSourceGuidePage = lazy(() => import('./pages/BloodBankLice
 const ElectricityMeterTestingGuidePage = lazy(() => import('./pages/ElectricityMeterTestingGuidePage'));
 const ElectricityConnectionNavigatorPage = lazy(() => import('./pages/ElectricityConnectionNavigatorPage'));
 const PlasticProducerResponsibilityGuidePage = lazy(() => import('./pages/PlasticProducerResponsibilityGuidePage'));
+const OneNationOneRationCardPortabilityWorkspace = lazy(() => import('./pages/OneNationOneRationCardPortabilityWorkspace'));
 const RooftopSolarNetMeteringGuidePage = lazy(() => import('./pages/RooftopSolarNetMeteringGuidePage'));
 const LPGConnectionTransferGuidePage = lazy(() => import('./pages/LPGConnectionTransferGuidePage'));
 const PublicBusPassComparisonPage = lazy(() => import('./pages/PublicBusPassComparisonPage'));
@@ -591,6 +592,7 @@ function AppRoot() {
                             <Route path="/services" element={<Suspense fallback={<ServicesFallback />}><Services /></Suspense>} />
                             <Route path="/guides/inter-state-address-change" element={<InterStateAddressChangeChecklist />} />
                             <Route path="/search-recovery" element={<SearchQueryRecoveryWorkspace />} />
+                            <Route path="/one-nation-one-ration-card-portability" element={<OneNationOneRationCardPortabilityWorkspace />} />
                             <Route path="/query-understanding" element={<SearchQueryRecoveryWorkspace />} />
                             <Route path="/service-ranker" element={<ExplainableServiceRankerWorkspace />} />
                             <Route path="/explainable-recommendations" element={<ExplainableServiceRankerWorkspace />} />
