@@ -298,6 +298,7 @@ export const ROUTE_PATTERNS = [
   '/interstate-welfare-handover',
   '/migrant-case-handover',
   '/gig-worker-registration-journey',
+  '/unorganised-worker-welfare',
   '/gig-platform-worker-journey',
   '/platform-worker-social-security',
   '/bocw-benefit-reconciliation',

@@ -1955,6 +1955,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: ShieldAlert
               })}
               {renderNavLink({to: '/unorganised-worker-profile-update', activeTarget: '/unorganised-worker-profile-update', label: 'Unorganised Worker Profile Update', icon: BookOpen})}
+              {renderNavLink({to: '/unorganised-worker-welfare', activeTarget: '/unorganised-worker-welfare', label: t('workerWelfareJourney.navLabel', 'Worker Welfare Pathway Guide'), icon: BookOpen})}
 
               {renderNavLink({
                 to: '/noise-pollution-workspace',
