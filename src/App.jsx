@@ -365,6 +365,7 @@ const SyntheticDatasetWorkspace = lazy(() => import('./pages/SyntheticDatasetWor
 const CounterDemandForecastingWorkspace = lazy(() => import('./pages/CounterDemandForecastingWorkspace'));
 const GrievanceSlaForecastingWorkspace = lazy(() => import('./pages/GrievanceSlaForecastingWorkspace'));
 const WardBudgetWorkspace = lazy(() => import('./pages/WardBudgetWorkspace'));
+const AnimalBiteCareLocatorWorkspace = lazy(() => import('./pages/AnimalBiteCareLocatorWorkspace'));
 const LineageExplorerWorkspace = lazy(() => import('./pages/LineageExplorerWorkspace'));
 const CivicSurveyWorkspace = lazy(() => import('./pages/CivicSurveyWorkspace'));
 const UpJanSunwaiWorkspace = lazy(() => import('./pages/UpJanSunwaiWorkspace'));
@@ -1218,6 +1219,7 @@ function AppRoot() {
                             <Route path="/fee-evidence-assistant" element={<FeeEvidenceAssistant />} />
                             <Route path="/service-centre-fees" element={<FeeEvidenceAssistant />} />
                             <Route path="/fee-receipt-directory" element={<FeeReceiptDirectoryWorkspace />} />
+                            <Route path="/animal-bite-official-care-locator" element={<AnimalBiteCareLocatorWorkspace />} />
                             <Route path="/fee-directory" element={<FeeReceiptDirectoryWorkspace />} />
                             <Route path="/parking-fee-dispute" element={<ParkingFeeDisputePage />} />
                             <Route path="/parking-receipt-verification" element={<ParkingFeeDisputePage />} />
