@@ -528,7 +528,7 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
     retention: 'Only stored with explicit user consent; supports clearing and full purge on consent withdrawal',
     consentRequired: true,
-    description: 'Consent-gated local BOCW worker registration dates, 4-stage checklist progress, and masked grievance evidence log (zero sensitive uploads, Aadhaar, PAN, bank/IFSC, or credentials)'
+    description: 'Consent-gated local BOCW jurisdiction context, registration dates, checklist progress, masked evidence chronology, and private source-review drafts (no sensitive uploads, Aadhaar, PAN, bank/IFSC, or credentials)'
   },
   'chs_cooperative_housing_v1': {
     owner: 'Civic/CooperativeHousingWorkspace',
