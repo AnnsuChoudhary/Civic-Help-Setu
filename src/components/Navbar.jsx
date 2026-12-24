@@ -1345,6 +1345,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
+              {renderNavLink({to: '/workplace-creche-access-complaints', activeTarget: '/workplace-creche-access-complaints', label: 'Women Worker Workplace Crèche Facility Access and Complaint', icon: BookOpen})}
+
               {renderNavLink({
                 to: '/caregiver-benefits',
                 activeTarget: '/caregiver-benefits',
