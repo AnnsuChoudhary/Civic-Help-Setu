@@ -352,7 +352,12 @@ const UniversalEligibilityWizard = ({
   };
 
   const handleReset = () => {
-    // Start a fresh assessment while retaining the user's answers.
+    // A reset starts from the active applicant's defaults, not from stale answers.
+    // Clear derived results and validation feedback so nothing from the prior run
+    // can be mistaken for the result of the fresh form.
+    const defaults = seedProfile(applicant);
+    setProfile(defaults);
+    setBaseline({ ...defaults });
     setStep(1);
     setEvaluations(null);
     setFilterStatus('all');
@@ -360,6 +365,7 @@ const UniversalEligibilityWizard = ({
     setReviewing(false);
     setErrors({});
     pendingFocusRef.current = fieldId('age');
+    onDirtyChange(false);
   };
 
   const handleCheckboxChange = (key, checked) => {
