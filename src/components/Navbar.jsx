@@ -303,6 +303,7 @@ const PREFIX_TARGETS = new Set([
 
 const EXPLORE_LINKS = [
   { to: '/services', labelKey: 'nav.services', fallback: 'Services', icon: BookOpen },
+  { to: '/guides/student-exam-fee-refund', label: 'Exam Fee Refund Guide', icon: ReceiptText },
   { to: '/internship-stipend-followup', label: 'Internship Stipend Follow-up', icon: GraduationCap },
   { to: '/guides/inter-state-address-change', label: 'Inter-State Address Change Checklist', icon: MapPin },
   { to: '/caregiver-benefits', labelKey: 'nav.caregiverBenefits', fallback: 'Caregiver Benefit Directory', icon: HeartHandshake },
