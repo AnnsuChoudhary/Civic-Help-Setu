@@ -2,6 +2,7 @@ import React from 'react';
 import { ExternalLink, CheckCircle2, ShieldCheck, Lock } from 'lucide-react';
 import { inspectOfficialSource } from '../services/sourceVerificationService';
 import { safeHttpUrl } from '../utils/safeContent';
+import './SourceCard.css';
 
 const SourceCard = ({ source }) => {
   const inspected = inspectOfficialSource(source);
@@ -28,6 +29,7 @@ const SourceCard = ({ source }) => {
 
   return (
     <a
+      className="source-card-link"
       href={safeHttpUrl(inspected.cleanUrl) || undefined}
       target="_blank"
       rel="noopener noreferrer"
@@ -84,7 +86,7 @@ const SourceCard = ({ source }) => {
           </span>
         </div>
       </div>
-      <ExternalLink size={16} color="var(--text-tertiary)" />
+      <span className="source-card-link__open" aria-hidden="true"><ExternalLink size={16} color="var(--text-tertiary)" /></span>
     </a>
   );
 };
