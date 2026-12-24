@@ -1346,6 +1346,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/guides/marriage-registration-correction',
+                label: 'Marriage Registration Guide',
+                icon: FileText
+              })}
+
+              {renderNavLink({
                 to: '/caregiver-benefits',
                 activeTarget: '/caregiver-benefits',
                 label: t('nav.caregiverBenefits', 'Caregiver Benefit Directory'),
