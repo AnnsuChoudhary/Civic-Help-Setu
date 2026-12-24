@@ -132,6 +132,20 @@ export default function FormFieldGuidanceModal({
             explanatory search fields.
           </span>
         </div>
+          <div role="note" aria-label="Required field checklist" style={{
+            display:'grid',gap:'.35rem',padding:'.75rem .85rem',border:'1px solid #cbd5e1',
+            borderRadius:'.6rem',background:'#f8fafc',color:'#334155',fontSize:'.8rem',lineHeight:1.55
+          }}>
+            <strong>Before you submit a form</strong>
+            <ul style={{margin:0,paddingLeft:'1.15rem'}}>
+              <li>Look for a visible asterisk or an explicit required label.</li>
+              <li>Read any field-specific instruction beside the input.</li>
+              <li>Check whether a dependent field becomes required after a selection.</li>
+              <li>Use the form's own validation message when it identifies a missing value.</li>
+              <li>Do not assume that an empty field is optional unless the official form says so.</li>
+            </ul>
+            <span>These reminders do not alter validation rules or replace the issuing authority's instructions.</span>
+          </div>
         {/* Safety & Non-Submission Disclaimer */}
           <div
             style={{
