@@ -61,6 +61,7 @@ import SurveyAuditQueue from '../components/admin/SurveyAuditQueue';
 import PublicToiletReviewQueue from '../components/admin/PublicToiletReviewQueue';
 import TransitConcessionReviewQueue from '../components/admin/TransitConcessionReviewQueue';
 import FareRevisionReviewQueue from '../components/admin/FareRevisionReviewQueue';
+import VeterinaryReviewQueue from '../components/veterinary/ReviewQueue';
 import InclusiveEducationCorrectionReviewQueue from '../components/admin/InclusiveEducationCorrectionReviewQueue';
 import UnclaimedPropertyReviewQueue from '../components/admin/UnclaimedPropertyReviewQueue';
 import TradeLicenceNocCorrectionQueue from '../components/admin/TradeLicenceNocCorrectionQueue';
@@ -1275,6 +1276,7 @@ const Admin = () => {
                 </div>
                 <TransitConcessionReviewQueue />
                 <FareRevisionReviewQueue />
+                <VeterinaryReviewQueue />
                 <InclusiveEducationCorrectionReviewQueue />
                 <UnclaimedPropertyReviewQueue />
                 <TradeLicenceNocCorrectionQueue />
