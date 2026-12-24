@@ -225,6 +225,11 @@ export default function GuideWorkspace({ config, storageKey }) {
         <p className="mt-2 text-sm text-gray-600">
           Planning filter only; confirm territorial competence with the authority.
         </p>
+        <p className="mt-2 rounded bg-blue-50 p-3 text-sm text-blue-900" role="status">
+          {region === 'Select state / UT'
+            ? 'Choose a state or Union Territory to set the jurisdiction for your own preparation.'
+            : `Selected jurisdiction: ${region}. State-specific rules are not preloaded here; check the responsible department's current notice and add that source below.`}
+        </p>
       </section>
 
       <section className="mb-6 rounded-xl border p-5" aria-labelledby="checklist-title">
