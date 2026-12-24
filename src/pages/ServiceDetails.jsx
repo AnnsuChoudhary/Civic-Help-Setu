@@ -1,4 +1,5 @@
 import ServiceShortlistControls from '../components/services/ServiceShortlistControls';
+import CopyGuideLinkButton from '../components/services/CopyGuideLinkButton';
 import ExternalPortalLinkNotice from '../components/services/ExternalPortalLinkNotice';
 import ServiceUpdateHistoryPanel from '../components/services/ServiceUpdateHistoryPanel';
 import ServiceUsefulnessPrompt from '../components/services/ServiceUsefulnessPrompt';
@@ -659,6 +660,8 @@ const ServiceDetails = ({ previewService = null }) => {
                 <Users size={16} />
                 <span>Handoff to Helper</span>
               </button>
+
+              <CopyGuideLinkButton serviceName={service.name} />
 
               <button
                 type="button"
