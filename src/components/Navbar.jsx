@@ -311,6 +311,7 @@ const EXPLORE_LINKS = [
   { to: '/guides/student-deposit-refund', label: 'Student Deposit Refund Tracker', icon: ReceiptText },
   { to: '/guides/student-state-transport-concession', label: 'Student Transport Concession', icon: Route },
   { to: '/guides/student-fee-concession-renewal', label: 'Fee Concession Renewal', icon: GraduationCap },
+  { to: '/guides/student-campus-bicycle-mobility', label: 'Campus Bicycle & Shared Mobility', icon: GraduationCap },
   { to: '/guides/student-exam-revaluation', label: 'Exam Revaluation Guide', icon: GraduationCap },
   { to: '/guides/death-registration-correction', label: 'Death Registration Guide', icon: FileText },
   { to: '/guides/education-loan-interest-subsidy', label: 'Education Loan Subsidy Checker', icon: GraduationCap },

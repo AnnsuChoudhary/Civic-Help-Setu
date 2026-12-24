@@ -172,6 +172,7 @@ const SeniorCitizenTribunalPreparation = lazy(() => import('./pages/SeniorCitize
 const EducationLoanInterestSubsidyChecker = lazy(() => import('./pages/EducationLoanInterestSubsidyChecker'));
 const DeathRegistrationCorrectionGuide = lazy(() => import('./pages/DeathRegistrationCorrectionGuide'));
 const StudentFeeConcessionRenewalNavigator = lazy(() => import('./pages/StudentFeeConcessionRenewalNavigator'));
+const StudentCampusBicycleMobilityDirectory = lazy(() => import('./pages/StudentCampusBicycleMobilityDirectory'));
 const StudentStateTransportConcessionGuide = lazy(() => import('./pages/StudentStateTransportConcessionGuide'));
 const StudentExamRevaluationWorkflow = lazy(() => import('./pages/StudentExamRevaluationWorkflow'));
 const EmploymentExchangeRenewalWorkspace = lazy(() => import('./pages/EmploymentExchangeRenewalWorkspace'));
@@ -660,6 +661,7 @@ function AppRoot() {
                             <Route path="/guides/education-loan-interest-subsidy" element={<EducationLoanInterestSubsidyChecker />} />
                             <Route path="/guides/death-registration-correction" element={<DeathRegistrationCorrectionGuide />} />
                             <Route path="/guides/student-fee-concession-renewal" element={<StudentFeeConcessionRenewalNavigator />} />
+                            <Route path="/guides/student-campus-bicycle-mobility" element={<StudentCampusBicycleMobilityDirectory />} />
                             <Route path="/guides/student-state-transport-concession" element={<StudentStateTransportConcessionGuide />} />
                             <Route path="/guides/student-exam-revaluation" element={<StudentExamRevaluationWorkflow />} />
                             <Route path="/guides/marriage-registration-correction" element={<MarriageRegistrationCorrectionGuide />} />
