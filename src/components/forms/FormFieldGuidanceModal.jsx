@@ -90,6 +90,15 @@ export default function FormFieldGuidanceModal({
             <p style={{ margin: 0, fontSize: '0.875rem', color: '#64748b' }}>
               Field-by-field guidance for <strong>{service?.title || service?.name || 'Civic Service'}</strong>
             </p>
+            <div id="form-field-guidance-hint" role="note" style={{
+              display:'flex',alignItems:'flex-start',gap:'.55rem',marginTop:'.65rem',
+              padding:'.65rem .75rem',border:'1px solid #bfdbfe',borderRadius:'.55rem',
+              background:'#eff6ff',color:'#1e3a8a',fontSize:'.8rem',lineHeight:1.5
+            }}>
+              <Info aria-hidden="true" style={{width:'1rem',height:'1rem',flexShrink:0,marginTop:'.1rem'}}/>
+              <span>Select a field to see a plain-language explanation. Help text explains wording only;
+                it does not decide whether a field is compulsory or replace the official form instructions.</span>
+            </div>
           </div>
           <button
             type="button"
@@ -109,6 +118,14 @@ export default function FormFieldGuidanceModal({
         </div>
 
         {/* Modal Body */}
+        <p id="form-field-tooltip-note" style={{
+          margin:'0 1.5rem',padding:'.65rem .8rem',borderLeft:'3px solid #2563eb',
+          background:'#f8fafc',color:'#334155',fontSize:'.82rem',lineHeight:1.55
+        }}>
+          <strong>Field help:</strong> choose the closest matching label, or search for the wording
+          printed on your form. If a term is not listed, use the official form instructions rather
+          than guessing. You can close this panel without changing or submitting the form.
+        </p>
         <div style={{ padding: '1.25rem 1.5rem', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
           {/* Safety & Non-Submission Disclaimer */}
           <div
