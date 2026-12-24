@@ -68,49 +68,21 @@ const SearchBox = ({
   return (
     <div style={{ position: 'relative', width: '100%', zIndex: 10 }}>
       <style>{`
-        .search-box-clear{flex:0 0 auto;touch-action:manipulation}
-        .search-box-clear:hover{color:var(--text-primary);border-color:var(--accent-main)}
-        .search-box-clear:focus-visible{outline:3px solid var(--accent-main);outline-offset:3px}
-        .search-box-clear:active{transform:scale(.96)}
-        .search-box-clear svg{pointer-events:none}
-        .search-box-clear:disabled{opacity:.55;cursor:not-allowed}
-        .search-box-clear:focus:not(:focus-visible){outline:none}
-        @media(max-width:560px){.search-box-clear{min-width:2.75rem;min-height:2.75rem}}
-        @media(prefers-reduced-motion:reduce){.search-box-clear{transition:none!important;transform:none!important}}
-        @media(forced-colors:active){
-          .search-box-clear{border:1px solid ButtonText;color:ButtonText}
-          .search-box-clear:focus-visible{outline:3px solid Highlight}
-        }
-      `}
-        .search-box-clear{line-height:1;white-space:nowrap}
-        .search-box-clear svg{width:1rem;height:1rem;flex:0 0 auto}
-        .search-box-clear:hover{background:var(--glass-bg-hover)}
-        .search-box-clear:active{background:var(--glass-bg)}
-        .search-box-clear:focus-visible{position:relative;z-index:2}
-        @media(max-width:420px){.search-box-clear{padding:.4rem;min-width:2.75rem}}
-        @media(prefers-contrast:more){.search-box-clear{border-width:2px}}
-        @media(forced-colors:active){.search-box-clear:hover{background:Highlight;color:HighlightText}}
 
-        .search-box-clear:focus-visible{box-shadow:0 0 0 2px var(--bg-main)}
-        .search-box-clear[aria-label]{user-select:none}
-        .search-box-clear svg{stroke-width:2.25}
-        @media(min-width:900px){.search-box-clear{min-width:2.65rem;min-height:2.65rem}}
-        @media(forced-colors:active){.search-box-clear svg{stroke:ButtonText}}
+.search-box-clear{flex:0 0 auto;appearance:none;touch-action:manipulation;line-height:1;white-space:nowrap}
+.search-box-clear svg{display:block;width:1rem;height:1rem;flex:0 0 auto;pointer-events:none}
+.search-box-clear:hover{color:var(--text-primary);border-color:var(--accent-main);background:var(--glass-bg-hover)}
+.search-box-clear:active{transform:scale(.96);background:var(--glass-bg)}
+.search-box-clear:focus-visible{outline:3px solid var(--accent-main);outline-offset:3px;position:relative;z-index:2}
+.search-box-clear:focus:not(:focus-visible){outline:none}
+.search-box-clear:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:560px){.search-box-clear{min-width:2.75rem;min-height:2.75rem}}
+@media(max-width:420px){.search-box-clear{padding:.4rem;min-width:2.6rem;min-height:2.6rem}}
+@media(prefers-reduced-motion:reduce){.search-box-clear{transition:none!important;transform:none!important}}
+@media(prefers-contrast:more){.search-box-clear{border-width:2px;font-weight:800}}
+@media(forced-colors:active){.search-box-clear{border:1px solid ButtonText;color:ButtonText;forced-color-adjust:auto}.search-box-clear:focus-visible{outline:3px solid Highlight}.search-box-clear:hover{background:Highlight;color:HighlightText}}
 
-        .search-box-clear{appearance:none}
-        .search-box-clear:focus-visible{outline-offset:4px}
-        .search-box-clear:hover svg{color:var(--accent-main)}
-        @media(max-width:360px){.search-box-clear{min-width:2.6rem;min-height:2.6rem}}
-        @media(prefers-contrast:more){.search-box-clear{font-weight:800}}
-
-        .search-box-clear{border-radius:999px}
-        .search-box-clear svg{display:block}
-        @media(max-width:480px){.search-box-clear{margin-inline:0}}
-        @media(forced-colors:active){.search-box-clear{forced-color-adjust:auto}}
-        .search-box-clear:active svg{opacity:.8}
-        @media(prefers-reduced-motion:reduce){.search-box-clear:active{transform:none}}
-        .search-box-clear{flex-shrink:0}
-</style>
+      `}</style>
       <form onSubmit={handleSearch} style={{ position: 'relative', width: '100%' }}>
         <div
           style={{
