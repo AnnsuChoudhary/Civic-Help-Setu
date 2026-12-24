@@ -1681,6 +1681,7 @@ function AppRoot() {
                             <Route path="/disaster-relief-compensation" element={<DisasterReliefCompensationGuide />} />
                             <Route path="/heatwave-shelter-directory" element={<HeatwaveShelterDirectory />} />
                             <Route path="/accessible-shelter-readiness" element={<ShelterReadiness />} />
+                            <Route path="/public-evacuation-accessibility-audit" element={<ShelterReadiness />} />
                             <Route path="/public-crematorium-booking" element={<PublicCrematoriumBooking />} />
                             <Route path="/public-cemetery-burial-record-maintenance-guide" element={<PublicCemeteryRecordsGuide />} />
                             <Route path="/birth-registration-correction" element={<BirthRegistrationCorrectionGuide />} />
