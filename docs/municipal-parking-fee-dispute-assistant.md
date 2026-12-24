@@ -1,0 +1,109 @@
+# Municipal Parking Fee Dispute and Digital Receipt Verification Assistant (#4318)
+
+## 1. Repository Reconnaissance & Existing Overlap
+
+Before implementing #4318, the following existing routes, components, services, and data models were inspected and intentionally reused rather than duplicated:
+
+| Area | Existing Asset | Reuse / Boundary Decision |
+|------|----------------|---------------------------|
+| Fee transparency & receipt comparison | `src/pages/FeeEvidenceAssistant.jsx` (`/fee-evidence`), `src/pages/FeeReceiptDirectoryWorkspace.jsx` (`/fee-receipt-directory`), `src/services/feeTransparencyService.js` | Covers general government service-centre fees (e.g., passport, CSC). Does **not** model municipal parking lots, GRAP air-quality surges, commercial complex free windows, receipt/board photo metadata stripping, or server-side Clerk RBAC review queues. Kept untouched to avoid regressions and merge conflicts. |
+| Auth & role model | `src/context/AuthContext.jsx`, `src/services/roleService.js`, `api/_lib/handlers/agent-approval-inbox.js` (`defaultVerifyApprovalActor`) | Reused directly. Roles come strictly from Clerk `publicMetadata.role` (`admin` or `citizen`), never from email or display name. |
+| Security & content safety | `src/utils/safeContent.js` (`sanitizePlainText`, `safeHttpUrl`), `api/_lib/abuseGuard.js` (`createRateLimiter`, `createSingleFlight`, `clientKey`), `eslint.security.config.js` | Reused directly. No `dangerouslySetInnerHTML`, `innerHTML`, or `document.write`. |
+| Localization & plain language | `src/context/LanguageContext.jsx`, `src/utils/translationCoverage.js`, `src/components/common/UntranslatedBadge.jsx` | Interface labels added to `src/locales/en.json` only (fallback order documented in `translationCoverage.js`). Official source records stay English and display `UntranslatedBadge` in non-English locales; no machine translation of legal/procedural text. |
+| Visual system & layout | `src/components/common/StandardPageHeader.jsx`, `src/index.css` CSS custom properties | Workspace uses existing dark/light theme tokens (`--bg-card`, `--bg-surface`, `--text-primary`, `--accent-main`, `--border-main`) with mobile-first responsive CSS grids and print styles. |
+| Firestore rules | `firebase/firestore.rules` | Private citizen records already live under owner-only `users/{uid}/drafts` and `users/{uid}/checklists` (inaccessible even to admins). Added server-only (`allow read, write: if false`) rules for `parkingTariffReviews`, `parkingCorrectionReports`, and `parkingReviewAudit`. |
+| API dispatcher | `api/[...path].js` | Registered `"parking-fee-dispute"` in `baseHandlers` and `delegatedApiRoutes`; all relative imports carry explicit `.js` extensions for plain Node ESM runtime compatibility. |
+
+## 2. End-to-End User Journey, Roles & Boundaries
+
+- **Entry points:**
+  - Navigation drawer link: `Parking Fee & Receipt Check` (`/parking-fee-dispute`)
+  - Route alias: `/parking-receipt-verification`
+  - Backend API base: `/api/parking-fee-dispute`
+- **Roles:**
+  1. **Guest / Anonymous Citizen:** Searches public tariffs & grievance authorities, runs fee discrepancy comparisons, validates/strips receipt image metadata locally, saves/loads/exports private drafts in browser storage (no account required), and submits zero-PII record correction requests.
+  2. **Signed-in Citizen:** Same capabilities, with local draft storage strictly isolated by `user.id` scope key so separate accounts on a shared browser cannot read each other's drafts. (Optional future cloud sync maps cleanly onto existing owner-only `users/{uid}/drafts`.)
+  3. **Maintainer (`admin` role in Clerk `publicMetadata`):** Accesses `/api/parking-fee-dispute/reviews`, `/audit`, and `POST /review` (enforced server-side with bearer JWT verification and optional `publicMetadata.jurisdiction` scoping) to approve, mark `needs_correction`, retire, or reopen source records with mandatory reasons and optimistic concurrency checks.
+- **Outputs:**
+  - Searchable catalog cards with separated **Official Requirement**, **Explanatory Tip**, and **Maintainer Note** blocks.
+  - Neutral discrepancy observation summary (never asserting unlawful charging or filing confirmation).
+  - Editable draft complaint/checklist summary exportable as TXT, JSON, clipboard copy, or print view — gated behind mandatory user review checkbox.
+  - External portal links explicitly marked `(leaves Civic Help Setu)`.
+- **Explicit Boundaries:**
+  - Never initiates payments or requests passwords, OTPs, CVVs, UPI PINs, bank accounts, Aadhaar, PAN, phone numbers, or residential addresses.
+  - Never claims a complaint, refund request, or RTI was submitted to any authority.
+
+## 3. Authority Mapping
+
+| Workflow Step | Level | Example Authoritative Destinations |
+|---------------|-------|------------------------------------|
+| Check lot authorization / posted municipal rates / local complaints | Municipal / Local Body | NDMC (`https://ndmc.gov.in`), MCD 311 / `155305` (`https://mcdonline.nic.in`), BMC (`https://portal.mcgm.gov.in`), PMC (`https://www.pmc.gov.in`), GHMC (`https://www.ghmc.gov.in`), BBMP Sahaaya / `1533` (`https://nammabengaluru.org.in` — transition notice flagged) |
+| First written notice & receipt correction | Institutional / Operator | Site parking contractor, mall, hospital, or premises operator |
+| Statutory parking rules & air-quality surge orders | State / Central | Transport Dept, GNCTD (`https://transport.delhi.gov.in`); CAQM GRAP directives (`https://caqm.nic.in`) |
+| Commercial paid-service overcharge / deficiency (pre-litigation) | Central | National Consumer Helpline (`https://consumerhelpline.gov.in`, `1915` / `1800-11-4000`) |
+| Formal paid-service deficiency complaint | District / Commission | e-Daakhil / e-Jagriti (`https://edakhil.nic.in` — portal transition flagged) |
+| Certified parking tender / Area Parking Plan records | Central / State | RTI Online (`https://www.rtionline.gov.in` — central & listed bodies only) |
+| Public authority grievance escalation | Central / Participating State | CPGRAMS (`https://pgportal.gov.in` — excludes RTI, court matters, purely private disputes) |
+
+## 4. Provenance, Freshness Intervals & Moderation Policy
+
+- **Versioned data model:** Every catalog record carries `id` (`PRK-<AREA>-<BODY>-<NNN>`), `schemaVersion` (`1.0.0`), `recordVersion`, `authorityLevel`, `jurisdiction` (`scope`, `state`, `district`, `municipality`), `source` (`title`, `issuingAuthority`, `jurisdiction`, `url`, `publicationDate`, `lastVerifiedDate`), `verificationStatus`, `tariffDataStatus`, and `freshnessTier`.
+- **Freshness tiers (configurable in `src/constants/parkingDispute.js`):**
+  - `dynamic_tariff`: **30 days** (NDMC base surface rates, CAQM GRAP orders)
+  - `municipal_circular`: **90 days** (MCD, BMC, PMC, GHMC circulars)
+  - `grievance_portal`: **90 days** (BBMP Sahaaya, NCH, e-Daakhil/e-Jagriti, CPGRAMS)
+  - `statutory_rules`: **180 days** (Delhi Parking Places Rules 2019, RTI Online)
+- **Stale gating:** Records exceeding their tier interval (or carrying missing/invalid/future verification dates) return `isStale: true` and `canPresentAsCurrentVerified: false`. Stale or conflicting records are blocked from automated fee comparisons and visually flagged in search results.
+- **No-guess policy:** Publication dates not verified from an inspected gazette PDF are stored as `null` with an explicit note. Variable tender rates are marked `variable_by_lot` with `tariffs: []`.
+- **Duplicate prevention:** `importTariffBatch()` rejects invalid records and duplicate stable IDs without overwriting existing records.
+- **Moderation policy:** Public correction requests (`POST /api/parking-fee-dispute/corrections`) queue strictly as `pending_review` without altering live catalog data. Only verified `admin` reviewers within jurisdiction may transition state (`approve`, `correct`, `retire`, `reopen`) with a required 5–400 character reason, optimistic revision check (`409` on mismatch), and immutable `parkingReviewAudit` record.
+- **Update ownership:** Civic Help Setu municipal-services maintainers review `dynamic_tariff` records monthly (especially during Delhi-NCR GRAP season) and municipal/portal records quarterly.
+
+## 5. Privacy, Evidence Handling & Known Limitations
+
+- **Zero server upload for evidence:** Receipt and rate-board files remain strictly inside browser memory (and only non-binary metadata enters optional `localStorage` drafts).
+- **Validation & metadata stripping:** Files are validated by allow-listed extensions (`.jpg`, `.jpeg`, `.png`, `.webp`, `.pdf`), MIME type, size cap (`5 MB`), magic-byte signature, and image dimension cap (`4096×4096`). Raster images are redrawn onto a clean `<canvas>` to remove EXIF, GPS, and camera tags when browser APIs support it.
+- **Remaining exposure (explicitly disclosed in UI):**
+  - Visible pixels in photos (vehicle plates, faces, printed phone numbers, UPI names, QR codes, text timestamps) remain visible after EXIF stripping.
+  - PDF metadata (author, creator, timestamps) cannot be stripped safely purely inside the browser; PDFs are explicitly flagged `metadataStripped: false`.
+  - Browser `localStorage` drafts are scoped per user ID / `guest`, but any user with OS/DevTools access to the same unlocked browser profile can inspect them; users on shared devices are advised to click **Clear saved draft**.
+  - Serverless rate limiting (`api/_lib/abuseGuard.js`) is per warm function instance (in-memory), not globally distributed.
+  - Non-English locales display translated interface labels where available; official records and rules stay in English.
+  - `parkingTariffCatalog.js` currently covers Delhi (NDMC/MCD/Transport Dept/CAQM), Mumbai (BMC), Pune (PMC), Hyderabad (GHMC), Bengaluru (BBMP), and national channels (NCH, e-Daakhil, CPGRAMS, RTI Online); other Indian municipalities explicitly fall back to an unlisted-authority notice.
+
+## 6. Schema Versioning, Migration & Rollback
+
+This change is **purely additive** — no existing Firestore collections, `localStorage` keys, or service records were altered.
+
+- **New Firestore collections (server-only via Admin SDK):**
+  - `parkingTariffReviews/{recordId}`
+  - `parkingCorrectionReports/{receiptCode}`
+  - `parkingReviewAudit/{auditId}`
+- **New `localStorage` key namespace:**
+  - `civicbridge_parking_dispute_draft_v1:<userScope>` (`schemaVersion: 1`)
+- **Future migration steps:** When incrementing `PARKING_SCHEMA_VERSION` or `PARKING_DRAFT_SCHEMA_VERSION`, add a pure reader-side migrator before overwriting stored drafts, run `importTariffBatch()` dry-run validation against all catalog records, and keep old record IDs immutable (retire instead of deleting/renaming).
+- **Rollback steps:**
+  1. Revert the merge commit (removes routes, nav link, handler registration, and new UI modules cleanly).
+  2. Optionally remove the three new deny-by-default rules from `firebase/firestore.rules` (leaving them in place safely keeps those collections locked).
+  3. Existing `users/{uid}/drafts`, `MOCK_SERVICES`, `/fee-evidence`, and `/water-tanker` remain unaffected.
+
+## 7. Evaluation Metrics
+
+| Dimension | Measure / Target |
+|-----------|------------------|
+| Correctness | 100% of catalog records pass `validateParkingRecord()`; 0 duplicate IDs; stale/conflicting/missing schedules never emit confident overcharge calculations |
+| Privacy | Zero PII accepted on `/corrections` and `/review`; zero raw image bytes persisted to server or `localStorage`; cross-user draft reads refused |
+| Accessibility | Single `<h1>`, labeled form controls, keyboard `tablist` (`ArrowLeft`/`ArrowRight`/`Home`/`End`), visible focus outlines, `aria-live="polite"` status updates, contrast via theme tokens |
+| Performance & Resilience | Lazy-loaded route chunk; core catalog readable offline or during 5xx/network failure with no external fonts/assets required |
+| Maintainability | Pure shared domain engine (`parkingDisputeEngine.js`) reused by UI and serverless API; minimal 5-file footprint in existing shared files |
+
+## 8. Manual Verification Steps for Maintainers
+
+1. **Navigation & Layout:** Open `/parking-fee-dispute` from the navigation drawer at `375px`, `768px`, and `1280px` widths in dark and light themes. Confirm zero horizontal overflow and visible focus rings when tabbing.
+2. **Search, Filters & Match Explanations:** Search `NDMC`, `155305`, and `PRK-IN-NCH-001`. Combine filters (e.g., `municipal` + `Delhi`), verify predictable sorting, active-filter chips, match explanation text, and Reset button restoration.
+3. **Degraded / Conflict States:** Filter to `conflicting` and confirm BBMP Sahaaya (`PRK-KA-BBMP-001`) and e-Daakhil (`PRK-IN-EDK-001`) show conflict/transition notices and block automatic tariff assertions.
+4. **Receipt Check & Neutral Framing:** Select `PRK-DEL-NDMC-001`, four-wheeler, `2` hours, paid `₹80` → confirm reported observation says `₹40.00 above the comparison baseline (observation only)` with GRAP/MLCP check reminders. Toggle the GRAP checkbox → confirm base rate comparison pauses safely.
+5. **Evidence Validation & Metadata Stripping:** Attempt uploading a `.txt` or renamed file → verify safe rejection. Upload a valid JPEG/PNG → confirm preview renders and status says `EXIF stripped locally` with visible-pixel warning. Upload a valid PDF → confirm `Metadata check required`.
+6. **Review Gate & Export:** Open Draft Summary & Checklist. Confirm Copy/Download TXT/Download JSON/Print buttons stay **disabled** until the review checkbox is checked. Save draft, reload, verify persistence; delete draft and confirm removal.
+7. **External Links:** Click any official portal link and confirm it opens in a new tab with `rel="noopener noreferrer"` and explicitly states `(leaves Civic Help Setu)`.
+8. **Maintainer RBAC:** As a guest or citizen (even with an email containing `admin`), open Maintainer Review and confirm access is denied (UI gate + HTTP `401`/`403` when calling `/api/parking-fee-dispute/reviews` or `/review` directly). As a Clerk `admin`, verify approve/correct/retire/reopen require a reason, reject stale revisions with `409`, and append audit entries.
