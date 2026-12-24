@@ -1,0 +1,7 @@
+.food-recall { border: 1px solid var(--border-main, currentColor); padding: 1rem; margin-block: 1rem; overflow-wrap: anywhere; }
+.food-recall :is(label, input, select) { display: block; margin-block: .5rem; }
+.food-recall :is(input:not([type=checkbox]), select) { font: inherit; max-width: 100%; padding: .5rem; }
+.food-recall article { border-top: 1px solid currentColor; padding-block: 1rem; }
+.food-recall button { margin: .4rem; white-space: normal; }
+.food-recall a { text-decoration: underline; color: inherit; }
+.food-recall :focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }

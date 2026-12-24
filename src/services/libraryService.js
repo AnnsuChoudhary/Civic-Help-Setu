@@ -173,7 +173,7 @@ export function formatLibraryInstructions(library) {
       );
     });
   } else {
-    sections.push('Membership charges: Not officially published or verified.');
+    sections.push(library.membershipSummary || 'Membership charges: Not officially published or verified.');
   }
 
   // 5. Renewal Rules
