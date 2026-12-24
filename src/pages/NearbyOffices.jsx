@@ -217,6 +217,25 @@ const NearbyOffices = () => {
     selectedLanguages,
   ]);
 
+  const clearAllCentreFilters = () => {
+    setSearchQuery('');
+    setManualLocalityQuery('');
+    setSelectedState('');
+    setSelectedDistrict('');
+    setSelectedChannel('all');
+    setMaxRadiusKm(50);
+    setOnlyOpenNow(false);
+    setOnlyWheelchair(false);
+    setSelectedFacilities([]);
+    setSelectedLanguages([]);
+    setSelectedOffice(null);
+  };
+  const hasActiveCentreFilters = Boolean(
+    searchQuery || manualLocalityQuery || selectedState || selectedDistrict ||
+    selectedChannel !== 'all' || maxRadiusKm !== 50 || onlyOpenNow ||
+    onlyWheelchair || selectedFacilities.length || selectedLanguages.length
+  );
+
   const hasAccuracyNote = userCoords && Number.isFinite(userCoords.accuracy) && userCoords.accuracy > 1000;
 
   return (
@@ -497,6 +516,28 @@ const NearbyOffices = () => {
           isLocating={locationStatus === LOCATION_STATUS.REQUESTING}
           onResetFilters={handleResetFilters}
         />
+        {hasActiveCentreFilters && (
+          <div style={{
+            display:'flex',alignItems:'center',justifyContent:'space-between',
+            flexWrap:'wrap',gap:'0.75rem',margin:'0.65rem 0 1rem',
+            padding:'0.7rem 0.85rem',border:'1px solid var(--border-light)',
+            borderRadius:'0.65rem',background:'var(--glass-bg)'
+          }}>
+            <div>
+              <strong style={{display:'block',fontSize:'0.86rem',color:'var(--text-primary)'}}>
+                Centre filters are active
+              </strong>
+              <span style={{fontSize:'0.78rem',color:'var(--text-secondary)'}}>
+                Clear search, service, access and distance filters without changing location permission.
+              </span>
+            </div>
+            <button type="button" className="btn btn-secondary"
+              onClick={clearAllCentreFilters} aria-label="Clear all nearby centre filters"
+              style={{minHeight:'2.75rem',whiteSpace:'nowrap'}}>
+              Clear all filters
+            </button>
+          </div>
+        )}
 
         {/* Accessibility & Language Coverage Filter Bar */}
         <AccessibilityFilterBar
