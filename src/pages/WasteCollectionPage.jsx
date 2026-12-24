@@ -1,3 +1,4 @@
+import WastePlanner from '../components/wastePlanner/WastePlanner';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { WASTE_NOTICES } from '../data/wasteNotices.js';
@@ -44,6 +45,7 @@ export default function WasteCollectionPage({ notices = WASTE_NOTICES, now }) {
     <div className="section">
       <div className="container" style={{ maxWidth: 760, overflowWrap: 'anywhere' }}>
         <h1>Waste collection disruptions</h1>
+        <p><a href="#waste-planner">Plan segregation and review ward rules</a></p>
         <p>
           Notices copied from official sources, by area. A missing notice does not mean collection is running as
           usual. Ask your municipal office how to handle waste that was not collected.
@@ -121,6 +123,7 @@ export default function WasteCollectionPage({ notices = WASTE_NOTICES, now }) {
             <textarea readOnly rows={6} value={result.text} style={field} />
           </label>
         )}
+        <WastePlanner />
         <p><Link to="/">Back to home</Link></p>
       </div>
     </div>

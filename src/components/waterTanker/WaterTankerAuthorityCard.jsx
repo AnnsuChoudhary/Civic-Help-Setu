@@ -39,6 +39,14 @@ export default function WaterTankerAuthorityCard({
   const meta = authority.auditMetadata || {};
   const formattedVerifiedDate = formatVerificationDate(meta.lastVerified);
   const formattedPubDate = formatVerificationDate(meta.publicationDate);
+  const formattedEffectiveDate = formatVerificationDate(meta.effectiveDate);
+  const jurisdictionDisplay = [
+    authority.jurisdiction?.localBody || authority.managingAuthority,
+    ...(authority.jurisdiction?.districts || []),
+    ...(authority.jurisdiction?.states || [authority.state]),
+  ]
+    .filter(Boolean)
+    .join(', ');
   const safeSourceUrl = safeHttpUrl(meta.sourceUrl);
   const safeTariffUrl = safeHttpUrl(authority.pricingStructure?.officialOrderUrl);
   const schedule = authority.publishedSchedule || {
@@ -415,7 +423,10 @@ export default function WaterTankerAuthorityCard({
           <strong>Issuing Authority:</strong> {meta.issuingAuthority || authority.managingAuthority}
         </div>
         <div>
-          <strong>Published:</strong> {formattedPubDate || 'Unavailable'} • <strong>Last Verified:</strong> {formattedVerifiedDate || 'Unavailable'} • <strong>Freshness Window:</strong> {freshness.intervalDays} days ({freshness.volatility})
+          <strong>Jurisdiction:</strong> {jurisdictionDisplay}
+        </div>
+        <div>
+          <strong>Published:</strong> {formattedPubDate || 'Unavailable'} • <strong>Effective:</strong> {formattedEffectiveDate || 'Unavailable'} • <strong>Last Verified:</strong> {formattedVerifiedDate || 'Unavailable'} • <strong>Freshness Window:</strong> {freshness.intervalDays} days ({freshness.volatility})
         </div>
         {safeSourceUrl && (
           <div>
