@@ -2054,6 +2054,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: t('nav.captionQuest', 'Accessibility Caption Quest'),
                 icon: Captions
               })}
+              {renderNavLink({to: '/public-hospital-referral-follow-up', activeTarget: '/public-hospital-referral-follow-up', label: 'Public Hospital Referral Follow Up', icon: BookOpen})}
               {renderNavLink({
                 to: '/accessibility-route-builder',
                 label: t('nav.accessibilityRouteBuilder', 'Accessibility Route Builder'),

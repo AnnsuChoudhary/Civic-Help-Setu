@@ -227,6 +227,7 @@ const SharedDirectoryView = lazy(() => import('./pages/SharedDirectoryView'));
 const PublicApplicationStatusView = lazy(() => import('./pages/PublicApplicationStatusView'));
 const SharedProfileView = lazy(() => import('./pages/SharedProfileView'));
 const StudentBankDBTReadinessPage = lazy(() => import('./pages/StudentBankDBTReadinessPage'));
+const HospitalReferralFollowupWorkspace = lazy(() => import('./pages/HospitalReferralFollowupWorkspace'));
 const EligibilityCompareWorkspacePage = lazy(() => import('./pages/EligibilityCompareWorkspacePage'));
 const JurisdictionRequirementComparisonPage = lazy(() => import('./pages/JurisdictionRequirementComparisonPage'));
 const ApplicationDeadlineRulesPage = lazy(() => import('./pages/ApplicationDeadlineRulesPage'));
@@ -943,6 +944,7 @@ function AppRoot() {
                             <Route path="/dataset-generator" element={<SyntheticDatasetWorkspace />} />
                             <Route path="/provenance" element={<LineageExplorerWorkspace />} />
                             <Route path="/provenance/:id" element={<LineageExplorerWorkspace />} />
+                            <Route path="/public-hospital-referral-follow-up" element={<HospitalReferralFollowupWorkspace />} />
                             <Route path="/lineage-explorer" element={<LineageExplorerWorkspace />} />
                             <Route path="/counter-demand" element={<CounterDemandForecastingWorkspace />} />
                             <Route path="/counter-demand-forecasting" element={<CounterDemandForecastingWorkspace />} />
