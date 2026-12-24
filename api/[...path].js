@@ -141,6 +141,7 @@ import agentToolRegistry from "./_lib/handlers/agent-tool-registry.js";
 import boardClaims from "./_lib/handlers/construction-worker-claims.js";
 import agentMemoryScope from "./_lib/handlers/agent-memory-scope.js";
 import agentApprovalInbox from "./_lib/handlers/agent-approval-inbox.js";
+import workerSupport from "./_lib/handlers/domestic-worker-support.js";
 import civicAgentEval from "./_lib/handlers/civic-agent-eval.js";
 import aiHallucinationReports from "./_lib/handlers/ai-hallucination-reports.js";
 
@@ -282,6 +283,7 @@ const baseHandlers = {
   "construction-worker-claims": boardClaims,
   "agent-memory-scope": agentMemoryScope,
   "agent-approval-inbox": agentApprovalInbox,
+  "domestic-worker-support": workerSupport,
   "civic-agent-eval": civicAgentEval,
   "ai-hallucination-reports": aiHallucinationReports,
   "business-licence-feedback": businessLicence,
