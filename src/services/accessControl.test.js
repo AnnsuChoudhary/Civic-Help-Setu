@@ -43,6 +43,8 @@ import {
 import { addNotice, updateNotice, changeNoticeStatus, resetNoticesToDefault } from './noticeDigestService';
 import { moderateBarrierReport } from './barrierReportService';
 import { recordServiceReview } from './dataFreshnessTrustService';
+import { createSourceGovernanceEngine } from './weighbridgeCalibrationService';
+import { createSourceGovernanceEngine as createBusPassGovernanceEngine } from './busPassNavigatorService';
 import { saveLinkCheck } from './linkHealthService';
 import {
   saveContinuityPlan,
@@ -57,8 +59,10 @@ import {
   getProjectAuditTrail,
 } from './publicProjectService';
 import { createDraftSource, reviewAndPublishSource } from './legalSourceService';
-import { createSourceGovernanceEngine } from './cooperativeHousingService';
+import { createSourceGovernanceEngine as createCooperativeHousingGovernanceEngine } from './cooperativeHousingService';
 import { executeGenerationJob, migrateSyntheticStores, runSyntheticValidation, listProfiles } from './syntheticDatasetService';
+import { moderateCommunityHallSource, readCommunityHallAuditLog } from './communityHallDisputeService';
+import { createSourceGovernanceEngine as createUtilityMeterGovernanceEngine } from './utilityMeterEvidenceService';
 
 const memoryStorage = () => {
   const data = new Map();
@@ -148,9 +152,35 @@ const CALLS = {
   'synthetic.audit': () => runSyntheticValidation([]),
   'legalSources.manage': () => createDraftSource({ title: 'Test', actName: 'Test Act', provision: 'Sec 1' }, moduleStorage),
   'legalSources.review': () => reviewAndPublishSource('src-rera-sec18', { reviewerNotes: 'Reviewed' }, moduleStorage),
-  'cooperativeHousing.review': () => createSourceGovernanceEngine({ enforceClientPermission: true }).moderateItem(getCurrentActor(), { targetKind: 'source', targetId: 'src-mh-mcs-act-1960', decision: 'approved', reason: 'Verified statutory text' }),
-  'cooperativeHousing.audit': () => createSourceGovernanceEngine({ enforceClientPermission: true }).getAuditLog(getCurrentActor()),
+  'cooperativeHousing.review': () =>
+    createCooperativeHousingGovernanceEngine({ enforceClientPermission: true }).moderateItem(getCurrentActor(), {
+      targetKind: 'source',
+      targetId: 'src-mh-mcs-act-1960',
+      decision: 'approved',
+      reason: 'Verified statutory text',
+    }),
+  'cooperativeHousing.audit': () =>
+    createCooperativeHousingGovernanceEngine({ enforceClientPermission: true }).getAuditLog(getCurrentActor()),
+  'weighbridgeCalibration.review': () => createSourceGovernanceEngine().getReviewQueue(),
+  'weighbridgeCalibration.audit': () => createSourceGovernanceEngine().getAuditLog(),
 
+  'busPassNavigator.review': () => createBusPassGovernanceEngine().getReviewQueue(),
+  'busPassNavigator.audit': () => createBusPassGovernanceEngine().getAuditLog(),
+  'communityHallDispute.review': () =>
+    moderateCommunityHallSource(null, 'src-up-enagarsewa-unverified', {
+      nextStatus: 'approved',
+      reason: 'Verified against official state portal circular',
+    }),
+  'communityHallDispute.audit': () => readCommunityHallAuditLog(),
+  'utilityMeterEvidence.review': () =>
+    createUtilityMeterGovernanceEngine({ enforceClientPermission: true }).moderateItem(undefined, {
+      targetKind: 'source',
+      targetId: 'src-merc-supply-code',
+      decision: 'approved',
+      reason: 'Verified against MERC order',
+    }),
+  'utilityMeterEvidence.audit': () =>
+    createUtilityMeterGovernanceEngine({ enforceClientPermission: true }).getAuditLog(),
 };
 
 const outcome = (fn) => {

@@ -1,4 +1,5 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import StandardPageHeader from '../components/common/StandardPageHeader';
 import WaterTankerFilters from '../components/waterTanker/WaterTankerFilters';
 import WaterTankerAuthorityCard from '../components/waterTanker/WaterTankerAuthorityCard';
@@ -9,6 +10,7 @@ import WaterTankerReportModal from '../components/waterTanker/WaterTankerReportM
 import WaterTankerEmptyState from '../components/waterTanker/WaterTankerEmptyState';
 import WaterTankerSkeleton from '../components/waterTanker/WaterTankerSkeleton';
 import WaterTankerErrorState from '../components/waterTanker/WaterTankerErrorState';
+import WaterSupplyTransparencyBoard from '../features/3838-water-supply-notice-tanker-board/WaterSupplyTransparencyBoard';
 import { VERIFIED_WATER_TANKER_AUTHORITIES } from '../data/waterTankerAuthorities';
 import { WORKFLOW_AUTHORITY_MAP } from '../constants/waterTanker.js';
 import {
@@ -19,7 +21,7 @@ import {
   getAvailableCategories,
   getIllustrativeWardTransparencySummary,
 } from '../services/waterTankerService';
-import { Droplets, ShieldCheck, BarChart3, GitBranch, Info } from 'lucide-react';
+import { Droplets, ShieldCheck, BarChart3, GitBranch, Info, ClipboardList } from 'lucide-react';
 
 const INITIAL_FILTERS = {
   state: 'All',
@@ -34,12 +36,16 @@ const INITIAL_FILTERS = {
 
 const TABS = [
   { id: 'authorities', label: 'Authorities & Schedules', icon: Droplets },
+  { id: 'board', label: 'Interruption Notices & Transparency Board', icon: ClipboardList },
   { id: 'transparency', label: 'Ward-Level Transparency', icon: BarChart3 },
   { id: 'workflow', label: 'Workflow & Authority Map', icon: GitBranch },
 ];
 
-export default function WaterTankerTracker() {
-  const [activeTab, setActiveTab] = useState('authorities');
+export default function WaterTankerTracker({ initialTab = 'authorities' }) {
+  const [activeTab, setActiveTab] = useState(
+    TABS.some((tab) => tab.id === initialTab) ? initialTab : 'authorities'
+  );
+  const tabRefs = useRef([]);
   const [filters, setFilters] = useState(INITIAL_FILTERS);
   const [selectedAuthorityForRequest, setSelectedAuthorityForRequest] = useState(null);
   const [selectedAuthorityForChecklist, setSelectedAuthorityForChecklist] = useState(null);
@@ -104,6 +110,18 @@ export default function WaterTankerTracker() {
     setFilters(INITIAL_FILTERS);
   };
 
+  const handleTabKeyDown = (event, index) => {
+    let nextIndex = null;
+    if (event.key === 'ArrowRight') nextIndex = (index + 1) % TABS.length;
+    else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + TABS.length) % TABS.length;
+    else if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = TABS.length - 1;
+    if (nextIndex === null) return;
+    event.preventDefault();
+    setActiveTab(TABS[nextIndex].id);
+    tabRefs.current[nextIndex]?.focus();
+  };
+
   return (
     <div className="section" style={{ padding: '2rem 1rem', overflowX: 'clip' }}>
       <div className="container" style={{ maxWidth: '1120px', margin: '0 auto', width: '100%', boxSizing: 'border-box' }}>
@@ -134,7 +152,10 @@ export default function WaterTankerTracker() {
         >
           <ShieldCheck size={20} style={{ color: 'var(--primary, #1d4ed8)', flexShrink: 0, marginTop: '0.15rem' }} aria-hidden="true" />
           <div style={{ fontSize: '0.84rem', color: 'var(--text, #0f172a)', lineHeight: 1.5 }}>
-            <strong>Safeguards &amp; Boundaries:</strong> Live vehicle GPS tracking and speculative wait-time estimates are prohibited without authenticated municipal telemetry. Reports filed here are <em>reported observations</em> — never verified findings or submitted government complaints. Personal requests and checklists stay on your device without requiring an account, with exact street addresses masked. Only official English source circulars should be treated as authoritative (do not rely on machine translations for legal or procedural rules).
+            <strong>Safeguards &amp; Boundaries:</strong> Live vehicle GPS tracking and speculative wait-time estimates are prohibited without authenticated municipal telemetry. Reports filed here are <em>reported observations</em> — never verified findings or submitted government complaints. Personal requests and checklists stay on your device without requiring an account, with exact street addresses masked. Only official English source circulars should be treated as authoritative (do not rely on machine translations for legal or procedural rules).{' '}
+            <Link to="/water-notices" style={{ color: 'var(--primary, #1d4ed8)', fontWeight: 600, textDecoration: 'underline' }}>
+              View standalone Water Interruption Notices
+            </Link>
           </div>
         </div>
 
@@ -151,18 +172,23 @@ export default function WaterTankerTracker() {
             paddingBottom: '0.75rem',
           }}
         >
-          {TABS.map((tab) => {
+          {TABS.map((tab, index) => {
             const Icon = tab.icon;
             const isSelected = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
+                ref={(el) => {
+                  tabRefs.current[index] = el;
+                }}
                 id={`tanker-tab-${tab.id}`}
                 type="button"
                 role="tab"
                 aria-selected={isSelected}
                 aria-controls={`tanker-panel-${tab.id}`}
+                tabIndex={isSelected ? 0 : -1}
                 onClick={() => setActiveTab(tab.id)}
+                onKeyDown={(e) => handleTabKeyDown(e, index)}
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -246,7 +272,18 @@ export default function WaterTankerTracker() {
           </div>
         )}
 
-        {/* Tab 2: Ward-Level Transparency (Advisory / Illustrative) */}
+        {/* Tab 2: Interruption Notices & Transparency Board (#3838) */}
+        {activeTab === 'board' && (
+          <div
+            id="tanker-panel-board"
+            role="tabpanel"
+            aria-labelledby="tanker-tab-board"
+          >
+            <WaterSupplyTransparencyBoard />
+          </div>
+        )}
+
+        {/* Tab 3: Ward-Level Transparency (Advisory / Illustrative) */}
         {activeTab === 'transparency' && (
           <section
             id="tanker-panel-transparency"

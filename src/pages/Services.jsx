@@ -133,8 +133,6 @@ const Services = () => {
     }
   }, [searchParams, allServices]);
 
-
-
   const [lifeWizardOpen, setLifeWizardOpen] = useState(false);
   const [filterUrlAnnouncement, setFilterUrlAnnouncement] = useState('');
   useEffect(() => {
@@ -345,7 +343,6 @@ const Services = () => {
       }}
     >
       <div className="container">
-        {/* Polished Header Section */}
         {/* Standard Page Header */}
         <StandardPageHeader
           eyebrow="Verified Citizen Portals & Guides"
@@ -409,7 +406,7 @@ const Services = () => {
               }}
             >
               <Building2 size={15} />
-              <span>Civic Grievance & Department Router</span>
+              <span>Civic Grievance &amp; Department Router</span>
             </button>
             <Link
               to="/transit-concessions"
@@ -426,6 +423,38 @@ const Services = () => {
               }}
             >
               Public transport concessions
+            </Link>
+            <Link
+              to="/bus-pass-navigator"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Bus pass eligibility, renewal &amp; dispute navigator
+            </Link>
+            <Link
+              to="/community-hall-dispute-assistant"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Community hall booking, fee &amp; cancellation dispute assistant
             </Link>
             <Link
               to="/fare-revision-explainer"
@@ -458,6 +487,22 @@ const Services = () => {
               }}
             >
               Early intervention &amp; disability support
+            </Link>
+            <Link
+              to="/ddrs-directory"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              DDRS rehabilitation providers
             </Link>
             <Link
               to="/product-recalls"
@@ -570,6 +615,38 @@ const Services = () => {
               }}
             >
               Samarth residential &amp; respite care
+            </Link>
+            <Link
+              to="/gharaunda-guide"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Gharaunda adult group-home guide
+            </Link>
+            <Link
+              to="/legal-guardianship-planner"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              National Trust legal guardianship (LLC)
             </Link>
             <Link
               to="/women-disability-support"
@@ -714,6 +791,38 @@ const Services = () => {
               }}
             >
               Cooperative Housing &amp; Registrar Prep
+            </Link>
+            <Link
+              to="/weighbridge-calibration-guide"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Weighbridge calibration &amp; measurement guide
+            </Link>
+            <Link
+              to="/utility-meter-evidence"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Meter reading &amp; bill correction evidence
             </Link>
             <Link
               to="/benefit-payment-reversal"
@@ -917,7 +1026,8 @@ const Services = () => {
             />
           )}
         </div>
-        <p className="sr-only" role="status" aria-live="polite">{directoryAnnouncement}</p>\n        <p className="sr-only" role="status" aria-live="polite">{filterUrlAnnouncement}</p>
+        <p className="sr-only" role="status" aria-live="polite">{directoryAnnouncement}</p>
+        <p className="sr-only" role="status" aria-live="polite">{filterUrlAnnouncement}</p>
 
         <MultiServicePreparationPanel selectedServices={comparedServices} onRemoveService={handleRemoveCompared} />
 

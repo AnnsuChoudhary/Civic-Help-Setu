@@ -1,3 +1,4 @@
+import Handover from '../components/ewasteHandover/Handover';
 import { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -176,6 +177,8 @@ export default function EwasteCollectionGuidePage({
             </p>
           </div>
         </section>
+
+        <Handover />
 
         {/* 1. Collection Points & Take-Back Directory */}
         <section className="ewaste-section" aria-labelledby="ewaste-directory-heading">
