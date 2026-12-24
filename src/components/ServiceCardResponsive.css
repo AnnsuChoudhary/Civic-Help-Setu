@@ -224,3 +224,12 @@
     outline: 2px solid Highlight;
   }
 }
+
+/* Keyboard focus treatment for full-card navigation and nested actions (NSOC26 #5133). */
+.service-card-responsive:focus-visible{outline:3px solid var(--accent-main,#2563eb);outline-offset:4px;box-shadow:0 0 0 5px color-mix(in srgb,var(--accent-main,#2563eb) 18%,transparent)}
+.service-card-responsive button:focus-visible,.service-card-responsive a:focus-visible,.service-card-responsive input:focus-visible{outline:3px solid var(--accent-main,#2563eb);outline-offset:3px;position:relative;z-index:2}
+.service-card-responsive .compare-toggle:focus-visible{border-radius:.5rem;outline-offset:4px}
+.service-card-responsive [role="button"]:focus-visible{outline:3px solid var(--accent-main,#2563eb);outline-offset:3px}
+@media(forced-colors:active){
+ .service-card-responsive:focus-visible,.service-card-responsive button:focus-visible,.service-card-responsive a:focus-visible{outline:3px solid Highlight;box-shadow:none}
+}
