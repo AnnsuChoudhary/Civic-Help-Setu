@@ -415,6 +415,7 @@ const BiharBalikaProtsahanPage = lazy(() => import('./pages/BiharBalikaProtsahan
 const WbKanyashreePathwaysPage = lazy(() => import('./pages/WbKanyashreePathwaysPage'));
 const MpBirthCorrectionGuidePage = lazy(() => import('./pages/MpBirthCorrectionGuidePage'));
 const WeighbridgeMeasurementGuidePage = lazy(() => import('./pages/WeighbridgeMeasurementGuidePage'));
+const WeighbridgeCalibrationWorkspace = lazy(() => import('./pages/WeighbridgeCalibrationWorkspace'));
 const BusPassNavigatorWorkspace = lazy(() => import('./pages/BusPassNavigatorWorkspace'));
 const CivicTechIntegrationSandboxWorkspace = lazy(() => import('./pages/CivicTechIntegrationSandboxWorkspace'));
 const DigitalEvidenceLockerWorkspace = lazy(() => import('./pages/DigitalEvidenceLockerWorkspace'));
@@ -621,6 +622,9 @@ function AppRoot() {
                             <Route path="/bus-concession-dispute" element={<BusPassNavigatorWorkspace />} />
                             <Route path="/student-support/fee-waiver-renewal" element={<StudentFeeWaiverRenewalGuidePage />} />
                             <Route path="/market-measurement-complaint-guide" element={<WeighbridgeMeasurementGuidePage />} />
+                            <Route path="/weighbridge-calibration-guide" element={<WeighbridgeCalibrationWorkspace />} />
+                            <Route path="/public-weighbridge-calibration" element={<WeighbridgeCalibrationWorkspace />} />
+                            <Route path="/weighbridge-complaint-guide" element={<WeighbridgeCalibrationWorkspace />} />
                             <Route path="/tree-permission-guide" element={<TreePermissionGuidePage />} />
                             <Route path="/student-support/fellowship-lifecycle" element={<StudentPublicFellowshipGuidePage />} />
                             <Route path="/student-support/exam-fee-refund" element={<StudentExamFeeRefundGuidePage />} />

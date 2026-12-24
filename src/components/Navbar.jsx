@@ -201,6 +201,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/weighbridge-calibration-guide') {
+        return (
+          normalizedPath === '/weighbridge-calibration-guide' ||
+          normalizedPath === '/public-weighbridge-calibration' ||
+          normalizedPath === '/weighbridge-complaint-guide'
+        );
+      }
+
       if (normalizedTarget === '/university-grievance-ombudsperson') {
         return (
           normalizedPath === '/university-grievance-ombudsperson' ||
@@ -1504,6 +1512,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/cremation-booking-fee-audit',
                 label: 'Cremation Fee & Receipt Audit',
                 icon: ReceiptText
+              })}
+
+              {renderNavLink({
+                to: '/weighbridge-calibration-guide',
+                activeTarget: '/weighbridge-calibration-guide',
+                label: t('nav.weighbridgeCalibration', 'Weighbridge & Market Measurement'),
+                icon: Scale
               })}
 
               {renderNavLink({

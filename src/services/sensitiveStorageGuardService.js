@@ -530,6 +530,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated local BOCW worker registration dates, 4-stage checklist progress, and masked grievance evidence log (zero sensitive uploads, Aadhaar, PAN, bank/IFSC, or credentials)'
   },
+  'chs_weighbridge_calibration_v1': {
+    owner: 'Civic/WeighbridgeCalibrationWorkspace',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent and isolated per account scope; supports immediate deletion, snapshot rollback, and consent withdrawal purge',
+    consentRequired: true,
+    description: 'Consent-gated, account-isolated private weighment slip notes, verification-mark observations, sanitized attachment metadata, and reviewed summary drafts (zero raw binary files, Aadhaar, PAN, phone numbers, emails, IFSC, or passwords)'
+  },
   'chs_utility_meter_evidence_v1': {
     owner: 'Civic/UtilityMeterEvidenceWorkspace',
     storageType: 'localStorage',
