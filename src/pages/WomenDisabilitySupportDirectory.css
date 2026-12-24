@@ -1,6 +1,18 @@
 .wds-directory {
   padding-top: 2rem;
   padding-bottom: 5rem;
+  overflow-wrap: anywhere;
+}
+
+.wds-panel,
+.wds-card,
+.wds-field,
+.wds-btn,
+.wds-tab,
+.wds-badge,
+.wds-skip-link {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .wds-skip-links {
@@ -22,6 +34,8 @@
   font-size: 0.88rem;
   font-weight: 600;
   text-decoration: none;
+  white-space: normal;
+  text-align: center;
 }
 
 .wds-skip-link:focus-visible,
@@ -86,11 +100,19 @@
   color: var(--text-primary);
 }
 
+.wds-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
 .wds-track-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
-  margin-bottom: 1.25rem;
 }
 
 .wds-tab {
@@ -103,12 +125,14 @@
   font-weight: 700;
   font-size: 0.92rem;
   cursor: pointer;
+  white-space: normal;
+  text-align: center;
 }
 
 .wds-tab[aria-pressed='true'] {
   background: var(--accent-main);
   border-color: var(--accent-main);
-  color: var(--bg-main);
+  color: #06121a;
 }
 
 .wds-filters-grid {
@@ -196,24 +220,39 @@
   font-weight: 700;
   cursor: pointer;
   text-decoration: none;
+  white-space: normal;
+  text-align: center;
 }
 
 .wds-btn--primary {
   background: var(--accent-main);
   border-color: var(--accent-main);
-  color: var(--bg-main);
+  color: #06121a;
 }
 
 .wds-btn--danger {
-  border-color: #dc2626;
-  color: #dc2626;
+  border-color: #f87171;
+  color: #fca5a5;
 }
 
 .wds-error-text {
   margin: 0.35rem 0 0;
-  color: #dc2626;
+  color: #fca5a5;
   font-size: 0.88rem;
   font-weight: 600;
+}
+
+[data-theme='light'] .wds-btn--danger {
+  border-color: #b91c1c;
+  color: #b91c1c;
+}
+
+[data-theme='light'] .wds-error-text {
+  color: #b91c1c;
+}
+
+[data-theme='light'] .wds-link {
+  color: #0369a1;
 }
 
 .wds-section-heading {
@@ -319,18 +358,29 @@
 }
 
 .wds-rule-item dt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
   font-size: 0.82rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.03em;
   color: var(--text-secondary);
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.25rem;
 }
 
 .wds-rule-item dd {
   margin: 0;
   font-size: 0.92rem;
   line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.wds-rule-meta {
+  margin: 0.35rem 0 0;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
   overflow-wrap: anywhere;
 }
 
@@ -399,11 +449,70 @@
   gap: 0.4rem;
 }
 
-[data-high-contrast='true'] .wds-card,
-[data-high-contrast='true'] .wds-panel,
-[data-high-contrast='true'] .wds-badge,
-[data-high-contrast='true'] .wds-banner {
+.wds-export-preview {
+  margin: 0;
+  padding: 0.85rem;
+  border-radius: 0.65rem;
+  border: 1px solid var(--border-main);
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  line-height: 1.45;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.wds-related-guides {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 0.75rem 1.25rem;
+}
+
+html[data-high-contrast='true'] .wds-card,
+html[data-high-contrast='true'] .wds-panel,
+html[data-high-contrast='true'] .wds-badge,
+html[data-high-contrast='true'] .wds-banner,
+html[data-high-contrast='true'] .wds-provenance,
+html[data-high-contrast='true'] .wds-safeguard-box,
+html[data-high-contrast='true'] .wds-notes-box,
+html[data-high-contrast='true'] .wds-export-preview,
+html[data-high-contrast='true'] .wds-skip-link,
+html[data-high-contrast='true'] .wds-input,
+html[data-high-contrast='true'] .wds-select,
+html[data-high-contrast='true'] .wds-textarea {
+  background: #0a0a0a;
+  color: #ffffff;
+  border-color: #facc15;
   border-width: 2px;
+}
+
+html[data-high-contrast='true'] .wds-btn,
+html[data-high-contrast='true'] .wds-tab {
+  background: #000000;
+  color: #facc15;
+  border: 2px solid #facc15;
+}
+
+html[data-high-contrast='true'] .wds-btn--primary,
+html[data-high-contrast='true'] .wds-tab[aria-pressed='true'] {
+  background: #facc15;
+  color: #000000;
+  border: 2px solid #ffffff;
+}
+
+html[data-high-contrast='true'] .wds-link,
+html[data-high-contrast='true'] .wds-error-text {
+  color: #facc15;
+}
+
+@media (forced-colors: active) {
+  .wds-tab[aria-pressed='true'],
+  .wds-btn--primary {
+    border: 3px solid Highlight;
+  }
 }
 
 @media (max-width: 640px) {

@@ -8,7 +8,7 @@ import SamarthNavigatorPage from './SamarthNavigatorPage';
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
-const FRESH_NOW = new Date('2026-12-19T12:00:00Z');
+const FRESH_NOW = new Date('2026-12-23T12:00:00Z');
 
 let host;
 let root;
@@ -57,26 +57,51 @@ describe('SamarthNavigatorPage UI & Accessibility (#3705)', () => {
     vi.restoreAllMocks();
   });
 
+  it('shows sourced district matches with uncertain availability and keyboard focus', () => {
+    mountPage();
+    const search = host.querySelector('input[type="search"]');
+    search.focus();
+    act(() => setInputValue(search, 'Cachar'));
+    expect(document.activeElement).toBe(search);
+    expect(host.textContent).toContain('Deshbandhu Club');
+    expect(host.textContent).toContain('undated roster');
+    expect(host.textContent).not.toContain('Jan Chetna Sansthan');
+    expect(host.querySelector('a[href*="SAMARTH%20vacant.pdf"]')).toBeTruthy();
+  });
+
+  it('withholds old listings when offline and stale', () => {
+    mountPage({ initialOffline: true, nowDate: new Date('2027-06-01') });
+    expect(host.textContent).not.toContain('Deshbandhu Club');
+    expect(host.textContent).toContain('Stale');
+  });
+
+  it('keeps the guide usable when browser storage is blocked', () => {
+    vi.spyOn(window, 'localStorage', 'get').mockImplementation(() => { throw new Error('blocked'); });
+    mountPage();
+    act(() => host.querySelector('button[type="submit"]').click());
+    expect(host.textContent).toContain('Browser storage is unavailable');
+  });
+
   it('renders scheme rules, no-vacancy disclaimer, capacity disclosure, and accessible landmarks', () => {
     mountPage();
     expect(host.textContent).toContain('National Trust Samarth Residential & Respite-Care Navigator');
     expect(host.textContent).toContain('No Vacancy or Admission Guarantee');
-    expect(host.textContent).toContain('30 PwDs');
-    expect(host.textContent).toContain('39 PwDs');
-    expect(host.querySelectorAll('[role="tab"]').length).toBeGreaterThanOrEqual(7);
+    expect(host.textContent).toContain('maximum batch of 30');
+    expect(host.textContent).toContain('extended limit of 39');
+    expect(host.querySelectorAll('button[aria-pressed]').length).toBeGreaterThanOrEqual(7);
     expect(host.querySelector('[aria-live="polite"]')).not.toBeNull();
   });
 
   it('filters rules via category tabs and handles empty directory state with Reset Filters', () => {
     mountPage();
-    const capacityTab = Array.from(host.querySelectorAll('[role="tab"]')).find((el) =>
+    const capacityTab = Array.from(host.querySelectorAll('button[aria-pressed]')).find((el) =>
       el.textContent.includes('Centre Capacity Disclosure')
     );
     act(() => {
       capacityTab.click();
     });
-    expect(capacityTab.getAttribute('aria-selected')).toBe('true');
-    expect(host.textContent).toContain('Centre Capacity Cap & Seat Ratio Disclosure');
+    expect(capacityTab.getAttribute('aria-pressed')).toBe('true');
+    expect(host.textContent).toContain('Capacity and vacancies');
 
     const searchInput = host.querySelector('input[type="search"]');
     act(() => {
