@@ -102,6 +102,8 @@ export const PERMISSIONS = {
   'legalSources.manage': { roles: ['admin'], resource: 'civicbridge_legal_sources_v1', description: 'Create, edit, or supersede legal sources' },
   'legalSources.review': { roles: ['admin'], resource: 'civicbridge_legal_sources_v1', description: 'Review, approve, publish or roll back legal source versions' },
   'glossary.write': { roles: ['admin'], resource: 'civicbridge_custom_glossary_v1', description: 'Add, edit, verify, or review plain-language glossary terminology entries' },
+  'communityHallDispute.review': { roles: ['admin'], resource: 'chs_community_hall_dispute_v1', description: 'Approve, request correction, reject, ingest, or retire community hall booking and fee sources' },
+  'communityHallDispute.audit': { roles: ['admin'], resource: 'chs_community_hall_dispute_v1', description: 'Read community hall dispute moderation audit trail' },
   'utilityMeterEvidence.review': { roles: ['admin'], resource: 'chs_utility_meter_evidence_v1', description: 'Approve, request correction, reject, or retire utility meter evidence sources and submissions' },
   'utilityMeterEvidence.audit': { roles: ['admin'], resource: 'chs_utility_meter_evidence_v1', description: 'Inspect utility meter evidence source moderation audit logs' },
   'benefitReversal.submit': { roles: ['citizen', 'admin'], resource: 'chs_benefit_payment_reversal_v1', description: 'Submit source staleness, conflict, or correction flags for review' },

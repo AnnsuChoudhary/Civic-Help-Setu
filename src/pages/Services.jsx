@@ -428,6 +428,22 @@ const Services = () => {
               Public transport concessions
             </Link>
             <Link
+              to="/community-hall-dispute-assistant"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Community hall booking, fee &amp; cancellation dispute assistant
+            </Link>
+            <Link
               to="/fare-revision-explainer"
               style={{
                 padding: '0.55rem 1.25rem',

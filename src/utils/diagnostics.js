@@ -87,6 +87,9 @@ export const ROUTE_PATTERNS = [
 
   '/community-facilities',
   '/facility-directory',
+  '/community-hall-dispute-assistant',
+  '/community-hall-booking-rules',
+  '/hall-fee-cancellation-dispute',
   '/water-tanker',
   '/water-tankers',
   '/water-standpost-repair',

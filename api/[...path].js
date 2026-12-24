@@ -41,6 +41,7 @@ import businessLicence from "./_lib/handlers/business-licence-feedback.js";
 import catalogueVisualQa from "./_lib/handlers/catalogue-visual-qa.js";
 import certificateReadiness from "./_lib/handlers/certificate-readiness.js";
 import communityFacility from "./_lib/handlers/community-facility-corrections.js";
+import communityHallDispute from "./_lib/handlers/community-hall-dispute.js";
 import contactVerificationCampaign from "./_lib/handlers/contact-verification-campaign.js";
 import publicContactDirectory from "./_lib/handlers/public-contact-directory.js";
 import civicContributionPipeline from "./_lib/handlers/civic-contribution-pipeline.js";
@@ -282,6 +283,7 @@ const baseHandlers = {
   "civic-surveys": civicSurveys,
   "accessibility-inspector": accessibilityInspector,
   "community-facility-corrections": communityFacility,
+  "community-hall-dispute": communityHallDispute,
   "civic-contribution-pipeline": civicContributionPipeline,
   "counter-demand-reports": counterDemandReports,
   "crematorium-corrections": crematorium,
@@ -712,6 +714,7 @@ export function createApiDispatcher({
       "public-contact-directory",
       "public-notice-archive",
       "utility-outage-assistance",
+      "community-hall-dispute",
       "office-queue-observatory",
       "transport-lost-and-found",
       "bus-stop-accessibility-audit",

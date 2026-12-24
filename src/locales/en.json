@@ -49,6 +49,7 @@
     "migrantWelfarePortability": "Migrant Welfare Portability",
     "gharaundaGuide": "Gharaunda Adult Group-Home Guide",
     "labourRightsScenario": "Labour Rights Scenario Engine",
+    "communityHallDispute": "Community Hall Fee & Dispute Assistant",
     "utilityMeterEvidence": "Meter & Estimated Bill Evidence",
     "benefitPaymentReversal": "Benefit Payment Reversal Assistant",
     "womenDisabilitySupport": "Women & Disability Support",
@@ -432,6 +433,20 @@
     "pageTitle_plain": "Plan a Cool, Safe & Accessible Neighbourhood",
     "subtitle": "Place shade, drainage, drinking water points, accessible routes, and cooling spaces across a synthetic ward under budget and climate constraints.",
     "pageSubtitle_plain": "Practice placing trees, drains, water taps, smooth paths, and cool rooms inside a pretend ward budget."
+  },
+  "communityHallDispute": {
+    "eyebrow": "Municipal Community Hall Governance",
+    "badge": "No-Login Export • Local Metadata Strip • 5-Tier Authorities",
+    "title": "Public Community Hall Booking, Fee & Cancellation Dispute Assistant",
+    "subtitle": "Verify municipal booking rules, availability disclosures, security deposits, cancellation refund slabs, official receipts, and 5-tier escalation channels across Central, State, District, Municipal, and Institutional bodies.",
+    "subtitlePlain": "Check community hall booking fees, refundable deposit timelines, and cancellation rules, strip receipt photo metadata locally, and export a clear dispute packet without logging in.",
+    "tabs": {
+      "check": "1. Booking Rules, Fees & Disputes",
+      "evidence": "2. Private Receipts & Metadata Strip",
+      "sources": "3. Authorities & Official Circulars",
+      "summary": "4. Summary, Review & Export",
+      "moderation": "5. Review Queue & Appeals"
+    }
   },
   "utilityMeter": {
     "eyebrow": "Public Utility Billing & Evidence Workspace",
