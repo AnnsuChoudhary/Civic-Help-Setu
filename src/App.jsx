@@ -270,6 +270,7 @@ const ProcurementAccessibilityMonitorPage = lazy(() => import('./pages/Procureme
 const PublicWorksMilestoneTrackerPage = lazy(() => import('./pages/PublicWorksMilestoneTrackerPage'));
 const CommunityFacilityDirectory = lazy(() => import('./pages/CommunityFacilityDirectory'));
 const RoadSafetyDashboard = lazy(() => import('./pages/RoadSafetyDashboard'));
+const NewWaterConnectionWorkspace = lazy(() => import('./pages/NewWaterConnectionWorkspace'));
 const RoadSignInspectionWorkspace = lazy(() => import('./pages/RoadSignInspectionWorkspace'));
 const UpSchoolZoneSafetyAudit = lazy(() => import('./pages/UpSchoolZoneSafetyAudit'));
 const LibraryDirectory = lazy(() => import('./pages/LibraryDirectory'));
@@ -1026,6 +1027,7 @@ function AppRoot() {
                             <Route path="/community-decision-roleplay" element={<PublicHearingRoleplayStudioPage />} />
                             <Route path="/public-hearing-objection-hub" element={<PublicHearingObjectionHubPage />} />
                             <Route path="/objection-readiness-hub" element={<PublicHearingObjectionHubPage />} />
+                            <Route path="/new-water-connection-application" element={<NewWaterConnectionWorkspace />} />
                             <Route path="/environmental-consultation-builder" element={<EnvironmentalConsultationBuilderPage />} />
                             <Route path="/services/environmental-consultation-builder" element={<EnvironmentalConsultationBuilderPage />} />
                             <Route path="/up-heatwave-relief" element={<UpHeatwaveReliefMap />} />

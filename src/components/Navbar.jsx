@@ -2157,6 +2157,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: t('nav.volunteer', 'Volunteer Coordination'),
                 icon: KeyRound
               })}
+              {renderNavLink({to: '/new-water-connection-application', activeTarget: '/new-water-connection-application', label: 'New Water Connection Application', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/ward-budget',
