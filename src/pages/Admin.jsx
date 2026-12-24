@@ -52,6 +52,7 @@ import RoadHazardReviewQueue from '../components/admin/RoadHazardReviewQueue';
 import PedestrianBarrierReviewQueue from '../components/admin/PedestrianBarrierReviewQueue';
 import AddressChangeCorrectionQueue from '../components/admin/AddressChangeCorrectionQueue';
 import RuleConsole from '../components/admin/schemeRules/RuleConsole';
+import ChildcareReview from '../components/childcare/Review';
 import ProvenanceReviewQueue from '../components/admin/ProvenanceReviewQueue';
 import CivicReleaseProvenanceLedgerPanel from '../components/admin/CivicReleaseProvenanceLedgerPanel';
 import CivicChaosResiliencePanel from '../components/admin/CivicChaosResiliencePanel';
@@ -2004,6 +2005,7 @@ const Admin = () => {
             {activeTab === 'provenance-reviews' && (
               <div>
                 <RuleConsole key={user?.id} getToken={getSessionToken} />
+                <ChildcareReview key={user?.id} getToken={getSessionToken} />
                 <ProvenanceReviewQueue />
               </div>
             )}
