@@ -39,3 +39,7 @@
  .source-card-link__open{color:LinkText}
  .source-card-link:hover{border-color:Highlight}
 }
+
+.source-card-link__identity>svg{flex:0 0 auto}
+.source-card-link__copy{overflow-wrap:anywhere}
+.source-card-link__context{word-break:normal}
