@@ -157,6 +157,9 @@ ${c.alibiDetails || 'None'}
                 <h1 className="text-2xl font-black text-slate-900 dark:text-white">
                   Traffic E-Challan Dispute Workspace
                 </h1>
+                <a className="text-sm font-semibold underline" href="/learn/traffic-echallan-review">
+                  Review evidence and prepare a grievance
+                </a>
                 <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
                   Automated Camera Defect &amp; Section 208 Virtual Court Contest Auditor (CMVR Rule 167A)
                 </p>
