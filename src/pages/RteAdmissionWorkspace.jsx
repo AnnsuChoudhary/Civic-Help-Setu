@@ -115,6 +115,9 @@ export default function RteAdmissionWorkspace() {
             >
               Right to Education (RTE) Section 12(1)(c) Quota &amp; Child Rights Workspace
             </h1>
+            <a href="/learn/school-lottery-review" style={{ color: 'inherit', textDecoration: 'underline' }}>
+              Check admission lottery notices and prepare a clarification request
+            </a>
             <p style={{ margin: '0.25rem 0 0', fontSize: '0.9rem', color: 'var(--text-secondary, #94a3b8)' }}>
               Evaluate 25% EWS/DG quota eligibility, audit illegal screening and capitation penalties (Section 13), reconcile free entitlements (Section 3(2)), and draft Section 32 petitions for BEO/SCPCR redressal.
             </p>

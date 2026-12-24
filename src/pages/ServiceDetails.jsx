@@ -1,4 +1,7 @@
 import ServiceShortlistControls from '../components/services/ServiceShortlistControls';
+import GuideBackToTop from '../components/services/GuideBackToTop';
+import CopyGuideLinkButton from '../components/services/CopyGuideLinkButton';
+import ExternalPortalLinkNotice from '../components/services/ExternalPortalLinkNotice';
 import ServiceUpdateHistoryPanel from '../components/services/ServiceUpdateHistoryPanel';
 import ServiceUsefulnessPrompt from '../components/services/ServiceUsefulnessPrompt';
 import './ServiceDetails.responsive-tables.css';
@@ -659,6 +662,8 @@ const ServiceDetails = ({ previewService = null }) => {
                 <span>Handoff to Helper</span>
               </button>
 
+              <CopyGuideLinkButton serviceName={service.name} />
+
               <button
                 type="button"
                 onClick={() => setShowDocGuidanceModal(true)}
@@ -760,6 +765,8 @@ const ServiceDetails = ({ previewService = null }) => {
               </button>
             </div>
           </div>
+
+          <ExternalPortalLinkNotice serviceName={service.name} portalUrl={service.officialUrl || service.applyUrl || service.sourceUrl} />
 
           <div
             style={{
@@ -1796,6 +1803,7 @@ const ServiceDetails = ({ previewService = null }) => {
         onClose={() => setShowShareByEmailModal(false)}
         onSent={() => setShowShareByEmailModal(false)}
       />
+      <GuideBackToTop />
     </div>
   );
 };

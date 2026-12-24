@@ -94,6 +94,10 @@ export const DISPUTE_PATHWAYS = Object.freeze({
 });
 
 export const EVIDENCE_CATEGORIES = Object.freeze([
+  { id: 'RENT_RECEIPT', label: 'Rent Receipt or Payment Record' },
+  { id: 'AGREEMENT_CLAUSE', label: 'Agreement Clause Reference' },
+  { id: 'INSPECTION_NOTE', label: 'Inspection or Condition Note' },
+  { id: 'COMMUNICATION', label: 'Communication Record' },
   { id: 'LEASE_OR_LICENCE_AGREEMENT', label: 'Written Tenancy / Leave & Licence Agreement' },
   { id: 'DEPOSIT_PAYMENT_PROOF', label: 'Deposit Payment Proof Metadata (Date & Mode Only)' },
   { id: 'HANDOVER_INVENTORY_MEDIA', label: 'Move-In & Move-Out Timestamped Photo/Video Log' },
