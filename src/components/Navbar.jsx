@@ -1345,7 +1345,6 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
-              {renderNavLink({to: '/government-office-appointment-rescheduling', activeTarget: '/government-office-appointment-rescheduling', label: 'Government Office Appointment Rescheduling and Missed Slot', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/caregiver-benefits',
@@ -2164,6 +2163,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: 'Heatwave & Cold-Wave Shelter Directory',
                 icon: FileText
               })}
+              {renderNavLink({to: '/government-office-appointment-rescheduling', activeTarget: '/government-office-appointment-rescheduling', label: 'Government Office Appointment Rescheduling', icon: BookOpen})}
               {renderNavLink({
                 to: '/public-crematorium-booking',
                 label: 'Public Crematorium & Burial Ground Booking',
