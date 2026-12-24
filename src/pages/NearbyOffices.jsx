@@ -508,7 +508,23 @@ const NearbyOffices = () => {
         />
 
         {!userCoords && (
-          <LocationPermissionPanel
+          {locationStatus === LOCATION_STATUS.DENIED && (
+  <aside role="status" aria-labelledby="location-permission-help-title" className="mb-4 rounded-xl border border-blue-200 bg-blue-50 p-4 text-blue-950">
+    <h2 id="location-permission-help-title" className="font-semibold">Location access is optional</h2>
+    <p className="mt-1 text-sm leading-6">Your browser has blocked precise location access. Nearby centres can still be searched by locality, district or PIN area. This page will not repeatedly prompt for location.</p>
+    <ul className="mt-2 list-disc space-y-1 pl-5 text-xs leading-5">
+      <li>Use the locality search field to continue without GPS.</li>
+      <li>To change the decision, open your browser site settings and allow location for this site.</li>
+      <li>Reload this page after changing the browser setting.</li>
+      <li>Do not share your full home address in public feedback.</li>
+    </ul>
+    <p className="mt-2 text-xs leading-5">Location permission is used only to calculate nearby results. You can keep it disabled and use manual search instead.</p>
+  </aside>
+)}
+{permissionState === 'prompt' && !userCoords && (
+  <p role="note" className="mb-4 rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-600">Location has not been requested. Search by locality or choose the location button only when you are ready.</p>
+)}
+<LocationPermissionPanel
             status={locationStatus}
             permissionState={permissionState}
             onRequestLocation={handleRequestLocation}
