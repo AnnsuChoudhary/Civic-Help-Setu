@@ -48,6 +48,7 @@ const PublicFerryDisruptionBoardPage = lazy(() => import('./pages/PublicFerryDis
 const PdsInspectionDisclosureViewer = lazy(() => import('./pages/PdsInspectionDisclosureViewer'));
 const SeniorPensionLifeCertificateGuide = lazy(() => import('./pages/SeniorPensionLifeCertificateGuide'));
 const NSOC26GuideCatalogue = lazy(() => import('./pages/NSOC26GuideCatalogue'));
+const RuralInternetAccessWorkspace = lazy(() => import('./pages/RuralInternetAccessWorkspace'));
 const InternshipStipendFollowupWorkspace = lazy(() => import('./pages/InternshipStipendFollowupWorkspace'));
 const RationHouseholdCorrectionGuide = lazy(() => import('./pages/RationHouseholdCorrectionGuide'));
 const RationPortabilityTroubleshooter = lazy(() => import('./pages/RationPortabilityTroubleshooter'));
@@ -1588,6 +1589,7 @@ function AppRoot() {
                             <Route path="/pds-inspection-disclosure" element={<PdsInspectionDisclosureViewer />} />
                             <Route path="/nsoc26-guides" element={<NSOC26GuideCatalogue />} />
                             <Route path="/nsoc26-guides/:issueId" element={<NSOC26GuideCatalogue />} />
+                            <Route path="/rural-internet-access" element={<RuralInternetAccessWorkspace />} />
                             <Route path="/internship-stipend-followup" element={<InternshipStipendFollowupWorkspace />} />
                             <Route path="/senior-pension-life-certificate" element={<SeniorPensionLifeCertificateGuide />} />
                             <Route path="/ration-household-correction" element={<RationHouseholdCorrectionGuide />} />
