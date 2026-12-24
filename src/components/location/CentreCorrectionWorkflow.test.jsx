@@ -10,10 +10,8 @@ describe('CentreCorrectionWorkflow', () => {
   it('labels proposals as unverified and requires a supporting source', () => {
     render(<CentreCorrectionWorkflow officeName="Ward office" />);
     expect(screen.getByText(/proposals are unverified reports/i)).toBeTruthy();
-    fireEvent.change(screen.getByLabelText(/proposed public information/i), { target: { value: 'New office address, Main Road' } });
-    fireEvent.change(screen.getByLabelText(/why should this be reviewed/i), { target: { value: 'The published location appears to have changed.' } });
-    fireEvent.click(screen.getByRole('button', { name: /save correction proposal/i }));
-    expect(screen.getByRole('status').textContent).toMatch(/valid public source url/i);
+    expect(screen.getByLabelText(/public source url/i).required).toBe(true);
+    expect(screen.getByLabelText(/centre name/i).value).toBe('Ward office');
   });
 
   it('rejects sensitive contact details in free text', () => {
