@@ -159,6 +159,7 @@ const StudentEducationGrievanceEvidencePage = lazy(() => import('./pages/Student
 const UniversityGrievanceOmbudspersonPage = lazy(() => import('./pages/UniversityGrievanceOmbudspersonPage'));
 const EligibilityPolicyStaffWorkspace = lazy(() => import('./pages/EligibilityPolicyStaffWorkspace'));
 const StudentFeeWaiverRenewalGuidePage = lazy(() => import('./pages/StudentFeeWaiverRenewalGuidePage'));
+const WorkplaceCrecheAccessWorkspace = lazy(() => import('./pages/WorkplaceCrecheAccessWorkspace'));
 const TemporalPolicyWorkspace = lazy(() => import('./pages/TemporalPolicyWorkspace'));
 const StudentForeignCredentialRecognitionPage = lazy(() => import('./pages/StudentForeignCredentialRecognitionPage'));
 const StudentPublicFellowshipGuidePage = lazy(() => import('./pages/StudentPublicFellowshipGuidePage'));
@@ -831,6 +832,7 @@ function AppRoot() {
                             <Route path="/services/product-recalls" element={<ProductRecallAggregatorPage />} />
                             <Route path="/inclusive-education-locator" element={<InclusiveEducationLocator />} />
                             <Route path="/services/inclusive-education-locator" element={<InclusiveEducationLocator />} />
+                            <Route path="/workplace-creche-access-complaints" element={<WorkplaceCrecheAccessWorkspace />} />
                             <Route path="/unclaimed-property-guide" element={<UnclaimedPropertyGuidePage />} />
                             <Route path="/services/unclaimed-property-guide" element={<UnclaimedPropertyGuidePage />} />
                             <Route path="/school-transfer-guide" element={<SchoolTransferEquivalenceGuide />} />

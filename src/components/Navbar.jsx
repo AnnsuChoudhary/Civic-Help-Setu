@@ -1868,6 +1868,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: t('nav.publicAssetMystery', 'Public Asset Mystery'),
                 icon: Landmark
               })}
+              {renderNavLink({to: '/workplace-creche-access-complaints', activeTarget: '/workplace-creche-access-complaints', label: 'Workplace Creche Access Complaints', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/learn/pollution-evidence-quest',
