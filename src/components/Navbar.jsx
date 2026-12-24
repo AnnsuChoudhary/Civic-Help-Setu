@@ -1715,6 +1715,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: t('nav.womenDisabilitySupport', 'Women & Disability Support'),
                 icon: HeartHandshake,
               })}
+              {renderNavLink({to: '/college-migration-eligibility-guide', activeTarget: '/college-migration-eligibility-guide', label: 'College Migration Eligibility Guide', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/niramaya-guide',
