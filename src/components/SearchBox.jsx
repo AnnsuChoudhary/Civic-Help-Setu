@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Search, ArrowRight } from 'lucide-react';
+import { Search, ArrowRight, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useVoiceSearch } from '../hooks/useVoiceSearch';
 import VoiceSearchPanel, { VoiceMicButton } from './common/VoiceSearchPanel';
@@ -96,7 +96,7 @@ const SearchBox = ({
           style={{
             padding: isLarge ? '1.25rem 1.5rem 1.25rem 4rem' : '0.875rem 1rem 0.875rem 3.5rem',
             fontSize: isLarge ? '1.125rem' : '1rem',
-            paddingRight: isLarge ? '11.5rem' : '8.75rem',
+            paddingRight: isLarge ? '14.5rem' : '11.5rem',
           }}
         />
         <div
@@ -110,6 +110,20 @@ const SearchBox = ({
             gap: '0.4rem',
           }}
         >
+          {currentQuery && (
+            <button type="button" onClick={() => {
+              setQueryValue('');
+              voice.setTranscriptDraft('');
+            }}
+              aria-label="Clear service search" title="Clear search"
+              className="search-box-clear"
+              style={{display:'inline-flex',alignItems:'center',justifyContent:'center',
+                minWidth:'2.5rem',minHeight:'2.5rem',padding:'.45rem',borderRadius:'999px',
+                border:'1px solid var(--border-light)',background:'var(--glass-bg)',
+                color:'var(--text-secondary)',cursor:'pointer'}}>
+              <X size={16} aria-hidden="true"/>
+            </button>
+          )}
           <VoiceMicButton
             isListening={voice.isListening}
             supported={voice.supported}
