@@ -161,6 +161,7 @@ import streetlightOutageReports from "./_lib/handlers/streetlight-outage-reports
 import signalOutageReports from "./_lib/handlers/signal-outage-reports.js";
 import eligibilityPolicies from "./_lib/handlers/eligibility-policies.js";
 import cooperativeHousing from "./_lib/handlers/cooperative-housing.js";
+import productSafety from "./_lib/handlers/product-safety.js";
 import weighbridgeCalibration from "./_lib/handlers/weighbridge-calibration.js";
 import utilityMeterEvidence from "./_lib/handlers/utility-meter-evidence.js";
 import benefitPaymentReversals from "./_lib/handlers/benefit-payment-reversals.js";
@@ -398,6 +399,7 @@ const baseHandlers = {
   "waste-collection-reliability": wasteCollectionReliability,
   "water-meter-dispute": waterMeterDispute,
   "cooperative-housing": cooperativeHousing,
+  "product-safety": productSafety,
   "weighbridge-calibration": weighbridgeCalibration,
   "utility-meter-evidence": utilityMeterEvidence,
   "zk-attribute-proof-verify": zkAttributeProofVerify,
@@ -730,6 +732,7 @@ export function createApiDispatcher({
       "waste-collection-reliability",
       "water-meter-dispute",
       "cooperative-housing",
+      "product-safety",
       "weighbridge-calibration",
       "utility-meter-evidence",
       "property-tax-objection",

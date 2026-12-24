@@ -538,6 +538,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated, account-isolated cooperative housing complaint preparation drafts, checklist states, and sanitized attachment metadata (zero raw files, Aadhaar, PAN, phone, email, IFSC, or credentials)'
   },
+  'chs_product_safety_v1': {
+    owner: 'Civic/ProductSafetyWorkspace',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent and scoped per account reference; supports immediate deletion, rollback, and purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated, account-isolated consumer product safety evidence checklists, private incident chronologies, and sanitized attachment metadata (zero raw files, Aadhaar, PAN, phone, email, IFSC, or credentials)'
+  },
   'chs_weighbridge_calibration_v1': {
     owner: 'Civic/WeighbridgeCalibrationWorkspace',
     storageType: 'localStorage',

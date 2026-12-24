@@ -141,6 +141,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/product-safety-workspace') {
+        return (
+          normalizedPath === '/product-safety-workspace' ||
+          normalizedPath === '/product-safety-routing' ||
+          normalizedPath === '/consumer-product-incident-prep'
+        );
+      }
+
       if (normalizedTarget === '/utility-meter-evidence') {
         return (
           normalizedPath === '/utility-meter-evidence' ||
@@ -1540,6 +1548,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 activeTarget: '/cooperative-housing',
                 label: t('nav.cooperativeHousing', 'Cooperative Housing & Registrar'),
                 icon: Building2
+              })}
+
+              {renderNavLink({
+                to: '/product-safety-workspace',
+                activeTarget: '/product-safety-workspace',
+                label: t('nav.productSafety', 'Product Safety & Regulator Routing'),
+                icon: ShieldAlert
               })}
 
               {renderNavLink({

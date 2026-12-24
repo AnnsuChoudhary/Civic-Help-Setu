@@ -50,6 +50,7 @@
     "gharaundaGuide": "Gharaunda Adult Group-Home Guide",
     "labourRightsScenario": "Labour Rights Scenario Engine",
     "cooperativeHousing": "Cooperative Housing & Registrar",
+    "productSafety": "Product Safety & Regulator Routing",
     "weighbridgeCalibration": "Weighbridge & Market Measurement",
     "busPassNavigator": "Bus Pass & Concession Navigator",
     "communityHallDispute": "Community Hall Fee & Dispute Assistant",
@@ -610,5 +611,18 @@
     "directoryHeading": "4. Local Level Committee Jurisdiction Directory",
     "grievanceHeading": "5. Role Boundaries, Review & Grievance Routes",
     "notesHeading": "6. Private Preparation Notes (Browser-Only & Consent-Gated)"
+  },
+  "productSafety": {
+    "eyebrow": "Consumer Product Safety & Regulator Routing",
+    "badge": "No Auto-Submit • Authority Safe Handling • Redacted Export",
+    "title": "Consumer Product Safety Incident Evidence & Regulator Routing Workspace",
+    "plainTitle": "Check Which Safety Authority Handles a Product Issue",
+    "subtitle": "Identify the likely regulator and manufacturer channel, follow authority-sourced safe-handling guidance, build a private incident chronology, and export a redacted evidence pack without auto-submitting.",
+    "tabs": {
+      "routing": "1. Category & Regulator Routing",
+      "evidence": "2. Evidence, Chronology & Safe Files",
+      "records": "3. Recalls vs Complaints vs Incidents",
+      "export": "4. Redacted Export & Glossary"
+    }
   }
 }
