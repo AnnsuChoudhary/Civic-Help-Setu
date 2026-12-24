@@ -562,6 +562,7 @@ const EXPLORE_LINKS = [
   { to: '/public-grievance-appeal-escalation-deadline', label: 'Public Grievance Appeal Escalation Deadline', icon: BookOpen },
   { to: '/rti-fee-payment-receipt-troubleshooter', label: 'RTI Fee Payment Receipt Troubleshooter', icon: BookOpen },
   { to: '/public-crematorium-booking', label: 'Public Crematorium & Burial Ground Booking', icon: FileText },
+  { to: '/guides/student-exam-fee-reimbursement', label: 'Exam Fee Reimbursement Finder', icon: GraduationCap },
   { to: '/birth-registration-correction', label: 'Birth Registration Correction Guide', icon: FileText },
   { to: '/government-document-download-signature-verification', label: 'Government Document Download Signature Verification', icon: BookOpen },
   { to: '/disaster-relief-compensation', label: 'Disaster Relief Compensation Guide', icon: FileText },
