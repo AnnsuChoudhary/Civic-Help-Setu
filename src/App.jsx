@@ -47,7 +47,6 @@ const PublicFerryDisruptionBoardPage = lazy(() => import('./pages/PublicFerryDis
 const PdsInspectionDisclosureViewer = lazy(() => import('./pages/PdsInspectionDisclosureViewer'));
 const SeniorPensionLifeCertificateGuide = lazy(() => import('./pages/SeniorPensionLifeCertificateGuide'));
 const NSOC26GuideCatalogue = lazy(() => import('./pages/NSOC26GuideCatalogue'));
-const GovernmentDocumentVerificationWorkspace = lazy(() => import('./pages/GovernmentDocumentVerificationWorkspace'));
 const RationHouseholdCorrectionGuide = lazy(() => import('./pages/RationHouseholdCorrectionGuide'));
 const RationPortabilityTroubleshooter = lazy(() => import('./pages/RationPortabilityTroubleshooter'));
 const EWasteCollectionLocatorPage = lazy(() => import('./pages/EWasteCollectionLocatorPage'));
@@ -430,6 +429,7 @@ const UtilityOutageAssistanceWorkspace = lazy(() => import('./pages/UtilityOutag
 const SignalOutageReportWorkspace = lazy(() => import('./pages/SignalOutageReportWorkspace'));
 const AccessibilityAccommodationDirectoryWorkspace = lazy(() => import('./pages/AccessibilityAccommodationDirectoryWorkspace'));
 const OfficeClosureCalendarPage = lazy(() => import('./pages/OfficeClosureCalendarPage'));
+const GovernmentDocumentVerificationWorkspace = lazy(() => import('./pages/GovernmentDocumentVerificationWorkspace'));
 const CounterAppointmentWorkspace = lazy(() => import('./pages/CounterAppointmentWorkspace'));
 const OfficeServiceHoursWorkspace = lazy(() => import('./pages/OfficeServiceHoursWorkspace'));
 const OfficeTokenDisruptionMonitorPage = lazy(() => import('./pages/OfficeTokenDisruptionMonitorPage'));
@@ -1286,6 +1286,7 @@ function AppRoot() {
                             <Route path="/verify-document" element={<DocumentVerificationWorkspace />} />
                             <Route path="/document-verification/issuers" element={<DocumentIssuerWorkspace />} />
                             <Route path="/document-issuer-dashboard" element={<DocumentIssuerWorkspace />} />
+                            <Route path="/government-document-download-signature-verification" element={<GovernmentDocumentVerificationWorkspace />} />
                             <Route path="/duplicate-grievances" element={<DuplicateGrievanceWorkspace />} />
                             <Route path="/complaint-duplicates" element={<DuplicateGrievanceWorkspace />} />
                             <Route path="/public-asset-damage" element={<PublicAssetDamageWorkspace />} />
@@ -1447,7 +1448,6 @@ function AppRoot() {
                             <Route path="/pds-inspection-disclosure" element={<PdsInspectionDisclosureViewer />} />
                             <Route path="/nsoc26-guides" element={<NSOC26GuideCatalogue />} />
                             <Route path="/nsoc26-guides/:issueId" element={<NSOC26GuideCatalogue />} />
-                            <Route path="/government-document-download-signature-verification" element={<GovernmentDocumentVerificationWorkspace />} />
                             <Route path="/senior-pension-life-certificate" element={<SeniorPensionLifeCertificateGuide />} />
                             <Route path="/ration-household-correction" element={<RationHouseholdCorrectionGuide />} />
                             <Route path="/ration-portability-troubleshooter" element={<RationPortabilityTroubleshooter />} />
