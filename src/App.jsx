@@ -151,6 +151,7 @@ const CounterJourney = lazy(() => import('./pages/CounterJourney'));
 const StudentNssNccGuidePage = lazy(() => import('./pages/StudentNssNccGuidePage'));
 const StudentGovernmentSkillCentreGuidePage = lazy(() => import('./pages/StudentGovernmentSkillCentreGuidePage'));
 const ApprenticeshipProfileCorrectionWorkspace = lazy(() => import('./pages/ApprenticeshipProfileCorrectionWorkspace'));
+const GovernmentItiTransferGuide = lazy(() => import('./pages/GovernmentItiTransferGuide'));
 const NationalCivicDocumentHub = lazy(() => import('./pages/NationalCivicDocumentHub'));
 const StudentResearchInternshipGuidePage = lazy(() => import('./pages/StudentResearchInternshipGuidePage'));
 const UpFloodRoutePlanner = lazy(() => import('./components/flood/UpFloodRoutePlanner'));
@@ -851,6 +852,7 @@ function AppRoot() {
                             <Route path="/water-tanker" element={<WaterTankerTracker />} />
                             <Route path="/water-tankers" element={<WaterTankerTracker />} />
                             <Route path="/apprenticeship-profile-correction" element={<ApprenticeshipProfileCorrectionWorkspace />} />
+                            <Route path="/government-iti-trade-change-institute-transfer-guide" element={<GovernmentItiTransferGuide />} />
                             <Route path="/roadworks" element={<RoadworkNoticeboard />} />
                             <Route path="/water-points" element={<WaterPointLocator />} />
                             <Route path="/water-standpost-repair" element={<WaterStandpostRepairWorkspace />} />

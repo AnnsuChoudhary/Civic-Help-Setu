@@ -392,6 +392,7 @@ const EXPLORE_LINKS = [
   { to: '/safe-migration-game', labelKey: 'nav.safeMigrationGame', fallback: 'Safe Migration Planning Game', icon: Compass },
   { to: '/form-field-explainer', labelKey: 'nav.formExplainer', fallback: 'Form Field Explainer', icon: HelpCircle },
   { to: '/apprenticeship-profile-correction', label: 'Apprenticeship Profile Correction', icon: BookOpen },
+  { to: '/government-iti-trade-change-institute-transfer-guide', label: "Government ITI Trade Change and Institute Transfer Procedure", icon: School },
   { to: '/citizen-drafts', label: 'Citizen Drafts & Sync', icon: FileText },
   { to: '/provenance', label: 'Data Lineage', icon: GitFork },
   { to: '/learn/civic-rights-escape-room', labelKey: 'nav.civicRightsEscapeRoom', fallback: 'Civic Rights Escape Room', icon: KeyRound },
