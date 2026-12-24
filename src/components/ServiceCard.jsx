@@ -183,6 +183,24 @@ const ServiceCard = ({
           {service.shortDescription}
         </p>
         <ServiceSearchMatchExplanation service={service} query={searchQuery} />
+        {(() => {
+          const rawDate = service.lastReviewedAt || service.lastUpdatedAt || service.lastUpdated;
+          const parsedDate = rawDate ? new Date(rawDate) : null;
+          const validDate = parsedDate && !Number.isNaN(parsedDate.getTime());
+          return (
+            <p
+              className="service-card-review-date"
+              style={{ margin: '0 0 0.65rem', fontSize: '0.74rem', color: 'var(--text-tertiary)' }}
+              aria-label={validDate ? `Last reviewed ${parsedDate.toLocaleDateString()}` : 'Review date not provided'}
+            >
+              <span aria-hidden="true">◷ </span>
+              {validDate
+                ? `Last reviewed: ${parsedDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`
+                : 'Review date not provided'}
+            </p>
+          );
+        })()}
+
 
         {/* Badges container */}
         <div style={{ marginTop: 'auto', marginBottom: '0.75rem', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
