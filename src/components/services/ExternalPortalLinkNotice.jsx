@@ -1,5 +1,3 @@
-import React from 'react';
-
 /**
  * Small, consistent cue shown alongside guide actions that leave Civic Help Setu.
  * It deliberately avoids asserting that a destination is government-operated:
