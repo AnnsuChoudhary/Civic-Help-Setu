@@ -484,6 +484,7 @@ const CyberSafetyEscapeRoomPage = lazy(() => import('./pages/CyberSafetyEscapeRo
 const OutbreakInfoSimulatorPage = lazy(() => import('./pages/OutbreakInfoSimulatorPage'));
 const ForestCommonsGamePage = lazy(() => import('./pages/ForestCommonsGamePage'));
 const PublicTransitRescuePage = lazy(() => import('./pages/PublicTransitRescuePage'));
+const SchemeNoticeArchiveWorkspace = lazy(() => import('./pages/SchemeNoticeArchiveWorkspace'));
 
 const MunicipalContractMonitorPage = lazy(() => import('./pages/MunicipalContractMonitorPage'));
 const CivicLanguageDecoderPage = lazy(() => import('./pages/CivicLanguageDecoderPage'));
@@ -1430,6 +1431,7 @@ function AppRoot() {
                             <Route path="/family-emergency-vault" element={<FamilyEmergencyVaultPage />} />
                             <Route path="/overseas-emergency-vault" element={<FamilyEmergencyVaultPage />} />
                             <Route path="/services/family-emergency-vault" element={<FamilyEmergencyVaultPage />} />
+                            <Route path="/official-scheme-notice-archive" element={<SchemeNoticeArchiveWorkspace />} />
                             <Route path="/cross-border-scam-guide" element={<CrossBorderScamGuidePage />} />
                             <Route path="/overseas-scam-reporting" element={<CrossBorderScamGuidePage />} />
                             <Route path="/services/cross-border-scam-guide" element={<CrossBorderScamGuidePage />} />
