@@ -512,6 +512,18 @@ const NearbyOffices = () => {
   <aside role="status" aria-labelledby="location-permission-help-title" className="mb-4 rounded-xl border border-blue-200 bg-blue-50 p-4 text-blue-950">
     <h2 id="location-permission-help-title" className="font-semibold">Location access is optional</h2>
     <p className="mt-1 text-sm leading-6">Your browser has blocked precise location access. Nearby centres can still be searched by locality, district or PIN area. This page will not repeatedly prompt for location.</p>
+    <div className="mt-3 rounded-lg border border-blue-200 bg-white/70 p-3 text-xs leading-5">
+      <strong className="block">Manual search works without location permission</strong>
+      <p className="mt-1">Enter a locality, district, city or PIN area in the search controls. Results may be less precise than GPS-based results, so verify the address and operating hours before travelling.</p>
+      <p className="mt-2">If the browser permission was denied accidentally:</p>
+      <ol className="mt-1 list-decimal space-y-1 pl-4">
+        <li>Open the browser menu and choose site settings or permissions.</li>
+        <li>Find the location permission for this website.</li>
+        <li>Change the setting only if you want to share approximate device location.</li>
+        <li>Return to this page and reload it to refresh the permission state.</li>
+      </ol>
+      <p className="mt-2">The page does not need your street address to explain this permission state.</p>
+    </div>
     <ul className="mt-2 list-disc space-y-1 pl-5 text-xs leading-5">
       <li>Use the locality search field to continue without GPS.</li>
       <li>To change the decision, open your browser site settings and allow location for this site.</li>
