@@ -47,7 +47,6 @@ const PublicFerryDisruptionBoardPage = lazy(() => import('./pages/PublicFerryDis
 const PdsInspectionDisclosureViewer = lazy(() => import('./pages/PdsInspectionDisclosureViewer'));
 const SeniorPensionLifeCertificateGuide = lazy(() => import('./pages/SeniorPensionLifeCertificateGuide'));
 const NSOC26GuideCatalogue = lazy(() => import('./pages/NSOC26GuideCatalogue'));
-const VaccinationRecordCorrectionWorkspace = lazy(() => import('./pages/VaccinationRecordCorrectionWorkspace'));
 const RationHouseholdCorrectionGuide = lazy(() => import('./pages/RationHouseholdCorrectionGuide'));
 const RationPortabilityTroubleshooter = lazy(() => import('./pages/RationPortabilityTroubleshooter'));
 const EWasteCollectionLocatorPage = lazy(() => import('./pages/EWasteCollectionLocatorPage'));
@@ -248,6 +247,7 @@ const DataPortabilityPage = lazy(() => import('./pages/DataPortabilityPage'));
 const TransgenderCertificateWelfarePage = lazy(() => import('./pages/TransgenderCertificateWelfarePage'));
 const CivicWorksBoard = lazy(() => import('./pages/CivicWorksBoard'));
 const AccessibleOfficeDirectoryPage = lazy(() => import('./pages/AccessibleOfficeDirectoryPage'));
+const VaccinationRecordCorrectionWorkspace = lazy(() => import('./pages/VaccinationRecordCorrectionWorkspace'));
 const SignageClarityReporterPage = lazy(() => import('./pages/SignageClarityReporterPage'));
 const MicroVolunteerTaskBoard = lazy(() => import('./pages/MicroVolunteerTaskBoard'));
 const StudentBusStopAccessibilityReportPage = lazy(() => import('./pages/StudentBusStopAccessibilityReportPage'));
@@ -944,6 +944,7 @@ function AppRoot() {
                             <Route path="/government-form-review" element={<FormOcrReviewWorkspace />} />
                             <Route path="/udid-journey-navigator" element={<UdidJourneyNavigatorWorkspace />} />
                             <Route path="/disability-certificate" element={<UdidJourneyNavigatorWorkspace />} />
+                            <Route path="/vaccination-record-correction" element={<VaccinationRecordCorrectionWorkspace />} />
                             <Route path="/scholarship-delay-tracker" element={<ScholarshipDelayTrackerWorkspace />} />
                             <Route path="/scholarship-appeal" element={<ScholarshipDelayTrackerWorkspace />} />
                             <Route path="/scholarship-reconciliation" element={<ScholarshipReconciliationWorkspace />} />
@@ -1447,7 +1448,6 @@ function AppRoot() {
                             <Route path="/pds-inspection-disclosure" element={<PdsInspectionDisclosureViewer />} />
                             <Route path="/nsoc26-guides" element={<NSOC26GuideCatalogue />} />
                             <Route path="/nsoc26-guides/:issueId" element={<NSOC26GuideCatalogue />} />
-                            <Route path="/vaccination-record-correction" element={<VaccinationRecordCorrectionWorkspace />} />
                             <Route path="/senior-pension-life-certificate" element={<SeniorPensionLifeCertificateGuide />} />
                             <Route path="/ration-household-correction" element={<RationHouseholdCorrectionGuide />} />
                             <Route path="/ration-portability-troubleshooter" element={<RationPortabilityTroubleshooter />} />
