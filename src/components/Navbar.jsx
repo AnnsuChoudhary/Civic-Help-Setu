@@ -2374,6 +2374,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: 'Heatwave & Cold-Wave Shelter Directory',
                 icon: FileText
               })}
+              {renderNavLink({to: '/public-building-lift-breakdown-report', activeTarget: '/public-building-lift-breakdown-report', label: 'Public Building Lift Breakdown Report', icon: BookOpen})}
               {renderNavLink({to: '/government-office-appointment-rescheduling', activeTarget: '/government-office-appointment-rescheduling', label: 'Government Office Appointment Rescheduling', icon: BookOpen})}
               {renderNavLink({to: '/public-grievance-appeal-escalation-deadline', activeTarget: '/public-grievance-appeal-escalation-deadline', label: 'Public Grievance Appeal Escalation Deadline', icon: BookOpen})}
               {renderNavLink({to: '/rti-fee-payment-receipt-troubleshooter', activeTarget: '/rti-fee-payment-receipt-troubleshooter', label: 'Rti Fee Payment Receipt Troubleshooter', icon: BookOpen})}

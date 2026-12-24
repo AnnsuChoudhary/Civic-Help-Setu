@@ -389,6 +389,7 @@ const PublicContactDirectoryPage = lazy(() => import('./pages/PublicContactDirec
 const WaterQualityRegister = lazy(() => import('./pages/WaterQualityRegister'));
 const PublicProjectsWorkspace = lazy(() => import('./pages/PublicProjectsWorkspace'));
 const WardIssueHeatmapWorkspace = lazy(() => import('./pages/WardIssueHeatmapWorkspace'));
+const PublicBuildingLiftReportWorkspace = lazy(() => import('./pages/PublicBuildingLiftReportWorkspace'));
 const ContinuityPlannerWorkspace = lazy(() => import('./pages/ContinuityPlannerWorkspace'));
 const SeniorCitizenTribunalWorkspace = lazy(() => import('./pages/SeniorCitizenTribunalWorkspace'));
 const ReraDisputeWorkspace = lazy(() => import('./pages/ReraDisputeWorkspace'));
@@ -1252,6 +1253,7 @@ function AppRoot() {
                             <Route path="/role-scoped-catalog-permissions" element={<RoleScopedCatalogPermissionsWorkspace />} />
                             <Route path="/catalog-permissions" element={<RoleScopedCatalogPermissionsWorkspace />} />
                             <Route path="/stale-service-review-queue" element={<StaleServiceReviewQueueWorkspace />} />
+                            <Route path="/public-building-lift-breakdown-report" element={<PublicBuildingLiftReportWorkspace />} />
                             <Route path="/stale-review-queue" element={<StaleServiceReviewQueueWorkspace />} />
                             <Route path="/civic-works" element={<CivicWorksBoard />} />
                             <Route path="/micro-volunteer-board" element={<MicroVolunteerTaskBoard />} />
