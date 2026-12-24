@@ -28,7 +28,7 @@ import {
   saveCaregiverNote,
 } from './earlyInterventionNotesStorage.js';
 
-const NOW_FRESH = Date.parse('2026-12-01T00:00:00Z');
+const NOW_FRESH = Date.parse('2026-12-23T00:00:00Z');
 
 function createMemoryStorage() {
   const store = new Map();
@@ -76,7 +76,7 @@ describe('earlyInterventionDirectoryService (#3700)', () => {
 
   describe('stale sources and status labelling', () => {
     it('flags active records older than 180 days as stale and hides operational rules', () => {
-      const staleRecord = EARLY_INTERVENTION_RECORDS.find((r) => r.id === 'up-lucknow-crc-early-intervention');
+      const staleRecord = { ...EARLY_INTERVENTION_RECORDS[0], lastVerifiedDate: '2025-01-01' };
       const status = evaluateRecordVerificationStatus(staleRecord, NOW_FRESH);
 
       expect(status.effectiveStatus).toBe('active');
@@ -87,9 +87,9 @@ describe('earlyInterventionDirectoryService (#3700)', () => {
 
     it('labels active fresh, paused, expired, unavailable, and awaiting_verification accurately', () => {
       const rbsk = EARLY_INTERVENTION_RECORDS.find((r) => r.id === 'national-rbsk-deic-framework');
-      const paused = EARLY_INTERVENTION_RECORDS.find((r) => r.id === 'national-trust-disha-centre-paused');
-      const expired = EARLY_INTERVENTION_RECORDS.find((r) => r.id === 'ka-bengaluru-campaign-expired');
-      const unavailable = EARLY_INTERVENTION_RECORDS.find((r) => r.id === 'wb-kolkata-ddrc-unavailable');
+      const paused = { ...rbsk, status: 'paused' };
+      const expired = { ...rbsk, status: 'expired' };
+      const unavailable = { ...rbsk, status: 'unavailable' };
       const pending = EARLY_INTERVENTION_RECORDS.find((r) => r.id === 'delhi-state-deic-directory-pending');
 
       expect(evaluateRecordVerificationStatus(rbsk, NOW_FRESH)).toMatchObject({
@@ -99,7 +99,7 @@ describe('earlyInterventionDirectoryService (#3700)', () => {
       });
       expect(evaluateRecordVerificationStatus(paused, NOW_FRESH)).toMatchObject({
         effectiveStatus: 'paused',
-        canShowOperationalRules: true,
+        canShowOperationalRules: false,
       });
       expect(evaluateRecordVerificationStatus(expired, NOW_FRESH)).toMatchObject({
         effectiveStatus: 'expired',
@@ -144,14 +144,14 @@ describe('earlyInterventionDirectoryService (#3700)', () => {
       const deic = EARLY_INTERVENTION_RECORDS.find((r) => r.id === 'national-rbsk-deic-framework');
       const samagra = EARLY_INTERVENTION_RECORDS.find((r) => r.id === 'national-samagra-shiksha-cwsn');
       const tnInstitute = EARLY_INTERVENTION_RECORDS.find((r) => r.id === 'tn-niepmd-chennai');
-      const stale = EARLY_INTERVENTION_RECORDS.find((r) => r.id === 'up-lucknow-crc-early-intervention');
+      const stale = { ...EARLY_INTERVENTION_RECORDS[0], lastVerifiedDate: '2025-01-01' };
 
       const matchDeic = evaluateChildSupportEligibility(deic, { ageYears: '4', state: 'Tamil Nadu' }, NOW_FRESH);
       expect(matchDeic.status).toBe('matches_published_scope');
       expect(matchDeic.isDiagnosisOrScreening).toBe(false);
 
-      const tooYoungSamagra = evaluateChildSupportEligibility(samagra, { ageYears: '1', state: 'Tamil Nadu' }, NOW_FRESH);
-      expect(tooYoungSamagra.status).toBe('outside_age_range');
+      const unknownSamagra = evaluateChildSupportEligibility(samagra, { ageYears: '1', state: 'Tamil Nadu' }, NOW_FRESH);
+      expect(unknownSamagra.status).toBe('age_rule_unavailable');
 
       const wrongState = evaluateChildSupportEligibility(tnInstitute, { ageYears: '4', state: 'Maharashtra' }, NOW_FRESH);
       expect(wrongState.status).toBe('outside_jurisdiction');
@@ -203,13 +203,13 @@ describe('earlyInterventionDirectoryService (#3700)', () => {
           note: 'Confirm Monday DEIC speech desk hours.',
         },
         storage,
-        '2026-12-01T10:00:00Z'
+        '2026-12-23T10:00:00Z'
       );
 
       expect(readCaregiverNote('national-rbsk-deic-framework', storage).note).toBe(
         'Confirm Monday DEIC speech desk hours.'
       );
-      const exported = JSON.parse(exportCaregiverNotesJson(storage, '2026-12-01T10:05:00Z'));
+      const exported = JSON.parse(exportCaregiverNotesJson(storage, '2026-12-23T10:05:00Z'));
       expect(exported.entries['national-rbsk-deic-framework'].note).toBe(
         'Confirm Monday DEIC speech desk hours.'
       );
@@ -259,5 +259,43 @@ describe('earlyInterventionDirectoryService (#3700)', () => {
       expect(good.ok).toBe(true);
       expect(good.draft.recordId).toBe(rec.id);
     });
+  });
+});
+
+describe('District referral boundaries (#3720)', () => {
+  const records = EARLY_INTERVENTION_RECORDS;
+  const filters = { state: 'Kerala', district: 'Kollam', ageYears: '18' };
+  it('keeps national rules separate from local admissions and requires a fresh parent', () => {
+    const sites = filterDirectoryEntries(records, filters, NOW_FRESH).filter(r => r.frameworkId);
+    expect(sites.map(s => s.id)).toEqual(['kl-deic-kollam']);
+    expect(sites[0].appointmentRequirement.policy).toBe('unavailable');
+    expect(filterDirectoryEntries([sites[0]], filters, NOW_FRESH)[0].ageRange).toBeNull();
+    expect(getDirectoryJurisdictionOptions(records, 'Kerala').districts).toHaveLength(14);
+  });
+
+  it('does not infer eligibility from missing, invalid or unsupported ages', () => {
+    const check = ageYears => evaluateChildSupportEligibility(records[0], { ageYears }, NOW_FRESH).status;
+    expect(check('')).toBe('age_not_checked');
+    expect(check(0)).toBe('matches_published_scope');
+    expect(check(18)).toBe('matches_published_scope');
+    expect(check(18.1)).toBe('invalid_age_input');
+    expect(check(1.5)).toBe('invalid_age_input');
+    expect(evaluateChildSupportEligibility({ ...records[0], ageRange: {minMonths:0,maxMonths:12} },
+      {ageYears: 2}, NOW_FRESH).status).toBe('outside_age_range');
+  });
+
+  it('rejects future checks, broken expiry dates and unofficial domains', () => {
+    for (const patch of [{ lastVerifiedDate: '2026-12-24' }, { expiresAt: '2026-02-30' },
+      { officialSourceUrl: 'https://nhm.gov.in.example.org/' }]) {
+      expect(evaluateRecordVerificationStatus({ ...records[0], ...patch }, NOW_FRESH)
+        .canShowOperationalRules).toBe(false);
+    }
+  });
+
+  it('does not share arbitrary search, category or district strings', () => {
+    const privateText = 'private family details';
+    expect(buildShareableEarlyInterventionUrl('/directory', {
+      query: privateText, district: privateText, category: privateText,
+    }).urlPath).toBe('/directory');
   });
 });

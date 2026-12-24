@@ -12,6 +12,7 @@ import {
 } from '../utils/acronymSearch.js';
 import { CIVIC_ACRONYMS } from '../data/civicAcronyms.js';
 import AcronymMeaning from '../components/glossary/AcronymMeaning';
+import ContextualTermSuggestions from '../components/glossary/ContextualTermSuggestions';
 
 /**
  * Acronyms Directory (#263, #430)
@@ -112,6 +113,7 @@ const Acronyms = () => {
         </p>
 
         {/* Controls Card */}
+        <ContextualTermSuggestions query={searchTerm} />
         <div
           style={{
             padding: '1.25rem',
@@ -372,6 +374,7 @@ const Acronyms = () => {
 
             return (
               <div
+                id={`acronym-${entry.id}`}
                 key={entry.id}
                 style={{
                   padding: '1.1rem 1.25rem',

@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import StandardPageHeader from '../components/common/StandardPageHeader';
+import AccessComparison from '../components/library/AccessComparison';
 import LibraryCard from '../components/library/LibraryCard';
 import LibraryDetailModal from '../components/library/LibraryDetailModal';
 import LibraryChecklistModal from '../components/library/LibraryChecklistModal';
@@ -72,6 +73,8 @@ export default function LibraryDirectory() {
           badgeText="Verified Government Data"
           badgeType="accent"
         />
+
+        <AccessComparison />
 
         {/* Ethical Compass & Live Seating Disclaimer Banner */}
         <div
