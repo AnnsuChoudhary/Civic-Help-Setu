@@ -81,6 +81,7 @@ const CommunityFacilityBookingGuide = lazy(() => import('./pages/CommunityFacili
 const FireNocRenewalGuide = lazy(() => import('./pages/FireNocRenewalGuide'));
 const DisasterReliefCompensationGuide = lazy(() => import('./pages/DisasterReliefCompensationGuide'));
 const HeatwaveShelterDirectory = lazy(() => import('./pages/HeatwaveShelterDirectory'));
+const ShelterReadiness = lazy(() => import('./features/shelterReadiness/ShelterReadiness'));
 const PublicCrematoriumBooking = lazy(() => import('./pages/PublicCrematoriumBooking'));
 const BirthRegistrationCorrectionGuide = lazy(() => import('./pages/BirthRegistrationCorrectionGuide'));
 const StudentGuide4531 = lazy(() => import('./pages/StudentGuide4531'));
@@ -1515,6 +1516,7 @@ function AppRoot() {
                             <Route path="/fire-noc-renewal" element={<FireNocRenewalGuide />} />
                             <Route path="/disaster-relief-compensation" element={<DisasterReliefCompensationGuide />} />
                             <Route path="/heatwave-shelter-directory" element={<HeatwaveShelterDirectory />} />
+                            <Route path="/accessible-shelter-readiness" element={<ShelterReadiness />} />
                             <Route path="/public-crematorium-booking" element={<PublicCrematoriumBooking />} />
                             <Route path="/birth-registration-correction" element={<BirthRegistrationCorrectionGuide />} />
                             <Route path="*" element={<NotFound />} />

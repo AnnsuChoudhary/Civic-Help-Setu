@@ -92,6 +92,7 @@ import waterTankerReports from "./_lib/handlers/water-tanker-reports.js";
 import clinicalEstablishmentReports from "./_lib/handlers/clinical-establishment-reports.js";
 import patientRightsReports from "./_lib/handlers/patient-rights-reports.js";
 import studentGrievanceReports from "./_lib/handlers/student-grievance-reports.js";
+import shelterReadiness from "./_lib/handlers/shelter-readiness.js";
 import medicinePriceReports from "./_lib/handlers/medicine-price-reports.js";
 import educationBarriers from "./_lib/handlers/education-barriers.js";
 import studentJourney from "./_lib/handlers/student-journey.js";
@@ -400,6 +401,7 @@ const baseHandlers = {
   "clinical-establishment-reports": clinicalEstablishmentReports,
   "patient-rights-reports": patientRightsReports,
   "student-grievance-reports": studentGrievanceReports,
+  "shelter-readiness": shelterReadiness,
   "medicine-price-reports": medicinePriceReports,
   "workflow-completion-analytics": workflowCompletionAnalytics,
   "education-barriers": educationBarriers,
@@ -790,6 +792,7 @@ export function createApiDispatcher({
       if (routeHandler === educationBarriers) return await educationBarriers(req, res);
       // Keep anonymous reports out of cache and request replay storage.
       if (routeHandler === studentJourney) return await studentJourney(req, res);
+      if (routeHandler === shelterReadiness) return await shelterReadiness(req, res);
 
       await initializeCacheSystem();
 

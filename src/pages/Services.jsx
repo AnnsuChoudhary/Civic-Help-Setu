@@ -468,6 +468,7 @@ const Services = () => {
               <Building2 size={15} />
               <span>Civic Grievance &amp; Department Router</span>
             </button>
+            <Link className="btn btn-secondary" to="/accessible-shelter-readiness">Accessible shelter readiness</Link>
             <Link
               to="/interstate-welfare-handover"
               className="btn btn-secondary"
