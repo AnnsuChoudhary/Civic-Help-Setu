@@ -2,7 +2,7 @@ import React from 'react';
 import { describe, expect, it } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import RationPortabilityTroubleshooter from './RationPortabilityTroubleshooter';
+import OneNationOneRationCardPortabilityWorkspace from './RationPortabilityTroubleshooter';
 
 function renderWorkspace() {
   return render(<MemoryRouter><RationPortabilityTroubleshooter /></MemoryRouter>);
