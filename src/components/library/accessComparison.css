@@ -1,0 +1,17 @@
+.library-access { border: 1px solid var(--border-main); border-radius: 1rem; padding: 1rem; margin-block: 1rem; overflow-wrap: anywhere; }
+.library-access summary { cursor: pointer; font-weight: 700; color: var(--accent-main); }
+.library-access .access-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-block: 1rem; }
+.library-access :is(label, button) { min-width: 0; max-width: 100%; white-space: normal; }
+.library-access :is(input:not([type=checkbox]), select, small) { display: block; max-width: 100%; box-sizing: border-box; padding: .5rem; }
+.library-access .access-table { overflow: auto; max-height: 65vh; }
+.library-access table { border-spacing: 0; width: 100%; }
+.library-access :is(th, td) { padding: .7rem; border: 1px solid var(--border-main); text-align: start; vertical-align: top; min-width: 14rem; }
+.library-access th { position: sticky; background: var(--bg-surface); }
+.library-access thead th { top: 0; z-index: 1; }
+.library-access th:first-child { inset-inline-start: 0; min-width: 6rem; }
+.library-access thead th:first-child { z-index: 2; }
+.library-access a { color: inherit; text-decoration: underline; }
+.library-access :focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+@media (max-height: 600px), (max-width: 420px) {
+  .library-access th { position: static; }
+}
