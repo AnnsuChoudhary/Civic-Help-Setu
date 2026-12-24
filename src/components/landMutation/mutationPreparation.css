@@ -1,0 +1,32 @@
+.mutation-preparation {
+  border: 1px solid var(--border-color, #64748b);
+  border-radius: .6rem;
+  margin: 1rem 0;
+  padding: .9rem;
+  color: var(--text-color, #0f172a);
+}
+.mutation-preparation summary { cursor: pointer; font-weight: 700; }
+.mutation-preparation-body { display: grid; gap: .8rem; padding-top: .6rem; }
+.mutation-preparation h2 { font-size: 1.2rem; margin: .5rem 0; }
+.mutation-preparation p { margin: .35rem 0; }
+.mutation-preparation fieldset { min-width: 0; border: 1px solid #64748b; border-radius: .4rem; }
+.mutation-preparation legend { font-weight: 700; }
+.mutation-fields, .mutation-actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; }
+.mutation-fields > label { display: grid; gap: .3rem; flex: 1 1 13rem; min-width: 0; }
+.mutation-preparation select, .mutation-preparation input[type="date"], .mutation-preparation textarea {
+  max-width: 100%; min-width: 0; padding: .5rem; font: inherit; color: #0f172a; background: white;
+  border: 1px solid #64748b; border-radius: .3rem; box-sizing: border-box;
+}
+.mutation-preparation textarea { display: block; width: 100%; }
+.mutation-preparation button { font: inherit; cursor: pointer; padding: .4rem .65rem; border: 1px solid #64748b; border-radius: .3rem; color: #0f172a; background: #f1f5f9; }
+.mutation-preparation button:disabled { opacity: .65; cursor: not-allowed; }
+.mutation-preparation :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+.mutation-check { display: flex; align-items: baseline; gap: .5rem; margin: .45rem 0; }
+.mutation-preparation a { text-decoration: underline; overflow-wrap: anywhere; }
+.mutation-print-sheet { display: none; }
+@media print {
+  .mutation-preparation button, .mutation-preparation form, .mutation-preparation fieldset:has(.mutation-actions) { display: none; }
+  body.mutation-printing *:not(:has(.mutation-print-sheet)):not(.mutation-print-sheet):not(.mutation-print-sheet *) { display: none !important; }
+  body.mutation-printing .mutation-print-sheet { display: block; width: 100%; }
+  .mutation-print-sheet pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+}

@@ -30,6 +30,7 @@ import {
 } from '../services/landMutationCaseStorage';
 import { LanguageContext } from '../context/LanguageContext';
 import { useOptionalAuth } from '../context/AuthContext';
+import MutationPreparation from '../components/landMutation/MutationPreparation';
 import './LandMutationCasePlannerPage.css';
 
 const TAB_IDS = ['triage', 'rules', 'checklist', 'tracker', 'summary', 'glossary_review'];
@@ -526,6 +527,8 @@ export default function LandMutationCasePlannerPage({
         <div className="lmcp-alert lmcp-alert--privacy" role="note">
           <strong>Privacy Guardrail:</strong> {PRIVACY_GUARDRAIL_NOTICE}
         </div>
+
+        <MutationPreparation />
 
         {pageError && (
           <div className="lmcp-alert lmcp-alert--error" role="alert">

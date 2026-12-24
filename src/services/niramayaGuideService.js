@@ -20,7 +20,7 @@ import { isSensitiveShareText, normalizeSearchQuery } from '../utils/searchParam
 export { NON_GUARANTEE_DISCLAIMER };
 
 export const PRIVATE_OMITTED_URL_NOTE =
-  'Private progress notes, checklist state, income tier, and any text resembling personal identifiers are never placed into shareable URLs or analytics.';
+  'Private progress notes, checklist state, searches and eligibility answers are never placed into shareable URLs or analytics.';
 
 const ISO_DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
@@ -69,7 +69,7 @@ export function isSourceStale(
 ) {
   const ageDays = getVerificationAgeDays(lastVerifiedAt, referenceDate);
   if (ageDays === null) return true;
-  if (ageDays < 0) return false;
+  if (ageDays < 0) return true;
   return ageDays > maxAgeDays;
 }
 
@@ -87,7 +87,7 @@ export function getEffectiveRuleState(
   let transparencyNotice = '';
   if (status === 'expired') {
     transparencyNotice =
-      'Expired: This rule or policy-year notice has expired. Confirm the latest circular on thenationaltrust.gov.in.';
+      'Expired: This rule or policy-year notice has expired. Confirm the latest circular on thenationaltrust.in.';
   } else if (status === 'paused') {
     transparencyNotice =
       'Paused: Enrolment or this benefit component is temporarily paused pending official notice.';
@@ -99,7 +99,7 @@ export function getEffectiveRuleState(
       'Awaiting verification: Details are pending confirmation against a dated official circular or state RO list.';
   } else if (stale) {
     transparencyNotice =
-      'Needs re-verification: Source verification is older than 180 days. Confirm current policy-year rules on thenationaltrust.gov.in before acting.';
+      'Needs re-verification: Source check is missing, future-dated or overdue. Confirm current policy-year rules on thenationaltrust.in before acting.';
   }
 
   return {
@@ -123,7 +123,8 @@ export function validateRuleProvenance(record) {
   if (!record.issuingAuthority || typeof record.issuingAuthority !== 'string') {
     errors.push('Missing issuingAuthority');
   }
-  if (!safeHttpUrl(record.officialSourceUrl)) {
+  if (!safeHttpUrl(record.officialSourceUrl) ||
+      !/^https:\/\/(thenationaltrust\.in|cdnbbsr\.s3waas\.gov\.in|sjd\.kerala\.gov\.in)\//.test(record.officialSourceUrl)) {
     errors.push('Invalid or non-HTTPS officialSourceUrl');
   }
   if (record.publicationDate !== null && !isValidIsoDate(record.publicationDate)) {
@@ -148,93 +149,38 @@ export function validateRuleProvenance(record) {
 export function evaluateNiramayaEligibility({
   disabilityCategory = '',
   hasUdidOrCertificate = 'unknown',
-  incomeTier = 'unknown',
+  referenceDate = new Date(),
 } = {}) {
-  if (!disabilityCategory) {
-    return {
-      status: 'incomplete',
-      eligible: null,
-      validationError: 'Select a disability category to check Niramaya eligibility.',
-      headline: 'Select a category above',
-      explanation:
-        'Niramaya covers four specific disability categories under the National Trust Act, 1999.',
-      nextSteps: [],
-      annualContribution: null,
-      disclaimer: NON_GUARANTEE_DISCLAIMER,
-    };
-  }
-
-  const category = NIRAMAYA_ELIGIBLE_CATEGORIES.find((item) => item.id === disabilityCategory);
-  if (!category) {
-    return {
-      status: 'invalid',
-      eligible: false,
-      validationError: 'Selected disability category is not recognized.',
-      headline: 'Unrecognized category',
-      explanation: 'Choose one of the listed disability categories.',
-      nextSteps: [],
-      annualContribution: null,
-      disclaimer: NON_GUARANTEE_DISCLAIMER,
-    };
-  }
-
-  if (!category.eligible) {
-    return {
-      status: 'not_eligible_national_trust',
-      eligible: false,
-      validationError: '',
-      headline: 'Not covered under National Trust Niramaya',
-      explanation: category.plainLanguage,
-      nextSteps: [
-        'Check Ayushman Bharat PM-JAY or your State/UT disability health insurance scheme.',
-        'If multiple disabilities including a National Trust condition apply, verify UDID certificate classification.',
-      ],
-      annualContribution: null,
-      disclaimer: NON_GUARANTEE_DISCLAIMER,
-    };
-  }
-
-  const annualContribution =
-    incomeTier === 'bpl'
-      ? '₹250 per policy year (BPL — verify active portal fee before paying)'
-      : incomeTier === 'apl'
-        ? '₹500 per policy year (APL — verify active portal fee before paying)'
-        : '₹250/year (BPL) or ₹500/year (APL) — confirm category on portal';
-
-  if (hasUdidOrCertificate === 'no') {
-    return {
-      status: 'prerequisite_needed',
-      eligible: null,
-      validationError: '',
-      headline: 'Disability category qualifies; UDID / Disability Certificate needed first',
-      explanation:
-        'The selected category falls under the National Trust Act, 1999, but a valid Disability Certificate and UDID Card (or UDID enrolment number) are mandatory to enrol.',
-      nextSteps: [
-        'Apply for a UDID Card at swavlambancard.gov.in through your district medical authority.',
-        'Once UDID is issued, enable UDID data-sharing consent before enrolling on thenationaltrust.gov.in.',
-      ],
-      annualContribution,
-      disclaimer: NON_GUARANTEE_DISCLAIMER,
-    };
-  }
-
-  return {
-    status: hasUdidOrCertificate === 'yes' ? 'category_eligible' : 'awaiting_udid_confirmation',
-    eligible: true,
-    validationError: '',
-    headline:
-      hasUdidOrCertificate === 'yes'
-        ? 'Potentially eligible under National Trust Niramaya (subject to official verification)'
-        : 'Category covered — confirm UDID / Disability Certificate status',
-    explanation:
-      'There is no age limit and no pre-insurance medical test. Pre-existing conditions are covered from day one, subject to policy-year benefit sub-limits and reimbursement rules.',
-    nextSteps: [
-      'Enable UDID Data Sharing Consent on the UDID portal.',
-      'Enrol or renew online at thenationaltrust.gov.in or via an authorised Registered Organisation (RO).',
-      'Keep the PwD’s active bank account details ready for direct reimbursement.',
-    ],
-    annualContribution,
+  const category = NIRAMAYA_ELIGIBLE_CATEGORIES.find(item => item.id === disabilityCategory);
+  const result = {
+    eligible: null, annualContribution: null, nextSteps: [], validationError: '',
     disclaimer: NON_GUARANTEE_DISCLAIMER,
+  };
+  if (!category || !['yes', 'no', 'unknown', 'under_seven'].includes(hasUdidOrCertificate)) {
+    return {
+      ...result, status: disabilityCategory ? 'invalid' : 'incomplete',
+      validationError: 'Select a disability category and valid document option.',
+    };
+  }
+  const current = NIRAMAYA_SCHEME_RULES
+    .filter(r => ['eligibility', 'enrolment'].includes(r.category))
+    .every(r => getEffectiveRuleState(r, referenceDate).canShowVerifiedDetails);
+  if (!current || !category.eligible) {
+    return {
+      ...result, status: 'needs_review', headline: 'Confirm with the National Trust',
+      explanation: 'This guide cannot confirm the selected category against current rules.',
+    };
+  }
+  const ready = ['yes', 'under_seven'].includes(hasUdidOrCertificate);
+  return {
+    ...result,
+    status: ready ? 'category_eligible' : 'prerequisite_needed',
+    eligible: ready ? true : null,
+    headline: ready ? 'Potentially eligible for review' : 'Check your documents first',
+    explanation: hasUdidOrCertificate === 'under_seven'
+      ? 'Ask the Trust to verify the under-seven exception and both documents.'
+      : 'Check the UDID requirement and the exception for children under seven.',
+    nextSteps: ['Confirm current contributions and enrolment dates with the Trust before paying.'],
   };
 }
 
@@ -280,7 +226,7 @@ export function filterNiramayaRules({
   return rules.filter((rule) => {
     if (category !== 'all' && rule.category !== category) return false;
     const effective = getEffectiveRuleState(rule, referenceDate);
-    if (status !== 'all' && effective.status !== status) return false;
+    if (status !== 'all' && effective.effectiveLabel !== status) return false;
     if (state !== 'all' && state) {
       if (!matchesJurisdiction(rule, { state })) return false;
     }
@@ -302,7 +248,7 @@ export function filterSupportRecords({
   const q = normalizeSearchQuery(query).toLowerCase();
   return records.filter((record) => {
     const effective = getEffectiveRuleState(record, referenceDate);
-    if (status !== 'all' && effective.status !== status) return false;
+    if (status !== 'all' && effective.effectiveLabel !== status) return false;
     if (state !== 'all' && state) {
       if (!matchesJurisdiction(record, { state })) return false;
     }
@@ -321,50 +267,22 @@ export function getAvailableStatesList() {
 
 export function buildSafeNiramayaShareUrl(basePath = '/niramaya-guide', filters = {}) {
   const omitted = [];
-  const allowedKeys = ['category', 'state', 'status', 'q'];
-  const params = new URLSearchParams();
-
-  if (filters?.category && filters.category !== 'all') {
-    params.set('category', String(filters.category));
-  }
-  if (filters?.state && filters.state !== 'all') {
-    params.set('state', String(filters.state));
-  }
-  if (filters?.status && filters.status !== 'all') {
-    params.set('status', String(filters.status));
-  }
-  if (filters?.q) {
-    const qText = normalizeSearchQuery(filters.q);
-    if (hasSensitivePersonalData(qText)) {
-      omitted.push('q');
-    } else if (qText) {
-      params.set('q', qText);
-    }
-  }
-
-  for (const key of Object.keys(filters || {})) {
-    if (!allowedKeys.includes(key) && filters[key]) {
-      omitted.push(key);
-    }
-  }
-
-  const qs = params.toString();
-  return {
-    path: qs ? `${basePath}?${qs}` : basePath,
-    omitted,
+  const allowed = {
+    category: NIRAMAYA_SCHEME_RULES.map(rule => rule.category),
+    state: INDIAN_STATES_AND_UTS,
+    status: [...NIRAMAYA_STATUSES, 'awaiting_reverification'],
   };
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(filters || {})) {
+    if (Object.hasOwn(allowed, key) && allowed[key].includes(value)) params.set(key, value);
+    else if (value && value !== 'all') omitted.push(key);
+  }
+  return { path: params.size ? basePath + '?' + params : basePath, omitted };
 }
 
 export function buildSafeNiramayaAnalyticsEvent(eventName, payload = {}) {
-  const allowedKeys = ['category', 'state', 'status', 'locale', 'stepCount'];
-  const safePayload = {};
-  for (const key of allowedKeys) {
-    if (payload && payload[key] !== undefined && payload[key] !== null) {
-      safePayload[key] = payload[key];
-    }
-  }
-  return {
-    event: String(eventName || 'niramaya_guide_interaction'),
-    ...safePayload,
-  };
+  const event = eventName === 'niramaya_filter' ? eventName : 'niramaya_guide_interaction';
+  const category = payload?.category;
+  return NIRAMAYA_SCHEME_RULES.some(rule => rule.category === category)
+    ? { event, category } : { event };
 }
