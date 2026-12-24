@@ -213,6 +213,19 @@ export default function GroundedEligibilityExplanationCard({ assessment }) {
                 If the guide and an official notification differ, follow the current instruction from the responsible authority and report the outdated guide.
               </p>
             </div>
+            <div className="mt-3 rounded-md border border-amber-300/70 p-3">
+              <strong className="block text-xs">What this result does not do</strong>
+              <ul className="mt-2 list-disc space-y-1 pl-4 text-xs leading-5">
+                <li>It does not verify original certificates or supporting evidence.</li>
+                <li>It does not check every local circular, quota or exceptional rule.</li>
+                <li>It does not reserve a place in a scheme or create a legal right to payment.</li>
+                <li>It does not replace an appeal, review or written decision from the authority.</li>
+              </ul>
+            </div>
+            <p className="mt-3 text-xs leading-5">
+              Treat missing answers as unresolved rather than assuming that a requirement is satisfied.
+              Keep a copy of the official notice used when you prepare an application.
+            </p>
             <div className="mt-3 flex flex-wrap gap-2 text-xs">
               <span className="rounded border border-amber-400 px-2 py-1">No approval guarantee</span>
               <span className="rounded border border-amber-400 px-2 py-1">No payment guarantee</span>
