@@ -285,6 +285,7 @@ const DdrsDirectoryPage = lazy(() => import('./pages/DdrsDirectoryPage'));
 const ProductRecallAggregatorPage = lazy(() => import('./pages/ProductRecallAggregatorPage'));
 const InclusiveEducationLocator = lazy(() => import('./pages/InclusiveEducationLocator'));
 const UnclaimedPropertyGuidePage = lazy(() => import('./pages/UnclaimedPropertyGuidePage'));
+const WaterInterruptionSupportWorkspace = lazy(() => import('./pages/WaterInterruptionSupportWorkspace'));
 const SchoolTransferEquivalenceGuide = lazy(() => import('./pages/SchoolTransferEquivalenceGuide'));
 const ExamAccommodationPlannerPage = lazy(() => import('./pages/ExamAccommodationPlannerPage'));
 const WomenDisabilitySupportDirectory = lazy(() => import('./pages/WomenDisabilitySupportDirectory'));
@@ -1050,6 +1051,7 @@ function AppRoot() {
                             <Route path="/accessibility-route-challenge" element={<AccessibilityRouteBuilderPage />} />
                             <Route path="/repair-public-journey" element={<AccessibilityRouteBuilderPage />} />
                             <Route path="/bench-inventory" element={<BenchRestPointInventoryWorkspace />} />
+                            <Route path="/water-interruption-tanker-request-directory" element={<WaterInterruptionSupportWorkspace />} />
                             <Route path="/rest-points" element={<BenchRestPointInventoryWorkspace />} />
                             <Route path="/continuity-planner" element={<ContinuityPlannerWorkspace />} />
                             <Route path="/continuity-planner/:id" element={<ContinuityPlannerWorkspace />} />
