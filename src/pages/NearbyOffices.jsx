@@ -228,12 +228,13 @@ const NearbyOffices = () => {
     setOnlyWheelchair(false);
     setSelectedFacilities([]);
     setSelectedLanguages([]);
+    setServiceFilter('');
     setSelectedOffice(null);
   };
   const hasActiveCentreFilters = Boolean(
     searchQuery || manualLocalityQuery || selectedState || selectedDistrict ||
     selectedChannel !== 'all' || maxRadiusKm !== 50 || onlyOpenNow ||
-    onlyWheelchair || selectedFacilities.length || selectedLanguages.length
+    onlyWheelchair || serviceFilter || selectedFacilities.length || selectedLanguages.length
   );
 
   const hasAccuracyNote = userCoords && Number.isFinite(userCoords.accuracy) && userCoords.accuracy > 1000;
@@ -516,6 +517,9 @@ const NearbyOffices = () => {
           isLocating={locationStatus === LOCATION_STATUS.REQUESTING}
           onResetFilters={handleResetFilters}
         />
+        <p className="sr-only" role="status" aria-live="polite">
+          {hasActiveCentreFilters ? 'Nearby centre filters are active. Use Clear all filters to restore the full directory.' : ''}
+        </p>
         {hasActiveCentreFilters && (
           <div style={{
             display:'flex',alignItems:'center',justifyContent:'space-between',
