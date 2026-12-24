@@ -1,3 +1,4 @@
+import Disclosure from '../components/disclosure/Disclosure';
 import { useContext, useEffect } from 'react';
 import { FileSearch } from 'lucide-react';
 import StandardPageHeader from '../components/common/StandardPageHeader';
@@ -36,6 +37,7 @@ export default function RtiRequestDesignStudioPage({
   return (
     <div className="rti-page section">
       <div className="container">
+        <Disclosure />
         <StandardPageHeader
           eyebrow={t('rtiStudio.eyebrow', 'Civic Record-Seeking Practice Lab')}
           eyebrowIcon={<FileSearch size={16} />}
