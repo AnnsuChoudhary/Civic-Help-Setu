@@ -1345,7 +1345,6 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
-              {renderNavLink({to: '/municipal-animal-birth-control-directory', activeTarget: '/municipal-animal-birth-control-directory', label: 'Municipal Dog Sterilisation and Animal Birth Control Information', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/caregiver-benefits',
@@ -2106,6 +2105,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: "Internship Agreement and Unfair Bond Clause Explainer",
                 icon: GraduationCap
               })}
+              {renderNavLink({to: '/municipal-animal-birth-control-directory', activeTarget: '/municipal-animal-birth-control-directory', label: 'Municipal Animal Birth Control Directory', icon: BookOpen})}
 
               {renderNavLink({ to: '/hostel-deposit-mess-billing', label: "Student Hostel Deposit Refund and Mess Billing Complaint Guide", activeTarget: '/hostel-deposit-mess-billing' })}
               {renderNavLink({ to: '/bus-stop-accessibility', label: "Student Bus Stop and Last-Mile Accessibility Reporting Tool", activeTarget: '/bus-stop-accessibility' })}
