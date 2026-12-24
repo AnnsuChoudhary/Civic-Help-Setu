@@ -276,3 +276,7 @@
 .service-card-responsive button:focus-visible{outline-offset:5px}
 .service-card-responsive a:focus-visible{outline-offset:5px}
 @media(forced-colors:active){.service-card-responsive button:focus-visible{outline:3px solid Highlight}}
+
+.service-card-responsive :focus-visible{outline-style:solid}
+.service-card-responsive .service-card-action:focus-visible{z-index:4}
+@media(prefers-contrast:more){.service-card-responsive :focus-visible{outline-width:4px}}
