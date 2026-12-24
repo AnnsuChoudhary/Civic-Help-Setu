@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { MapPin, Phone, Search, Smartphone } from 'lucide-react';
 import {
   CONTACT_FRESHNESS,
