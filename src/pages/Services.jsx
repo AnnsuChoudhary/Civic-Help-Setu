@@ -1,5 +1,6 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import ApplicationChannelDirectory from '../components/services/ApplicationChannelDirectory';
+import RelatedCategoryRecovery from '../components/services/RelatedCategoryRecovery';
 import MultiServicePreparationPanel from '../components/services/MultiServicePreparationPanel';
 import { Link, useSearchParams } from 'react-router-dom';
 import { loadDirectoryServices, retryAnnouncement } from '../services/directoryLoadService';
@@ -898,6 +899,11 @@ const Services = () => {
               totalServices={allServices.length}
               onReset={handleResetFilters}
               onClearSearch={() => handleSearchChange('')}
+            />
+            <RelatedCategoryRecovery
+              visible={directoryState.status === 'ready' && filteredServices.length === 0}
+              searchQuery={deferredSearchQuery}
+              onClear={handleResetFilters}
             />
           )}
         </div>
