@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import StandardPageHeader from '../components/common/StandardPageHeader';
+import LibraryAccess from '../components/library/LibraryAccess';
 import LibraryCard from '../components/library/LibraryCard';
 import LibraryDetailModal from '../components/library/LibraryDetailModal';
 import LibraryChecklistModal from '../components/library/LibraryChecklistModal';
@@ -72,6 +73,8 @@ export default function LibraryDirectory() {
           badgeText="Verified Government Data"
           badgeType="accent"
         />
+
+        <LibraryAccess onCorrect={setSelectedLibraryForCorrection} />
 
         {/* Ethical Compass & Live Seating Disclaimer Banner */}
         <div
@@ -231,6 +234,7 @@ export default function LibraryDirectory() {
         />
 
         <LibraryCorrectionModal
+          key={selectedLibraryForCorrection?.id}
           isOpen={Boolean(selectedLibraryForCorrection)}
           onClose={() => setSelectedLibraryForCorrection(null)}
           library={selectedLibraryForCorrection}
