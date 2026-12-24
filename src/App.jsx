@@ -335,6 +335,7 @@ const AlgorithmRegistryPage = lazy(() => import('./pages/AlgorithmRegistryPage')
 const ComplaintDraftsPage = lazy(() => import('./pages/ComplaintDraftsPage'));
 const StudentCampusElectricityComplaintGuidePage = lazy(() => import('./pages/StudentCampusElectricityComplaintGuidePage'));
 const RecordsRequestTrackerPage = lazy(() => import('./pages/RecordsRequestTrackerPage'));
+const AddressCorrection = lazy(() => import('./components/addressCorrection/AddressCorrection'));
 const AddressChangePlanner = lazy(() => import('./pages/AddressChangePlanner'));
 const FloodPreparednessChecklistPage = lazy(() => import('./pages/FloodPreparednessChecklistPage'));
 const StreetTreeHazardReportingWorkspace = lazy(() => import('./pages/StreetTreeHazardReportingWorkspace'));
@@ -912,6 +913,7 @@ function AppRoot() {
                             <Route path="/disability-tax-deduction" element={<DisabilityTaxDeductionPage />} />
                             <Route path="/services/disability-tax-deduction" element={<DisabilityTaxDeductionPage />} />
                             <Route path="/libraries" element={<LibraryDirectory />} />
+                            <Route path="/address-correction" element={<AddressCorrection />} />
                             <Route path="/address-change-planner" element={<AddressChangePlanner />} />
                             <Route path="/address-change" element={<AddressChangePlanner />} />
                             <Route path="/maternity-benefit-readiness-planner" element={<MaternityBenefitReadinessWorkspace />} />
