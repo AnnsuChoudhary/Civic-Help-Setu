@@ -1907,6 +1907,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: t('nav.upJanSunwai', 'UP Jan Sunwai & Hearings'),
                 icon: Calendar
               })}
+              {renderNavLink({to: '/maternity-benefit-readiness-planner', activeTarget: '/maternity-benefit-readiness-planner', label: 'Maternity Benefit Readiness Planner', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/environmental-consultation-builder',

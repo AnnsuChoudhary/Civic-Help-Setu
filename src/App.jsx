@@ -172,6 +172,7 @@ const StudentInternshipAccidentGuidePage = lazy(() => import('./pages/StudentInt
 const DuplicateCaseDetectorWorkspace = lazy(() => import('./pages/DuplicateCaseDetectorWorkspace'));
 const StudentDuplicateAcademicRecordGuidePage = lazy(() => import('./pages/StudentDuplicateAcademicRecordGuidePage'));
 const JurisdictionSearchWorkspace = lazy(() => import('./pages/JurisdictionSearchWorkspace'));
+const MaternityBenefitReadinessWorkspace = lazy(() => import('./pages/MaternityBenefitReadinessWorkspace'));
 const StudentMigrationTransferGuidePage = lazy(() => import('./pages/StudentMigrationTransferGuidePage'));
 const ApplicationPreparationPacketWorkspace = lazy(() => import('./pages/ApplicationPreparationPacketWorkspace'));
 const StudentPassportReadinessGuidePage = lazy(() => import('./pages/StudentPassportReadinessGuidePage'));
@@ -848,6 +849,7 @@ function AppRoot() {
                             <Route path="/libraries" element={<LibraryDirectory />} />
                             <Route path="/address-change-planner" element={<AddressChangePlanner />} />
                             <Route path="/address-change" element={<AddressChangePlanner />} />
+                            <Route path="/maternity-benefit-readiness-planner" element={<MaternityBenefitReadinessWorkspace />} />
                             <Route path="/deadline-calculator" element={<ApplicationDeadlineRulesPage />} />
                             <Route path="/student-support/campus-water-sanitation-complaints" element={<StudentCampusWaterSanitationGuidePage />} />
                             <Route path="/move-planner" element={<AddressChangePlanner />} />
