@@ -422,6 +422,7 @@ const PublicDataVizChallengePage = lazy(() => import('./pages/PublicDataVizChall
 const RtiRequestDesignStudioPage = lazy(() => import('./pages/RtiRequestDesignStudioPage'));
 const LegalServicesAuthorityPage = lazy(() => import('./pages/LegalServicesAuthorityPage'));
 const CivicContributionPipelineWorkspace = lazy(() => import('./pages/CivicContributionPipelineWorkspace'));
+const GovernmentHelplineVerificationWorkspace = lazy(() => import('./pages/GovernmentHelplineVerificationWorkspace'));
 const RteAdmissionWorkspace = lazy(() => import('./pages/RteAdmissionWorkspace'));
 const EvidenceDossierWorkspace = lazy(() => import('./pages/EvidenceDossierWorkspace'));
 const ChangeFeedPage = lazy(() => import('./pages/ChangeFeedPage'));
@@ -1313,6 +1314,7 @@ function AppRoot() {
                             <Route path="/food-safety-workspace" element={<FoodSafetyWorkspace />} />
                             <Route path="/fssai-redressal" element={<FoodSafetyWorkspace />} />
                             <Route path="/food-adulteration-audit" element={<FoodSafetyWorkspace />} />
+                            <Route path="/official-government-helpline-verification-directory" element={<GovernmentHelplineVerificationWorkspace />} />
                             <Route path="/contact-directory" element={<PublicContactDirectoryPage />} />
                             <Route path="/public-contact-directory" element={<PublicContactDirectoryPage />} />
                             <Route path="/offline-emergency-card" element={<OfflineEmergencyCardWorkspace />} />
