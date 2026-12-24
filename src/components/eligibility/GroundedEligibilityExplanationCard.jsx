@@ -226,6 +226,14 @@ export default function GroundedEligibilityExplanationCard({ assessment }) {
               Treat missing answers as unresolved rather than assuming that a requirement is satisfied.
               Keep a copy of the official notice used when you prepare an application.
             </p>
+            <p className="mt-2 text-xs leading-5">
+              This information may not include every exception, local circular, court direction or recent policy amendment.
+              Always compare the guide with the current notice for the exact scheme and jurisdiction.
+            </p>
+            <p className="mt-2 text-xs leading-5">
+              If you cannot find an official source, contact the department before paying a fee or sharing documents.
+              Keep the written response or acknowledgement for your own records.
+            </p>
             <div className="mt-3 flex flex-wrap gap-2 text-xs">
               <span className="rounded border border-amber-400 px-2 py-1">No approval guarantee</span>
               <span className="rounded border border-amber-400 px-2 py-1">No payment guarantee</span>
