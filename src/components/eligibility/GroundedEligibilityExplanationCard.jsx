@@ -200,6 +200,24 @@ export default function GroundedEligibilityExplanationCard({ assessment }) {
             <p className="mt-2 text-xs leading-5">
               A positive indication is not a sanction, payment confirmation, certificate or legal determination.
             </p>
+            <div className="mt-3 border-t border-amber-300 pt-3 dark:border-amber-700">
+              <strong className="text-xs">Before relying on this result</strong>
+              <ul className="mt-2 list-disc space-y-1 pl-4 text-xs leading-5">
+                <li>Confirm that the scheme is currently open in your state or district.</li>
+                <li>Check age, income, residence and category rules against the latest official notification.</li>
+                <li>Ask whether supporting documents must be original, certified or digitally signed.</li>
+                <li>Confirm application windows, fees and appeal routes directly with the issuing office.</li>
+                <li>Keep an acknowledgement when you submit documents through an official channel.</li>
+              </ul>
+              <p className="mt-2 text-xs leading-5">
+                If the guide and an official notification differ, follow the current instruction from the responsible authority and report the outdated guide.
+              </p>
+            </div>
+            <div className="mt-3 flex flex-wrap gap-2 text-xs">
+              <span className="rounded border border-amber-400 px-2 py-1">No approval guarantee</span>
+              <span className="rounded border border-amber-400 px-2 py-1">No payment guarantee</span>
+              <span className="rounded border border-amber-400 px-2 py-1">Authority verification required</span>
+            </div>
           </div>
         </div>
       </aside>
