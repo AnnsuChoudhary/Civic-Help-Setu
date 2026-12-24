@@ -5,7 +5,7 @@ export default function ClearCategoryFilterAction({ category, onClear }) {
       <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
         Category filter active: <strong>{category}</strong>
       </p>
-      <button type="button" className="btn btn-secondary" onClick={onClear} aria-label={`Clear category filter: ${category}`}>
+      <button type="button" className="btn btn-secondary" onClick={onClear} aria-label={`Clear category filter: ${category}`} title="Remove only the selected category filter">
         Clear category filter
       </button>
     </div>
