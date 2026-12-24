@@ -29,7 +29,7 @@ function renderWorkspace(props = {}) {
   const store = props.store || new TenantDepositDisputeStore();
   const storage = props.storage || createMemoryStorage();
   act(() => {
-    root.render(<TenantDepositDisputePage store={store} storage={storage} {...props} />);
+    root.render(<TenantDepositDisputePage store={store} storage={storage} initialState="Tamil Nadu" initialDistrict="Chennai" initialReferenceDate="2026-12-23" {...props} />);
   });
   return { store, storage };
 }
@@ -73,7 +73,7 @@ describe('TenantDepositDisputePage integration (#3807)', () => {
     expect(host.textContent).toContain('Privacy Guardrail:');
 
     const resultBox = host.querySelector('[data-testid="dispute-classification-result"]');
-    expect(resultBox.textContent).toContain('Statutory Rent Authority / Rent Tribunal Route');
+    expect(resultBox.textContent).toContain('Forum needs confirmation');
 
     // Toggle essential-service shutoff -> urgent restoration route
     const checkboxes = host.querySelectorAll('.tddp-triage-item input[type="checkbox"]');
