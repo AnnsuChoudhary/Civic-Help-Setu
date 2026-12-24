@@ -395,6 +395,11 @@ const Services = () => {
 @media(max-width:360px){.service-search-loading-status{font-size:.72rem}}
 @media(prefers-reduced-motion:reduce){.service-search-loading-dot{animation:none}}
 @media(forced-colors:active){.service-search-loading-status{color:CanvasText}}
+
+.service-search-loading-status[role="status"]{contain:layout style}
+.service-search-loading-dot{flex:0 0 auto}
+.service-search-loading-status span{line-height:1.5}
+.service-search-loading-status:empty{display:block;min-height:1rem}
 `}</style>
       <div className="container">
         {/* Standard Page Header */}
