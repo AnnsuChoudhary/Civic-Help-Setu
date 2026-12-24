@@ -1345,6 +1345,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
+              {renderNavLink({to: '/public-grievance-appeal-escalation-deadline', activeTarget: '/public-grievance-appeal-escalation-deadline', label: 'Grievance Appeal and Escalation Deadline Explainer', icon: BookOpen})}
+
               {renderNavLink({
                 to: '/caregiver-benefits',
                 activeTarget: '/caregiver-benefits',
