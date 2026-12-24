@@ -891,20 +891,22 @@ const Services = () => {
               ))}
             </div>
           ) : (
-            <DirectoryStatePanel
-              status="empty"
-              searchQuery={deferredSearchQuery}
-              activeCategory={activeCategory}
-              hasActiveFilters={hasFilterFacets}
-              totalServices={allServices.length}
-              onReset={handleResetFilters}
-              onClearSearch={() => handleSearchChange('')}
-            />
-            <RelatedCategoryRecovery
-              visible={directoryState.status === 'ready' && filteredServices.length === 0}
-              searchQuery={deferredSearchQuery}
-              onClear={handleResetFilters}
-            />
+            <>
+              <DirectoryStatePanel
+                status="empty"
+                searchQuery={deferredSearchQuery}
+                activeCategory={activeCategory}
+                hasActiveFilters={hasFilterFacets}
+                totalServices={allServices.length}
+                onReset={handleResetFilters}
+                onClearSearch={() => handleSearchChange('')}
+              />
+              <RelatedCategoryRecovery
+                visible={directoryState.status === 'ready' && filteredServices.length === 0}
+                searchQuery={deferredSearchQuery}
+                onClear={handleResetFilters}
+              />
+            </>
           )}
         </div>
         <p className="sr-only" role="status" aria-live="polite">{directoryAnnouncement}</p>\n        <p className="sr-only" role="status" aria-live="polite">{filterUrlAnnouncement}</p>
