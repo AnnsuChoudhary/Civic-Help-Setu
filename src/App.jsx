@@ -48,6 +48,7 @@ const PublicFerryDisruptionBoardPage = lazy(() => import('./pages/PublicFerryDis
 const PdsInspectionDisclosureViewer = lazy(() => import('./pages/PdsInspectionDisclosureViewer'));
 const SeniorPensionLifeCertificateGuide = lazy(() => import('./pages/SeniorPensionLifeCertificateGuide'));
 const NSOC26GuideCatalogue = lazy(() => import('./pages/NSOC26GuideCatalogue'));
+const StudentDocumentAttestationWorkspace = lazy(() => import('./pages/StudentDocumentAttestationWorkspace'));
 const SeniorCitizenHomeVisitWorkspace = lazy(() => import('./pages/SeniorCitizenHomeVisitWorkspace'));
 const AccessibleBuildingReportWorkspace = lazy(() => import('./pages/AccessibleBuildingReportWorkspace'));
 const CropInsuranceClaimWorkspace = lazy(() => import('./pages/CropInsuranceClaimWorkspace'));
@@ -1594,6 +1595,7 @@ function AppRoot() {
                             <Route path="/pds-inspection-disclosure" element={<PdsInspectionDisclosureViewer />} />
                             <Route path="/nsoc26-guides" element={<NSOC26GuideCatalogue />} />
                             <Route path="/nsoc26-guides/:issueId" element={<NSOC26GuideCatalogue />} />
+                            <Route path="/student-document-attestation" element={<StudentDocumentAttestationWorkspace />} />
                             <Route path="/senior-citizen-home-visits" element={<SeniorCitizenHomeVisitWorkspace />} />
                             <Route path="/accessible-building-report" element={<AccessibleBuildingReportWorkspace />} />
                             <Route path="/crop-insurance-claim" element={<CropInsuranceClaimWorkspace />} />
