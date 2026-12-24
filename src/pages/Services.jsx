@@ -393,6 +393,8 @@ const Services = () => {
         .service-search-loading-status .service-search-loading-dot{vertical-align:middle}
         @media(prefers-contrast:more){.service-search-loading-status{font-weight:700}}
         @media(forced-colors:active){.service-search-loading-status{color:CanvasText}}
+        .service-search-loading-status{overflow-wrap:anywhere}
+        .service-search-loading-status .service-search-loading-dot{flex:0 0 auto}
 </style>
       <div className="container">
         {/* Standard Page Header */}
