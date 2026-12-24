@@ -48,15 +48,6 @@ const PdsInspectionDisclosureViewer = lazy(() => import('./pages/PdsInspectionDi
 const SeniorPensionLifeCertificateGuide = lazy(() => import('./pages/SeniorPensionLifeCertificateGuide'));
 const NSOC26GuideCatalogue = lazy(() => import('./pages/NSOC26GuideCatalogue'));
 const UtilityBillCorrectionWorkspace = lazy(() => import('./pages/UtilityBillCorrectionWorkspace'));
-const DisabilityPensionVerificationWorkspace = lazy(() => import('./pages/DisabilityPensionVerificationWorkspace'));
-const InternshipStipendFollowupWorkspace = lazy(() => import('./pages/InternshipStipendFollowupWorkspace'));
-const StudentDocumentAttestationWorkspace = lazy(() => import('./pages/StudentDocumentAttestationWorkspace'));
-const SeniorCitizenHomeVisitWorkspace = lazy(() => import('./pages/SeniorCitizenHomeVisitWorkspace'));
-const AccessibleBuildingReportWorkspace = lazy(() => import('./pages/AccessibleBuildingReportWorkspace'));
-const RuralInternetAccessWorkspace = lazy(() => import('./pages/RuralInternetAccessWorkspace'));
-const SoilHealthCardCorrectionWorkspace = lazy(() => import('./pages/SoilHealthCardCorrectionWorkspace'));
-const CropInsuranceClaimWorkspace = lazy(() => import('./pages/CropInsuranceClaimWorkspace'));
-const RationHouseholdUpdateWorkspace = lazy(() => import('./pages/RationHouseholdUpdateWorkspace'));
 const RationHouseholdCorrectionGuide = lazy(() => import('./pages/RationHouseholdCorrectionGuide'));
 const RationPortabilityTroubleshooter = lazy(() => import('./pages/RationPortabilityTroubleshooter'));
 const EWasteCollectionLocatorPage = lazy(() => import('./pages/EWasteCollectionLocatorPage'));
@@ -1457,15 +1448,6 @@ function AppRoot() {
                             <Route path="/nsoc26-guides" element={<NSOC26GuideCatalogue />} />
                             <Route path="/nsoc26-guides/:issueId" element={<NSOC26GuideCatalogue />} />
                             <Route path="/utility-bill-correction" element={<UtilityBillCorrectionWorkspace />} />
-                            <Route path="/disability-pension-verification" element={<DisabilityPensionVerificationWorkspace />} />
-                            <Route path="/internship-stipend-followup" element={<InternshipStipendFollowupWorkspace />} />
-                            <Route path="/student-document-attestation" element={<StudentDocumentAttestationWorkspace />} />
-                            <Route path="/senior-citizen-home-visits" element={<SeniorCitizenHomeVisitWorkspace />} />
-                            <Route path="/accessible-building-report" element={<AccessibleBuildingReportWorkspace />} />
-                            <Route path="/rural-internet-access" element={<RuralInternetAccessWorkspace />} />
-                            <Route path="/soil-health-card-correction" element={<SoilHealthCardCorrectionWorkspace />} />
-                            <Route path="/crop-insurance-claim" element={<CropInsuranceClaimWorkspace />} />
-                            <Route path="/ration-household-update" element={<RationHouseholdUpdateWorkspace />} />
                             <Route path="/senior-pension-life-certificate" element={<SeniorPensionLifeCertificateGuide />} />
                             <Route path="/ration-household-correction" element={<RationHouseholdCorrectionGuide />} />
                             <Route path="/ration-portability-troubleshooter" element={<RationPortabilityTroubleshooter />} />
