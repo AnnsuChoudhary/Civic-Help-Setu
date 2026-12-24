@@ -27,3 +27,13 @@ describe('parseServiceReviewDate', () => {
     expect(result.date.getFullYear()).toBe(2026);
   });
 });
+
+  it('returns the fallback for an empty date string', () => {
+    expect(parseServiceReviewDate({ lastReviewedAt: '' }).label).toBe('Review date not provided');
+  });
+
+  it('does not mutate the service metadata object', () => {
+    const service = { lastReviewedAt: '2026-11-18', name: 'Example service' };
+    parseServiceReviewDate(service);
+    expect(service).toEqual({ lastReviewedAt: '2026-11-18', name: 'Example service' });
+  });
