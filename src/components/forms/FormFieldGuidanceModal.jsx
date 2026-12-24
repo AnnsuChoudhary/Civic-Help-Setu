@@ -90,6 +90,31 @@ export default function FormFieldGuidanceModal({
             <p style={{ margin: 0, fontSize: '0.875rem', color: '#64748b' }}>
               Field-by-field guidance for <strong>{service?.title || service?.name || 'Civic Service'}</strong>
             </p>
+            <div id="form-field-guidance-hint" role="note" style={{
+              display:'flex',alignItems:'flex-start',gap:'.55rem',marginTop:'.65rem',
+              padding:'.65rem .75rem',border:'1px solid #bfdbfe',borderRadius:'.55rem',
+              background:'#eff6ff',color:'#1e3a8a',fontSize:'.8rem',lineHeight:1.5
+            }}>
+              <Info aria-hidden="true" style={{width:'1rem',height:'1rem',flexShrink:0,marginTop:'.1rem'}}/>
+              <span>Help is available as explanatory text and can be read without submitting or changing an application.</span>
+            <span>Close the explainer to return to your form without altering any entered values.</span>
+            <span>Ask the responsible office when the meaning of a field remains uncertain.</span>
+            <span>Do not share private credentials while requesting clarification.</span>
+            <span>Explanations are available for reading only and do not auto-fill application fields.</span>
+            <span>Check the label and any nearby hint text on the original form.</span>
+            <span>Select a field to see a plain-language explanation. Help text explains wording only;
+                it does not decide whether a field is compulsory or replace the official form instructions.</span>
+            </div>
+
+          <ul style={{margin:'0.55rem 0 0',paddingLeft:'1.15rem',fontSize:'.82rem',lineHeight:1.6,color:'#334155'}}>
+            <li>Use the exact field label printed on the form when searching.</li>
+            <li>Check the issuing authority's instructions for examples and accepted formats.</li>
+            <li>Do not assume a field is optional merely because the explainer has no matching entry.</li>
+          </ul>
+          <p style={{margin:'.45rem 0 0',fontSize:'.78rem',lineHeight:1.5,color:'#64748b'}}>
+            The explanation is informational only. It does not submit data, change a form, or
+            replace help from the department that issued the form.
+          </p>
           </div>
           <button
             type="button"
@@ -109,7 +134,42 @@ export default function FormFieldGuidanceModal({
         </div>
 
         {/* Modal Body */}
+      <style>{`
+  .form-field-guidance-tooltip{display:flex;align-items:flex-start;gap:.55rem;border-radius:.55rem}
+  .form-field-guidance-tooltip strong{font-weight:800}
+  .form-field-guidance-tooltip p{margin:0;line-height:1.55}
+  .form-field-guidance-tooltip button{min-height:2.5rem}
+  .form-field-guidance-tooltip :focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+  @media(max-width:560px){
+    .form-field-guidance-tooltip{font-size:.82rem;flex-direction:column}
+    .form-field-guidance-tooltip button{width:100%;justify-content:center}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .form-field-guidance-tooltip *{transition:none!important;animation:none!important}
+  }
+  @media(forced-colors:active){
+    .form-field-guidance-tooltip{border:1px solid CanvasText;background:Canvas;color:CanvasText}
+  }
+`}</style>
+        <p id="form-field-tooltip-note" style={{
+          margin:'0 1.5rem',padding:'.65rem .8rem',borderLeft:'3px solid #2563eb',
+          background:'#f8fafc',color:'#334155',fontSize:'.82rem',lineHeight:1.55
+        }}>
+          <strong>Field help:</strong> choose the closest matching label, or search for the wording
+          printed on your form. If a term is not listed, use the official form instructions rather
+          than guessing. You can close this panel without changing or submitting the form.
+        </p>
         <div style={{ padding: '1.25rem 1.5rem', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+          <div role="note" aria-label="Using contextual field explanations" style={{
+            display:'grid',gap:'.35rem',padding:'.7rem .85rem',border:'1px solid #dbeafe',
+            borderRadius:'.55rem',background:'#f8fbff',color:'#334155',fontSize:'.8rem',lineHeight:1.55
+          }}>
+            <strong>How to use this help</strong>
+            <span>Match the wording on your application form to the field name shown in this guide.</span>
+            <span>Compare the explanation with the official instructions before entering a value.</span>
+            <span>If the field asks for a document or identifier you do not have, contact the issuing authority rather than entering unrelated details.</span>
+            <span>These explanations are general language support and do not establish eligibility or guarantee acceptance of an application.</span>
+          </div>
           {/* Safety & Non-Submission Disclaimer */}
           <div
             style={{
