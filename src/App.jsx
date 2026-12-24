@@ -422,6 +422,7 @@ const DigitalEvidenceLockerWorkspace = lazy(() => import('./pages/DigitalEvidenc
 const RedactedSharingRoomWorkspace = lazy(() => import('./pages/RedactedSharingRoomWorkspace'));
 const CaseCollaborationWorkspace = lazy(() => import('./components/caseCollaboration/CaseCollaborationWorkspace'));
 const JourneyBenchmarkPage = lazy(() => import('./pages/JourneyBenchmarkPage'));
+const DeviceNavigator = lazy(() => import('./components/deviceLifecycle/DeviceNavigator'));
 const Services = lazy(() => import('./pages/Services'));
 const ApplicationStatusGuidePage = lazy(() => import('./pages/ApplicationStatusGuidePage'));
 const SearchQueryRecoveryWorkspace = lazy(() => import('./pages/SearchQueryRecoveryWorkspace'));
@@ -564,6 +565,7 @@ function AppRoot() {
                             <Route path="/signup/sso-callback" element={<SSOCallback />} />
                             <Route path="/verify-email" element={<VerifyEmail />} />
                             <Route path="/assistant" element={<Assistant />} />
+                            <Route path="/assistive-device-lifecycle" element={<DeviceNavigator />} />
                             <Route path="/services" element={<Suspense fallback={<ServicesFallback />}><Services /></Suspense>} />
                             <Route path="/search-recovery" element={<SearchQueryRecoveryWorkspace />} />
                             <Route path="/query-understanding" element={<SearchQueryRecoveryWorkspace />} />
