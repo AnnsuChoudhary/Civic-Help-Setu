@@ -47,7 +47,6 @@ const PublicFerryDisruptionBoardPage = lazy(() => import('./pages/PublicFerryDis
 const PdsInspectionDisclosureViewer = lazy(() => import('./pages/PdsInspectionDisclosureViewer'));
 const SeniorPensionLifeCertificateGuide = lazy(() => import('./pages/SeniorPensionLifeCertificateGuide'));
 const NSOC26GuideCatalogue = lazy(() => import('./pages/NSOC26GuideCatalogue'));
-const StreetTreeHazardReportingWorkspace = lazy(() => import('./pages/StreetTreeHazardReportingWorkspace'));
 const RationHouseholdCorrectionGuide = lazy(() => import('./pages/RationHouseholdCorrectionGuide'));
 const RationPortabilityTroubleshooter = lazy(() => import('./pages/RationPortabilityTroubleshooter'));
 const EWasteCollectionLocatorPage = lazy(() => import('./pages/EWasteCollectionLocatorPage'));
@@ -300,6 +299,7 @@ const StudentCampusElectricityComplaintGuidePage = lazy(() => import('./pages/St
 const RecordsRequestTrackerPage = lazy(() => import('./pages/RecordsRequestTrackerPage'));
 const AddressChangePlanner = lazy(() => import('./pages/AddressChangePlanner'));
 const FloodPreparednessChecklistPage = lazy(() => import('./pages/FloodPreparednessChecklistPage'));
+const StreetTreeHazardReportingWorkspace = lazy(() => import('./pages/StreetTreeHazardReportingWorkspace'));
 const PwdDisasterSupportPage = lazy(() => import('./pages/PwdDisasterSupportPage'));
 const FormFieldExplainerAssistant = lazy(() => import('./pages/FormFieldExplainerAssistant'));
 const FormFieldTranslationMemoryWorkspace = lazy(() => import('./pages/FormFieldTranslationMemoryWorkspace'));
@@ -1034,6 +1034,7 @@ function AppRoot() {
                             <Route path="/cyber-safety-escape-room" element={<CyberSafetyEscapeRoomPage />} />
                             <Route path="/defend-service-account" element={<CyberSafetyEscapeRoomPage />} />
                             <Route path="/cyber-escape-room" element={<CyberSafetyEscapeRoomPage />} />
+                            <Route path="/public-street-tree-hazard-reporting" element={<StreetTreeHazardReportingWorkspace />} />
                             <Route path="/outbreak-info-simulator" element={<OutbreakInfoSimulatorPage />} />
                             <Route path="/public-health-outbreak-simulator" element={<OutbreakInfoSimulatorPage />} />
                             <Route path="/signal-vs-rumour" element={<OutbreakInfoSimulatorPage />} />
@@ -1447,7 +1448,6 @@ function AppRoot() {
                             <Route path="/pds-inspection-disclosure" element={<PdsInspectionDisclosureViewer />} />
                             <Route path="/nsoc26-guides" element={<NSOC26GuideCatalogue />} />
                             <Route path="/nsoc26-guides/:issueId" element={<NSOC26GuideCatalogue />} />
-                            <Route path="/public-street-tree-hazard-reporting" element={<StreetTreeHazardReportingWorkspace />} />
                             <Route path="/senior-pension-life-certificate" element={<SeniorPensionLifeCertificateGuide />} />
                             <Route path="/ration-household-correction" element={<RationHouseholdCorrectionGuide />} />
                             <Route path="/ration-portability-troubleshooter" element={<RationPortabilityTroubleshooter />} />
