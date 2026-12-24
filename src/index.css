@@ -2910,3 +2910,57 @@ summary:focus-visible,
     box-shadow: none;
   }
 }
+
+/* Offline emergency card print output (#5118). */
+@media print {
+  .offline-card-print-toolbar button,
+  .offline-card-language-note,
+  .offline-card-print-toolbar p,
+  .navbar,
+  nav,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  .offline-card-print-toolbar {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .offline-emergency-card,
+  [data-offline-emergency-card],
+  .offline-card-public-view {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    color: #111 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    border: 1px solid #777 !important;
+  }
+
+  .offline-emergency-card *,
+  [data-offline-emergency-card] *,
+  .offline-card-public-view * {
+    color: #111 !important;
+    background-color: transparent !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+  }
+
+  .offline-emergency-card article,
+  .offline-card-public-view article,
+  .offline-card-public-view li {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .offline-card-public-view a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 8pt;
+    overflow-wrap: anywhere;
+  }
+}
