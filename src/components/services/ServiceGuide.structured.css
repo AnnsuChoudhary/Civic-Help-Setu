@@ -78,3 +78,15 @@
  .service-guide__facts dt,.service-guide__facts dd{font-size:.88rem}
  .service-guide__block h3{overflow-wrap:anywhere}
 }
+
+.service-guide__block{scroll-margin-top:5rem}
+.service-guide__block h3{line-height:1.35;overflow-wrap:anywhere}
+.service-guide__block p{max-width:78ch}
+.service-guide__block ul,.service-guide__block ol{line-height:1.65}
+.service-guide__block li+li{margin-top:.3rem}
+.service-guide__facts dd{overflow-wrap:anywhere}
+.service-guide__facts dt{overflow-wrap:anywhere}
+@media(max-width:640px){.service-guide__block{scroll-margin-top:1rem}}
+@media(max-width:640px){.service-guide__block p{font-size:.93rem}}
+@media(max-width:640px){.service-guide__block li{font-size:.92rem}}
+@media(max-width:420px){.service-guide__header h2{font-size:1.2rem}}
