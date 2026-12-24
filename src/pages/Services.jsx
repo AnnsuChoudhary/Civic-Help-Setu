@@ -362,7 +362,24 @@ const Services = () => {
 @media(prefers-contrast:more){.service-search-loading-status{font-weight:700}}
 @media(forced-colors:active){.service-search-loading-status{color:CanvasText}.service-search-loading-dot{background:CanvasText}}
 
-      `}</style>
+      
+.service-search-loading-status{max-width:100%;overflow-wrap:anywhere}
+.service-search-loading-status span{max-width:100%;white-space:normal}
+.service-search-loading-dot{flex:0 0 auto;vertical-align:middle}
+.services-page-container [aria-busy="true"]{cursor:progress}
+.services-page-container [aria-busy="true"] .service-card{opacity:.78;pointer-events:none}
+.services-page-container [aria-busy="false"] .service-card{opacity:1}
+@keyframes service-search-pulse{from{opacity:.35;transform:scale(.85)}to{opacity:1;transform:scale(1.1)}}
+.services-page-container [aria-busy="true"] .service-search-loading-dot{animation:service-search-pulse 1s ease-in-out infinite alternate}
+@media(max-width:640px){.service-search-loading-status{font-size:.78rem;padding-inline:.25rem}}
+@media(max-width:420px){.service-search-loading-status{font-size:.76rem;margin-block:.35rem}}
+@media(prefers-reduced-motion:reduce){.services-page-container [aria-busy="true"] .service-card,.services-page-container [aria-busy="true"] .service-search-loading-dot{transition:none;animation:none}}
+@media(prefers-contrast:more){.service-search-loading-status{font-weight:700}}
+@media(forced-colors:active){.service-search-loading-status{color:CanvasText}.service-search-loading-dot{background:CanvasText;border:1px solid CanvasText}}
+.service-search-loading-status[aria-live="polite"]{contain:layout style}
+.service-search-loading-status:empty{display:block;min-height:1.25rem}
+.service-search-loading-status span{line-height:1.5;overflow-wrap:anywhere}
+`}</style>
       <div className="container">
         {/* Standard Page Header */}
         <StandardPageHeader
