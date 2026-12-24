@@ -79,7 +79,7 @@ export default function PensionFollowUpAndExportPanel({ workspace, onAdd, onTogg
       {notice && <p role="status" className="mt-2 text-sm text-emerald-800">{notice}</p>}
 
       <div className="mt-5">
-        <h4 className="font-semibold text-slate-900">Upcoming open follow-ups</h4>
+        <h4 className="font-semibold text-slate-900">Open follow-ups (including overdue)</h4>
         {upcoming.length === 0 ? (
           <p className="mt-2 rounded-lg border border-dashed border-slate-300 p-4 text-sm text-slate-500">No upcoming open reminders.</p>
         ) : (
