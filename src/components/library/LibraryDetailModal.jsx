@@ -154,7 +154,7 @@ export default function LibraryDetailModal({
             </div>
           ) : (
             <p style={{ fontSize: '0.875rem', color: 'var(--text-tertiary)', fontStyle: 'italic' }}>
-              Official statutory fee schedule is unavailable from published records. Please verify directly with the librarian at the circulation desk.
+               {library.membershipSummary || 'Official statutory fee schedule is unavailable from published records. Please verify directly with the librarian at the circulation desk.'}
             </p>
           )}
 

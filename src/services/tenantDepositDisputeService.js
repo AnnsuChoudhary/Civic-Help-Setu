@@ -49,7 +49,7 @@ export const ALLOWED_REVIEWER_ROLES = Object.freeze([
   'admin',
 ]);
 
-export const DEFAULT_REFERENCE_DATE = '2026-12-23';
+export const DEFAULT_REFERENCE_DATE = new Date().toISOString().slice(0, 10);
 
 const PROHIBITED_PII_PATTERNS = [
   {
@@ -223,6 +223,8 @@ export function evaluateRuleAuthoritativeStatus(
   const isFutureEffective = effectiveMs !== null && refMs !== null && effectiveMs > refMs;
   const isStaleVerification =
     verificationAgeDays === null || verificationAgeDays > STALE_VERIFICATION_DAYS;
+  const isFutureVerification = verificationAgeDays !== null && verificationAgeDays < 0;
+  const hasInvalidPeriod = effectiveMs === null || (Boolean(expiresAt) && expiresMs === null);
   const isExpiringSoon =
     !isStaleVerification &&
     verificationAgeDays !== null &&
@@ -244,7 +246,9 @@ export function evaluateRuleAuthoritativeStatus(
 
   if (!safeSourceUrl) warningReasons.push('Missing or invalid official source URL');
   if (!effectiveDate) warningReasons.push('Missing effective date');
+  else if (hasInvalidPeriod) warningReasons.push('Invalid source validity dates');
   if (!lastVerifiedAt) warningReasons.push('Missing last-verified date');
+  if (isFutureVerification) warningReasons.push('Verification date is in the future');
   if (linkHealth === LINK_HEALTH_STATUS.STALE_LINK || linkHealth === LINK_HEALTH_STATUS.UNREACHABLE) {
     warningReasons.push(`Official source link status is ${linkHealth}`);
   }
@@ -280,9 +284,11 @@ export function evaluateRuleAuthoritativeStatus(
   let authoritativeStatus = rule.verificationStatus || VERIFICATION_STATUS.UNVERIFIED;
   if (hasConflict) {
     authoritativeStatus = VERIFICATION_STATUS.CONFLICTING;
+  } else if (isFutureVerification) {
+    authoritativeStatus = VERIFICATION_STATUS.UNVERIFIED;
   } else if (
     !safeSourceUrl ||
-    !effectiveDate ||
+    hasInvalidPeriod ||
     !lastVerifiedAt ||
     rule.verificationStatus === VERIFICATION_STATUS.INCOMPLETE
   ) {
@@ -298,6 +304,7 @@ export function evaluateRuleAuthoritativeStatus(
 
   let sourceExpiryWarning = 'NONE';
   if (hasConflict) sourceExpiryWarning = 'CONFLICT';
+  else if (isFutureVerification) sourceExpiryWarning = 'INCOMPLETE';
   else if (isChangedSuperseded) sourceExpiryWarning = 'CHANGED_RULE';
   else if (
     linkHealth === LINK_HEALTH_STATUS.STALE_LINK ||
@@ -319,6 +326,8 @@ export function evaluateRuleAuthoritativeStatus(
     !isExpired &&
     !isFutureEffective &&
     !isStaleVerification &&
+    !isFutureVerification &&
+    !hasInvalidPeriod &&
     !isStaleOrBrokenLink &&
     !isChangedSuperseded &&
     !hasConflict;
@@ -354,6 +363,8 @@ export function projectSafeRuleView(
   const status = evaluateRuleAuthoritativeStatus(rule, { referenceDate, allRules });
   return {
     ...rule,
+    ruleSummary: status.canExposeMetrics ? rule.ruleSummary : 'Source details need confirmation before relying on this rule.',
+    plainSummary: status.canExposeMetrics ? rule.plainSummary : 'Check the official source with the relevant authority.',
     evaluation: status,
     displayedDepositCapInfo: status.canExposeMetrics
       ? rule.depositCapInfo
@@ -378,7 +389,8 @@ export function projectSafeRuleView(
  */
 export function classifyDispute({
   hasEssentialServiceShutoff = false,
-  hasWrittenRegisteredAgreement = true,
+  hasWrittenRegisteredAgreement = null,
+  arrangement = 'unknown',
   isPreLitigationMediationPreferred = false,
   isOutsideRentActThreshold = false,
   pathwayHint = 'DEPOSIT_WITHHELD_AFTER_VACATING',
@@ -399,8 +411,6 @@ export function classifyDispute({
 
   if (
     isPreLitigationMediationPreferred ||
-    isOutsideRentActThreshold ||
-    !hasWrittenRegisteredAgreement ||
     pathwayHint === 'PRE_LITIGATION_LEGAL_AID'
   ) {
     const meta = DISPUTE_CLASSIFICATION.CIVIL_OR_PRE_LITIGATION_MEDIATION;
@@ -414,7 +424,21 @@ export function classifyDispute({
           ? pathwayHint
           : 'PRE_LITIGATION_LEGAL_AID',
       guidanceNote:
-        'When a lease is unregistered, exceeds legacy Rent Act thresholds, or you prefer non-adversarial settlement first, combine a written refund demand with DLSA / Lok Adalat pre-litigation conciliation or civil recovery guidance.',
+        'If you prefer to explore settlement, ask the legal-services authority about pre-litigation assistance. A qualified adviser can help identify any court route.',
+    };
+  }
+
+  if (isOutsideRentActThreshold || hasWrittenRegisteredAgreement !== true || !['tenancy', 'licence'].includes(arrangement) ||
+    (arrangement === 'licence' && stateClassificationHint === 'STATUTORY_RENT_AUTHORITY') || ![
+    'STATUTORY_RENT_AUTHORITY', 'RENT_CONTROLLER_OR_COMPETENT_AUTHORITY',
+  ].includes(stateClassificationHint)) {
+    return {
+      classificationId: 'NEEDS_CONFIRMATION',
+      label: 'Forum needs confirmation',
+      plainLabel: 'The right office is not yet known',
+      competentForum: 'Confirm the applicable state law and forum with a legal-services authority or qualified adviser.',
+      recommendedPathway: pathwayHint,
+      guidanceNote: 'Agreement details and local law can affect the route. Missing documents or a suspected exemption do not determine the forum.',
     };
   }
 
@@ -430,7 +454,7 @@ export function classifyDispute({
           ? pathwayHint
           : 'DEPOSIT_WITHHELD_AFTER_VACATING',
       guidanceNote:
-        'Check your State Rent Control / Leave & Licence statute: Rent Controllers handle statutory rent deposits (when receipts/rent are refused), while Small Causes/Civil Courts or DLSA Lok Adalat handle contractual deposit recovery.',
+      'Ask the state authority or a legal-services adviser whether the rent-control or licence process covers this dispute. A monetary deposit claim may need a different forum.',
     };
   }
 
@@ -445,7 +469,7 @@ export function classifyDispute({
         ? pathwayHint
         : 'DEPOSIT_WITHHELD_AFTER_VACATING',
     guidanceNote:
-      'In States with an enacted modern Tenancy Act, prepare your registered tenancy agreement, handover evidence ledger, and written demand before approaching the designated District Rent Authority.',
+      'A state tenancy authority may be a starting point if the applicable law covers the property and claim. Confirm its jurisdiction before approaching it.',
   };
 }
 
@@ -454,7 +478,7 @@ export function classifyDispute({
  * official Rent Authority + Legal Aid routes strictly from dated, verified sources.
  */
 export function buildLayeredDisputePlan({
-  state = 'Tamil Nadu',
+  state = '',
   district = '',
   pathway = 'DEPOSIT_WITHHELD_AFTER_VACATING',
   triageInput = {},
@@ -483,7 +507,7 @@ export function buildLayeredDisputePlan({
       }
       if (rule.scopeTier === RULE_SCOPE_TIER.LOCAL) {
         if (rule.geography?.state !== state) return false;
-        if (!district) return true;
+        if (!district || !matchesPathway(rule)) return false;
         return (
           !rule.geography?.district ||
           rule.geography.district.toLowerCase() === district.trim().toLowerCase()
@@ -746,6 +770,9 @@ export function buildPrintableCaseSummary({
       checked: Boolean(checklistProgress[item.id]),
     })),
     evidenceLedger: sanitizedEvidence,
+    documentIndex: sanitizedEvidence.map(({ id, category, title, eventDate, status }) => ({
+      id, category, title, date: eventDate || '', status,
+    })).sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999')),
     applicationRefs,
     milestones: [...milestones].sort((a, b) =>
       String(a.date || '').localeCompare(String(b.date || ''))
@@ -794,6 +821,11 @@ export function exportCaseSummaryMarkdown(summary) {
     );
   }
 
+  lines.push('', '## Document Index');
+  if (!summary.documentIndex?.length) lines.push('- No documents indexed');
+  else for (const item of summary.documentIndex) {
+    lines.push(`- ${item.date || 'Undated'} | ${item.category} | ${item.title} | ${item.status}`);
+  }
   lines.push('', '## Private Evidence Ledger');
   if (!summary.evidenceLedger?.length) {
     lines.push('- No evidence records logged');
