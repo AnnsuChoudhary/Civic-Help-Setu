@@ -164,6 +164,7 @@ export default function MultilingualGlossaryPage() {
   } = result;
 
   return (
+    <>
     <style>{`
         .civic-glossary-entry{display:grid;gap:.85rem;border-inline-start:4px solid var(--accent-main);line-height:1.65;overflow-wrap:anywhere}
         .civic-glossary-entry h2{font-size:clamp(1.15rem,2.5vw,1.4rem);line-height:1.3;letter-spacing:-.01em;color:var(--text-primary)}
@@ -554,22 +555,6 @@ export default function MultilingualGlossaryPage() {
         ))}
       </div>
     </main>
+    </>
   );
-}<style>{`
-.civic-glossary-entry{box-sizing:border-box}
-.civic-glossary-entry h2{overflow-wrap:anywhere}
-.civic-glossary-entry p{max-width:72ch}
-.civic-glossary-entry .glossary-example{margin-top:.6rem}
-.civic-glossary-entry .glossary-definition-label{line-height:1.4}
-.civic-glossary-entry [role="note"]{line-height:1.55}
-.civic-glossary-entry button{min-width:2.75rem}
-@media(max-width:480px){
- .civic-glossary-entry{padding:.75rem!important}
- .civic-glossary-entry h2{font-size:1.05rem}
- .civic-glossary-entry p{font-size:.9rem}
 }
-@media(forced-colors:active){
- .civic-glossary-entry{forced-color-adjust:auto}
- .civic-glossary-entry h2{color:CanvasText}
-}
-`}</style>
