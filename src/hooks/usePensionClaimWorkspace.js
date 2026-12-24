@@ -22,7 +22,6 @@ export default function usePensionClaimWorkspace() {
   const workspaceRef = useRef(workspace);
   const [storageNotice, setStorageNotice] = useState('');
   const [lastSavedAt, setLastSavedAt] = useState(workspace.updatedAt);
-  const [revision, setRevision] = useState(0);
 
   const commit = useCallback((updater) => {
     const current = workspaceRef.current;
@@ -32,7 +31,6 @@ export default function usePensionClaimWorkspace() {
     setWorkspace(result.workspace);
     setStorageNotice(result.saved ? '' : result.reason);
     if (result.saved) setLastSavedAt(result.workspace.updatedAt);
-    setRevision((value) => value + 1);
   }, []);
 
   useEffect(() => {
