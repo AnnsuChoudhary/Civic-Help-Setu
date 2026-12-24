@@ -153,6 +153,7 @@ const StudentTransportSafetyGuidePage = lazy(() => import('./pages/StudentTransp
 const WaterBillVisualizerPage = lazy(() => import('./pages/WaterBillVisualizerPage'));
 const StudentConnectivityGuidePage = lazy(() => import('./pages/StudentConnectivityGuidePage'));
 const ServiceDetails = lazy(() => import('./pages/ServiceDetails'));
+const EmploymentExchangeRenewalWorkspace = lazy(() => import('./pages/EmploymentExchangeRenewalWorkspace'));
 const MarriageRegistrationCorrectionGuide = lazy(() => import('./pages/MarriageRegistrationCorrectionGuide'));
 const SeniorCitizenIdentityCardDirectory = lazy(() => import('./pages/SeniorCitizenIdentityCardDirectory'));
 const StudentExamFeeRefundGuide = lazy(() => import('./pages/StudentExamFeeRefundGuide'));
@@ -851,6 +852,7 @@ function AppRoot() {
                             <Route path="/services/:serviceId/complaint-coach" element={<ComplaintQualityCoachWorkspace />} />
                             {/* Civic case collaboration space with granular, revocable sharing */}
                             <Route path="/case-collaboration" element={<CaseCollaborationWorkspace />} />
+                            <Route path="/employment-exchange-registration-renewal" element={<EmploymentExchangeRenewalWorkspace />} />
                             <Route path="/student-support/bus-stop-accessibility-reporting" element={<StudentBusStopAccessibilityReportPage />} />
                             {/* Civic service change sandbox with shadow traffic evaluation */}
                             <Route path="/service-change-sandbox" element={<ServiceChangeSandboxWorkspace />} />
