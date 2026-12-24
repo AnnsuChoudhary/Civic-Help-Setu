@@ -303,6 +303,7 @@ const PREFIX_TARGETS = new Set([
 
 const EXPLORE_LINKS = [
   { to: '/services', labelKey: 'nav.services', fallback: 'Services', icon: BookOpen },
+  { to: '/senior-citizen-home-visits', activeTarget: '/senior-citizen-home-visits', label: 'Senior Citizen Home Visits', icon: Home },
   { to: '/accessible-building-report', activeTarget: '/accessible-building-report', label: 'Accessible Building Reports', icon: Building2 },
   { to: '/crop-insurance-claim', activeTarget: '/crop-insurance-claim', label: 'Crop Insurance Claims', icon: ShieldCheck },
   { to: '/soil-health-card-correction', activeTarget: '/soil-health-card-correction', label: 'Soil Health Card Support', icon: Leaf },
