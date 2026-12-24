@@ -217,6 +217,26 @@ const NearbyOffices = () => {
     selectedLanguages,
   ]);
 
+  const clearAllCentreFilters = () => {
+    setSearchQuery('');
+    setManualLocalityQuery('');
+    setSelectedState('');
+    setSelectedDistrict('');
+    setSelectedChannel('all');
+    setMaxRadiusKm(50);
+    setOnlyOpenNow(false);
+    setOnlyWheelchair(false);
+    setSelectedFacilities([]);
+    setSelectedLanguages([]);
+    setServiceFilter('');
+    setSelectedOffice(null);
+  };
+  const hasActiveCentreFilters = Boolean(
+    searchQuery || manualLocalityQuery || selectedState || selectedDistrict ||
+    selectedChannel !== 'all' || maxRadiusKm !== 50 || onlyOpenNow ||
+    onlyWheelchair || serviceFilter || selectedFacilities.length || selectedLanguages.length
+  );
+
   const hasAccuracyNote = userCoords && Number.isFinite(userCoords.accuracy) && userCoords.accuracy > 1000;
 
   return (
@@ -497,6 +517,46 @@ const NearbyOffices = () => {
           isLocating={locationStatus === LOCATION_STATUS.REQUESTING}
           onResetFilters={handleResetFilters}
         />
+
+
+        {hasActiveCentreFilters && (
+          <p className="nearby-centres-filter-summary" aria-live="polite" style={{
+            margin:'0 0 .65rem',fontSize:'.78rem',color:'var(--text-secondary)'
+          }}>
+            Filters currently narrow the directory. Clearing them restores the available centre
+            list while keeping your existing location permission and map view unchanged.
+          </p>
+        )}
+        <p className="sr-only" role="status" aria-live="polite">
+          {hasActiveCentreFilters ? 'Nearby centre filters are active. Use Clear all filters to restore the full directory.' : ''}
+        </p>
+        {hasActiveCentreFilters && (
+          <div style={{
+            display:'flex',alignItems:'center',justifyContent:'space-between',
+            flexWrap:'wrap',gap:'0.75rem',margin:'0.65rem 0 1rem',
+            padding:'0.7rem 0.85rem',border:'1px solid var(--border-light)',
+            borderRadius:'0.65rem',background:'var(--glass-bg)'
+          }}>
+            <div>
+              <strong style={{display:'block',fontSize:'0.86rem',color:'var(--text-primary)'}}>
+                Centre filters are active
+              </strong>
+              <span style={{fontSize:'0.78rem',color:'var(--text-secondary)'}}>
+                Clear search, service, access and distance filters without changing location permission.
+                Resetting filters does not request your location again or change the current map/list mode.
+                Your current permission state and manually chosen location are preserved.
+                Use the individual filter controls again after clearing if you want a narrower search.
+                The clear action leaves the selected display mode untouched.
+                You can immediately choose new filters after the full result list is restored.
+              </span>
+            </div>
+            <button type="button" className="btn btn-secondary"
+              onClick={clearAllCentreFilters} aria-label="Clear all nearby centre filters"
+              style={{minHeight:'2.75rem',whiteSpace:'nowrap'}}>
+              Clear all filters
+            </button>
+          </div>
+        )}
 
         {/* Accessibility & Language Coverage Filter Bar */}
         <AccessibilityFilterBar
