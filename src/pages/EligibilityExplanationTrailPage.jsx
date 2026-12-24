@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import OfficialGuidanceDisclaimer from '../components/eligibility/OfficialGuidanceDisclaimer';
+import EligibilitySourceTrailSummary from '../components/eligibility/EligibilitySourceTrailSummary';
 import { ELIGIBILITY_RULE_VERSIONS } from '../data/eligibilityRuleVersions.js';
 import { getActiveApplicantProfile, getApplicantProfiles } from '../services/applicantProfileService';
 import { CRITERION_STATE_LABELS, RESULT_STATUS_LABELS } from '../services/eligibilityCriteria';
@@ -236,6 +237,7 @@ export default function EligibilityExplanationTrailPage({ versions = ELIGIBILITY
                   {updated.map((result) => result.schemeName).join(', ')}.
                 </p>
               )}
+              <EligibilitySourceTrailSummary results={record.results} />
               {record.results.map((result) => (
                 <ResultDetails key={result.schemeId} result={result} versions={versions} />
               ))}

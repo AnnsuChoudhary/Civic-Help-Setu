@@ -36,6 +36,7 @@ const HOME_ACTIONS = [
   { id: 'check-eligibility', label: 'Check eligibility', hint: 'Explore services that may fit your situation.', to: '/eligibility' },
   { id: 'locate-office', label: 'Nearby offices', hint: 'Find a service office near you.', to: '/nearby' },
   { id: 'track-application', label: 'Track an application', hint: 'Review your saved application journey.', to: '/track' },
+  { id: 'pension-workspace', label: 'Pension family and payment workspace', hint: 'Prepare dependency, nominee and payment records.', to: '/pension-life-certificate' },
   { id: 'civic-assistant', label: 'AI assistant', hint: 'Ask a question in everyday language.', to: '/assistant' },
 ];
 
@@ -382,6 +383,71 @@ const Home = () => {
               <HomeCategoryCard key={category.id} category={category} />
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* About Civic Help Setu: frequently asked questions */}
+      <section className="section home-faq-section" aria-labelledby="about-faq-title">
+        <div className="container home-faq-container" style={{ maxWidth: '1040px' }}>
+          <div className="home-faq-heading">
+            <div className="home-faq-heading__icon" aria-hidden="true"><HelpCircle size={25} /></div>
+            <p className="home-faq-eyebrow">A little clarity goes a long way</p>
+            <h2 id="about-faq-title">Frequently asked questions</h2>
+            <p>Quick, straightforward answers about Civic Help Setu, your privacy and using public-service guides with confidence.</p>
+            <div className="home-faq-meta" aria-label="Frequently asked questions about the platform">
+              <span><Shield size={14} aria-hidden="true" /> Independent civic guidance</span>
+              <span><CheckCircle2 size={14} aria-hidden="true" /> Clear and practical answers</span>
+            </div>
+          </div>
+          <div className="home-faq-list">
+            {[
+              { question: 'Is Civic Help Setu a government website?', answer: 'No. Civic Help Setu is an independent civic-tech information platform and is not affiliated with or endorsed by a government department.' },
+              { question: 'Can this platform approve an application or benefit?', answer: 'No. It provides preparation guidance, checklists and links. Applications, eligibility decisions and payments remain with the responsible authority.' },
+              { question: 'Where should I verify current requirements?', answer: 'Use the official department, regulator or authorised service portal linked from the relevant guide. Confirm deadlines, fees and document rules before acting.' },
+              { question: 'Does the platform need my passwords or OTPs?', answer: 'No. Never share passwords, OTPs, Aadhaar credentials, bank login details or complete identity documents in a guide, feedback form or chat.' },
+              { question: 'How can I report an outdated or confusing guide?', answer: 'Use the feedback link in the site footer or open the structured feedback workspace. Include the guide title and issue, not sensitive personal data.' },
+              { question: 'Can I use the guides on a phone or with assistive technology?', answer: 'The platform aims to support responsive layouts, keyboard navigation and accessible labels. Report any barrier through the feedback workspace.' },
+              { question: 'Are all service details guaranteed to be current?', answer: 'No. Government rules, fees, forms and timelines can change. Check the linked official source and its publication date before taking action.' },
+              { question: 'Does Civic Help Setu collect application fees?', answer: 'No. Payments, where applicable, must be made only through the official department or authorised service channel.' },
+              { question: 'Can I upload private documents to ask for help?', answer: 'Avoid uploading identity documents, bank statements, passwords, OTPs or sensitive records. Use general descriptions when asking for guidance.' },
+              { question: 'What should I do if a link does not work?', answer: 'Use the department name in the guide to locate its official website independently, and send feedback so maintainers can review the link.' },
+              { question: 'Does a checklist mean my application is complete?', answer: 'No. A checklist is a preparation aid only. The receiving authority decides whether the application and supporting evidence are complete.' },
+              { question: 'Can I request help without enabling location?', answer: 'Yes. Nearby-centre guidance supports manual locality searches. Precise location access is optional and should be requested only with your consent.' },
+              { question: 'Can I use the platform in place of an official helpline?', answer: 'No. For urgent, emergency or time-critical matters, contact the responsible public authority or emergency service directly.' },
+              { question: 'What if I find conflicting instructions?', answer: 'Check the publication date and jurisdiction of each source. Ask the department for written clarification when the difference affects your application.' },
+              { question: 'Can I save a checklist for later?', answer: 'Some workspaces provide local preparation or saved-item features. Check the information shown by the individual tool and avoid storing sensitive identifiers.' },
+              { question: 'Does feedback guarantee a correction?', answer: 'No. Feedback is reviewed by maintainers and may be prioritised based on evidence, clarity and available project capacity.' },
+              { question: 'Who makes the final decision on a public benefit?', answer: 'The government department or authorised institution responsible for the scheme makes the official decision, not this information platform.' },
+              { question: 'Does the platform provide legal advice?', answer: 'No. Guides explain public information and possible preparation steps. For legal advice about an individual matter, contact a qualified professional or recognised legal aid service.' },
+              { question: 'Can I ask a department to correct my record here?', answer: 'No. Record corrections must be requested through the official authority. The platform can help you find preparation guidance and relevant official links.' },
+              { question: 'What should I do before visiting an office?', answer: 'Check the office address, opening hours, appointment requirements, accessibility arrangements and current document list using official information.' },
+              { question: 'Are nearby-centre results official endorsements?', answer: 'No. Directory results are discovery information only. Confirm that a centre provides the service you need before travelling or sharing documents.' },
+              { question: 'How can I help improve the project?', answer: 'You can report confusing guidance, broken links or accessibility barriers through the feedback link and contribute through the open-source project.' },
+              { question: 'Can Civic Help Setu contact an office on my behalf?', answer: 'No. The platform provides information and preparation tools. Visitors must contact the responsible office through its published official channels.' },
+              { question: 'Should I pay an agent who promises approval?', answer: 'Be cautious of unofficial guarantees. Use only fees and payment channels published by the responsible department or authorised service provider.' },
+              { question: 'What if I need an accessible way to complete a process?', answer: 'Check the relevant guide for accessibility information and contact the responsible office to confirm available accommodations before visiting.' },
+              { question: 'Does a saved checklist contain official records?', answer: 'No. A saved checklist is a personal preparation aid and should not be treated as a receipt, certificate, application acknowledgement or government record.' },
+              { question: 'Can the platform explain every local rule?', answer: 'Coverage varies by service and jurisdiction. Use the official local authority source for local forms, fees, deadlines and exceptions.' },
+              { question: 'What information should I include in feedback?', answer: 'Include the page title, the step that needs attention and a public source link if available. Leave out personal identifiers and confidential documents.' },
+              { question: 'How are eligibility results calculated?', answer: 'The eligibility tools compare the answers entered with available guidance. They are indicative and do not replace official scrutiny or a written decision.' },
+              { question: 'Can the platform guarantee a service deadline?', answer: 'No. Timelines depend on the responsible department, local rules, workload and the completeness of the application.' },
+              { question: 'Is the content a substitute for a department notification?', answer: 'No. The official notification and instructions published by the responsible authority take precedence over this guide.' },
+              { question: 'Can I use this website for another state or district?', answer: 'Some services have jurisdiction-specific requirements. Confirm that the guide applies to the state, district and authority handling your request.' },
+              { question: 'Will the platform send me a government approval message?', answer: 'No. Official acknowledgements and decisions are issued by the responsible department through its own channels.' },
+              { question: 'Does this site store my official application?', answer: 'No. This FAQ does not create or store a government application. Use the relevant official portal for submission and acknowledgement.' },
+              { question: 'Can I rely on old screenshots or forwarded messages?', answer: 'No. Verify deadlines, eligibility and fees against the current official source before acting.' },
+              { question: 'Is the FAQ itself a government notification?', answer: 'No. These answers describe the platform and its limits; they do not create legal rules or official policy.' },
+              { question: 'Does the platform guarantee a response time?', answer: 'No. Response times depend on the official department or the project maintainers receiving feedback.' },
+              { question: 'Can I use the FAQ to challenge a decision?', answer: 'No. Follow the official review or appeal process described by the authority that issued the decision.' },
+              { question: 'Does using a guide replace checking the official portal?', answer: 'No. Recheck the official portal before every submission because forms, fees and procedures can change.' },
+            ].map((item) => (
+              <details key={item.question} className="home-faq-item" style={{ background: 'var(--bg-surface, var(--bg-main))' }}>
+                <summary className="home-faq-item__question">{item.question}</summary>
+                <p className="home-faq-item__answer">{item.answer}</p>
+              </details>
+            ))}
+          </div>
+          <p className="home-faq-disclaimer"><Shield size={15} aria-hidden="true" /> Information is general guidance. Always follow the latest instructions published by the responsible authority.</p>
         </div>
       </section>
 
