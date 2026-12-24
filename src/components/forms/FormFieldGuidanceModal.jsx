@@ -137,6 +137,10 @@ export default function FormFieldGuidanceModal({
             borderRadius:'.6rem',background:'#f8fafc',color:'#334155',fontSize:'.8rem',lineHeight:1.55
           }}>
             <strong>Before you submit a form</strong>
+            <span>Use the same spelling and document name that appears in the current form version.</span>
+            <span>When a form uses conditional sections, review the instructions shown after each selection.</span>
+            <span>Keep a copy of the completed form and any receipt using the issuing portal's supported process.</span>
+
             <ul style={{margin:0,paddingLeft:'1.15rem'}}>
               <li>Look for a visible asterisk or an explicit required label.</li>
               <li>Read any field-specific instruction beside the input.</li>
