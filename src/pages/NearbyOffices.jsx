@@ -543,6 +543,7 @@ const NearbyOffices = () => {
               </strong>
               <span style={{fontSize:'0.78rem',color:'var(--text-secondary)'}}>
                 Clear search, service, access and distance filters without changing location permission.
+                Resetting filters does not request your location again or change the current map/list mode.
               </span>
             </div>
             <button type="button" className="btn btn-secondary"
