@@ -428,6 +428,8 @@ const Home = () => {
               { question: 'Is the content a substitute for a department notification?', answer: 'No. The official notification and instructions published by the responsible authority take precedence over this guide.' },
               { question: 'Can I use this website for another state or district?', answer: 'Some services have jurisdiction-specific requirements. Confirm that the guide applies to the state, district and authority handling your request.' },
               { question: 'Will the platform send me a government approval message?', answer: 'No. Official acknowledgements and decisions are issued by the responsible department through its own channels.' },
+              { question: 'Does this site store my official application?', answer: 'No. This FAQ does not create or store a government application. Use the relevant official portal for submission and acknowledgement.' },
+              { question: 'Can I rely on old screenshots or forwarded messages?', answer: 'No. Verify deadlines, eligibility and fees against the current official source before acting.' },
             ].map((item) => (
               <details key={item.question} className="rounded-xl border border-slate-200 p-4" style={{ background: 'var(--bg-surface, var(--bg-main))' }}>
                 <summary className="cursor-pointer font-semibold" style={{ color: 'var(--text-primary)' }}>{item.question}</summary>
