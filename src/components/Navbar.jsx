@@ -362,6 +362,7 @@ const EXPLORE_LINKS = [
   { to: '/inclusive-education-locator', label: 'Inclusive Education Locator', icon: GraduationCap },
   { to: '/unclaimed-property-guide', label: 'Unclaimed Property Guide', icon: Landmark },
   { to: '/fare-revision-explainer', labelKey: 'nav.fareRevisionExplainer', fallback: 'Transit Fare Revision Explainer', icon: MapPin },
+  { to: '/bus-route-diversion-verification-guide', label: "Public Bus Route Diversion Notice Verification and Passenger Enquiry", icon: Route },
   { to: '/bus-pass-navigator', labelKey: 'nav.busPassNavigator', fallback: 'Bus Pass & Concession Navigator', icon: BusFront },
   { to: '/school-transfer-guide', label: 'School Transfer & Equivalence', icon: GraduationCap },
   { to: '/exam-accommodation-planner', label: 'Exam Accommodation Planner', icon: FileText },
