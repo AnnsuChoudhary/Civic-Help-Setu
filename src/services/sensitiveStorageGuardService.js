@@ -658,6 +658,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated private clinical establishment explorer stage, disclosure checklist ticks, and sanitized non-PII notes (zero OTPs, passwords, Aadhaar, ABHA, PAN, phone, email, or patient records)'
   },
+  'chs_public_childcare_explorer_v1': {
+    owner: 'Civic/PublicChildcareExplorer',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored when explicit device-local consent is enabled; supports sanitized JSON draft export, immediate deletion, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated public childcare explorer caregiver checklist ticks and facility-level observation notes (zero children names, images/videos, DOBs, individual attendance logs, OTPs, passwords, Aadhaar, PAN, phone, or email)'
+  },
   'chs_patient_rights_records_v1': {
     owner: 'Civic/PatientRightsMedicalRecordWorkflow',
     storageType: 'localStorage',
