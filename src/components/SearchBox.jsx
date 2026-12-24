@@ -90,6 +90,12 @@ const SearchBox = ({
         @media(max-width:420px){.search-box-clear{padding:.4rem;min-width:2.75rem}}
         @media(prefers-contrast:more){.search-box-clear{border-width:2px}}
         @media(forced-colors:active){.search-box-clear:hover{background:Highlight;color:HighlightText}}
+
+        .search-box-clear:focus-visible{box-shadow:0 0 0 2px var(--bg-main)}
+        .search-box-clear[aria-label]{user-select:none}
+        .search-box-clear svg{stroke-width:2.25}
+        @media(min-width:900px){.search-box-clear{min-width:2.65rem;min-height:2.65rem}}
+        @media(forced-colors:active){.search-box-clear svg{stroke:ButtonText}}
 </style>
       <form onSubmit={handleSearch} style={{ position: 'relative', width: '100%' }}>
         <div
