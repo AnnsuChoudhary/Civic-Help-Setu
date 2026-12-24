@@ -56,3 +56,25 @@
  .service-guide__header{flex-direction:column;align-items:stretch}
  .service-guide__block,.service-guide__benefits,.service-guide__warnings{padding:.7rem}
 }
+
+/* Mobile detail layout safeguards for long names, lists and source destinations. */
+.service-guide__facts{min-width:0;display:grid;gap:.65rem}
+.service-guide__facts>div{min-width:0;padding:.65rem .75rem;border:1px solid var(--border-light);border-radius:.55rem}
+.service-guide__facts dt{font-weight:700;color:var(--text-primary);margin-bottom:.25rem}
+.service-guide__facts dd{margin:0;color:var(--text-secondary);line-height:1.6;overflow-wrap:anywhere}
+.service-guide__block img{max-width:100%;height:auto}
+.service-guide__block table{display:block;max-width:100%;overflow-x:auto}
+.service-guide__block pre{max-width:100%;overflow-x:auto;white-space:pre-wrap}
+.service-guide__block input,.service-guide__block select,.service-guide__block textarea{max-width:100%;min-width:0}
+@media(max-width:640px){
+ .service-guide__facts{grid-template-columns:1fr}
+ .service-guide__facts>div{padding:.65rem}
+ .service-guide__block p{margin-block:.5rem}
+ .service-guide__block li{padding-inline-start:.1rem}
+ .service-guide__block a{display:inline-block;max-width:100%;line-height:1.55}
+ .service-guide__block button{min-height:2.75rem}
+}
+@media(max-width:360px){
+ .service-guide__facts dt,.service-guide__facts dd{font-size:.88rem}
+ .service-guide__block h3{overflow-wrap:anywhere}
+}
