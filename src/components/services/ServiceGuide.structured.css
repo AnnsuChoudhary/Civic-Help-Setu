@@ -35,3 +35,24 @@
     font-size: 0.9rem;
   }
 }
+
+/* Comfortable service-detail spacing on narrow screens (NSOC26 #5132). */
+.service-guide{min-width:0;overflow-wrap:anywhere}
+.service-guide__header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
+.service-guide__block,.service-guide__benefits,.service-guide__warnings{min-width:0;margin-block:clamp(.85rem,2.5vw,1.5rem)}
+.service-guide__block p,.service-guide__block li,.service-guide__warnings li{line-height:1.65;overflow-wrap:anywhere}
+.service-guide__block a,.service-guide__warnings a{overflow-wrap:anywhere;word-break:break-word}
+.service-guide__block button,.service-guide__header button{min-height:2.75rem}
+@media(max-width:640px){
+ .service-guide{padding-inline:0}
+ .service-guide__header{align-items:flex-start;margin-bottom:.75rem}
+ .service-guide__block,.service-guide__benefits,.service-guide__warnings{padding:.8rem;margin-block:.8rem;border-radius:.65rem}
+ .service-guide__block h3,.service-guide__benefits h3,.service-guide__warnings h3{font-size:1.05rem;line-height:1.35}
+ .service-guide__block ul,.service-guide__block ol,.service-guide__warnings ul{padding-inline-start:1.15rem}
+ .service-guide__block li,.service-guide__warnings li{margin-block:.35rem}
+ .service-guide__block button{width:100%;justify-content:center}
+}
+@media(max-width:380px){
+ .service-guide__header{flex-direction:column;align-items:stretch}
+ .service-guide__block,.service-guide__benefits,.service-guide__warnings{padding:.7rem}
+}
