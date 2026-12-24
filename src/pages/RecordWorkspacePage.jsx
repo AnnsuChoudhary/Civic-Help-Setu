@@ -29,6 +29,7 @@ import {
   updateRecord,
 } from '../services/recordWorkspaceService.js';
 import { prepareEvidence } from '../services/recordWorkspaceEvidence.js';
+import RecordNoticeCatalogue from '../components/recordWorkspaces/RecordNoticeCatalogue.jsx';
 
 const box = { border: '1px solid var(--border-main, #cbd5e1)', borderRadius: 8, padding: '0.75rem 1rem', margin: '0.75rem 0' };
 const note = { ...box, background: 'var(--bg-secondary, #f1f5f9)' };
@@ -297,6 +298,9 @@ function Questions({ ws, answers, setAnswers }) {
           {result.reasons && result.reasons.length > 0 && (
             <ul style={{ paddingLeft: '1.25em' }}>{result.reasons.map((r) => <li key={r}>{r}</li>)}</ul>
           )}
+          {result.sourceIds?.map((id) => ws.sources.find((s) => s.id === id)).filter(Boolean).map((s) => (
+            <p key={s.id}><a href={s.url}>{s.label}</a> · checked {s.checkedOn}</p>
+          ))}
           {result.uncertain && <p><strong>Not settled yet:</strong> some answers are missing or "not sure", so confirm this with the office named in the steps or a legal-aid clinic.</p>}
         </div>
       )}
@@ -509,6 +513,8 @@ export function RecordWorkspace({ workspace: ws, storage = safeStorage(), today 
           </div>
           <p role="status" aria-live="polite" style={{ ...small, margin: '0.5rem 0 0' }}>{status}</p>
         </section>
+
+        {ws.noticeCatalogue && <RecordNoticeCatalogue {...ws.noticeCatalogue} sources={ws.sources} today={today} />}
 
         {ws.questions && <Questions ws={ws} answers={answers} setAnswers={setAnswers} />}
 
