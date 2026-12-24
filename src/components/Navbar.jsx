@@ -1345,6 +1345,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
+              {renderNavLink({to: '/public-street-tree-hazard-reporting', activeTarget: '/public-street-tree-hazard-reporting', label: 'Street Tree Pruning and Hazard Reporting Guide', icon: BookOpen})}
+
               {renderNavLink({
                 to: '/caregiver-benefits',
                 activeTarget: '/caregiver-benefits',
