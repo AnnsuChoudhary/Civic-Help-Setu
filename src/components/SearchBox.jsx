@@ -67,6 +67,21 @@ const SearchBox = ({
 
   return (
     <div style={{ position: 'relative', width: '100%', zIndex: 10 }}>
+      <style>{`
+        .search-box-clear{flex:0 0 auto;touch-action:manipulation}
+        .search-box-clear:hover{color:var(--text-primary);border-color:var(--accent-main)}
+        .search-box-clear:focus-visible{outline:3px solid var(--accent-main);outline-offset:3px}
+        .search-box-clear:active{transform:scale(.96)}
+        .search-box-clear svg{pointer-events:none}
+        .search-box-clear:disabled{opacity:.55;cursor:not-allowed}
+        .search-box-clear:focus:not(:focus-visible){outline:none}
+        @media(max-width:560px){.search-box-clear{min-width:2.75rem;min-height:2.75rem}}
+        @media(prefers-reduced-motion:reduce){.search-box-clear{transition:none!important;transform:none!important}}
+        @media(forced-colors:active){
+          .search-box-clear{border:1px solid ButtonText;color:ButtonText}
+          .search-box-clear:focus-visible{outline:3px solid Highlight}
+        }
+      `}</style>
       <form onSubmit={handleSearch} style={{ position: 'relative', width: '100%' }}>
         <div
           style={{
