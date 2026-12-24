@@ -1345,7 +1345,6 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
-              {renderNavLink({to: '/construction-worker-benefit-tracker', activeTarget: '/construction-worker-benefit-tracker', label: 'Construction Worker Welfare Board Benefit Application Tracker', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/caregiver-benefits',
@@ -1816,6 +1815,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: 'Medicine Price-Control & Essential Drugs',
                 icon: HeartPulse
               })}
+              {renderNavLink({to: '/construction-worker-benefit-tracker', activeTarget: '/construction-worker-benefit-tracker', label: 'Construction Worker Benefit Tracker', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/learn/discharge-continuity-simulator',
