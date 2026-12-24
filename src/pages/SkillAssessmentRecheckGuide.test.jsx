@@ -10,7 +10,7 @@ describe('SkillAssessmentRecheckGuide', () => {
     expect(html).toContain('Preparation checklist');
     expect(html).toContain('Last verified locally: not yet verified');
     expect(html).toContain('never disclose OTPs or passwords');
-    expect(html).toContain('Live status is not connected');
+    expect(html).toContain('Live source status is not connected');
     expect(html).toContain('Print this guide');
     expect(html).toContain('role="status"');
   });
