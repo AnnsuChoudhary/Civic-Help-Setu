@@ -339,6 +339,7 @@ const MgnregaEvidenceWorkspace = lazy(() => import('./pages/MgnregaEvidenceWorks
 const GuidedChecklistBuilderPage = lazy(() => import('./pages/GuidedChecklistBuilderPage'));
 const PmKisanExceptionGuideWorkspace = lazy(() => import('./pages/PmKisanExceptionGuideWorkspace'));
 const StudentMessFoodSafetyGuidePage = lazy(() => import('./pages/StudentMessFoodSafetyGuidePage'));
+const PlaygroundSafetyReportWorkspace = lazy(() => import('./pages/PlaygroundSafetyReportWorkspace'));
 const SchemeRenewalCalendarWorkspace = lazy(() => import('./pages/SchemeRenewalCalendarWorkspace'));
 const LanguageCoveragePage = lazy(() => import('./pages/LanguageCoveragePage'));
 const ServiceAvailabilityStatusPage = lazy(() => import('./pages/ServiceAvailabilityStatusPage'));
@@ -1175,6 +1176,7 @@ function AppRoot() {
                             <Route path="/ccpa-redressal" element={<DarkPatternsWorkspace />} />
                             <Route path="/street-vendor-workspace" element={<StreetVendorWorkspace />} />
                             <Route path="/vendor-eviction-immunity" element={<StreetVendorWorkspace />} />
+                            <Route path="/public-playground-equipment-safety-report" element={<PlaygroundSafetyReportWorkspace />} />
                             <Route path="/goods-seizure-reconciler" element={<StreetVendorWorkspace />} />
                             <Route path="/street-vendor-simulator" element={<StreetVendorSimulatorPage />} />
                             <Route path="/street-vendor-livelihood-simulator" element={<StreetVendorSimulatorPage />} />
