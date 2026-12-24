@@ -35,6 +35,7 @@ import {
   Gift,
   Database,
   Building2,
+  BusFront,
   Route,
   Lightbulb,
   Leaf,
@@ -212,6 +213,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         return (
           normalizedPath === '/tenders' ||
           normalizedPath === '/tender-readiness'
+        );
+      }
+
+      if (normalizedTarget === '/bus-pass-navigator') {
+        return (
+          normalizedPath === '/bus-pass-navigator' ||
+          normalizedPath === '/bus-pass-eligibility-renewal' ||
+          normalizedPath === '/bus-concession-dispute'
         );
       }
 
@@ -1627,6 +1636,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/fare-revision-explainer',
                 label: t('nav.fareRevisionExplainer', 'Transit Fare Revision Explainer'),
                 icon: MapPin,
+              })}
+
+              {renderNavLink({
+                to: '/bus-pass-navigator',
+                activeTarget: '/bus-pass-navigator',
+                label: t('nav.busPassNavigator', 'Bus Pass & Concession Navigator'),
+                icon: BusFront,
               })}
 
               {renderNavLink({

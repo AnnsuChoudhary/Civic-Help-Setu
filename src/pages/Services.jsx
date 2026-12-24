@@ -133,8 +133,6 @@ const Services = () => {
     }
   }, [searchParams, allServices]);
 
-
-
   const [lifeWizardOpen, setLifeWizardOpen] = useState(false);
   const [filterUrlAnnouncement, setFilterUrlAnnouncement] = useState('');
   useEffect(() => {
@@ -345,7 +343,6 @@ const Services = () => {
       }}
     >
       <div className="container">
-        {/* Polished Header Section */}
         {/* Standard Page Header */}
         <StandardPageHeader
           eyebrow="Verified Citizen Portals & Guides"
@@ -409,7 +406,7 @@ const Services = () => {
               }}
             >
               <Building2 size={15} />
-              <span>Civic Grievance & Department Router</span>
+              <span>Civic Grievance &amp; Department Router</span>
             </button>
             <Link
               to="/transit-concessions"
@@ -426,6 +423,22 @@ const Services = () => {
               }}
             >
               Public transport concessions
+            </Link>
+            <Link
+              to="/bus-pass-navigator"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Bus pass eligibility, renewal &amp; dispute navigator
             </Link>
             <Link
               to="/community-hall-dispute-assistant"
@@ -981,7 +994,8 @@ const Services = () => {
             />
           )}
         </div>
-        <p className="sr-only" role="status" aria-live="polite">{directoryAnnouncement}</p>\n        <p className="sr-only" role="status" aria-live="polite">{filterUrlAnnouncement}</p>
+        <p className="sr-only" role="status" aria-live="polite">{directoryAnnouncement}</p>
+        <p className="sr-only" role="status" aria-live="polite">{filterUrlAnnouncement}</p>
 
         <MultiServicePreparationPanel selectedServices={comparedServices} onRemoveService={handleRemoveCompared} />
 
