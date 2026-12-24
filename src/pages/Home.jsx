@@ -407,6 +407,11 @@ const Home = () => {
               { question: 'What should I do if a link does not work?', answer: 'Use the department name in the guide to locate its official website independently, and send feedback so maintainers can review the link.' },
               { question: 'Does a checklist mean my application is complete?', answer: 'No. A checklist is a preparation aid only. The receiving authority decides whether the application and supporting evidence are complete.' },
               { question: 'Can I request help without enabling location?', answer: 'Yes. Nearby-centre guidance supports manual locality searches. Precise location access is optional and should be requested only with your consent.' },
+              { question: 'Can I use the platform in place of an official helpline?', answer: 'No. For urgent, emergency or time-critical matters, contact the responsible public authority or emergency service directly.' },
+              { question: 'What if I find conflicting instructions?', answer: 'Check the publication date and jurisdiction of each source. Ask the department for written clarification when the difference affects your application.' },
+              { question: 'Can I save a checklist for later?', answer: 'Some workspaces provide local preparation or saved-item features. Check the information shown by the individual tool and avoid storing sensitive identifiers.' },
+              { question: 'Does feedback guarantee a correction?', answer: 'No. Feedback is reviewed by maintainers and may be prioritised based on evidence, clarity and available project capacity.' },
+              { question: 'Who makes the final decision on a public benefit?', answer: 'The government department or authorised institution responsible for the scheme makes the official decision, not this information platform.' },
               { question: 'How are eligibility results calculated?', answer: 'The eligibility tools compare the answers entered with available guidance. They are indicative and do not replace official scrutiny or a written decision.' },
               { question: 'Can the platform guarantee a service deadline?', answer: 'No. Timelines depend on the responsible department, local rules, workload and the completeness of the application.' },
             ].map((item) => (
