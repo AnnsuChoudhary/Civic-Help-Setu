@@ -568,6 +568,7 @@ const NearbyOffices = () => {
         />
 
         {!userCoords && (
+          <>
           {locationStatus === LOCATION_STATUS.DENIED && (
   <aside role="status" aria-labelledby="location-permission-help-title" className="mb-4 rounded-xl border border-blue-200 bg-blue-50 p-4 text-blue-950">
     <h2 id="location-permission-help-title" className="font-semibold">Location access is optional</h2>
@@ -633,6 +634,7 @@ const NearbyOffices = () => {
             permissionState={permissionState}
             onRequestLocation={handleRequestLocation}
           />
+          </>
         )}
 
         {hasAccuracyNote && (
