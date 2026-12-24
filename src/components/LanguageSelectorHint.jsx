@@ -27,6 +27,7 @@ const LanguageSelectorHint = ({ languageName = 'the selected language' }) => (
       @media(prefers-reduced-motion:reduce){.language-selector-hint *{scroll-behavior:auto!important;transition:none!important}}
       @media(forced-colors:active){.language-selector-hint{forced-color-adjust:auto;border:1px solid CanvasText;background:Canvas;color:CanvasText}}
     `}</style>
+    <span className="language-selector-availability-label" aria-hidden="true">Translation coverage can vary by section.</span>
     <span style={{ display: 'block', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.2rem' }}>
       Interface language: {languageName}
     </span>
