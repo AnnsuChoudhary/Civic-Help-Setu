@@ -531,6 +531,16 @@ const NearbyOffices = () => {
       <li>Do not share your full home address in public feedback.</li>
     </ul>
     <p className="mt-2 text-xs leading-5">Location permission is used only to calculate nearby results. You can keep it disabled and use manual search instead.</p>
+    <div className="mt-3 border-t border-blue-200 pt-3 text-xs leading-5">
+      <strong className="block">What happens when you keep location turned off?</strong>
+      <ul className="mt-1 list-disc space-y-1 pl-4">
+        <li>The directory can continue to show offices that match your manual search.</li>
+        <li>Distance sorting and the user's current-position marker may be unavailable.</li>
+        <li>Opening hours and contact details should be checked with the centre before a visit.</li>
+        <li>Changing this permission later is optional and can be done through browser settings.</li>
+      </ul>
+      <p className="mt-2">If a centre is not found, broaden the locality or district search before changing any privacy setting.</p>
+    </div>
   </aside>
 )}
 {permissionState === 'prompt' && !userCoords && (
