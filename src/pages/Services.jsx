@@ -368,6 +368,15 @@ const Services = () => {
         @media(prefers-reduced-motion:reduce){.services-page-container [aria-busy="true"] .service-search-loading-dot{animation:none}}
         @media(max-width:480px){.service-search-loading-status{margin-block:.35rem}}
         @media(forced-colors:active){.service-search-loading-status{color:CanvasText}}
+
+        .service-search-loading-status:empty{display:block}
+        .service-search-loading-status span{display:inline-flex;align-items:center;gap:.45rem}
+        .service-search-loading-dot{flex:0 0 auto}
+        .services-page-container [aria-busy="true"]{cursor:progress}
+        .services-page-container [aria-busy="true"] .service-card{pointer-events:none}
+        @media(max-width:640px){.service-search-loading-status{padding-inline:.25rem}}
+        @media(prefers-contrast:more){.service-search-loading-status{font-weight:700}}
+        @media(forced-colors:active){.service-search-loading-dot{outline:1px solid CanvasText}}
 </style>
       <div className="container">
         {/* Standard Page Header */}
