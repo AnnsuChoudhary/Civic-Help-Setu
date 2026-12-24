@@ -1346,6 +1346,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/soil-health-card-correction',
+                activeTarget: '/soil-health-card-correction',
+                label: 'Soil Health Card Support',
+                icon: Leaf
+              })}
+
+              {renderNavLink({
                 to: '/caregiver-benefits',
                 activeTarget: '/caregiver-benefits',
                 label: t('nav.caregiverBenefits', 'Caregiver Benefit Directory'),
