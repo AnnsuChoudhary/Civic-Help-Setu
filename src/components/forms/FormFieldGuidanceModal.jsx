@@ -99,6 +99,16 @@ export default function FormFieldGuidanceModal({
               <span>Select a field to see a plain-language explanation. Help text explains wording only;
                 it does not decide whether a field is compulsory or replace the official form instructions.</span>
             </div>
+
+          <ul style={{margin:'0.55rem 0 0',paddingLeft:'1.15rem',fontSize:'.82rem',lineHeight:1.6,color:'#334155'}}>
+            <li>Use the exact field label printed on the form when searching.</li>
+            <li>Check the issuing authority's instructions for examples and accepted formats.</li>
+            <li>Do not assume a field is optional merely because the explainer has no matching entry.</li>
+          </ul>
+          <p style={{margin:'.45rem 0 0',fontSize:'.78rem',lineHeight:1.5,color:'#64748b'}}>
+            The explanation is informational only. It does not submit data, change a form, or
+            replace help from the department that issued the form.
+          </p>
           </div>
           <button
             type="button"
