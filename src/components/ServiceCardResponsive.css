@@ -243,3 +243,33 @@
  .service-card-wrap>.service-card-responsive{flex:1 1 auto}
 }
 @media(prefers-reduced-motion:reduce){.service-card-responsive{transition:none}}
+
+/* Card alignment details for mixed-length civic descriptions. */
+.service-card-responsive{box-sizing:border-box;align-self:stretch;min-width:0}
+.service-card-responsive .service-card-dept{display:flex;align-items:flex-start;gap:.4rem}
+.service-card-responsive .service-card-dept span{line-height:1.45;overflow-wrap:anywhere}
+.service-card-responsive .service-card-title{max-width:100%;overflow-wrap:anywhere}
+.service-card-responsive .service-card-desc{display:block;max-width:100%;overflow:visible}
+.service-card-responsive .service-card-action{min-height:2.75rem;display:inline-flex;align-items:center;gap:.45rem}
+.service-card-responsive .service-card-action svg{flex:0 0 auto}
+.service-card-responsive>div:last-child{display:flex;flex-wrap:wrap;gap:.65rem}
+.service-card-responsive>div:last-child>div{min-width:0}
+@media(min-width:900px){
+ .service-card-responsive{padding:clamp(1rem,1.5vw,1.4rem)}
+ .service-card-responsive h3{min-height:3.6rem}
+ .service-card-responsive .service-card-desc{min-height:5rem}
+}
+@media(min-width:1200px){
+ .service-card-responsive h3{min-height:3.9rem}
+ .service-card-responsive .service-card-desc{min-height:5.3rem}
+}
+@media(max-width:720px){
+ .service-card-responsive h3{min-height:0}
+ .service-card-responsive .service-card-desc{min-height:0}
+ .service-card-responsive .service-card-action{width:100%;justify-content:flex-start}
+ .service-card-responsive>div:last-child{align-items:stretch}
+}
+@media(max-width:420px){
+ .service-card-responsive{width:100%;padding:.85rem}
+ .service-card-responsive .service-card-action{border-top:1px solid var(--border-light);padding-top:.65rem}
+}
