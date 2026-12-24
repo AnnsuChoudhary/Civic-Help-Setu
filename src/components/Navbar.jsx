@@ -1345,12 +1345,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
-              {renderNavLink({
-                to: '/ration-portability-troubleshooter',
-                activeTarget: '/ration-portability-troubleshooter',
-                label: 'Ration Portability Troubleshooter',
-                icon: BookOpen
-              })}
+              {renderNavLink({to: '/one-nation-one-ration-card-portability', activeTarget: '/one-nation-one-ration-card-portability', label: 'One Nation One Ration Card', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/caregiver-benefits',
