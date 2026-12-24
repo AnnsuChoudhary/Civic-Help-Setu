@@ -1345,6 +1345,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
+              {renderNavLink({to: '/vaccination-record-correction', activeTarget: '/vaccination-record-correction', label: 'Vaccination Record Name or Date Correction', icon: BookOpen})}
+
               {renderNavLink({
                 to: '/caregiver-benefits',
                 activeTarget: '/caregiver-benefits',
