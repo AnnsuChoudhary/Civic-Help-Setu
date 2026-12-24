@@ -361,6 +361,20 @@ const Footer = () => {
               <li><FooterFeedbackLink /></li>
               <li>
                 <Link
+                  to="/structured-feedback"
+                  aria-label="Send feedback about a civic guide"
+                  style={{ ...linkBaseStyle, fontWeight: 600 }}
+                  onFocus={(event) => Object.assign(event.currentTarget.style, focusRingStyle)}
+                  onBlur={(event) => {
+                    event.currentTarget.style.outline = '';
+                    event.currentTarget.style.outlineOffset = '';
+                  }}
+                >
+                  Feedback about a civic guide
+                </Link>
+              </li>
+              <li>
+                <Link
                   to="/open-source#contributors"
                   style={linkBaseStyle}
                   onFocus={(e) => Object.assign(e.currentTarget.style, focusRingStyle)}
@@ -384,6 +398,32 @@ const Footer = () => {
             </ul>
           </div>
         </nav>
+
+        <section
+          className="w-full rounded-lg border border-slate-200 px-4 py-3"
+          style={{ maxWidth: '960px', background: 'var(--bg-surface, var(--bg-main))' }}
+          aria-label="Civic guide feedback"
+        >
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
+            <div>
+              <p style={{ margin: 0, color: 'var(--text-primary)', fontWeight: 700, fontSize: '0.9rem' }}>
+                Help improve this civic guide
+              </p>
+              <p style={{ margin: '0.2rem 0 0', color: 'var(--text-secondary)', fontSize: '0.8rem', lineHeight: 1.5 }}>
+                Report unclear steps, outdated links or accessibility issues.
+                Do not include identity documents or sensitive personal details.
+              </p>
+            </div>
+            <Link
+              to="/structured-feedback"
+              className="btn btn-secondary"
+              aria-label="Open civic guide feedback form"
+              style={{ whiteSpace: 'nowrap' }}
+            >
+              Share guide feedback
+            </Link>
+          </div>
+        </section>
 
         {/* ── Copyright bar ── */}
         <div
