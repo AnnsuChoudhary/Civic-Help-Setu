@@ -92,6 +92,15 @@ export default function OfflineEmergencyCardPublicView({
 
   return (
     <section aria-labelledby="offline-card-public-heading">
+      <style>{`
+        .offline-card-install-feedback{width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+        .offline-card-install-feedback[role="status"]{border-inline-start:4px solid #16a34a}
+        .offline-card-install-feedback[role="alert"]{border-inline-start:4px solid #dc2626}
+        .offline-card-install-feedback button{min-height:2.75rem}
+        @media(max-width:560px){.offline-card-install-feedback{font-size:.82rem;line-height:1.55}}
+        @media(prefers-reduced-motion:reduce){.offline-card-install-feedback *{transition:none!important}}
+        @media(forced-colors:active){.offline-card-install-feedback{border:1px solid CanvasText}}
+      `}</style>
 <style>{`
       .offline-card-install-feedback{box-sizing:border-box;width:100%;overflow-wrap:anywhere;display:flex;align-items:flex-start;gap:.5rem}
       .offline-card-install-feedback p{margin:0;line-height:1.55}
