@@ -52,6 +52,13 @@ const WORKSPACE_ROUTE_LABELS = Object.freeze({
   '/my-workspace': 'My civic workspace',
   '/saved-services': 'Saved civic services',
   '/accessibility-tools': 'Accessibility tools',
+  '/service-status': 'Service status information',
+  '/my-applications': 'My applications',
+  '/saved-guides': 'Saved civic guides',
+  '/document-preparation': 'Document preparation workspace',
+  '/public-feedback': 'Public feedback workspace',
+  '/grievance-support': 'Grievance support',
+
 
 });
 
