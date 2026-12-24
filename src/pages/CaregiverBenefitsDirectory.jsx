@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -10,12 +10,15 @@ import {
   Share2,
   ShieldAlert,
   Trash2,
+  Volume2,
   WifiOff,
 } from 'lucide-react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import StandardPageHeader from '../components/common/StandardPageHeader';
 import UntranslatedBadge from '../components/common/UntranslatedBadge';
 import { useLanguage } from '../context/LanguageContext';
+import { copyLinkToClipboard } from '../services/directoryShareLinkService';
+import { safeHttpUrl } from '../utils/safeContent';
 import { FALLBACK_NOTE, isServiceContentTranslated } from '../utils/translationCoverage';
 import {
   CAREGIVER_BENEFITS_RECORDS,
@@ -23,6 +26,8 @@ import {
   INDIA_STATES_AND_UTS,
   MAX_COMPARE_JURISDICTIONS,
   NO_GUARANTEE_DISCLAIMER,
+  RELATED_CAREGIVER_GUIDES,
+  RULE_FIELDS,
   STATUS_LABELS,
   SUPPORT_CATEGORIES,
   buildSafeAnalyticsEvent,
@@ -33,24 +38,32 @@ import {
   evaluateCaregiverPreparedness,
   exportPrivateNotes,
   filterCaregiverBenefitRecords,
+  getDirectoryCoverageSummary,
+  getLocalizedBenefitField,
   hasForbiddenPersonalData,
   readPrivateNotes,
   savePrivateNote,
 } from '../services/caregiverBenefitsDirectoryService';
 import './CaregiverBenefitsDirectory.css';
 
-const DEFAULT_COMPARE_CODES = ['DL', 'KL'];
+const DEFAULT_COMPARE_TOKENS = ['DL', 'KL'];
 
-export default function CaregiverBenefitsDirectory({ loadDirectorySnapshot } = {}) {
-  const { t, language, isPlainLanguage } = useLanguage();
+export default function CaregiverBenefitsDirectory({
+  loadDirectorySnapshot,
+  initialOffline,
+  referenceDate,
+} = {}) {
+  const { t, language, isPlainLanguage, togglePlainLanguage } = useLanguage();
   const [searchParams, setSearchParams] = useSearchParams();
+  const resultsHeadingRef = useRef(null);
 
   const [records, setRecords] = useState(() => CAREGIVER_BENEFITS_RECORDS);
   const [loading, setLoading] = useState(Boolean(loadDirectorySnapshot));
   const [serviceError, setServiceError] = useState('');
-  const [isOffline, setIsOffline] = useState(
-    typeof navigator !== 'undefined' ? navigator.onLine === false : false
-  );
+  const [isOffline, setIsOffline] = useState(() => {
+    if (typeof initialOffline === 'boolean') return initialOffline;
+    return typeof navigator !== 'undefined' ? navigator.onLine === false : false;
+  });
 
   // Filters initialized safely from URL params (never reads private notes from URL)
   const [searchQuery, setSearchQuery] = useState(() => {
@@ -60,17 +73,21 @@ export default function CaregiverBenefitsDirectory({ loadDirectorySnapshot } = {
   const [jurisdictionType, setJurisdictionType] = useState(() => searchParams.get('type') || 'all');
   const [statusFilter, setStatusFilter] = useState(() => searchParams.get('status') || 'all');
   const [supportCategory, setSupportCategory] = useState(() => searchParams.get('cat') || 'all');
-  const [compareCodes, setCompareCodes] = useState(() => {
+  const [compareTokens, setCompareTokens] = useState(() => {
+    const validIds = new Set(CAREGIVER_BENEFITS_RECORDS.map((r) => r.id));
+    const validCodes = new Set(INDIA_STATES_AND_UTS.map((p) => p.code));
     const fromUrl = (searchParams.get('compare') || '')
       .split(',')
-      .map((s) => s.trim().toUpperCase())
-      .filter((code) => INDIA_STATES_AND_UTS.some((p) => p.code === code));
-    return fromUrl.length ? fromUrl.slice(0, MAX_COMPARE_JURISDICTIONS) : DEFAULT_COMPARE_CODES;
+      .map((s) => s.trim())
+      .filter((token) => validIds.has(token) || validCodes.has(token.toUpperCase()))
+      .map((token) => (validIds.has(token) ? token : token.toUpperCase()));
+    return fromUrl.length ? fromUrl.slice(0, MAX_COMPARE_JURISDICTIONS) : DEFAULT_COMPARE_TOKENS;
   });
 
   const [validationAlert, setValidationAlert] = useState('');
   const [liveAnnouncement, setLiveAnnouncement] = useState('');
   const [shareFeedback, setShareFeedback] = useState('');
+  const [speakingId, setSpeakingId] = useState(null);
 
   // Indicative preparedness check (coarse non-PII answers only)
   const [prepJurisdiction, setPrepJurisdiction] = useState('DL');
@@ -81,12 +98,31 @@ export default function CaregiverBenefitsDirectory({ loadDirectorySnapshot } = {
 
   // Local private notes state
   const [notesJurisdiction, setNotesJurisdiction] = useState('DL');
+  const [storageReadWarning] = useState(() => {
+    try {
+      readPrivateNotes(undefined, { throwOnCorrupt: true });
+      return '';
+    } catch (err) {
+      return err?.message || 'Saved private caregiver notes could not be read.';
+    }
+  });
   const [savedNotes, setSavedNotes] = useState(() => readPrivateNotes());
   const [noteInput, setNoteInput] = useState(() => readPrivateNotes().DL?.noteText || '');
   const [noteStatus, setNoteStatus] = useState(() => readPrivateNotes().DL?.applicationStatus || 'not_started');
   const [noteError, setNoteError] = useState('');
   const [noteMessage, setNoteMessage] = useState('');
   const [exportPreview, setExportPreview] = useState(null);
+
+  const evalDate = useMemo(() => referenceDate || new Date(), [referenceDate]);
+  const speechAvailable =
+    typeof window !== 'undefined' && typeof window.speechSynthesis !== 'undefined';
+
+  useEffect(() => {
+    document.title = `${t(
+      'caregiverBenefits.title',
+      'State-Wise Caregiver & Personal Assistance Benefit Directory'
+    )} | Civic Help Setu`;
+  }, [t]);
 
   const syncSnapshot = useCallback(async () => {
     if (!loadDirectorySnapshot) {
@@ -149,8 +185,14 @@ export default function CaregiverBenefitsDirectory({ loadDirectorySnapshot } = {
 
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
-    const onOnline = () => setIsOffline(false);
-    const onOffline = () => setIsOffline(true);
+    const onOnline = () => {
+      setIsOffline(false);
+      setLiveAnnouncement('Connection restored.');
+    };
+    const onOffline = () => {
+      setIsOffline(true);
+      setLiveAnnouncement('Offline mode active. Bundled records and private local notes remain available.');
+    };
     window.addEventListener('online', onOnline);
     window.addEventListener('offline', onOffline);
     return () => {
@@ -159,8 +201,37 @@ export default function CaregiverBenefitsDirectory({ loadDirectorySnapshot } = {
     };
   }, []);
 
+  useEffect(
+    () => () => {
+      if (typeof window !== 'undefined') {
+        window.speechSynthesis?.cancel?.();
+      }
+    },
+    []
+  );
+
+  const handleToggleSpeech = (rec) => {
+    if (!speechAvailable) return;
+    if (speakingId === rec.id) {
+      window.speechSynthesis.cancel();
+      setSpeakingId(null);
+      return;
+    }
+    window.speechSynthesis.cancel();
+    if (typeof window.SpeechSynthesisUtterance !== 'function') return;
+    const utterance = new window.SpeechSynthesisUtterance(
+      `${rec.jurisdictionName}. ${rec.schemeName}. ${rec.plainLanguageSummary}`
+    );
+    utterance.rate = 0.95;
+    utterance.onend = () => setSpeakingId(null);
+    utterance.onerror = () => setSpeakingId(null);
+    setSpeakingId(rec.id);
+    window.speechSynthesis.speak(utterance);
+  };
+
   const handleSelectNotesJurisdiction = (code) => {
     setNotesJurisdiction(code);
+    setExportPreview(null);
     const existing = savedNotes[code];
     setNoteInput(existing?.noteText || '');
     setNoteStatus(existing?.applicationStatus || 'not_started');
@@ -179,21 +250,25 @@ export default function CaregiverBenefitsDirectory({ loadDirectorySnapshot } = {
     setSearchQuery(value);
   };
 
-  const handleToggleCompare = (code) => {
+  const handleToggleCompare = (rec) => {
     setValidationAlert('');
-    setCompareCodes((prev) => {
-      if (prev.includes(code)) {
-        const next = prev.filter((item) => item !== code);
-        setLiveAnnouncement(`Removed ${code} from state comparison.`);
+    setCompareTokens((prev) => {
+      const existingMatch = prev.find((tok) => tok === rec.id || tok === rec.jurisdictionCode);
+      if (existingMatch) {
+        const next = prev.filter((tok) => tok !== existingMatch);
+        setLiveAnnouncement(`Removed ${rec.schemeName} (${rec.jurisdictionCode}) from state comparison.`);
         return next;
       }
       if (prev.length >= MAX_COMPARE_JURISDICTIONS) {
-        setValidationAlert(`You can compare up to ${MAX_COMPARE_JURISDICTIONS} States/UTs at once. Remove one first.`);
+        setValidationAlert(`You can compare up to ${MAX_COMPARE_JURISDICTIONS} schemes or States/UTs at once. Remove one first.`);
         return prev;
       }
-      setLiveAnnouncement(`Added ${code} to state comparison.`);
-      buildSafeAnalyticsEvent('compare_toggle', { jurisdictionCode: code });
-      return [...prev, code];
+      setLiveAnnouncement(`Added ${rec.schemeName} (${rec.jurisdictionCode}) to state comparison.`);
+      buildSafeAnalyticsEvent('compare_toggle', {
+        jurisdictionCode: rec.jurisdictionCode,
+        supportCategory: rec.supportCategory,
+      });
+      return [...prev, rec.id];
     });
   };
 
@@ -205,6 +280,7 @@ export default function CaregiverBenefitsDirectory({ loadDirectorySnapshot } = {
     setValidationAlert('');
     setSearchParams({}, { replace: true });
     setLiveAnnouncement('All directory filters reset.');
+    resultsHeadingRef.current?.focus();
   };
 
   const handleCopyShareLink = async () => {
@@ -213,19 +289,17 @@ export default function CaregiverBenefitsDirectory({ loadDirectorySnapshot } = {
       type: jurisdictionType,
       status: statusFilter,
       cat: supportCategory,
-      compare: compareCodes,
+      compare: compareTokens,
     });
     const fullUrl = typeof window !== 'undefined' ? `${window.location.origin}${sharePath}` : sharePath;
     setSearchParams(new URLSearchParams(sharePath.split('?')[1] || ''), { replace: true });
 
-    try {
-      if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(fullUrl);
-      }
-      setShareFeedback(`Shareable filter URL ready (private notes excluded): ${sharePath}`);
-    } catch {
-      setShareFeedback(`Shareable filter URL ready (private notes excluded): ${sharePath}`);
-    }
+    const copyOutcome = await copyLinkToClipboard(fullUrl);
+    setShareFeedback(
+      copyOutcome === 'copied'
+        ? `Shareable filter URL copied (private notes excluded): ${sharePath}`
+        : `Shareable filter URL ready (private notes excluded): ${sharePath}`
+    );
   };
 
   const filteredRecords = useMemo(
@@ -237,15 +311,15 @@ export default function CaregiverBenefitsDirectory({ loadDirectorySnapshot } = {
           supportCategory,
           searchQuery,
         },
-        new Date(),
+        evalDate,
         records
       ),
-    [jurisdictionType, statusFilter, supportCategory, searchQuery, records]
+    [jurisdictionType, statusFilter, supportCategory, searchQuery, evalDate, records]
   );
 
   const comparisonRows = useMemo(
-    () => compareCaregiverBenefits(compareCodes, new Date(), records),
-    [compareCodes, records]
+    () => compareCaregiverBenefits(compareTokens, evalDate, records),
+    [compareTokens, evalDate, records]
   );
 
   const preparednessResult = useMemo(
@@ -258,29 +332,22 @@ export default function CaregiverBenefitsDirectory({ loadDirectorySnapshot } = {
           incomeBand,
           residencySatisfied,
         },
-        new Date(),
+        evalDate,
         records
       ),
-    [prepJurisdiction, hasBenchmarkDisability, hasHighSupportAssessment, incomeBand, residencySatisfied, records]
+    [prepJurisdiction, hasBenchmarkDisability, hasHighSupportAssessment, incomeBand, residencySatisfied, evalDate, records]
   );
 
-  const summaryCounts = useMemo(() => {
-    const stateOnly = records
-      .filter((r) => r.jurisdictionType === 'state' || r.jurisdictionType === 'ut')
-      .map((r) => filterCaregiverBenefitRecords({ jurisdictionCode: r.jurisdictionCode }, new Date(), [r])[0]);
-
-    return {
-      totalStatesAndUts: stateOnly.length,
-      active: stateOnly.filter((r) => r?.displayStatus === DIRECTORY_STATUSES.ACTIVE).length,
-      unavailable: stateOnly.filter((r) => r?.displayStatus === DIRECTORY_STATUSES.UNAVAILABLE).length,
-      awaiting: stateOnly.filter((r) => r?.displayStatus === DIRECTORY_STATUSES.AWAITING_VERIFICATION).length,
-    };
-  }, [records]);
+  const summaryCounts = useMemo(
+    () => getDirectoryCoverageSummary(records, evalDate),
+    [records, evalDate]
+  );
 
   const handleSavePrivateNote = (event) => {
     event.preventDefault();
     setNoteError('');
     setNoteMessage('');
+    setExportPreview(null);
     try {
       savePrivateNote(notesJurisdiction, {
         noteText: noteInput,
@@ -296,6 +363,27 @@ export default function CaregiverBenefitsDirectory({ loadDirectorySnapshot } = {
   const handleExportNotes = () => {
     const payload = exportPrivateNotes();
     setExportPreview(payload);
+    try {
+      if (
+        typeof document !== 'undefined' &&
+        typeof URL !== 'undefined' &&
+        typeof URL.createObjectURL === 'function' &&
+        typeof URL.revokeObjectURL === 'function'
+      ) {
+        const json = JSON.stringify(payload, null, 2);
+        const blob = new Blob([json], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'caregiver-benefits-private-notes.json';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+      }
+    } catch {
+      // Export JSON preview remains displayed on screen even if browser download APIs are restricted.
+    }
     setNoteMessage(`Prepared private JSON export (${payload.noteCount} jurisdiction note(s)).`);
   };
 
@@ -328,9 +416,19 @@ export default function CaregiverBenefitsDirectory({ loadDirectorySnapshot } = {
     }
   };
 
+  const showLanguageFallback = !isServiceContentTranslated(language);
+
   return (
     <div className="caregiver-benefits-page section">
       <div className="container">
+        <nav className="cb-skip-links" aria-label="Page sections">
+          <a className="cb-skip-link" href="#cb-filter-heading">Skip to filters</a>
+          <a className="cb-skip-link" href="#cb-compare-heading">Skip to state comparison</a>
+          <a className="cb-skip-link" href="#cb-results-heading">Skip to directory records</a>
+          <a className="cb-skip-link" href="#cb-prep-heading">Skip to preparedness check</a>
+          <a className="cb-skip-link" href="#cb-notes-heading">Skip to private notes</a>
+        </nav>
+
         <StandardPageHeader
           eyebrow={t('caregiverBenefits.eyebrow', 'Disability & High-Support Welfare')}
           eyebrowIcon={<HeartHandshake size={16} />}
@@ -343,7 +441,25 @@ export default function CaregiverBenefitsDirectory({ loadDirectorySnapshot } = {
           )}
         />
 
-        {!isServiceContentTranslated(language) && (
+        <div className="cb-controls-bar">
+          <div className="cb-summary-chips" aria-label="Verification coverage summary">
+            <span className="cb-summary-chip">States &amp; UTs tracked: {summaryCounts.totalStatesAndUts}</span>
+            <span className="cb-summary-chip">Verified Active States/UTs: {summaryCounts.active}</span>
+            <span className="cb-summary-chip">Unavailable (No Dedicated Order): {summaryCounts.unavailable}</span>
+            <span className="cb-summary-chip">Not Found / Awaiting Verification: {summaryCounts.awaiting}</span>
+          </div>
+
+          <button
+            type="button"
+            className="cb-btn"
+            aria-pressed={isPlainLanguage}
+            onClick={togglePlainLanguage}
+          >
+            {isPlainLanguage ? 'Plain Language: On' : 'Plain Language: Off'}
+          </button>
+        </div>
+
+        {showLanguageFallback && (
           <div className="cb-banner cb-banner--info" role="note">
             <UntranslatedBadge />
             <p className="cb-muted" style={{ margin: 0 }}>
@@ -373,21 +489,29 @@ export default function CaregiverBenefitsDirectory({ loadDirectorySnapshot } = {
               </span>
               <button type="button" className="cb-btn" onClick={syncSnapshot}>
                 <RefreshCw size={15} aria-hidden="true" />
-                <span>Retry Sync</span>
+                <span>{t('caregiverBenefits.retrySync', 'Retry Sync')}</span>
               </button>
             </div>
-            <p style={{ margin: '0.5rem 0 0', fontSize: '0.9rem' }}>
+            <p className="cb-recovery-links">
               Recovery links:{' '}
-              <a className="cb-external-link" href="https://depwd.gov.in/" target="_blank" rel="noreferrer">
+              <a className="cb-external-link" href="https://depwd.gov.in/" target="_blank" rel="noopener noreferrer">
                 DEPwD <ExternalLink size={13} aria-hidden="true" />
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>{' '}
               ·{' '}
-              <a className="cb-external-link" href="https://www.swavlambancard.gov.in/" target="_blank" rel="noreferrer">
+              <a className="cb-external-link" href="https://www.swavlambancard.gov.in/" target="_blank" rel="noopener noreferrer">
                 Swavlamban UDID <ExternalLink size={13} aria-hidden="true" />
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>{' '}
               ·{' '}
-              <a className="cb-external-link" href="https://www.myscheme.gov.in/" target="_blank" rel="noreferrer">
+              <a className="cb-external-link" href="https://www.myscheme.gov.in/" target="_blank" rel="noopener noreferrer">
                 myScheme <ExternalLink size={13} aria-hidden="true" />
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>{' '}
+              ·{' '}
+              <a className="cb-external-link" href="https://nationaltrust.nic.in/" target="_blank" rel="noopener noreferrer">
+                The National Trust <ExternalLink size={13} aria-hidden="true" />
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </p>
           </div>
@@ -400,18 +524,18 @@ export default function CaregiverBenefitsDirectory({ loadDirectorySnapshot } = {
           </div>
         )}
 
-        <div className="cb-summary-chips" aria-label="Verification coverage summary">
-          <span className="cb-summary-chip">States &amp; UTs tracked: {summaryCounts.totalStatesAndUts}</span>
-          <span className="cb-summary-chip">Verified Active Schemes: {summaryCounts.active}</span>
-          <span className="cb-summary-chip">Unavailable (No Dedicated Order): {summaryCounts.unavailable}</span>
-          <span className="cb-summary-chip">Awaiting Verification: {summaryCounts.awaiting}</span>
-        </div>
+        {storageReadWarning && (
+          <div className="cb-banner cb-banner--warning" role="status" aria-live="polite">
+            <AlertTriangle size={16} aria-hidden="true" style={{ verticalAlign: 'text-bottom', marginRight: '0.4rem' }} />
+            {storageReadWarning}
+          </div>
+        )}
 
         {/* FILTER & SEARCH PANEL */}
         <section className="cb-panel" aria-labelledby="cb-filter-heading">
-          <h2 id="cb-filter-heading">{t('caregiverBenefits.filterHeading', 'Filter by State, UT, or Verification Status')}</h2>
+          <h2 id="cb-filter-heading" tabIndex={-1}>{t('caregiverBenefits.filterHeading', 'Filter by State, UT, or Verification Status')}</h2>
           <p className="cb-muted">
-            Select a State or Union Territory to inspect official orders, evidence links, and last-verified dates. Missing jurisdictions are marked transparently as awaiting verification.
+            Select a State or Union Territory to inspect official orders, per-rule provenance, and last-verified dates. Missing or unconfirmed jurisdictions are transparently labeled as Not Found / Awaiting Verification.
           </p>
           <div className="cb-filter-grid">
             <label className="cb-field" htmlFor="cb-search-input">
@@ -421,7 +545,7 @@ export default function CaregiverBenefitsDirectory({ loadDirectorySnapshot } = {
                 type="search"
                 value={searchQuery}
                 onChange={(e) => handleSearchChange(e.target.value)}
-                placeholder="e.g., Kerala, Delhi, Aswasakiranam..."
+                placeholder="e.g., Kerala, Tamil Nadu, Delhi, Aswasakiranam..."
               />
             </label>
 
@@ -479,7 +603,7 @@ export default function CaregiverBenefitsDirectory({ loadDirectorySnapshot } = {
             {loadDirectorySnapshot && (
               <button type="button" className="cb-btn" onClick={syncSnapshot}>
                 <RefreshCw size={15} aria-hidden="true" />
-                <span>Refresh Directory</span>
+                <span>{t('caregiverBenefits.refreshDirectory', 'Refresh Directory')}</span>
               </button>
             )}
           </div>
@@ -494,17 +618,17 @@ export default function CaregiverBenefitsDirectory({ loadDirectorySnapshot } = {
         <section className="cb-panel" aria-labelledby="cb-compare-heading">
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '0.75rem', alignItems: 'center' }}>
             <div>
-              <h2 id="cb-compare-heading">
+              <h2 id="cb-compare-heading" tabIndex={-1}>
                 <Scale size={18} aria-hidden="true" style={{ verticalAlign: 'text-bottom', marginRight: '0.4rem' }} />
                 {t('caregiverBenefits.compareHeading', 'Side-by-Side State / UT Comparison')}
               </h2>
               <p className="cb-muted" style={{ margin: 0 }}>
-                Comparing {comparisonRows.length} of up to {MAX_COMPARE_JURISDICTIONS} selected jurisdictions. Toggle &ldquo;Compare&rdquo; on any card below.
+                Comparing {comparisonRows.length} of up to {MAX_COMPARE_JURISDICTIONS} selected schemes or jurisdictions. Toggle &ldquo;Compare&rdquo; on any card below.
               </p>
             </div>
             {comparisonRows.length > 0 && (
-              <button type="button" className="cb-btn" onClick={() => setCompareCodes([])}>
-                Clear Comparison
+              <button type="button" className="cb-btn" onClick={() => setCompareTokens([])}>
+                {t('caregiverBenefits.clearComparison', 'Clear Comparison')}
               </button>
             )}
           </div>
@@ -521,7 +645,7 @@ export default function CaregiverBenefitsDirectory({ loadDirectorySnapshot } = {
                   <tr>
                     <th scope="col">Dimension</th>
                     {comparisonRows.map((col) => (
-                      <th scope="col" key={col.jurisdictionCode}>
+                      <th scope="col" key={col.id}>
                         {col.jurisdictionName} ({col.jurisdictionCode})
                       </th>
                     ))}
@@ -531,7 +655,7 @@ export default function CaregiverBenefitsDirectory({ loadDirectorySnapshot } = {
                   <tr>
                     <th scope="row">Status</th>
                     {comparisonRows.map((col) => (
-                      <td key={col.jurisdictionCode}>
+                      <td key={col.id}>
                         <span className={`cb-status-badge cb-status-badge--${col.displayStatus}`}>
                           {col.statusLabel}
                         </span>
@@ -540,47 +664,55 @@ export default function CaregiverBenefitsDirectory({ loadDirectorySnapshot } = {
                   </tr>
                   <tr>
                     <th scope="row">Scheme / Order</th>
-                    {comparisonRows.map((col) => <td key={col.jurisdictionCode}>{col.schemeName}</td>)}
+                    {comparisonRows.map((col) => <td key={col.id}>{col.schemeName}</td>)}
                   </tr>
                   <tr>
                     <th scope="row">Target Group</th>
-                    {comparisonRows.map((col) => <td key={col.jurisdictionCode}>{col.targetGroup}</td>)}
+                    {comparisonRows.map((col) => <td key={col.id}>{col.targetGroup}</td>)}
                   </tr>
                   <tr>
                     <th scope="row">Assessment</th>
-                    {comparisonRows.map((col) => <td key={col.jurisdictionCode}>{col.assessmentRequirement}</td>)}
+                    {comparisonRows.map((col) => <td key={col.id}>{col.assessmentRequirement}</td>)}
                   </tr>
                   <tr>
                     <th scope="row">Income Rules</th>
-                    {comparisonRows.map((col) => <td key={col.jurisdictionCode}>{col.incomeRules}</td>)}
+                    {comparisonRows.map((col) => <td key={col.id}>{col.incomeRules}</td>)}
                   </tr>
                   <tr>
                     <th scope="row">Benefit Form</th>
-                    {comparisonRows.map((col) => <td key={col.jurisdictionCode}>{col.benefitForm}</td>)}
+                    {comparisonRows.map((col) => <td key={col.id}>{col.benefitForm}</td>)}
                   </tr>
                   <tr>
                     <th scope="row">Application Authority</th>
-                    {comparisonRows.map((col) => <td key={col.jurisdictionCode}>{col.applicationAuthority}</td>)}
+                    {comparisonRows.map((col) => <td key={col.id}>{col.applicationAuthority}</td>)}
                   </tr>
                   <tr>
                     <th scope="row">Renewal Route</th>
-                    {comparisonRows.map((col) => <td key={col.jurisdictionCode}>{col.renewalRoute}</td>)}
+                    {comparisonRows.map((col) => <td key={col.id}>{col.renewalRoute}</td>)}
                   </tr>
                   <tr>
                     <th scope="row">Appeal Route</th>
-                    {comparisonRows.map((col) => <td key={col.jurisdictionCode}>{col.appealRoute}</td>)}
+                    {comparisonRows.map((col) => <td key={col.id}>{col.appealRoute}</td>)}
                   </tr>
                   <tr>
                     <th scope="row">Evidence &amp; Last Verified</th>
-                    {comparisonRows.map((col) => (
-                      <td key={col.jurisdictionCode}>
-                        <div>{col.issuingAuthority}</div>
-                        <div>Verified: {col.lastVerifiedDate}</div>
-                        <a className="cb-external-link" href={col.officialSourceUrl} target="_blank" rel="noreferrer">
-                          Official source <ExternalLink size={13} aria-hidden="true" />
-                        </a>
-                      </td>
-                    ))}
+                    {comparisonRows.map((col) => {
+                      const safeUrl = safeHttpUrl(col.officialSourceUrl);
+                      return (
+                        <td key={col.id}>
+                          <div>{col.issuingAuthority}</div>
+                          <div>Verified: {col.lastVerifiedDate}</div>
+                          {safeUrl ? (
+                            <a className="cb-external-link" href={safeUrl} target="_blank" rel="noopener noreferrer">
+                              Official source <ExternalLink size={13} aria-hidden="true" />
+                              <span className="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          ) : (
+                            <span>Official URL unavailable</span>
+                          )}
+                        </td>
+                      );
+                    })}
                   </tr>
                 </tbody>
               </table>
@@ -590,7 +722,7 @@ export default function CaregiverBenefitsDirectory({ loadDirectorySnapshot } = {
 
         {/* DIRECTORY RESULTS */}
         <section className="cb-panel" aria-labelledby="cb-results-heading">
-          <h2 id="cb-results-heading">
+          <h2 id="cb-results-heading" ref={resultsHeadingRef} tabIndex={-1}>
             {t('caregiverBenefits.directoryHeading', 'Jurisdiction Benefit Records')} ({filteredRecords.length})
           </h2>
 
@@ -604,13 +736,20 @@ export default function CaregiverBenefitsDirectory({ loadDirectorySnapshot } = {
                 No directory records match your current search or filter settings. Zero matches here does not mean support is unavailable in your district.
               </p>
               <button type="button" className="cb-btn cb-btn--primary" onClick={handleResetFilters}>
-                Reset Filters
+                {t('caregiverBenefits.resetFilters', 'Reset Filters')}
               </button>
             </div>
           ) : (
             <div className="cb-cards-grid">
               {filteredRecords.map((rec) => {
-                const isCompared = compareCodes.includes(rec.jurisdictionCode);
+                const isCompared = compareTokens.some(
+                  (tok) => tok === rec.id || tok === rec.jurisdictionCode
+                );
+                const localizedTitle = getLocalizedBenefitField(rec, 'schemeName', language);
+                const localizedSummary = getLocalizedBenefitField(rec, 'plainLanguageSummary', language);
+                const safeOfficialUrl = safeHttpUrl(rec.officialSourceUrl);
+                const safePortalUrl = safeHttpUrl(rec.portalUrl);
+
                 return (
                   <article key={rec.id} className="cb-card" aria-labelledby={`card-title-${rec.id}`}>
                     <div className="cb-card-header">
@@ -619,7 +758,7 @@ export default function CaregiverBenefitsDirectory({ loadDirectorySnapshot } = {
                           {rec.jurisdictionName} ({rec.jurisdictionCode})
                         </p>
                         <h3 id={`card-title-${rec.id}`} style={{ margin: '0.2rem 0 0' }}>
-                          {rec.schemeName}
+                          {localizedTitle.text}
                         </h3>
                       </div>
                       <span className={`cb-status-badge cb-status-badge--${rec.displayStatus}`}>
@@ -632,14 +771,20 @@ export default function CaregiverBenefitsDirectory({ loadDirectorySnapshot } = {
                       </span>
                     </div>
 
+                    {localizedTitle.isFallback && language !== 'en' && (
+                      <p className="cb-muted" style={{ margin: 0, fontSize: '0.82rem' }}>
+                        Shown in English (official wording not translated into selected language).
+                      </p>
+                    )}
+
                     <div className="cb-plain-box">
                       <strong>{isPlainLanguage ? 'Plain-language guide:' : 'Summary:'}</strong>{' '}
-                      {rec.plainLanguageSummary}
+                      {localizedSummary.text}
                     </div>
 
                     {rec.isStale && (
                       <div className="cb-banner cb-banner--warning" role="status">
-                        Verification date ({rec.lastVerifiedDate}) exceeds freshness window. Rules are withheld until re-verified against current official orders.
+                        Verification date ({rec.lastVerifiedDate}) exceeds the 90-day freshness window. Rules are withheld until re-verified against current official orders.
                       </div>
                     )}
 
@@ -651,9 +796,23 @@ export default function CaregiverBenefitsDirectory({ loadDirectorySnapshot } = {
                       <div className="cb-dl-row">
                         <dt>Official Source</dt>
                         <dd>
-                          <a className="cb-external-link" href={rec.officialSourceUrl} target="_blank" rel="noreferrer">
-                            {rec.officialSourceUrl} <ExternalLink size={13} aria-hidden="true" />
-                          </a>
+                          {safeOfficialUrl ? (
+                            <a className="cb-external-link" href={safeOfficialUrl} target="_blank" rel="noopener noreferrer">
+                              {rec.officialSourceUrl} <ExternalLink size={13} aria-hidden="true" />
+                              <span className="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          ) : (
+                            'Unavailable'
+                          )}
+                          {safePortalUrl && safePortalUrl !== safeOfficialUrl && (
+                            <>
+                              {' · '}
+                              <a className="cb-external-link" href={safePortalUrl} target="_blank" rel="noopener noreferrer">
+                                Application portal <ExternalLink size={13} aria-hidden="true" />
+                                <span className="sr-only"> (opens in a new tab)</span>
+                              </a>
+                            </>
+                          )}
                         </dd>
                       </div>
                       <div className="cb-dl-row">
@@ -669,36 +828,35 @@ export default function CaregiverBenefitsDirectory({ loadDirectorySnapshot } = {
                       </div>
 
                       {rec.rulesVisible ? (
-                        <>
-                          <div className="cb-dl-row">
-                            <dt>Target Group</dt>
-                            <dd>{rec.targetGroup || 'Not stated on checked official source'}</dd>
-                          </div>
-                          <div className="cb-dl-row">
-                            <dt>Assessment</dt>
-                            <dd>{rec.assessmentRequirement || 'Not stated on checked official source'}</dd>
-                          </div>
-                          <div className="cb-dl-row">
-                            <dt>Income Rules</dt>
-                            <dd>{rec.incomeRules || 'Not stated on checked official source'}</dd>
-                          </div>
-                          <div className="cb-dl-row">
-                            <dt>Benefit Form</dt>
-                            <dd>{rec.benefitForm || 'Not stated on checked official source'}</dd>
-                          </div>
-                          <div className="cb-dl-row">
-                            <dt>Application Authority</dt>
-                            <dd>{rec.applicationAuthority || 'Not stated on checked official source'}</dd>
-                          </div>
-                          <div className="cb-dl-row">
-                            <dt>Renewal Route</dt>
-                            <dd>{rec.renewalRoute || 'Not stated on checked official source'}</dd>
-                          </div>
-                          <div className="cb-dl-row">
-                            <dt>Appeal Route</dt>
-                            <dd>{rec.appealRoute || 'Not stated on checked official source'}</dd>
-                          </div>
-                        </>
+                        RULE_FIELDS.map((field) => {
+                          const evaluatedRule = rec.evaluatedRules?.[field.key];
+                          const ruleText = evaluatedRule?.visible
+                            ? (isPlainLanguage ? evaluatedRule.plainLanguage : evaluatedRule.summary) ||
+                              'Not stated on checked official source'
+                            : 'Unavailable / awaiting verification';
+                          const ruleSourceUrl = safeHttpUrl(evaluatedRule?.officialSourceUrl);
+
+                          return (
+                            <div key={field.key} className="cb-dl-row">
+                              <dt>{field.label}</dt>
+                              <dd>
+                                <div>{ruleText}</div>
+                                <p className="cb-rule-provenance">
+                                  Rule provenance: {evaluatedRule?.issuingAuthority || rec.issuingAuthority} · Jurisdiction: {evaluatedRule?.jurisdictionCode || rec.jurisdictionCode} · Verified: {evaluatedRule?.lastVerifiedDate || rec.lastVerifiedDate || 'Not verified'}
+                                  {ruleSourceUrl && (
+                                    <>
+                                      {' · '}
+                                      <a className="cb-external-link" href={ruleSourceUrl} target="_blank" rel="noopener noreferrer">
+                                        Source
+                                        <span className="sr-only"> (opens in a new tab)</span>
+                                      </a>
+                                    </>
+                                  )}
+                                </p>
+                              </dd>
+                            </div>
+                          );
+                        })
                       ) : (
                         <div className="cb-dl-row">
                           <dt>Scheme Rules</dt>
@@ -715,9 +873,20 @@ export default function CaregiverBenefitsDirectory({ loadDirectorySnapshot } = {
                           type="button"
                           className="cb-btn"
                           aria-pressed={isCompared}
-                          onClick={() => handleToggleCompare(rec.jurisdictionCode)}
+                          onClick={() => handleToggleCompare(rec)}
                         >
                           {isCompared ? `Comparing ${rec.jurisdictionCode}` : `Add ${rec.jurisdictionCode} to Compare`}
+                        </button>
+                      )}
+                      {speechAvailable && (
+                        <button
+                          type="button"
+                          className="cb-btn"
+                          aria-pressed={speakingId === rec.id}
+                          onClick={() => handleToggleSpeech(rec)}
+                        >
+                          <Volume2 size={15} aria-hidden="true" />
+                          <span>{speakingId === rec.id ? 'Stop Read Aloud' : 'Read Aloud'}</span>
                         </button>
                       )}
                     </div>
@@ -730,7 +899,7 @@ export default function CaregiverBenefitsDirectory({ loadDirectorySnapshot } = {
 
         {/* NON-BINDING PREPAREDNESS CHECK */}
         <section className="cb-panel" aria-labelledby="cb-prep-heading">
-          <h2 id="cb-prep-heading">{t('caregiverBenefits.prepHeading', 'Indicative Preparedness Check (No Personal Data)')}</h2>
+          <h2 id="cb-prep-heading" tabIndex={-1}>{t('caregiverBenefits.prepHeading', 'Indicative Preparedness Check (No Personal Data)')}</h2>
           <p className="cb-muted">
             Answer coarse yes/no/unsure prompts to see which official documents and authorities to check in your State/UT. No medical diagnosis or guarantee of approval is made.
           </p>
@@ -794,7 +963,7 @@ export default function CaregiverBenefitsDirectory({ loadDirectorySnapshot } = {
 
         {/* LOCAL PRIVATE CAREGIVER NOTES WITH EXPORT & DELETE */}
         <section className="cb-panel" aria-labelledby="cb-notes-heading">
-          <h2 id="cb-notes-heading">{t('caregiverBenefits.notesHeading', 'Private Application Notes (Device-Only)')}</h2>
+          <h2 id="cb-notes-heading" tabIndex={-1}>{t('caregiverBenefits.notesHeading', 'Private Application Notes (Device-Only)')}</h2>
           <p className="cb-muted">
             Notes are stored only in this browser&apos;s local storage. They are never sent to servers, public maps, analytics, or shareable links. Never enter Aadhaar, PAN, phone numbers, emails, OTPs, or bank account numbers.
           </p>
@@ -842,19 +1011,19 @@ export default function CaregiverBenefitsDirectory({ loadDirectorySnapshot } = {
 
             <div className="cb-actions-row">
               <button type="submit" className="cb-btn cb-btn--primary">
-                Save Private Note
+                {t('caregiverBenefits.savePrivateNote', 'Save Private Note')}
               </button>
               <button type="button" className="cb-btn" onClick={handleExportNotes}>
                 <Download size={15} aria-hidden="true" />
-                <span>Export Private Notes (JSON)</span>
+                <span>{t('caregiverBenefits.exportPrivateNotes', 'Export Private Notes (JSON)')}</span>
               </button>
               <button type="button" className="cb-btn cb-btn--danger" onClick={handleDeleteNote}>
                 <Trash2 size={15} aria-hidden="true" />
-                <span>Delete State Note</span>
+                <span>{t('caregiverBenefits.deleteStateNote', 'Delete State Note')}</span>
               </button>
               <button type="button" className="cb-btn cb-btn--danger" onClick={handleDeleteAllNotes}>
                 <Trash2 size={15} aria-hidden="true" />
-                <span>Delete All Notes</span>
+                <span>{t('caregiverBenefits.deleteAllNotes', 'Delete All Notes')}</span>
               </button>
             </div>
           </form>
@@ -871,21 +1040,32 @@ export default function CaregiverBenefitsDirectory({ loadDirectorySnapshot } = {
           )}
 
           {exportPreview && (
-            <pre
-              aria-label="Exported private notes JSON preview"
-              style={{
-                marginTop: '1rem',
-                padding: '1rem',
-                overflowX: 'auto',
-                borderRadius: '0.5rem',
-                background: 'var(--bg-main, #0f172a)',
-                color: 'var(--text-primary, #f8fafc)',
-                border: '1px solid var(--border-main, #cbd5e1)',
-              }}
-            >
+            <pre className="cb-export-preview" aria-label="Exported private notes JSON preview">
               {JSON.stringify(exportPreview, null, 2)}
             </pre>
           )}
+        </section>
+
+        {/* RELATED EXISTING CIVIC HELP SETU WORKFLOWS */}
+        <section className="cb-panel" aria-labelledby="cb-related-heading">
+          <h2 id="cb-related-heading">
+            {t('caregiverBenefits.relatedGuidesHeading', 'Related Civic Help Setu Directories & Grievance Tools')}
+          </h2>
+          <p className="cb-muted" style={{ margin: 0 }}>
+            Continue with existing Civic Help Setu workflows for caregiver household checklists, Samarth respite homes, Niramaya health insurance, disability tax deductions, or commissioner appeals.
+          </p>
+          <ul className="cb-related-guides">
+            {RELATED_CAREGIVER_GUIDES.map((guide) => (
+              <li key={guide.to}>
+                <Link className="cb-external-link" to={guide.to}>
+                  {guide.title}
+                </Link>
+                <p className="cb-muted" style={{ margin: '0.2rem 0 0', fontSize: '0.88rem' }}>
+                  {guide.description}
+                </p>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <p className="sr-only" role="status" aria-live="polite">
