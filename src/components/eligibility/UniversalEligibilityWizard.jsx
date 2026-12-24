@@ -75,7 +75,7 @@ const DEFAULT_PROFILE = {
 };
 
 // The answers a profile already holds win over the generic defaults, so each person starts from their own.
-const seedProfile = (applicant) => ({
+export const seedProfile = (applicant) => ({
   ...DEFAULT_PROFILE,
   ...(applicant ? toEligibilityAnswers(applicant) : {}),
 });
