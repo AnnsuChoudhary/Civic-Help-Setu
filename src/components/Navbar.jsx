@@ -1345,6 +1345,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
+              {renderNavLink({to: '/fire-safety-certificate-renewal-guide', activeTarget: '/fire-safety-certificate-renewal-guide', label: 'Fire Safety Certificate Renewal Information for Small Establishments', icon: BookOpen})}
+
               {renderNavLink({
                 to: '/caregiver-benefits',
                 activeTarget: '/caregiver-benefits',
