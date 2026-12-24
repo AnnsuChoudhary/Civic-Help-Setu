@@ -20,6 +20,7 @@ import RouteErrorFallback from './components/common/RouteErrorFallback';
 import RouteErrorBoundary from './components/common/RouteErrorBoundary';
 import RouteMetadata from './components/RouteMetadata';
 import { ServiceCardSkeletonGrid } from './components/ServiceCardSkeleton';
+const AnganwadiCoverageVerificationGuide = lazy(() => import('./pages/AnganwadiCoverageVerificationGuide'));
 const CitizenDataWallet = lazy(() => import('./pages/CitizenDataWallet'));
 
 import VerifiableEvidenceBundleWorkspace from './pages/VerifiableEvidenceBundleWorkspace';
@@ -640,6 +641,7 @@ function AppRoot() {
                         <Suspense fallback={<div className="section" role="status" aria-live="polite"><div className="container">Loading page…</div></div>}>
                           <Routes>
                             <Route path="/" element={<Home />} />
+                            <Route path="/anganwadi-coverage-worker-contact-verification" element={<AnganwadiCoverageVerificationGuide />} />
                             <Route path="/login/*" element={<Login />} />
                             <Route path="/login" element={<Login />} />
                             <Route path="/signup/*" element={<SignUpPage />} />
