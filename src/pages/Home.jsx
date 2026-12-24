@@ -385,6 +385,33 @@ const Home = () => {
         </div>
       </section>
 
+      {/* About Civic Help Setu: frequently asked questions */}
+      <section className="section" aria-labelledby="about-faq-title">
+        <div className="container" style={{ maxWidth: '900px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+            <p className="text-sm font-semibold uppercase tracking-wide" style={{ color: 'var(--accent-main)' }}>About the platform</p>
+            <h2 id="about-faq-title" style={{ fontSize: '2rem', fontWeight: 800, margin: '0.5rem 0' }}>Frequently asked questions</h2>
+            <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6 }}>Understand what Civic Help Setu provides and how to use its public-service guides safely.</p>
+          </div>
+          <div className="grid gap-3">
+            {[
+              { question: 'Is Civic Help Setu a government website?', answer: 'No. Civic Help Setu is an independent civic-tech information platform and is not affiliated with or endorsed by a government department.' },
+              { question: 'Can this platform approve an application or benefit?', answer: 'No. It provides preparation guidance, checklists and links. Applications, eligibility decisions and payments remain with the responsible authority.' },
+              { question: 'Where should I verify current requirements?', answer: 'Use the official department, regulator or authorised service portal linked from the relevant guide. Confirm deadlines, fees and document rules before acting.' },
+              { question: 'Does the platform need my passwords or OTPs?', answer: 'No. Never share passwords, OTPs, Aadhaar credentials, bank login details or complete identity documents in a guide, feedback form or chat.' },
+              { question: 'How can I report an outdated or confusing guide?', answer: 'Use the feedback link in the site footer or open the structured feedback workspace. Include the guide title and issue, not sensitive personal data.' },
+              { question: 'Can I use the guides on a phone or with assistive technology?', answer: 'The platform aims to support responsive layouts, keyboard navigation and accessible labels. Report any barrier through the feedback workspace.' }
+            ].map((item) => (
+              <details key={item.question} className="rounded-xl border border-slate-200 p-4" style={{ background: 'var(--bg-surface, var(--bg-main))' }}>
+                <summary className="cursor-pointer font-semibold" style={{ color: 'var(--text-primary)' }}>{item.question}</summary>
+                <p className="mt-3 text-sm leading-6" style={{ color: 'var(--text-secondary)' }}>{item.answer}</p>
+              </details>
+            ))}
+          </div>
+          <p className="mt-5 text-center text-xs" style={{ color: 'var(--text-secondary)' }}>Information is general guidance. Always follow the latest instructions published by the responsible authority.</p>
+        </div>
+      </section>
+
       {/* Emergency & Life Navigator Modals */}
       {isReliefModalOpen && (
         <DisasterReliefHubModal isOpen={isReliefModalOpen} onClose={() => setIsReliefModalOpen(false)} />
