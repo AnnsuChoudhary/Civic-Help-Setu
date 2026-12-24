@@ -49,6 +49,7 @@
     "migrantWelfarePortability": "Migrant Welfare Portability",
     "gharaundaGuide": "Gharaunda Adult Group-Home Guide",
     "labourRightsScenario": "Labour Rights Scenario Engine",
+    "cooperativeHousing": "Cooperative Housing & Registrar",
     "weighbridgeCalibration": "Weighbridge & Market Measurement",
     "busPassNavigator": "Bus Pass & Concession Navigator",
     "communityHallDispute": "Community Hall Fee & Dispute Assistant",
@@ -435,6 +436,19 @@
     "pageTitle_plain": "Plan a Cool, Safe & Accessible Neighbourhood",
     "subtitle": "Place shade, drainage, drinking water points, accessible routes, and cooling spaces across a synthetic ward under budget and climate constraints.",
     "pageSubtitle_plain": "Practice placing trees, drains, water taps, smooth paths, and cool rooms inside a pretend ward budget."
+  },
+  "cooperativeHousing": {
+    "eyebrow": "Cooperative Housing & Registrar Workspace",
+    "badge": "Public Records • Privacy-First • Registration-Free Export",
+    "title": "Cooperative Housing Society Public Records & Registrar Complaint Preparation",
+    "subtitle": "Organise society registration details, publicly shareable AGM/audit records, member notices, verified authority rules, and jurisdiction-specific Registrar complaint packets.",
+    "subtitlePlain": "Check your housing society registration, meeting and audit records, strip private metadata from evidence photos, and prepare a complaint checklist for the Cooperative Registrar.",
+    "tabs": {
+      "records": "1. Public Records & Search",
+      "complaint": "2. Registrar Complaint Prep",
+      "authorities": "3. Authorities & Governance",
+      "summary": "4. Summary, Review & Glossary"
+    }
   },
   "weighbridgeCalibration": {
     "eyebrow": "Legal Metrology & Market Measurement",

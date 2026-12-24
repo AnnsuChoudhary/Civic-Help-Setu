@@ -530,6 +530,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated local BOCW worker registration dates, 4-stage checklist progress, and masked grievance evidence log (zero sensitive uploads, Aadhaar, PAN, bank/IFSC, or credentials)'
   },
+  'chs_cooperative_housing_v1': {
+    owner: 'Civic/CooperativeHousingWorkspace',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent and scoped per account reference; supports export, immediate deletion, and purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated, account-isolated cooperative housing complaint preparation drafts, checklist states, and sanitized attachment metadata (zero raw files, Aadhaar, PAN, phone, email, IFSC, or credentials)'
+  },
   'chs_weighbridge_calibration_v1': {
     owner: 'Civic/WeighbridgeCalibrationWorkspace',
     storageType: 'localStorage',

@@ -59,9 +59,10 @@ import {
   getProjectAuditTrail,
 } from './publicProjectService';
 import { createDraftSource, reviewAndPublishSource } from './legalSourceService';
+import { createSourceGovernanceEngine as createCooperativeHousingGovernanceEngine } from './cooperativeHousingService';
 import { executeGenerationJob, migrateSyntheticStores, runSyntheticValidation, listProfiles } from './syntheticDatasetService';
 import { moderateCommunityHallSource, readCommunityHallAuditLog } from './communityHallDisputeService';
-import { createSourceGovernanceEngine } from './utilityMeterEvidenceService';
+import { createSourceGovernanceEngine as createUtilityMeterGovernanceEngine } from './utilityMeterEvidenceService';
 
 const memoryStorage = () => {
   const data = new Map();
@@ -151,6 +152,15 @@ const CALLS = {
   'synthetic.audit': () => runSyntheticValidation([]),
   'legalSources.manage': () => createDraftSource({ title: 'Test', actName: 'Test Act', provision: 'Sec 1' }, moduleStorage),
   'legalSources.review': () => reviewAndPublishSource('src-rera-sec18', { reviewerNotes: 'Reviewed' }, moduleStorage),
+  'cooperativeHousing.review': () =>
+    createCooperativeHousingGovernanceEngine({ enforceClientPermission: true }).moderateItem(getCurrentActor(), {
+      targetKind: 'source',
+      targetId: 'src-mh-mcs-act-1960',
+      decision: 'approved',
+      reason: 'Verified statutory text',
+    }),
+  'cooperativeHousing.audit': () =>
+    createCooperativeHousingGovernanceEngine({ enforceClientPermission: true }).getAuditLog(getCurrentActor()),
   'weighbridgeCalibration.review': () => createSourceGovernanceEngine().getReviewQueue(),
   'weighbridgeCalibration.audit': () => createSourceGovernanceEngine().getAuditLog(),
 
@@ -163,14 +173,14 @@ const CALLS = {
     }),
   'communityHallDispute.audit': () => readCommunityHallAuditLog(),
   'utilityMeterEvidence.review': () =>
-    createSourceGovernanceEngine({ enforceClientPermission: true }).moderateItem(undefined, {
+    createUtilityMeterGovernanceEngine({ enforceClientPermission: true }).moderateItem(undefined, {
       targetKind: 'source',
       targetId: 'src-merc-supply-code',
       decision: 'approved',
       reason: 'Verified against MERC order',
     }),
   'utilityMeterEvidence.audit': () =>
-    createSourceGovernanceEngine({ enforceClientPermission: true }).getAuditLog(),
+    createUtilityMeterGovernanceEngine({ enforceClientPermission: true }).getAuditLog(),
 };
 
 const outcome = (fn) => {
