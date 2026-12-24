@@ -53,6 +53,7 @@ const RationPortabilityTroubleshooter = lazy(() => import('./pages/RationPortabi
 const EWasteCollectionLocatorPage = lazy(() => import('./pages/EWasteCollectionLocatorPage'));
 const BiomedicalWasteAuthorisationGuidePage = lazy(() => import('./pages/BiomedicalWasteAuthorisationGuidePage'));
 const ConstructionWorkerWelfareGuide = lazy(() => import('./pages/ConstructionWorkerWelfareGuide'));
+const BirthRecordParentDetailWorkspace = lazy(() => import('./pages/BirthRecordParentDetailWorkspace'));
 const NoisePermissionInformationPage = lazy(() => import('./pages/NoisePermissionInformationPage'));
 const ConstructionDustEvidenceGuidePage = lazy(() => import('./pages/ConstructionDustEvidenceGuidePage'));
 const PublicHealthFacilityBoardPage = lazy(() => import('./pages/PublicHealthFacilityBoardPage'));
@@ -630,6 +631,7 @@ function AppRoot() {
                             <Route path="/fire-noc-guide" element={<FireSafetyGuidePage />} />
                             <Route path="/services/transgender-certificate-welcome" element={<TransgenderCertificateWelfarePage />} />
                             <Route path="/transgender-certificate-welcome" element={<TransgenderCertificateWelfarePage />} />
+                            <Route path="/birth-record-parent-detail-correction" element={<BirthRecordParentDetailWorkspace />} />
                             <Route path="/services/transgender-certificate-welfare" element={<TransgenderCertificateWelfarePage />} />
                             <Route path="/student-support/government-skill-training-centres" element={<StudentGovernmentSkillCentreGuidePage />} />
                             <Route path="/transgender-certificate-welfare" element={<TransgenderCertificateWelfarePage />} />

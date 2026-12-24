@@ -1517,6 +1517,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: t('nav.nearby', 'Nearby Centers'),
                 icon: MapPin
               })}
+              {renderNavLink({to: '/birth-record-parent-detail-correction', activeTarget: '/birth-record-parent-detail-correction', label: 'Birth Record Parent Detail Correction', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/office-token-monitor',
