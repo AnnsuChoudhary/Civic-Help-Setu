@@ -179,6 +179,31 @@ export default function GroundedEligibilityExplanationCard({ assessment }) {
         </div>
       )}
 
+      <aside
+        role="note"
+        aria-label="Indicative eligibility disclaimer"
+        className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-3 text-sm text-amber-950 dark:border-amber-700 dark:bg-amber-950/30 dark:text-amber-100"
+      >
+        <div className="flex items-start gap-2">
+          <ShieldCheck size={17} aria-hidden="true" className="mt-0.5 shrink-0" />
+          <div>
+            <strong className="block">Indicative result only — not an official eligibility decision</strong>
+            <p className="mt-1 leading-5">
+              This explanation is based on the information entered and the rules available to this guide.
+              It cannot confirm entitlement, guarantee approval, or replace document checks by the responsible department.
+            </p>
+            <ul className="mt-2 list-disc space-y-1 pl-4 text-xs leading-5">
+              <li>Check the latest scheme notification and jurisdiction-specific conditions.</li>
+              <li>Ask the issuing authority to confirm missing or conflicting records.</li>
+              <li>Do not share Aadhaar, bank credentials, OTPs or full identity documents in feedback.</li>
+            </ul>
+            <p className="mt-2 text-xs leading-5">
+              A positive indication is not a sanction, payment confirmation, certificate or legal determination.
+            </p>
+          </div>
+        </div>
+      </aside>
+
       {/* Mandatory Official Verification Footer */}
       <footer style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.76rem', color: 'var(--text-tertiary)', borderTop: `1px solid ${theme.border}`, paddingTop: '0.5rem' }}>
         <Building2 size={13} style={{ flexShrink: 0 }} />
