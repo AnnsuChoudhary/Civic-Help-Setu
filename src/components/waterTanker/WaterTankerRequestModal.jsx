@@ -7,6 +7,7 @@ import {
   Clock,
   ShieldCheck,
   Edit2,
+  Printer,
 } from 'lucide-react';
 import {
   getSavedRequests,
@@ -17,6 +18,8 @@ import {
   calculateSlaStatus,
 } from '../../services/waterTankerService';
 import { REQUEST_STATUS_LABELS } from '../../data/waterTankerContract';
+import { scanSensitiveWaterInput } from '../../features/3838-water-supply-notice-tanker-board/waterSupplyBoardModel';
+import { buildLetterPrintHtml } from '../../utils/printHtml';
 import { useToast } from '../../context/ToastContext';
 
 export default function WaterTankerRequestModal({
@@ -99,6 +102,13 @@ export default function WaterTankerRequestModal({
       return;
     }
 
+    const sensitiveCheck = scanSensitiveWaterInput(`${bookingReference} ${address} ${notes}`);
+    if (!sensitiveCheck.ok) {
+      const blockedLabels = sensitiveCheck.matches.map((m) => m.label).join(', ');
+      toast?.error?.(`Privacy safeguard: remove ${blockedLabels} before saving locally.`);
+      return;
+    }
+
     const payload = {
       id: editingId || `req_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
       authorityId: authority?.id || 'general',
@@ -131,6 +141,47 @@ export default function WaterTankerRequestModal({
       clearAllSavedRequests();
       refreshRequests();
       toast?.info?.('All saved water tanker requests deleted.');
+    }
+  };
+
+  const handlePrintRequest = (req) => {
+    const masked = maskResidentialAddress(req.address, req.ward, authority?.city);
+    const meta = authority?.auditMetadata || {};
+    const text = [
+      'PRIVATE WATER TANKER REQUEST SUMMARY (LOCAL DEVICE COPY)',
+      'Note: Citizen-saved reference only — does NOT prove delivery or file a government complaint.',
+      '',
+      `Authority: ${authority?.name || req.authorityName}`,
+      `Jurisdiction: ${req.ward}, ${authority?.city || ''}, ${authority?.state || ''}`,
+      `Effective Order Date: ${meta.effectiveDate || 'Unavailable'} (Verified: ${meta.lastVerified || 'Unavailable'})`,
+      `Official Source URL: ${meta.sourceUrl || 'Unavailable'}`,
+      `Booking Token / Ref: ${req.bookingReference}`,
+      `Capacity: ${req.capacityLitres} Litres`,
+      `Status: ${REQUEST_STATUS_LABELS[req.status] || req.status}`,
+      `Masked Landmark: ${masked}`,
+      `Logged At: ${req.requestDate}`,
+    ].join('\n');
+    try {
+      const html = buildLetterPrintHtml(`Water Tanker Request Summary - ${req.bookingReference}`, text);
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const win = window.open(url, '_blank');
+      if (win) {
+        setTimeout(() => {
+          try {
+            win.focus();
+            win.print();
+          } catch {
+            // ignore
+          }
+          URL.revokeObjectURL(url);
+        }, 300);
+      } else {
+        URL.revokeObjectURL(url);
+        window.print?.();
+      }
+    } catch {
+      window.print?.();
     }
   };
 
@@ -336,7 +387,7 @@ export default function WaterTankerRequestModal({
 
               <div>
                 <label htmlFor="modal-address" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 500, marginBottom: '0.25rem' }}>
-                  Delivery Address / Landmark (Private)
+                  Optional Locality / Public Landmark (No house/flat no., OTP, phone, or Aadhaar)
                 </label>
                 <input
                   id="modal-address"
@@ -465,6 +516,22 @@ export default function WaterTankerRequestModal({
                     </div>
 
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                      <button
+                        type="button"
+                        onClick={() => handlePrintRequest(req)}
+                        style={{
+                          background: 'none',
+                          border: 'none',
+                          color: 'var(--primary, #1d4ed8)',
+                          cursor: 'pointer',
+                          padding: '0.35rem',
+                          borderRadius: '0.375rem',
+                        }}
+                        title="Print request summary"
+                        aria-label={`Print summary for ${req.bookingReference}`}
+                      >
+                        <Printer size={16} aria-hidden="true" />
+                      </button>
                       <button
                         type="button"
                         onClick={() => handleStartEdit(req)}

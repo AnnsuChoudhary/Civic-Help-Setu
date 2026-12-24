@@ -170,6 +170,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: false,
     description: 'PII-blocked local family/care enquiry notes for National Trust Samarth Navigator (no Aadhaar, PAN, phone, email, or medical IDs)'
   },
+  'civicbridge_caregiver_benefit_notes_v1': {
+    owner: 'Services/CaregiverBenefitsDirectory',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user deletes state note or clears all notes',
+    consentRequired: false,
+    description: 'PII-blocked browser-local caregiver benefit preparation notes and application stages (no Aadhaar, PAN, phone, email, OTP, or bank account numbers)'
+  },
   'civicbridge_ward_boundary_sim_v1': {
     owner: 'Learn/WardBoundarySimulator',
     storageType: 'localStorage',
@@ -530,6 +538,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated, account-isolated private weighment slip notes, verification-mark observations, sanitized attachment metadata, and reviewed summary drafts (zero raw binary files, Aadhaar, PAN, phone numbers, emails, IFSC, or passwords)'
   },
+  'chs_utility_meter_evidence_v1': {
+    owner: 'Civic/UtilityMeterEvidenceWorkspace',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent and scoped per account reference; supports export, immediate deletion, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated, account-isolated private meter reading comparisons, inspection records, edited summaries, and cleaned attachment metadata (zero raw files, Aadhaar, PAN, full consumer account numbers, phone numbers, or credentials)'
+  },
   'chs_benefit_payment_reversal_v1': {
     owner: 'Civic/BenefitPaymentReversalAssistant',
     storageType: 'localStorage',
@@ -554,6 +570,22 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated browser-local disability tax deduction filing checklist and private non-PII prep notes (zero PAN, Aadhaar, UDID numbers, IFSC/bank details, or credentials)'
   },
+  'chs_bus_pass_navigator_v1': {
+    owner: 'Civic/BusPassNavigatorWorkspace',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent and isolated per account scope; supports immediate deletion, snapshot rollback, and consent withdrawal purge',
+    consentRequired: true,
+    description: 'Consent-gated, account-isolated private bus pass intake drafts, checklist state, sanitized attachment metadata, and reviewed dispute summaries (zero raw binaries, Aadhaar, PAN, phone, email, IFSC, or passwords)'
+  },
+  'chs_community_hall_dispute_v1': {
+    owner: 'Civic/CommunityHallDisputeWorkspace',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent and isolated per account scope; supports immediate purge, snapshot rollback, and consent withdrawal wipe',
+    consentRequired: true,
+    description: 'Consent-gated, account-isolated private community hall booking/fee/cancellation dispute drafts, checklist progress, sanitized local attachment metadata, and reviewed summaries (zero raw binaries, Aadhaar, PAN, phone, email, IFSC/bank, UPI, or OTP)'
+  },
   'chs_international_access_v1': {
     owner: 'Civic/InternationalServicesAccessLayer',
     storageType: 'localStorage',
@@ -570,7 +602,7 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated overseas service checklist progress, non-PII preparation notes, and revocable share grant metadata (zero passwords, OTPs, Aadhaar, PAN, passport/visa numbers, phone, emails, or document scans)'
   },
-'chs_family_emergency_vault_v1': {
+  'chs_family_emergency_vault_v1': {
     owner: 'Civic/FamilyEmergencyVault',
     storageType: 'localStorage',
     classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
@@ -586,7 +618,7 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated cross-border scam evidence checklist progress, minimised chronology entries, and non-PII prep notes (zero OTPs, PINs, CVVs, passwords, full card numbers, Aadhaar, PAN, phone, emails, or remote-access codes)'
   },
-'chs_climate_town_planner_v1': {
+  'chs_climate_town_planner_v1': {
     owner: 'Learn/ClimateAdaptationTownPlanner',
     storageType: 'localStorage',
     classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
@@ -601,6 +633,70 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Consent-gated local storage with bounded retention (7/30/90 days), auto-expiry on read, revocable share grants, and immediate full purge on consent withdrawal',
     consentRequired: true,
     description: 'Consent-gated overseas tax residency & DTAA checklist ticks, evidence status labels, non-PII preparation timelines, and revocable share grant metadata (zero passwords, OTPs, PAN, Aadhaar, SSN/ITIN, passport numbers, phone/email, IFSC, or document scans)'
+  },
+  'chs_clinical_establishment_explorer_v1': {
+    owner: 'Civic/ClinicalEstablishmentExplorer',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored when explicit device-local consent is enabled; supports JSON draft export, immediate deletion, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated private clinical establishment explorer stage, disclosure checklist ticks, and sanitized non-PII notes (zero OTPs, passwords, Aadhaar, ABHA, PAN, phone, email, or patient records)'
+  },
+  'chs_patient_rights_records_v1': {
+    owner: 'Civic/PatientRightsMedicalRecordWorkflow',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored when explicit device-local consent is enabled; supports JSON draft export, immediate deletion, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated private patient-rights checklist progress, non-identifying evidence index metadata, and offline prep notes (zero OTPs, passwords, Aadhaar, ABHA, PAN, UHID/MRN, diagnoses, phone, email, or raw medical files)'
+  },
+  'chs_university_grievance_tracker_v1': {
+    owner: 'Civic/UniversityGrievanceOmbudspersonTracker',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored when explicit device-local consent is enabled; supports JSON draft export, immediate deletion, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated private student grievance checklist progress, confidential chronology entries, non-identifying evidence index metadata, and acknowledgement window tracking (zero OTPs, passwords, Aadhaar/APAAR, PAN, full roll/enrolment numbers, phone, email, bank/IFSC, or document scans)'
+  },
+  'chs_tenant_deposit_dispute_v1': {
+    owner: 'Civic/TenantDepositDisputeLedger',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Consent-gated local device storage; supports deletion and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Private local tenant deposit dispute evidence ledger metadata, masked application references, notice/response/appeal chronology, checklist progress, and device-only private notes (zero OTPs, passwords, Aadhaar, PAN, phone, email, bank account/IFSC, or document scans)'
+  },
+  'chs_medicine_price_control_progress_v1': {
+    owner: 'Civic/MedicinePriceControlComparison',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored when explicit device-local consent is enabled; supports JSON draft export, immediate deletion, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated private medicine price-control journey stage, checklist progress, and sanitized non-PII notes (zero OTPs, passwords, Aadhaar, ABHA, PAN, phone, email, or prescription files)'
+  },
+  'chs_ddrs_directory_notes_v1': {
+    owner: 'Civic/DdrsServiceProviderDirectory',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit device-local consent; supports per-entry delete, delete-all, JSON export, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated private DDRS enquiry checklists and non-PII preparation notes (zero Aadhaar, UDID numbers, PAN, phone, email, IFSC/bank details, or clinical records)'
+  },
+  'chs_gharaunda_guide_v1': {
+    owner: 'Services/GharaundaGuide',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Consent-gated browser-local storage; supports JSON export, per-entry deletion, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated Gharaunda admission checklist progress, private non-PII family/guardian enquiry notes, and local outdated/inaccessible listing report drafts (zero Aadhaar, PAN, UDID numbers, phone, email, or medical IDs)'
+  },
+  'chs_legal_guardianship_prep_v1': {
+    owner: 'Services/LegalGuardianshipPlanner',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored when explicit browser-local consent is enabled; supports JSON export, immediate deletion, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated National Trust Legal Guardianship LLC checklist ticks, preparation stage, coarse State/UT reference, and sanitized non-PII prep notes (zero Aadhaar, UDID numbers, PAN, phone, email, bank/IFSC, or case files)'
   }
 };
 

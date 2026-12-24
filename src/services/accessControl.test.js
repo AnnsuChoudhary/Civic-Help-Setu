@@ -44,6 +44,7 @@ import { addNotice, updateNotice, changeNoticeStatus, resetNoticesToDefault } fr
 import { moderateBarrierReport } from './barrierReportService';
 import { recordServiceReview } from './dataFreshnessTrustService';
 import { createSourceGovernanceEngine } from './weighbridgeCalibrationService';
+import { createSourceGovernanceEngine as createBusPassGovernanceEngine } from './busPassNavigatorService';
 import { saveLinkCheck } from './linkHealthService';
 import {
   saveContinuityPlan,
@@ -59,6 +60,8 @@ import {
 } from './publicProjectService';
 import { createDraftSource, reviewAndPublishSource } from './legalSourceService';
 import { executeGenerationJob, migrateSyntheticStores, runSyntheticValidation, listProfiles } from './syntheticDatasetService';
+import { moderateCommunityHallSource, readCommunityHallAuditLog } from './communityHallDisputeService';
+import { createSourceGovernanceEngine } from './utilityMeterEvidenceService';
 
 const memoryStorage = () => {
   const data = new Map();
@@ -151,6 +154,23 @@ const CALLS = {
   'weighbridgeCalibration.review': () => createSourceGovernanceEngine().getReviewQueue(),
   'weighbridgeCalibration.audit': () => createSourceGovernanceEngine().getAuditLog(),
 
+  'busPassNavigator.review': () => createBusPassGovernanceEngine().getReviewQueue(),
+  'busPassNavigator.audit': () => createBusPassGovernanceEngine().getAuditLog(),
+  'communityHallDispute.review': () =>
+    moderateCommunityHallSource(null, 'src-up-enagarsewa-unverified', {
+      nextStatus: 'approved',
+      reason: 'Verified against official state portal circular',
+    }),
+  'communityHallDispute.audit': () => readCommunityHallAuditLog(),
+  'utilityMeterEvidence.review': () =>
+    createSourceGovernanceEngine({ enforceClientPermission: true }).moderateItem(undefined, {
+      targetKind: 'source',
+      targetId: 'src-merc-supply-code',
+      decision: 'approved',
+      reason: 'Verified against MERC order',
+    }),
+  'utilityMeterEvidence.audit': () =>
+    createSourceGovernanceEngine({ enforceClientPermission: true }).getAuditLog(),
 };
 
 const outcome = (fn) => {
