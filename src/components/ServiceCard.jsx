@@ -6,6 +6,7 @@ import ApplicabilityBadge from './services/ApplicabilityBadge';
 import ServiceOverview from './services/ServiceOverview';
 import ServiceSearchMatchExplanation from './services/ServiceSearchMatchExplanation';
 import './services/ServiceSearchMatchExplanation.css';
+import { parseServiceReviewDate } from '../utils/serviceReviewDate';
 import './ServiceCardResponsive.css';
 import { SERVICE_ACTION_LABELS } from '../utils/serviceActionLabels';
 
@@ -183,6 +184,15 @@ const ServiceCard = ({
           {service.shortDescription}
         </p>
         <ServiceSearchMatchExplanation service={service} query={searchQuery} />
+        {(() => {
+          const review = parseServiceReviewDate(service);
+          return (
+            <p className="service-card-review-date" style={{ margin: '0 0 0.65rem', fontSize: '0.74rem', color: 'var(--text-tertiary)' }} aria-label={review.label}>
+              <span aria-hidden="true">◷ </span>{review.label}
+            </p>
+          );
+        })()}
+
 
         {/* Badges container */}
         <div style={{ marginTop: 'auto', marginBottom: '0.75rem', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
