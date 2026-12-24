@@ -47,7 +47,6 @@ const PublicFerryDisruptionBoardPage = lazy(() => import('./pages/PublicFerryDis
 const PdsInspectionDisclosureViewer = lazy(() => import('./pages/PdsInspectionDisclosureViewer'));
 const SeniorPensionLifeCertificateGuide = lazy(() => import('./pages/SeniorPensionLifeCertificateGuide'));
 const NSOC26GuideCatalogue = lazy(() => import('./pages/NSOC26GuideCatalogue'));
-const SchemeNoticeArchiveWorkspace = lazy(() => import('./pages/SchemeNoticeArchiveWorkspace'));
 const RationHouseholdCorrectionGuide = lazy(() => import('./pages/RationHouseholdCorrectionGuide'));
 const RationPortabilityTroubleshooter = lazy(() => import('./pages/RationPortabilityTroubleshooter'));
 const EWasteCollectionLocatorPage = lazy(() => import('./pages/EWasteCollectionLocatorPage'));
@@ -471,6 +470,7 @@ const CyberSafetyEscapeRoomPage = lazy(() => import('./pages/CyberSafetyEscapeRo
 const OutbreakInfoSimulatorPage = lazy(() => import('./pages/OutbreakInfoSimulatorPage'));
 const ForestCommonsGamePage = lazy(() => import('./pages/ForestCommonsGamePage'));
 const PublicTransitRescuePage = lazy(() => import('./pages/PublicTransitRescuePage'));
+const SchemeNoticeArchiveWorkspace = lazy(() => import('./pages/SchemeNoticeArchiveWorkspace'));
 
 const MunicipalContractMonitorPage = lazy(() => import('./pages/MunicipalContractMonitorPage'));
 const CivicLanguageDecoderPage = lazy(() => import('./pages/CivicLanguageDecoderPage'));
@@ -1383,6 +1383,7 @@ function AppRoot() {
                             <Route path="/family-emergency-vault" element={<FamilyEmergencyVaultPage />} />
                             <Route path="/overseas-emergency-vault" element={<FamilyEmergencyVaultPage />} />
                             <Route path="/services/family-emergency-vault" element={<FamilyEmergencyVaultPage />} />
+                            <Route path="/official-scheme-notice-archive" element={<SchemeNoticeArchiveWorkspace />} />
                             <Route path="/cross-border-scam-guide" element={<CrossBorderScamGuidePage />} />
                             <Route path="/overseas-scam-reporting" element={<CrossBorderScamGuidePage />} />
                             <Route path="/services/cross-border-scam-guide" element={<CrossBorderScamGuidePage />} />
@@ -1447,7 +1448,6 @@ function AppRoot() {
                             <Route path="/pds-inspection-disclosure" element={<PdsInspectionDisclosureViewer />} />
                             <Route path="/nsoc26-guides" element={<NSOC26GuideCatalogue />} />
                             <Route path="/nsoc26-guides/:issueId" element={<NSOC26GuideCatalogue />} />
-                            <Route path="/official-scheme-notice-archive" element={<SchemeNoticeArchiveWorkspace />} />
                             <Route path="/senior-pension-life-certificate" element={<SeniorPensionLifeCertificateGuide />} />
                             <Route path="/ration-household-correction" element={<RationHouseholdCorrectionGuide />} />
                             <Route path="/ration-portability-troubleshooter" element={<RationPortabilityTroubleshooter />} />
