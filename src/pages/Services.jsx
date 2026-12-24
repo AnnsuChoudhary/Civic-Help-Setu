@@ -346,6 +346,21 @@ const Services = () => {
         paddingBottom: comparedServices.length > 0 ? '12rem' : '6rem',
       }}
     >
+      <style>{`
+        .service-search-loading-status{display:block;min-height:1.25rem;color:var(--text-secondary);font-size:.82rem}
+        .service-search-loading-dot{width:.55rem;height:.55rem;border-radius:50%;display:inline-block;background:var(--accent-main)}
+        .services-page-container [aria-busy="true"]{cursor:progress}
+        .services-page-container [aria-busy="true"] .service-card{opacity:.78}
+        .services-page-container [aria-busy="false"] .service-card{opacity:1}
+        @media(prefers-reduced-motion:reduce){
+          .services-page-container [aria-busy="true"] .service-card{transition:none}
+          .service-search-loading-dot{animation:none!important}
+        }
+        @media(forced-colors:active){
+          .service-search-loading-dot{border:1px solid CanvasText;background:CanvasText}
+        }
+        @media(max-width:640px){.service-search-loading-status{font-size:.78rem}}
+      `}</style>
       <div className="container">
         {/* Standard Page Header */}
         <StandardPageHeader
