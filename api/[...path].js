@@ -92,6 +92,7 @@ import clinicalEstablishmentReports from "./_lib/handlers/clinical-establishment
 import patientRightsReports from "./_lib/handlers/patient-rights-reports.js";
 import studentGrievanceReports from "./_lib/handlers/student-grievance-reports.js";
 import medicinePriceReports from "./_lib/handlers/medicine-price-reports.js";
+import bereavement from "./_lib/handlers/bereavement.js";
 import educationBarriers from "./_lib/handlers/education-barriers.js";
 import studentJourney from "./_lib/handlers/student-journey.js";
 import workflowCompletionAnalytics from "./_lib/handlers/workflow-completion-analytics.js";
@@ -393,6 +394,7 @@ const baseHandlers = {
   "student-grievance-reports": studentGrievanceReports,
   "medicine-price-reports": medicinePriceReports,
   "workflow-completion-analytics": workflowCompletionAnalytics,
+  "bereavement": bereavement,
   "education-barriers": educationBarriers,
   "student-journey": studentJourney,
   "waste-collection-reliability": wasteCollectionReliability,
@@ -775,6 +777,8 @@ export function createApiDispatcher({
     }
 
     try {
+      // Never cache or replay private checklist codes.
+      if (routeHandler === bereavement) return await bereavement(req, res);
       // Do not cache or replay anonymous accessibility reports.
       if (routeHandler === educationBarriers) return await educationBarriers(req, res);
       // Keep anonymous reports out of cache and request replay storage.
