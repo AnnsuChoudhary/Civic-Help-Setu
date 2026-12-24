@@ -91,6 +91,9 @@ import wardBudgetProposals from "./_lib/handlers/ward-budget-proposals.js";
 import wardAnalytics from "./_lib/handlers/ward-analytics.js";
 import gigWelfare from "./_lib/handlers/gig-worker-welfare.js";
 import waterTankerReports from "./_lib/handlers/water-tanker-reports.js";
+
+import parkingFeeDispute from "./_lib/handlers/parking-fee-dispute.js";
+
 import clinicalEstablishmentReports from "./_lib/handlers/clinical-establishment-reports.js";
 import patientRightsReports from "./_lib/handlers/patient-rights-reports.js";
 import studentGrievanceReports from "./_lib/handlers/student-grievance-reports.js";
@@ -98,6 +101,7 @@ import shelterReadiness from "./_lib/handlers/shelter-readiness.js";
 import medicinePriceReports from "./_lib/handlers/medicine-price-reports.js";
 import educationBarriers from "./_lib/handlers/education-barriers.js";
 import studentJourney from "./_lib/handlers/student-journey.js";
+
 import workflowCompletionAnalytics from "./_lib/handlers/workflow-completion-analytics.js";
 import wasteCollectionReliability from "./_lib/handlers/waste-collection-reliability.js";
 import waterMeterDispute from "./_lib/handlers/water-meter-dispute.js";
@@ -406,11 +410,15 @@ const baseHandlers = {
   "ward-issue-heatmap": wardIssueHeatmap,
   "gig-worker-welfare": gigWelfare,
   "water-tanker-reports": waterTankerReports,
+
+  "parking-fee-dispute": parkingFeeDispute,
+
   "clinical-establishment-reports": clinicalEstablishmentReports,
   "patient-rights-reports": patientRightsReports,
   "student-grievance-reports": studentGrievanceReports,
   "shelter-readiness": shelterReadiness,
   "medicine-price-reports": medicinePriceReports,
+
   "workflow-completion-analytics": workflowCompletionAnalytics,
   "education-barriers": educationBarriers,
   "student-journey": studentJourney,
@@ -717,6 +725,7 @@ export function createApiDispatcher({
       "waterbody-restoration",
       "roadwork-notices",
       "water-point-locator",
+      "parking-fee-dispute",
       "tree-plantation-survival",
       "tree-health-reports",
       "park-maintenance-schedule",

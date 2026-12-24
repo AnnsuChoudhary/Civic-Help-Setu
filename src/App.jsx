@@ -424,6 +424,7 @@ const ChangeFeedPage = lazy(() => import('./pages/ChangeFeedPage'));
 const NfsaRationWorkspace = lazy(() => import('./pages/NfsaRationWorkspace'));
 const PortalChangeMonitorWorkspace = lazy(() => import('./pages/PortalChangeMonitorWorkspace'));
 const FeeEvidenceAssistant = lazy(() => import('./pages/FeeEvidenceAssistant'));
+const ParkingFeeDisputePage = lazy(() => import('./pages/ParkingFeeDisputePage'));
 const JurisdictionHandoffWorkspace = lazy(() => import('./pages/JurisdictionHandoffWorkspace'));
 const AgentSandboxWorkspace = lazy(() => import('./pages/AgentSandboxWorkspace'));
 const KnowledgeGraphQueryWorkspace = lazy(() => import('./pages/KnowledgeGraphQueryWorkspace'));
@@ -1195,6 +1196,8 @@ function AppRoot() {
                             <Route path="/service-centre-fees" element={<FeeEvidenceAssistant />} />
                             <Route path="/fee-receipt-directory" element={<FeeReceiptDirectoryWorkspace />} />
                             <Route path="/fee-directory" element={<FeeReceiptDirectoryWorkspace />} />
+                            <Route path="/parking-fee-dispute" element={<ParkingFeeDisputePage />} />
+                            <Route path="/parking-receipt-verification" element={<ParkingFeeDisputePage />} />
                             <Route path="/escalation-guide" element={<DepartmentEscalationGuideWorkspace />} />
                             <Route path="/department-escalation-guide" element={<DepartmentEscalationGuideWorkspace />} />
                             <Route path="/complaint-slip" element={<ComplaintAcknowledgementSlipWorkspace />} />
