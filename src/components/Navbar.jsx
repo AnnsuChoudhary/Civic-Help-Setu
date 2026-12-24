@@ -1345,7 +1345,6 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
-              {renderNavLink({to: '/employment-exchange-registration-renewal', activeTarget: '/employment-exchange-registration-renewal', label: 'Employment Exchange Renewal', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/caregiver-benefits',
@@ -1663,6 +1662,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: t('nav.forensicsLab', 'Civic Data Forensics Lab'),
                 icon: Scale
               })}
+              {renderNavLink({to: '/employment-exchange-registration-renewal', activeTarget: '/employment-exchange-registration-renewal', label: 'Employment Exchange Registration Renewal', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/learn/civic-evidence-redaction-puzzle',
