@@ -26,12 +26,15 @@ describe('tenantDepositDisputeService (#3807)', () => {
   it('classifies statutory Rent Authority, Leave & Licence/Rent Controller, pre-litigation mediation, and essential-service shutoff routes', () => {
     const statutory = classifyDispute({
       hasWrittenRegisteredAgreement: true,
+      arrangement: 'tenancy',
+      stateClassificationHint: 'STATUTORY_RENT_AUTHORITY',
       pathwayHint: 'DEPOSIT_WITHHELD_AFTER_VACATING',
     });
     expect(statutory.classificationId).toBe('STATUTORY_RENT_AUTHORITY');
 
     const controller = classifyDispute({
       hasWrittenRegisteredAgreement: true,
+      arrangement: 'licence',
       stateClassificationHint: 'RENT_CONTROLLER_OR_COMPETENT_AUTHORITY',
     });
     expect(controller.classificationId).toBe('RENT_CONTROLLER_OR_COMPETENT_AUTHORITY');

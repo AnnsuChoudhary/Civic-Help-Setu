@@ -1,0 +1,410 @@
+.gharaunda-guide-page {
+  padding-block: 1.75rem 4.5rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.gharaunda-guide-page .container {
+  max-width: 1140px;
+}
+
+.gg-skip-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.25rem;
+}
+
+.gg-skip-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-main, #94a3b8);
+  background: var(--bg-surface, #ffffff);
+  color: var(--text-primary, #0f172a);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.gharaunda-guide-page :focus-visible {
+  outline: 3px solid var(--accent-main, #0284c7);
+  outline-offset: 2px;
+}
+
+.gg-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.gg-banner {
+  margin-top: 1rem;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-md, 0.75rem);
+  border: 1px solid var(--border-main, #cbd5e1);
+  background: var(--bg-surface, #ffffff);
+  color: var(--text-primary, #0f172a);
+}
+
+.gg-banner--warning {
+  border-color: #b45309;
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.gg-banner--error {
+  border-color: #b91c1c;
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.gg-banner--info {
+  border-color: var(--accent-main, #0284c7);
+  background: rgba(56, 189, 248, 0.1);
+}
+
+.gg-banner--success {
+  border-color: #15803d;
+  background: rgba(34, 197, 94, 0.12);
+}
+
+.gg-panel {
+  margin-top: 1.5rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--border-main, #cbd5e1);
+  border-radius: var(--radius-md, 0.75rem);
+  background: var(--bg-surface, #ffffff);
+  color: var(--text-primary, #0f172a);
+}
+
+.gg-panel h2,
+.gg-panel h3,
+.gg-panel h4 {
+  color: var(--text-primary, #0f172a);
+  margin-top: 0;
+  margin-bottom: 0.45rem;
+}
+
+.gg-muted {
+  color: var(--text-secondary, #475569);
+}
+
+.gg-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.gg-tab {
+  min-height: 44px;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-main, #94a3b8);
+  background: var(--bg-main, #f8fafc);
+  color: var(--text-primary, #0f172a);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gg-tab[aria-selected='true'] {
+  background: var(--accent-main, #0284c7);
+  border-color: var(--accent-main, #0284c7);
+  color: #ffffff;
+}
+
+.gg-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.gg-field {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 600;
+  color: var(--text-primary, #0f172a);
+}
+
+.gg-field input,
+.gg-field select,
+.gg-field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border-main, #94a3b8);
+  border-radius: var(--radius-sm, 0.5rem);
+  background: var(--bg-main, #f8fafc);
+  color: var(--text-primary, #0f172a);
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.gg-field textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.gg-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.gg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-sm, 0.5rem);
+  border: 1px solid var(--border-main, #94a3b8);
+  background: var(--bg-surface, #ffffff);
+  color: var(--text-primary, #0f172a);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.gg-btn--primary {
+  background: var(--accent-main, #0284c7);
+  border-color: var(--accent-main, #0284c7);
+  color: #ffffff;
+}
+
+.gg-btn--danger {
+  border-color: #b91c1c;
+  color: #b91c1c;
+}
+
+.gg-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.gg-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1.1rem;
+  border: 1px solid var(--border-main, #cbd5e1);
+  border-radius: var(--radius-md, 0.75rem);
+  background: var(--bg-main, #f8fafc);
+}
+
+.gg-card--official {
+  border-left: 4px solid #15803d;
+}
+
+.gg-card--unverified {
+  border-left: 4px solid #b45309;
+}
+
+.gg-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.gg-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.gg-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.gg-badge--active,
+.gg-badge--official {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #86efac;
+}
+
+.gg-badge--awaiting_verification,
+.gg-badge--unverified {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fcd34d;
+}
+
+.gg-badge--unavailable,
+.gg-badge--paused {
+  background: #e2e8f0;
+  color: #1e293b;
+  border-color: #cbd5e1;
+}
+
+.gg-badge--expired {
+  background: #fee2e2;
+  color: #991b1b;
+  border-color: #fca5a5;
+}
+
+.gg-meta-list {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.94rem;
+}
+
+.gg-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 1rem;
+}
+
+.gg-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 580px;
+  font-size: 0.95rem;
+}
+
+.gg-table th,
+.gg-table td {
+  padding: 0.75rem 0.85rem;
+  text-align: left;
+  vertical-align: top;
+  border: 1px solid var(--border-main, #cbd5e1);
+}
+
+.gg-table th {
+  background: var(--bg-main, #f8fafc);
+  font-weight: 700;
+}
+
+.gg-checklist {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.gg-checklist-item {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.85rem;
+  border: 1px solid var(--border-main, #cbd5e1);
+  border-radius: var(--radius-sm, 0.5rem);
+  background: var(--bg-main, #f8fafc);
+}
+
+.gg-checklist-item input[type='checkbox'],
+.gg-consent-label input[type='checkbox'] {
+  width: 22px;
+  height: 22px;
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+}
+
+.gg-consent-label {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+  margin-top: 0.85rem;
+  padding: 0.75rem;
+  border-radius: var(--radius-sm, 0.5rem);
+  border: 1px solid var(--border-main, #cbd5e1);
+  background: var(--bg-main, #f8fafc);
+  font-weight: 600;
+}
+
+.gg-tier-group {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-main, #cbd5e1);
+}
+
+.gg-export-pre {
+  margin-top: 1rem;
+  padding: 0.85rem;
+  border-radius: 0.5rem;
+  background: var(--bg-main, #f8fafc);
+  border: 1px solid var(--border-main, #cbd5e1);
+  overflow-x: auto;
+  font-size: 0.88rem;
+}
+
+.gg-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.gg-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* High contrast mode adaptations */
+html[data-high-contrast='true'] .gg-tab[aria-selected='true'],
+html[data-high-contrast='true'] .gg-btn--primary {
+  background: #facc15 !important;
+  color: #000000 !important;
+  border: 2px solid #ffffff !important;
+}
+
+html[data-high-contrast='true'] .gg-badge {
+  background: #000000 !important;
+  color: #facc15 !important;
+  border: 2px solid #facc15 !important;
+}
+
+html[data-high-contrast='true'] .gg-banner--error {
+  background: #000000 !important;
+  color: #f87171 !important;
+  border: 2px solid #f87171 !important;
+}
+
+@media (max-width: 640px) {
+  .gharaunda-guide-page {
+    padding-block: 1.25rem 3rem;
+  }
+
+  .gg-actions-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .gg-card-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

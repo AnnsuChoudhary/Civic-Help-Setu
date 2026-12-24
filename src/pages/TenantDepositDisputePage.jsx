@@ -33,6 +33,7 @@ import {
 } from '../services/tenantDepositDisputeStorage';
 import { LanguageContext } from '../context/LanguageContext';
 import { useOptionalAuth } from '../context/AuthContext';
+import TenantDepositRouteGuide from '../components/tenantDeposit/TenantDepositRouteGuide';
 import './TenantDepositDisputePage.css';
 
 const TAB_IDS = [
@@ -157,7 +158,7 @@ function renderRuleCard(rule, plainLanguage, onFlagRule) {
         </div>
         <div>
           <dt>Receiving / Appellate Forum</dt>
-          <dd>{rule.authority?.officeRole || 'UNKNOWN'}</dd>
+          <dd>{evaluation.canExposeMetrics ? rule.authority?.officeRole || 'UNKNOWN' : 'Confirm with the authority'}</dd>
         </div>
         <div>
           <dt>Effective Date</dt>
@@ -229,8 +230,8 @@ export default function TenantDepositDisputePage({
   initialOnline = typeof navigator !== 'undefined' ? navigator.onLine : true,
   initialLowBandwidth = false,
   initialError = '',
-  initialState = 'Tamil Nadu',
-  initialDistrict = 'Chennai',
+  initialState = '',
+  initialDistrict = '',
   initialReferenceDate = DEFAULT_REFERENCE_DATE,
 }) {
   const langContext = useContext(LanguageContext);
@@ -253,11 +254,12 @@ export default function TenantDepositDisputePage({
   const [selectedState, setSelectedState] = useState(initialState);
   const [selectedDistrict, setSelectedDistrict] = useState(initialDistrict);
   const [selectedPathway, setSelectedPathway] = useState('DEPOSIT_WITHHELD_AFTER_VACATING');
+  const [arrangement, setArrangement] = useState('unknown');
   const [includeSuperseded, setIncludeSuperseded] = useState(false);
 
   const [triageAnswers, setTriageAnswers] = useState({
     hasEssentialServiceShutoff: false,
-    hasWrittenRegisteredAgreement: true,
+    hasWrittenRegisteredAgreement: null,
     isPreLitigationMediationPreferred: false,
     isOutsideRentActThreshold: false,
   });
@@ -324,13 +326,13 @@ export default function TenantDepositDisputePage({
         state: selectedState,
         district: selectedDistrict,
         pathway: selectedPathway,
-        triageInput: triageAnswers,
+        triageInput: { ...triageAnswers, arrangement },
         referenceDate: initialReferenceDate,
         includeSuperseded,
         rules: store.rules,
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [selectedState, selectedDistrict, selectedPathway, triageAnswers, initialReferenceDate, includeSuperseded, store, workspaceVersion]
+    [selectedState, selectedDistrict, selectedPathway, triageAnswers, arrangement, initialReferenceDate, includeSuperseded, store, workspaceVersion]
   );
 
   const printableSummary = useMemo(
@@ -648,9 +650,13 @@ export default function TenantDepositDisputePage({
               value={selectedState}
               onChange={(e) => {
                 setSelectedState(e.target.value);
+                setSelectedDistrict('');
+                setArrangement('unknown');
+                setTriageAnswers((prev) => ({ ...prev, hasWrittenRegisteredAgreement: null }));
                 setStatusMessage(`Selected state: ${e.target.value}`);
               }}
             >
+              <option value="">Select a state or territory</option>
               {INDIAN_STATES_AND_UTS.map((st) => (
                 <option key={st} value={st}>
                   {st}
@@ -694,6 +700,16 @@ export default function TenantDepositDisputePage({
           </label>
         </section>
 
+        <TenantDepositRouteGuide
+          state={selectedState}
+          district={selectedDistrict}
+          agreement={triageAnswers.hasWrittenRegisteredAgreement}
+          arrangement={arrangement}
+          onArrangementChange={setArrangement}
+          onAgreementChange={(value) => setTriageAnswers((prev) => ({ ...prev, hasWrittenRegisteredAgreement: value }))}
+          onDownload={(letter) => triggerDownload('deposit-letter.txt', letter, 'text/plain;charset=utf-8')}
+        />
+
         <div className="tddp-tablist" role="tablist" aria-label="Tenant Deposit Dispute Sections">
           {TAB_IDS.map((tabId, idx) => (
             <button
@@ -732,7 +748,7 @@ export default function TenantDepositDisputePage({
           </p>
 
           <div className="tddp-triage-grid">
-            {DISPUTE_TRIAGE_QUESTIONS.map((q) => (
+            {DISPUTE_TRIAGE_QUESTIONS.filter((q) => q.id !== 'hasWrittenRegisteredAgreement').map((q) => (
               <label key={q.id} className="tddp-triage-item">
                 <input
                   type="checkbox"
@@ -1402,6 +1418,12 @@ export default function TenantDepositDisputePage({
               ))}
             </ul>
 
+            <h3>Document Index</h3>
+            {printableSummary.documentIndex.length > 0 && <ol>
+              {printableSummary.documentIndex.map((item) => <li key={item.id}>
+                {item.date || 'Undated'} · {item.category} · {item.title} · {item.status}
+              </li>)}
+            </ol>}
             <h3>Evidence Ledger</h3>
             {printableSummary.evidenceLedger.length === 0 ? (
               <p className="tddp-muted">No evidence records logged yet.</p>
