@@ -23,9 +23,23 @@ const ROUTE_METADATA = [
 
 export const resolveRouteMetadata = (pathname = '/') => {
   const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, '') : '/';
-  return ROUTE_METADATA.find(({ test }) => test.test(normalized)) || {
-    title: 'Civic Help Setu | Civic Service Guidance',
-    description: 'Explore civic service information, practical guidance, and links to official sources.',
+  const knownRoute = ROUTE_METADATA.find(({ test }) => test.test(normalized));
+  if (knownRoute) return knownRoute;
+
+  const routeLabel = normalized
+    .split('/')
+    .filter(Boolean)
+    .map((segment) => segment.replace(/[-_]+/g, ' ')
+      .replace(/\b\w/g, (letter) => letter.toUpperCase()))
+    .join(' · ');
+
+  return {
+    title: routeLabel ? routeLabel + ' | Civic Help Setu' :
+      'Civic Help Setu | Civic Service Guidance',
+    description: routeLabel
+      ? 'Open the ' + routeLabel.toLowerCase() +
+        ' workspace in Civic Help Setu. Review the page guidance and follow links to the responsible official source.'
+      : 'Explore civic service information, practical guidance, and links to official sources.',
   };
 };
 
