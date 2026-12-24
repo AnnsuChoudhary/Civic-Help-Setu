@@ -394,6 +394,7 @@ const LineageExplorerWorkspace = lazy(() => import('./pages/LineageExplorerWorks
 const CivicSurveyWorkspace = lazy(() => import('./pages/CivicSurveyWorkspace'));
 const UpJanSunwaiWorkspace = lazy(() => import('./pages/UpJanSunwaiWorkspace'));
 const PublicHearingObjectionHubPage = lazy(() => import('./pages/PublicHearingObjectionHubPage'));
+const PolicyComments = lazy(() => import('./components/consultation/PolicyComments'));
 const EnvironmentalConsultationBuilderPage = lazy(() => import('./pages/EnvironmentalConsultationBuilderPage'));
 const UpHeatwaveReliefMap = lazy(() => import('./pages/UpHeatwaveReliefMap'));
 const HeatwaveActionDashboardPage = lazy(() => import('./pages/HeatwaveActionDashboardPage'));
@@ -1110,6 +1111,7 @@ function AppRoot() {
                             <Route path="/community-decision-roleplay" element={<PublicHearingRoleplayStudioPage />} />
                             <Route path="/public-hearing-objection-hub" element={<PublicHearingObjectionHubPage />} />
                             <Route path="/objection-readiness-hub" element={<PublicHearingObjectionHubPage />} />
+                            <Route path="/policy-comments" element={<PolicyComments />} />
                             <Route path="/new-water-connection-application" element={<NewWaterConnectionWorkspace />} />
                             <Route path="/environmental-consultation-builder" element={<EnvironmentalConsultationBuilderPage />} />
                             <Route path="/services/environmental-consultation-builder" element={<EnvironmentalConsultationBuilderPage />} />
