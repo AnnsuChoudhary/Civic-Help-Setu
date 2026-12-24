@@ -1,4 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
+import usePensionClaimWorkspace from '../hooks/usePensionClaimWorkspace';
+import PensionDependencyCasePanel from '../components/pension/PensionDependencyCasePanel';
+import PensionNomineeChangePlanner from '../components/pension/PensionNomineeChangePlanner';
+import PensionPaymentReconciliationPanel from '../components/pension/PensionPaymentReconciliationPanel';
+import PensionFollowUpAndExportPanel from '../components/pension/PensionFollowUpAndExportPanel';
+
 import {
   NEVER_CLAIM_SUBMITTED_NOTICE,
   PENSION_CHANNEL_GUIDES,
@@ -12,6 +18,7 @@ import {
 } from '../services/jeevanPramaanReadinessService';
 
 export default function PensionLifeCertificateWorkspace() {
+  const claimWorkspace = usePensionClaimWorkspace();
   const [pathway, setPathway] = useState(PENSION_PATHWAY.CENTRAL_CIVIL);
   const [largeText, setLargeText] = useState(false);
   const [checkedSteps, setCheckedSteps] = useState({});
@@ -294,6 +301,58 @@ export default function PensionLifeCertificateWorkspace() {
           {paymentRows.length > 0 && <button type="button" onClick={() => setPaymentRows([])} className="mt-3 text-xs font-semibold text-red-700 underline">Clear session comparisons</button>}
         </section>
       </section>
+
+      <section aria-labelledby="pension-claim-workspace-title" className="mb-8 space-y-5">
+        <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-5">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wide text-indigo-800">Expanded Level 3 workspace</p>
+              <h2 id="pension-claim-workspace-title" className="mt-1 text-xl font-bold text-slate-900">Pension claim preparation and follow-up centre</h2>
+              <p className="mt-1 max-w-3xl text-sm leading-6 text-slate-700">
+                Organise family preparation, nominee update steps, monthly payment comparisons and follow-up dates.
+                Records are stored locally in this browser and are not sent to a pension authority.
+              </p>
+            </div>
+            <span className="rounded-full border border-indigo-200 bg-white px-3 py-1 text-xs font-semibold text-indigo-800">
+              Local preparation only
+            </span>
+          </div>
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="rounded-lg bg-white p-3"><strong className="block text-2xl text-slate-900">{claimWorkspace.overview.dependencyCount}</strong><span className="text-xs text-slate-600">Dependency records</span></div>
+            <div className="rounded-lg bg-white p-3"><strong className="block text-2xl text-slate-900">{claimWorkspace.overview.nomineeProgress}%</strong><span className="text-xs text-slate-600">Nominee checklist progress</span></div>
+            <div className="rounded-lg bg-white p-3"><strong className="block text-2xl text-slate-900">{claimWorkspace.overview.paymentComparisons}</strong><span className="text-xs text-slate-600">Payment comparisons</span></div>
+            <div className="rounded-lg bg-white p-3"><strong className="block text-2xl text-slate-900">{claimWorkspace.overview.openFollowUps}</strong><span className="text-xs text-slate-600">Open follow-ups</span></div>
+          </div>
+          {claimWorkspace.storageNotice && <p role="status" className="mt-3 rounded-md bg-white p-3 text-sm text-amber-900">{claimWorkspace.storageNotice}</p>}
+          {claimWorkspace.lastSavedAt && <p className="mt-2 text-xs text-slate-600">Last saved locally: {new Date(claimWorkspace.lastSavedAt).toLocaleString()}</p>}
+        </div>
+
+        <PensionDependencyCasePanel
+          records={claimWorkspace.workspace.dependencies}
+          onAdd={claimWorkspace.addDependency}
+          onStatusChange={claimWorkspace.changeDependencyStatus}
+          onRemove={claimWorkspace.deleteDependency}
+        />
+        <PensionNomineeChangePlanner
+          cases={claimWorkspace.workspace.nomineeCases}
+          onAdd={claimWorkspace.addNomineeCase}
+          onTaskChange={claimWorkspace.changeNomineeTask}
+          onStageChange={claimWorkspace.changeNomineeStage}
+        />
+        <PensionPaymentReconciliationPanel
+          records={claimWorkspace.workspace.payments}
+          onAdd={claimWorkspace.addPayment}
+          onStatusChange={claimWorkspace.changePaymentStatus}
+          onRemove={claimWorkspace.deletePayment}
+        />
+        <PensionFollowUpAndExportPanel
+          workspace={claimWorkspace.workspace}
+          onAdd={claimWorkspace.addFollowUp}
+          onToggle={claimWorkspace.completeFollowUp}
+          onClear={claimWorkspace.clearWorkspace}
+        />
+      </section>
+
       {isOffline && (
         <div role="status" className="mb-4 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-amber-900">
           Offline mode active: verified pension windows, checklists, and local reminders remain available.
