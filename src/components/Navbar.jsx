@@ -1345,6 +1345,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
+              {renderNavLink({to: '/construction-worker-benefit-tracker', activeTarget: '/construction-worker-benefit-tracker', label: 'Construction Worker Welfare Board Benefit Application Tracker', icon: BookOpen})}
+
               {renderNavLink({
                 to: '/caregiver-benefits',
                 activeTarget: '/caregiver-benefits',
