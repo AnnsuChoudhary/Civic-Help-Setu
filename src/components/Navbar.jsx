@@ -1345,6 +1345,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
+              {renderNavLink({to: '/electricity-meter-reading-dispute', activeTarget: '/electricity-meter-reading-dispute', label: 'Electricity Meter Reading Dispute Preparation Guide', icon: BookOpen})}
+
               {renderNavLink({
                 to: '/caregiver-benefits',
                 activeTarget: '/caregiver-benefits',
