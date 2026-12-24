@@ -1345,7 +1345,6 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
-              {renderNavLink({to: '/public-playground-equipment-safety-report', activeTarget: '/public-playground-equipment-safety-report', label: 'Playground Equipment Repair and Safety Complaint Guide', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/caregiver-benefits',
@@ -2106,6 +2105,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: "Internship Agreement and Unfair Bond Clause Explainer",
                 icon: GraduationCap
               })}
+              {renderNavLink({to: '/public-playground-equipment-safety-report', activeTarget: '/public-playground-equipment-safety-report', label: 'Public Playground Equipment Safety Report', icon: BookOpen})}
 
               {renderNavLink({ to: '/hostel-deposit-mess-billing', label: "Student Hostel Deposit Refund and Mess Billing Complaint Guide", activeTarget: '/hostel-deposit-mess-billing' })}
               {renderNavLink({ to: '/bus-stop-accessibility', label: "Student Bus Stop and Last-Mile Accessibility Reporting Tool", activeTarget: '/bus-stop-accessibility' })}
