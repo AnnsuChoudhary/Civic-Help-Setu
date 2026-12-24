@@ -303,7 +303,7 @@ const PREFIX_TARGETS = new Set([
 
 const EXPLORE_LINKS = [
   { to: '/services', labelKey: 'nav.services', fallback: 'Services', icon: BookOpen },
-  { to: '/rural-internet-access', activeTarget: '/rural-internet-access', label: 'Rural Internet Access', icon: WifiOff },
+  { to: '/ration-household-update', activeTarget: '/ration-household-update', label: 'Ration Card Household Updates', icon: Store },
   { to: '/guides/marriage-registration-correction', label: 'Marriage Registration Guide', icon: FileText },
   { to: '/guides/senior-citizen-card-directory', label: 'Senior Citizen Card Directory', icon: Users },
   { to: '/guides/student-exam-fee-refund', label: 'Exam Fee Refund Guide', icon: ReceiptText },
