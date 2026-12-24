@@ -359,6 +359,7 @@ const EXPLORE_LINKS = [
   { to: '/ddrs-directory', labelKey: 'nav.ddrsDirectory', fallback: 'DDRS Service Provider Directory', icon: HeartHandshake },
   { to: '/product-recalls', labelKey: 'nav.productRecalls', fallback: 'Product Recalls & Alerts', icon: ShieldAlert },
   { to: '/scholarship-payment-troubleshooter', label: 'Scholarship Payment Troubleshooter', icon: BookOpen },
+  { to: '/scholarship-bank-seeding-status-enquiry-guide', label: "Public School Scholarship Disbursement Bank Seeding Status Enquiry", icon: BookOpen },
   { to: '/inclusive-education-locator', label: 'Inclusive Education Locator', icon: GraduationCap },
   { to: '/unclaimed-property-guide', label: 'Unclaimed Property Guide', icon: Landmark },
   { to: '/fare-revision-explainer', labelKey: 'nav.fareRevisionExplainer', fallback: 'Transit Fare Revision Explainer', icon: MapPin },
