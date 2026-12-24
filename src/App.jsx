@@ -469,6 +469,7 @@ const ScholarshipReconciliationWorkspace = lazy(() => import('./pages/Scholarshi
 const BenefitPaymentReversalWorkspace = lazy(() => import('./pages/BenefitPaymentReversalWorkspace'));
 const RetentionVerificationPage = lazy(() => import('./pages/RetentionVerificationPage'));
 const PolicyEngineWorkspacePage = lazy(() => import('./pages/PolicyEngineWorkspace'));
+const GovernmentFormGlossaryWorkspace = lazy(() => import('./pages/GovernmentFormGlossaryWorkspace'));
 const ContractTestMarketplaceWorkspacePage = lazy(() => import('./pages/ContractTestMarketplaceWorkspace'));
 const FreshnessPredictionWorkspacePage = lazy(() => import('./pages/FreshnessPredictionWorkspace'));
 const RbiOmbudsmanWorkspace = lazy(() => import('./pages/RbiOmbudsmanWorkspace'));
@@ -1409,6 +1410,7 @@ function AppRoot() {
                             <Route path="/fra-claim-workspace" element={<ForestRightsWorkspacePage />} />
                             <Route path="/gram-sabha-resolution-workspace" element={<ForestRightsWorkspacePage />} />
                             <Route path="/forest-commons-game" element={<ForestCommonsGamePage />} />
+                            <Route path="/multilingual-government-form-glossary" element={<GovernmentFormGlossaryWorkspace />} />
                             <Route path="/forest-commons-stewardship" element={<ForestCommonsGamePage />} />
                             <Route path="/forest-rights-map-game" element={<ForestCommonsGamePage />} />
                             <Route path="/international-services" element={<InternationalServicesAccessPage />} />

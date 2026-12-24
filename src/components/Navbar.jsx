@@ -2419,6 +2419,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: 'Street Vendor Digital Payment Grievance',
                 icon: FileText
               })}
+              {renderNavLink({to: '/multilingual-government-form-glossary', activeTarget: '/multilingual-government-form-glossary', label: 'Multilingual Government Form Glossary', icon: BookOpen})}
               {renderNavLink({
                 to: '/migrant-worker-continuity',
                 label: 'Migrant Worker Inter-State Document & Benefit Continuity',
