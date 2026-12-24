@@ -520,6 +520,9 @@ const Services = () => {
             >
               Consumer product recalls &amp; alerts
             </Link>
+            <Link className="btn btn-secondary" to="/veterinary-services">
+              Public veterinary services
+            </Link>
             <Link
               to="/inclusive-education-locator"
               style={{
