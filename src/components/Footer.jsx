@@ -425,6 +425,25 @@ const Footer = () => {
           </div>
         </section>
 
+        <div
+          className="w-full"
+          style={{ maxWidth: '960px', color: 'var(--text-secondary)', fontSize: '0.78rem', lineHeight: 1.6 }}
+          aria-label="Feedback privacy guidance"
+        >
+          <p style={{ margin: 0, fontWeight: 700, color: 'var(--text-primary)' }}>
+            What makes useful guide feedback?
+          </p>
+          <ul style={{ margin: '0.35rem 0 0', paddingLeft: '1.25rem', display: 'grid', gap: '0.2rem' }}>
+            <li>Mention the guide heading or the step that needs clarification.</li>
+            <li>Include the name of an official source only when it is publicly available.</li>
+            <li>Describe the accessibility issue and the device or browser where it occurred.</li>
+            <li>Do not attach identity documents, bank statements, passwords or one-time codes.</li>
+          </ul>
+          <p style={{ margin: '0.5rem 0 0' }}>
+            Feedback helps maintainers review content quality; it does not create a government grievance or service application.
+          </p>
+        </div>
+
         {/* ── Copyright bar ── */}
         <div
           style={{
