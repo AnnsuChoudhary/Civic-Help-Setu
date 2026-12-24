@@ -17,7 +17,7 @@ describe('ContextualTermSuggestions', () => {
   });
 
   it('shows a bounded set of dictionary entries for a matching query', () => {
-    const { container } = render(<ContextualTermSuggestions query="scheme" />);
+    const { container } = render(<ContextualTermSuggestions query="BPL" />);
     const panel = container.querySelector('aside');
     if (panel) {
       expect(panel.querySelectorAll('li').length).toBeLessThanOrEqual(5);
