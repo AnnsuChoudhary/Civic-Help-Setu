@@ -47,12 +47,12 @@ const PublicFerryDisruptionBoardPage = lazy(() => import('./pages/PublicFerryDis
 const PdsInspectionDisclosureViewer = lazy(() => import('./pages/PdsInspectionDisclosureViewer'));
 const SeniorPensionLifeCertificateGuide = lazy(() => import('./pages/SeniorPensionLifeCertificateGuide'));
 const NSOC26GuideCatalogue = lazy(() => import('./pages/NSOC26GuideCatalogue'));
-const BirthRecordParentDetailWorkspace = lazy(() => import('./pages/BirthRecordParentDetailWorkspace'));
 const RationHouseholdCorrectionGuide = lazy(() => import('./pages/RationHouseholdCorrectionGuide'));
 const RationPortabilityTroubleshooter = lazy(() => import('./pages/RationPortabilityTroubleshooter'));
 const EWasteCollectionLocatorPage = lazy(() => import('./pages/EWasteCollectionLocatorPage'));
 const BiomedicalWasteAuthorisationGuidePage = lazy(() => import('./pages/BiomedicalWasteAuthorisationGuidePage'));
 const ConstructionWorkerWelfareGuide = lazy(() => import('./pages/ConstructionWorkerWelfareGuide'));
+const BirthRecordParentDetailWorkspace = lazy(() => import('./pages/BirthRecordParentDetailWorkspace'));
 const NoisePermissionInformationPage = lazy(() => import('./pages/NoisePermissionInformationPage'));
 const ConstructionDustEvidenceGuidePage = lazy(() => import('./pages/ConstructionDustEvidenceGuidePage'));
 const PublicHealthFacilityBoardPage = lazy(() => import('./pages/PublicHealthFacilityBoardPage'));
@@ -593,6 +593,7 @@ function AppRoot() {
                             <Route path="/fire-noc-guide" element={<FireSafetyGuidePage />} />
                             <Route path="/services/transgender-certificate-welcome" element={<TransgenderCertificateWelfarePage />} />
                             <Route path="/transgender-certificate-welcome" element={<TransgenderCertificateWelfarePage />} />
+                            <Route path="/birth-record-parent-detail-correction" element={<BirthRecordParentDetailWorkspace />} />
                             <Route path="/services/transgender-certificate-welfare" element={<TransgenderCertificateWelfarePage />} />
                             <Route path="/student-support/government-skill-training-centres" element={<StudentGovernmentSkillCentreGuidePage />} />
                             <Route path="/transgender-certificate-welfare" element={<TransgenderCertificateWelfarePage />} />
@@ -1447,7 +1448,6 @@ function AppRoot() {
                             <Route path="/pds-inspection-disclosure" element={<PdsInspectionDisclosureViewer />} />
                             <Route path="/nsoc26-guides" element={<NSOC26GuideCatalogue />} />
                             <Route path="/nsoc26-guides/:issueId" element={<NSOC26GuideCatalogue />} />
-                            <Route path="/birth-record-parent-detail-correction" element={<BirthRecordParentDetailWorkspace />} />
                             <Route path="/senior-pension-life-certificate" element={<SeniorPensionLifeCertificateGuide />} />
                             <Route path="/ration-household-correction" element={<RationHouseholdCorrectionGuide />} />
                             <Route path="/ration-portability-troubleshooter" element={<RationPortabilityTroubleshooter />} />
