@@ -45,6 +45,19 @@ const ServiceGuide = ({ service, focusMode = false, onToggleFocusMode, onMakeChe
   if (!service || typeof service !== 'object') {
     return (
       <section className="service-guide service-guide--unavailable" role="alert" aria-labelledby="service-guide-unavailable-title" style={{ display: 'grid', gap: '0.75rem', padding: '1.25rem', border: '1px solid var(--border-main)', borderRadius: '0.85rem', background: 'var(--glass-bg)' }}>
+        <style>{`
+          .service-guide--unavailable{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}
+          .service-guide--unavailable h2{font-size:clamp(1.05rem,2.5vw,1.25rem);line-height:1.35}
+          .service-guide--unavailable p{max-width:68ch}
+          .service-guide--unavailable a{min-height:2.75rem}
+          .service-guide--unavailable a:focus-visible{outline:3px solid var(--accent-main);outline-offset:3px}
+          @media(max-width:560px){
+            .service-guide--unavailable{padding:.9rem!important}
+            .service-guide--unavailable a{width:100%;justify-content:center}
+          }
+          @media(prefers-reduced-motion:reduce){.service-guide--unavailable *{transition:none!important}}
+          @media(forced-colors:active){.service-guide--unavailable{border:1px solid CanvasText;background:Canvas;color:CanvasText}}
+        `}</style>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
           <AlertCircle size={20} aria-hidden="true" color="var(--warning, #d97706)" />
           <h2 id="service-guide-unavailable-title" style={{ margin: 0 }}>This service guide is temporarily unavailable</h2>
