@@ -395,6 +395,7 @@ const Services = () => {
         @media(forced-colors:active){.service-search-loading-status{color:CanvasText}}
         .service-search-loading-status{overflow-wrap:anywhere}
         .service-search-loading-status .service-search-loading-dot{flex:0 0 auto}
+        .service-search-loading-status span{max-width:100%;overflow-wrap:anywhere}
 </style>
       <div className="container">
         {/* Standard Page Header */}
