@@ -361,6 +361,7 @@ const EXPLORE_LINKS = [
   { to: '/pds-shops', label: 'Fair Price Shops (PDS)', icon: Store },
   { to: '/school-disability-accommodation-planner', label: 'School Disability Accommodation Planner', icon: BookOpen },
   { to: '/community-facilities', label: 'Community Facilities', icon: Home },
+  { to: '/gram-sabha-notice-resolution-records-guide', label: "Gram Sabha Meeting Notice and Resolution Record Access", icon: Landmark },
   { to: '/community-hall-dispute-assistant', labelKey: 'nav.communityHallDispute', fallback: 'Community Hall Fee & Dispute Assistant', icon: Landmark },
   { to: '/neighbourhood-resource-exchange', labelKey: 'nav.neighbourhoodResource', fallback: 'Neighbourhood Resource Exchange', icon: Gift },
   { to: '/public-toilets', label: 'Public Toilets', icon: MapPin },
