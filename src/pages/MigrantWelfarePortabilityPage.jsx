@@ -32,9 +32,12 @@ import {
   setMigrantPortabilityStorageConsent,
 } from '../services/migrantWelfarePortabilityStorage';
 import { LanguageContext } from '../context/LanguageContext';
+import FamilyServiceHandoff from '../components/migrantHandoff/FamilyServiceHandoff';
+import { handoffText } from '../data/familyServiceHandoffCopy';
+import { initialHandoff } from '../services/familyServiceHandoff';
 import './MigrantWelfarePortabilityPage.css';
 
-const TAB_IDS = ['comparison', 'checklists', 'documents', 'handover'];
+const TAB_IDS = ['comparison', 'checklists', 'documents', 'handover', 'graph'];
 
 const TRANSFER_MODE_LABELS = {
   [TRANSFER_MODES.PORTABLE_NO_REREGISTRATION]: 'Portable Nationwide (No Re-Registration)',
@@ -218,6 +221,7 @@ export default function MigrantWelfarePortabilityPage({
   const [handoverItems, setHandoverItems] = useState(
     () => savedSnapshot?.handoverItems || SAMPLE_MIGRANT_FIXTURES[0].handoverItems
   );
+  const [familyHandoff, setFamilyHandoff] = useState(() => initialHandoff(savedSnapshot?.familyHandoff));
 
   const [newHandover, setNewHandover] = useState({
     title: '',
@@ -311,6 +315,7 @@ export default function MigrantWelfarePortabilityPage({
           checklistProgress,
           documentProgress,
           handoverItems,
+          familyHandoff,
           ...nextPartial,
         },
         { storage }
@@ -324,9 +329,19 @@ export default function MigrantWelfarePortabilityPage({
       checklistProgress,
       documentProgress,
       handoverItems,
+      familyHandoff,
       storage,
     ]
   );
+
+  useEffect(() => {
+    if (consentGranted) persistIfConsented({ familyHandoff });
+  }, [consentGranted, familyHandoff, persistIfConsented]);
+
+  const handleFamilyChange = (next) => {
+    setFamilyHandoff(next);
+    persistIfConsented({ familyHandoff: next });
+  };
 
   const handleLanguageChange = (nextLang) => {
     setLanguage(nextLang);
@@ -407,6 +422,7 @@ export default function MigrantWelfarePortabilityPage({
           checklistProgress,
           documentProgress,
           handoverItems,
+          familyHandoff,
         },
         { storage }
       );
@@ -422,6 +438,7 @@ export default function MigrantWelfarePortabilityPage({
     setChecklistProgress({});
     setDocumentProgress({});
     setHandoverItems([]);
+    setFamilyHandoff(initialHandoff());
     setLiveAnnouncement('All local case handover and checklist drafts deleted.');
   };
 
@@ -648,6 +665,7 @@ export default function MigrantWelfarePortabilityPage({
           { id: 'checklists', label: copy.tabChecklists },
           { id: 'documents', label: copy.tabDocuments },
           { id: 'handover', label: `${copy.tabHandover} (${handoverSummary.total})` },
+          { id: 'graph', label: handoffText(language)('title') },
         ].map((tab, index) => {
           const isSelected = activeTab === tab.id;
           return (
@@ -1135,6 +1153,10 @@ export default function MigrantWelfarePortabilityPage({
           </div>
         </section>
       )}
+      <section id="panel-graph" role="tabpanel" aria-labelledby="tab-graph" hidden={activeTab !== 'graph'} className="mwp-panel">
+        <FamilyServiceHandoff origin={originState} destination={destinationState} language={language}
+          state={familyHandoff} onChange={handleFamilyChange} consent={consentGranted} onToggleConsent={handleToggleConsent} />
+      </section>
     </main>
   );
 }
