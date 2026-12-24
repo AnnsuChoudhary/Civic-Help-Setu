@@ -269,6 +269,18 @@ const DirectoryEmptyState = ({
           <button type="button" onClick={onReset} className="btn btn-secondary">Refresh workspace</button>
         )}
       </div>
+      <p className="max-w-[480px] text-center text-xs leading-5" style={{ color: 'var(--text-secondary)' }}>
+        If this workspace normally contains records, refresh the page after checking your network connection.
+        A temporary loading or connectivity issue can look similar to an empty result.
+      </p>
+      <div className="sr-only" aria-live="polite" aria-atomic="true">
+        {isCatalogueEmpty ? 'The catalogue currently has no records.' : isSearchEmpty ? 'No records match the search.' : 'No records match the selected filters.'}
+      </div>
+      <div className="flex flex-wrap justify-center gap-2 text-xs" aria-label="Workspace state explanation">
+        {isCatalogueEmpty && <span className="rounded border border-slate-300 px-2 py-1">Catalogue empty</span>}
+        {isSearchEmpty && <span className="rounded border border-slate-300 px-2 py-1">Search returned no matches</span>}
+        {isFilterEmpty && <span className="rounded border border-slate-300 px-2 py-1">Filters narrowed the results</span>}
+      </div>
     </section>
   );
 };
