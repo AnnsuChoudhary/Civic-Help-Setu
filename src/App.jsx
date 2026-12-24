@@ -213,6 +213,7 @@ const RoleScopedCatalogPermissionsWorkspace = lazy(() => import('./pages/RoleSco
 const StaleServiceReviewQueueWorkspace = lazy(() => import('./pages/StaleServiceReviewQueueWorkspace'));
 const StudentEDistrictStatusGuidePage = lazy(() => import('./pages/StudentEDistrictStatusGuidePage'));
 const Saved = lazy(() => import('./pages/Saved'));
+const HospitalMedicalRecordRequestWorkspace = lazy(() => import('./pages/HospitalMedicalRecordRequestWorkspace'));
 const Vault = lazy(() => import('./pages/Vault'));
 const Profile = lazy(() => import('./pages/Profile'));
 const OpenSource = lazy(() => import('./pages/OpenSource'));
@@ -917,6 +918,7 @@ function AppRoot() {
                             <Route path="/wage-delay-evidence" element={<MgnregaEvidenceWorkspace />} />
                             <Route path="/pm-kisan-guide" element={<PmKisanExceptionGuideWorkspace />} />
                             <Route path="/pm-kisan-exceptions" element={<PmKisanExceptionGuideWorkspace />} />
+                            <Route path="/public-hospital-medical-record-copy-request" element={<HospitalMedicalRecordRequestWorkspace />} />
                             <Route path="/scheme-renewal-calendar" element={<SchemeRenewalCalendarWorkspace />} />
                             <Route path="/renewal-calendar" element={<SchemeRenewalCalendarWorkspace />} />
                             <Route path="/language-coverage" element={<LanguageCoveragePage />} />

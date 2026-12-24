@@ -2031,6 +2031,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: t('nav.forestCommonsGame', 'Forest Commons Game'),
                 icon: Trees
               })}
+              {renderNavLink({to: '/public-hospital-medical-record-copy-request', activeTarget: '/public-hospital-medical-record-copy-request', label: 'Public Hospital Medical Record Copy Request', icon: BookOpen})}
               {renderNavLink({
                 to: '/transit-rescue-game',
                 label: t('nav.transitRescueGame', 'Transit Network Rescue'),
