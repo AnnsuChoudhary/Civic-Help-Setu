@@ -2359,6 +2359,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: 'Birth Registration Correction Guide',
                 icon: FileText
               })}
+              {renderNavLink({to: '/government-document-download-signature-verification', activeTarget: '/government-document-download-signature-verification', label: 'Government Document Download Signature Verification', icon: BookOpen})}
               {renderNavLink({
                 to: '/disaster-relief-compensation',
                 label: 'Disaster Relief Compensation Guide',

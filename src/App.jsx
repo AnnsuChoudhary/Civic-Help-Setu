@@ -440,6 +440,7 @@ const UtilityOutageAssistanceWorkspace = lazy(() => import('./pages/UtilityOutag
 const SignalOutageReportWorkspace = lazy(() => import('./pages/SignalOutageReportWorkspace'));
 const AccessibilityAccommodationDirectoryWorkspace = lazy(() => import('./pages/AccessibilityAccommodationDirectoryWorkspace'));
 const OfficeClosureCalendarPage = lazy(() => import('./pages/OfficeClosureCalendarPage'));
+const GovernmentDocumentVerificationWorkspace = lazy(() => import('./pages/GovernmentDocumentVerificationWorkspace'));
 const CounterAppointmentWorkspace = lazy(() => import('./pages/CounterAppointmentWorkspace'));
 const CommunityHallDisputeWorkspace = lazy(() => import('./pages/CommunityHallDisputeWorkspace'));
 const OfficeServiceHoursWorkspace = lazy(() => import('./pages/OfficeServiceHoursWorkspace'));
@@ -1337,6 +1338,7 @@ function AppRoot() {
                             <Route path="/verify-document" element={<DocumentVerificationWorkspace />} />
                             <Route path="/document-verification/issuers" element={<DocumentIssuerWorkspace />} />
                             <Route path="/document-issuer-dashboard" element={<DocumentIssuerWorkspace />} />
+                            <Route path="/government-document-download-signature-verification" element={<GovernmentDocumentVerificationWorkspace />} />
                             <Route path="/duplicate-grievances" element={<DuplicateGrievanceWorkspace />} />
                             <Route path="/complaint-duplicates" element={<DuplicateGrievanceWorkspace />} />
                             <Route path="/public-asset-damage" element={<PublicAssetDamageWorkspace />} />
