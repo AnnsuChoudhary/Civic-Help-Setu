@@ -161,6 +161,10 @@ const Services = () => {
   // The previous result set stays on screen until the deferred query has caught up.
   const deferredSearchQuery = useDeferredValue(searchQuery);
   const isSearchPending = searchQuery !== deferredSearchQuery;
+  const searchStatusText = isSearchPending
+    ? 'Updating service results…'
+    : 'Service results are up to date.';
+
 
   const selectedBeneficiary = searchParams.get('beneficiary') || 'All';
   const selectedScope = searchParams.get('scope') || 'All';
@@ -981,7 +985,11 @@ const Services = () => {
 
         {/* Services Grid or Loading / Error / Empty State */}
         <div
-          ref={resultsRef}
+          <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+          {searchStatusText}
+        </span>
+        aria-busy={isSearchPending}
+        ref={resultsRef}
           tabIndex={-1}
           role="region"
           aria-label="Service directory results"
