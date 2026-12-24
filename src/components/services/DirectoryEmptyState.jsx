@@ -189,6 +189,22 @@ const DirectoryEmptyState = ({
         </ul>
       )}
 
+      <div
+        className="w-full rounded-lg border border-slate-200 p-4 text-left"
+        style={{ maxWidth: '480px', background: 'var(--bg-surface, var(--bg-main))' }}
+        aria-label="Workspace recovery suggestions"
+      >
+        <h3 className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>Ways to continue</h3>
+        <ul className="mt-2 space-y-2 text-xs leading-5" style={{ color: 'var(--text-secondary)' }}>
+          <li className="flex items-start gap-2"><span aria-hidden="true">1.</span><span>Check whether the selected category or department is too narrow.</span></li>
+          <li className="flex items-start gap-2"><span aria-hidden="true">2.</span><span>Remove filters that are not essential to the task.</span></li>
+          <li className="flex items-start gap-2"><span aria-hidden="true">3.</span><span>Try the official service name or a shorter search phrase.</span></li>
+          <li className="flex items-start gap-2"><span aria-hidden="true">4.</span><span>Return to the directory if you are unsure which workspace to open.</span></li>
+        </ul>
+        <p className="mt-3 border-t border-slate-200 pt-3 text-xs leading-5" style={{ color: 'var(--text-secondary)' }}>
+          Empty results do not mean that a public service is unavailable or that an application has been rejected.
+        </p>
+      </div>
       {(showClearSearch || showResetFilters) && (
         <div
           style={{
