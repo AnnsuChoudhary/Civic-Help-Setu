@@ -1,5 +1,6 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import ApplicationChannelDirectory from '../components/services/ApplicationChannelDirectory';
+import RelatedCategoryRecovery from '../components/services/RelatedCategoryRecovery';
 import MultiServicePreparationPanel from '../components/services/MultiServicePreparationPanel';
 import { Link, useSearchParams } from 'react-router-dom';
 import { loadDirectoryServices, retryAnnouncement } from '../services/directoryLoadService';
@@ -77,14 +78,10 @@ const Services = () => {
     setCompareNotice('Comparison cleared.');
   };
 
-  // Built-in guides plus the ones the admin saved, read safely with retry support. The error text
-  // shown is DirectoryStatePanel's plain wording, never the exception's message (#1965).
   const [directoryState, setDirectoryState] = useState(loadDirectoryServices);
   const [directoryAnnouncement, setDirectoryAnnouncement] = useState('');
   const allServices = directoryState.services;
 
-  // After a successful retry the Retry button is gone, so focus moves to the results instead of
-  // falling back to the top of the page (#1965).
   const resultsRef = useRef(null);
   const failedRetries = useRef(0);
   const [focusResultsRequest, setFocusResultsRequest] = useState(0);
@@ -92,8 +89,6 @@ const Services = () => {
     if (focusResultsRequest > 0) resultsRef.current?.focus();
   }, [focusResultsRequest]);
 
-  // The catalogue is read synchronously, so there is no loading state to paint between the click and
-  // the result; DirectoryStatePanel's status="loading" is there for an asynchronous source.
   const handleRetryLoad = () => {
     const result = loadDirectoryServices();
     failedRetries.current = result.status === 'ready' ? 0 : failedRetries.current + 1;
@@ -106,14 +101,6 @@ const Services = () => {
     return ['All', ...new Set(allServices.map((s) => s.category))];
   }, [allServices]);
 
-  const beneficiaryOptions = useMemo(() => {
-    const values = allServices.flatMap((service) => {
-      const raw = service.beneficiaryGroup || service.targetBeneficiaries || service.beneficiaries || [];
-      return Array.isArray(raw) ? raw : [raw];
-    });
-    return [...new Set(values.filter((value) => typeof value === 'string' && value.trim()).map((value) => value.trim()))].sort();
-  }, [allServices]);
-
   const departments = useMemo(() => {
     return [...new Set(allServices.map((s) => s.department).filter(Boolean))];
   }, [allServices]);
@@ -123,13 +110,18 @@ const Services = () => {
     const sharedValue = searchParams.get('compare');
     if (!sharedValue || restoredComparisonRef.current === sharedValue) return;
     restoredComparisonRef.current = sharedValue;
-    const parsed = parseServiceComparisonUrl(`/services?compare=${encodeURIComponent(sharedValue)}`, allServices.map((service) => service.id));
+    const parsed = parseServiceComparisonUrl(
+      `/services?compare=${encodeURIComponent(sharedValue)}`,
+      allServices.map((service) => service.id)
+    );
     if (parsed.ids.length) {
       comparisonService.replaceSelection(parsed.ids);
       setComparedServices(comparisonService.getComparedServices());
-      setCompareNotice(parsed.invalid.length
-        ? 'Some unavailable service IDs were ignored while restoring this comparison.'
-        : 'Shared comparison restored from this link.');
+      setCompareNotice(
+        parsed.invalid.length
+          ? 'Some unavailable service IDs were ignored while restoring this comparison.'
+          : 'Shared comparison restored from this link.'
+      );
     }
   }, [searchParams, allServices]);
 
@@ -140,8 +132,6 @@ const Services = () => {
     setFilterUrlAnnouncement(getFilterAnnouncement(Object.fromEntries(safeParams.entries())));
   }, [searchParams, categories, departments]);
 
-  // The address bar is untrusted: unknown filter or sort values fall back to the defaults and the
-  // search text is cleaned and capped (see src/utils/searchParams.js).
   const {
     searchQuery,
     category: activeCategory,
@@ -157,10 +147,11 @@ const Services = () => {
     [searchParams, categories, departments]
   );
 
-  // Keep typing responsive while React recalculates the directory ranking in the background.
-  // The previous result set stays on screen until the deferred query has caught up.
   const deferredSearchQuery = useDeferredValue(searchQuery);
   const isSearchPending = searchQuery !== deferredSearchQuery;
+  const searchStatusText = isSearchPending
+    ? 'Updating service results…'
+    : 'Service results are up to date.';
 
   const selectedBeneficiary = searchParams.get('beneficiary') || 'All';
   const selectedScope = searchParams.get('scope') || 'All';
@@ -186,9 +177,6 @@ const Services = () => {
     setSearchParams(nextParams, { replace });
   };
 
-  // The search and eligibility boxes write into the address bar, which ends up in browser history
-  // and in any copied link. Text that looks like an ID, phone or case number, email or secret is
-  // refused instead of being written there (#1964).
   const [personalDetailsNotice, setPersonalDetailsNotice] = useState('');
   const updateFreeTextParam = (key, value) => {
     if (isSensitiveShareText(value)) {
@@ -216,8 +204,6 @@ const Services = () => {
   const handleFeeChange = (fee) => updateParam('fee', fee, 'All');
   const handleSpeedChange = (speed) => updateParam('speed', speed, 'All');
   const handleSortChange = (sort) => updateParam('sort', sort, 'relevance');
-  const handleBeneficiaryChange = (value) => updateParam('beneficiary', value, 'All');
-  const handleScopeChange = (value) => updateParam('scope', value, 'All');
 
   const handleSelectPreset = (preset) => {
     if (!preset) {
@@ -245,8 +231,6 @@ const Services = () => {
     setDirectoryAnnouncement('All directory filters reset.');
   };
 
-  // The link keeps only allowlisted, non-sensitive filters (src/utils/searchParams.js); the page
-  // says which choices were left out.
   const buildShareLink = () => {
     const filters = {
       searchQuery,
@@ -259,7 +243,7 @@ const Services = () => {
       speed: selectedSpeed,
       sortBy,
       state: selectedState,
-      district: selectedDistrict
+      district: selectedDistrict,
     };
     const sharePath = buildShareableDirectoryUrl('/services', filters, { categories, departments });
     const url = typeof window !== 'undefined' ? `${window.location.origin}${sharePath}` : sharePath;
@@ -311,10 +295,24 @@ const Services = () => {
     return ranked.filter((service) => {
       const rawBeneficiaries = service.beneficiaryGroup || service.targetBeneficiaries || service.beneficiaries || [];
       const beneficiaries = (Array.isArray(rawBeneficiaries) ? rawBeneficiaries : [rawBeneficiaries])
-        .filter((value) => typeof value === 'string').map((value) => value.toLowerCase());
-      const beneficiaryMatch = selectedBeneficiary === 'All' || beneficiaries.some((value) => value.includes(selectedBeneficiary.toLowerCase()));
-      const level = typeof service.jurisdiction === 'object' ? service.jurisdiction?.level : (String(service.jurisdiction || '').toLowerCase() === 'national' ? 'national' : 'state');
-      const scopeMatch = selectedScope === 'All' || (selectedScope === 'Central' ? level === 'national' : selectedScope === 'State' ? level === 'state' || level === 'district' : level === 'local');
+        .filter((value) => typeof value === 'string')
+        .map((value) => value.toLowerCase());
+      const beneficiaryMatch =
+        selectedBeneficiary === 'All' ||
+        beneficiaries.some((value) => value.includes(selectedBeneficiary.toLowerCase()));
+      const level =
+        typeof service.jurisdiction === 'object'
+          ? service.jurisdiction?.level
+          : String(service.jurisdiction || '').toLowerCase() === 'national'
+            ? 'national'
+            : 'state';
+      const scopeMatch =
+        selectedScope === 'All' ||
+        (selectedScope === 'Central'
+          ? level === 'national'
+          : selectedScope === 'State'
+            ? level === 'state' || level === 'district'
+            : level === 'local');
       return beneficiaryMatch && scopeMatch;
     });
   }, [
@@ -342,8 +340,29 @@ const Services = () => {
         paddingBottom: comparedServices.length > 0 ? '12rem' : '6rem',
       }}
     >
+      <style>{`
+.service-search-loading-status{display:block;min-height:1.25rem;line-height:1.5;overflow-wrap:anywhere;color:var(--text-secondary);font-size:.82rem}
+.service-search-loading-status span{display:inline-flex;align-items:center;gap:.45rem;max-width:100%;white-space:normal}
+.service-search-loading-dot{width:.55rem;height:.55rem;flex:0 0 auto;border-radius:50%;border:1px solid var(--accent-main);background:var(--accent-main);display:inline-block}
+.services-page-container [aria-busy="true"]{cursor:progress}
+.services-page-container [aria-busy="true"] .service-card{opacity:.78;pointer-events:none;transition:opacity .12s ease}
+.services-page-container [aria-busy="false"] .service-card{opacity:1}
+@keyframes service-search-pulse{from{opacity:.35;transform:scale(.85)}to{opacity:1;transform:scale(1.1)}}
+.services-page-container [aria-busy="true"] .service-search-loading-dot{animation:service-search-pulse 1s ease-in-out infinite alternate}
+.service-search-loading-status{max-width:100%;overflow-wrap:anywhere;min-width:0;white-space:normal}
+.service-search-loading-status[aria-live="polite"]{contain:layout style}
+.service-search-loading-status[role="status"]{contain:layout style}
+.service-search-loading-status:empty{display:block;min-height:1.25rem}
+.service-search-loading-dot{vertical-align:middle}
+@media(max-width:640px){.service-search-loading-status{font-size:.78rem;padding-inline:.25rem}}
+@media(max-width:480px){.service-search-loading-status{font-size:.76rem;line-height:1.5}}
+@media(max-width:420px){.service-search-loading-status{font-size:.76rem;margin-block:.35rem}}
+@media(max-width:360px){.service-search-loading-status{font-size:.72rem}}
+@media(prefers-reduced-motion:reduce){.services-page-container [aria-busy="true"] .service-card,.services-page-container [aria-busy="true"] .service-search-loading-dot{transition:none;animation:none}}
+@media(prefers-contrast:more){.service-search-loading-status{font-weight:800}}
+@media(forced-colors:active){.service-search-loading-status{color:CanvasText}.service-search-loading-dot{background:CanvasText;border:1px solid CanvasText}}
+      `}</style>
       <div className="container">
-        {/* Standard Page Header */}
         <StandardPageHeader
           eyebrow="Verified Citizen Portals & Guides"
           eyebrowIcon={<Layers size={16} />}
@@ -353,7 +372,6 @@ const Services = () => {
           subtitle="Find step-by-step procedures, required documents, authority contacts, and fee breakdowns for central and state public services."
           maxWidth="700px"
         >
-          {/* Quick Utility Action Buttons */}
           <div
             className="services-utility-actions"
             style={{
@@ -408,9 +426,23 @@ const Services = () => {
               <Building2 size={15} />
               <span>Civic Grievance &amp; Department Router</span>
             </button>
+
             <Link className="btn btn-secondary" to="/bereavement-planner">
               Funeral and bereavement checklist
             </Link>
+            <Link className="btn btn-secondary" to="/public-consultation-workspace">
+              Public consultation evidence workspace
+            </Link>
+            <Link className="btn btn-secondary" to="/assistive-device-lifecycle">
+              Assistive device support
+            </Link>
+            <Link className="btn btn-secondary" to="/accessible-shelter-readiness">
+              Accessible shelter readiness
+            </Link>
+            <Link className="btn btn-secondary" to="/interstate-welfare-handover">
+              Family service handoff
+            </Link>
+
             <Link
               to="/transit-concessions"
               style={{
@@ -522,6 +554,9 @@ const Services = () => {
               }}
             >
               Consumer product recalls &amp; alerts
+            </Link>
+            <Link className="btn btn-secondary" to="/veterinary-services">
+              Public veterinary services
             </Link>
             <Link
               to="/inclusive-education-locator"
@@ -796,6 +831,22 @@ const Services = () => {
               Cooperative Housing &amp; Registrar Prep
             </Link>
             <Link
+              to="/data-quality-lineage"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Data Quality &amp; Version Lineage
+            </Link>
+            <Link
               to="/weighbridge-calibration-guide"
               style={{
                 padding: '0.55rem 1.25rem',
@@ -849,13 +900,7 @@ const Services = () => {
         </StandardPageHeader>
         <RecentServicesPanel />
 
-        {/* Category Pills Navigation with accessible label */}
-        <nav
-          aria-label="Filter services by category"
-          style={{
-            marginBottom: '1rem',
-          }}
-        >
+        <nav aria-label="Filter services by category" style={{ marginBottom: '1rem' }}>
           <div
             style={{
               display: 'flex',
@@ -895,14 +940,12 @@ const Services = () => {
           </div>
         </nav>
 
-        {/* Search Analytics Bar (Did you mean & Trending chips) */}
         <SearchAnalyticsBar
           searchQuery={searchQuery}
           onSelectSuggestion={(sugg) => handleSearchChange(sugg)}
           onSelectChip={handleSelectChip}
         />
 
-        {/* Quick Filter Presets Chips */}
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem' }}>
           <QuickFilterPresets activePresetId={activePresetId} onSelectPreset={handleSelectPreset} />
           <DirectoryShareLink buildLink={buildShareLink} resetKey={searchParams.toString()} />
@@ -918,20 +961,23 @@ const Services = () => {
           className={personalDetailsNotice ? undefined : 'sr-only'}
           role="status"
           aria-live="polite"
-          style={personalDetailsNotice ? {
-            margin: '0.75rem 0',
-            padding: '0.65rem 0.85rem',
-            borderRadius: '0.75rem',
-            border: '1px solid rgba(234, 88, 12, 0.45)',
-            background: 'rgba(234, 88, 12, 0.08)',
-            color: 'var(--text-primary)',
-            fontSize: '0.85rem',
-          } : undefined}
+          style={
+            personalDetailsNotice
+              ? {
+                  margin: '0.75rem 0',
+                  padding: '0.65rem 0.85rem',
+                  borderRadius: '0.75rem',
+                  border: '1px solid rgba(234, 88, 12, 0.45)',
+                  background: 'rgba(234, 88, 12, 0.08)',
+                  color: 'var(--text-primary)',
+                  fontSize: '0.85rem',
+                }
+              : undefined
+          }
         >
           {personalDetailsNotice}
         </p>
 
-        {/* Multi-Faceted Filter & Search Toolbar */}
         <div className="life-situation-wizard-launch">
           <button type="button" className="btn btn-secondary" onClick={() => setLifeWizardOpen(true)}>
             Find services by life situation
@@ -982,7 +1028,9 @@ const Services = () => {
           searchParams={searchParams}
         />
 
-        {/* Services Grid or Loading / Error / Empty State */}
+        <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+          {isSearchPending ? searchStatusText : ''}
+        </span>
         <div
           ref={resultsRef}
           tabIndex={-1}
@@ -1018,15 +1066,22 @@ const Services = () => {
               ))}
             </div>
           ) : (
-            <DirectoryStatePanel
-              status="empty"
-              searchQuery={deferredSearchQuery}
-              activeCategory={activeCategory}
-              hasActiveFilters={hasFilterFacets}
-              totalServices={allServices.length}
-              onReset={handleResetFilters}
-              onClearSearch={() => handleSearchChange('')}
-            />
+            <>
+              <DirectoryStatePanel
+                status="empty"
+                searchQuery={deferredSearchQuery}
+                activeCategory={activeCategory}
+                hasActiveFilters={hasFilterFacets}
+                totalServices={allServices.length}
+                onReset={handleResetFilters}
+                onClearSearch={() => handleSearchChange('')}
+              />
+              <RelatedCategoryRecovery
+                visible={directoryState.status === 'ready' && filteredServices.length === 0}
+                searchQuery={deferredSearchQuery}
+                onClear={handleResetFilters}
+              />
+            </>
           )}
         </div>
         <p className="sr-only" role="status" aria-live="polite">{directoryAnnouncement}</p>
@@ -1034,7 +1089,6 @@ const Services = () => {
 
         <MultiServicePreparationPanel selectedServices={comparedServices} onRemoveService={handleRemoveCompared} />
 
-        {/* Floating Comparison Tray */}
         <ComparisonFloatingTray
           comparedServices={comparedServices}
           onOpenModal={() => setIsCompareModalOpen(true)}
@@ -1048,7 +1102,6 @@ const Services = () => {
           </p>
         )}
 
-        {/* Service Comparison Matrix Modal */}
         <ServiceComparisonModal
           isOpen={isCompareModalOpen}
           onClose={() => setIsCompareModalOpen(false)}
@@ -1057,13 +1110,11 @@ const Services = () => {
           onClear={handleClearCompared}
         />
 
-        {/* Citizen RTI Request Builder Modal */}
         <RtiBuilderModal
           isOpen={isRtiModalOpen}
           onClose={() => setIsRtiModalOpen(false)}
         />
 
-        {/* Civic Grievance Classifier & Department Router Modal */}
         <GrievanceClassificationRouterModal
           isOpen={isGrievanceRouterOpen}
           onClose={() => setIsGrievanceRouterOpen(false)}

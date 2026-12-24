@@ -1,0 +1,11 @@
+.civil-guide { border: 1px solid currentColor; border-radius: .75rem; padding: 1rem; margin-block: 1rem; overflow-wrap: anywhere; }
+.civil-guide :is(label, select, small) { display: block; margin-block: .6rem; max-width: 100%; }
+.civil-guide select { font: inherit; padding: .5rem; }
+.civil-guide a { text-decoration: underline; }
+.civil-guide button { margin: .3rem; white-space: normal; }
+.civil-guide :focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.civil-print { display: none; }
+@media print {
+  body:has(.civil-print) *:not(:has(.civil-print), .civil-print, .civil-print *) { display: none !important; }
+  .civil-guide .civil-print { display: block; color: black; background: white; }
+}
