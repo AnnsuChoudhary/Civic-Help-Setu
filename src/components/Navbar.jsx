@@ -1345,7 +1345,6 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
-              {renderNavLink({to: '/official-government-helpline-verification-directory', activeTarget: '/official-government-helpline-verification-directory', label: 'Helpline Verification Directory', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/caregiver-benefits',
@@ -2164,6 +2163,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: 'Heatwave & Cold-Wave Shelter Directory',
                 icon: FileText
               })}
+              {renderNavLink({to: '/official-government-helpline-verification-directory', activeTarget: '/official-government-helpline-verification-directory', label: 'Official Government Helpline Verification Directory', icon: BookOpen})}
               {renderNavLink({
                 to: '/public-crematorium-booking',
                 label: 'Public Crematorium & Burial Ground Booking',
