@@ -110,6 +110,10 @@ export default function FormFieldGuidanceModal({
 
         {/* Modal Body */}
         <div style={{ padding: '1.25rem 1.5rem', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+          <p role="note" style={{margin:0,fontSize:'.8rem',lineHeight:1.55,color:'#475569'}}>
+            A required marker is an instruction from the form issuer, not a recommendation from
+            Civic Help Setu. The current form version and its own validation messages take priority.
+          </p>
           <div role="note" aria-label="How to identify required form fields" style={{
           display:'grid',gap:'.35rem',padding:'.8rem .9rem',border:'1px solid #cbd5e1',
           borderRadius:'.6rem',background:'#f8fafc',color:'#334155',fontSize:'.82rem',lineHeight:1.55
