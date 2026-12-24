@@ -517,6 +517,16 @@ const NearbyOffices = () => {
           isLocating={locationStatus === LOCATION_STATUS.REQUESTING}
           onResetFilters={handleResetFilters}
         />
+
+
+        {hasActiveCentreFilters && (
+          <p className="nearby-centres-filter-summary" aria-live="polite" style={{
+            margin:'0 0 .65rem',fontSize:'.78rem',color:'var(--text-secondary)'
+          }}>
+            Filters currently narrow the directory. Clearing them restores the available centre
+            list while keeping your existing location permission and map view unchanged.
+          </p>
+        )}
         <p className="sr-only" role="status" aria-live="polite">
           {hasActiveCentreFilters ? 'Nearby centre filters are active. Use Clear all filters to restore the full directory.' : ''}
         </p>
