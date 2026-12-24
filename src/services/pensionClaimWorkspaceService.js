@@ -39,7 +39,20 @@ const EMPTY_WORKSPACE = Object.freeze({
 });
 
 const asText = (value, max = 120) => String(value ?? '').trim().slice(0, max);
-const isDate = (value) => /^\d{4}-\d{2}-\d{2}$/.test(String(value || '')) && !Number.isNaN(Date.parse(value));
+const isDate = (value) => {
+  const match = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(String(value || ''));
+  if (!match) return false;
+  const [, year, month, day] = match.map(Number);
+  const parsed = new Date(Date.UTC(year, month - 1, day));
+  return parsed.getUTCFullYear() === year && parsed.getUTCMonth() === month - 1 && parsed.getUTCDate() === day;
+};
+const getDefaultStorage = () => {
+  try {
+    return globalThis.localStorage;
+  } catch {
+    return undefined;
+  }
+};
 
 export function createWorkspaceId(prefix = 'pension') {
   const random = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
