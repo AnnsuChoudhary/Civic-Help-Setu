@@ -1,4 +1,6 @@
 import { useCallback, useContext, useMemo, useRef, useState } from 'react';
+import LegalAidCaseGuide from '../components/LegalAidCaseGuide';
+import { legalAidCopy } from '../components/legalAidGuideCopy';
 import {
   APPLICANT_ROLES,
   AUTHORITATIVE_GUARDRAIL_NOTICE,
@@ -34,7 +36,7 @@ import { LanguageContext } from '../context/LanguageContext';
 import { useOptionalAuth } from '../context/AuthContext';
 import './LegalServicesAuthorityPage.css';
 
-const TAB_IDS = ['eligibility', 'directory', 'guidance', 'timeline', 'observations', 'review'];
+const TAB_IDS = ['caseGuide', 'eligibility', 'directory', 'guidance', 'timeline', 'observations', 'review'];
 
 function browserStorage() {
   try {
@@ -94,7 +96,7 @@ export default function LegalServicesAuthorityPage({
   });
   const [plainLanguage, setPlainLanguage] = useState(true);
   const [lowBandwidth, setLowBandwidth] = useState(false);
-  const [activeTab, setActiveTab] = useState('eligibility');
+  const [activeTab, setActiveTab] = useState('caseGuide');
   const [liveAnnouncement, setLiveAnnouncement] = useState('');
   const [storageConsent, setStorageConsent] = useState(() =>
     getLegalAidStorageConsent(activeStorage, actorId)
@@ -282,7 +284,7 @@ export default function LegalServicesAuthorityPage({
       const nextId = TAB_IDS[nextIdx];
       setActiveTab(nextId);
       tabRefs.current[nextId]?.focus();
-      setLiveAnnouncement(`Switched to ${t.tabs[nextId]} tab.`);
+      setLiveAnnouncement(`Switched to ${nextId === 'caseGuide' ? legalAidCopy(language).tab : t.tabs[nextId]} tab.`);
     }
   };
 
@@ -542,6 +544,7 @@ export default function LegalServicesAuthorityPage({
         </section>
       )}
 
+      {activeTab !== 'caseGuide' && <>
       <section className="lsa-guardrails" aria-label="Authoritative source and privacy guardrails">
         <div className="lsa-banner lsa-banner--authority">
           <strong>Authoritative Source Guardrail:</strong>{' '}
@@ -637,6 +640,7 @@ export default function LegalServicesAuthorityPage({
           </label>
         </div>
       </section>
+      </>}
 
       <nav aria-label="Legal aid workflow sections">
         <div className="lsa-tablist" role="tablist">
@@ -658,12 +662,17 @@ export default function LegalServicesAuthorityPage({
                 onClick={() => setActiveTab(id)}
                 onKeyDown={(e) => handleTabKeyDown(e, id)}
               >
-                {t.tabs[id]}
+                {id === 'caseGuide' ? legalAidCopy(language).tab : t.tabs[id]}
               </button>
             );
           })}
         </div>
       </nav>
+
+      <section id="lsa-panel-caseGuide" role="tabpanel" aria-labelledby="lsa-tab-caseGuide"
+        className="lsa-panel" hidden={activeTab !== 'caseGuide'}>
+        <LegalAidCaseGuide language={language} />
+      </section>
 
       {/* TAB 1: ELIGIBILITY & OFFICIAL RULES */}
       {activeTab === 'eligibility' && (
