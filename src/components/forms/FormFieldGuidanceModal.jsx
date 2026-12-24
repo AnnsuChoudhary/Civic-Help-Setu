@@ -96,7 +96,8 @@ export default function FormFieldGuidanceModal({
               background:'#eff6ff',color:'#1e3a8a',fontSize:'.8rem',lineHeight:1.5
             }}>
               <Info aria-hidden="true" style={{width:'1rem',height:'1rem',flexShrink:0,marginTop:'.1rem'}}/>
-              <span>Select a field to see a plain-language explanation. Help text explains wording only;
+              <span>Help is available as explanatory text and can be read without submitting or changing an application.</span>
+            <span>Select a field to see a plain-language explanation. Help text explains wording only;
                 it does not decide whether a field is compulsory or replace the official form instructions.</span>
             </div>
 
