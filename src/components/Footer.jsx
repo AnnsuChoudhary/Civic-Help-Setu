@@ -413,6 +413,12 @@ const Footer = () => {
                 Report unclear steps, outdated links or accessibility issues.
                 Do not include identity documents or sensitive personal details.
               </p>
+          <p style={{ margin: '0.35rem 0 0', fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+            Please do not include Aadhaar, PAN, bank account details, passwords or one-time codes.
+          </p>
+          <p style={{ margin: '0.25rem 0 0', fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+            Feedback is for improving this guide and is not a substitute for an official grievance filing.
+          </p>
             </div>
             <Link
               to="/structured-feedback"
