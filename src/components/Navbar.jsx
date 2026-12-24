@@ -409,6 +409,7 @@ const EXPLORE_LINKS = [
   { to: '/rera-dispute-workspace', label: 'RERA Homebuyer Rights', icon: Building2 },
   { to: '/stray-animal-workspace', label: 'Stray Animal & Rabies PEP', icon: HeartHandshake },
   { to: '/animal-carcass-removal', label: 'Carcass Removal & Receipt', icon: ShieldAlert },
+  { to: '/public-veterinary-hospital-vaccination-camp-guide', label: "Public Veterinary Hospital Service and Livestock Vaccination Camp Enquiry", icon: HeartPulse },
   { to: '/unorganised-worker-profile-update', label: 'Unorganised Worker Profile Update', icon: BookOpen },
   { to: '/noise-pollution-workspace', label: 'Noise Pollution & Curfew', icon: Volume2 },
   { to: '/solid-waste-workspace', label: 'Solid Waste & NGT', icon: Recycle },
