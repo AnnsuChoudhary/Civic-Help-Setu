@@ -1345,6 +1345,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
+              {renderNavLink({to: '/scholarship-payment-troubleshooter', activeTarget: '/scholarship-payment-troubleshooter', label: 'Government Scholarship Bank Account Seeding and Payment Failure', icon: BookOpen})}
+
               {renderNavLink({
                 to: '/caregiver-benefits',
                 activeTarget: '/caregiver-benefits',
