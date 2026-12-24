@@ -506,6 +506,7 @@ const OfficeTokenDisruptionMonitorPage = lazy(() => import('./pages/OfficeTokenD
 const OfficeQueueObservatoryWorkspace = lazy(() => import('./pages/OfficeQueueObservatoryWorkspace'));
 const QueueTokenFairnessFeedbackPage = lazy(() => import('./pages/QueueTokenFairnessFeedbackPage'));
 const TransportLostAndFoundWorkspace = lazy(() => import('./pages/TransportLostAndFoundWorkspace'));
+const BusDepotLostPropertyGuide = lazy(() => import('./pages/BusDepotLostPropertyGuide'));
 const BusStopAccessibilityAuditWorkspace = lazy(() => import('./pages/BusStopAccessibilityAuditWorkspace'));
 const BusStopAmenityDefectWorkspace = lazy(() => import('./pages/BusStopAmenityDefectWorkspace'));
 const BusContractPerformancePortal = lazy(() => import('./pages/BusContractPerformancePortal'));
@@ -1038,6 +1039,7 @@ function AppRoot() {
                             <Route path="/queue-feedback" element={<QueueTokenFairnessFeedbackPage />} />
                             <Route path="/queue-token-fairness" element={<QueueTokenFairnessFeedbackPage />} />
                             <Route path="/transport-lost-and-found" element={<TransportLostAndFoundWorkspace />} />
+                            <Route path="/bus-depot-lost-property-claim-guide" element={<BusDepotLostPropertyGuide />} />
                             <Route path="/lost-and-found" element={<TransportLostAndFoundWorkspace />} />
                             <Route path="/bus-stop-accessibility" element={<BusStopAccessibilityAuditWorkspace />} />
                             <Route path="/bus-stop-audit" element={<BusStopAccessibilityAuditWorkspace />} />
