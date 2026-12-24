@@ -158,6 +158,7 @@ export default function FormFieldGuidanceModal({
             <span>Where the portal provides a helpdesk or official FAQ, use that channel to resolve unclear field requirements.</span>
             <span>Required and optional status should be visible in text as well as colour or iconography.</span>
             <span>Use the same required-field indicator throughout the form so applicants do not have to relearn it on each step.</span>
+            <span>Do not infer required status from the order of fields or from an example alone.</span>
             <span>Read any instruction linked to a field before deciding what information to enter.</span>
             <span>Ask the department for clarification when two official instructions appear inconsistent.</span>
           </div>
