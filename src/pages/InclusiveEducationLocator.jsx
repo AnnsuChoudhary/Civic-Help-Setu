@@ -76,12 +76,28 @@ const INITIAL_CORRECTION = {
   website_trap: '',
 };
 
-export default function InclusiveEducationLocator({ fetchImpl } = {}) {
+function hasValidFacilityPayload(items) {
+  return (
+    Array.isArray(items) &&
+    items.length > 0 &&
+    items.every((item) => item && typeof item.id === 'string' && typeof item.name === 'string' && item.jurisdiction)
+  );
+}
+
+function hasValidRulePayload(items) {
+  return (
+    Array.isArray(items) &&
+    items.length > 0 &&
+    items.every((item) => item && typeof item.id === 'string' && typeof item.title === 'string' && item.jurisdiction)
+  );
+}
+
+export default function InclusiveEducationLocator({ fetchImpl, nowMs } = {}) {
   const { language, isPlainLanguage, togglePlainLanguage } = useLanguage();
   const { isOnline: contextIsOnline } = useNetwork();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const initialFilters = useMemo(() => parseLocatorSearchParams(searchParams), [searchParams]);
+  const [initialFilters] = useState(() => parseLocatorSearchParams(searchParams));
 
   const [stateFilter, setStateFilter] = useState(initialFilters.state);
   const [districtFilter, setDistrictFilter] = useState(initialFilters.district);
@@ -135,32 +151,36 @@ export default function InclusiveEducationLocator({ fetchImpl } = {}) {
 
   const syncUrlParams = useCallback(
     (nextFilters) => {
-      const { path } = buildShareableLocatorUrl(nextFilters, '');
+      const { path } = buildShareableLocatorUrl(
+        { ...nextFilters, query: '', privateNotes: false },
+        '',
+        remoteFacilities
+      );
       const queryPart = path.startsWith('?') ? path.slice(1) : '';
       setSearchParams(new URLSearchParams(queryPart), { replace: true });
     },
-    [setSearchParams]
+    [remoteFacilities, setSearchParams]
   );
 
-  const loadDirectory = useCallback(async () => {
-    setLoading(true);
-    setServiceError('');
-
+  const fetchLocatorDirectory = useCallback(async () => {
     const offlineNow = typeof navigator !== 'undefined' && navigator.onLine === false;
     if (offlineNow) {
-      setIsOffline(true);
-      setRemoteFacilities(INCLUSIVE_EDUCATION_FACILITIES);
-      setRemoteRules(INCLUSIVE_EDUCATION_SCHEME_RULES);
-      setLoading(false);
-      return;
+      return {
+        offline: true,
+        facilities: INCLUSIVE_EDUCATION_FACILITIES,
+        rules: INCLUSIVE_EDUCATION_SCHEME_RULES,
+        error: '',
+      };
     }
 
     const doFetch = fetchImpl || (typeof globalThis.fetch === 'function' ? globalThis.fetch.bind(globalThis) : null);
     if (!doFetch) {
-      setRemoteFacilities(INCLUSIVE_EDUCATION_FACILITIES);
-      setRemoteRules(INCLUSIVE_EDUCATION_SCHEME_RULES);
-      setLoading(false);
-      return;
+      return {
+        offline: false,
+        facilities: INCLUSIVE_EDUCATION_FACILITIES,
+        rules: INCLUSIVE_EDUCATION_SCHEME_RULES,
+        error: '',
+      };
     }
 
     try {
@@ -169,83 +189,51 @@ export default function InclusiveEducationLocator({ fetchImpl } = {}) {
         throw new Error(`HTTP ${response.status}`);
       }
       const data = await response.json();
-      setRemoteFacilities(
-        Array.isArray(data.facilities) && data.facilities.length > 0
+      return {
+        offline: false,
+        facilities: hasValidFacilityPayload(data?.facilities)
           ? data.facilities
-          : INCLUSIVE_EDUCATION_FACILITIES
-      );
-      setRemoteRules(
-        Array.isArray(data.schemeRules) && data.schemeRules.length > 0
+          : INCLUSIVE_EDUCATION_FACILITIES,
+        rules: hasValidRulePayload(data?.schemeRules)
           ? data.schemeRules
-          : INCLUSIVE_EDUCATION_SCHEME_RULES
-      );
-      setIsOffline(false);
+          : INCLUSIVE_EDUCATION_SCHEME_RULES,
+        error: '',
+      };
     } catch {
-      setRemoteFacilities(INCLUSIVE_EDUCATION_FACILITIES);
-      setRemoteRules(INCLUSIVE_EDUCATION_SCHEME_RULES);
-      setServiceError(tr('states.serviceUnavailable'));
-    } finally {
-      setLoading(false);
+      return {
+        offline: false,
+        facilities: INCLUSIVE_EDUCATION_FACILITIES,
+        rules: INCLUSIVE_EDUCATION_SCHEME_RULES,
+        error: tr('states.serviceUnavailable'),
+      };
     }
   }, [fetchImpl, tr]);
+
+  const loadDirectory = useCallback(async () => {
+    setLoading(true);
+    setServiceError('');
+    const result = await fetchLocatorDirectory();
+    setIsOffline(result.offline);
+    setRemoteFacilities(result.facilities);
+    setRemoteRules(result.rules);
+    setServiceError(result.error);
+    setLoading(false);
+  }, [fetchLocatorDirectory]);
 
   useEffect(() => {
     let active = true;
-    async function loadInitial() {
-      const offlineNow = typeof navigator !== 'undefined' && navigator.onLine === false;
-      if (offlineNow) {
-        if (active) {
-          setIsOffline(true);
-          setRemoteFacilities(INCLUSIVE_EDUCATION_FACILITIES);
-          setRemoteRules(INCLUSIVE_EDUCATION_SCHEME_RULES);
-          setLoading(false);
-        }
-        return;
-      }
-
-      const doFetch = fetchImpl || (typeof globalThis.fetch === 'function' ? globalThis.fetch.bind(globalThis) : null);
-      if (!doFetch) {
-        if (active) {
-          setRemoteFacilities(INCLUSIVE_EDUCATION_FACILITIES);
-          setRemoteRules(INCLUSIVE_EDUCATION_SCHEME_RULES);
-          setLoading(false);
-        }
-        return;
-      }
-
-      try {
-        const response = await doFetch('/api/inclusive-education-locator');
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const data = await response.json();
-        if (active) {
-          setRemoteFacilities(
-            Array.isArray(data.facilities) && data.facilities.length > 0
-              ? data.facilities
-              : INCLUSIVE_EDUCATION_FACILITIES
-          );
-          setRemoteRules(
-            Array.isArray(data.schemeRules) && data.schemeRules.length > 0
-              ? data.schemeRules
-              : INCLUSIVE_EDUCATION_SCHEME_RULES
-          );
-          setIsOffline(false);
-          setServiceError('');
-        }
-      } catch {
-        if (active) {
-          setRemoteFacilities(INCLUSIVE_EDUCATION_FACILITIES);
-          setRemoteRules(INCLUSIVE_EDUCATION_SCHEME_RULES);
-          setServiceError(tr('states.serviceUnavailable'));
-        }
-      } finally {
-        if (active) setLoading(false);
-      }
-    }
-    loadInitial();
+    fetchLocatorDirectory().then((result) => {
+      if (!active) return;
+      setIsOffline(result.offline);
+      setRemoteFacilities(result.facilities);
+      setRemoteRules(result.rules);
+      setServiceError(result.error);
+      setLoading(false);
+    });
     return () => {
       active = false;
     };
-  }, [fetchImpl, tr]);
+  }, [fetchLocatorDirectory]);
 
   useEffect(() => {
     let active = true;
@@ -288,8 +276,8 @@ export default function InclusiveEducationLocator({ fetchImpl } = {}) {
   );
 
   const filteredFacilities = useMemo(
-    () => filterFacilities(activeFilters, remoteFacilities),
-    [activeFilters, remoteFacilities]
+    () => filterFacilities(activeFilters, remoteFacilities, nowMs),
+    [activeFilters, remoteFacilities, nowMs]
   );
 
   const schemeEvaluation = useMemo(
@@ -297,22 +285,25 @@ export default function InclusiveEducationLocator({ fetchImpl } = {}) {
       evaluateEligibilityAndReferral(
         {
           state: stateFilter,
+          district: districtFilter,
           serviceCategory: categoryFilter,
           ageBand: ageBandFilter,
         },
-        remoteRules
+        remoteRules,
+        nowMs
       ),
-    [stateFilter, categoryFilter, ageBandFilter, remoteRules]
+    [stateFilter, districtFilter, categoryFilter, ageBandFilter, remoteRules, nowMs]
   );
 
   const coverageSummary = useMemo(
-    () => getJurisdictionCoverageSummary(remoteFacilities),
-    [remoteFacilities]
+    () => getJurisdictionCoverageSummary(remoteFacilities, nowMs),
+    [remoteFacilities, nowMs]
   );
 
   const handleStateChange = (nextState) => {
     setStateFilter(nextState);
     setDistrictFilter('all');
+    setShareFeedback('');
     syncUrlParams({ ...activeFilters, state: nextState, district: 'all' });
   };
 
@@ -324,8 +315,8 @@ export default function InclusiveEducationLocator({ fetchImpl } = {}) {
       return;
     }
     setPiiQueryNotice('');
+    setShareFeedback('');
     setQueryFilter(value);
-    syncUrlParams({ ...activeFilters, query: value });
   };
 
   const handleResetFilters = () => {
@@ -345,16 +336,22 @@ export default function InclusiveEducationLocator({ fetchImpl } = {}) {
     setAgeBandFilter('all');
     setQueryFilter('');
     setRequireWheelchair(false);
+    setSelectedFacilityId('');
     setPiiQueryNotice('');
     setShareFeedback('');
     syncUrlParams(reset);
   };
 
   const handleCopyShareLink = async () => {
-    const { path, omitted } = buildShareableLocatorUrl({
-      ...activeFilters,
-      privateNotes: Boolean(noteDraft.notes),
-    });
+    const hasSavedNotes = Boolean(noteDraft.notes) || Object.keys(notesMap).length > 0;
+    const { path, omitted } = buildShareableLocatorUrl(
+      {
+        ...activeFilters,
+        privateNotes: hasSavedNotes,
+      },
+      '/inclusive-education-locator',
+      remoteFacilities
+    );
     const fullUrl =
       typeof window !== 'undefined' ? `${window.location.origin}${path}` : path;
     let statusText = `Shareable filter URL ready: ${path}`;
@@ -375,6 +372,7 @@ export default function InclusiveEducationLocator({ fetchImpl } = {}) {
   const handleNoteScopeChange = (nextScopeId) => {
     setNoteScopeId(nextScopeId);
     setNoteDraft(notesMap[nextScopeId] || { visitDate: '', completed: {}, notes: '' });
+    setExportedJson('');
     setNoteError('');
     setNoteStatusMsg('');
   };
@@ -383,6 +381,7 @@ export default function InclusiveEducationLocator({ fetchImpl } = {}) {
     event.preventDefault();
     setNoteError('');
     setNoteStatusMsg('');
+    setExportedJson('');
     try {
       const saved = savePrepNote(noteScopeId, noteDraft);
       setNotesMap((prev) => ({ ...prev, [noteScopeId]: saved }));
@@ -395,6 +394,7 @@ export default function InclusiveEducationLocator({ fetchImpl } = {}) {
 
   const handleDeleteNote = () => {
     setNoteError('');
+    setExportedJson('');
     try {
       deletePrepNote(noteScopeId);
       setNotesMap((prev) => {
@@ -513,7 +513,7 @@ export default function InclusiveEducationLocator({ fetchImpl } = {}) {
               onClick={togglePlainLanguage}
             >
               <BookOpen size={16} aria-hidden="true" />
-              <span>{isPlainLanguage ? 'Plain-Language Guide: On' : 'Plain-Language Guide: Off'}</span>
+              <span>{isPlainLanguage ? tr('header.plainOn') : tr('header.plainOff')}</span>
             </button>
             <button
               type="button"
@@ -521,7 +521,7 @@ export default function InclusiveEducationLocator({ fetchImpl } = {}) {
               onClick={handleCopyShareLink}
             >
               <Share2 size={16} aria-hidden="true" />
-              <span>Share Filter Link</span>
+              <span>{tr('header.shareLink')}</span>
             </button>
           </div>
           {shareFeedback && (
@@ -561,7 +561,7 @@ export default function InclusiveEducationLocator({ fetchImpl } = {}) {
             <span>{serviceError}</span>
             <button type="button" className="iel-btn" onClick={loadDirectory}>
               <RefreshCw size={15} aria-hidden="true" />
-              <span>Retry live sync</span>
+              <span>{tr('states.retrySync')}</span>
             </button>
           </div>
         )}
@@ -594,6 +594,7 @@ export default function InclusiveEducationLocator({ fetchImpl } = {}) {
                 onChange={(e) => {
                   const next = e.target.value;
                   setDistrictFilter(next);
+                  setShareFeedback('');
                   syncUrlParams({ ...activeFilters, district: next });
                 }}
               >
@@ -614,6 +615,7 @@ export default function InclusiveEducationLocator({ fetchImpl } = {}) {
                 onChange={(e) => {
                   const next = e.target.value;
                   setCategoryFilter(next);
+                  setShareFeedback('');
                   syncUrlParams({ ...activeFilters, category: next });
                 }}
               >
@@ -634,6 +636,7 @@ export default function InclusiveEducationLocator({ fetchImpl } = {}) {
                 onChange={(e) => {
                   const next = e.target.value;
                   setStatusFilter(next);
+                  setShareFeedback('');
                   syncUrlParams({ ...activeFilters, status: next });
                 }}
               >
@@ -654,6 +657,7 @@ export default function InclusiveEducationLocator({ fetchImpl } = {}) {
                 onChange={(e) => {
                   const next = e.target.value;
                   setAgeBandFilter(next);
+                  setShareFeedback('');
                   syncUrlParams({ ...activeFilters, ageBand: next });
                 }}
               >
@@ -694,10 +698,11 @@ export default function InclusiveEducationLocator({ fetchImpl } = {}) {
                 onChange={(e) => {
                   const next = e.target.checked;
                   setRequireWheelchair(next);
+                  setShareFeedback('');
                   syncUrlParams({ ...activeFilters, requireWheelchair: next });
                 }}
               />
-              <span>Recorded wheelchair ramp only</span>
+              <span>{tr('filters.wheelchairOnly')}</span>
             </label>
 
             <div role="group" aria-label="Result presentation mode" className="iel-actions-row" style={{ marginTop: 0 }}>
@@ -724,12 +729,17 @@ export default function InclusiveEducationLocator({ fetchImpl } = {}) {
               {tr('filters.reset')}
             </button>
           </div>
+          {ageBandFilter !== 'all' && (
+            <p role="status" className="iel-banner iel-banner--privacy" style={{ marginTop: '0.75rem' }}>
+              {tr('filters.ageUnverifiedNote')}
+            </p>
+          )}
         </section>
 
-        {/* Results Section (Loading / Empty / List / Schematic Coverage View) */}
+        {/* Results Section (Loading / Empty / List / District Coverage View) */}
         <section className="iel-panel" aria-labelledby="iel-results-heading" aria-live="polite">
           <h2 id="iel-results-heading">
-            District Facility &amp; Resource Centre Directory ({filteredFacilities.length})
+            {tr('results.heading')} ({filteredFacilities.length})
           </h2>
 
           {loading ? (
@@ -746,7 +756,7 @@ export default function InclusiveEducationLocator({ fetchImpl } = {}) {
                     {tr('filters.reset')}
                   </button>
                   <a href="#iel-correction-heading" className="iel-btn">
-                    Report a missing district / coverage gap
+                    {tr('states.reportMissing')}
                   </a>
                 </div>
               </div>
@@ -757,35 +767,46 @@ export default function InclusiveEducationLocator({ fetchImpl } = {}) {
                 <div
                   className="iel-schematic-map"
                   role="group"
-                  aria-label="Schematic district coverage map. Contains no personal notes or child records; full accessible details follow below."
+                  aria-label="District coverage view. Contains no personal notes or child records; full accessible details follow below."
                 >
-                  {filteredFacilities.map((facility) => {
-                    const x = facility.schematicCoords?.x ?? 50;
-                    const y = facility.schematicCoords?.y ?? 50;
-                    return (
-                      <button
-                        key={facility.id}
-                        type="button"
-                        className="iel-schematic-pin"
-                        style={{ left: `${x}%`, top: `${y}%` }}
-                        aria-pressed={selectedFacilityId === facility.id}
-                        aria-label={`${facility.jurisdiction.district}, ${facility.jurisdiction.state}: ${statusLabel(facility.effectiveStatus)}`}
-                        onClick={() => setSelectedFacilityId(facility.id)}
-                      >
-                        {facility.jurisdiction.district}
-                      </button>
-                    );
-                  })}
-                  <span style={{ position: 'absolute', bottom: '0.5rem', left: '0.75rem', fontSize: '0.78rem' }}>
-                    Schematic district positions only (no private notes or student data).
-                  </span>
+                  <div className="iel-coverage-grid">
+                    {filteredFacilities.map((facility) => {
+                      const labelDistrict = facility.jurisdiction.blockOrZone
+                        ? `${facility.jurisdiction.district} · ${facility.jurisdiction.blockOrZone}`
+                        : facility.jurisdiction.district;
+                      return (
+                        <button
+                          key={facility.id}
+                          type="button"
+                          className="iel-schematic-pin"
+                          aria-pressed={selectedFacilityId === facility.id}
+                          aria-label={`${labelDistrict}, ${facility.jurisdiction.state}: ${statusLabel(facility.effectiveStatus)}`}
+                          onClick={() => setSelectedFacilityId(facility.id)}
+                        >
+                          <span className="iel-pin-title">{labelDistrict}</span>
+                          <span className="iel-pin-meta">
+                            {facility.jurisdiction.state} · {statusLabel(facility.effectiveStatus)}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <p className="iel-coverage-caption">
+                    District coverage view only (no private notes or student data). {coverageSummary.uncoveredStates.length} of {coverageSummary.totalStatesAndUts} States/UTs currently have no local entries.
+                  </p>
                 </div>
               )}
 
               <div className="iel-facility-grid">
                 {filteredFacilities.map((facility) => {
                   const safeUrl = safeHttpUrl(facility.officialSourceUrl);
+                  const safeDistrictUrl = safeHttpUrl(facility.districtSourceUrl);
                   const isHighlighted = selectedFacilityId === facility.id;
+                  const operationalWithheld =
+                    facility.freshness?.isStale ||
+                    facility.effectiveStatus === 'expired' ||
+                    facility.effectiveStatus === 'paused' ||
+                    facility.effectiveStatus === 'unavailable';
                   return (
                     <article
                       key={facility.id}
@@ -827,30 +848,46 @@ export default function InclusiveEducationLocator({ fetchImpl } = {}) {
 
                       <dl className="iel-meta-list">
                         <div>
-                          <dt>Age / Grade Coverage</dt>
+                          <dt>{tr('card.ageGrade')}</dt>
                           <dd>{facility.ageGradeLabel || 'Unavailable'}</dd>
                         </div>
                         <div>
-                          <dt>Referral Route</dt>
+                          <dt>{tr('card.referralRoute')}</dt>
                           <dd>{facility.referralRoute}</dd>
                         </div>
                         <div>
-                          <dt>Operating Authority</dt>
+                          <dt>{tr('card.operatingAuthority')}</dt>
                           <dd>{facility.operatingAuthority}</dd>
                         </div>
+                        {facility.issuingAuthority && (
+                          <div>
+                            <dt>{tr('card.issuingAuthority')}</dt>
+                            <dd>{facility.issuingAuthority}</dd>
+                          </div>
+                        )}
                         <div>
-                          <dt>Timings</dt>
-                          <dd>{facility.timings || 'Unavailable'}</dd>
+                          <dt>{tr('card.timings')}</dt>
+                          <dd>
+                            {operationalWithheld
+                              ? tr('card.withheldOperational')
+                              : facility.timings || 'Unavailable'}
+                          </dd>
                         </div>
                         <div>
-                          <dt>Source Verification Date</dt>
+                          <dt>{tr('card.pubEffective')}</dt>
+                          <dd>
+                            Published: {facility.publicationDate || 'Not stated'} · Effective: {facility.effectiveDate || 'Not stated'}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt>{tr('card.verificationDate')}</dt>
                           <dd>
                             {facility.verificationDate || 'Not verified'}
                             {facility.freshness?.isStale && ' (Stale / re-verification needed)'}
                           </dd>
                         </div>
                         <div>
-                          <dt>Official Source</dt>
+                          <dt>{tr('card.officialSource')}</dt>
                           <dd>
                             {safeUrl ? (
                               <a href={safeUrl} target="_blank" rel="noopener noreferrer">
@@ -861,10 +898,20 @@ export default function InclusiveEducationLocator({ fetchImpl } = {}) {
                             )}
                           </dd>
                         </div>
+                        {safeDistrictUrl && (
+                          <div>
+                            <dt>{tr('card.districtSource')}</dt>
+                            <dd>
+                              <a href={safeDistrictUrl} target="_blank" rel="noopener noreferrer">
+                                Open district directory reference <ExternalLink size={13} aria-hidden="true" />
+                              </a>
+                            </dd>
+                          </div>
+                        )}
                       </dl>
 
                       <div>
-                        <h4 style={{ fontSize: '0.88rem', marginBottom: '0.35rem' }}>Physical &amp; Communication Accessibility</h4>
+                        <h4 style={{ fontSize: '0.88rem', marginBottom: '0.35rem' }}>{tr('card.accessibilityHeading')}</h4>
                         <ul className="iel-a11y-list">
                           {ACCESSIBILITY_FEATURES.map((feat) => {
                             const val = facility.accessibility?.[feat.id] || 'unavailable';
@@ -901,7 +948,7 @@ export default function InclusiveEducationLocator({ fetchImpl } = {}) {
         {/* Jurisdiction-Aware Scheme Rules & Eligibility Guide */}
         <section className="iel-panel" aria-labelledby="iel-schemes-heading">
           <h2 id="iel-schemes-heading">
-            Official Scheme Rules, Referral Routes &amp; Provenance ({schemeEvaluation.rules.length})
+            {tr('schemes.heading')} ({schemeEvaluation.rules.length})
           </h2>
           <p role="note" style={{ marginBottom: '0.85rem' }}>
             {schemeEvaluation.nonGuaranteeNotice}
@@ -910,6 +957,10 @@ export default function InclusiveEducationLocator({ fetchImpl } = {}) {
           <div className="iel-facility-grid">
             {schemeEvaluation.rules.map((rule) => {
               const safeUrl = safeHttpUrl(rule.officialSourceUrl);
+              const safeGazetteUrl = safeHttpUrl(rule.gazetteSourceUrl);
+              const ruleJurisdictionLabel = rule.jurisdiction?.district
+                ? `${rule.jurisdiction.district}, ${rule.jurisdiction.state}`
+                : rule.jurisdiction?.state || 'All India';
               return (
                 <article key={rule.id} className="iel-card" data-testid="scheme-rule-card">
                   <div>
@@ -921,35 +972,44 @@ export default function InclusiveEducationLocator({ fetchImpl } = {}) {
 
                   <p style={{ margin: 0, fontSize: '0.92rem' }}>{rule.plainLanguageSummary}</p>
 
+                  {rule.freshness?.isStale && (
+                    <div role="status" className="iel-banner iel-banner--warning" style={{ marginTop: 0, fontSize: '0.85rem' }}>
+                      <span>{tr('card.withheldOperational')}</span>
+                    </div>
+                  )}
+
                   <dl className="iel-meta-list">
                     <div>
                       <dt>Jurisdiction</dt>
-                      <dd>{rule.jurisdiction.state}</dd>
+                      <dd>{ruleJurisdictionLabel}</dd>
                     </div>
                     <div>
                       <dt>Issuing Authority</dt>
                       <dd>{rule.issuingAuthority}</dd>
                     </div>
                     <div>
-                      <dt>Age / Grade Coverage</dt>
+                      <dt>{tr('card.ageGrade')}</dt>
                       <dd>{rule.ageGradeLabel}</dd>
                     </div>
                     <div>
-                      <dt>Referral Route</dt>
+                      <dt>{tr('card.referralRoute')}</dt>
                       <dd>{rule.referralRoute}</dd>
                     </div>
                     <div>
-                      <dt>Publication / Effective Date</dt>
+                      <dt>{tr('card.pubEffective')}</dt>
                       <dd>
                         Published: {rule.publicationDate || 'Not stated'} · Effective: {rule.effectiveDate || 'Not stated'}
                       </dd>
                     </div>
                     <div>
                       <dt>Last Verified Date</dt>
-                      <dd>{rule.lastVerifiedDate || 'Awaiting verification'}</dd>
+                      <dd>
+                        {rule.lastVerifiedDate || 'Awaiting verification'}
+                        {rule.freshness?.isStale && ' (Stale / re-verification needed)'}
+                      </dd>
                     </div>
                     <div>
-                      <dt>Official Source</dt>
+                      <dt>{tr('card.officialSource')}</dt>
                       <dd>
                         {safeUrl ? (
                           <a href={safeUrl} target="_blank" rel="noopener noreferrer">
@@ -957,6 +1017,14 @@ export default function InclusiveEducationLocator({ fetchImpl } = {}) {
                           </a>
                         ) : (
                           'Unavailable'
+                        )}
+                        {safeGazetteUrl && (
+                          <>
+                            {' · '}
+                            <a href={safeGazetteUrl} target="_blank" rel="noopener noreferrer">
+                              Gazette notification <ExternalLink size={13} aria-hidden="true" />
+                            </a>
+                          </>
                         )}
                       </dd>
                     </div>
@@ -1106,7 +1174,7 @@ export default function InclusiveEducationLocator({ fetchImpl } = {}) {
 
               <div className="iel-actions-row">
                 <button type="submit" className="iel-btn iel-btn--primary">
-                  Save Private Note Locally
+                  {tr('notes.save')}
                 </button>
                 <button type="button" className="iel-btn" onClick={handleExportNotes}>
                   <Download size={15} aria-hidden="true" />
@@ -1136,7 +1204,7 @@ export default function InclusiveEducationLocator({ fetchImpl } = {}) {
           <h2 id="iel-correction-heading">{tr('correction.heading')}</h2>
           <p>{tr('correction.subtitle')}</p>
 
-          <form onSubmit={handleSubmitCorrection}>
+          <form onSubmit={handleSubmitCorrection} noValidate>
             <div className="iel-grid-filters">
               <div className="iel-field">
                 <label htmlFor="iel-corr-facility">Target Listing or Coverage Gap</label>
@@ -1260,7 +1328,7 @@ export default function InclusiveEducationLocator({ fetchImpl } = {}) {
             </label>
 
             {correctionErrors.length > 0 && (
-              <div role="alert" className="iel-banner iel-banner--error">
+              <div id="iel-correction-errors" role="alert" className="iel-banner iel-banner--error">
                 <div>
                   <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
                     <AlertTriangle size={16} aria-hidden="true" /> Please fix the following:

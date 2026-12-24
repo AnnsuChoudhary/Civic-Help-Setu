@@ -44,6 +44,7 @@ describe('womenDisabilitySupportStorage — privacy, delete, and export', () => 
 
     const exported = exportPrivateSupportNotesPayload(storage);
     expect(exported.scope).toBe('browser-local-only');
+    expect(exported.entryCount).toBe(1);
     expect(exported.entries['depwd-post-matric-scholarship-swd'].note).toContain('bonafide');
 
     savePrivateSupportNote(
