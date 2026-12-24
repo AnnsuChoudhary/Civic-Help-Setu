@@ -303,6 +303,7 @@ const PREFIX_TARGETS = new Set([
 
 const EXPLORE_LINKS = [
   { to: '/services', labelKey: 'nav.services', fallback: 'Services', icon: BookOpen },
+  { to: '/guides/student-exam-revaluation', label: 'Exam Revaluation Guide', icon: GraduationCap },
   { to: '/utility-bill-correction', activeTarget: '/utility-bill-correction', label: 'Utility Bill Correction', icon: ReceiptText },
   { to: '/disability-pension-verification', activeTarget: '/disability-pension-verification', label: 'Disability Pension Verification', icon: HeartPulse },
   { to: '/student-document-attestation', activeTarget: '/student-document-attestation', label: 'Student Document Attestation', icon: Globe2 },
@@ -379,6 +380,7 @@ const EXPLORE_LINKS = [
   { to: '/safe-migration-game', labelKey: 'nav.safeMigrationGame', fallback: 'Safe Migration Planning Game', icon: Compass },
   { to: '/form-field-explainer', labelKey: 'nav.formExplainer', fallback: 'Form Field Explainer', icon: HelpCircle },
   { to: '/apprenticeship-profile-correction', label: 'Apprenticeship Profile Correction', icon: BookOpen },
+  { to: '/citizen-drafts', label: 'Citizen Drafts & Sync', icon: FileText },
   { to: '/provenance', label: 'Data Lineage', icon: GitFork },
   { to: '/learn/civic-rights-escape-room', labelKey: 'nav.civicRightsEscapeRoom', fallback: 'Civic Rights Escape Room', icon: KeyRound },
   { to: '/cyber-safety-escape-room', labelKey: 'nav.cyberSafetyEscapeRoom', fallback: 'Cyber-Safety Escape Room', icon: ShieldAlert },
@@ -439,6 +441,7 @@ const EXPLORE_LINKS = [
   { to: '/legal-sources', label: 'Legal Source Review', icon: Scale },
   { to: '/public-data-viz-challenge', labelKey: 'nav.dataVizChallenge', fallback: 'Data Visualisation Challenge', icon: BarChart2 },
   { to: '/rti-request-design-studio', labelKey: 'nav.rtiDesignStudio', fallback: 'RTI Request Design Studio', icon: FileSearch },
+  { to: '/tenants', label: 'Authority Workspaces', icon: Building2 },
   { to: '/synthetic-datasets', label: 'Synthetic Dataset Generator', icon: Database },
   { to: '/civic-data-api', label: 'Civic Data API', icon: KeyRound },
   { to: '/vaccination-record-correction', label: 'Vaccination Record Correction', icon: BookOpen },
