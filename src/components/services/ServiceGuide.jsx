@@ -92,6 +92,7 @@ const ServiceGuide = ({ service, focusMode = false, onToggleFocusMode, onMakeChe
         <p style={{ margin: 0, color: 'var(--text-secondary)', lineHeight: 1.6 }}>The guide content could not be displayed. This does not mean the service has been withdrawn or that you are ineligible. Return to the directory to choose another guide or try this page again later.</p>
         <p style={{margin:0,fontSize:'.82rem',color:'var(--text-secondary)'}}>No application or eligibility decision can be made from this unavailable page.</p>
         <p style={{margin:0,fontSize:'.82rem',color:'var(--text-secondary)'}}>The directory link below is the safe next step when this content cannot be loaded.</p>
+        <p style={{margin:0,fontSize:'.82rem',color:'var(--text-secondary)'}}>Please do not treat the absence of a guide as confirmation that an application route is closed.</p>
         <Link to="/services" className="btn btn-secondary" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', width: 'fit-content' }}><ArrowLeft size={15} aria-hidden="true" /> Back to services</Link>
       </section>
     );
