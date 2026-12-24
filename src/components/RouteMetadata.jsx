@@ -19,6 +19,7 @@ const ROUTE_METADATA = [
   { test: /^\/(?:community-hall-dispute-assistant|community-hall-booking-rules|hall-fee-cancellation-dispute)\/?$/, title: 'Public Community Hall Booking, Fee & Cancellation Dispute Assistant | Civic Help Setu', description: 'Verify municipal community hall booking terms, tariffs, deposits, cancellation slabs, receipts, and 5-tier dispute escalation channels.' },
   { test: /^\/(?:utility-meter-evidence|meter-bill-correction|estimated-bill-evidence)\/?$/, title: 'Utility Meter Reading & Estimated Bill Correction Workspace | Civic Help Setu', description: 'Compare meter readings, estimated bills, inspection records, and official electricity or water grievance stages.' },
   { test: /^\/(?:benefit-payment-reversal|failed-credit-reconciliation|dbt-payment-reversal)\/?$/, title: 'Benefit Payment Reversal & Failed Credit Assistant | Civic Help Setu', description: 'Prepare a cross-scheme DBT payment reversal evidence checklist and find official grievance channels.' },
+  { test: /^\/(?:apprenticeship-compliance-explorer|apprenticeship-evidence-explorer|services\/apprenticeship-compliance-explorer)\/?$/, title: 'Public Apprenticeship Employer Compliance & Training Quality Evidence Explorer | Civic Help Setu', description: 'Inspect separated apprenticeship registry facts and employer training disclosures with field-level verification status, guidance comparisons, notice changes, and non-accusatory discrepancy reporting.' },
 ];
 
 export const resolveRouteMetadata = (pathname = '/') => {

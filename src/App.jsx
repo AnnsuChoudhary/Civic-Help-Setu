@@ -379,6 +379,7 @@ const RoutePlanningWorkspace = lazy(() => import('./pages/RoutePlanningWorkspace
 const OpenContractingWorkspace = lazy(() => import('./pages/OpenContractingWorkspace'));
 const ClinicalEstablishmentWorkspace = lazy(() => import('./pages/ClinicalEstablishmentWorkspace'));
 const ClinicalEstablishmentExplorerPage = lazy(() => import('./pages/ClinicalEstablishmentExplorerPage'));
+const ApprenticeshipComplianceExplorerPage = lazy(() => import('./pages/ApprenticeshipComplianceExplorerPage'));
 const PatientRightsWorkflowPage = lazy(() => import('./pages/PatientRightsWorkflowPage'));
 const MedicinePriceControlPage = lazy(() => import('./pages/MedicinePriceControlPage'));
 const ElectricityConsumerWorkspace = lazy(() => import('./pages/ElectricityConsumerWorkspace'));
@@ -1047,6 +1048,9 @@ function AppRoot() {
                             <Route path="/clinical-establishment-explorer" element={<ClinicalEstablishmentExplorerPage />} />
                             <Route path="/facility-disclosure-explorer" element={<ClinicalEstablishmentExplorerPage />} />
                             <Route path="/services/clinical-establishment-explorer" element={<ClinicalEstablishmentExplorerPage />} />
+                            <Route path="/apprenticeship-compliance-explorer" element={<ApprenticeshipComplianceExplorerPage />} />
+                            <Route path="/apprenticeship-evidence-explorer" element={<ApprenticeshipComplianceExplorerPage />} />
+                            <Route path="/services/apprenticeship-compliance-explorer" element={<ApprenticeshipComplianceExplorerPage />} />
                             <Route path="/patient-rights-workflow" element={<PatientRightsWorkflowPage />} />
                             <Route path="/medical-record-access-workflow" element={<PatientRightsWorkflowPage />} />
                             <Route path="/services/patient-rights-workflow" element={<PatientRightsWorkflowPage />} />

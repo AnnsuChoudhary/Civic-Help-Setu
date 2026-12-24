@@ -325,6 +325,9 @@ export const ROUTE_PATTERNS = [
   '/university-grievance-ombudsperson',
   '/student-grievance-tracker',
   '/services/university-grievance-ombudsperson',
+  '/apprenticeship-compliance-explorer',
+  '/apprenticeship-evidence-explorer',
+  '/services/apprenticeship-compliance-explorer',
 ];
 
 export const UNKNOWN_ROUTE = '/[other]';

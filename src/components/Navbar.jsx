@@ -186,6 +186,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/apprenticeship-compliance-explorer') {
+        return (
+          normalizedPath === '/apprenticeship-compliance-explorer' ||
+          normalizedPath === '/apprenticeship-evidence-explorer' ||
+          normalizedPath === '/services/apprenticeship-compliance-explorer'
+        );
+      }
+
       if (normalizedTarget === '/patient-rights-workflow') {
         return (
           normalizedPath === '/patient-rights-workflow' ||
@@ -2318,6 +2326,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({ to: '/placement-fee-fraud', label: "Student Recruitment Drive Fee and Placement Fraud Awareness", activeTarget: '/placement-fee-fraud' })}
               {renderNavLink({ to: '/placement-cell-standards', label: "Student Placement Cell Service Standards and Complaint Route", activeTarget: '/placement-cell-standards' })}
               {renderNavLink({ to: '/apprenticeship-profile-correction', label: "Student Apprenticeship Portal Profile and Contract Correction Guide", activeTarget: '/apprenticeship-profile-correction' })}
+              {renderNavLink({ to: '/apprenticeship-compliance-explorer', activeTarget: '/apprenticeship-compliance-explorer', label: "Apprenticeship Compliance & Training Quality Explorer" })}
               {renderNavLink({ to: '/internship-agreement-review', label: "Internship Agreement and Unfair Bond Clause Explainer", activeTarget: '/internship-agreement-review' })}
 
               {renderNavLink({ to: '/campus-electricity-complaint', label: "Student Campus Electricity and Power-Outage Service Complaint Guide", activeTarget: '/campus-electricity-complaint' })}

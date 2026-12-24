@@ -538,6 +538,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated, account-isolated cooperative housing complaint preparation drafts, checklist states, and sanitized attachment metadata (zero raw files, Aadhaar, PAN, phone, email, IFSC, or credentials)'
   },
+  'chs_apprenticeship_compliance_explorer_v1': {
+    owner: 'Civic/ApprenticeshipComplianceExplorer',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent; supports JSON export, immediate deletion, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated local apprenticeship pre-joining checklist progress and non-sensitive notes (zero OTPs, Aadhaar, PAN, bank/IFSC, phone, email, or compliance certifications)'
+  },
   'chs_weighbridge_calibration_v1': {
     owner: 'Civic/WeighbridgeCalibrationWorkspace',
     storageType: 'localStorage',

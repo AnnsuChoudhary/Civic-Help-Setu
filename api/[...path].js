@@ -89,6 +89,7 @@ import wardBudgetProposals from "./_lib/handlers/ward-budget-proposals.js";
 import wardAnalytics from "./_lib/handlers/ward-analytics.js";
 import waterTankerReports from "./_lib/handlers/water-tanker-reports.js";
 import clinicalEstablishmentReports from "./_lib/handlers/clinical-establishment-reports.js";
+import apprenticeshipComplianceReports from "./_lib/handlers/apprenticeship-compliance-reports.js";
 import patientRightsReports from "./_lib/handlers/patient-rights-reports.js";
 import studentGrievanceReports from "./_lib/handlers/student-grievance-reports.js";
 import medicinePriceReports from "./_lib/handlers/medicine-price-reports.js";
@@ -389,6 +390,7 @@ const baseHandlers = {
   "ward-issue-heatmap": wardIssueHeatmap,
   "water-tanker-reports": waterTankerReports,
   "clinical-establishment-reports": clinicalEstablishmentReports,
+  "apprenticeship-compliance-reports": apprenticeshipComplianceReports,
   "patient-rights-reports": patientRightsReports,
   "student-grievance-reports": studentGrievanceReports,
   "medicine-price-reports": medicinePriceReports,
@@ -730,6 +732,7 @@ export function createApiDispatcher({
       "waste-collection-reliability",
       "water-meter-dispute",
       "cooperative-housing",
+      "apprenticeship-compliance-reports",
       "weighbridge-calibration",
       "utility-meter-evidence",
       "property-tax-objection",
