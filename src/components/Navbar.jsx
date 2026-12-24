@@ -1346,6 +1346,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/ration-portability-troubleshooter',
+                activeTarget: '/ration-portability-troubleshooter',
+                label: 'Ration Portability Troubleshooter',
+                icon: BookOpen
+              })}
+
+              {renderNavLink({
                 to: '/caregiver-benefits',
                 activeTarget: '/caregiver-benefits',
                 label: t('nav.caregiverBenefits', 'Caregiver Benefit Directory'),
