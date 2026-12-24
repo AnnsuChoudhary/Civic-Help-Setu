@@ -1345,7 +1345,6 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
-              {renderNavLink({to: '/new-water-connection-application', activeTarget: '/new-water-connection-application', label: 'Water Connection New Application Preparation Guide', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/caregiver-benefits',
@@ -1971,6 +1970,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: t('nav.volunteer', 'Volunteer Coordination'),
                 icon: KeyRound
               })}
+              {renderNavLink({to: '/new-water-connection-application', activeTarget: '/new-water-connection-application', label: 'New Water Connection Application', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/ward-budget',
