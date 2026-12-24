@@ -315,6 +315,7 @@ const MultilingualGlossaryPage = lazy(() => import('./pages/MultilingualGlossary
 const CorrectionBannerWorkflowPage = lazy(() => import('./pages/CorrectionBannerWorkflowPage'));
 const TransitConcessionsDirectory = lazy(() => import('./pages/TransitConcessionsDirectory'));
 const FareRevisionExplainerPage = lazy(() => import('./pages/FareRevisionExplainerPage'));
+const BusRouteDiversionGuide = lazy(() => import('./pages/BusRouteDiversionGuide'));
 const EarlyInterventionDirectoryPage = lazy(() => import('./pages/EarlyInterventionDirectoryPage'));
 const DdrsDirectoryPage = lazy(() => import('./pages/DdrsDirectoryPage'));
 const ProductRecallAggregatorPage = lazy(() => import('./pages/ProductRecallAggregatorPage'));
@@ -915,6 +916,7 @@ function AppRoot() {
                             <Route path="/services/transit-concessions" element={<TransitConcessionsDirectory />} />
                             <Route path="/fare-revision-explainer" element={<FareRevisionExplainerPage />} />
                             <Route path="/services/fare-revision-explainer" element={<FareRevisionExplainerPage />} />
+                            <Route path="/bus-route-diversion-verification-guide" element={<BusRouteDiversionGuide />} />
                             <Route path="/early-intervention-directory" element={<EarlyInterventionDirectoryPage />} />
                             <Route path="/services/early-intervention-directory" element={<EarlyInterventionDirectoryPage />} />
                             <Route path="/ddrs-directory" element={<DdrsDirectoryPage />} />
