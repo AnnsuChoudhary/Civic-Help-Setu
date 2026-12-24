@@ -2118,6 +2118,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: 'Civic Data API',
                 icon: KeyRound
               })}
+              {renderNavLink({to: '/vaccination-record-correction', activeTarget: '/vaccination-record-correction', label: 'Vaccination Record Correction', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/track',

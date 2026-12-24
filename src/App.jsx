@@ -256,6 +256,7 @@ const DataPortabilityPage = lazy(() => import('./pages/DataPortabilityPage'));
 const TransgenderCertificateWelfarePage = lazy(() => import('./pages/TransgenderCertificateWelfarePage'));
 const CivicWorksBoard = lazy(() => import('./pages/CivicWorksBoard'));
 const AccessibleOfficeDirectoryPage = lazy(() => import('./pages/AccessibleOfficeDirectoryPage'));
+const VaccinationRecordCorrectionWorkspace = lazy(() => import('./pages/VaccinationRecordCorrectionWorkspace'));
 const SignageClarityReporterPage = lazy(() => import('./pages/SignageClarityReporterPage'));
 const MicroVolunteerTaskBoard = lazy(() => import('./pages/MicroVolunteerTaskBoard'));
 const StudentBusStopAccessibilityReportPage = lazy(() => import('./pages/StudentBusStopAccessibilityReportPage'));
@@ -993,6 +994,7 @@ function AppRoot() {
                             <Route path="/government-form-review" element={<FormOcrReviewWorkspace />} />
                             <Route path="/udid-journey-navigator" element={<UdidJourneyNavigatorWorkspace />} />
                             <Route path="/disability-certificate" element={<UdidJourneyNavigatorWorkspace />} />
+                            <Route path="/vaccination-record-correction" element={<VaccinationRecordCorrectionWorkspace />} />
                             <Route path="/scholarship-delay-tracker" element={<ScholarshipDelayTrackerWorkspace />} />
                             <Route path="/scholarship-appeal" element={<ScholarshipDelayTrackerWorkspace />} />
                             <Route path="/scholarship-reconciliation" element={<ScholarshipReconciliationWorkspace />} />
