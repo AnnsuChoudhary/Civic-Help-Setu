@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   addPaymentRecord,
   createDependencyRecord,
@@ -19,30 +19,35 @@ import {
 
 export default function usePensionClaimWorkspace() {
   const [workspace, setWorkspace] = useState(() => loadPensionWorkspace());
+  const workspaceRef = useRef(workspace);
   const [storageNotice, setStorageNotice] = useState('');
   const [lastSavedAt, setLastSavedAt] = useState(workspace.updatedAt);
   const [revision, setRevision] = useState(0);
 
   const commit = useCallback((updater) => {
-    setWorkspace((current) => {
-      const next = typeof updater === 'function' ? updater(current) : updater;
-      const result = savePensionWorkspace(next);
-      setStorageNotice(result.saved ? '' : result.reason);
-      if (result.saved) setLastSavedAt(result.workspace.updatedAt);
-      setRevision((value) => value + 1);
-      return result.workspace;
-    });
+    const current = workspaceRef.current;
+    const next = typeof updater === 'function' ? updater(current) : updater;
+    const result = savePensionWorkspace(next);
+    workspaceRef.current = result.workspace;
+    setWorkspace(result.workspace);
+    setStorageNotice(result.saved ? '' : result.reason);
+    if (result.saved) setLastSavedAt(result.workspace.updatedAt);
+    setRevision((value) => value + 1);
   }, []);
 
   useEffect(() => {
     const onStorage = (event) => {
       if (event.key === null) {
-        setWorkspace(createEmptyPensionWorkspace());
+        const empty = createEmptyPensionWorkspace();
+        workspaceRef.current = empty;
+        setWorkspace(empty);
         setStorageNotice('Workspace storage was cleared in another browser tab.');
         return;
       }
       if (event.key?.includes('pension-claim-workspace')) {
-        setWorkspace(loadPensionWorkspace());
+        const refreshed = loadPensionWorkspace();
+        workspaceRef.current = refreshed;
+        setWorkspace(refreshed);
         setStorageNotice('Workspace refreshed from another browser tab.');
       }
     };
@@ -132,6 +137,7 @@ export default function usePensionClaimWorkspace() {
     try {
       localStorage.removeItem('civic-help-setu:pension-claim-workspace:v1');
       const empty = createEmptyPensionWorkspace();
+      workspaceRef.current = empty;
       setWorkspace(empty);
       setLastSavedAt(null);
       setStorageNotice('Local pension preparation workspace cleared from this browser.');
@@ -140,7 +146,7 @@ export default function usePensionClaimWorkspace() {
     }
   }, []);
 
-  const overview = useMemo(() => getWorkspaceOverview(workspace), [workspace, revision]);
+  const overview = useMemo(() => getWorkspaceOverview(workspace), [workspace]);
 
   return {
     workspace,
