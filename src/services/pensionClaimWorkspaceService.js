@@ -245,7 +245,7 @@ export function toggleFollowUp(records, id, completed, now = new Date()) {
 
 export function getUpcomingFollowUps(records = [], today = new Date().toISOString().slice(0, 10)) {
   return records
-    .filter((item) => !item.completed && item.dueDate >= today)
+    .filter((item) => !item.completed)
     .sort((a, b) => a.dueDate.localeCompare(b.dueDate));
 }
 
