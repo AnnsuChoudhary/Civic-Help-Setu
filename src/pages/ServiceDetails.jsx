@@ -1,4 +1,5 @@
 import ServiceShortlistControls from '../components/services/ServiceShortlistControls';
+import GuideBackToTop from '../components/services/GuideBackToTop';
 import ServiceUpdateHistoryPanel from '../components/services/ServiceUpdateHistoryPanel';
 import ServiceUsefulnessPrompt from '../components/services/ServiceUsefulnessPrompt';
 import './ServiceDetails.responsive-tables.css';
@@ -1796,6 +1797,7 @@ const ServiceDetails = ({ previewService = null }) => {
         onClose={() => setShowShareByEmailModal(false)}
         onSent={() => setShowShareByEmailModal(false)}
       />
+      <GuideBackToTop />
     </div>
   );
 };
