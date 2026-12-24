@@ -82,7 +82,21 @@ const SearchBox = ({
 @media(prefers-contrast:more){.search-box-clear{border-width:2px;font-weight:800}}
 @media(forced-colors:active){.search-box-clear{border:1px solid ButtonText;color:ButtonText;forced-color-adjust:auto}.search-box-clear:focus-visible{outline:3px solid Highlight}.search-box-clear:hover{background:Highlight;color:HighlightText}}
 
-      `}</style>
+      
+.search-box-clear{position:relative;z-index:1}
+.search-box-clear svg{pointer-events:none;stroke-width:2.2}
+.search-box-clear:hover{filter:brightness(1.05)}
+.search-box-clear:active{transform:scale(.97)}
+.search-box-clear:focus-visible{box-shadow:0 0 0 2px var(--bg-main)}
+.search-box-clear[aria-label]{user-select:none}
+.search-box-clear:disabled{pointer-events:none;opacity:.5}
+@media(min-width:900px){.search-box-clear{min-width:2.7rem;min-height:2.7rem}}
+@media(max-width:480px){.search-box-clear{min-width:2.75rem;min-height:2.75rem}}
+@media(max-width:360px){.search-box-clear{padding:.35rem}}
+@media(prefers-reduced-motion:reduce){.search-box-clear{transition:none!important;transform:none!important}}
+@media(prefers-contrast:more){.search-box-clear{border-width:2px;font-weight:800}}
+@media(forced-colors:active){.search-box-clear{forced-color-adjust:auto;border:1px solid ButtonText;color:ButtonText}}
+`}</style>
       <form onSubmit={handleSearch} style={{ position: 'relative', width: '100%' }}>
         <div
           style={{
