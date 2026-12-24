@@ -151,6 +151,7 @@ const StudentMenstrualSupportGuidePage = lazy(() => import('./pages/StudentMenst
 const CounterJourney = lazy(() => import('./pages/CounterJourney'));
 const StudentNssNccGuidePage = lazy(() => import('./pages/StudentNssNccGuidePage'));
 const StudentGovernmentSkillCentreGuidePage = lazy(() => import('./pages/StudentGovernmentSkillCentreGuidePage'));
+const SkillAssessmentRecheckGuide = lazy(() => import('./pages/SkillAssessmentRecheckGuide'));
 const ApprenticeshipProfileCorrectionWorkspace = lazy(() => import('./pages/ApprenticeshipProfileCorrectionWorkspace'));
 const GovernmentItiTransferGuide = lazy(() => import('./pages/GovernmentItiTransferGuide'));
 const NationalCivicDocumentHub = lazy(() => import('./pages/NationalCivicDocumentHub'));
@@ -703,6 +704,7 @@ function AppRoot() {
                             <Route path="/birth-record-parent-detail-correction" element={<BirthRecordParentDetailWorkspace />} />
                             <Route path="/services/transgender-certificate-welfare" element={<TransgenderCertificateWelfarePage />} />
                             <Route path="/student-support/government-skill-training-centres" element={<StudentGovernmentSkillCentreGuidePage />} />
+                            <Route path="/skill-training-assessment-result-recheck-guide" element={<SkillAssessmentRecheckGuide />} />
                             <Route path="/transgender-certificate-welfare" element={<TransgenderCertificateWelfarePage />} />
                             <Route path="/services/tree-permission-guide" element={<TreePermissionGuidePage />} />
                             <Route path="/bihar-balika-protsahan" element={<BiharBalikaProtsahanPage />} />

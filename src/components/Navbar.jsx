@@ -379,6 +379,7 @@ const EXPLORE_LINKS = [
   { to: '/exam-accommodation-planner', label: 'Exam Accommodation Planner', icon: FileText },
   { to: '/women-disability-support', labelKey: 'nav.womenDisabilitySupport', fallback: 'Women & Disability Support', icon: HeartHandshake },
   { to: '/college-migration-eligibility-guide', label: 'College Migration Eligibility Guide', icon: BookOpen },
+  { to: '/skill-training-assessment-result-recheck-guide', label: "Government Skill Training Assessment Recheck and Result Correction", icon: GraduationCap },
   { to: '/niramaya-guide', labelKey: 'nav.niramayaGuide', fallback: 'Niramaya Health Insurance', icon: HeartPulse },
   { to: '/public-health-insurance-guide', labelKey: 'nav.publicHealthEntitlementGuide', fallback: 'Disability Public Health Coverage', icon: HeartPulse },
   { to: '/disability-tax-deduction', labelKey: 'nav.disabilityTaxDeduction', fallback: 'Disability Tax Deductions', icon: ReceiptText },
