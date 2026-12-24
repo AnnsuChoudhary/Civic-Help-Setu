@@ -1,3 +1,4 @@
+import ReferralDirectory from '../components/legalReferral/ReferralDirectory';
 import { useCallback, useContext, useMemo, useRef, useState } from 'react';
 import LegalAidCaseGuide from '../components/LegalAidCaseGuide';
 import { legalAidCopy } from '../components/legalAidGuideCopy';
@@ -567,6 +568,8 @@ export default function LegalServicesAuthorityPage({
       </section>
 
       <section className="lsa-filters" aria-label={t.filtersTitle}>
+        <ReferralDirectory />
+
         <h2 className="lsa-section-heading">{t.filtersTitle}</h2>
         <div className="lsa-filter-grid">
           <label htmlFor="lsa-filter-state">
