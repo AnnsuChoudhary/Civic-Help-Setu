@@ -344,6 +344,7 @@ const EXPLORE_LINKS = [
   { to: '/school-transfer-certificate-follow-up', label: 'School Transfer Certificate Follow Up', icon: BookOpen },
   { to: '/learn/heat-equity-detective', labelKey: 'nav.heatEquityDetective', fallback: 'Heat Equity Detective', icon: Trees },
   { to: '/water-quality', label: 'Water Quality Register', icon: Droplets },
+  { to: '/public-water-sample-collection-request-guide', label: "Public Drinking Water Supply Complaint Sample Collection Request", icon: Droplets },
   { to: '/water-standpost-repair', label: 'Water Standpost Repair', icon: Droplets },
   { to: '/water-commons-simulator', labelKey: 'nav.waterCommonsSimulator', fallback: 'Local Water Commons Simulation', icon: Droplets },
   { to: '/groundwater-compliance', label: 'Groundwater & Borewell Compliance', icon: Droplets },
