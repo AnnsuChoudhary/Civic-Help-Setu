@@ -37,6 +37,22 @@ const WORKSPACE_ROUTE_LABELS = Object.freeze({
   '/notifications': 'Civic notifications',
   '/documents': 'Document preparation',
   '/complaints': 'Public grievance guidance',
+  '/application-tracker': 'Application status tracker',
+  '/document-checklist': 'Civic document checklist',
+  '/public-services': 'Public service information',
+  '/help-centre': 'Civic Help Setu help centre',
+  '/language-coverage': 'Language availability',
+  '/nearby': 'Nearby service centres',
+  '/feedback': 'Share service feedback',
+  '/service-directory': 'Civic service directory',
+  '/forms': 'Government form guidance',
+  '/form-field-explainer': 'Form field explanations',
+  '/civic-dictionary': 'Civic dictionary',
+  '/emergency-card': 'Offline emergency card',
+  '/my-workspace': 'My civic workspace',
+  '/saved-services': 'Saved civic services',
+  '/accessibility-tools': 'Accessibility tools',
+
 });
 
 export const getWorkspaceRouteLabel = (pathname = '/') => {
