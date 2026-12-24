@@ -1345,7 +1345,6 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
-              {renderNavLink({to: '/public-grievance-appeal-escalation-deadline', activeTarget: '/public-grievance-appeal-escalation-deadline', label: 'Grievance Appeal and Escalation Deadline Explainer', icon: BookOpen})}
 
               {renderNavLink({
                 to: '/caregiver-benefits',
@@ -2164,6 +2163,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: 'Heatwave & Cold-Wave Shelter Directory',
                 icon: FileText
               })}
+              {renderNavLink({to: '/public-grievance-appeal-escalation-deadline', activeTarget: '/public-grievance-appeal-escalation-deadline', label: 'Public Grievance Appeal Escalation Deadline', icon: BookOpen})}
               {renderNavLink({
                 to: '/public-crematorium-booking',
                 label: 'Public Crematorium & Burial Ground Booking',
