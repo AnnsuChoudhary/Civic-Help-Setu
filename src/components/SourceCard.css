@@ -1,0 +1,45 @@
+/* Responsive, descriptive source-link cards. */
+.source-card-link{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-width:0;width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.source-card-link__identity{display:flex;align-items:center;gap:.85rem;flex:1 1 auto;min-width:0}
+.source-card-link__copy{display:grid;gap:.2rem;min-width:0}
+.source-card-link__name{display:block;color:var(--text-primary);font-size:.95rem;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+.source-card-link__domain{color:var(--text-tertiary);font-family:monospace;font-size:.75rem;overflow-wrap:anywhere}
+.source-card-link__context{display:block;color:var(--text-secondary);font-size:.74rem;line-height:1.45}
+.source-card-link__open{flex:0 0 auto;color:var(--text-tertiary)}
+.source-card-link:hover{border-color:var(--accent-main);background:var(--glass-bg)}
+.source-card-link:focus-visible{outline:3px solid var(--accent-main);outline-offset:3px}
+.source-card-link:active{transform:translateY(1px)}
+@media(max-width:560px){
+ .source-card-link{align-items:flex-start;padding:.9rem}
+ .source-card-link__identity{gap:.6rem}
+ .source-card-link__open{margin-top:.2rem}
+}
+@media(prefers-reduced-motion:reduce){.source-card-link{transition:none;transform:none}}
+@media(forced-colors:active){
+ .source-card-link{border:1px solid CanvasText;background:Canvas;color:CanvasText}
+ .source-card-link:focus-visible{outline:3px solid Highlight}
+}
+
+.source-card-link__name{max-width:100%;word-break:normal}
+.source-card-link__context{max-width:65ch}
+.source-card-link__open svg{display:block}
+.source-card-link:focus:not(:focus-visible){outline:none}
+.source-card-link:active .source-card-link__open{color:var(--accent-main)}
+@media(max-width:420px){
+ .source-card-link{gap:.65rem;padding:.8rem}
+ .source-card-link__name{font-size:.9rem}
+ .source-card-link__domain{font-size:.7rem}
+ .source-card-link__context{font-size:.72rem}
+}
+@media(prefers-contrast:more){
+ .source-card-link{border-width:2px}
+ .source-card-link__name{font-weight:800}
+}
+@media(forced-colors:active){
+ .source-card-link__open{color:LinkText}
+ .source-card-link:hover{border-color:Highlight}
+}
+
+.source-card-link__identity>svg{flex:0 0 auto}
+.source-card-link__copy{overflow-wrap:anywhere}
+.source-card-link__context{word-break:normal}

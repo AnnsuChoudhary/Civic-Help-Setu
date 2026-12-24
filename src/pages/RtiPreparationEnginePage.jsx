@@ -1,4 +1,5 @@
 import { useCallback, useContext, useMemo, useRef, useState } from 'react';
+import RtiDeadlinePlanner from '../components/rtiDeadlinePlanner/RtiDeadlinePlanner';
 import {
   APPLICANT_ROLES,
   AUTHORITATIVE_GUARDRAIL_NOTICE,
@@ -39,6 +40,7 @@ import { useOptionalAuth } from '../context/AuthContext';
 import './RtiPreparationEnginePage.css';
 
 const TAB_IDS = [
+  'deadline-planner',
   'authority-stage',
   'draft-appeal',
   'guidance',
@@ -46,6 +48,10 @@ const TAB_IDS = [
   'observations',
   'review',
 ];
+const plannerLabels = {
+  en: 'Deadline planner', hi: 'समय-सीमा योजनाकार',
+  bn: 'সময়সীমা পরিকল্পনা', ta: 'காலக்கெடு திட்டம்',
+};
 
 function browserStorage() {
   try {
@@ -105,7 +111,7 @@ export default function RtiPreparationEnginePage({
   });
   const [plainLanguage, setPlainLanguage] = useState(true);
   const [lowBandwidth, setLowBandwidth] = useState(false);
-  const [activeTab, setActiveTab] = useState('authority-stage');
+  const [activeTab, setActiveTab] = useState('deadline-planner');
   const [liveAnnouncement, setLiveAnnouncement] = useState('');
   const [storageConsent, setStorageConsent] = useState(() =>
     getRtiPrepStorageConsent(activeStorage, actorId)
@@ -549,6 +555,7 @@ export default function RtiPreparationEnginePage({
 
   const roleChecklist = ROLE_CHECKLISTS[selectedRole] || ROLE_CHECKLISTS.CITIZEN_APPLICANT;
   const tabLabels = {
+    'deadline-planner': plannerLabels[language] || plannerLabels.en,
     'authority-stage': t.tabAuthorityStage,
     'draft-appeal': t.tabDraftAppeal,
     guidance: t.tabGuidance,
@@ -620,12 +627,14 @@ export default function RtiPreparationEnginePage({
             {t.offlineBanner}
           </div>
         )}
+        {activeTab !== 'deadline-planner' && <>
         <div className="rti-banner" role="note">
           <strong>Authoritative Source Guardrail:</strong> {AUTHORITATIVE_GUARDRAIL_NOTICE}
         </div>
         <div className="rti-banner rti-banner--privacy" role="note">
           <strong>Zero-Credential Privacy Guard:</strong> {PRIVACY_GUARDRAIL_NOTICE}
         </div>
+        </>}
       </section>
 
       <div className="rti-tablist" role="tablist" aria-label="RTI preparation engine sections">
@@ -652,6 +661,11 @@ export default function RtiPreparationEnginePage({
           </button>
         ))}
       </div>
+
+      <section id="rti-panel-deadline-planner" role="tabpanel" aria-labelledby="rti-tab-deadline-planner"
+        className="rti-followup-panel" hidden={activeTab !== 'deadline-planner'} lang="en">
+        <RtiDeadlinePlanner />
+      </section>
 
       {activeTab === 'authority-stage' && (
         <section
