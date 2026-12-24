@@ -1345,6 +1345,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
+              {renderNavLink({to: '/rti-fee-payment-receipt-troubleshooter', activeTarget: '/rti-fee-payment-receipt-troubleshooter', label: 'Right to Information Fee Payment and Receipt Troubleshooter', icon: BookOpen})}
+
               {renderNavLink({
                 to: '/caregiver-benefits',
                 activeTarget: '/caregiver-benefits',
