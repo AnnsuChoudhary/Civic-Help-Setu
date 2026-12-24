@@ -47,7 +47,6 @@ const PublicFerryDisruptionBoardPage = lazy(() => import('./pages/PublicFerryDis
 const PdsInspectionDisclosureViewer = lazy(() => import('./pages/PdsInspectionDisclosureViewer'));
 const SeniorPensionLifeCertificateGuide = lazy(() => import('./pages/SeniorPensionLifeCertificateGuide'));
 const NSOC26GuideCatalogue = lazy(() => import('./pages/NSOC26GuideCatalogue'));
-const CollegeMigrationEligibilityWorkspace = lazy(() => import('./pages/CollegeMigrationEligibilityWorkspace'));
 const RationHouseholdCorrectionGuide = lazy(() => import('./pages/RationHouseholdCorrectionGuide'));
 const RationPortabilityTroubleshooter = lazy(() => import('./pages/RationPortabilityTroubleshooter'));
 const EWasteCollectionLocatorPage = lazy(() => import('./pages/EWasteCollectionLocatorPage'));
@@ -105,6 +104,7 @@ const StudentGuide4513 = lazy(() => import('./pages/StudentGuide4513'));
 const StudentGuide4512 = lazy(() => import('./pages/StudentGuide4512'));
 const StudentGuide4528 = lazy(() => import('./pages/StudentGuide4528'));
 const StudentGuide4532 = lazy(() => import('./pages/StudentGuide4532'));
+const CollegeMigrationEligibilityWorkspace = lazy(() => import('./pages/CollegeMigrationEligibilityWorkspace'));
 const StudentGuide4511 = lazy(() => import('./pages/StudentGuide4511'));
 const StudentGuide4533 = lazy(() => import('./pages/StudentGuide4533'));
 const StudentGuide4534 = lazy(() => import('./pages/StudentGuide4534'));
@@ -686,6 +686,7 @@ function AppRoot() {
                             <Route path="/comparison" element={<ComparisonWorkspace />} />
                             <Route path="/office/:officeId" element={<OfficeComparisonDetail />} />
                             <Route path="/office-verification-campaigns" element={<OfficeVerificationCampaignWorkspace />} />
+                            <Route path="/college-migration-eligibility-guide" element={<CollegeMigrationEligibilityWorkspace />} />
                             <Route path="/office-campaigns" element={<OfficeVerificationCampaignWorkspace />} />
                             <Route path="/crematorium-directory" element={<CrematoriumDirectory />} />
                             <Route path="/crematoriums" element={<CrematoriumDirectory />} />
@@ -1447,7 +1448,6 @@ function AppRoot() {
                             <Route path="/pds-inspection-disclosure" element={<PdsInspectionDisclosureViewer />} />
                             <Route path="/nsoc26-guides" element={<NSOC26GuideCatalogue />} />
                             <Route path="/nsoc26-guides/:issueId" element={<NSOC26GuideCatalogue />} />
-                            <Route path="/college-migration-eligibility-guide" element={<CollegeMigrationEligibilityWorkspace />} />
                             <Route path="/senior-pension-life-certificate" element={<SeniorPensionLifeCertificateGuide />} />
                             <Route path="/ration-household-correction" element={<RationHouseholdCorrectionGuide />} />
                             <Route path="/ration-portability-troubleshooter" element={<RationPortabilityTroubleshooter />} />
