@@ -331,8 +331,8 @@ function WorkspaceStyles() {
       .civic-empty{padding:18px;text-align:center;color:var(--cw-muted);border:1px dashed var(--cw-border);border-radius:10px}
       .civic-status{min-height:24px;color:var(--cw-muted);font-size:.88rem}
       .civic-footer-note{font-size:.83rem;color:var(--cw-muted);margin-top:14px}
-      .civic-workspace a:focus-visible,.civic-workspace button:focus-visible{outline:3px solid #d89a27;outline-offset:3px}
-      @media(max-width:680px){.civic-grid,.civic-scenario-grid{grid-template-columns:1fr}.civic-hero{padding:20px}.civic-panel{padding:15px}.civic-actions{display:grid}.civic-button{width:100%}}
+      .civic-tabs{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.civic-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.civic-summary-grid>div{display:grid;gap:3px;padding:12px;border:1px solid var(--cw-border);border-radius:10px}.civic-summary-grid strong{font-size:1.4rem}.civic-summary-grid span{font-size:.82rem;color:var(--cw-muted)}.civic-message-preview{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;border:1px solid var(--cw-border);border-radius:9px;background:var(--surface-muted,#f4f6f8);font: .88rem/1.5 ui-monospace,monospace}.civic-question-list{padding-left:22px}.civic-question-list li{margin:9px 0}.civic-timeline-controls{display:grid;gap:8px;margin-bottom:14px}.civic-workspace a:focus-visible,.civic-workspace button:focus-visible{outline:3px solid #d89a27;outline-offset:3px}
+      @media(max-width:680px){.civic-grid,.civic-scenario-grid{grid-template-columns:1fr}.civic-summary-grid{grid-template-columns:1fr}.civic-hero{padding:20px}.civic-panel{padding:15px}.civic-actions{display:grid}.civic-button{width:100%}}
       @media print{.civic-workspace{max-width:none;padding:0}.civic-actions,.civic-no-print,.civic-back-link{display:none!important}.civic-panel,.civic-hero{break-inside:avoid;box-shadow:none}}
     `}</style>
   );
@@ -431,7 +431,7 @@ export default function AccessibleBuildingReportWorkspace() {
   }
 
   function getScenarioAdvice(scenario) {
-    return 'Confirm the exact requirement with the responsible authority. Record the response, date and acknowledgement, and avoid relying on an unverified third-party claim.';
+    return 'For ' + scenario.toLowerCase() + ', confirm the exact requirement with the responsible authority. Record the response, date and acknowledgement, and avoid relying on an unverified third-party claim.';
   }
 
   function handleScenarioCopy(scenario) {
