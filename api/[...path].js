@@ -135,6 +135,7 @@ import utilityOutageAssistance from "./_lib/handlers/utility-outage-assistance.j
 import udidJourneyNavigator from "./_lib/handlers/udid-journey-navigator.js";
 import portalChangeMonitor from "./_lib/handlers/portal-change-monitor.js";
 import agentReviewStudio from "./_lib/handlers/agent-review-studio.js";
+import schoolLottery from "./_lib/handlers/school-lottery-review.js";
 import agentToolRegistry from "./_lib/handlers/agent-tool-registry.js";
 import agentMemoryScope from "./_lib/handlers/agent-memory-scope.js";
 import agentApprovalInbox from "./_lib/handlers/agent-approval-inbox.js";
@@ -273,6 +274,7 @@ const baseHandlers = {
   "agent-workflows": agentWorkflows,
   "anganwadi-calendar": anganwadiCalendar,
   "agent-review-studio": agentReviewStudio,
+  "school-lottery-review": schoolLottery,
   "agent-tool-registry": agentToolRegistry,
   "agent-memory-scope": agentMemoryScope,
   "agent-approval-inbox": agentApprovalInbox,
