@@ -1,0 +1,120 @@
+.gwn-support .container {
+  max-width: 840px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.gwn-support h1 {
+  font-size: clamp(1.65rem, 5vw, 2.5rem);
+}
+.gwn-support h2 {
+  font-size: 1.3rem;
+  margin: 0 0 0.5rem;
+}
+.gwn-support article,
+.gwn-support .gwn-plan {
+  border: 1px solid var(--border-main, #94a3b8);
+  border-left: 5px solid #0f9488;
+  border-radius: 0.8rem;
+  margin-block: 1rem;
+  padding: 1rem;
+}
+.gwn-support .gwn-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr));
+  gap: 1rem;
+}
+.gwn-support label,
+.gwn-support summary {
+  display: block;
+  margin-block: 0.65rem;
+  font-weight: 600;
+}
+.gwn-support summary {
+  display: list-item;
+  cursor: pointer;
+}
+.gwn-support :is(input:not([type='checkbox']), textarea, select) {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  background: #fff;
+  color: #17243b;
+  font: inherit;
+  padding: 0.5rem;
+  border: 1px solid #64748b;
+  border-radius: 0.5rem;
+}
+.gwn-support input[type='checkbox'] {
+  height: 1.1rem;
+  width: 1.1rem;
+  margin-right: 0.6rem;
+}
+.gwn-support button {
+  padding: 0.65rem 0.9rem;
+  min-height: 44px;
+  background: #075c58;
+  color: white;
+  border: 0;
+  border-radius: 0.5rem;
+  font: inherit;
+  cursor: pointer;
+  margin: 0.25rem 0.35rem 0.25rem 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.gwn-support button:disabled {
+  background: #505967;
+  cursor: not-allowed;
+}
+.gwn-support a {
+  text-decoration: underline;
+  color: inherit;
+}
+.gwn-support fieldset {
+  min-width: 0;
+  padding: 0.65rem;
+}
+.gwn-support :focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 3px;
+}
+.gwn-support pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+}
+.gwn-support img {
+  max-width: 100%;
+}
+.gwn-print {
+  display: none;
+}
+@media print {
+  .gwn-support .gwn-print {
+    display: block;
+  }
+  .gwn-support .gwn-cite {
+    display: none;
+  }
+  .gwn-support
+    :is(button, details, .gwn-filters, .gwn-plan img, .gwn-plan label, .gwn-plan fieldset) {
+    display: none;
+  }
+}
+@media print {
+  .gwn-support .gwn-plan[data-reviewed='false'],
+  .gwn-support .gwn-plan [role='status'] {
+    display: none;
+  }
+}
+.gwn-support .gwn-status {
+  font-weight: 700;
+}
+.gwn-support .gwn-cite {
+  font-size: 0.9rem;
+}
+.gwn-support .gwn-plan {
+  border-left-color: #c67c12;
+}

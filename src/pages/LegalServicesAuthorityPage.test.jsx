@@ -21,7 +21,7 @@ function createMemoryStorage() {
   };
 }
 
-function renderPage(props = {}) {
+function renderPage(props = {}, openLegacy = true) {
   host = document.createElement('div');
   document.body.appendChild(host);
   root = createRoot(host);
@@ -37,6 +37,7 @@ function renderPage(props = {}) {
       />
     );
   });
+  if (openLegacy) act(() => host.querySelector('#lsa-tab-eligibility').click());
   return { store, storage };
 }
 
@@ -61,6 +62,12 @@ afterEach(() => {
 });
 
 describe('LegalServicesAuthorityPage (#3810)', () => {
+  it('opens the sourced legal aid finder by default', () => {
+    renderPage({}, false);
+    expect(host.querySelector('#lsa-tab-caseGuide').getAttribute('aria-selected')).toBe('true');
+    expect(host.querySelector('#lsa-panel-caseGuide').hidden).toBe(false);
+    expect(host.textContent).toContain('Legal aid finder and case follow-up');
+  });
   it('renders accessible single h1, guardrails, stale/conflicting/incomplete/unknown indicators, and official links', () => {
     renderPage();
 

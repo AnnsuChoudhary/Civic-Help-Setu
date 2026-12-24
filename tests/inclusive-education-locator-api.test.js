@@ -58,10 +58,10 @@ function createMockRes() {
   };
 }
 
-describe('inclusive-education-locator API handler (#3699)', () => {
-  it('GET returns filtered facilities, scheme rules, and coverage gaps without private notes', async () => {
+describe('inclusive-education-locator API handler (#3699, #3719)', () => {
+  it('GET returns filtered facilities, district-scoped scheme rules, and coverage gaps without private notes', async () => {
     const handler = createInclusiveEducationLocatorHandler({
-      now: () => new Date('2026-12-18T00:00:00.000Z'),
+      now: () => new Date('2026-12-23T12:00:00.000Z'),
     });
     const res = createMockRes();
     await handler(
@@ -73,13 +73,29 @@ describe('inclusive-education-locator API handler (#3699)', () => {
     expect(res.body.facilities[0].id).toBe('telangana-hyderabad-niepid');
     expect(res.body.nonGuaranteeNotice).toMatch(/never guarantees/i);
     expect(res.body.coverage.totalStatesAndUts).toBe(36);
+
+    const haridwarRes = createMockRes();
+    await handler(
+      { method: 'GET', query: { state: 'Uttarakhand', district: 'Haridwar' }, headers: {} },
+      haridwarRes
+    );
+    expect(haridwarRes.statusCode).toBe(200);
+    expect(haridwarRes.body.facilities).toHaveLength(6);
+    expect(haridwarRes.body.facilities.every((f) => f.effectiveStatus === 'awaiting_verification')).toBe(true);
+
+    const tnMaduraiRes = createMockRes();
+    await handler(
+      { method: 'GET', query: { state: 'Tamil Nadu', district: 'Madurai' }, headers: {} },
+      tnMaduraiRes
+    );
+    expect(tnMaduraiRes.body.schemeRules.some((r) => r.id === 'tn-inclusive-education-state')).toBe(false);
   });
 
   it('POST validates inputs, rejects child/PII data, and queues valid corrections for review', async () => {
     const db = createMockDb();
     const handler = createInclusiveEducationLocatorHandler({
       getDatabase: async () => db,
-      now: () => new Date('2026-12-18T00:00:00.000Z'),
+      now: () => new Date('2026-12-23T12:00:00.000Z'),
       rateLimiter: { check: () => ({ allowed: true }) },
     });
 
@@ -132,7 +148,7 @@ describe('inclusive-education-locator API handler (#3699)', () => {
         correctionType: 'source_update',
         proposedChange: 'Circular updated on official portal.',
         status: 'pending_review',
-        submittedAt: '2026-12-18T00:00:00.000Z',
+        submittedAt: '2026-12-23T00:00:00.000Z',
       },
     });
 
@@ -147,7 +163,7 @@ describe('inclusive-education-locator API handler (#3699)', () => {
     const adminHandler = createInclusiveEducationLocatorHandler({
       getDatabase: async () => db,
       authorizeModerator: async () => ({ userId: 'admin-1' }),
-      now: () => new Date('2026-12-18T10:00:00.000Z'),
+      now: () => new Date('2026-12-23T10:00:00.000Z'),
     });
 
     const listRes = createMockRes();

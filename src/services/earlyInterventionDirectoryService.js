@@ -13,6 +13,7 @@
 import {
   EARLY_INTERVENTION_RECORDS,
   SERVICE_STREAMS,
+  SERVICE_CATEGORIES,
   VERIFICATION_STATUSES,
 } from '../data/earlyInterventionDirectory.js';
 import { INDIAN_STATES_AND_UTS } from '../data/jurisdictions.js';
@@ -75,6 +76,10 @@ export function checkPrivacyAndDiagnosticBoundary(value) {
   };
 }
 
+function isOfficialUrl(safeUrl) {
+  return Boolean(safeUrl && /^https:\/\/([a-z0-9.-]+\.(?:gov|nic)\.in|thenationaltrust\.in)\//i.test(safeUrl));
+}
+
 function parseIsoDateUtcMs(isoDate) {
   if (typeof isoDate !== 'string' || !ISO_DATE_RE.test(isoDate)) return null;
   const parsed = Date.parse(`${isoDate}T00:00:00Z`);
@@ -100,19 +105,20 @@ export function evaluateRecordVerificationStatus(record, nowMs = Date.now(), max
 
   const rawStatus = VERIFICATION_STATUSES.includes(record.status) ? record.status : 'awaiting_verification';
   const safeUrl = safeHttpUrl(record.officialSourceUrl);
-  const hasValidSourceUrl = Boolean(safeUrl);
+  const hasValidSourceUrl = isOfficialUrl(safeUrl);
   const verifiedMs = parseIsoDateUtcMs(record.lastVerifiedDate);
   const expiresMs = parseIsoDateUtcMs(record.expiresAt);
   const sourceAgeDays = verifiedMs !== null ? Math.floor((nowMs - verifiedMs) / DAY_MS) : null;
-  const isFutureVerified = sourceAgeDays !== null && sourceAgeDays < -1;
-  const isStale = sourceAgeDays === null || isFutureVerified || sourceAgeDays > maxSourceAgeDays;
+  const isFutureVerified = sourceAgeDays !== null && sourceAgeDays < 0;
+  const isStale = !Number.isFinite(sourceAgeDays) || isFutureVerified || sourceAgeDays > maxSourceAgeDays;
 
   let effectiveStatus = rawStatus;
   if (expiresMs !== null && nowMs > expiresMs + DAY_MS - 1) {
     effectiveStatus = 'expired';
   } else if (!hasValidSourceUrl) {
     effectiveStatus = 'unavailable';
-  } else if (rawStatus === 'active' && verifiedMs === null) {
+  } else if (rawStatus === 'active' && (verifiedMs === null || isFutureVerified ||
+    !record.issuingAuthority?.trim() || (record.expiresAt && expiresMs === null))) {
     effectiveStatus = 'awaiting_verification';
   }
 
@@ -126,7 +132,7 @@ export function evaluateRecordVerificationStatus(record, nowMs = Date.now(), max
     canShowOperationalRules = false;
     statusMessage = `Last verified ${sourceAgeDays} days ago (exceeds ${maxSourceAgeDays}-day freshness limit). Operational rules are hidden until re-verified against the official source.`;
   } else if (effectiveStatus === 'paused') {
-    canShowOperationalRules = true;
+    canShowOperationalRules = false;
     statusMessage = 'Marked paused or conditional by official notice; confirm active status with the issuing authority before visiting.';
   } else if (effectiveStatus === 'expired') {
     canShowOperationalRules = false;
@@ -141,6 +147,7 @@ export function evaluateRecordVerificationStatus(record, nowMs = Date.now(), max
 
   return {
     effectiveStatus,
+    visibleStatus: isStale && effectiveStatus === 'active' ? 'awaiting_verification' : effectiveStatus,
     isStale,
     sourceAgeDays,
     hasValidSourceUrl,
@@ -159,7 +166,7 @@ export function prepareDirectoryEntry(record, nowMs = Date.now(), maxSourceAgeDa
 
   return {
     ...record,
-    officialSourceUrl: safeUrl,
+    officialSourceUrl: verification.hasValidSourceUrl ? safeUrl : null,
     jurisdictionLabel,
     verification,
   };
@@ -208,7 +215,7 @@ export function evaluateChildSupportEligibility(
   const trimmedAge = ageYears === null || ageYears === undefined ? '' : String(ageYears).trim();
   if (trimmedAge !== '') {
     const numericAge = Number(trimmedAge);
-    if (!Number.isFinite(numericAge) || numericAge < 0 || numericAge > MAX_CHILD_AGE_YEARS) {
+    if (!Number.isInteger(numericAge) || numericAge < 0 || numericAge > MAX_CHILD_AGE_YEARS) {
       return {
         ...baseResult,
         status: 'invalid_age_input',
@@ -235,14 +242,15 @@ export function evaluateChildSupportEligibility(
     }
   }
 
+  if (!trimmedAge) {
+    return { ...baseResult, status: 'age_not_checked', reasonCode: 'no_age',
+      summary: 'No age comparison requested. Confirm local intake with the provider.' };
+  }
   return {
     ...baseResult,
     status: 'matches_published_scope',
-    reasonCode: verification.effectiveStatus === 'paused' ? 'paused_conditional' : 'published_scope_match',
-    summary:
-      verification.effectiveStatus === 'paused'
-        ? `Age and jurisdiction match the published rule, but this entry is marked paused/conditional. Confirm active intake before visiting.`
-        : `Matches published jurisdiction (${getApplicabilityLabel(record)}) and age range. Final intake or benefit eligibility is determined only by the official facility or Medical Board.`,
+    reasonCode: 'published_scope_match',
+    summary: 'Within the published programme age range. Confirm local admission and appointments separately.',
   };
 }
 
@@ -271,12 +279,21 @@ export function filterDirectoryEntries(
   const hasAgeFilter = ageYears !== '' && ageYears !== null && ageYears !== undefined;
   const numericAge = hasAgeFilter ? Number(ageYears) : null;
   const validAgeMonths =
-    hasAgeFilter && Number.isFinite(numericAge) && numericAge >= 0 && numericAge <= MAX_CHILD_AGE_YEARS
+    hasAgeFilter && Number.isInteger(numericAge) && numericAge >= 0 && numericAge <= MAX_CHILD_AGE_YEARS
       ? Math.round(numericAge * 12)
       : null;
 
+  if (hasAgeFilter && validAgeMonths === null) return [];
   return records
-    .map((rec) => prepareDirectoryEntry(rec, nowMs))
+    .map((rec) => {
+      const entry = prepareDirectoryEntry(rec, nowMs);
+      if (!entry.frameworkId) return entry;
+      const parent = records.find(candidate => candidate.id === entry.frameworkId);
+      if (!evaluateRecordVerificationStatus(parent, nowMs).canShowOperationalRules) {
+        return { ...entry, ageRange: null, frameworkId: null };
+      }
+      return entry;
+    })
     .filter((entry) => {
       if (stream !== 'All' && entry.stream !== stream) return false;
 
@@ -285,6 +302,9 @@ export function filterDirectoryEntries(
           return false;
         }
       }
+
+      if (!entry.verification.canShowOperationalRules &&
+          (category !== 'All' || referralRoute !== 'All' || appointmentPolicy !== 'All')) return false;
 
       if (category !== 'All') {
         if (!Array.isArray(entry.serviceCategories) || !entry.serviceCategories.includes(category)) {
@@ -298,30 +318,21 @@ export function filterDirectoryEntries(
         return false;
       }
 
-      if (status !== 'All' && entry.verification.effectiveStatus !== status) return false;
+      if (status !== 'All' && entry.verification.visibleStatus !== status) return false;
 
-      if (validAgeMonths !== null) {
-        if (
-          !entry.ageRange ||
-          typeof entry.ageRange.minMonths !== 'number' ||
-          typeof entry.ageRange.maxMonths !== 'number'
-        ) {
-          return false;
-        }
-        if (validAgeMonths < entry.ageRange.minMonths || validAgeMonths > entry.ageRange.maxMonths) {
-          return false;
-        }
-      }
+      // Keep unknown age rules visible for follow-up, without treating them as matches.
+      if (validAgeMonths !== null && entry.verification.canShowOperationalRules && entry.ageRange &&
+          (validAgeMonths < entry.ageRange.minMonths || validAgeMonths > entry.ageRange.maxMonths)) return false;
 
       if (cleanQuery) {
         const haystack = [
           entry.name,
           entry.shortTitle,
           entry.issuingAuthority,
-          entry.plainLanguageExplanation,
+          entry.verification.canShowOperationalRules && entry.plainLanguageExplanation,
           entry.jurisdictionLabel,
-          entry.referralRoute?.summary,
-          ...(entry.serviceCategories || []),
+          entry.verification.canShowOperationalRules && entry.referralRoute?.summary,
+          ...(entry.verification.canShowOperationalRules ? entry.serviceCategories || [] : []),
         ]
           .filter(Boolean)
           .join(' ')
@@ -372,23 +383,16 @@ export function buildShareableEarlyInterventionUrl(
   if (filters.state && filters.state !== 'All' && INDIAN_STATES_AND_UTS.includes(filters.state)) {
     params.set('state', filters.state);
   }
-  if (filters.district && filters.district !== 'All' && !checkPrivacyAndDiagnosticBoundary(filters.district).blocked) {
+  if (filters.district && filters.district !== 'All' && getDirectoryJurisdictionOptions(EARLY_INTERVENTION_RECORDS, filters.state).districts.includes(filters.district)) {
     params.set('district', normalizeText(filters.district, 60));
   }
-  if (filters.category && filters.category !== 'All') {
+  if (SERVICE_CATEGORIES.some(c => c.id === filters.category)) {
     params.set('cat', normalizeText(filters.category, 60));
   }
   if (filters.status && filters.status !== 'All' && VERIFICATION_STATUSES.includes(filters.status)) {
     params.set('status', filters.status);
   }
-  const cleanQ = normalizeText(filters.query || '', 100);
-  if (cleanQ) {
-    if (checkPrivacyAndDiagnosticBoundary(cleanQ).blocked) {
-      omitted.push('search');
-    } else {
-      params.set('q', cleanQ);
-    }
-  }
+  if (filters.query) omitted.push('search');
   if (filters.ageYears !== '' && filters.ageYears !== null && filters.ageYears !== undefined) {
     omitted.push('ageYears');
   }
@@ -424,12 +428,12 @@ export function buildCorrectionDraft(record, form = {}) {
   }
 
   const sourceUrl = safeHttpUrl(form.officialSourceUrl || '');
-  if (!sourceUrl || !sourceUrl.startsWith('https://')) {
+  if (!isOfficialUrl(sourceUrl)) {
     errors.officialSourceUrl = 'Enter a valid HTTPS official government or statutory source URL.';
   }
 
   const sourceDate = typeof form.sourceDate === 'string' ? form.sourceDate.trim() : '';
-  if (!parseIsoDateUtcMs(sourceDate)) {
+  if (parseIsoDateUtcMs(sourceDate) === null || parseIsoDateUtcMs(sourceDate) > Date.now()) {
     errors.sourceDate = 'Enter a valid source publication or verification date (YYYY-MM-DD).';
   }
 

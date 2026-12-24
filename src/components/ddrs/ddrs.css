@@ -1,0 +1,70 @@
+.ddrs {
+  margin-block: 2rem;
+  border: 1px solid currentColor;
+  border-radius: 1rem;
+  padding: clamp(0.75rem, 3vw, 1.5rem);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  scroll-margin-top: 6rem;
+}
+.ddrs h2 {
+  margin-top: 0;
+}
+.ddrs .dd-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+.ddrs label {
+  display: block;
+  min-width: 0;
+  margin-block: 0.6rem;
+}
+.ddrs :is(button, select, summary) {
+  font: inherit;
+  min-height: 2.75rem;
+  padding: 0.55rem;
+  max-width: 100%;
+  cursor: pointer;
+}
+.ddrs select {
+  display: block;
+  width: 100%;
+}
+.ddrs button {
+  background: #15566c;
+  color: white;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+  white-space: normal;
+}
+.ddrs article {
+  border-top: 1px solid currentColor;
+  margin-top: 1rem;
+  padding-block: 0.6rem;
+}
+.ddrs .dd-source {
+  font-size: 0.95rem;
+}
+.ddrs a {
+  text-decoration: underline;
+  color: inherit;
+}
+.ddrs pre {
+  white-space: pre-wrap;
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+.ddrs :focus-visible,
+.ddrs:focus-visible {
+  outline: 3px solid #b45309;
+  outline-offset: 3px;
+}
+@media (forced-colors: active) {
+  .ddrs :focus-visible {
+    outline-color: Highlight;
+  }
+  .ddrs a {
+    color: LinkText;
+  }
+}
