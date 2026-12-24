@@ -107,6 +107,10 @@ const SearchBox = ({
 @media(prefers-reduced-motion:reduce){.search-box-clear:active{transform:none}}
 @media(prefers-contrast:more){.search-box-clear{border-width:2px}}
 @media(forced-colors:active){.search-box-clear:focus-visible{outline:3px solid Highlight}}
+
+.search-box-clear:focus-visible{outline-style:solid}
+.search-box-clear:hover{cursor:pointer}
+.search-box-clear svg{flex-shrink:0}
 `}</style>
       <form onSubmit={handleSearch} style={{ position: 'relative', width: '100%' }}>
         <div
