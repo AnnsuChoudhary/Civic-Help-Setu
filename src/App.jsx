@@ -47,7 +47,6 @@ const PublicFerryDisruptionBoardPage = lazy(() => import('./pages/PublicFerryDis
 const PdsInspectionDisclosureViewer = lazy(() => import('./pages/PdsInspectionDisclosureViewer'));
 const SeniorPensionLifeCertificateGuide = lazy(() => import('./pages/SeniorPensionLifeCertificateGuide'));
 const NSOC26GuideCatalogue = lazy(() => import('./pages/NSOC26GuideCatalogue'));
-const HospitalReferralFollowupWorkspace = lazy(() => import('./pages/HospitalReferralFollowupWorkspace'));
 const RationHouseholdCorrectionGuide = lazy(() => import('./pages/RationHouseholdCorrectionGuide'));
 const RationPortabilityTroubleshooter = lazy(() => import('./pages/RationPortabilityTroubleshooter'));
 const EWasteCollectionLocatorPage = lazy(() => import('./pages/EWasteCollectionLocatorPage'));
@@ -222,6 +221,7 @@ const SharedDirectoryView = lazy(() => import('./pages/SharedDirectoryView'));
 const PublicApplicationStatusView = lazy(() => import('./pages/PublicApplicationStatusView'));
 const SharedProfileView = lazy(() => import('./pages/SharedProfileView'));
 const StudentBankDBTReadinessPage = lazy(() => import('./pages/StudentBankDBTReadinessPage'));
+const HospitalReferralFollowupWorkspace = lazy(() => import('./pages/HospitalReferralFollowupWorkspace'));
 const EligibilityCompareWorkspacePage = lazy(() => import('./pages/EligibilityCompareWorkspacePage'));
 const JurisdictionRequirementComparisonPage = lazy(() => import('./pages/JurisdictionRequirementComparisonPage'));
 const ApplicationDeadlineRulesPage = lazy(() => import('./pages/ApplicationDeadlineRulesPage'));
@@ -900,6 +900,7 @@ function AppRoot() {
                             <Route path="/dataset-generator" element={<SyntheticDatasetWorkspace />} />
                             <Route path="/provenance" element={<LineageExplorerWorkspace />} />
                             <Route path="/provenance/:id" element={<LineageExplorerWorkspace />} />
+                            <Route path="/public-hospital-referral-follow-up" element={<HospitalReferralFollowupWorkspace />} />
                             <Route path="/lineage-explorer" element={<LineageExplorerWorkspace />} />
                             <Route path="/counter-demand" element={<CounterDemandForecastingWorkspace />} />
                             <Route path="/counter-demand-forecasting" element={<CounterDemandForecastingWorkspace />} />
@@ -1447,7 +1448,6 @@ function AppRoot() {
                             <Route path="/pds-inspection-disclosure" element={<PdsInspectionDisclosureViewer />} />
                             <Route path="/nsoc26-guides" element={<NSOC26GuideCatalogue />} />
                             <Route path="/nsoc26-guides/:issueId" element={<NSOC26GuideCatalogue />} />
-                            <Route path="/public-hospital-referral-follow-up" element={<HospitalReferralFollowupWorkspace />} />
                             <Route path="/senior-pension-life-certificate" element={<SeniorPensionLifeCertificateGuide />} />
                             <Route path="/ration-household-correction" element={<RationHouseholdCorrectionGuide />} />
                             <Route path="/ration-portability-troubleshooter" element={<RationPortabilityTroubleshooter />} />
