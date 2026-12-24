@@ -405,6 +405,7 @@ const PatientRightsWorkflowPage = lazy(() => import('./pages/PatientRightsWorkfl
 const MedicinePriceControlPage = lazy(() => import('./pages/MedicinePriceControlPage'));
 const ElectricityConsumerWorkspace = lazy(() => import('./pages/ElectricityConsumerWorkspace'));
 const CatalogueVisualQaWorkspace = lazy(() => import('./pages/CatalogueVisualQaWorkspace'));
+const GovernmentAppointmentReschedulingWorkspace = lazy(() => import('./pages/GovernmentAppointmentReschedulingWorkspace'));
 const StreetVendorWorkspace = lazy(() => import('./pages/StreetVendorWorkspace'));
 const StreetVendorSimulatorPage = lazy(() => import('./pages/StreetVendorSimulatorPage'));
 const DarkPatternsWorkspace = lazy(() => import('./pages/DarkPatternsWorkspace'));
@@ -1273,6 +1274,7 @@ function AppRoot() {
                             <Route path="/tree-health-reports" element={<TreeHealthReportingWorkspace />} />
                             <Route path="/streetlights" element={<StreetlightOutageWorkspace />} />
                             <Route path="/streetlight-outages" element={<StreetlightOutageWorkspace />} />
+                            <Route path="/government-office-appointment-rescheduling" element={<GovernmentAppointmentReschedulingWorkspace />} />
                             <Route path="/services/streetlight-outages" element={<StreetlightOutageWorkspace />} />
                             <Route path="/streetlight-outage-reports" element={<StreetlightOutageReportingWorkspace />} />
                             <Route path="/report-streetlight" element={<StreetlightOutageReportingWorkspace />} />
