@@ -60,6 +60,10 @@ const ServiceGuide = ({ service, focusMode = false, onToggleFocusMode, onMakeChe
         `}</style>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
           <AlertCircle size={20} aria-hidden="true" color="var(--warning, #d97706)" />
+          <p style={{margin:0,fontSize:'.82rem',color:'var(--text-secondary)',lineHeight:1.55}}>
+            If you reached this page from a saved link, the service directory can help you locate
+            the current guide. Do not rely on an incomplete or blank page to make an application decision.
+          </p>
           <h2 id="service-guide-unavailable-title" style={{ margin: 0 }}>This service guide is temporarily unavailable</h2>
         </div>
         <p style={{ margin: 0, color: 'var(--text-secondary)', lineHeight: 1.6 }}>The guide content could not be displayed. This does not mean the service has been withdrawn or that you are ineligible. Return to the directory to choose another guide or try this page again later.</p>
