@@ -29,6 +29,7 @@ import {
   updateRecord,
 } from '../services/recordWorkspaceService.js';
 import { prepareEvidence } from '../services/recordWorkspaceEvidence.js';
+import AgriculturalCropLossTracker from '../components/cropLoss/AgriculturalCropLossTracker.jsx';
 
 const box = { border: '1px solid var(--border-main, #cbd5e1)', borderRadius: 8, padding: '0.75rem 1rem', margin: '0.75rem 0' };
 const note = { ...box, background: 'var(--bg-secondary, #f1f5f9)' };
@@ -690,5 +691,6 @@ export default function RecordWorkspacePage() {
       </div>
     );
   }
+  if (ws.slug === 'agricultural-crop-loss-tracker') return <AgriculturalCropLossTracker />;
   return <RecordWorkspace key={ws.slug} workspace={ws} />;
 }
