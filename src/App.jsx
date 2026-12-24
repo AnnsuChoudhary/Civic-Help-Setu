@@ -378,6 +378,7 @@ const PublicToiletDirectory = lazy(() => import('./pages/PublicToiletDirectory')
 const PublicToiletAuditNetworkPage = lazy(() => import('./pages/PublicToiletAuditNetworkPage'));
 const PublicToiletReporterWorkspace = lazy(() => import('./pages/PublicToiletReporterWorkspace'));
 const AccessibleRouteBarrierWorkspace = lazy(() => import('./pages/AccessibleRouteBarrierWorkspace'));
+const FireSafetyRenewalWorkspace = lazy(() => import('./pages/FireSafetyRenewalWorkspace'));
 const AccessibilityRouteBuilderPage = lazy(() => import('./pages/AccessibilityRouteBuilderPage'));
 const BenchRestPointInventoryWorkspace = lazy(() => import('./pages/BenchRestPointInventoryWorkspace'));
 const StreetlightOutageWorkspace = lazy(() => import('./pages/StreetlightOutageWorkspace'));
@@ -1239,6 +1240,7 @@ function AppRoot() {
                             <Route path="/translation-workspace" element={<TranslationWorkspace />} />
                             <Route path="/translations" element={<TranslationWorkspace />} />
                             <Route path="/structured-feedback" element={<StructuredFeedbackWorkspace />} />
+                            <Route path="/fire-safety-certificate-renewal-guide" element={<FireSafetyRenewalWorkspace />} />
                             <Route path="/feedback-categories" element={<StructuredFeedbackWorkspace />} />
                             <Route path="/offline-directory" element={<OfflineDirectoryCacheWorkspace />} />
                             <Route path="/offline-service-directory" element={<OfflineDirectoryCacheWorkspace />} />
