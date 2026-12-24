@@ -2409,6 +2409,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: 'Municipal Water Bill Arrears & Rebate Guide',
                 icon: FileText
               })}
+              {renderNavLink({to: '/public-service-portal-accessibility-feedback', activeTarget: '/public-service-portal-accessibility-feedback', label: 'Public Service Portal Accessibility Feedback', icon: BookOpen})}
               {renderNavLink({
                 to: '/land-map-discrepancy',
                 label: 'Digitised Land Map Boundary Discrepancy Reporting',

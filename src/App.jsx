@@ -475,6 +475,7 @@ const BuildingAccessibilityAuditWorkspace = lazy(() => import('./pages/BuildingA
 const WasteCollectionReliabilityWorkspace = lazy(() => import('./pages/WasteCollectionReliabilityWorkspace'));
 const IllegalDumpingHotspotWorkspace = lazy(() => import('./pages/IllegalDumpingHotspotWorkspace'));
 const WaterMeterDisputeWorkspace = lazy(() => import('./pages/WaterMeterDisputeWorkspace'));
+const PortalAccessibilityFeedbackWorkspace = lazy(() => import('./pages/PortalAccessibilityFeedbackWorkspace'));
 const CooperativeHousingWorkspace = lazy(() => import('./pages/CooperativeHousingWorkspace'));
 const DataQualityLineageWorkspace = lazy(() => import('./pages/DataQualityLineageWorkspace'));
 const UtilityMeterEvidenceWorkspace = lazy(() => import('./pages/UtilityMeterEvidenceWorkspace'));
@@ -1428,6 +1429,7 @@ function AppRoot() {
 
                             <Route path="/nfsa-ration-workspace" element={<NfsaRationWorkspace />} />
                             <Route path="/ration-entitlement-dispute" element={<NfsaRationWorkspace />} />
+                            <Route path="/public-service-portal-accessibility-feedback" element={<PortalAccessibilityFeedbackWorkspace />} />
                             <Route path="/food-commission-grievance" element={<NfsaRationWorkspace />} />
 
                             <Route path="/complaint-triage" element={<ComplaintTriageWorkspace />} />
