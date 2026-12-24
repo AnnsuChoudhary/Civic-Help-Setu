@@ -1345,6 +1345,8 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: BookOpen
               })}
 
+              {renderNavLink({to: '/school-transfer-certificate-follow-up', activeTarget: '/school-transfer-certificate-follow-up', label: 'School Transfer Certificate', icon: BookOpen})}
+
               {renderNavLink({
                 to: '/caregiver-benefits',
                 activeTarget: '/caregiver-benefits',
