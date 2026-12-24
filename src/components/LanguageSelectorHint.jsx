@@ -55,7 +55,8 @@ const LanguageSelectorHint = ({ languageName = 'the selected language' }) => (
         <span style={{display:'block',marginTop:'.25rem'}}>When a translation is not available, the original content remains the reference.</span>
         <span style={{display:'block',marginTop:'.25rem'}}>Check the source language before quoting or sharing an instruction.</span>
         <span style={{display:'block',marginTop:'.25rem'}}>A selected interface language does not automatically translate linked government websites.
-        <span style={{display:'block',marginTop:'.25rem'}}>Open linked sources in their original language when checking official wording.</span></span>
+        <span style={{display:'block',marginTop:'.25rem'}}>Open linked sources in their original language when checking official wording.
+        <span style={{display:'block',marginTop:'.25rem'}}>Translation availability may differ between pages and linked documents.</span></span></span>
         <span style={{display:'block',marginTop:'.25rem'}}>The language menu can be reopened to choose another supported interface language.</span></span>
       <span style={{display:'block',marginTop:'.35rem'}}>
         The language label describes the interface selection only; it is not a certification of
