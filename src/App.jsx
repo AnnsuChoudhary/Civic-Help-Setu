@@ -109,6 +109,7 @@ const StudentGuide4525 = lazy(() => import('./pages/StudentGuide4525'));
 const StudentGuide4524 = lazy(() => import('./pages/StudentGuide4524'));
 const StudentGuide4523 = lazy(() => import('./pages/StudentGuide4523'));
 const ScholarshipPaymentTroubleshooter = lazy(() => import('./pages/ScholarshipPaymentTroubleshooter'));
+const ScholarshipBankSeedingGuide = lazy(() => import('./pages/ScholarshipBankSeedingGuide'));
 const StudentGuide4522 = lazy(() => import('./pages/StudentGuide4522'));
 const StudentGuide4520 = lazy(() => import('./pages/StudentGuide4520'));
 const StudentGuide4521 = lazy(() => import('./pages/StudentGuide4521'));
@@ -779,6 +780,7 @@ function AppRoot() {
                             <Route path="/student-support/police-character-certificate" element={<StudentPoliceCharacterCertificateGuidePage />} />
                             <Route path="/jurisdiction-comparison" element={<JurisdictionRequirementComparisonPage />} />
                             <Route path="/scholarship-payment-troubleshooter" element={<ScholarshipPaymentTroubleshooter />} />
+                            <Route path="/scholarship-bank-seeding-status-enquiry-guide" element={<ScholarshipBankSeedingGuide />} />
                             <Route path="/admin/digital-twin" element={<CivicWorkflowDigitalTwinWorkspace />} />
                             <Route path="/services/:id" element={<ServiceDetails />} />
                             <Route path="/acronyms" element={<Acronyms />} />
