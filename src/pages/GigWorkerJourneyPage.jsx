@@ -441,6 +441,9 @@ export default function GigWorkerJourneyPage({
           <span className="gwj-eyebrow">{copy.eyebrow}</span>
           <h1 id="gwj-page-title">{copy.title}</h1>
           <p className="gwj-subtitle">{copy.subtitle}</p>
+          <a href={`/learn/gig-worker-welfare?state=${encodeURIComponent(selectedState)}`}>
+            Compare welfare sources, contributions and grievance contacts
+          </a>
 
           <div className="gwj-toolbar" role="region" aria-label="Display and accessibility settings">
             <span
