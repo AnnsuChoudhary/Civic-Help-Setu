@@ -281,6 +281,17 @@ const DirectoryEmptyState = ({
         {isSearchEmpty && <span className="rounded border border-slate-300 px-2 py-1">Search returned no matches</span>}
         {isFilterEmpty && <span className="rounded border border-slate-300 px-2 py-1">Filters narrowed the results</span>}
       </div>
+      <div className="mt-1 flex flex-wrap justify-center gap-2" aria-label="Suggested next steps">
+        <span className="rounded-full border border-slate-300 px-3 py-1 text-xs" style={{ color: 'var(--text-secondary)' }}>Check spelling</span>
+        <span className="rounded-full border border-slate-300 px-3 py-1 text-xs" style={{ color: 'var(--text-secondary)' }}>Broaden location</span>
+        <span className="rounded-full border border-slate-300 px-3 py-1 text-xs" style={{ color: 'var(--text-secondary)' }}>Clear optional filters</span>
+      </div>
+      <p className="max-w-[480px] text-center text-xs leading-5" style={{ color: 'var(--text-secondary)' }}>
+        If you expected saved or previously entered records, confirm that you are signed into the correct account and that the selected workspace is the right one.
+      </p>
+      <p className="max-w-[480px] text-center text-xs leading-5" style={{ color: 'var(--text-secondary)' }}>
+        A missing item in this list does not mean that a government application, benefit or public record has been cancelled.
+      </p>
     </section>
   );
 };
