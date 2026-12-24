@@ -664,6 +664,9 @@ const Services = () => {
             >
               Girls &amp; women with disabilities support
             </Link>
+            <Link className="btn btn-secondary" to="/workplace-accommodation">
+              Workplace accommodation requests
+            </Link>
             <Link
               to="/disability-grievance-navigator"
               style={{
