@@ -164,7 +164,8 @@ export default function FormFieldGuidanceModal({
             <span>Use the issuing portal's support channel if the required marker is missing or ambiguous.</span>
             <span>These notes explain form labels; they do not add mandatory steps to an application.</span>
             <span>Follow the current instructions displayed by the authority at the time of submission.
-            If the official portal changes its form, review the updated labels before continuing.</span>
+            If the official portal changes its form, review the updated labels before continuing.
+            The explainer does not determine the legal effect of any field or declaration.</span>
             <span>Read any instruction linked to a field before deciding what information to enter.</span>
             <span>Ask the department for clarification when two official instructions appear inconsistent.</span>
           </div>
