@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { MapPin, Phone, Search, Smartphone } from 'lucide-react';
 import {
   CONTACT_FRESHNESS,
@@ -37,6 +37,26 @@ export default function OfflineEmergencyCardPublicView({
   onInstall,
   canInstall = true,
 }) {
+  const [installStatus, setInstallStatus] = useState('idle');
+  const [installMessage, setInstallMessage] = useState('');
+  const handleInstallSelected = async () => {
+    if (typeof onInstall !== 'function' || installStatus === 'saving') return;
+    setInstallStatus('saving');
+    setInstallMessage('Preparing the selected contacts for offline use…');
+    try {
+      const result = await onInstall();
+      if (result === false || result?.ok === false) {
+        throw new Error(result?.message || 'The offline copy could not be prepared.');
+      }
+      setInstallStatus('success');
+      setInstallMessage('The selected emergency contacts were prepared for offline use on this device.');
+    } catch (error) {
+      setInstallStatus('error');
+      setInstallMessage(error instanceof Error ? error.message :
+        'The offline copy could not be saved. Check device storage and try again.');
+    }
+  };
+
   const contacts = useMemo(() => card?.contacts || [], [card]);
   const selected = useMemo(() => new Set(selectedRefs || []), [selectedRefs]);
 
@@ -235,11 +255,24 @@ export default function OfflineEmergencyCardPublicView({
           </span>
         </div>
         {canInstall && onInstall && (
-          <button type="button" className="btn btn-primary" onClick={onInstall} style={{ fontSize: '0.82rem' }}>
-            <Smartphone size={14} aria-hidden="true" /> Install selected
+          <button type="button" className="btn btn-primary" onClick={handleInstallSelected} disabled={installStatus === 'saving'} style={{ fontSize: '0.82rem' }}>
+            <Smartphone size={14} aria-hidden="true" /> {installStatus === 'saving' ? 'Preparing…' : 'Install selected'}
           </button>
         )}
       </div>
+
+      {installMessage && (
+        <p role={installStatus === 'error' ? 'alert' : 'status'}
+          aria-live={installStatus === 'error' ? 'assertive' : 'polite'}
+          style={{
+            margin:'0 0 .9rem',padding:'.65rem .8rem',borderRadius:'.55rem',
+            border:installStatus==='error'?'1px solid rgba(220,38,38,.4)':'1px solid rgba(34,197,94,.35)',
+            background:installStatus==='error'?'rgba(220,38,38,.08)':'rgba(34,197,94,.08)',
+            color:'var(--text-primary)',fontSize:'.82rem',lineHeight:1.5
+          }}>
+          {installMessage}
+        </p>
+      )}
 
       {filtered.length === 0 ? (
         <OfflineCardEmptyState
