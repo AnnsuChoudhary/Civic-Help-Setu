@@ -1,0 +1,127 @@
+.lottery-support .container {
+  max-width: 840px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.lottery-support h1 {
+  font-size: clamp(1.65rem, 5vw, 2.5rem);
+}
+.lottery-support h2 {
+  font-size: 1.3rem;
+  margin: 0 0 0.5rem;
+}
+.lottery-support article,
+.lottery-support .lottery-plan {
+  border: 1px solid var(--border-main, #94a3b8);
+  border-left: 5px solid #0f9488;
+  border-radius: 0.8rem;
+  margin-block: 1rem;
+  padding: 1rem;
+}
+.lottery-support .lottery-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr));
+  gap: 1rem;
+}
+.lottery-support label,
+.lottery-support summary {
+  display: block;
+  margin-block: 0.65rem;
+  font-weight: 600;
+}
+.lottery-support summary {
+  display: list-item;
+  cursor: pointer;
+}
+.lottery-support :is(input:not([type='checkbox']), textarea, select) {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  background: #fff;
+  color: #17243b;
+  font: inherit;
+  padding: 0.5rem;
+  border: 1px solid #64748b;
+  border-radius: 0.5rem;
+}
+.lottery-support input[type='checkbox'] {
+  height: 1.1rem;
+  width: 1.1rem;
+  margin-right: 0.6rem;
+}
+.lottery-support button {
+  padding: 0.65rem 0.9rem;
+  min-height: 44px;
+  background: #075c58;
+  color: white;
+  border: 0;
+  border-radius: 0.5rem;
+  font: inherit;
+  cursor: pointer;
+  margin: 0.25rem 0.35rem 0.25rem 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.lottery-support button:disabled {
+  background: #505967;
+  cursor: not-allowed;
+}
+.lottery-support a {
+  text-decoration: underline;
+  color: inherit;
+}
+.lottery-support fieldset {
+  min-width: 0;
+  padding: 0.65rem;
+}
+.lottery-support :focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 3px;
+}
+.lottery-support pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+}
+.lottery-support img {
+  max-width: 100%;
+}
+.lottery-print {
+  display: none;
+}
+@media print {
+  .lottery-support .lottery-print {
+    display: block;
+  }
+  .lottery-support .lottery-cite {
+    display: none;
+  }
+  .lottery-support
+    :is(
+      button,
+      details,
+      .lottery-filters,
+      .lottery-plan img,
+      .lottery-plan label,
+      .lottery-plan fieldset
+    ) {
+    display: none;
+  }
+}
+@media print {
+  .lottery-support .lottery-plan[data-reviewed='false'],
+  .lottery-support .lottery-plan [role='status'] {
+    display: none;
+  }
+}
+.lottery-support .lottery-status {
+  font-weight: 700;
+}
+.lottery-support .lottery-cite {
+  font-size: 0.9rem;
+}
+.lottery-support .lottery-plan {
+  border-left-color: #c67c12;
+}
