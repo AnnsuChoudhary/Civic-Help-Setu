@@ -24,4 +24,17 @@ describe('ExternalPortalLinkNotice', () => {
     render(<ExternalPortalLinkNotice />);
     expect(screen.getByText(/for this service/i)).toBeTruthy();
   });
+  it('uses the supplied safe destination with one consistent action label', () => {
+    render(<ExternalPortalLinkNotice serviceName="Income certificate" portalUrl="https://example.gov.in/apply" />);
+    const link = screen.getByRole('link', { name: /open official portal/i });
+    expect(link.getAttribute('href')).toBe('https://example.gov.in/apply');
+    expect(link.getAttribute('target')).toBe('_blank');
+    expect(link.getAttribute('rel')).toContain('noopener');
+  });
+
+  it('does not render a portal action for an unsafe destination', () => {
+    render(<ExternalPortalLinkNotice portalUrl="javascript:alert(1)" />);
+    expect(screen.queryByRole('link', { name: /open official portal/i })).toBeNull();
+  });
+
 });
