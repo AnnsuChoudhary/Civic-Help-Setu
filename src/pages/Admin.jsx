@@ -63,6 +63,7 @@ import TransitConcessionReviewQueue from '../components/admin/TransitConcessionR
 import FareRevisionReviewQueue from '../components/admin/FareRevisionReviewQueue';
 import VeterinaryReviewQueue from '../components/veterinary/ReviewQueue';
 import InclusiveEducationCorrectionReviewQueue from '../components/admin/InclusiveEducationCorrectionReviewQueue';
+import MigrantPortabilitySourceReviewQueue from '../components/admin/MigrantPortabilitySourceReviewQueue';
 import UnclaimedPropertyReviewQueue from '../components/admin/UnclaimedPropertyReviewQueue';
 import TradeLicenceNocCorrectionQueue from '../components/admin/TradeLicenceNocCorrectionQueue';
 import SchoolTransferCorrectionReviewQueue from '../components/admin/SchoolTransferCorrectionReviewQueue';
@@ -1278,6 +1279,7 @@ const Admin = () => {
                 <FareRevisionReviewQueue />
                 <VeterinaryReviewQueue />
                 <InclusiveEducationCorrectionReviewQueue />
+                <MigrantPortabilitySourceReviewQueue />
                 <UnclaimedPropertyReviewQueue />
                 <TradeLicenceNocCorrectionQueue />
                 <SchoolTransferCorrectionReviewQueue />

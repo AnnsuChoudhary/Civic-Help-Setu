@@ -512,7 +512,7 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
     retention: 'Only stored with explicit user consent; supports clearing and full purge on consent withdrawal',
     consentRequired: true,
-    description: 'Consent-gated local state-to-state portability checklist progress, document readiness ticks, and masked interstate case handover tracker (zero Aadhaar, bank/IFSC, or credentials)'
+    description: 'Consent-gated local portability checklist, district context, document readiness, masked handover tracker, and source-review drafts with submission status (zero Aadhaar, bank/IFSC, or credentials)'
   },
   'chs_gig_worker_journey_v1': {
     owner: 'Civic/GigWorkerJourney',

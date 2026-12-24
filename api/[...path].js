@@ -92,6 +92,7 @@ import openContractingAnalytics from "./_lib/handlers/open-contracting-analytics
 import wardBudgetProposals from "./_lib/handlers/ward-budget-proposals.js";
 import wardAnalytics from "./_lib/handlers/ward-analytics.js";
 import gigWelfare from "./_lib/handlers/gig-worker-welfare.js";
+import migrantPortabilitySourceReviews from "./_lib/handlers/migrant-portability-source-reviews.js";
 import waterTankerReports from "./_lib/handlers/water-tanker-reports.js";
 
 import parkingFeeDispute from "./_lib/handlers/parking-fee-dispute.js";
@@ -416,6 +417,7 @@ const baseHandlers = {
   "water-point-locator": waterPointLocator,
   "ward-issue-heatmap": wardIssueHeatmap,
   "gig-worker-welfare": gigWelfare,
+  "migrant-portability-source-reviews": migrantPortabilitySourceReviews,
   "water-tanker-reports": waterTankerReports,
 
   "parking-fee-dispute": parkingFeeDispute,
