@@ -24,6 +24,7 @@ import {
   AlertTriangle,
   Navigation,
   Droplets,
+  Waves,
   KeyRound,
   Store,
   Trees,
@@ -138,6 +139,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
           normalizedPath === '/cooperative-housing' ||
           normalizedPath === '/cooperative-housing-records' ||
           normalizedPath === '/registrar-complaint-prep'
+        );
+      }
+
+      if (normalizedTarget === '/waterbody-safety-directory') {
+        return (
+          normalizedPath === '/waterbody-safety-directory' ||
+          normalizedPath === '/waterbody-recreation-notices' ||
+          normalizedPath === '/waterbody-access-restrictions'
         );
       }
 
@@ -1572,6 +1581,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/water-quality',
                 label: 'Water Quality Register',
                 icon: Droplets
+              })}
+
+              {renderNavLink({
+                to: '/waterbody-safety-directory',
+                activeTarget: '/waterbody-safety-directory',
+                label: t('nav.waterbodySafetyDirectory', 'Waterbody Safety & Access Notices'),
+                icon: Waves
               })}
 
               {renderNavLink({

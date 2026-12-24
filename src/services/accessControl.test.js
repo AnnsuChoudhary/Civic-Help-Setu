@@ -63,6 +63,7 @@ import { createSourceGovernanceEngine as createCooperativeHousingGovernanceEngin
 import { executeGenerationJob, migrateSyntheticStores, runSyntheticValidation, listProfiles } from './syntheticDatasetService';
 import { moderateCommunityHallSource, readCommunityHallAuditLog } from './communityHallDisputeService';
 import { createSourceGovernanceEngine as createUtilityMeterGovernanceEngine } from './utilityMeterEvidenceService';
+import { createWaterbodySafetyGovernanceEngine } from './waterbodySafetyService';
 
 const memoryStorage = () => {
   const data = new Map();
@@ -181,6 +182,10 @@ const CALLS = {
     }),
   'utilityMeterEvidence.audit': () =>
     createUtilityMeterGovernanceEngine({ enforceClientPermission: true }).getAuditLog(),
+  'waterbodySafetyDirectory.review': () =>
+    createWaterbodySafetyGovernanceEngine({ enforceClientPermission: true }).getReviewQueue(getCurrentActor()),
+  'waterbodySafetyDirectory.audit': () =>
+    createWaterbodySafetyGovernanceEngine({ enforceClientPermission: true }).getAuditLog(getCurrentActor()),
 };
 
 const outcome = (fn) => {
