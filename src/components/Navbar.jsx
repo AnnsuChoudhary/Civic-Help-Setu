@@ -186,6 +186,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
         );
       }
 
+      if (normalizedTarget === '/public-childcare-explorer') {
+        return (
+          normalizedPath === '/public-childcare-explorer' ||
+          normalizedPath === '/childcare-facility-explorer' ||
+          normalizedPath === '/services/public-childcare-explorer'
+        );
+      }
+
       if (normalizedTarget === '/patient-rights-workflow') {
         return (
           normalizedPath === '/patient-rights-workflow' ||
@@ -1959,6 +1967,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 activeTarget: '/clinical-establishment-explorer',
                 label: 'Clinical Establishment & Facility Explorer',
                 icon: HeartPulse
+              })}
+
+              {renderNavLink({
+                to: '/public-childcare-explorer',
+                activeTarget: '/public-childcare-explorer',
+                label: 'Public Childcare & Inspection Explorer',
+                icon: HeartHandshake
               })}
 
               {renderNavLink({
