@@ -384,6 +384,10 @@ const Services = () => {
         .services-page-container [aria-busy="true"] .service-card{transition:opacity .12s ease}
         @media(max-width:420px){.service-search-loading-status{font-size:.76rem}}
         @media(prefers-reduced-motion:reduce){.services-page-container [aria-busy="true"] .service-card{transition:none}}
+
+        .service-search-loading-status span{white-space:normal}
+        .service-search-loading-status .service-search-loading-dot{margin-inline-end:.1rem}
+        @media(max-width:360px){.service-search-loading-status{font-size:.72rem}}
 </style>
       <div className="container">
         {/* Standard Page Header */}
