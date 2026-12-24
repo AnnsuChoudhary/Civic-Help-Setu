@@ -1,5 +1,20 @@
 const LanguageSelectorHint = ({ languageName = 'the selected language' }) => (
   <div className="language-selector-hint" role="note"
+
+<style>{`
+  .language-selector-hint{display:grid;gap:.15rem;text-align:start}
+  .language-selector-hint span{overflow-wrap:anywhere}
+  .language-selector-hint strong{font-size:.76rem;line-height:1.4}
+  @media(max-width:640px){
+    .language-selector-hint{max-width:min(100%,22rem);font-size:.74rem;line-height:1.55}
+  }
+  @media(prefers-contrast:more){
+    .language-selector-hint{border-width:2px;color:var(--text-primary)}
+  }
+  @media(forced-colors:active){
+    .language-selector-hint{border:1px solid CanvasText;color:CanvasText;background:Canvas}
+  }
+`}</style>
     aria-label="Language availability and translation scope"
     style={{
       maxWidth:'22rem',margin:'0.4rem 0 0',padding:'0.55rem 0.65rem',
