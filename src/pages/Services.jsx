@@ -1,5 +1,6 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import ApplicationChannelDirectory from '../components/services/ApplicationChannelDirectory';
+import ClearCategoryFilterAction from '../components/services/ClearCategoryFilterAction';
 import MultiServicePreparationPanel from '../components/services/MultiServicePreparationPanel';
 import { Link, useSearchParams } from 'react-router-dom';
 import { loadDirectoryServices, retryAnnouncement } from '../services/directoryLoadService';
@@ -853,24 +854,7 @@ const Services = () => {
           department={selectedDepartment}
           searchParams={searchParams}
         />
-        {activeCategory && activeCategory !== 'All' && (
-          <div
-            className="directory-category-clear"
-            style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', flexWrap: 'wrap', margin: '0.6rem 0' }}
-          >
-            <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
-              Category filter active: <strong>{activeCategory}</strong>
-            </p>
-            <button
-              type="button"
-              className="btn btn-secondary"
-              onClick={() => handleCategoryChange('All')}
-              aria-label={`Clear category filter: ${activeCategory}`}
-            >
-              Clear category filter
-            </button>
-          </div>
-        )}
+        <ClearCategoryFilterAction category={activeCategory} onClear={() => handleCategoryChange('All')} />
 
 
         {/* Services Grid or Loading / Error / Empty State */}
