@@ -24,3 +24,20 @@ describe('ClearCategoryFilterAction', () => {
     expect(onClear).toHaveBeenCalledTimes(1);
   });
 });
+
+  it('does not display a control for an empty category value', () => {
+    const { container } = render(<ClearCategoryFilterAction category="" onClear={vi.fn()} />);
+    expect(container.firstChild).toBeNull();
+  });
+
+  it('does not invoke the callback until the user activates the button', () => {
+    const onClear = vi.fn();
+    render(<ClearCategoryFilterAction category="Pensions" onClear={onClear} />);
+    expect(onClear).not.toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: /clear category filter: pensions/i })).toBeTruthy();
+  });
+
+  it('keeps the action keyboard operable as a native button', () => {
+    render(<ClearCategoryFilterAction category="Health" onClear={vi.fn()} />);
+    expect(screen.getByRole('button', { name: /clear category filter/i }).tagName).toBe('BUTTON');
+  });
