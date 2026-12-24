@@ -363,6 +363,7 @@ const EXPLORE_LINKS = [
   { to: '/unclaimed-property-guide', label: 'Unclaimed Property Guide', icon: Landmark },
   { to: '/fare-revision-explainer', labelKey: 'nav.fareRevisionExplainer', fallback: 'Transit Fare Revision Explainer', icon: MapPin },
   { to: '/bus-pass-navigator', labelKey: 'nav.busPassNavigator', fallback: 'Bus Pass & Concession Navigator', icon: BusFront },
+  { to: '/bus-depot-lost-property-claim-guide', label: "Public Bus Depot Lost Property Claim and Follow-up", icon: BusFront },
   { to: '/school-transfer-guide', label: 'School Transfer & Equivalence', icon: GraduationCap },
   { to: '/exam-accommodation-planner', label: 'Exam Accommodation Planner', icon: FileText },
   { to: '/women-disability-support', labelKey: 'nav.womenDisabilitySupport', fallback: 'Women & Disability Support', icon: HeartHandshake },
