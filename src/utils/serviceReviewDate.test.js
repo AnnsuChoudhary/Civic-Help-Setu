@@ -36,4 +36,8 @@ describe('parseServiceReviewDate', () => {
     expect(service).toEqual({ lastReviewedAt: '2026-11-18', name: 'Example service' });
   });
 
+  it('rejects impossible calendar dates instead of normalising them', () => {
+    expect(parseServiceReviewDate({ lastReviewedAt: '2026-02-30' }).valid).toBe(false);
+  });
+
 });
