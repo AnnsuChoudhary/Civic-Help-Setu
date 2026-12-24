@@ -101,6 +101,7 @@ import patientRightsReports from "./_lib/handlers/patient-rights-reports.js";
 import studentGrievanceReports from "./_lib/handlers/student-grievance-reports.js";
 import shelterReadiness from "./_lib/handlers/shelter-readiness.js";
 import medicinePriceReports from "./_lib/handlers/medicine-price-reports.js";
+import childcare from "./_lib/handlers/childcare.js";
 import educationBarriers from "./_lib/handlers/education-barriers.js";
 import studentJourney from "./_lib/handlers/student-journey.js";
 
@@ -426,6 +427,7 @@ const baseHandlers = {
   "medicine-price-reports": medicinePriceReports,
 
   "workflow-completion-analytics": workflowCompletionAnalytics,
+  "childcare": childcare,
   "education-barriers": educationBarriers,
   "student-journey": studentJourney,
   "waste-collection-reliability": wasteCollectionReliability,
@@ -817,6 +819,7 @@ export function createApiDispatcher({
       // Private veterinary moderation must never enter shared cache or replay storage.
       if (routeHandler === veterinaryReports) return await veterinaryReports(req, res);
       // Do not cache or replay anonymous accessibility reports.
+      if (routeHandler === childcare) return await childcare(req, res);
       if (routeHandler === educationBarriers) return await educationBarriers(req, res);
       // Keep anonymous reports out of cache and request replay storage.
       if (routeHandler === studentJourney) return await studentJourney(req, res);

@@ -427,6 +427,9 @@ const Services = () => {
               <span>Civic Grievance &amp; Department Router</span>
             </button>
 
+            <Link className="btn btn-secondary" to="/childcare-explorer">
+              Public childcare and inspections
+            </Link>
             <Link className="btn btn-secondary" to="/facility-standards">
               Compare cremation and burial services
             </Link>

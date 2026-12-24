@@ -451,6 +451,7 @@ const DigitalEvidenceLockerWorkspace = lazy(() => import('./pages/DigitalEvidenc
 const RedactedSharingRoomWorkspace = lazy(() => import('./pages/RedactedSharingRoomWorkspace'));
 const CaseCollaborationWorkspace = lazy(() => import('./components/caseCollaboration/CaseCollaborationWorkspace'));
 const JourneyBenchmarkPage = lazy(() => import('./pages/JourneyBenchmarkPage'));
+const ChildcareExplorer = lazy(() => import('./components/childcare/Explorer'));
 const FacilityStandards = lazy(() => import('./components/facilityStandards/Explorer'));
 const AccommodationNavigator = lazy(() => import('./components/accommodation/Navigator'));
 const BereavementPlanner = lazy(() => import('./components/bereavement/Planner'));
@@ -604,6 +605,7 @@ function AppRoot() {
                             <Route path="/signup/sso-callback" element={<SSOCallback />} />
                             <Route path="/verify-email" element={<VerifyEmail />} />
                             <Route path="/assistant" element={<Assistant />} />
+                            <Route path="/childcare-explorer" element={<ChildcareExplorer />} />
                             <Route path="/facility-standards" element={<FacilityStandards />} />
                             <Route path="/workplace-accommodation" element={<AccommodationNavigator />} />
                             <Route path="/bereavement-planner" element={<BereavementPlanner />} />
