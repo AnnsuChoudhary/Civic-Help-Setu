@@ -39,6 +39,7 @@ const BloodBankLicenceSourceGuidePage = lazy(() => import('./pages/BloodBankLice
 const ElectricityMeterTestingGuidePage = lazy(() => import('./pages/ElectricityMeterTestingGuidePage'));
 const ElectricityConnectionNavigatorPage = lazy(() => import('./pages/ElectricityConnectionNavigatorPage'));
 const PlasticProducerResponsibilityGuidePage = lazy(() => import('./pages/PlasticProducerResponsibilityGuidePage'));
+const OneNationOneRationCardPortabilityWorkspace = lazy(() => import('./pages/OneNationOneRationCardPortabilityWorkspace'));
 const RooftopSolarNetMeteringGuidePage = lazy(() => import('./pages/RooftopSolarNetMeteringGuidePage'));
 const LPGConnectionTransferGuidePage = lazy(() => import('./pages/LPGConnectionTransferGuidePage'));
 const PublicBusPassComparisonPage = lazy(() => import('./pages/PublicBusPassComparisonPage'));
@@ -47,7 +48,6 @@ const PublicFerryDisruptionBoardPage = lazy(() => import('./pages/PublicFerryDis
 const PdsInspectionDisclosureViewer = lazy(() => import('./pages/PdsInspectionDisclosureViewer'));
 const SeniorPensionLifeCertificateGuide = lazy(() => import('./pages/SeniorPensionLifeCertificateGuide'));
 const NSOC26GuideCatalogue = lazy(() => import('./pages/NSOC26GuideCatalogue'));
-const OneNationOneRationCardPortabilityWorkspace = lazy(() => import('./pages/OneNationOneRationCardPortabilityWorkspace'));
 const RationHouseholdCorrectionGuide = lazy(() => import('./pages/RationHouseholdCorrectionGuide'));
 const RationPortabilityTroubleshooter = lazy(() => import('./pages/RationPortabilityTroubleshooter'));
 const EWasteCollectionLocatorPage = lazy(() => import('./pages/EWasteCollectionLocatorPage'));
@@ -556,6 +556,7 @@ function AppRoot() {
                             <Route path="/assistant" element={<Assistant />} />
                             <Route path="/services" element={<Suspense fallback={<ServicesFallback />}><Services /></Suspense>} />
                             <Route path="/search-recovery" element={<SearchQueryRecoveryWorkspace />} />
+                            <Route path="/one-nation-one-ration-card-portability" element={<OneNationOneRationCardPortabilityWorkspace />} />
                             <Route path="/query-understanding" element={<SearchQueryRecoveryWorkspace />} />
                             <Route path="/service-ranker" element={<ExplainableServiceRankerWorkspace />} />
                             <Route path="/explainable-recommendations" element={<ExplainableServiceRankerWorkspace />} />
@@ -1447,7 +1448,6 @@ function AppRoot() {
                             <Route path="/pds-inspection-disclosure" element={<PdsInspectionDisclosureViewer />} />
                             <Route path="/nsoc26-guides" element={<NSOC26GuideCatalogue />} />
                             <Route path="/nsoc26-guides/:issueId" element={<NSOC26GuideCatalogue />} />
-                            <Route path="/one-nation-one-ration-card-portability" element={<OneNationOneRationCardPortabilityWorkspace />} />
                             <Route path="/senior-pension-life-certificate" element={<SeniorPensionLifeCertificateGuide />} />
                             <Route path="/ration-household-correction" element={<RationHouseholdCorrectionGuide />} />
                             <Route path="/ration-portability-troubleshooter" element={<RationPortabilityTroubleshooter />} />
