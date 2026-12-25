@@ -828,6 +828,18 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // Public toilet audit network (#4317): server API only (Admin SDK transactions).
+    // Private citizen drafts stay scoped per user in localStorage (or users/{uid}/drafts above).
+    match /publicToiletAuditReviews/{recordId} {
+      allow read, write: if false;
+    }
+    match /publicToiletAuditCorrections/{receiptCode} {
+      allow read, write: if false;
+    }
+    match /publicToiletAuditLog/{auditId} {
+      allow read, write: if false;
+    }
+
     // ---------- everything else ----------
     match /{document=**} {
       allow read, write: if false;
