@@ -1009,3 +1009,86 @@ export const LOCAL_PROCEDURES = Object.freeze({
       'Gram Sabha-nominated committee of 10-15 members with women representation to protect, regenerate, conserve, and manage designated CFR areas.',
   },
 });
+
+export const WORKSPACE_TRANSLATIONS = Object.freeze({
+  en: {
+    pageTitle: 'Forest Rights Act Claim Evidence & Gram Sabha Resolution Workspace',
+    pageSubtitle:
+      'Privacy-conscious preparation workspace for Individual (IFR), Community (CR), and Community Forest Resource (CFR) claims under FRA 2006.',
+    educationalBadge: 'Educational Preparation Only — Not Official Claim Submission',
+    offlineBanner: 'Offline Ready Mode: All references, checklists, templates, and redacted exports work without internet connectivity.',
+    tabs: {
+      stages: 'Claim Stages & Roles',
+      checklists: 'Evidence Checklists',
+      templates: 'Minutes & Resolutions',
+      tracker: 'Objections & Hearings',
+      consent: 'Consent & Access Control',
+      glossary: 'Glossary & Offline Export',
+    },
+    roleLabel: 'Active Workspace Role',
+    stateLabel: 'State / UT Hook',
+    languageLabel: 'Interface Language',
+    plainLanguageLabel: 'Plain-Language Mode',
+    lowBandwidthLabel: 'Low-Bandwidth / Offline Mode',
+  },
+  hi: {
+    pageTitle: 'वन अधिकार अधिनियम दावा साक्ष्य एवं ग्राम सभा प्रस्ताव कार्यक्षेत्र',
+    pageSubtitle:
+      'वन अधिकार अधिनियम 2006 के अंतर्गत व्यक्तिगत (IFR), सामुदायिक (CR) और सामुदायिक वन संसाधन (CFR) दावों की गोपनीयता-सुरक्षित तैयारी।',
+    educationalBadge: 'केवल शैक्षणिक तैयारी — आधिकारिक दावा जमा पोर्टल नहीं',
+    offlineBanner: 'ऑफ़लाइन तैयार मोड: संदर्भ, जाँच-सूची, प्रारूप और गोपनीय निर्यात बिना इंटरनेट के कार्य करते हैं।',
+    tabs: {
+      stages: 'दावा चरण और भूमिकाएँ',
+      checklists: 'साक्ष्य जाँच-सूची',
+      templates: 'कार्यवृत्त और प्रस्ताव',
+      tracker: 'आपत्तियाँ और सुनवाई',
+      consent: 'सहमति और पहुँच नियंत्रण',
+      glossary: 'शब्दावली और ऑफ़लाइन निर्यात',
+    },
+    roleLabel: 'सक्रिय कार्यक्षेत्र भूमिका',
+    stateLabel: 'राज्य / केंद्र शासित प्रदेश हुक',
+    languageLabel: 'इंटरफ़ेस भाषा',
+    plainLanguageLabel: 'सरल भाषा मोड',
+    lowBandwidthLabel: 'लो-बैंडविड्थ / ऑफ़लाइन मोड',
+  },
+  bn: {
+    pageTitle: 'বন অধিকার আইন দাবি প্রমাণ ও গ্রাম সভা প্রস্তাবনা কর্মক্ষেত্র',
+    pageSubtitle:
+      'বন অধিকার আইন ২০০৬-এর অধীনে ব্যক্তিগত (IFR), সমষ্টিগত (CR) এবং সমষ্টিগত বনসম্পদ (CFR) দাবির গোপনীয়তা-সুরক্ষিত প্রস্তুতি।',
+    educationalBadge: 'কেবল শিক্ষামূলক প্রস্তুতি — সরকারি দাবি দাখিল পোর্টাল নয়',
+    offlineBanner: 'অফলাইন প্রস্তুত মোড: নির্দেশিকা, চেকলিস্ট, খসড়া ও সংরক্ষিত রপ্তানি ইন্টারনেট ছাড়াই কাজ করে।',
+    tabs: {
+      stages: 'দাবির ধাপ ও ভূমিকা',
+      checklists: 'প্রমাণ চেকলিস্ট',
+      templates: 'কার্যবিবরণী ও প্রস্তাব',
+      tracker: 'আপত্তি ও শুনানি',
+      consent: 'সম্মতি ও প্রবেশাধিকার',
+      glossary: 'শব্দকোষ ও অফলাইন রপ্তানি',
+    },
+    roleLabel: 'সক্রিয় ভূমিকা',
+    stateLabel: 'রাজ্য / কেন্দ্রশাসিত অঞ্চল হুক',
+    languageLabel: 'ভাষা নির্বাচন',
+    plainLanguageLabel: 'সহজ ভাষা মোড',
+    lowBandwidthLabel: 'লো-ব্যান্ডউইথ / অফলাইন মোড',
+  },
+  ta: {
+    pageTitle: 'வன உரிமைச் சட்டம் கோரிக்கை ஆதாரம் & கிராம சபை தீர்மான பணித்தளம்',
+    pageSubtitle:
+      'வன உரிமைச் சட்டம் 2006 கீழ் தனிநபர் (IFR), சமூக (CR) மற்றும் சமூக வன வள (CFR) கோரிக்கைகளுக்கான தனியுரிமை-பாதுகாப்பான தயாரிப்பு.',
+    educationalBadge: 'கல்வித் தயாரிப்பு மட்டுமே — அதிகாரப்பூர்வ கோரிக்கை சமர்ப்பிப்பு அல்ல',
+    offlineBanner: 'ஆஃப்லைன் தயார் நிலை: வழிகாட்டிகள், சரிபார்ப்புப் பட்டியல்கள், மாதிரிகள் மற்றும் மறைக்கப்பட்ட ஏற்றுமதி இணையமின்றி இயங்கும்.',
+    tabs: {
+      stages: 'கோரிக்கை நிலைகள் & பொறுப்புகள்',
+      checklists: 'ஆதார சரிபார்ப்புப் பட்டியல்',
+      templates: 'கூட்டக் குறிப்புகள் & தீர்மானங்கள்',
+      tracker: 'ஆட்சேபனைகள் & விசாரணைகள்',
+      consent: 'சம்மதம் & அணுகல் கட்டுப்பாடு',
+      glossary: 'சொற்களஞ்சியம் & ஆஃப்லைன் ஏற்றுமதி',
+    },
+    roleLabel: 'செயலில் உள்ள பொறுப்பு',
+    stateLabel: 'மாநிலம் / யூனியன் பிரதேசம்',
+    languageLabel: 'மொழி',
+    plainLanguageLabel: 'எளிய மொழி நிலை',
+    lowBandwidthLabel: 'குறைந்த அலைவரிசை / ஆஃப்லைன் நிலை',
+  },
+});
