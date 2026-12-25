@@ -20,21 +20,15 @@
  * - Offline-capable: caches data for slow networks.
  */
 
-import React, { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import {
-  FisherSiteCase,
   ACCESS_RULE_TYPE,
   PERMIT_STATUS,
   FACILITY_TYPE,
   FACILITY_CONDITION,
   SEASONAL_NOTICE_TYPE,
   AUTHORITY_TYPE,
-  getAccessRuleType,
-  getPermitStatus,
-  getFacilityType,
-  getFacilityCondition,
-  getSeasonalNoticeType,
-  getAuthorityType,
+  DEFAULT_STALENESS_THRESHOLD_DAYS,
 } from '../models/fisherSiteModel.js';
 import {
   importRecords,
@@ -44,10 +38,7 @@ import {
   getFilterOptions,
   exportRecords,
   deleteRecord,
-  validateSourceProvenance,
-  validateFisherSite,
 } from '../services/fisherSiteService.js';
-import { DEFAULT_STALENESS_THRESHOLD_DAYS } from '../models/fisherSiteModel.js';
 
 // ---------------------------------------------------------------------------
 // UI Strings - support multilingual content via locale keys
