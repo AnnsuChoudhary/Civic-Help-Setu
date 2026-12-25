@@ -96,6 +96,7 @@ import migrantPortabilitySourceReviews from "./_lib/handlers/migrant-portability
 import waterTankerReports from "./_lib/handlers/water-tanker-reports.js";
 
 import parkingFeeDispute from "./_lib/handlers/parking-fee-dispute.js";
+import stormwaterAccountability from "./_lib/handlers/stormwater-accountability.js";
 
 import clinicalEstablishmentReports from "./_lib/handlers/clinical-establishment-reports.js";
 import publicChildcareReports from "./_lib/handlers/public-childcare-reports.js";
@@ -422,6 +423,7 @@ const baseHandlers = {
   "water-tanker-reports": waterTankerReports,
 
   "parking-fee-dispute": parkingFeeDispute,
+  "stormwater-accountability": stormwaterAccountability,
 
   "clinical-establishment-reports": clinicalEstablishmentReports,
   "public-childcare-reports": publicChildcareReports,
@@ -738,6 +740,7 @@ export function createApiDispatcher({
       "roadwork-notices",
       "water-point-locator",
       "parking-fee-dispute",
+      "stormwater-accountability",
       "tree-plantation-survival",
       "tree-health-reports",
       "park-maintenance-schedule",

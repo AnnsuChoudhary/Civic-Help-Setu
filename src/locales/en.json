@@ -51,6 +51,7 @@
     "labourRightsScenario": "Labour Rights Scenario Engine",
 
     "parkingFeeDispute": "Parking Fee & Receipt Check",
+    "stormwaterAccountability": "Stormwater Accountability",
 
     "cooperativeHousing": "Cooperative Housing & Registrar",
     "dataQualityPortal": "Public Data Quality & Lineage",
@@ -647,6 +648,20 @@
     }
 
   },
+
+  "stormwaterAccountability": {
+    "eyebrow": "Urban Flooding & Stormwater Drainage Accountability",
+    "badge": "No complaints submitted here",
+    "title": "Urban Flooding & Stormwater Drainage Incident Accountability Network",
+    "subtitle": "Connect resident observations, rainfall context checks, ward and inter-agency responsibility, work order tracking, and private evidence into an auditable civic preparation workflow.",
+    "subtitlePlain": "Check official flood and drain offices, note what you saw safely, keep photos private on your device, and build a clear draft note to copy or print.",
+    "tabSources": "Sources & Authorities",
+    "tabIncident": "Incident & Evidence",
+    "tabSummary": "Summary & Checklist",
+    "tabCorrection": "Report Record Issue",
+    "tabReview": "Maintainer Review",
+    "searchLabel": "Search phrase, authority, state/city, category, or ID"
+
   "toiletAuditNetwork": {
     "eyebrow": "Civic Sanitation Audit Network · #4317",
     "badge": "Source-Verified · Zero-PII · Not a Submission Portal",
@@ -658,5 +673,6 @@
       "summary": "3. Summary, Export & Corrections",
       "review": "4. Maintainer Review Queue"
     }
+
   }
 }
