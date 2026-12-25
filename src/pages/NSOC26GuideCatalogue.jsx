@@ -41,13 +41,29 @@ function getPublicGuideName(guide) {
 }
 
 function GuideCard({ guide }) {
-  return <article className="ng-card">
-    <div className="ng-card-top"><span className="ng-card-icon" aria-hidden="true">✦</span><span className="ng-tag">Public service guide</span></div>
-    <h2><Link to={`/nsoc26-guides/${guide.id}`}>{getPublicGuideName(guide)}</Link></h2>
-    <p>{publicText(guide.summary || 'A practical guide to prepare your next step with the responsible public authority.')}</p>
-    {guide.focus && <p className="ng-muted">{publicText(guide.focus)}</p>}
-    <div className="ng-card-footer"><span>{guide.workflow?.fields?.length || 0} interactive fields</span><Link className="ng-link" to={`/nsoc26-guides/${guide.id}`}>Explore guide <span aria-hidden="true">→</span></Link></div>
-  </article>;
+  const guideUrl = `/nsoc26-guides/${guide.id}`;
+  const fieldCount = guide.workflow?.fields?.length || 0;
+  return (
+    <article className="ng-card" aria-labelledby={`ng-guide-title-${guide.id}`}>
+      <div className="ng-card-top">
+        <span className="ng-card-icon" aria-hidden="true">✦</span>
+        <span className="ng-tag">Public service guide</span>
+      </div>
+      <h2 id={`ng-guide-title-${guide.id}`}>
+        <Link to={guideUrl}>{getPublicGuideName(guide)}</Link>
+      </h2>
+      <p className="ng-card-description">
+        {publicText(guide.summary || 'A practical guide to prepare your next step with the responsible public authority.')}
+      </p>
+      {guide.focus && <p className="ng-muted ng-card-focus">{publicText(guide.focus)}</p>}
+      <div className="ng-card-footer">
+        <span className="ng-card-count">{fieldCount} interactive {fieldCount === 1 ? 'field' : 'fields'}</span>
+        <Link className="ng-link" to={guideUrl} aria-label={`Explore ${getPublicGuideName(guide)}`}>
+          Explore guide <span aria-hidden="true">→</span>
+        </Link>
+      </div>
+    </article>
+  );
 }
 
 function GuideDetail({ guide }) {
@@ -180,6 +196,21 @@ export default function NSOC26GuideCatalogue() {
   return <main className="ng-page">
     <style>{`
       .ng-page{max-width:1120px;margin:0 auto;padding:clamp(16px,3vw,34px);color:var(--text-primary,#172033);line-height:1.55}.ng-page *{box-sizing:border-box}.ng-hero{padding:clamp(22px,4vw,36px);border-radius:18px;background:var(--surface-elevated,#edf5fa);border:1px solid var(--border-main,#d6e2ea);margin:16px 0 20px}.ng-hero h1{font-size:clamp(1.55rem,4vw,2.35rem);line-height:1.2;margin:12px 0}.ng-hero p{max-width:780px;margin:8px 0}.ng-focus,.ng-muted{color:var(--text-secondary,#5b6875);font-size:.92rem}.ng-tag{display:inline-flex;border-radius:99px;padding:4px 10px;background:var(--surface-card,#fff);border:1px solid var(--border-main,#d6e2ea);font-size:.78rem;font-weight:700}.ng-notice{padding:15px 17px;margin:18px 0;border-left:4px solid #b7791f;border-radius:8px;background:var(--surface-card,#fff);border-top:1px solid var(--border-main,#ddd);border-right:1px solid var(--border-main,#ddd);border-bottom:1px solid var(--border-main,#ddd)}.ng-toolbar{display:flex;gap:12px;align-items:center;margin:20px 0}.ng-toolbar input{flex:1;min-height:46px}.ng-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:15px}.ng-card,.ng-panel{background:var(--surface-card,#fff);border:1px solid var(--border-main,#dce3e9);border-radius:13px;padding:19px;margin:15px 0}.ng-card h2{font-size:1.08rem;line-height:1.35;margin:12px 0 8px}.ng-card h2 a,.ng-link,.ng-back a{color:var(--link,#17658c);text-decoration:underline;text-underline-offset:3px}.ng-card p{margin:7px 0}.ng-card-top{display:flex;align-items:center;gap:9px}.ng-card-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--surface-muted,#edf3f6);color:var(--accent,#17658c);font-size:1.1rem}.ng-card-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--border-main,#e0e5e9);padding-top:13px;margin-top:14px;font-size:.82rem;color:var(--text-secondary,#5b6875)}.ng-link{font-weight:700}.ng-back{margin:8px 0}.ng-panel h2{font-size:1.18rem;margin:0 0 12px}.ng-panel-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}.ng-progress{height:9px;background:var(--surface-muted,#e6ebef);border-radius:99px;overflow:hidden;margin:12px 0 18px}.ng-progress span{display:block;height:100%;background:var(--accent,#17658c);border-radius:99px}.ng-checklist{display:grid;gap:12px}.ng-check{display:flex;gap:11px;align-items:flex-start;padding:11px;border:1px solid var(--border-main,#e0e5e9);border-radius:9px}.ng-check input{width:18px;height:18px;margin-top:3px;flex:none}.ng-check span{display:grid;gap:3px}.ng-check small{color:var(--text-secondary,#5b6875)}.ng-steps{list-style:none;padding:0;display:grid;gap:14px}.ng-steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}.ng-step-number{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--surface-muted,#e8eef2);font-weight:800}.ng-steps h3,.ng-scenario h3{font-size:1rem;margin:0 0 4px}.ng-steps p,.ng-scenario p{margin:0;color:var(--text-secondary,#5b6875)}.ng-scenarios{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.ng-scenario{padding:14px;border:1px solid var(--border-main,#dce3e9);border-radius:10px}.ng-qr-card{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:16px;padding:16px;border:1px solid var(--border-main,#dce3e9);border-radius:14px;background:var(--surface-muted,#f5f8fa)}.ng-qr-card>div{min-width:0}.ng-qr-card img{width:132px;height:132px;object-fit:contain;background:#fff;border:8px solid #fff;border-radius:10px;flex:none}.ng-qr-download{display:inline-flex;margin-top:8px;font-weight:750;color:var(--link,#17658c);text-underline-offset:3px}@media(max-width:480px){.ng-qr-card{align-items:flex-start;flex-direction:column}.ng-qr-card img{width:116px;height:116px}}.ng-sources{padding-left:22px}.ng-sources li{margin:8px 0}.ng-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.ng-fields label,.ng-notes{display:grid;gap:6px;font-weight:650;font-size:.9rem}.ng-fields input,.ng-toolbar input,.ng-notes textarea{width:100%;min-height:44px;padding:10px;border:1px solid var(--border-main,#aebbc8);border-radius:8px;background:var(--surface-card,#fff);color:inherit;font:inherit}.ng-notes textarea{min-height:100px;resize:vertical}.ng-status{padding:9px 12px;border-radius:8px;background:var(--surface-muted,#f1f4f6);font-size:.9rem}.ng-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.ng-actions button{min-height:44px;padding:10px 15px;border:1px solid var(--accent,#17658c);border-radius:8px;background:var(--accent,#17658c);color:white;font-weight:700;cursor:pointer}.ng-actions .ng-secondary{background:transparent;color:var(--text-primary,#172033)}.ng-privacy{font-size:.85rem;color:var(--text-secondary,#5b6875)}.ng-page :focus-visible{outline:3px solid #d89a27;outline-offset:3px}@media(max-width:650px){.ng-fields{grid-template-columns:1fr}.ng-panel-head{display:block}.ng-toolbar{display:block}.ng-toolbar input{margin-top:8px}}
+
+      .ng-grid{align-items:stretch}
+      .ng-grid .ng-card{display:flex;flex-direction:column;gap:0;min-width:0;min-height:100%;margin:0;padding:clamp(16px,2vw,22px);transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease}
+      .ng-grid .ng-card:hover{border-color:var(--accent,#17658c);box-shadow:0 8px 22px rgba(15,23,42,.08);transform:translateY(-2px)}
+      .ng-card-top{flex-wrap:wrap;min-width:0}
+      .ng-card h2{min-width:0;overflow-wrap:anywhere}
+      .ng-card h2 a{display:inline;text-decoration-thickness:1px;text-underline-offset:3px}
+      .ng-card-description{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;line-height:1.6;overflow-wrap:anywhere}
+      .ng-card-focus{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+      .ng-grid .ng-card-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:14px}
+      .ng-card-count{font-variant-numeric:tabular-nums;white-space:nowrap}
+      .ng-card-footer .ng-link{display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:6px 0}
+      .ng-grid .ng-card:focus-within{outline:3px solid var(--accent,#17658c);outline-offset:3px}
+      @media(max-width:480px){.ng-grid .ng-card{padding:16px}.ng-grid .ng-card-footer{align-items:flex-start;flex-direction:column}.ng-card-footer .ng-link{min-height:44px}}
+      @media(prefers-reduced-motion:reduce){.ng-grid .ng-card{transition:none}.ng-grid .ng-card:hover{transform:none}}
     `}</style>
     {selected ? <GuideDetail guide={selected} /> : <>
       <header className="ng-hero"><span className="ng-tag">Civic Help Setu</span><h1>Guide</h1><p>Practical, jurisdiction-aware preparation workspaces for civic services. Choose a guide to see the steps, checklist, source-verification fields and safe follow-up prompts.</p><p className="ng-focus">Information is not a substitute for the latest official notice. No application is submitted and no live service availability is claimed.</p></header>
