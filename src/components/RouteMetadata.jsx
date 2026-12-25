@@ -15,18 +15,87 @@ const ROUTE_METADATA = [
   { test: /^\/structured-feedback\/?$/, title: 'Share Feedback | Civic Help Setu', description: 'Share feedback about the Civic Help Setu experience.' },
   { test: /^\/(?:cooperative-housing|cooperative-housing-records|registrar-complaint-prep)\/?$/, title: 'Cooperative Housing Society Records & Registrar Prep | Civic Help Setu', description: 'Organise cooperative housing society registration details, AGM/audit records, member notices, and Registrar complaint packets.' },
   { test: /^\/(?:irrigation-canal|canal-rotation-schedule|tail-end-water-grievance)\/?$/, title: 'Irrigation Canal Rotation Schedule & Tail-End Water Access Grievance Planner | Civic Help Setu', description: 'Search published canal rotation schedules and warabandi rosters, verify irrigation authorities, and prepare privacy-safe water-access grievance checklists.' },
+  { test: /^\/(?:cemetery-navigator|cemetery-land-records|cemetery-grievance-guide)\/?$/, title: 'Public Cemetery Land Record & Grievance Evidence Navigator | Civic Help Setu', description: 'Identify managing cemetery authorities, separate plot-record, maintenance, access, and fee workflows, prepare upload-free checklists, and track authority handoffs without exposing family data.' },
+  { test: /^\/(?:mediation-directory|mediation-suitability|community-mediation-directory)\/?$/, title: 'Public Mediation Centre Directory & Suitability Triage | Civic Help Setu', description: 'Find verified public mediation centres, legal-services authorities, court programmes, safety-first exclusions, and preparation checklists.' },
+  { test: /^\/(?:data-quality-lineage|dataset-quality-portal|dataset-version-lineage)\/?$/, title: 'Public Civic Data Quality, Correction Request & Dataset Version Lineage Portal | Civic Help Setu', description: 'Inspect public civic dataset provenance, SHA-256 version lineage, reproducible validation checks, cross-version drift, and correction evidence bundles.' },
+  { test: /^\/(?:product-safety-workspace|product-safety-routing|consumer-product-incident-prep)\/?$/, title: 'Consumer Product Safety Incident & Regulator Routing Workspace | Civic Help Setu', description: 'Identify likely official regulators for unsafe household products, follow authority-sourced safety guidance, keep a private chronology, and prepare a redacted summary.' },
+  { test: /^\/(?:waterbody-safety-directory|waterbody-recreation-notices|waterbody-access-restrictions)\/?$/, title: 'Public Waterbody Recreation Safety & Access Restriction Directory | Civic Help Setu', description: 'Check multi-authority public waterbody notices, activity restrictions, stale flags, superseded history, and emergency rescue contacts.' },
+  { test: /^\/(?:apprenticeship-compliance-explorer|apprenticeship-evidence-explorer|services\/apprenticeship-compliance-explorer)\/?$/, title: 'Public Apprenticeship Employer Compliance & Training Quality Evidence Explorer | Civic Help Setu', description: 'Inspect separated apprenticeship registry facts and employer training disclosures with field-level verification status, guidance comparisons, notice changes, and non-accusatory discrepancy reporting.' },
+  { test: /^\/(?:crematorium-environmental-compliance|burial-ground-environmental-compliance|cremation-environmental-hub)\/?$/, title: 'Public Crematorium and Burial Ground Environmental Compliance Information Hub | Civic Help Setu', description: 'Review official environmental sources, distinguish historical guidance from current rules, and prepare a private, neutral concern summary without claiming a compliance finding.' },
   { test: /^\/(?:weighbridge-calibration-guide|public-weighbridge-calibration|weighbridge-complaint-guide)\/?$/, title: 'Public Weighbridge Calibration & Market Measurement Complaint Guide | Civic Help Setu', description: 'Preserve weighment slips and verification mark observations, sanitize evidence files locally, and prepare neutral Legal Metrology complaints.' },
+  { test: /^\/(?:market-auction-transparency|mandi-auction-transparency|trader-licence-transparency)\/?$/, title: 'Agricultural Market Auction & Trader Licence Transparency Monitor | Civic Help Setu', description: 'Review source-linked public mandi arrival data, auction procedures, market fee schedules and trader licence information with jurisdiction and freshness caveats.' },
+  { test: /^\/(?:agricultural-procurement-dispute|procurement-weighment-dispute|farmer-payment-deduction-dispute)\/?$/, title: 'Agricultural Procurement Weighment, Quality Deduction & Payment Dispute Builder | Civic Help Setu', description: 'Organize procurement and weighment records, user-entered quality and payment notes, a private chronology, and source-scoped official grievance routes.' },
   { test: /^\/(?:bus-pass-navigator|bus-pass-eligibility-renewal|bus-concession-dispute)\/?$/, title: 'Government Bus Pass Eligibility, Renewal & Concession Dispute Navigator | Civic Help Setu', description: 'Compare verified SRTC bus pass concession rules, track renewals, inspect rejection reasons, and prepare privacy-safe grievance packets.' },
   { test: /^\/(?:community-hall-dispute-assistant|community-hall-booking-rules|hall-fee-cancellation-dispute)\/?$/, title: 'Public Community Hall Booking, Fee & Cancellation Dispute Assistant | Civic Help Setu', description: 'Verify municipal community hall booking terms, tariffs, deposits, cancellation slabs, receipts, and 5-tier dispute escalation channels.' },
   { test: /^\/(?:utility-meter-evidence|meter-bill-correction|estimated-bill-evidence)\/?$/, title: 'Utility Meter Reading & Estimated Bill Correction Workspace | Civic Help Setu', description: 'Compare meter readings, estimated bills, inspection records, and official electricity or water grievance stages.' },
   { test: /^\/(?:benefit-payment-reversal|failed-credit-reconciliation|dbt-payment-reversal)\/?$/, title: 'Benefit Payment Reversal & Failed Credit Assistant | Civic Help Setu', description: 'Prepare a cross-scheme DBT payment reversal evidence checklist and find official grievance channels.' },
+  { test: /^\/(?:public-childcare-explorer|childcare-facility-explorer|services\/public-childcare-explorer)\/?$/, title: 'Public Childcare Service Quality, Capacity & Inspection Explorer | Civic Help Setu', description: 'Compare publicly supported childcare facilities using verified capacity, age range, accessibility, official inspection links, moderated feedback, and complaint pathways.' },
 ];
+
+const WORKSPACE_ROUTE_LABELS = Object.freeze({
+  '/nearby-offices': 'Nearby public offices',
+  '/offline-emergency-card': 'Offline emergency information card',
+  '/translation-workspace': 'Community translation workspace',
+  '/multilingual-glossary': 'Civic dictionary',
+  '/services': 'Civic service directory',
+  '/eligibility': 'Eligibility guidance',
+  '/structured-feedback': 'Civic feedback',
+  '/open-source': 'Open source community',
+  '/assistant': 'Civic assistant',
+  '/track': 'Application tracking',
+  '/privacy': 'Privacy information',
+  '/accessibility': 'Accessibility tools',
+  '/notifications': 'Civic notifications',
+  '/documents': 'Document preparation',
+  '/complaints': 'Public grievance guidance',
+  '/application-tracker': 'Application status tracker',
+  '/document-checklist': 'Civic document checklist',
+  '/public-services': 'Public service information',
+  '/help-centre': 'Civic Help Setu help centre',
+  '/language-coverage': 'Language availability',
+  '/nearby': 'Nearby service centres',
+  '/feedback': 'Share service feedback',
+  '/service-directory': 'Civic service directory',
+  '/forms': 'Government form guidance',
+  '/form-field-explainer': 'Form field explanations',
+  '/civic-dictionary': 'Civic dictionary',
+  '/emergency-card': 'Offline emergency card',
+  '/my-workspace': 'My civic workspace',
+  '/saved-services': 'Saved civic services',
+  '/accessibility-tools': 'Accessibility tools',
+  '/service-status': 'Service status information',
+  '/my-applications': 'My applications',
+  '/saved-guides': 'Saved civic guides',
+  '/document-preparation': 'Document preparation workspace',
+  '/public-feedback': 'Public feedback workspace',
+  '/grievance-support': 'Grievance support',
+
+
+});
+
+export const getWorkspaceRouteLabel = (pathname = '/') => {
+  const cleanPath = pathname.length > 1 ? pathname.replace(/\/+$/, '') : '/';
+  if (WORKSPACE_ROUTE_LABELS[cleanPath]) return WORKSPACE_ROUTE_LABELS[cleanPath];
+  const lastSegment = cleanPath.split('/').filter(Boolean).pop() || '';
+  if (!lastSegment || /^[a-f0-9-]{16,}$/i.test(lastSegment)) return 'Civic workspace';
+  return lastSegment.replace(/[-_]+/g, ' ')
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
+};
 
 export const resolveRouteMetadata = (pathname = '/') => {
   const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, '') : '/';
-  return ROUTE_METADATA.find(({ test }) => test.test(normalized)) || {
-    title: 'Civic Help Setu | Civic Service Guidance',
-    description: 'Explore civic service information, practical guidance, and links to official sources.',
+  const knownRoute = ROUTE_METADATA.find(({ test }) => test.test(normalized));
+  if (knownRoute) return knownRoute;
+
+  const routeLabel = getWorkspaceRouteLabel(normalized);
+
+  return {
+    title: routeLabel ? routeLabel + ' | Civic Help Setu' :
+      'Civic Help Setu | Civic Service Guidance',
+    description: routeLabel
+      ? 'Open the ' + routeLabel.toLowerCase() +
+        ' workspace in Civic Help Setu. Review the page guidance and follow links to the responsible official source.'
+      : 'Explore civic service information, practical guidance, and links to official sources.',
   };
 };
 

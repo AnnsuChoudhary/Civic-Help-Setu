@@ -1,0 +1,29 @@
+.rti-deadline-planner { line-height: 1.55; overflow-wrap: anywhere; }
+.rti-deadline-planner section { border-top: 1px solid #94a3b8; margin-top: 1rem; padding-top: .75rem; }
+.rti-deadline-planner .rdp-fields { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
+.rti-deadline-planner label:not(.rdp-check) { display: grid; gap: .3rem; min-width: 0; max-width: 100%; }
+.rti-deadline-planner input:not([type="checkbox"]), .rti-deadline-planner select,
+.rti-deadline-planner textarea, .rti-deadline-planner button {
+  font: inherit; max-width: 100%; box-sizing: border-box; color: #172033; background: #fff;
+  border: 1px solid #64748b; border-radius: .3rem; padding: .5rem;
+}
+.rti-deadline-planner button { cursor: pointer; }
+.rti-deadline-planner button:disabled { cursor: not-allowed; opacity: .65; }
+.rti-deadline-planner :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+.rti-deadline-planner .rdp-check { display: flex; align-items: baseline; gap: .5rem; margin-block: .4rem; }
+.rti-deadline-planner .rdp-draft { margin-block: .75rem; }
+.rti-deadline-planner .rdp-result { border: 1px solid #64748b; padding: .75rem; margin-top: .75rem; }
+.rti-deadline-planner dt { font-weight: 600; }
+.rti-deadline-planner dd { margin: 0 0 .4rem; }
+.rti-deadline-planner .rdp-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.rti-deadline-planner .rdp-print { display: none; }
+@media (max-width: 36rem) {
+  .rti-deadline-planner .rdp-fields { flex-direction: column; align-items: stretch; }
+}
+@media print {
+  body:has(.rti-followup-panel:not([hidden])) * { visibility: hidden; }
+  body:has(.rti-followup-panel:not([hidden])) .rti-deadline-planner .rdp-print,
+  body:has(.rti-followup-panel:not([hidden])) .rti-deadline-planner .rdp-print * { visibility: visible; }
+  .rti-deadline-planner .rdp-print { display: block; position: absolute; top: 0; left: 0; width: 100%; }
+  .rti-deadline-planner .rdp-print pre { white-space: pre-wrap; font: inherit; }
+}

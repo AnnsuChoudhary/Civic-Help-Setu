@@ -1,3 +1,5 @@
+import Preparation from '../components/civilCorrection/Preparation';
+import DecisionGuide from '../components/civilCorrection/DecisionGuide';
 import { useEffect, useState } from 'react';
 import {
   COMPETENT_REGISTRARS,
@@ -113,6 +115,8 @@ export default function BirthDeathCorrectionWorkspace() {
         </p>
       </header>
 
+      <DecisionGuide />
+
       <div role="note" className="mb-6 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
         <strong>Legal-Review Disclaimer:</strong> Guidance Only — Not Legal Advice. Confirm exact state rules,
         affidavit format, and prescribed fees with your competent Registrar or District Magistrate before filing.
@@ -124,6 +128,7 @@ export default function BirthDeathCorrectionWorkspace() {
         </div>
       )}
 
+      <Preparation />
       <section aria-label="Case classification and registrar selection" className="mb-8 rounded-xl border border-slate-200 bg-white p-5">
         <h2 className="text-lg font-bold text-slate-900">1. Classify Correction &amp; Identify Competent Registrar</h2>
 
