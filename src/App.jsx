@@ -299,6 +299,7 @@ const StudentBusStopAccessibilityReportPage = lazy(() => import('./pages/Student
 const TreeHealthInventory = lazy(() => import('./pages/TreeHealthInventory'));
 const TreeHealthReportingWorkspace = lazy(() => import('./pages/TreeHealthReportingWorkspace'));
 const CrematoriumDirectory = lazy(() => import('./pages/CrematoriumDirectory'));
+const CrematoriumEnvironmentalComplianceHub = lazy(() => import('./pages/CrematoriumEnvironmentalComplianceHub'));
 const CremationBookingFeeAuditWorkspace = lazy(() => import('./pages/CremationBookingFeeAuditWorkspace'));
 const FairPriceShopBoard = lazy(() => import('./pages/FairPriceShopBoard'));
 const TenderReadinessWorkspace = lazy(() => import('./pages/TenderReadinessWorkspace'));
@@ -819,6 +820,9 @@ function AppRoot() {
                             <Route path="/office-campaigns" element={<OfficeVerificationCampaignWorkspace />} />
                             <Route path="/crematorium-directory" element={<CrematoriumDirectory />} />
                             <Route path="/crematoriums" element={<CrematoriumDirectory />} />
+                            <Route path="/crematorium-environmental-compliance" element={<CrematoriumEnvironmentalComplianceHub />} />
+                            <Route path="/burial-ground-environmental-compliance" element={<CrematoriumEnvironmentalComplianceHub />} />
+                            <Route path="/cremation-environmental-hub" element={<CrematoriumEnvironmentalComplianceHub />} />
                             <Route path="/student-support/education-rti-guide" element={<StudentEducationRTIGuidePage />} />
                             <Route path="/cremation-booking-fee-audit" element={<CremationBookingFeeAuditWorkspace />} />
                             <Route path="/services/cremation-booking-fee-audit" element={<CremationBookingFeeAuditWorkspace />} />
