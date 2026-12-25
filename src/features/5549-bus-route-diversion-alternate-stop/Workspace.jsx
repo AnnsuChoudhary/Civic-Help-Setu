@@ -54,116 +54,116 @@ import React,{useMemo,useState}from'react'; import'./workspace.css'; import{buil
   URL.revokeObjectURL(u);
   Sm('Diversion travel check downloaded. Re-check the operator notice before leaving.')}
   return <main className="cg-page">
-header className="cg-hero">
-span className="cg-kicker">Public transport · Bus service alerts
+<header className="cg-hero">
+<span className="cg-kicker">Public transport · Bus service alerts
 </span>
-h1>{cfg.title}
-/h1>
-p>{cfg.summary}
-/p>
-div className="cg-alert" role="note">
-b>Live-status warning:</b> This tool does not track buses or map live diversions. Use the operator's latest notice and verify the alternate stop for the correct direction.
+<h1>{cfg.title}
+</h1>
+<p>{cfg.summary}
+</p>
+<div className="cg-alert" role="note">
+<b>Live-status warning:</b> This tool does not track buses or map live diversions. Use the operator's latest notice and verify the alternate stop for the correct direction.
 </div>
-div className="cg-progress">
-div>
-span>Verification progress
+<div className="cg-progress">
+<div>
+<span>Verification progress
 </span>
-b>{p.completed}/{p.total} · {p.percent}%</b>
-/div>
-div className="cg-track">
-i style={{width:p.percent+'%'}}/>
-/div>
-/div>
-/header>
-div className="cg-grid">
-section className="cg-main">
-article className="cg-card">
-span className="cg-kicker">01 · Read the notice
+<b>{p.completed}/{p.total} · {p.percent}%</b>
+</div>
+<div className="cg-track">
+<i style={{width:p.percent+'%'}}/>
+</div>
+</div>
+</header>
+<div className="cg-grid">
+<section className="cg-main">
+<article className="cg-card">
+<span className="cg-kicker">01 · Read the notice
 </span>
-h2>Diversion checklist
+<h2>Diversion checklist
 </h2>
-input className="cg-search" aria-label="Search checklist" value={q} onChange={e=>Sq(e.target.value)} placeholder="Search route checks…"/>{items.map(x=>
-label className={done.includes(x.id)?'cg-task done':'cg-task'} key={x.id}>
-input type="checkbox" checked={done.includes(x.id)} onChange={()=>toggle(x.id)}/>
-span>
-b>{x.label}
-/b>
-small>{x.detail}
-/small>
-/span>
-/label>)}{!items.length&&<p className="cg-muted">No matching checks.
+<input className="cg-search" aria-label="Search checklist" value={q} onChange={e=>Sq(e.target.value)} placeholder="Search route checks…"/>{items.map(x=>
+<label className={done.includes(x.id)?'cg-task done':'cg-task'} key={x.id}>
+<input type="checkbox" checked={done.includes(x.id)} onChange={()=>toggle(x.id)}/>
+<span>
+<b>{x.label}
+</b>
+<small>{x.detail}
+</small>
+</span>
+</label>)}{!items.length&&<p className="cg-muted">No matching checks.
 </p>}
-/article>
-article className="cg-card">
-span className="cg-kicker">02 · Ask the operator
+</article>
+<article className="cg-card">
+<span className="cg-kicker">02 · Ask the operator
 </span>
-h2>Questions before boarding
+<h2>Questions before boarding
 </h2>
-ul>{cfg.prompts.map(x=>
-li key={x}>{x}
-/li>)}
-/ul>
-/article>
-article className="cg-card">
-span className="cg-kicker">03 · Keep a route reference
+<ul>{cfg.prompts.map(x=>
+<li key={x}>{x}
+</li>)}
+</ul>
+</article>
+<article className="cg-card">
+<span className="cg-kicker">03 · Keep a route reference
 </span>
-h2>Passenger worksheet
+<h2>Passenger worksheet
 </h2>
-div className="cg-fields">
-label>Route number / direction<input value={route} onChange={e=>Sr(e.target.value)} maxLength={140}/>
-/label>
-label>City / affected area<input value={area} onChange={e=>Sa(e.target.value)} maxLength={140}/>
-/label>
-label>Notice date<input type="date" value={date} onChange={e=>Sdt(e.target.value)}/>
-/label>
-label>Notice status<select value={status} onChange={e=>Ss(e.target.value)}>
-option>Not checked</option>
-option>Current diversion notice located</option>
-option>Alternate stop confirmed by operator</option>
-option>Restoration notice located</option>
-option>Details unclear — contact operator</option>
-/select>
-/label>
-label className="cg-wide">Alternate stop / official notice notes<textarea value={notes} onChange={e=>Sn(e.target.value)} maxLength={900} placeholder="Record official stop names, direction and notice effective dates. Do not rely on unverified social posts."/>
-/label>
-/div>
-div className="cg-actions">
-button type="button" onClick={download}>Download travel check</button>
-button className="cg-secondary" type="button" onClick={()=>{Sr('');
+<div className="cg-fields">
+<label>Route number / direction<input value={route} onChange={e=>Sr(e.target.value)} maxLength={140}/>
+</label>
+<label>City / affected area<input value={area} onChange={e=>Sa(e.target.value)} maxLength={140}/>
+</label>
+<label>Notice date<input type="date" value={date} onChange={e=>Sdt(e.target.value)}/>
+</label>
+<label>Notice status<select value={status} onChange={e=>Ss(e.target.value)}>
+<option>Not checked</option>
+<option>Current diversion notice located</option>
+<option>Alternate stop confirmed by operator</option>
+<option>Restoration notice located</option>
+<option>Details unclear — contact operator</option>
+</select>
+</label>
+<label className="cg-wide">Alternate stop / official notice notes<textarea value={notes} onChange={e=>Sn(e.target.value)} maxLength={900} placeholder="Record official stop names, direction and notice effective dates. Do not rely on unverified social posts."/>
+</label>
+</div>
+<div className="cg-actions">
+<button type="button" onClick={download}>Download travel check</button>
+<button className="cg-secondary" type="button" onClick={()=>{Sr('');
   Sa('');
   Sdt('');
   Ss('Not checked');
   Sn('');
   Sd([]);
   Sm('Worksheet cleared.')}}>Clear</button>
-/div>
-p className="cg-status" aria-live="polite">{msg||'No live vehicle location or route change is shown here.'}
-/p>
-/article>
-/section>
-aside className="cg-side">
-article className="cg-card">
-h2>Official sources
+</div>
+<p className="cg-status" aria-live="polite">{msg||'No live vehicle location or route change is shown here.'}
+</p>
+</article>
+</section>
+<aside className="cg-side">
+<article className="cg-card">
+<h2>Official sources
 </h2>
-ul>{cfg.verify.map(x=>
-li key={x}>{x}
-/li>)}
-/ul>
-/article>
-article className="cg-card">
-h2>Plan a safer transfer
+<ul>{cfg.verify.map(x=>
+<li key={x}>{x}
+</li>)}
+</ul>
+</article>
+<article className="cg-card">
+<h2>Plan a safer transfer
 </h2>
-ul>
-li>Check the stop in the direction of travel.
+<ul>
+<li>Check the stop in the direction of travel.
 </li>
-li>Allow extra time for walking and transfers.
+<li>Allow extra time for walking and transfers.
 </li>
-li>Confirm accessible boarding where needed.
+<li>Confirm accessible boarding where needed.
 </li>
-li>Re-check notices before the journey.
+<li>Re-check notices before the journey.
 </li>
-/ul>
-/article>
-/aside>
-/div>
-/main>}
+</ul>
+</article>
+</aside>
+</div>
+</main>}
