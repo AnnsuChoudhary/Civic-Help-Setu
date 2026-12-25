@@ -54,116 +54,116 @@ import React,{useMemo,useState}from'react'; import'./workspace.css'; import{buil
   URL.revokeObjectURL(u);
   Sm('Visitor accessibility note downloaded. Confirm details with the facility.')}
   return <main className="cg-page">
-header className="cg-hero">
-span className="cg-kicker">Public facility access · Visitor information
+<header className="cg-hero">
+<span className="cg-kicker">Public facility access · Visitor information
 </span>
-h1>{cfg.title}
-/h1>
-p>{cfg.summary}
-/p>
-div className="cg-alert" role="note">
-b>Visitor dignity:</b> Record only public access information. Do not photograph or identify mourners, families or private ceremonies. Confirm access arrangements before travel.
+<h1>{cfg.title}
+</h1>
+<p>{cfg.summary}
+</p>
+<div className="cg-alert" role="note">
+<b>Visitor dignity:</b> Record only public access information. Do not photograph or identify mourners, families or private ceremonies. Confirm access arrangements before travel.
 </div>
-div className="cg-progress">
-div>
-span>Verification progress
+<div className="cg-progress">
+<div>
+<span>Verification progress
 </span>
-b>{p.completed}/{p.total} · {p.percent}%</b>
-/div>
-div className="cg-track">
-i style={{width:p.percent+'%'}}/>
-/div>
-/div>
-/header>
-div className="cg-grid">
-section className="cg-main">
-article className="cg-card">
-span className="cg-kicker">01 · Check visitor access
+<b>{p.completed}/{p.total} · {p.percent}%</b>
+</div>
+<div className="cg-track">
+<i style={{width:p.percent+'%'}}/>
+</div>
+</div>
+</header>
+<div className="cg-grid">
+<section className="cg-main">
+<article className="cg-card">
+<span className="cg-kicker">01 · Check visitor access
 </span>
-h2>Accessibility checklist
+<h2>Accessibility checklist
 </h2>
-input className="cg-search" aria-label="Search checklist" value={q} onChange={e=>Sq(e.target.value)} placeholder="Search access features…"/>{items.map(x=>
-label className={done.includes(x.id)?'cg-task done':'cg-task'} key={x.id}>
-input type="checkbox" checked={done.includes(x.id)} onChange={()=>toggle(x.id)}/>
-span>
-b>{x.label}
-/b>
-small>{x.detail}
-/small>
-/span>
-/label>)}{!items.length&&<p className="cg-muted">No matching features.
+<input className="cg-search" aria-label="Search checklist" value={q} onChange={e=>Sq(e.target.value)} placeholder="Search access features…"/>{items.map(x=>
+<label className={done.includes(x.id)?'cg-task done':'cg-task'} key={x.id}>
+<input type="checkbox" checked={done.includes(x.id)} onChange={()=>toggle(x.id)}/>
+<span>
+<b>{x.label}
+</b>
+<small>{x.detail}
+</small>
+</span>
+</label>)}{!items.length&&<p className="cg-muted">No matching features.
 </p>}
-/article>
-article className="cg-card">
-span className="cg-kicker">02 · Confirm with the facility
+</article>
+<article className="cg-card">
+<span className="cg-kicker">02 · Confirm with the facility
 </span>
-h2>Visitor questions
+<h2>Visitor questions
 </h2>
-ul>{cfg.prompts.map(x=>
-li key={x}>{x}
-/li>)}
-/ul>
-/article>
-article className="cg-card">
-span className="cg-kicker">03 · Keep a public-information note
+<ul>{cfg.prompts.map(x=>
+<li key={x}>{x}
+</li>)}
+</ul>
+</article>
+<article className="cg-card">
+<span className="cg-kicker">03 · Keep a public-information note
 </span>
-h2>Visitor worksheet
+<h2>Visitor worksheet
 </h2>
-div className="cg-fields">
-label>Facility name<input value={facility} onChange={e=>Sf(e.target.value)} maxLength={140}/>
-/label>
-label>Ward / locality<input value={locality} onChange={e=>Sl(e.target.value)} maxLength={140}/>
-/label>
-label>Date checked<input type="date" value={date} onChange={e=>Sdt(e.target.value)}/>
-/label>
-label>Information status<select value={status} onChange={e=>Ss(e.target.value)}>
-option>Not checked</option>
-option>Visitor notice located</option>
-option>Accessibility information confirmed</option>
-option>Facility contact confirmed</option>
-option>Details unclear — contact manager</option>
-/select>
-/label>
-label className="cg-wide">Public access information / questions<textarea value={notes} onChange={e=>Sn(e.target.value)} maxLength={900} placeholder="Record public access features, visitor hours and official response. Do not include visitor identities."/>
-/label>
-/div>
-div className="cg-actions">
-button type="button" onClick={download}>Download visitor note</button>
-button className="cg-secondary" type="button" onClick={()=>{Sf('');
+<div className="cg-fields">
+<label>Facility name<input value={facility} onChange={e=>Sf(e.target.value)} maxLength={140}/>
+</label>
+<label>Ward / locality<input value={locality} onChange={e=>Sl(e.target.value)} maxLength={140}/>
+</label>
+<label>Date checked<input type="date" value={date} onChange={e=>Sdt(e.target.value)}/>
+</label>
+<label>Information status<select value={status} onChange={e=>Ss(e.target.value)}>
+<option>Not checked</option>
+<option>Visitor notice located</option>
+<option>Accessibility information confirmed</option>
+<option>Facility contact confirmed</option>
+<option>Details unclear — contact manager</option>
+</select>
+</label>
+<label className="cg-wide">Public access information / questions<textarea value={notes} onChange={e=>Sn(e.target.value)} maxLength={900} placeholder="Record public access features, visitor hours and official response. Do not include visitor identities."/>
+</label>
+</div>
+<div className="cg-actions">
+<button type="button" onClick={download}>Download visitor note</button>
+<button className="cg-secondary" type="button" onClick={()=>{Sf('');
   Sl('');
   Sdt('');
   Ss('Not checked');
   Sn('');
   Sd([]);
   Sm('Worksheet cleared.')}}>Clear</button>
-/div>
-p className="cg-status" aria-live="polite">{msg||'No live facility inspection or access certification is provided.'}
-/p>
-/article>
-/section>
-aside className="cg-side">
-article className="cg-card">
-h2>Official sources
+</div>
+<p className="cg-status" aria-live="polite">{msg||'No live facility inspection or access certification is provided.'}
+</p>
+</article>
+</section>
+<aside className="cg-side">
+<article className="cg-card">
+<h2>Official sources
 </h2>
-ul>{cfg.verify.map(x=>
-li key={x}>{x}
-/li>)}
-/ul>
-/article>
-article className="cg-card">
-h2>Accessible visit planning
+<ul>{cfg.verify.map(x=>
+<li key={x}>{x}
+</li>)}
+</ul>
+</article>
+<article className="cg-card">
+<h2>Accessible visit planning
 </h2>
-ul>
-li>Ask about the route from drop-off to visitor areas.
+<ul>
+<li>Ask about the route from drop-off to visitor areas.
 </li>
-li>Confirm facility opening hours on the day.
+<li>Confirm facility opening hours on the day.
 </li>
-li>Request assistance through the official contact.
+<li>Request assistance through the official contact.
 </li>
-li>Use the public feedback route for access barriers.
+<li>Use the public feedback route for access barriers.
 </li>
-/ul>
-/article>
-/aside>
-/div>
-/main>}
+</ul>
+</article>
+</aside>
+</div>
+</main>}
