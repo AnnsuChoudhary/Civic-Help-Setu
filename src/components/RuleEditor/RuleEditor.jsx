@@ -13,6 +13,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { OPERATORS, compileRule, parseRuleExpression, RuleDefinition, RuleSetDefinition } from '../data/eligibilityDsl.js';
 import { createRuleEngine } from '../services/eligibilityRuleEngine.js';
+import './RuleEditor.css';
 
 // ---- Operator display names and descriptions ----
 const OPERATOR_DISPLAY = {
