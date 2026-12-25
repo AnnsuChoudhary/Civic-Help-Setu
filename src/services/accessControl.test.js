@@ -60,6 +60,7 @@ import {
 } from './publicProjectService';
 import { createDraftSource, reviewAndPublishSource } from './legalSourceService';
 import { createSourceGovernanceEngine as createCooperativeHousingGovernanceEngine } from './cooperativeHousingService';
+import { createDataQualityGovernanceEngine } from './dataQualityPortalService';
 import { executeGenerationJob, migrateSyntheticStores, runSyntheticValidation, listProfiles } from './syntheticDatasetService';
 import { moderateCommunityHallSource, readCommunityHallAuditLog } from './communityHallDisputeService';
 import { createSourceGovernanceEngine as createUtilityMeterGovernanceEngine } from './utilityMeterEvidenceService';
@@ -162,6 +163,15 @@ const CALLS = {
     }),
   'cooperativeHousing.audit': () =>
     createCooperativeHousingGovernanceEngine({ enforceClientPermission: true }).getAuditLog(getCurrentActor()),
+  'dataQualityPortal.review': () =>
+    createDataQualityGovernanceEngine({ enforceClientPermission: true }).moderateItem(getCurrentActor(), {
+      targetKind: 'dataset',
+      targetId: 'ds-lgd-local-body-codes',
+      decision: 'approved',
+      reason: 'Verified LGD source provenance',
+    }),
+  'dataQualityPortal.audit': () =>
+    createDataQualityGovernanceEngine({ enforceClientPermission: true }).getAuditLog(getCurrentActor()),
   'weighbridgeCalibration.review': () => createSourceGovernanceEngine().getReviewQueue(),
   'weighbridgeCalibration.audit': () => createSourceGovernanceEngine().getAuditLog(),
 
