@@ -1,6 +1,9 @@
 import React,{useMemo,useState}from'react';
+
 import'./workspace.css';
+
 import{buildRecord,getProgress,matchesQuery}from'./engine.js';
+
 const cfg={
   "title": "Government Scholarship Bank Account Seeding Status Enquiry Guide",
   "summary": "Prepare a safe enquiry about scholarship payment account-seeding status, bank validation and payment routing. This guide does not access bank or government databases and cannot confirm payment eligibility.",
@@ -56,13 +59,21 @@ const cfg={
 };
 
 export default function Workspace(){const[q,Sq]=useState(''),[done,Sd]=useState([]),[scheme,Ss]=useState(''),[institution,Si]=useState(''),[checked,Sc]=useState(''),[status,Ss2]=useState('Not checked'),[notes,Sn]=useState(''),[msg,Sm]=useState('');
+
 const p=getProgress(cfg.tasks,done),items=useMemo(()=>cfg.tasks.filter(x=>matchesQuery(x,q)),[q]),record=useMemo(()=>buildRecord({title:cfg.title,place:scheme,authority:institution,date:checked,category:status,notes,completed:cfg.tasks.filter(x=>done.includes(x.id)).map(x=>x.label)}),[scheme,institution,checked,status,notes,done]);
+
 const toggle=id=>Sd(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);
+
 function download(){const u=URL.createObjectURL(new Blob([record],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');
+
 a.href=u;
+
 a.download='scholarship-bank-validation-enquiry.txt';
+
 a.click();
+
 URL.revokeObjectURL(u);
+
 Sm('Enquiry note downloaded. No bank or scheme data was accessed.')}return <main className="cg-page">
 <header className="cg-hero">
 <span className="cg-kicker">Scholarship payments · Bank validation</span>
