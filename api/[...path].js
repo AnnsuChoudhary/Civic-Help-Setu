@@ -152,6 +152,7 @@ import schoolLottery from "./_lib/handlers/school-lottery-review.js";
 import agentToolRegistry from "./_lib/handlers/agent-tool-registry.js";
 import boardClaims from "./_lib/handlers/construction-worker-claims.js";
 import agentMemoryScope from "./_lib/handlers/agent-memory-scope.js";
+import footpathResolution from "./_lib/handlers/footpath-resolution.js";
 import challanReview from "./_lib/handlers/traffic-echallan-review.js";
 import agentApprovalInbox from "./_lib/handlers/agent-approval-inbox.js";
 import workerSupport from "./_lib/handlers/domestic-worker-support.js";
@@ -297,6 +298,7 @@ const baseHandlers = {
   "agent-tool-registry": agentToolRegistry,
   "construction-worker-claims": boardClaims,
   "agent-memory-scope": agentMemoryScope,
+  "footpath-resolution": footpathResolution,
   "traffic-echallan-review": challanReview,
   "agent-approval-inbox": agentApprovalInbox,
   "domestic-worker-support": workerSupport,
