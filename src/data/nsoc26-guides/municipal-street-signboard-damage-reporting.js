@@ -64,22 +64,16 @@ export default {
   ],
   "scenarios": [
     {
-      "title": "Board is missing"
+      "title": "Board is missing",
+      "response": "Report the road segment and nearby landmark; do not guess an uncertain street name."
     },
     {
-      "title": "Report the road segment and nearby landmark; do not guess an uncertain street name."
+      "title": "Sign is unreadable",
+      "response": "Describe fading or obstruction and attach a safe photo only if the portal permits."
     },
     {
-      "title": "Sign is unreadable"
-    },
-    {
-      "title": "Describe fading or obstruction and attach a safe photo only if the portal permits."
-    },
-    {
-      "title": "No complaint link is visible"
-    },
-    {
-      "title": "Contact the ward office using details published on the authority's official website."
+      "title": "No complaint link is visible",
+      "response": "Contact the ward office using details published on the authority's official website."
     }
   ],
   "sourceHints": [
