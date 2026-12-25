@@ -1,3 +1,4 @@
+import RuleReview from '../components/civilCorrection/RuleReview';
 import { useState, useEffect, useMemo } from 'react';
 import {
   AlertTriangle,
@@ -2013,6 +2014,7 @@ const Admin = () => {
             {activeTab === 'provenance-reviews' && (
               <div>
                 <RuleConsole key={user?.id} getToken={getSessionToken} />
+                <RuleReview />
                 <ChildcareReview key={user?.id} getToken={getSessionToken} />
                 <ProvenanceReviewQueue />
               </div>
