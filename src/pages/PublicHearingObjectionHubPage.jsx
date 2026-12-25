@@ -1,4 +1,5 @@
 import WorksNotices from '../components/worksNotices/WorksNotices';
+import HearingNoticeMonitor from '../components/hearingNoticeMonitor/HearingNoticeMonitor';
 import { worksLabels } from '../components/worksNotices/catalog';
 import { useCallback, useContext, useMemo, useRef, useState } from 'react';
 import {
@@ -38,7 +39,11 @@ import { LanguageContext } from '../context/LanguageContext';
 import { useOptionalAuth } from '../context/AuthContext';
 import './PublicHearingObjectionHubPage.css';
 
-const TAB_IDS = ['catalogue', 'guidance', 'drafter', 'chronology', 'observations', 'review', 'works'];
+const TAB_IDS = ['catalogue', 'guidance', 'drafter', 'chronology', 'observations', 'review', 'works', 'monitor'];
+const monitorLabels = {
+  en: 'Official notice monitor', hi: 'आधिकारिक सूचना मॉनिटर',
+  bn: 'সরকারি বিজ্ঞপ্তি পর্যবেক্ষণ', ta: 'அதிகாரப்பூர்வ அறிவிப்பு கண்காணிப்பு',
+};
 
 function browserStorage() {
   try {
@@ -559,10 +564,16 @@ export default function PublicHearingObjectionHubPage({
               onClick={() => setActiveTab(tabId)}
               onKeyDown={(e) => handleTabKeyDown(e, idx)}
             >
-              {tabId === 'works' ? worksLabels[activeLang] : copy.tabs[tabId]}
+              {tabId === 'works' ? worksLabels[activeLang] : tabId === 'monitor' ? monitorLabels[activeLang] : copy.tabs[tabId]}
             </button>
           ))}
         </div>
+
+        {activeTab === 'monitor' && (
+          <section id="phoh-panel-monitor" role="tabpanel" aria-labelledby="phoh-tab-monitor">
+            <HearingNoticeMonitor language={activeLang} />
+          </section>
+        )}
 
         {activeTab === 'works' && (
           <section id="phoh-panel-works" role="tabpanel" aria-labelledby="phoh-tab-works">
