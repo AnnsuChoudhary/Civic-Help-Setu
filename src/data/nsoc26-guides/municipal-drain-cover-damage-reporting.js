@@ -64,22 +64,16 @@ export default {
   ],
   "scenarios": [
     {
-      "title": "Exposed opening on busy road"
+      "title": "Drain opening is exposed on a busy road",
+      "response": "Keep a safe distance and alert the designated emergency or road-safety authority."
     },
     {
-      "title": "Keep a safe distance and alert the designated emergency or road-safety authority."
+      "title": "Cover is cracked but still in place",
+      "response": "Describe visible instability; do not test or step on it."
     },
     {
-      "title": "Cover is cracked but in place"
-    },
-    {
-      "title": "Describe visible instability; do not test or step on it."
-    },
-    {
-      "title": "Road belongs to another agency"
-    },
-    {
-      "title": "Ask for the correct agency and use its official channel."
+      "title": "Road belongs to another agency",
+      "response": "Ask for the correct agency and use its official channel."
     }
   ],
   "sourceHints": [
