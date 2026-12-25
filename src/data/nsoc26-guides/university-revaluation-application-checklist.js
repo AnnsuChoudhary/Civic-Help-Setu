@@ -64,22 +64,16 @@ export default {
   ],
   "scenarios": [
     {
-      "title": "Notice lists scrutiny but not revaluation"
+      "title": "Notice lists scrutiny but not revaluation",
+      "response": "Check university definitions; do not assume they are interchangeable."
     },
     {
-      "title": "Check university definitions; do not assume they are interchangeable."
+      "title": "Application window appears closed",
+      "response": "Ask the examination cell whether a notified extension applies."
     },
     {
-      "title": "Window appears closed"
-    },
-    {
-      "title": "Ask the exam cell whether a notified extension applies."
-    },
-    {
-      "title": "Payment debited but application missing"
-    },
-    {
-      "title": "Use official payment reconciliation before paying again."
+      "title": "Payment is debited but application is missing",
+      "response": "Use official payment reconciliation before paying again."
     }
   ],
   "sourceHints": [
