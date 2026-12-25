@@ -42,7 +42,7 @@ const AcronymMeaning = ({ entry }) => {
             textTransform: 'uppercase',
           }}
         >
-          In everyday language
+          In everyday language:
         </h4>
         <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.7, overflowWrap: 'anywhere' }}>
           {entry.plainLanguageExplanation}
