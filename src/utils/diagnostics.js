@@ -121,6 +121,8 @@ export const ROUTE_PATTERNS = [
   '/survey-builder',
   '/civic-surveys',
   '/heatwave-action-dashboard',
+  '/accessible-shelter-readiness',
+  '/public-evacuation-accessibility-audit',
   '/document-verification',
   '/document-verification/issuers',
   '/verify-document',

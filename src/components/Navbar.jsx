@@ -562,6 +562,7 @@ const EXPLORE_LINKS = [
   { to: '/campus-electricity-complaint', label: 'Student Campus Electricity and Power-Outage Service Complaint Guide' },
   { to: '/campus-water-sanitation', label: 'Student Campus Drinking Water and Sanitation Complaint Tracker' },
   { to: '/heatwave-shelter-directory', label: 'Heatwave & Cold-Wave Shelter Directory', icon: FileText },
+  { to: '/public-evacuation-accessibility-audit', label: 'Evacuation Route Accessibility Audit', icon: Route },
   { to: '/animal-bite-official-care-locator', label: 'Animal Bite Official Care Locator', icon: BookOpen },
   { to: '/fire-safety-certificate-renewal-guide', label: 'Fire Safety Certificate Renewal Guide', icon: BookOpen },
   { to: '/official-government-helpline-verification-directory', label: 'Official Government Helpline Verification Directory', icon: BookOpen },
