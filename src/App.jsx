@@ -68,6 +68,7 @@ const MunicipalDesiltingSchedulePage = lazy(() => import('./pages/MunicipalDesil
 const PublicToiletFeedbackGuidePage = lazy(() => import('./pages/PublicToiletFeedbackGuidePage'));
 const MigrantWorkerContinuityChecklist = lazy(() => import('./pages/MigrantWorkerContinuityChecklist'));
 const SchoolTransferCertificateWorkspace = lazy(() => import('./pages/SchoolTransferCertificateWorkspace'));
+const SchoolContinuityPlannerPage = lazy(() => import('./pages/SchoolContinuityPlannerPage'));
 const VendorDigitalPaymentGrievance = lazy(() => import('./pages/VendorDigitalPaymentGrievance'));
 const PropertyTaxObjectionGuide = lazy(() => import('./pages/PropertyTaxObjectionGuide'));
 const SewerSepticServiceGuidePage = lazy(() => import('./pages/SewerSepticServiceGuidePage'));
@@ -855,6 +856,8 @@ function AppRoot() {
                             <Route path="/services/unclaimed-property-guide" element={<UnclaimedPropertyGuidePage />} />
                             <Route path="/school-transfer-guide" element={<SchoolTransferEquivalenceGuide />} />
                             <Route path="/services/school-transfer-guide" element={<SchoolTransferEquivalenceGuide />} />
+                            <Route path="/school-continuity-planner" element={<SchoolContinuityPlannerPage />} />
+                            <Route path="/services/school-continuity-planner" element={<SchoolContinuityPlannerPage />} />
                             <Route path="/exam-accommodation-planner" element={<ExamAccommodationPlannerPage />} />
                             <Route path="/services/exam-accommodation-planner" element={<ExamAccommodationPlannerPage />} />
                             <Route path="/women-disability-support" element={<WomenDisabilitySupportDirectory />} />
