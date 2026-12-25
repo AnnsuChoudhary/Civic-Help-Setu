@@ -64,22 +64,16 @@ export default {
   ],
   "scenarios": [
     {
-      "title": "Appointment booking unavailable"
+      "title": "Appointment booking is unavailable",
+      "response": "Check official walk-in instructions or contact the listed office; do not pay an intermediary."
     },
     {
-      "title": "Check official walk-in instructions or contact the listed office; do not pay an intermediary."
+      "title": "A document is missing",
+      "response": "Ask whether an alternative or later submission is allowed."
     },
     {
-      "title": "A document is missing"
-    },
-    {
-      "title": "Ask whether an alternative or later submission is allowed."
-    },
-    {
-      "title": "Record needs correction"
-    },
-    {
-      "title": "Use the official correction or grievance route and request a receipt."
+      "title": "Pension record needs correction",
+      "response": "Use the official correction or grievance route and request a receipt."
     }
   ],
   "sourceHints": [
