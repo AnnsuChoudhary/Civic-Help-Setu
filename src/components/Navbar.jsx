@@ -43,6 +43,7 @@ import {
   ShieldCheck,
   GitFork,
   Scale,
+  Wheat,
   BarChart2,
   HeartHandshake,
   Volume2,
@@ -137,6 +138,11 @@ const PATH_ALIASES = {
     '/weighbridge-calibration-guide',
     '/public-weighbridge-calibration',
     '/weighbridge-complaint-guide',
+  ],
+  '/agricultural-procurement-dispute': [
+    '/agricultural-procurement-dispute',
+    '/procurement-weighment-dispute',
+    '/farmer-payment-deduction-dispute',
   ],
   '/university-grievance-ombudsperson': [
     '/university-grievance-ombudsperson',
@@ -347,6 +353,7 @@ const EXPLORE_LINKS = [
   { to: '/public-cemetery-burial-record-maintenance-guide', label: 'Public Cemetery Burial Records & Maintenance', icon: FileText },
   { to: '/cremation-booking-fee-audit', label: 'Cremation Fee & Receipt Audit', icon: ReceiptText },
   { to: '/weighbridge-calibration-guide', labelKey: 'nav.weighbridgeCalibration', fallback: 'Weighbridge & Market Measurement', icon: Scale },
+  { to: '/agricultural-procurement-dispute', labelKey: 'nav.agriculturalProcurementDispute', fallback: 'Agricultural Procurement Dispute Builder', icon: Wheat },
   { to: '/water-tanker', label: 'Water Tanker Tracker', icon: Droplets },
   { to: '/cooperative-housing', labelKey: 'nav.cooperativeHousing', fallback: 'Cooperative Housing & Registrar', icon: Building2 },
   { to: '/data-quality-lineage', labelKey: 'nav.dataQualityPortal', fallback: 'Public Data Quality & Lineage', icon: Database },
