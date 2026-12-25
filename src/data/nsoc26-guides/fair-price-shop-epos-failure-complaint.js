@@ -64,22 +64,16 @@ export default {
   ],
   "scenarios": [
     {
-      "title": "Device shows network error"
+      "title": "Device shows a network error",
+      "response": "Check the department's retry or exception process; do not repeatedly disclose credentials."
     },
     {
-      "title": "Check the department's retry or exception process; do not repeatedly disclose credentials."
+      "title": "Authentication fails",
+      "response": "Use the official exception process and never share OTPs or PINs."
     },
     {
-      "title": "Authentication fails"
-    },
-    {
-      "title": "Use the official exception process and never share OTPs or PINs."
-    },
-    {
-      "title": "Stock unavailable"
-    },
-    {
-      "title": "Use the stock/allocation grievance route, distinct from device failure."
+      "title": "Stock is unavailable",
+      "response": "Use the stock or allocation grievance route, distinct from device failure."
     }
   ],
   "sourceHints": [
