@@ -1,6 +1,9 @@
 import React,{useMemo,useState}from'react';
+
 import'./workspace.css';
+
 import{buildRecord,getProgress,matchesQuery}from'./engine.js';
+
 const cfg={
   "title": "Public Road Cutting Permission and Utility Restoration Enquiry Guide",
   "summary": "Prepare an enquiry about road-cutting permission, utility coordination, reinstatement standards and restoration complaints. Permit authority and conditions depend on the road owner and local jurisdiction.",
@@ -56,13 +59,21 @@ const cfg={
 };
 
 export default function Workspace(){const[q,Sq]=useState(''),[done,Sd]=useState([]),[road,Sr]=useState(''),[owner,So]=useState('Not identified'),[date,Sdt]=useState(''),[work,Sw]=useState('Enquiry'),[notes,Sn]=useState(''),[msg,Sm]=useState('');
+
 const p=getProgress(cfg.tasks,done),items=useMemo(()=>cfg.tasks.filter(x=>matchesQuery(x,q)),[q]),record=useMemo(()=>buildRecord({title:cfg.title,place:road,authority:owner,date,category:work,notes,completed:cfg.tasks.filter(x=>done.includes(x.id)).map(x=>x.label)}),[road,owner,date,work,notes,done]);
+
 const toggle=id=>Sd(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);
+
 function download(){const u=URL.createObjectURL(new Blob([record],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');
+
 a.href=u;
+
 a.download='road-cutting-restoration-enquiry.txt';
+
 a.click();
+
 URL.revokeObjectURL(u);
+
 Sm('Road-work enquiry note downloaded.')}return <main className="cg-page">
 <header className="cg-hero">
 <span className="cg-kicker">Public works · Utility coordination</span>
@@ -131,11 +142,17 @@ Sm('Road-work enquiry note downloaded.')}return <main className="cg-page">
 <div className="cg-actions">
 <button type="button" onClick={download}>Download work note</button>
 <button className="cg-secondary" type="button" onClick={()=>{Sr('');
+
 So('Not identified');
+
 Sdt('');
+
 Sw('Enquiry');
+
 Sn('');
+
 Sd([]);
+
 Sm('Worksheet cleared.')}}>Clear</button>
 </div>
 <p className="cg-status" aria-live="polite">{msg||'This guide does not issue permits or certify road restoration.'}</p>
