@@ -64,22 +64,16 @@ export default {
   ],
   "scenarios": [
     {
-      "title": "No tanker service is listed"
+      "title": "No tanker service is listed",
+      "response": "Ask the authority whether another department or ward channel is responsible."
     },
     {
-      "title": "Ask the authority whether another department or ward channel is responsible."
+      "title": "A private number promises delivery",
+      "response": "Verify the number on an official government website before sharing details or paying."
     },
     {
-      "title": "A private number promises delivery"
-    },
-    {
-      "title": "Verify the number on an official government website before sharing details or paying."
-    },
-    {
-      "title": "Shortage affects many areas"
-    },
-    {
-      "title": "Check district or municipal advisories and designated control-room contacts."
+      "title": "Shortage affects many areas",
+      "response": "Check district or municipal advisories and designated control-room contacts."
     }
   ],
   "sourceHints": [
