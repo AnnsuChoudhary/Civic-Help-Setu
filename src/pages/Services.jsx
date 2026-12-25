@@ -880,6 +880,22 @@ const Services = () => {
               Data Quality &amp; Version Lineage
             </Link>
             <Link
+              to="/crematorium-environmental-compliance"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Crematorium Environmental Information
+            </Link>
+            <Link
               to="/weighbridge-calibration-guide"
               style={{
                 padding: '0.55rem 1.25rem',
@@ -894,6 +910,22 @@ const Services = () => {
               }}
             >
               Weighbridge calibration &amp; measurement guide
+            </Link>
+            <Link
+              to="/agricultural-procurement-dispute"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Agricultural procurement dispute preparation
             </Link>
             <Link
               to="/utility-meter-evidence"
