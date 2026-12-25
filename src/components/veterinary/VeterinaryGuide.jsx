@@ -12,6 +12,7 @@ function Citation({ source }) {
     <p className="vet-source">
       <a href={source.url} target="_blank" rel="noopener noreferrer">{source.authority} ↗</a>
       {' · '}Checked <time>{source.checked}</time>
+      {source.accessUnconfirmed && <strong> · Link unavailable during last direct check. Confirm service details before travel.</strong>}
       {needsReview(source) && <strong> · Review overdue. Check the original before relying on this information.</strong>}
     </p>
   );
@@ -81,6 +82,7 @@ function Report({ area, offline }) {
 export default function VeterinaryGuide() {
   const [area, setArea] = useState('');
   const [type, setType] = useState('');
+  const [noticeType, setNoticeType] = useState('');
   const [offline, setOffline] = useState(() => typeof navigator !== 'undefined' && navigator.onLine === false);
   useEffect(() => {
     const update = () => setOffline(!navigator.onLine);
@@ -92,7 +94,7 @@ export default function VeterinaryGuide() {
     };
   }, []);
   const matches = findServices(area, type);
-  const localNotices = notices.filter(item => !area || item.places.includes(area));
+  const localNotices = notices.filter(item => (!area || item.places.includes(area)) && (!noticeType || item.kind === noticeType));
   return (
     <div className="container section vet-guide">
       <StandardPageHeader eyebrow="Animal welfare" eyebrowIcon={<PawPrint aria-hidden="true" />}
@@ -115,7 +117,7 @@ export default function VeterinaryGuide() {
               {types.map(value => <option key={value}>{value}</option>)}
             </select>
           </label>
-          <button type="button" className="btn btn-secondary" onClick={() => { setArea(''); setType(''); }}>Reset filters</button>
+          <button type="button" className="btn btn-secondary" onClick={() => { setArea(''); setType(''); setNoticeType(''); }}>Reset filters</button>
         </div>
         <p role="status">{matches.length ? matches.length + ' listings' : 'No matching listing. Check the local animal husbandry office or broaden the filters.'}</p>
         <div className="vet-grid">
@@ -134,7 +136,15 @@ export default function VeterinaryGuide() {
       <section>
         <h2>Animal-health notices</h2>
         <p>The service area filters these dated references. Check current orders with the local animal husbandry department. Missing notices do not establish that an area is clear.</p>
-        {!localNotices.length && <p role="status">No notice in this snapshot for the selected area.</p>}
+        <label>Notice source
+          <select value={noticeType} onChange={event => setNoticeType(event.target.value)}>
+            <option value="">All dated references</option>
+            <option value="district">District orders</option>
+            <option value="broadcast">Public broadcaster reports</option>
+            <option value="archive">Government archives</option>
+          </select>
+        </label>
+        <p role="status">{localNotices.length ? 'Matching references · ' + localNotices.length : 'No matching reference. Change the service area or notice source.'}</p>
         <div className="vet-grid">
           {localNotices.map(item => (
             <article key={item.title}>

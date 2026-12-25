@@ -49,3 +49,21 @@ it('only acknowledges confirmed private intake and sends no checklist or identit
     credentials: 'omit', body: JSON.stringify({ place: 'tis', kind: 'access' }),
   }));
 });
+
+it('distinguishes district orders, broadcast reports and archives across areas', () => {
+  render(<VeterinaryGuide />);
+  const source = screen.getByLabelText('Notice source');
+  fireEvent.change(source, { target: { value: 'district' } });
+  expect(screen.getByText(/Official district notice/)).toBeTruthy();
+  expect(screen.queryByText(/Chadayamangalam/)).toBeNull();
+  fireEvent.change(screen.getByLabelText('Service area'), { target: { value: 'kollam' } });
+  expect(screen.getByText(/No matching reference/)).toBeTruthy();
+  fireEvent.change(source, { target: { value: 'broadcast' } });
+  expect(screen.getByText(/Chadayamangalam/)).toBeTruthy();
+  expect(screen.getAllByText(/Link unavailable during/).length).toBeGreaterThan(0);
+  fireEvent.click(screen.getByText('Reset filters'));
+  expect(source.value).toBe('');
+  fireEvent.change(source, { target: { value: 'archive' } });
+  expect(screen.getByText(/archive cannot establish current conditions/)).toBeTruthy();
+  expect(screen.queryByText(/Official district notice/)).toBeNull();
+});

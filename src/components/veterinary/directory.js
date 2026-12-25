@@ -30,7 +30,7 @@ export function validObservation(body) {
 }
 
 function source(authority, url, reviewDays = 90) {
-  return { authority, url, checked, reviewDays };
+  return { authority, url, checked, reviewDays, accessUnconfirmed: authority === kerala };
 }
 
 export function needsReview(record, now = Date.now()) {
@@ -87,19 +87,19 @@ export function findServices(place, type) {
 export const notices = [
   {
     places: ['surguja'], date: '2026-12-03', title: 'Surguja · Sakalo, Ambikapur',
-    status: 'Official district notice',
+    kind: 'district', status: 'Official district notice',
     summary: 'The district published an avian influenza zone declaration following a positive finding. Confirm any changes with the district before acting.',
     source: source('Surguja District Administration', 'https://surguja.gov.in/en/document/following-an-investigation-into-avian-influenza-a-positive-report-has-been-received-consequently-the-area-within-a-1-kilometer-radius-of-the-government-poultry-farm-in-sakalo-ambikapur-is-declare/', 7),
   },
   {
     places: ['kollam'], date: '2026-12-22', title: 'Kollam · Chadayamangalam',
-    status: 'Public broadcaster report',
+    kind: 'broadcast', status: 'Public broadcaster report',
     summary: 'Akashvani reported laboratory confirmation of avian influenza. A district order has not been verified here.',
     source: source('Akashvani News', 'https://newsonair.gov.in/bird-flu-confirmed-in-kollam-district-of-keralam/', 7),
   },
   {
     places: ['alappuzha', 'kottayam'], date: '2021-01-06', title: 'Alappuzha and Kottayam',
-    status: 'Archived government confirmation',
+    kind: 'archive', status: 'Archived government confirmation',
     summary: 'The ministry reported avian influenza in ducks in January 2021. This archive cannot establish current conditions.',
     source: source('Ministry of Health and Family Welfare via PIB', 'https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1686569&lang=2&reg=48', 7),
   },
