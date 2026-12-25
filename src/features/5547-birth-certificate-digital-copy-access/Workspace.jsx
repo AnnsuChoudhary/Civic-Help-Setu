@@ -54,117 +54,117 @@ import React,{useMemo,useState}from'react'; import'./workspace.css'; import{buil
   URL.revokeObjectURL(u);
   Sm('Certificate access note downloaded. Use the official registrar portal for the actual record.')}
   return <main className="cg-page">
-header className="cg-hero">
-span className="cg-kicker">Civil registration · Digital certificate access
+<header className="cg-hero">
+<span className="cg-kicker">Civil registration · Digital certificate access
 </span>
-h1>{cfg.title}
-/h1>
-p>{cfg.summary}
-/p>
-div className="cg-alert" role="note">
-b>Official access only:</b> This page does not search birth records or download certificates. Use the issuing registrar's official portal and never enter full identity details or certificate numbers in this worksheet.
+<h1>{cfg.title}
+</h1>
+<p>{cfg.summary}
+</p>
+<div className="cg-alert" role="note">
+<b>Official access only:</b> This page does not search birth records or download certificates. Use the issuing registrar's official portal and never enter full identity details or certificate numbers in this worksheet.
 </div>
-div className="cg-progress">
-div>
-span>Preparation progress
+<div className="cg-progress">
+<div>
+<span>Preparation progress
 </span>
-b>{p.completed}/{p.total} · {p.percent}%</b>
-/div>
-div className="cg-track">
-i style={{width:p.percent+'%'}}/>
-/div>
-/div>
-/header>
-div className="cg-grid">
-section className="cg-main">
-article className="cg-card">
-span className="cg-kicker">01 · Locate the record
+<b>{p.completed}/{p.total} · {p.percent}%</b>
+</div>
+<div className="cg-track">
+<i style={{width:p.percent+'%'}}/>
+</div>
+</div>
+</header>
+<div className="cg-grid">
+<section className="cg-main">
+<article className="cg-card">
+<span className="cg-kicker">01 · Locate the record
 </span>
-h2>Digital copy access checklist
+<h2>Digital copy access checklist
 </h2>
-input className="cg-search" aria-label="Search checklist" value={q} onChange={e=>Sq(e.target.value)} placeholder="Search access steps…"/>{items.map(x=>
-label className={done.includes(x.id)?'cg-task done':'cg-task'} key={x.id}>
-input type="checkbox" checked={done.includes(x.id)} onChange={()=>toggle(x.id)}/>
-span>
-b>{x.label}
-/b>
-small>{x.detail}
-/small>
-/span>
-/label>)}{!items.length&&<p className="cg-muted">No matching steps.
+<input className="cg-search" aria-label="Search checklist" value={q} onChange={e=>Sq(e.target.value)} placeholder="Search access steps…"/>{items.map(x=>
+<label className={done.includes(x.id)?'cg-task done':'cg-task'} key={x.id}>
+<input type="checkbox" checked={done.includes(x.id)} onChange={()=>toggle(x.id)}/>
+<span>
+<b>{x.label}
+</b>
+<small>{x.detail}
+</small>
+</span>
+</label>)}{!items.length&&<p className="cg-muted">No matching steps.
 </p>}
-/article>
-article className="cg-card">
-span className="cg-kicker">02 · Ask the registrar
+</article>
+<article className="cg-card">
+<span className="cg-kicker">02 · Ask the registrar
 </span>
-h2>Questions to confirm
+<h2>Questions to confirm
 </h2>
-ul>{cfg.prompts.map(x=>
-li key={x}>{x}
-/li>)}
-/ul>
-/article>
-article className="cg-card">
-span className="cg-kicker">03 · Record the access route
+<ul>{cfg.prompts.map(x=>
+<li key={x}>{x}
+</li>)}
+</ul>
+</article>
+<article className="cg-card">
+<span className="cg-kicker">03 · Record the access route
 </span>
-h2>Certificate access worksheet
+<h2>Certificate access worksheet
 </h2>
-div className="cg-fields">
-label>Registrar / issuing authority<input value={registrar} onChange={e=>Sr(e.target.value)} maxLength={140}/>
-/label>
-label>Municipality / district<input value={locality} onChange={e=>Sl(e.target.value)} maxLength={140}/>
-/label>
-label>Date portal checked<input type="date" value={date} onChange={e=>Sdt(e.target.value)}/>
-/label>
-label>Access status<select value={status} onChange={e=>Ss(e.target.value)}>
-option>Not checked</option>
-option>Official portal located</option>
-option>Digital entry available</option>
-option>Legacy record search required</option>
-option>Certified copy request required</option>
-option>Record not found — registrar enquiry</option>
-/select>
-/label>
-label className="cg-wide">Portal name / non-sensitive response<textarea value={notes} onChange={e=>Sn(e.target.value)} maxLength={900} placeholder="Record the official portal name, update date and instructions. Do not enter names, registration numbers or identity data."/>
-/label>
-/div>
-div className="cg-actions">
-button type="button" onClick={download}>Download access note</button>
-button className="cg-secondary" type="button" onClick={()=>{Sr('');
+<div className="cg-fields">
+<label>Registrar / issuing authority<input value={registrar} onChange={e=>Sr(e.target.value)} maxLength={140}/>
+</label>
+<label>Municipality / district<input value={locality} onChange={e=>Sl(e.target.value)} maxLength={140}/>
+</label>
+<label>Date portal checked<input type="date" value={date} onChange={e=>Sdt(e.target.value)}/>
+</label>
+<label>Access status<select value={status} onChange={e=>Ss(e.target.value)}>
+<option>Not checked</option>
+<option>Official portal located</option>
+<option>Digital entry available</option>
+<option>Legacy record search required</option>
+<option>Certified copy request required</option>
+<option>Record not found — registrar enquiry</option>
+</select>
+</label>
+<label className="cg-wide">Portal name / non-sensitive response<textarea value={notes} onChange={e=>Sn(e.target.value)} maxLength={900} placeholder="Record the official portal name, update date and instructions. Do not enter names, registration numbers or identity data."/>
+</label>
+</div>
+<div className="cg-actions">
+<button type="button" onClick={download}>Download access note</button>
+<button className="cg-secondary" type="button" onClick={()=>{Sr('');
   Sl('');
   Sdt('');
   Ss('Not checked');
   Sn('');
   Sd([]);
   Sm('Worksheet cleared.')}}>Clear</button>
-/div>
-p className="cg-status" aria-live="polite">{msg||'No birth record is searched, retrieved, verified or downloaded by this workspace.'}
-/p>
-/article>
-/section>
-aside className="cg-side">
-article className="cg-card">
-h2>Official sources
+</div>
+<p className="cg-status" aria-live="polite">{msg||'No birth record is searched, retrieved, verified or downloaded by this workspace.'}
+</p>
+</article>
+</section>
+<aside className="cg-side">
+<article className="cg-card">
+<h2>Official sources
 </h2>
-ul>{cfg.verify.map(x=>
-li key={x}>{x}
-/li>)}
-/ul>
-/article>
-article className="cg-card">
-h2>Certificate safety
+<ul>{cfg.verify.map(x=>
+<li key={x}>{x}
+</li>)}
+</ul>
+</article>
+<article className="cg-card">
+<h2>Certificate safety
 </h2>
-ul>
-li>Use the issuing authority's official domain.
+<ul>
+<li>Use the issuing authority's official domain.
 </li>
-li>Do not upload certificates to unofficial websites.
+<li>Do not upload certificates to unofficial websites.
 </li>
-li>Verify QR or digital-signature instructions independently.
+<li>Verify QR or digital-signature instructions independently.
 </li>
-li>Keep the downloaded document private.
+<li>Keep the downloaded document private.
 </li>
-/ul>
-/article>
-/aside>
-/div>
-/main>}
+</ul>
+</article>
+</aside>
+</div>
+</main>}
