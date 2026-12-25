@@ -161,6 +161,7 @@ import footpathResolution from "./_lib/handlers/footpath-resolution.js";
 import challanReview from "./_lib/handlers/traffic-echallan-review.js";
 
 import apprenticeshipDisputeReview from "./_lib/handlers/apprenticeship-dispute-review.js";
+import foodInspectionTracker from "./_lib/handlers/food-safety-inspection-tracker.js";
 
 import waterQualityNavigator from "./_lib/handlers/drinking-water-quality-navigator.js";
 import schoolMealOversight from "./_lib/handlers/school-meal-oversight.js";
@@ -326,6 +327,7 @@ const baseHandlers = {
   "traffic-echallan-review": challanReview,
 
   "apprenticeship-dispute-review": apprenticeshipDisputeReview,
+  "food-safety-inspection-tracker": foodInspectionTracker,
 
   "drinking-water-quality-navigator": waterQualityNavigator,
   "school-meal-oversight": schoolMealOversight,
@@ -892,6 +894,7 @@ export function createApiDispatcher({
       if (routeHandler === shelterReadiness) return await shelterReadiness(req, res);
 
       if (routeHandler === civilSourceReview) return await civilSourceReview(req, res);
+      if (routeHandler === foodInspectionTracker) return await foodInspectionTracker(req, res);
 
       if (routeHandler === deviceSourceReview) return await deviceSourceReview(req, res);
 
