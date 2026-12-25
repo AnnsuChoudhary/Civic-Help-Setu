@@ -148,6 +148,7 @@ import agentToolRegistry from "./_lib/handlers/agent-tool-registry.js";
 import boardClaims from "./_lib/handlers/construction-worker-claims.js";
 import agentMemoryScope from "./_lib/handlers/agent-memory-scope.js";
 import challanReview from "./_lib/handlers/traffic-echallan-review.js";
+import roadSafetyAuditReview from "./_lib/handlers/road-safety-audit-review.js";
 import agentApprovalInbox from "./_lib/handlers/agent-approval-inbox.js";
 import workerSupport from "./_lib/handlers/domestic-worker-support.js";
 import civicAgentEval from "./_lib/handlers/civic-agent-eval.js";
@@ -292,6 +293,7 @@ const baseHandlers = {
   "construction-worker-claims": boardClaims,
   "agent-memory-scope": agentMemoryScope,
   "traffic-echallan-review": challanReview,
+  "road-safety-audit-review": roadSafetyAuditReview,
   "agent-approval-inbox": agentApprovalInbox,
   "domestic-worker-support": workerSupport,
   "civic-agent-eval": civicAgentEval,
