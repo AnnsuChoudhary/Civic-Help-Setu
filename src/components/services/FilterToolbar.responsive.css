@@ -303,3 +303,10 @@
     transition: none;
   }
 }
+
+.service-filter-drawer__footer { display: none; }
+@media (max-width: 640px) {
+ .service-filter-drawer__footer { display:flex; position:sticky; bottom:0; gap:.65rem; margin:.85rem -1rem -1rem; padding:.8rem 1rem calc(.8rem + env(safe-area-inset-bottom)); border-top:1px solid var(--border-main); background:var(--bg-card,var(--bg-main)); }
+ .service-filter-drawer__footer > * { flex:1; min-height:2.75rem; }
+ .service-filter-drawer__reset { border:1px solid var(--border-main); border-radius:999px; background:transparent; color:var(--text-primary); font:inherit; font-weight:700; }
+}
