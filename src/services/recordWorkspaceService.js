@@ -796,6 +796,14 @@ export function buildPacket(ws, state, { today, evidence = [], ticked = {}, rout
     out.push(`   Source: ${cite}`);
   });
 
+  if (ws.noticeCatalogue?.notices?.length) {
+    out.push('', 'STATE NOTICE HISTORY', line());
+    for (const n of ws.noticeCatalogue.notices) {
+      const source = ws.sources.find((s) => s.id === n.source);
+      out.push(`- ${n.reference} (${n.state}), portal date ${n.issued}, listed ${n.from} to ${n.to}: ${n.scope}. ${n.note}`);
+      if (source) out.push(`  ${source.url} (checked ${source.checkedOn})`);
+    }
+  }
   out.push('', 'SOURCES', line());
   for (const s of ws.sources) out.push(`- ${s.label}: ${s.url} (checked ${s.checkedOn}). ${s.covers}`);
   out.push(`Jurisdiction: ${ws.jurisdiction}`);
