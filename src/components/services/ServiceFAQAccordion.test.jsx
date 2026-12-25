@@ -8,6 +8,11 @@ vi.mock('../../services/faqService', () => ({
     question: 'How do I check the application status?',
     answer: 'Use the official department tracking page.',
     category: 'Applications',
+  }, {
+    id: 'faq-documents',
+    question: 'Which documents should I prepare?',
+    answer: 'Check the official checklist before applying.',
+    category: 'Documents',
   }],
   voteFaqHelpful: () => ({}),
   getUserFaqVotes: () => ({}),
