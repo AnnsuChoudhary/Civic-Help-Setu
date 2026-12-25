@@ -169,6 +169,9 @@ export default function CivicIssueCategoryGuidePage({ actor: actorProp }) {
             Never put Aadhaar, PAN, OTP or passwords in a complaint. In an emergency call 112.
           </p>
           <p style={{ margin: '0.5rem 0 0' }}><Link to="/services" style={{ color: 'var(--accent-main)' }}>Back to service guides</Link></p>
+          <Link to="/learn/municipal-vector-control" style={{ color: 'var(--accent-main)' }}>
+            Track stagnant water and repeat mosquito-control requests
+          </Link>
         </header>
 
         {status === 'loading' && <p role="status" aria-live="polite" className="glass-panel" style={panel}>Loading the guide...</p>}
