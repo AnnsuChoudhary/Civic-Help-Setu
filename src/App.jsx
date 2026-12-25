@@ -73,6 +73,7 @@ const PropertyTaxObjectionGuide = lazy(() => import('./pages/PropertyTaxObjectio
 const SewerSepticServiceGuidePage = lazy(() => import('./pages/SewerSepticServiceGuidePage'));
 const MunicipalWaterConnectionGuidePage = lazy(() => import('./pages/MunicipalWaterConnectionGuidePage'));
 const MunicipalStormwaterGuidePage = lazy(() => import('./pages/MunicipalStormwaterGuidePage'));
+const StormwaterAccountabilityPage = lazy(() => import('./pages/StormwaterAccountabilityPage'));
 const BuildingPlanApprovalGuide = lazy(() => import('./pages/BuildingPlanApprovalGuide'));
 const OccupancyCompletionCertificateGuide = lazy(() => import('./pages/OccupancyCompletionCertificateGuide'));
 const LandMutationFollowupGuide = lazy(() => import('./pages/LandMutationFollowupGuide'));
@@ -803,6 +804,8 @@ function AppRoot() {
                             <Route path="/flood-board" element={<UpFloodResponseBoard />} />
                             <Route path="/up-floods" element={<UpFloodResponseBoard />} />
                             <Route path="/waterlogging" element={<UpFloodResponseBoard />} />
+                            <Route path="/stormwater-accountability" element={<StormwaterAccountabilityPage />} />
+                            <Route path="/urban-flood-accountability" element={<StormwaterAccountabilityPage />} />
 
                             {/* Counter journey simulator — public catalogue, evaluable for any citizen */}
                             <Route path="/counter-journey" element={<CounterJourney />} />

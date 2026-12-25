@@ -2220,6 +2220,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/stormwater-accountability',
+                activeTarget: '/stormwater-accountability',
+                label: t('nav.stormwaterAccountability', 'Stormwater Accountability'),
+                icon: Droplets
+              })}
+
+              {renderNavLink({
                 to: '/school-zone-safety',
                 label: t('nav.schoolZoneSafety', 'School Zone Safety'),
                 icon: School
