@@ -1,7 +1,4 @@
-import React,{useMemo,useState}from'react';
-  import'./workspace.css';
-  import{buildRecord,getProgress,matchesQuery}from'./engine.js';
-  const cfg={
+import React,{useMemo,useState}from'react'; import'./workspace.css'; import{buildRecord,getProgress,matchesQuery}from'./engine.js'; const cfg={
   "title": "Public Birth Certificate Download Availability and Digital Copy Access Guide",
   "summary": "Help residents identify the official birth-certificate portal, check whether a digital copy is available and prepare for an access or correction enquiry. Availability and verification methods depend on the registering authority and record period.",
   "tasks": [
@@ -13,8 +10,7 @@ import React,{useMemo,useState}from'react';
     {
       "id": "portal",
       "label": "Find the official certificate access portal",
-      "detail": "Use the State/UT civil registration portal or local authority site;
-  avoid third-party download pages."
+      "detail": "Use the State/UT civil registration portal or local authority site; avoid third-party download pages."
     },
     {
       "id": "record",
@@ -54,15 +50,7 @@ import React,{useMemo,useState}from'react';
     "Official certificate verification instructions and QR / digital-signature guidance",
     "National Government Services Portal as a discovery starting point"
   ]
-};
-  export default function Workspace(){const[q,Sq]=useState(''),[done,Sd]=useState([]),[registrar,Sr]=useState(''),[locality,Sl]=useState(''),[date,Sdt]=useState(''),[status,Ss]=useState('Not checked'),[notes,Sn]=useState(''),[msg,Sm]=useState('');
-  const p=getProgress(cfg.tasks,done),items=useMemo(()=>cfg.tasks.filter(x=>matchesQuery(x,q)),[q]),record=useMemo(()=>buildRecord({title:cfg.title,place:registrar,authority:locality,date,category:status,notes,completed:cfg.tasks.filter(x=>done.includes(x.id)).map(x=>x.label)}),[registrar,locality,date,status,notes,done]);
-  const toggle=id=>Sd(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);
-  function download(){const u=URL.createObjectURL(new Blob([record],{type:'text/plain;
-  charset=utf-8'})),a=document.createElement('a');
-  a.href=u;
-  a.download='birth-certificate-digital-access-notes.txt';
-  a.click();
+}; export default function Workspace(){const[q,Sq]=useState(''),[done,Sd]=useState([]),[registrar,Sr]=useState(''),[locality,Sl]=useState(''),[date,Sdt]=useState(''),[status,Ss]=useState('Not checked'),[notes,Sn]=useState(''),[msg,Sm]=useState(''); const p=getProgress(cfg.tasks,done),items=useMemo(()=>cfg.tasks.filter(x=>matchesQuery(x,q)),[q]),record=useMemo(()=>buildRecord({title:cfg.title,place:registrar,authority:locality,date,category:status,notes,completed:cfg.tasks.filter(x=>done.includes(x.id)).map(x=>x.label)}),[registrar,locality,date,status,notes,done]); const toggle=id=>Sd(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]); function download(){const u=URL.createObjectURL(new Blob([record],{type:'text/plain; charset=utf-8'})),a=document.createElement('a'); a.href=u; a.download='birth-certificate-digital-access-notes.txt'; a.click();
   URL.revokeObjectURL(u);
   Sm('Certificate access note downloaded. Use the official registrar portal for the actual record.')}
   return <main className="cg-page">
