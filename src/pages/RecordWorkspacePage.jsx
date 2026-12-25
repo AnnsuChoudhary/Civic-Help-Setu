@@ -484,6 +484,9 @@ export function RecordWorkspace({ workspace: ws, storage = safeStorage(), today 
         <p><Link to="/learn/workspaces">All record workspaces</Link></p>
         <h1>{ws.title}</h1>
         <p>{ws.summary}</p>
+        {ws.slug === 'school-meal-service-record' && (
+          <p><Link to="/learn/school-meal-oversight">Review meal delivery, hygiene and follow-up</Link></p>
+        )}
         {ws.quickExit && (
           <p>
             <button type="button" className="btn btn-primary" onClick={quickExit}>Leave this page quickly</button>{' '}
