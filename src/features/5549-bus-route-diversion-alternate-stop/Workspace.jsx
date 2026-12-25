@@ -1,7 +1,4 @@
-import React,{useMemo,useState}from'react';
-  import'./workspace.css';
-  import{buildRecord,getProgress,matchesQuery}from'./engine.js';
-  const cfg={
+import React,{useMemo,useState}from'react'; import'./workspace.css'; import{buildRecord,getProgress,matchesQuery}from'./engine.js'; const cfg={
   "title": "Public Bus Route Diversion Notice and Alternate Stop Finder",
   "summary": "Help passengers interpret an official bus diversion notice and prepare to identify alternate stops and accessible connections. This is not a live vehicle tracker or real-time route map.",
   "tasks": [
@@ -18,8 +15,7 @@ import React,{useMemo,useState}from'react';
     {
       "id": "stop",
       "label": "Identify the nearest alternate stop",
-      "detail": "Use the operator's official route map or notice;
-  verify both directions separately."
+      "detail": "Use the operator's official route map or notice; verify both directions separately."
     },
     {
       "id": "access",
@@ -54,15 +50,7 @@ import React,{useMemo,useState}from'react';
     "Official accessible transport information",
     "Operator service alert channel and latest restoration notice"
   ]
-};
-  export default function Workspace(){const[q,Sq]=useState(''),[done,Sd]=useState([]),[route,Sr]=useState(''),[area,Sa]=useState(''),[date,Sdt]=useState(''),[status,Ss]=useState('Not checked'),[notes,Sn]=useState(''),[msg,Sm]=useState('');
-  const p=getProgress(cfg.tasks,done),items=useMemo(()=>cfg.tasks.filter(x=>matchesQuery(x,q)),[q]),record=useMemo(()=>buildRecord({title:cfg.title,place:route,authority:area,date,category:status,notes,completed:cfg.tasks.filter(x=>done.includes(x.id)).map(x=>x.label)}),[route,area,date,status,notes,done]);
-  const toggle=id=>Sd(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);
-  function download(){const u=URL.createObjectURL(new Blob([record],{type:'text/plain;
-  charset=utf-8'})),a=document.createElement('a');
-  a.href=u;
-  a.download='bus-diversion-travel-check.txt';
-  a.click();
+}; export default function Workspace(){const[q,Sq]=useState(''),[done,Sd]=useState([]),[route,Sr]=useState(''),[area,Sa]=useState(''),[date,Sdt]=useState(''),[status,Ss]=useState('Not checked'),[notes,Sn]=useState(''),[msg,Sm]=useState(''); const p=getProgress(cfg.tasks,done),items=useMemo(()=>cfg.tasks.filter(x=>matchesQuery(x,q)),[q]),record=useMemo(()=>buildRecord({title:cfg.title,place:route,authority:area,date,category:status,notes,completed:cfg.tasks.filter(x=>done.includes(x.id)).map(x=>x.label)}),[route,area,date,status,notes,done]); const toggle=id=>Sd(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]); function download(){const u=URL.createObjectURL(new Blob([record],{type:'text/plain; charset=utf-8'})),a=document.createElement('a'); a.href=u; a.download='bus-diversion-travel-check.txt'; a.click();
   URL.revokeObjectURL(u);
   Sm('Diversion travel check downloaded. Re-check the operator notice before leaving.')}
   return <main className="cg-page">
