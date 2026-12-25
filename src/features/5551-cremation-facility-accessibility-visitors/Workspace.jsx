@@ -1,7 +1,4 @@
-import React,{useMemo,useState}from'react';
-  import'./workspace.css';
-  import{buildRecord,getProgress,matchesQuery}from'./engine.js';
-  const cfg={
+import React,{useMemo,useState}from'react'; import'./workspace.css'; import{buildRecord,getProgress,matchesQuery}from'./engine.js'; const cfg={
   "title": "Public Cremation Facility Accessibility and Visitor Information Directory",
   "summary": "Prepare an enquiry about visitor access, mobility support, public facilities and published information at a cremation facility. Local facility arrangements must be confirmed with the managing authority.",
   "tasks": [
@@ -53,15 +50,7 @@ import React,{useMemo,useState}from'react';
     "District administration public facility directory",
     "Official local grievance / accessibility feedback channel"
   ]
-};
-  export default function Workspace(){const[q,Sq]=useState(''),[done,Sd]=useState([]),[facility,Sf]=useState(''),[locality,Sl]=useState(''),[date,Sdt]=useState(''),[status,Ss]=useState('Not checked'),[notes,Sn]=useState(''),[msg,Sm]=useState('');
-  const p=getProgress(cfg.tasks,done),items=useMemo(()=>cfg.tasks.filter(x=>matchesQuery(x,q)),[q]),record=useMemo(()=>buildRecord({title:cfg.title,place:facility,authority:locality,date,category:status,notes,completed:cfg.tasks.filter(x=>done.includes(x.id)).map(x=>x.label)}),[facility,locality,date,status,notes,done]);
-  const toggle=id=>Sd(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);
-  function download(){const u=URL.createObjectURL(new Blob([record],{type:'text/plain;
-  charset=utf-8'})),a=document.createElement('a');
-  a.href=u;
-  a.download='cremation-facility-accessibility-notes.txt';
-  a.click();
+}; export default function Workspace(){const[q,Sq]=useState(''),[done,Sd]=useState([]),[facility,Sf]=useState(''),[locality,Sl]=useState(''),[date,Sdt]=useState(''),[status,Ss]=useState('Not checked'),[notes,Sn]=useState(''),[msg,Sm]=useState(''); const p=getProgress(cfg.tasks,done),items=useMemo(()=>cfg.tasks.filter(x=>matchesQuery(x,q)),[q]),record=useMemo(()=>buildRecord({title:cfg.title,place:facility,authority:locality,date,category:status,notes,completed:cfg.tasks.filter(x=>done.includes(x.id)).map(x=>x.label)}),[facility,locality,date,status,notes,done]); const toggle=id=>Sd(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]); function download(){const u=URL.createObjectURL(new Blob([record],{type:'text/plain; charset=utf-8'})),a=document.createElement('a'); a.href=u; a.download='cremation-facility-accessibility-notes.txt'; a.click();
   URL.revokeObjectURL(u);
   Sm('Visitor accessibility note downloaded. Confirm details with the facility.')}
   return <main className="cg-page">
