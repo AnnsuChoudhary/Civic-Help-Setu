@@ -426,6 +426,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated device-local school transfer checklist progress and sanitized preparation notes (zero OTPs, passwords, Aadhaar, or student PII)'
   },
+  'chs_school_continuity_planner_v1': {
+    owner: 'Features/SchoolContinuityPlanner',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Local-only drafts saved only with explicit consent; supports per-child reset, JSON export, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated multi-child isolated school transfer continuity checklists, subject mappings, and timeline drafts (no Aadhaar, OTPs, passwords, phone numbers, emails, or student IDs)'
+  },
   'chs_scholarship_reconciliation_v1': {
     owner: 'Civic/ScholarshipReconciliationWorkspace',
     storageType: 'localStorage',
