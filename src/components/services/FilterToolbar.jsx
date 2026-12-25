@@ -46,6 +46,7 @@ const FilterToolbar = ({
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [activeSuggestion, setActiveSuggestion] = useState(-1);
   const [voicePanelOpen, setVoicePanelOpen] = useState(false);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const suggestionListId = 'service-search-suggestions';
   const voice = useVoiceSearch();
 
@@ -443,6 +444,11 @@ const FilterToolbar = ({
           <span className="service-filter-drawer__action">{mobileFiltersOpen ? 'Hide filters' : 'Show filters'}</span>
         </button>
         <div id="service-filter-drawer-content" className="service-filter-drawer__content">
+      <button type="button" className="mobile-filter-drawer-trigger" aria-expanded={mobileFiltersOpen} aria-controls="service-mobile-filter-drawer" onClick={() => setMobileFiltersOpen((open) => !open)}>
+        <span>Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}</span>
+        <span>{mobileFiltersOpen ? 'Close filters' : 'Open filters'}</span>
+      </button>
+      <div id="service-mobile-filter-drawer" className={`mobile-filter-drawer-panel${mobileFiltersOpen ? ' is-open' : ''}`} aria-label="Service filter options" aria-hidden={!mobileFiltersOpen}>
       {/* Middle Filter Group: Department & Geographic Jurisdiction */}
       <div
         className="filter-group-row"
