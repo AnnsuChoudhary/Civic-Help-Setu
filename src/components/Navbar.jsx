@@ -1804,6 +1804,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: HelpCircle
               })}
               {renderNavLink({to: '/apprenticeship-profile-correction', activeTarget: '/apprenticeship-profile-correction', label: 'Apprenticeship Profile Correction', icon: BookOpen})}
+              {renderNavLink({to: '/apprenticeship-certificate-navigator', activeTarget: '/apprenticeship-certificate-navigator', label: 'Apprenticeship Certificate Navigator', icon: ShieldCheck})}
 
               {renderNavLink({
                 to: '/citizen-drafts',
