@@ -49,9 +49,8 @@
     "migrantWelfarePortability": "Migrant Welfare Portability",
     "gharaundaGuide": "Gharaunda Adult Group-Home Guide",
     "labourRightsScenario": "Labour Rights Scenario Engine",
-
     "parkingFeeDispute": "Parking Fee & Receipt Check",
-
+    "stormwaterAccountability": "Stormwater Accountability",
     "cooperativeHousing": "Cooperative Housing & Registrar",
     "dataQualityPortal": "Public Data Quality & Lineage",
     "weighbridgeCalibration": "Weighbridge & Market Measurement",
@@ -62,7 +61,6 @@
     "benefitPaymentReversal": "Benefit Payment Reversal Assistant",
     "womenDisabilitySupport": "Women & Disability Support",
     "caregiverBenefits": "Caregiver Benefit Directory",
-
     "signIn": "Sign In",
     "signOut": "Sign Out",
     "toggleTheme": "Toggle Theme"
@@ -434,7 +432,6 @@
       "pdsSummary": "Scenario temporarily paused while state Food & Civil Supplies grievance notification timelines undergo source-date verification.",
       "pdsSummary_plain": "This practice notice is paused while reviewers confirm the latest official timelines."
     }
-
   },
   "parkingDispute": {
     "eyebrow": "Parking Fee & Receipt Check",
@@ -449,7 +446,6 @@
     "tabReview": "Maintainer Review",
     "sourcesHeading": "Search Official Parking Tariffs & Grievance Channels",
     "searchLabel": "Search phrase, authority, city, or ID"
-
   },
   "climateTownPlanner": {
     "eyebrow": "Inclusive Urban Resilience Simulation",
@@ -646,7 +642,19 @@
       "lineage": "3. Version Lineage & Diffs",
       "correction": "4. Correction Prep & Governance"
     }
-
+  },
+  "stormwaterAccountability": {
+    "eyebrow": "Urban Flooding & Stormwater Drainage Accountability",
+    "badge": "No complaints submitted here",
+    "title": "Urban Flooding & Stormwater Drainage Incident Accountability Network",
+    "subtitle": "Connect resident observations, rainfall context checks, ward and inter-agency responsibility, work order tracking, and private evidence into an auditable civic preparation workflow.",
+    "subtitlePlain": "Check official flood and drain offices, note what you saw safely, keep photos private on your device, and build a clear draft note to copy or print.",
+    "tabSources": "Sources & Authorities",
+    "tabIncident": "Incident & Evidence",
+    "tabSummary": "Summary & Checklist",
+    "tabCorrection": "Report Record Issue",
+    "tabReview": "Maintainer Review",
+    "searchLabel": "Search phrase, authority, state/city, category, or ID"
   },
   "toiletAuditNetwork": {
     "eyebrow": "Civic Sanitation Audit Network · #4317",
@@ -735,9 +743,24 @@
     "privateBoundary": "For a private buyer, this worksheet does not identify an authority or interpret contract terms. Use the written terms and verify any outside route with the relevant official source.",
     "reviewBoundary": "Official source records change only through a maintainer-reviewed code change with a dated primary source and an appended history entry. User observations are never promoted to official facts.",
     "offlineNote": "The source directory and worksheet work without live data requests. External portals require connectivity; if a portal is unavailable, verify its current status later. No source ingestion or submission occurs automatically.",
-    "freshness": { "unknown": "Verification date unknown", "future-dated": "Verification date needs review", "stale": "Source review overdue" },
-    "channels": { "regulatedMarket": "Regulated market / mandi", "publicProcurement": "Public procurement agency", "privateBuyer": "Private buyer", "unknown": "Not sure / not identified" },
-    "types": { "weighment": "Weighment or quantity", "quality": "Quality or grading", "deduction": "Deduction or rejection", "payment": "Payment timeline", "records": "Missing or conflicting records" },
+    "freshness": {
+      "unknown": "Verification date unknown",
+      "future-dated": "Verification date needs review",
+      "stale": "Source review overdue"
+    },
+    "channels": {
+      "regulatedMarket": "Regulated market / mandi",
+      "publicProcurement": "Public procurement agency",
+      "privateBuyer": "Private buyer",
+      "unknown": "Not sure / not identified"
+    },
+    "types": {
+      "weighment": "Weighment or quantity",
+      "quality": "Quality or grading",
+      "deduction": "Deduction or rejection",
+      "payment": "Payment timeline",
+      "records": "Missing or conflicting records"
+    },
     "evidence": {
       "procurement-or-auction-slip": "Procurement, auction, or lot slip",
       "weighment-record": "Weighment slip or receipt",

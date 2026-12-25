@@ -96,6 +96,7 @@ import migrantPortabilitySourceReviews from "./_lib/handlers/migrant-portability
 import waterTankerReports from "./_lib/handlers/water-tanker-reports.js";
 
 import parkingFeeDispute from "./_lib/handlers/parking-fee-dispute.js";
+import stormwaterAccountability from "./_lib/handlers/stormwater-accountability.js";
 
 import clinicalEstablishmentReports from "./_lib/handlers/clinical-establishment-reports.js";
 import publicChildcareReports from "./_lib/handlers/public-childcare-reports.js";
@@ -153,6 +154,7 @@ import agentToolRegistry from "./_lib/handlers/agent-tool-registry.js";
 import boardClaims from "./_lib/handlers/construction-worker-claims.js";
 import agentMemoryScope from "./_lib/handlers/agent-memory-scope.js";
 import challanReview from "./_lib/handlers/traffic-echallan-review.js";
+import anganwadiSupply from "./_lib/handlers/anganwadi-supply-monitor.js";
 import agentApprovalInbox from "./_lib/handlers/agent-approval-inbox.js";
 import workerSupport from "./_lib/handlers/domestic-worker-support.js";
 import civicAgentEval from "./_lib/handlers/civic-agent-eval.js";
@@ -298,6 +300,7 @@ const baseHandlers = {
   "construction-worker-claims": boardClaims,
   "agent-memory-scope": agentMemoryScope,
   "traffic-echallan-review": challanReview,
+  "anganwadi-supply-monitor": anganwadiSupply,
   "agent-approval-inbox": agentApprovalInbox,
   "domestic-worker-support": workerSupport,
   "civic-agent-eval": civicAgentEval,
@@ -422,6 +425,7 @@ const baseHandlers = {
   "water-tanker-reports": waterTankerReports,
 
   "parking-fee-dispute": parkingFeeDispute,
+  "stormwater-accountability": stormwaterAccountability,
 
   "clinical-establishment-reports": clinicalEstablishmentReports,
   "public-childcare-reports": publicChildcareReports,
@@ -727,6 +731,7 @@ export function createApiDispatcher({
       "civic-agent-eval",
       "ai-hallucination-reports",
       "agent-memory-scope",
+      "anganwadi-supply-monitor",
       "agent-approval-inbox",
       "grievance-department-routing",
       "complaint-triage",
@@ -738,6 +743,7 @@ export function createApiDispatcher({
       "roadwork-notices",
       "water-point-locator",
       "parking-fee-dispute",
+      "stormwater-accountability",
       "tree-plantation-survival",
       "tree-health-reports",
       "park-maintenance-schedule",
