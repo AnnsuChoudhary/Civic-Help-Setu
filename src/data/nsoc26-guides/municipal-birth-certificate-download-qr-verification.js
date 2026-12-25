@@ -64,22 +64,16 @@ export default {
   ],
   "scenarios": [
     {
-      "title": "Certificate has no QR"
+      "title": "Certificate has no QR",
+      "response": "Use the authority's published manual or online verification method; absence of QR is not by itself proof of invalidity."
     },
     {
-      "title": "Use the authority's published manual or online verification method; absence of QR is not by itself proof of invalidity."
+      "title": "QR opens an unfamiliar site",
+      "response": "Close it and confirm the domain through the registrar's official website."
     },
     {
-      "title": "QR opens unfamiliar site"
-    },
-    {
-      "title": "Close it and confirm the domain through the registrar's official site."
-    },
-    {
-      "title": "QR result differs"
-    },
-    {
-      "title": "Stop and contact the registrar through its verified channel."
+      "title": "QR result differs",
+      "response": "Stop and contact the registrar through its verified channel."
     }
   ],
   "sourceHints": [
@@ -111,10 +105,10 @@ export default {
         "required": true,
         "options": [
           "Official QR supported",
-          " No QR present",
-          " Unrecognised destination",
-          " Result mismatch",
-          " Unsure"
+          "No QR present",
+          "Unrecognised destination",
+          "Result mismatch",
+          "Unsure"
         ],
         "placeholder": ""
       },
@@ -130,6 +124,11 @@ export default {
       "Confirm issuing registrar and download portal.",
       "Use QR only if the authority documents the feature.",
       "If destination or record is inconsistent, stop and contact the registrar."
-    ]
+    ],
+    "qrVerification": {
+      "heading": "Check a certificate QR image",
+      "description": "If the issuing authority supports QR verification, upload a clear image or screenshot of the QR code. Decoding happens in this browser session only; the image is not uploaded. A decoded result is not proof of authenticity—confirm the destination with the registrar.",
+      "privacyNote": "Do not upload a full certificate image if it contains personal details. Crop to the QR code only."
+    }
   }
 };
