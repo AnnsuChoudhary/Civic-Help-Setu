@@ -10,7 +10,7 @@ import { redactPersonalData, redactSecrets } from '../../utils/dataMinimization.
 
 const IFSC_REGEX = /\b[A-Z]{4}0[A-Z0-9]{6}\b/gi;
 const UPI_REGEX = /\b[A-Za-z0-9._-]{2,}@(?:ok[a-z]+|ybl|ibl|axl|paytm|upi|apl|sbi|hdfcbank|icici|axisbank|kotak|federal|barodampay|pnb|boi|cnrb)\b/gi;
-const BANK_ACCOUNT_REGEX = /\b\d{9,18}\b/g;
+const BANK_ACCOUNT_REGEX = /\b(?:\d[\s-]?){9,17}\d\b/g;
 
 export function isSafeHttpUrl(value) {
   if (!value || typeof value !== 'string') return false;
@@ -109,14 +109,40 @@ export function maskSensitiveText(text) {
 }
 
 /**
+ * Masks embedded PII/bank details inside survey token/register fields without
+ * stripping legitimate SRV-/GRV-/TKN- survey reference prefixes.
+ */
+function maskSurveyIdField(value) {
+  if (value === null || value === undefined) return '';
+  const raw = String(value);
+  const placeholders = [];
+  const shielded = raw.replace(/\b(?:SRV|GRV|TKN)-[A-Z0-9-]{4,}\b/gi, (match) => {
+    const token = `__SVCW_REF_${placeholders.length}__`;
+    placeholders.push(match);
+    return token;
+  });
+  let masked = maskSensitiveText(shielded);
+  placeholders.forEach((orig, idx) => {
+    masked = masked.replace(`__SVCW_REF_${idx}__`, orig);
+  });
+  return masked;
+}
+
+/**
  * Produces a masked copy of a vendor case suitable for JSON, text, or print export.
  * Tracks every field name that contained sensitive input and was masked.
  */
 export function maskCaseForExport(record = {}) {
-  const maskedFields = [];
+  const maskedFields = new Set();
   const mark = (field, raw, masked) => {
-    if (String(raw ?? '').trim()) maskedFields.push(field);
+    if (String(raw ?? '').trim()) maskedFields.add(field);
     return masked;
+  };
+  const maskTextField = (field, raw, fn = maskSensitiveText) => {
+    const original = String(raw ?? '');
+    const safe = fn(original);
+    if (safe !== original) maskedFields.add(field);
+    return safe;
   };
 
   const maskedIdentityRef = mark('identityRef', record.identityRef, maskIdentityRef(record.identityRef));
@@ -125,29 +151,26 @@ export function maskCaseForExport(record = {}) {
   const maskedUpiRef = mark('upiRef', record.upiRef, maskUpi(record.upiRef));
   const maskedPhoneRef = mark('phoneRef', record.phoneRef, maskPhone(record.phoneRef));
   const maskedEmailRef = mark('emailRef', record.emailRef, maskEmail(record.emailRef));
+  const safeNotes = maskTextField('caseNotes', record.caseNotes);
 
-  const originalNotes = String(record.caseNotes ?? '');
-  const safeNotes = maskSensitiveText(originalNotes);
-  if (safeNotes !== originalNotes) maskedFields.push('caseNotes');
-
-  const safeTimelineEvents = (Array.isArray(record.timelineEvents) ? record.timelineEvents : []).map((ev) => ({
+  const safeTimelineEvents = (Array.isArray(record.timelineEvents) ? record.timelineEvents : []).map((ev, idx) => ({
     ...ev,
-    summary: maskSensitiveText(ev.summary),
-    authority: maskSensitiveText(ev.authority),
-    referenceNo: maskSensitiveText(ev.referenceNo),
+    summary: maskTextField(`timelineEvents[${idx}].summary`, ev.summary),
+    authority: maskTextField(`timelineEvents[${idx}].authority`, ev.authority),
+    referenceNo: maskTextField(`timelineEvents[${idx}].referenceNo`, ev.referenceNo),
   }));
 
-  const safeLocalNotices = (Array.isArray(record.localNotices) ? record.localNotices : []).map((notice) => ({
+  const safeLocalNotices = (Array.isArray(record.localNotices) ? record.localNotices : []).map((notice, idx) => ({
     ...notice,
-    title: maskSensitiveText(notice.title),
-    issuer: maskSensitiveText(notice.issuer),
-    summary: maskSensitiveText(notice.summary),
+    title: maskTextField(`localNotices[${idx}].title`, notice.title),
+    issuer: maskTextField(`localNotices[${idx}].issuer`, notice.issuer),
+    summary: maskTextField(`localNotices[${idx}].summary`, notice.summary),
   }));
 
   return {
     sanitizedRecord: {
-      caseId: maskSensitiveText(record.caseId || ''),
-      vendorLabel: maskSensitiveText(record.vendorLabel || ''),
+      caseId: maskTextField('caseId', record.caseId),
+      vendorLabel: maskTextField('vendorLabel', record.vendorLabel),
       identityRef: maskedIdentityRef,
       bankAccountRef: maskedBankAccountRef,
       ifscRef: maskedIfscRef,
@@ -156,26 +179,26 @@ export function maskCaseForExport(record = {}) {
       emailRef: maskedEmailRef,
       surveyRecorded: Boolean(record.surveyRecorded),
       surveyDate: String(record.surveyDate || ''),
-      surveyId: String(record.surveyId || ''),
-      surveyZone: maskSensitiveText(record.surveyZone || ''),
-      currentZone: maskSensitiveText(record.currentZone || ''),
+      surveyId: maskTextField('surveyId', record.surveyId, maskSurveyIdField),
+      surveyZone: maskTextField('surveyZone', record.surveyZone),
+      currentZone: maskTextField('currentZone', record.currentZone),
       certificateCategory: String(record.certificateCategory || 'interim_pending'),
-      municipality: maskSensitiveText(record.municipality || ''),
-      surveyCommittee: maskSensitiveText(record.surveyCommittee || ''),
-      currentCommittee: maskSensitiveText(record.currentCommittee || ''),
-      noticeIssuer: maskSensitiveText(record.noticeIssuer || ''),
+      municipality: maskTextField('municipality', record.municipality),
+      surveyCommittee: maskTextField('surveyCommittee', record.surveyCommittee),
+      currentCommittee: maskTextField('currentCommittee', record.currentCommittee),
+      noticeIssuer: maskTextField('noticeIssuer', record.noticeIssuer),
       noticeDate: String(record.noticeDate || ''),
       noticeType: String(record.noticeType || 'omission'),
       status: String(record.status || 'not_started'),
       renewalSubmittedDate: String(record.renewalSubmittedDate || ''),
       renewalTargetDays: Number(record.renewalTargetDays) || 30,
       caseNotes: safeNotes,
-      certificateRecords: (Array.isArray(record.certificateRecords) ? record.certificateRecords : []).map((cert) => ({
+      certificateRecords: (Array.isArray(record.certificateRecords) ? record.certificateRecords : []).map((cert, idx) => ({
         id: cert.id || '',
-        certificateNo: maskSensitiveText(cert.certificateNo || ''),
+        certificateNo: maskTextField(`certificateRecords[${idx}].certificateNo`, cert.certificateNo),
         category: String(cert.category || 'interim_pending'),
-        zone: maskSensitiveText(cert.zone || ''),
-        issuer: maskSensitiveText(cert.issuer || ''),
+        zone: maskTextField(`certificateRecords[${idx}].zone`, cert.zone),
+        issuer: maskTextField(`certificateRecords[${idx}].issuer`, cert.issuer),
         issueDate: String(cert.issueDate || ''),
         expiryDate: String(cert.expiryDate || ''),
       })),
@@ -183,6 +206,6 @@ export function maskCaseForExport(record = {}) {
       checkedEvidenceIds: Array.isArray(record.checkedEvidenceIds) ? [...record.checkedEvidenceIds] : [],
       timelineEvents: safeTimelineEvents,
     },
-    maskedFields,
+    maskedFields: Array.from(maskedFields),
   };
 }

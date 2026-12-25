@@ -238,8 +238,10 @@ export default function StreetVendorCaseWorkspace() {
         await navigator.clipboard.writeText(maskedText);
         setFeedback(copy.actions.copied);
       } catch {
-        setFeedback(copy.actions.copied);
+        setFeedback('Clipboard unavailable — please use Download TXT or Download JSON.');
       }
+    } else {
+      setFeedback('Clipboard unavailable — please use Download TXT or Download JSON.');
     }
   };
 

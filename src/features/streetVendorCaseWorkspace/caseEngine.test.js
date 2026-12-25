@@ -196,6 +196,34 @@ describe('Street Vendor Case Workspace — core domain tests (#5480)', () => {
     expect(maskPhone('9876543210')).toBe('XXXXXX3210');
     expect(maskEmail('sample.vendor@example.org')).toBe('s***@example.org');
     expect(maskSensitiveText('IFSC SBIN0001234 ac 998877665544')).not.toContain('SBIN0001234');
+
+    // Spaced/hyphenated bank account numbers and PII embedded in nested/surveyId fields
+    const nestedRaw = {
+      ...createEmptyCaseRecord(),
+      surveyId: 'SRV-2021-3312 phone 9876543210',
+      caseNotes: 'Grouped bank ac 1234 5678 9012 34 and 9876-5432-1098-76.',
+      timelineEvents: [
+        {
+          id: 'ev-pii',
+          date: '2026-12-20',
+          type: 'official_update',
+          authority: 'TVC Desk',
+          referenceNo: 'REF-1',
+          summary: 'Call 9123456789 or email private.user@example.org',
+        },
+      ],
+    };
+    const nestedPayload = buildMaskedExportPayload(nestedRaw, { exportedAt: '2026-12-25T12:00:00Z' });
+    const nestedJson = JSON.stringify(nestedPayload);
+    expect(nestedPayload.caseRecord.surveyId).toContain('SRV-2021-3312');
+    expect(nestedJson).not.toContain('9876543210');
+    expect(nestedJson).not.toContain('1234 5678 9012 34');
+    expect(nestedJson).not.toContain('9876-5432-1098-76');
+    expect(nestedJson).not.toContain('9123456789');
+    expect(nestedJson).not.toContain('private.user@example.org');
+    expect(nestedPayload.maskedFields).toEqual(
+      expect.arrayContaining(['surveyId', 'caseNotes', 'timelineEvents[0].summary'])
+    );
   });
 
   it('includes verified safe source links and complete date/version metadata', () => {
