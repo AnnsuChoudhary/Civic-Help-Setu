@@ -64,22 +64,16 @@ export default {
   ],
   "scenarios": [
     {
-      "title": "Stipend wording is unclear"
+      "title": "Stipend wording is unclear",
+      "response": "Ask for the applicable rule and payment schedule in writing."
     },
     {
-      "title": "Ask for the applicable rule and payment schedule in writing."
+      "title": "Agreement mentions a bond or exit charge",
+      "response": "Do not assume validity; consult official scheme support or a qualified adviser."
     },
     {
-      "title": "Agreement mentions a bond or exit charge"
-    },
-    {
-      "title": "Do not assume validity; consult official scheme support or a qualified adviser."
-    },
-    {
-      "title": "Portal differs from signed agreement"
-    },
-    {
-      "title": "Ask the establishment and authority to reconcile the record."
+      "title": "Portal differs from signed agreement",
+      "response": "Ask the establishment and authority to reconcile the record."
     }
   ],
   "sourceHints": [
