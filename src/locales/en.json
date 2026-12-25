@@ -648,10 +648,24 @@
     }
 
   },
+
   "pdsEposCaseBuilder": {
     "eyebrow": "NFSA / PDS Documentation Workspace",
     "badge": "No account required · Local-only evidence",
     "title": "PDS ePoS Transaction Failure & Ration Denial Case Builder",
     "subtitle": "Document failed biometric or OTP transactions, quantity discrepancies, ONORC portability issues, receipts, and official grievance routes without uploading personal files to our servers."
+
+  "toiletAuditNetwork": {
+    "eyebrow": "Civic Sanitation Audit Network · #4317",
+    "badge": "Source-Verified · Zero-PII · Not a Submission Portal",
+    "title": "Public Toilet Availability, Accessibility & Maintenance Audit Network",
+    "subtitle": "Search authoritative public toilet standards, multi-state facility audit records, and official authority pathways; prepare neutral checklists and private local evidence; and queue source corrections for maintainer review.",
+    "tabs": {
+      "directory": "1. Directory & Source Audit",
+      "checklist": "2. Checklist & Private Evidence",
+      "summary": "3. Summary, Export & Corrections",
+      "review": "4. Maintainer Review Queue"
+    }
+
   }
 }
