@@ -35,6 +35,8 @@ import {
   Trash2,
   WifiOff,
 } from 'lucide-react';
+import FoodRecall from '../components/foodRecall/FoodRecall';
+import FoodRecallWorkspace from '../components/foodRecall/FoodRecallWorkspace';
 import StandardPageHeader from '../components/common/StandardPageHeader';
 import { LanguageContext } from '../context/LanguageContext';
 import {
@@ -500,6 +502,7 @@ export default function ProductRecallAggregatorPage({
         badgeType="accent"
       />
 
+      <FoodRecallWorkspace />
       {/* Mode & Accessibility Controls */}
       <section className="recall-controls-bar recall-no-print" aria-label="Reading, language, and bandwidth controls">
         <div className="recall-controls-group">

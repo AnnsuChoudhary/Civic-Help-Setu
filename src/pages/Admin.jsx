@@ -41,6 +41,7 @@ import CrematoriumCorrectionQueue from '../components/admin/CrematoriumCorrectio
 import PdsObservationQueue from '../components/admin/PdsObservationQueue';
 import WaterTankerReviewQueue from '../components/admin/WaterTankerReviewQueue';
 import ClinicalEstablishmentReviewQueue from '../components/admin/ClinicalEstablishmentReviewQueue';
+import PublicChildcareReviewQueue from '../components/admin/PublicChildcareReviewQueue';
 import PatientRightsReviewQueue from '../components/admin/PatientRightsReviewQueue';
 import StudentGrievanceReviewQueue from '../components/admin/StudentGrievanceReviewQueue';
 import MedicinePriceReviewQueue from '../components/admin/MedicinePriceReviewQueue';
@@ -53,6 +54,7 @@ import RoadHazardReviewQueue from '../components/admin/RoadHazardReviewQueue';
 import PedestrianBarrierReviewQueue from '../components/admin/PedestrianBarrierReviewQueue';
 import AddressChangeCorrectionQueue from '../components/admin/AddressChangeCorrectionQueue';
 import RuleConsole from '../components/admin/schemeRules/RuleConsole';
+import ChildcareReview from '../components/childcare/Review';
 import ProvenanceReviewQueue from '../components/admin/ProvenanceReviewQueue';
 import CivicReleaseProvenanceLedgerPanel from '../components/admin/CivicReleaseProvenanceLedgerPanel';
 import CivicChaosResiliencePanel from '../components/admin/CivicChaosResiliencePanel';
@@ -61,7 +63,9 @@ import SurveyAuditQueue from '../components/admin/SurveyAuditQueue';
 import PublicToiletReviewQueue from '../components/admin/PublicToiletReviewQueue';
 import TransitConcessionReviewQueue from '../components/admin/TransitConcessionReviewQueue';
 import FareRevisionReviewQueue from '../components/admin/FareRevisionReviewQueue';
+import VeterinaryReviewQueue from '../components/veterinary/ReviewQueue';
 import InclusiveEducationCorrectionReviewQueue from '../components/admin/InclusiveEducationCorrectionReviewQueue';
+import MigrantPortabilitySourceReviewQueue from '../components/admin/MigrantPortabilitySourceReviewQueue';
 import UnclaimedPropertyReviewQueue from '../components/admin/UnclaimedPropertyReviewQueue';
 import TradeLicenceNocCorrectionQueue from '../components/admin/TradeLicenceNocCorrectionQueue';
 import SchoolTransferCorrectionReviewQueue from '../components/admin/SchoolTransferCorrectionReviewQueue';
@@ -1263,6 +1267,7 @@ const Admin = () => {
             <WaterTankerReviewQueue />
           </div>
           <ClinicalEstablishmentReviewQueue />
+          <PublicChildcareReviewQueue />
           <PatientRightsReviewQueue />
           <StudentGrievanceReviewQueue />
           <MedicinePriceReviewQueue />
@@ -1275,7 +1280,9 @@ const Admin = () => {
                 </div>
                 <TransitConcessionReviewQueue />
                 <FareRevisionReviewQueue />
+                <VeterinaryReviewQueue />
                 <InclusiveEducationCorrectionReviewQueue />
+                <MigrantPortabilitySourceReviewQueue />
                 <UnclaimedPropertyReviewQueue />
                 <TradeLicenceNocCorrectionQueue />
                 <SchoolTransferCorrectionReviewQueue />
@@ -2006,6 +2013,7 @@ const Admin = () => {
               <div>
                 <RuleConsole key={user?.id} getToken={getSessionToken} />
                 <RuleReview />
+                <ChildcareReview key={user?.id} getToken={getSessionToken} />
                 <ProvenanceReviewQueue />
               </div>
             )}
