@@ -224,6 +224,7 @@ import groundwaterReviews from "./_lib/handlers/groundwater-reviews.js";
 import wetlandReviews from "./_lib/handlers/wetland-reviews.js";
 import vectorControl from "./_lib/handlers/municipal-vector-control.js";
 import waterbodyRestoration from "./_lib/handlers/waterbody-restoration.js";
+import waterbodySafetyDirectory from "./_lib/handlers/waterbody-safety-directory.js";
 import roadworkNotices from "./_lib/handlers/roadwork-notices.js";
 import waterPointLocator from "./_lib/handlers/water-point-locator.js";
 import publicProjects from "./_lib/handlers/public-projects.js";
@@ -441,6 +442,7 @@ const baseHandlers = {
   "water-quality-register": waterQualityRegister,
   "municipal-vector-control": vectorControl,
   "waterbody-restoration": waterbodyRestoration,
+  "waterbody-safety-directory": waterbodySafetyDirectory,
   "groundwater-reviews": groundwaterReviews,
   "wetland-reviews": wetlandReviews,
   "roadwork-notices": roadworkNotices,
@@ -810,6 +812,7 @@ export function createApiDispatcher({
       "building-accessibility-audits",
       "waste-collection-reliability",
       "water-meter-dispute",
+      "waterbody-safety-directory",
       "cooperative-housing",
       "mediation-directory",
       "data-quality-lineage",

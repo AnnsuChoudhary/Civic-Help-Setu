@@ -64,6 +64,7 @@ import { createDataQualityGovernanceEngine } from './dataQualityPortalService';
 import { executeGenerationJob, migrateSyntheticStores, runSyntheticValidation, listProfiles } from './syntheticDatasetService';
 import { moderateCommunityHallSource, readCommunityHallAuditLog } from './communityHallDisputeService';
 import { createSourceGovernanceEngine as createUtilityMeterGovernanceEngine } from './utilityMeterEvidenceService';
+import { createWaterbodySafetyGovernanceEngine } from './waterbodySafetyService';
 import { createMediationGovernanceEngine } from './mediationDirectoryService';
 
 const memoryStorage = () => {
@@ -192,6 +193,10 @@ const CALLS = {
     }),
   'utilityMeterEvidence.audit': () =>
     createUtilityMeterGovernanceEngine({ enforceClientPermission: true }).getAuditLog(),
+  'waterbodySafetyDirectory.review': () =>
+    createWaterbodySafetyGovernanceEngine({ enforceClientPermission: true }).getReviewQueue(getCurrentActor()),
+  'waterbodySafetyDirectory.audit': () =>
+    createWaterbodySafetyGovernanceEngine({ enforceClientPermission: true }).getAuditLog(getCurrentActor()),
   'mediationDirectory.review': () =>
     createMediationGovernanceEngine({ enforceClientPermission: true }).moderateItem(getCurrentActor(), {
       targetKind: 'centre',

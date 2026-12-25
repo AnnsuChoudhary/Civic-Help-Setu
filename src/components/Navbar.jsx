@@ -90,6 +90,10 @@ const PATH_ALIASES = {
     '/cooperative-housing-records',
     '/registrar-complaint-prep',
   ],
+  '/waterbody-safety-directory': [
+    '/waterbody-safety-directory',
+    '/waterbody-recreation-notices',
+    '/waterbody-access-restrictions',
   '/mediation-directory': [
     '/mediation-directory',
     '/mediation-suitability',
@@ -375,6 +379,7 @@ const EXPLORE_LINKS = [
   { to: '/cooperative-housing', labelKey: 'nav.cooperativeHousing', fallback: 'Cooperative Housing & Registrar', icon: Building2 },
   { to: '/mediation-directory', labelKey: 'nav.mediationDirectory', fallback: 'Mediation Directory & Suitability Triage', icon: Scale },
   { to: '/data-quality-lineage', labelKey: 'nav.dataQualityPortal', fallback: 'Public Data Quality & Lineage', icon: Database },
+  { to: '/waterbody-safety-directory', labelKey: 'nav.waterbodySafetyDirectory', fallback: 'Waterbody Safety & Access Notices', icon: Droplets },
   { to: '/utility-meter-evidence', labelKey: 'nav.utilityMeterEvidence', fallback: 'Meter & Estimated Bill Evidence', icon: ReceiptText },
   { to: '/up-heatwave-relief', labelKey: 'nav.heatwaveRelief', fallback: 'UP Heatwave & Cooling Map', icon: Sun },
   { to: '/heatwave-action-dashboard', labelKey: 'nav.heatwaveActionDashboard', fallback: 'Heatwave Action Dashboard', icon: Sun },

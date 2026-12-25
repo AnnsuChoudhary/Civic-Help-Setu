@@ -126,6 +126,7 @@
     "womenDisabilitySupport": "Women & Disability Support",
     "caregiverBenefits": "Caregiver Benefit Directory",
     "mediationDirectory": "Mediation Directory & Triage",
+    "waterbodySafetyDirectory": "Waterbody Safety & Access Notices",
     "signIn": "Sign In",
     "signOut": "Sign Out",
     "toggleTheme": "Toggle Theme"
@@ -792,6 +793,20 @@
       "checklist": "2. Checklist & Private Evidence",
       "summary": "3. Summary, Export & Corrections",
       "review": "4. Maintainer Review Queue"
+    }
+  },
+  "waterbodySafetyDirectory": {
+    "eyebrow": "Multi-Authority Waterbody Safety Directory",
+    "badge": "Official Provenance • Stale & Supersession Checks",
+    "title": "Public Waterbody Recreation Safety Notice & Seasonal Access Restriction Directory",
+    "plainTitle": "Check Public Lake, Ghat & Boating Safety Notices",
+    "subtitle": "Multi-agency directory mapping public waterbodies, managing authorities, activity-specific restrictions, superseded notice histories, stale-notice alerts, verified facilities, and moderated non-official community observations.",
+    "subtitlePlain": "Check whether swimming, boating, or lakeside entry is open or closed, see who issued the order, spot outdated notices, and find rescue numbers.",
+    "tabs": {
+      "directory": "1. Site & Activity Restrictions",
+      "notices": "2. Notices, Supersession & History",
+      "observations": "3. Community Observations (Non-Official)",
+      "watchlist": "4. Watchlist, Checklist & Moderation"
     }
   },
   "mediationDirectory": {

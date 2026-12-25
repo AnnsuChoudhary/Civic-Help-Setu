@@ -610,6 +610,7 @@ const GrievanceCompletenessCoachWorkspace = lazy(() => import('./pages/Grievance
 const CivicIssueCategoryGuidePage = lazy(() => import('./pages/CivicIssueCategoryGuidePage'));
 const AccessibilityBarrierSlaDashboard = lazy(() => import('./pages/AccessibilityBarrierSlaDashboard'));
 const WaterbodyRestorationWorkspace = lazy(() => import('./pages/WaterbodyRestorationWorkspace'));
+const WaterbodySafetyDirectoryWorkspace = lazy(() => import('./pages/WaterbodySafetyDirectoryWorkspace'));
 const TreePlantationSurvivalWorkspace = lazy(() => import('./pages/TreePlantationSurvivalWorkspace'));
 const ParkMaintenanceScheduleWorkspace = lazy(() => import('./pages/ParkMaintenanceScheduleWorkspace'));
 const ParkEquipmentRepairBoard = lazy(() => import('./pages/ParkEquipmentRepairBoard'));
@@ -1535,6 +1536,9 @@ function AppRoot() {
                             <Route path="/barrier-sla-dashboard" element={<AccessibilityBarrierSlaDashboard />} />
                             <Route path="/waterbody-restoration" element={<WaterbodyRestorationWorkspace />} />
                             <Route path="/waterbody-tracker" element={<WaterbodyRestorationWorkspace />} />
+                            <Route path="/waterbody-safety-directory" element={<WaterbodySafetyDirectoryWorkspace />} />
+                            <Route path="/waterbody-recreation-notices" element={<WaterbodySafetyDirectoryWorkspace />} />
+                            <Route path="/waterbody-access-restrictions" element={<WaterbodySafetyDirectoryWorkspace />} />
                             <Route path="/tree-plantation-survival" element={<TreePlantationSurvivalWorkspace />} />
                             <Route path="/rti-fee-payment-receipt-troubleshooter" element={<RtiFeePaymentWorkspace />} />
                             <Route path="/green-asset-registry" element={<TreePlantationSurvivalWorkspace />} />
