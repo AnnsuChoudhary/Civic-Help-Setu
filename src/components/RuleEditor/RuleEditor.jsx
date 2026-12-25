@@ -139,6 +139,7 @@ export function RuleEditor({
 
   // Toggle effective date picker
   const [showEffectiveDate, setShowEffectiveDate] = useState(false);
+  const [dateRangeError, setDateRangeError] = useState('');
   const [effectiveStart, setEffectiveStart] = useState(
     rule.effectiveDate?.start || new Date().toISOString().split('T')[0]
   );
@@ -147,6 +148,11 @@ export function RuleEditor({
   );
 
   const handleEffectiveDateApply = useCallback(() => {
+    if (effectiveEnd && effectiveEnd < effectiveStart) {
+      setDateRangeError('The end date must be on or after the start date.');
+      return;
+    }
+    setDateRangeError('');
     const start = formatDateForInput(parseDateString(effectiveStart));
     const end = effectiveEnd ? formatDateForInput(parseDateString(effectiveEnd)) : undefined;
 
@@ -220,25 +226,35 @@ export function RuleEditor({
                 className="rule-editor__effective-date-btn"
                 onClick={() => setShowEffectiveDate(true)}
                 aria-haspopup="dialog"
-                aria-expanded="false"
+                aria-expanded={showEffectiveDate}
               >
                 {rule.effectiveDate.start ? `Active since ${new Date(rule.effectiveDate.start).toLocaleDateString()}` : 'No start date'}
               </button>
               {showEffectiveDate && (
-                <div className="rule-editor__effective-date-picker">
-                  <p>From</p>
+                <div className="rule-editor__effective-date-picker" role="group" aria-label="Choose effective date range">
+                  <div className="rule-editor__selected-date-summary" aria-live="polite">
+                    <strong>Selected range</strong>
+                    <span>From {effectiveStart ? new Date(`${effectiveStart}T00:00:00`).toLocaleDateString() : 'Choose a start date'}</span>
+                    <span>To {effectiveEnd ? new Date(`${effectiveEnd}T00:00:00`).toLocaleDateString() : 'No end date'}</span>
+                  </div>
+                  <label htmlFor="rule-effective-start">From</label>
                   <input
+                    id="rule-effective-start"
                     type="date"
                     value={effectiveStart}
-                    onChange={(e) => setEffectiveStart(e.target.value)}
+                    onChange={(e) => { setEffectiveStart(e.target.value); setDateRangeError(''); }}
                     required
                   />
-                  <p>To (optional)</p>
+                  <label htmlFor="rule-effective-end">To (optional)</label>
                   <input
+                    id="rule-effective-end"
                     type="date"
+                    min={effectiveStart || undefined}
                     value={effectiveEnd || ''}
-                    onChange={(e) => setEffectiveEnd(e.target.value)}
+                    onChange={(e) => { setEffectiveEnd(e.target.value); setDateRangeError(''); }}
                   />
+                  <p className="rule-editor__date-help">Use the calendar control to navigate months. The selected dates are shown above before you apply the range.</p>
+                  {dateRangeError && <p role="alert" className="rule-editor__date-error">{dateRangeError}</p>}
                   <div className="rule-editor__effective-date-actions">
                     <button type="button" onClick={handleEffectiveDateApply} className="btn-primary">
                       Apply
