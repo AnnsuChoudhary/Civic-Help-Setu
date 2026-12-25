@@ -12,6 +12,34 @@ const FIELD_HELP = {
   applicationNumber: 'Copy the reference exactly as printed on the acknowledgement, including letters, slashes or hyphens.',
   address: 'Include the house or building, street or locality, city, state and postal PIN code.',
   particulars: 'List each information request as a separate numbered point. Do not include passwords or OTPs.',
+
+};
+
+const FIELD_SECTIONS = [
+  {
+    title: 'Applicant details',
+    description: 'Identify the person making the application or declaration.',
+    keys: ['applicantName', 'guardianName', 'age', 'occupation', 'annualIncomeFigure'],
+  },
+  {
+    title: 'Contact and address',
+    description: 'Provide the communication details requested by the selected template.',
+    keys: ['address', 'residentialAddress', 'pincode', 'contactNumber'],
+  },
+  {
+    title: 'Application and authority details',
+    description: 'Add the service, responsible office, request particulars and any template-specific details.',
+    keys: [],
+  },
+];
+
+const groupTemplateFields = (fields = []) => {
+  const groups = FIELD_SECTIONS.map((section) => ({ ...section, fields: [] }));
+  fields.forEach((field) => {
+    const group = groups.find((section) => section.keys.includes(field.key)) || groups[2];
+    group.fields.push(field);
+  });
+  return groups.filter((group) => group.fields.length > 0);
 };
 
 export default function CivicFormGeneratorModal({ isOpen, onClose, defaultService = {} }) {
@@ -19,6 +47,7 @@ export default function CivicFormGeneratorModal({ isOpen, onClose, defaultServic
 
   const [selectedTemplateId, setSelectedTemplateId] = useState(CIVIC_FORM_TEMPLATES[0].id);
   const activeTemplate = CIVIC_FORM_TEMPLATES.find(t => t.id === selectedTemplateId) || CIVIC_FORM_TEMPLATES[0];
+  const fieldGroups = groupTemplateFields(activeTemplate.fields);
 
   const [fieldErrors, setFieldErrors] = useState({});
   const [fieldValues, setFieldValues] = useState({
@@ -134,50 +163,71 @@ export default function CivicFormGeneratorModal({ isOpen, onClose, defaultServic
         </div>
 
         {/* Dynamic Form Inputs */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px' }}>
-          {activeTemplate.fields.map(field => (
-            <div key={field.key} style={{ gridColumn: field.type === 'textarea' ? '1 / -1' : 'auto' }}>
-              <label htmlFor={`civic-form-field-${field.key}`} style={{ display: 'block', fontSize: '0.78rem', fontWeight: 600, color: '#475569', marginBottom: '4px' }}>
-                {field.label} {field.required && <span style={{ color: '#dc2626' }}>*</span>}
-              </label>
-              {FIELD_HELP[field.key] && (
-                <p id={`civic-form-field-${field.key}-help`} style={{ margin: '0 0 6px', fontSize: '0.74rem', color: '#64748b', lineHeight: 1.45 }}>
-                  {FIELD_HELP[field.key]}
-                </p>
-              )}
-              {field.type === 'textarea' ? (
-                <textarea
-                  id={`civic-form-field-${field.key}`}
-                  aria-describedby={FIELD_HELP[field.key] ? `civic-form-field-${field.key}-help` : undefined}
-                  rows="3"
-                  value={fieldValues[field.key] || ''}
-                  aria-required={Boolean(field.required)}
-                  aria-invalid={Boolean(fieldErrors[field.key])}
-                  aria-describedby={fieldErrors[field.key] ? `civic-form-field-${field.key}-error` : undefined}
-                  onBlur={(e) => validateRequiredField(field, e.target.value)}
-                  onChange={(e) => handleFieldChange(field.key, e.target.value)}
-                  style={{ width: '100%', padding: '8px 10px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.85rem' }}
-                />
-              ) : (
-                <input
-                  id={`civic-form-field-${field.key}`}
-                  aria-describedby={FIELD_HELP[field.key] ? `civic-form-field-${field.key}-help` : undefined}
-                  type="text"
-                  value={fieldValues[field.key] || ''}
-                  aria-required={Boolean(field.required)}
-                  aria-invalid={Boolean(fieldErrors[field.key])}
-                  aria-describedby={fieldErrors[field.key] ? `civic-form-field-${field.key}-error` : undefined}
-                  onBlur={(e) => validateRequiredField(field, e.target.value)}
-                  onChange={(e) => handleFieldChange(field.key, e.target.value)}
-                  style={{ width: '100%', padding: '8px 10px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.85rem' }}
-                />
-              )}
-              {fieldErrors[field.key] && (
-                <p id={`civic-form-field-${field.key}-error`} role="alert" style={{ margin: '5px 0 0', color: '#b91c1c', fontSize: '0.76rem' }}>
-                  {fieldErrors[field.key]}
-                </p>
-              )}
-            </div>
+        <div className="civic-form-sections" style={{ display: 'grid', gap: '1rem', minWidth: 0 }}>
+          {fieldGroups.map((group, groupIndex) => (
+            <fieldset
+              key={group.title}
+              className="civic-form-section"
+              aria-labelledby={`civic-form-section-${groupIndex}`}
+              style={{ minWidth: 0, margin: 0, padding: '1rem', border: '1px solid #cbd5e1', borderRadius: '10px', background: 'rgba(148, 163, 184, 0.06)' }}
+            >
+              <legend id={`civic-form-section-${groupIndex}`} style={{ padding: '0 0.45rem', color: '#1e293b', fontSize: '0.92rem', fontWeight: 800 }}>
+                {group.title}
+              </legend>
+              <p style={{ margin: '0 0 0.8rem', color: '#64748b', fontSize: '0.78rem', lineHeight: 1.5 }}>
+                {group.description}
+              </p>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '12px' }}>
+                {group.fields.map((field) => {
+                  const describedBy = [
+                    FIELD_HELP[field.key] ? `civic-form-field-${field.key}-help` : null,
+                    fieldErrors[field.key] ? `civic-form-field-${field.key}-error` : null,
+                  ].filter(Boolean).join(' ') || undefined;
+                  return (
+                    <div key={field.key} style={{ minWidth: 0, gridColumn: field.type === 'textarea' ? '1 / -1' : 'auto' }}>
+                      <label htmlFor={`civic-form-field-${field.key}`} style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>
+                        {field.label} {field.required && <span style={{ color: '#dc2626' }}>*</span>}
+                      </label>
+                      {FIELD_HELP[field.key] && (
+                        <p id={`civic-form-field-${field.key}-help`} style={{ margin: '0 0 6px', fontSize: '0.74rem', color: '#64748b', lineHeight: 1.5 }}>
+                          {FIELD_HELP[field.key]}
+                        </p>
+                      )}
+                      {field.type === 'textarea' ? (
+                        <textarea
+                          id={`civic-form-field-${field.key}`}
+                          aria-describedby={describedBy}
+                          rows="3"
+                          value={fieldValues[field.key] || ''}
+                          aria-required={Boolean(field.required)}
+                          aria-invalid={Boolean(fieldErrors[field.key])}
+                          onBlur={(e) => validateRequiredField(field, e.target.value)}
+                          onChange={(e) => handleFieldChange(field.key, e.target.value)}
+                          style={{ boxSizing: 'border-box', width: '100%', minWidth: 0, padding: '9px 10px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.85rem' }}
+                        />
+                      ) : (
+                        <input
+                          id={`civic-form-field-${field.key}`}
+                          aria-describedby={describedBy}
+                          type="text"
+                          value={fieldValues[field.key] || ''}
+                          aria-required={Boolean(field.required)}
+                          aria-invalid={Boolean(fieldErrors[field.key])}
+                          onBlur={(e) => validateRequiredField(field, e.target.value)}
+                          onChange={(e) => handleFieldChange(field.key, e.target.value)}
+                          style={{ boxSizing: 'border-box', width: '100%', minWidth: 0, padding: '9px 10px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.85rem' }}
+                        />
+                      )}
+                      {fieldErrors[field.key] && (
+                        <p id={`civic-form-field-${field.key}-error`} role="alert" style={{ margin: '5px 0 0', color: '#b91c1c', fontSize: '0.76rem' }}>
+                          {fieldErrors[field.key]}
+                        </p>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </fieldset>
           ))}
         </div>
 
