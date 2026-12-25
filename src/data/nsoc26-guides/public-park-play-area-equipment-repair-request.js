@@ -64,22 +64,16 @@ export default {
   ],
   "scenarios": [
     {
-      "title": "Equipment has sharp parts"
+      "title": "Equipment has sharp parts",
+      "response": "Keep children away and alert on-site staff or the urgent safety channel."
     },
     {
-      "title": "Keep children away and alert on-site staff or the urgent safety channel."
+      "title": "Park operator is unclear",
+      "response": "Check park signage or the official municipal directory."
     },
     {
-      "title": "Park operator is unclear"
-    },
-    {
-      "title": "Check park signage or official municipal directory."
-    },
-    {
-      "title": "No update arrives"
-    },
-    {
-      "title": "Use the complaint reference with the published follow-up process."
+      "title": "No update arrives",
+      "response": "Use the complaint reference with the published follow-up process."
     }
   ],
   "sourceHints": [
