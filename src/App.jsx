@@ -20,6 +20,7 @@ import RouteErrorFallback from './components/common/RouteErrorFallback';
 import RouteErrorBoundary from './components/common/RouteErrorBoundary';
 import RouteMetadata from './components/RouteMetadata';
 import { ServiceCardSkeletonGrid } from './components/ServiceCardSkeleton';
+const LandRecordCertifiedCopyGuide = lazy(() => import('./pages/LandRecordCertifiedCopyGuide'));
 const MaternityBenefitStatusGuide = lazy(() => import('./pages/MaternityBenefitStatusGuide'));
 const ScholarshipRenewalChecklistGuide = lazy(() => import('./pages/ScholarshipRenewalChecklistGuide'));
 const GovernmentHostelStatusGuide = lazy(() => import('./pages/GovernmentHostelStatusGuide'));
@@ -649,6 +650,7 @@ function AppRoot() {
                         <Suspense fallback={<div className="section" role="status" aria-live="polite"><div className="container">Loading page…</div></div>}>
                           <Routes>
                             <Route path="/" element={<Home />} />
+                            <Route path="/land-record-certified-copy-preparation" element={<LandRecordCertifiedCopyGuide />} />
                             <Route path="/maternity-benefit-status-escalation" element={<MaternityBenefitStatusGuide />} />
                             <Route path="/government-scholarship-renewal-deadline-missing-documents" element={<ScholarshipRenewalChecklistGuide />} />
                             <Route path="/government-student-hostel-application-waitlist" element={<GovernmentHostelStatusGuide />} />
