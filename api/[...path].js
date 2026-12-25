@@ -61,6 +61,7 @@ import formFieldTranslationMemory from "./_lib/handlers/form-field-translation-m
 import libraryResourceDirectory from "./_lib/handlers/library-resource-directory.js";
 import pdsReview from "./_lib/handlers/pds-review.js";
 import pdsObservations from "./_lib/handlers/pds-observations.js";
+import pdsEposCaseBuilder from "./_lib/handlers/pds-epos-case-builder.js";
 import pensionLifeCertificate from "./_lib/handlers/pension-life-certificate.js";
 import parkMaintenanceSchedule from "./_lib/handlers/park-maintenance-schedule.js";
 import counterAppointments from "./_lib/handlers/counter-appointments.js";
@@ -96,19 +97,23 @@ import migrantPortabilitySourceReviews from "./_lib/handlers/migrant-portability
 import waterTankerReports from "./_lib/handlers/water-tanker-reports.js";
 
 import parkingFeeDispute from "./_lib/handlers/parking-fee-dispute.js";
+import stormwaterAccountability from "./_lib/handlers/stormwater-accountability.js";
 
 import clinicalEstablishmentReports from "./_lib/handlers/clinical-establishment-reports.js";
+import apprenticeshipComplianceReports from "./_lib/handlers/apprenticeship-compliance-reports.js";
 import publicChildcareReports from "./_lib/handlers/public-childcare-reports.js";
 import patientRightsReports from "./_lib/handlers/patient-rights-reports.js";
 import studentGrievanceReports from "./_lib/handlers/student-grievance-reports.js";
 import shelterReadiness from "./_lib/handlers/shelter-readiness.js";
 import medicinePriceReports from "./_lib/handlers/medicine-price-reports.js";
+import shelterAccess from "./_lib/handlers/shelter-access.js";
 import childcare from "./_lib/handlers/childcare.js";
 import educationBarriers from "./_lib/handlers/education-barriers.js";
 import studentJourney from "./_lib/handlers/student-journey.js";
 
 import workflowCompletionAnalytics from "./_lib/handlers/workflow-completion-analytics.js";
 import wasteCollectionReliability from "./_lib/handlers/waste-collection-reliability.js";
+import mswRouteReconciliation from "./_lib/handlers/msw-route-reconciliation.js";
 import waterMeterDispute from "./_lib/handlers/water-meter-dispute.js";
 import civicSurveys from "./_lib/handlers/civic-surveys.js";
 import firewallScan from "./_lib/handlers/firewall-scan.js";
@@ -152,8 +157,13 @@ import schoolLottery from "./_lib/handlers/school-lottery-review.js";
 import agentToolRegistry from "./_lib/handlers/agent-tool-registry.js";
 import boardClaims from "./_lib/handlers/construction-worker-claims.js";
 import agentMemoryScope from "./_lib/handlers/agent-memory-scope.js";
+import footpathResolution from "./_lib/handlers/footpath-resolution.js";
 import challanReview from "./_lib/handlers/traffic-echallan-review.js";
 import schoolMealOversight from "./_lib/handlers/school-meal-oversight.js";
+import sewerOverflow from "./_lib/handlers/sewer-overflow-reporting.js";
+import streetlightMonitor from "./_lib/handlers/streetlight-repair-monitor.js";
+import roadExcavation from "./_lib/handlers/road-excavation-tracker.js";
+import anganwadiSupply from "./_lib/handlers/anganwadi-supply-monitor.js";
 import agentApprovalInbox from "./_lib/handlers/agent-approval-inbox.js";
 import workerSupport from "./_lib/handlers/domestic-worker-support.js";
 import civicAgentEval from "./_lib/handlers/civic-agent-eval.js";
@@ -179,6 +189,7 @@ import streetlightOutageReports from "./_lib/handlers/streetlight-outage-reports
 import signalOutageReports from "./_lib/handlers/signal-outage-reports.js";
 import eligibilityPolicies from "./_lib/handlers/eligibility-policies.js";
 import cooperativeHousing from "./_lib/handlers/cooperative-housing.js";
+import mediationDirectory from "./_lib/handlers/mediation-directory.js";
 import dataQualityLineage from "./_lib/handlers/data-quality-lineage.js";
 import weighbridgeCalibration from "./_lib/handlers/weighbridge-calibration.js";
 import utilityMeterEvidence from "./_lib/handlers/utility-meter-evidence.js";
@@ -298,8 +309,13 @@ const baseHandlers = {
   "agent-tool-registry": agentToolRegistry,
   "construction-worker-claims": boardClaims,
   "agent-memory-scope": agentMemoryScope,
+  "footpath-resolution": footpathResolution,
   "traffic-echallan-review": challanReview,
   "school-meal-oversight": schoolMealOversight,
+  "sewer-overflow-reporting": sewerOverflow,
+  "streetlight-repair-monitor": streetlightMonitor,
+  "road-excavation-tracker": roadExcavation,
+  "anganwadi-supply-monitor": anganwadiSupply,
   "agent-approval-inbox": agentApprovalInbox,
   "domestic-worker-support": workerSupport,
   "civic-agent-eval": civicAgentEval,
@@ -341,6 +357,7 @@ const baseHandlers = {
   "open-contracting-analytics": openContractingAnalytics,
   "pds-observations": pdsObservations,
   "pds-review": pdsReview,
+  "pds-epos-case-builder": pdsEposCaseBuilder,
   "park-maintenance-schedule": parkMaintenanceSchedule,
   "counter-appointments": counterAppointments,
   "office-service-hours": officeServiceHours,
@@ -424,8 +441,10 @@ const baseHandlers = {
   "water-tanker-reports": waterTankerReports,
 
   "parking-fee-dispute": parkingFeeDispute,
+  "stormwater-accountability": stormwaterAccountability,
 
   "clinical-establishment-reports": clinicalEstablishmentReports,
+  "apprenticeship-compliance-reports": apprenticeshipComplianceReports,
   "public-childcare-reports": publicChildcareReports,
   "patient-rights-reports": patientRightsReports,
   "student-grievance-reports": studentGrievanceReports,
@@ -433,12 +452,15 @@ const baseHandlers = {
   "medicine-price-reports": medicinePriceReports,
 
   "workflow-completion-analytics": workflowCompletionAnalytics,
+  "shelter-access": shelterAccess,
   "childcare": childcare,
   "education-barriers": educationBarriers,
   "student-journey": studentJourney,
   "waste-collection-reliability": wasteCollectionReliability,
+  "msw-route-reconciliation": mswRouteReconciliation,
   "water-meter-dispute": waterMeterDispute,
   "cooperative-housing": cooperativeHousing,
+  "mediation-directory": mediationDirectory,
   "data-quality-lineage": dataQualityLineage,
   "weighbridge-calibration": weighbridgeCalibration,
   "utility-meter-evidence": utilityMeterEvidence,
@@ -729,6 +751,7 @@ export function createApiDispatcher({
       "civic-agent-eval",
       "ai-hallucination-reports",
       "agent-memory-scope",
+      "anganwadi-supply-monitor",
       "agent-approval-inbox",
       "grievance-department-routing",
       "complaint-triage",
@@ -740,6 +763,8 @@ export function createApiDispatcher({
       "roadwork-notices",
       "water-point-locator",
       "parking-fee-dispute",
+      "pds-epos-case-builder",
+      "stormwater-accountability",
       "tree-plantation-survival",
       "tree-health-reports",
       "park-maintenance-schedule",
@@ -749,6 +774,7 @@ export function createApiDispatcher({
       "library-resource-directory",
       "anganwadi-calendar",
       "public-childcare-reports",
+      "apprenticeship-compliance-reports",
       "school-defect-register",
       "duplicate-grievances",
       "road-sign-inspections",
@@ -775,6 +801,7 @@ export function createApiDispatcher({
       "waste-collection-reliability",
       "water-meter-dispute",
       "cooperative-housing",
+      "mediation-directory",
       "data-quality-lineage",
       "weighbridge-calibration",
       "utility-meter-evidence",
@@ -826,6 +853,7 @@ export function createApiDispatcher({
       // Private veterinary moderation must never enter shared cache or replay storage.
       if (routeHandler === veterinaryReports) return await veterinaryReports(req, res);
       // Do not cache or replay anonymous accessibility reports.
+      if (routeHandler === shelterAccess) return await shelterAccess(req, res);
       if (routeHandler === childcare) return await childcare(req, res);
       if (routeHandler === educationBarriers) return await educationBarriers(req, res);
       // Keep anonymous reports out of cache and request replay storage.
