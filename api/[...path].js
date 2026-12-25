@@ -159,6 +159,7 @@ import boardClaims from "./_lib/handlers/construction-worker-claims.js";
 import agentMemoryScope from "./_lib/handlers/agent-memory-scope.js";
 import footpathResolution from "./_lib/handlers/footpath-resolution.js";
 import challanReview from "./_lib/handlers/traffic-echallan-review.js";
+import streetlightMonitor from "./_lib/handlers/streetlight-repair-monitor.js";
 import roadExcavation from "./_lib/handlers/road-excavation-tracker.js";
 import anganwadiSupply from "./_lib/handlers/anganwadi-supply-monitor.js";
 import agentApprovalInbox from "./_lib/handlers/agent-approval-inbox.js";
@@ -308,6 +309,7 @@ const baseHandlers = {
   "agent-memory-scope": agentMemoryScope,
   "footpath-resolution": footpathResolution,
   "traffic-echallan-review": challanReview,
+  "streetlight-repair-monitor": streetlightMonitor,
   "road-excavation-tracker": roadExcavation,
   "anganwadi-supply-monitor": anganwadiSupply,
   "agent-approval-inbox": agentApprovalInbox,
