@@ -3,13 +3,9 @@ import {
   FileText,
   Search,
   AlertTriangle,
-  CheckCircle2,
-  HelpCircle,
   X,
-  ShieldAlert,
   Info,
   BookOpen,
-  ArrowRight,
   ShieldCheck,
 } from 'lucide-react';
 import {
@@ -28,7 +24,7 @@ export default function FormFieldGuidanceModal({
   );
 
   const [selectedField, setSelectedField] = useState(
-    candidateFields[0] || 'Aadhaar Number'
+    candidateFields[0] || 'National ID Number'
   );
   const [customSearch, setCustomSearch] = useState('');
 
@@ -90,6 +86,45 @@ export default function FormFieldGuidanceModal({
             <p style={{ margin: 0, fontSize: '0.875rem', color: '#64748b' }}>
               Field-by-field guidance for <strong>{service?.title || service?.name || 'Civic Service'}</strong>
             </p>
+            <div
+              id="form-field-guidance-hint"
+              role="note"
+              style={{
+                display: 'flex',
+                alignItems: 'flex-start',
+                gap: '.55rem',
+                marginTop: '.65rem',
+                padding: '.65rem .75rem',
+                border: '1px solid #bfdbfe',
+                borderRadius: '.55rem',
+                background: '#eff6ff',
+                color: '#1e3a8a',
+                fontSize: '.8rem',
+                lineHeight: 1.5,
+              }}
+            >
+              <Info aria-hidden="true" style={{ width: '1rem', height: '1rem', flexShrink: 0, marginTop: '.1rem' }} />
+              <span>
+                Help is available as explanatory text and can be read without submitting or changing an application.
+                Close the explainer to return to your form without altering any entered values.
+                Ask the responsible office when the meaning of a field remains uncertain.
+                Do not share private credentials while requesting clarification.
+                Explanations are available for reading only and do not auto-fill application fields.
+                Check the label and any nearby hint text on the original form.
+                Select a field to see a plain-language explanation. Help text explains wording only;
+                it does not decide whether a field is compulsory or replace the official form instructions.
+              </span>
+            </div>
+
+            <ul style={{ margin: '0.55rem 0 0', paddingLeft: '1.15rem', fontSize: '.82rem', lineHeight: 1.6, color: '#334155' }}>
+              <li>Use the exact field label printed on the form when searching.</li>
+              <li>Check the issuing authority&apos;s instructions for examples and accepted formats.</li>
+              <li>Do not assume a field is optional merely because the explainer has no matching entry.</li>
+            </ul>
+            <p style={{ margin: '.45rem 0 0', fontSize: '.78rem', lineHeight: 1.5, color: '#64748b' }}>
+              The explanation is informational only. It does not submit data, change a form, or
+              replace help from the department that issued the form.
+            </p>
           </div>
           <button
             type="button"
@@ -108,8 +143,159 @@ export default function FormFieldGuidanceModal({
           </button>
         </div>
 
+        {/* Tooltip Note */}
+        <style>{`
+          .form-field-guidance-tooltip { display: flex; align-items: flex-start; gap: .55rem; border-radius: .55rem; }
+          .form-field-guidance-tooltip strong { font-weight: 800; }
+          .form-field-guidance-tooltip p { margin: 0; line-height: 1.55; }
+          .form-field-guidance-tooltip button { min-height: 2.5rem; }
+          .form-field-guidance-tooltip :focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+          @media (max-width: 560px) {
+            .form-field-guidance-tooltip { font-size: .82rem; flex-direction: column; }
+            .form-field-guidance-tooltip button { width: 100%; justify-content: center; }
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .form-field-guidance-tooltip * { transition: none !important; animation: none !important; }
+          }
+          @media (forced-colors: active) {
+            .form-field-guidance-tooltip { border: 1px solid CanvasText; background: Canvas; color: CanvasText; }
+          }
+        `}</style>
+        <p
+          id="form-field-tooltip-note"
+          style={{
+            margin: '0 1.5rem',
+            padding: '.65rem .8rem',
+            borderLeft: '3px solid #2563eb',
+            background: '#f8fafc',
+            color: '#334155',
+            fontSize: '.82rem',
+            lineHeight: 1.55,
+          }}
+        >
+          <strong>Field help:</strong> choose the closest matching label, or search for the wording
+          printed on your form. If a term is not listed, use the official form instructions rather
+          than guessing. You can close this panel without changing or submitting the form.
+        </p>
+
         {/* Modal Body */}
-        <div style={{ padding: '1.25rem 1.5rem', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+        <div
+          style={{
+            padding: '1.25rem 1.5rem',
+            overflowY: 'auto',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '1.25rem',
+          }}
+        >
+          <p role="note" style={{ margin: 0, fontSize: '.8rem', lineHeight: 1.55, color: '#475569' }}>
+            A required marker is an instruction from the form issuer, not a recommendation from
+            Civic Help Setu. The current form version and its own validation messages take priority.
+          </p>
+
+          <div
+            role="note"
+            aria-label="How to identify required form fields"
+            style={{
+              display: 'grid',
+              gap: '.35rem',
+              padding: '.8rem .9rem',
+              border: '1px solid #cbd5e1',
+              borderRadius: '.6rem',
+              background: '#f8fafc',
+              color: '#334155',
+              fontSize: '.82rem',
+              lineHeight: 1.55,
+            }}
+          >
+            <strong style={{ display: 'flex', alignItems: 'center', gap: '.4rem', color: '#0f172a' }}>
+              <Info aria-hidden="true" style={{ width: '1rem', height: '1rem' }} />
+              Required and optional fields
+            </strong>
+            <span>
+              Follow the required-field markers and validation instructions printed on the official
+              form. A star or a word such as “Required” may identify a mandatory field; only treat a
+              field as optional when the form explicitly says so.
+            </span>
+            <span>
+              This explainer does not change form validation or determine which documents or details
+              an authority requires. If instructions are unclear, confirm with the issuing department.
+            </span>
+            <span>
+              Do not enter passwords, one-time codes or unrelated personal information into
+              explanatory search fields.
+            </span>
+          </div>
+
+          <div
+            role="note"
+            aria-label="Required field checklist"
+            style={{
+              display: 'grid',
+              gap: '.35rem',
+              padding: '.75rem .85rem',
+              border: '1px solid #cbd5e1',
+              borderRadius: '.6rem',
+              background: '#f8fafc',
+              color: '#334155',
+              fontSize: '.8rem',
+              lineHeight: 1.55,
+            }}
+          >
+            <strong>Before you submit a form</strong>
+            <span>Use the same spelling and document name that appears in the current form version.</span>
+            <span>When a form uses conditional sections, review the instructions shown after each selection.</span>
+            <span>Keep a copy of the completed form and any receipt using the issuing portal&apos;s supported process.</span>
+
+            <ul style={{ margin: 0, paddingLeft: '1.15rem' }}>
+              <li>Look for a visible asterisk or an explicit required label.</li>
+              <li>Read any field-specific instruction beside the input.</li>
+              <li>Check whether a dependent field becomes required after a selection.</li>
+              <li>Use the form&apos;s own validation message when it identifies a missing value.</li>
+              <li>Do not assume that an empty field is optional unless the official form says so.</li>
+            </ul>
+            <span>These reminders do not alter validation rules or replace the issuing authority&apos;s instructions.</span>
+            <span>When a form is updated, re-check the latest instructions before reusing an older saved draft.</span>
+            <span>Do not leave a mandatory field blank simply because an example in this explainer does not mention it.</span>
+            <span>Where the portal provides a helpdesk or official FAQ, use that channel to resolve unclear field requirements.</span>
+            <span>Required and optional status should be visible in text as well as colour or iconography.</span>
+            <span>Use the same required-field indicator throughout the form so applicants do not have to relearn it on each step.</span>
+            <span>Do not infer required status from the order of fields or from an example alone.</span>
+            <span>Use the form issuer&apos;s current version when older copies show different field markers.</span>
+            <span>These reminders do not create new requirements for any government service.</span>
+            <span>Use the issuing portal&apos;s support channel if the required marker is missing or ambiguous.</span>
+            <span>These notes explain form labels; they do not add mandatory steps to an application.</span>
+            <span>
+              Follow the current instructions displayed by the authority at the time of submission.
+              If the official portal changes its form, review the updated labels before continuing.
+              The explainer does not determine the legal effect of any field or declaration.
+            </span>
+            <span>Read any instruction linked to a field before deciding what information to enter.</span>
+            <span>Ask the department for clarification when two official instructions appear inconsistent.</span>
+          </div>
+
+          <div
+            role="note"
+            aria-label="Using contextual field explanations"
+            style={{
+              display: 'grid',
+              gap: '.35rem',
+              padding: '.7rem .85rem',
+              border: '1px solid #dbeafe',
+              borderRadius: '.55rem',
+              background: '#f8fbff',
+              color: '#334155',
+              fontSize: '.8rem',
+              lineHeight: 1.55,
+            }}
+          >
+            <strong>How to use this help</strong>
+            <span>Match the wording on your application form to the field name shown in this guide.</span>
+            <span>Compare the explanation with the official instructions before entering a value.</span>
+            <span>If the field asks for a document or identifier you do not have, contact the issuing authority rather than entering unrelated details.</span>
+            <span>These explanations are general language support and do not establish eligibility or guarantee acceptance of an application.</span>
+          </div>
+
           {/* Safety & Non-Submission Disclaimer */}
           <div
             style={{
