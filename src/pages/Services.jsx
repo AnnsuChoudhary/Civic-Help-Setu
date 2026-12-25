@@ -862,6 +862,22 @@ const Services = () => {
               Public Childcare &amp; Inspection Explorer
             </Link>
             <Link
+              to="/cemetery-navigator"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Cemetery Land Record &amp; Grievance Navigator
+            </Link>
+            <Link
               to="/data-quality-lineage"
               style={{
                 padding: '0.55rem 1.25rem',

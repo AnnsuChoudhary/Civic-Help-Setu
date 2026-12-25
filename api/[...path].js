@@ -190,6 +190,7 @@ import streetlightOutageReports from "./_lib/handlers/streetlight-outage-reports
 import signalOutageReports from "./_lib/handlers/signal-outage-reports.js";
 import eligibilityPolicies from "./_lib/handlers/eligibility-policies.js";
 import cooperativeHousing from "./_lib/handlers/cooperative-housing.js";
+import cemeteryNavigator from "./_lib/handlers/cemetery-navigator.js";
 import mediationDirectory from "./_lib/handlers/mediation-directory.js";
 import dataQualityLineage from "./_lib/handlers/data-quality-lineage.js";
 import weighbridgeCalibration from "./_lib/handlers/weighbridge-calibration.js";
@@ -472,6 +473,7 @@ const baseHandlers = {
   "msw-route-reconciliation": mswRouteReconciliation,
   "water-meter-dispute": waterMeterDispute,
   "cooperative-housing": cooperativeHousing,
+  "cemetery-navigator": cemeteryNavigator,
   "mediation-directory": mediationDirectory,
   "data-quality-lineage": dataQualityLineage,
   "weighbridge-calibration": weighbridgeCalibration,
@@ -863,6 +865,8 @@ export function createApiDispatcher({
     try {
       // Private checklist codes and snapshots must never enter cache or replay storage.
       if (routeHandler === bereavement) return await bereavement(req, res);
+      // Cemetery drafts and review submissions contain private preparation data.
+      if (routeHandler === cemeteryNavigator) return await cemeteryNavigator(req, res);
       // Private veterinary moderation must never enter shared cache or replay storage.
       if (routeHandler === veterinaryReports) return await veterinaryReports(req, res);
       // Do not cache or replay anonymous accessibility reports.

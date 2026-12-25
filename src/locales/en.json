@@ -127,6 +127,7 @@
     "caregiverBenefits": "Caregiver Benefit Directory",
     "mediationDirectory": "Mediation Directory & Triage",
     "waterbodySafetyDirectory": "Waterbody Safety & Access Notices",
+    "cemeteryNavigator": "Cemetery Land Record & Grievance",
     "signIn": "Sign In",
     "signOut": "Sign Out",
     "toggleTheme": "Toggle Theme"
@@ -793,6 +794,21 @@
       "checklist": "2. Checklist & Private Evidence",
       "summary": "3. Summary, Export & Corrections",
       "review": "4. Maintainer Review Queue"
+    }
+  },
+  "cemeteryNavigator": {
+    "skipLink": "Skip to cemetery evidence navigator",
+    "eyebrow": "Civic Public Records & Grievance Prep · #4901",
+    "badge": "No Uploads Required · Non-Title Guidance",
+    "title": "Public Cemetery Land Record, Plot Allocation & Maintenance Grievance Navigator",
+    "plainTitle": "Find Who Manages a Public Cemetery and Prepare Your Evidence Without Uploads",
+    "subtitle": "Jurisdiction-specific authority catalogue, source-backed procedures with review dates, upload-free checklists for receipts and reference numbers, and handoff milestone tracking.",
+    "subtitlePlain": "Identify the likely managing authority, separate record enquiries from repairs, access, or fee complaints, track handoffs, and protect family privacy.",
+    "tabs": {
+      "authorities": "1. Authority & Rules",
+      "workflows": "2. Issue Tracks & Checklists",
+      "handoffs": "3. Handoffs & Milestones",
+      "summary": "4. Summary, Privacy & Governance"
     }
   },
   "waterbodySafetyDirectory": {

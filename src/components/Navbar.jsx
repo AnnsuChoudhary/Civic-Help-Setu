@@ -90,6 +90,10 @@ const PATH_ALIASES = {
     '/cooperative-housing-records',
     '/registrar-complaint-prep',
   ],
+  '/cemetery-navigator': [
+    '/cemetery-navigator',
+    '/cemetery-land-records',
+    '/cemetery-grievance-guide',
   '/waterbody-safety-directory': [
     '/waterbody-safety-directory',
     '/waterbody-recreation-notices',
@@ -371,6 +375,7 @@ const EXPLORE_LINKS = [
   { to: '/office-token-monitor', labelKey: 'nav.officeTokenMonitor', fallback: 'Office Token & Disruption Monitor', icon: MonitorCheck },
   { to: '/crematorium-directory', label: 'Crematorium Directory', icon: Users },
   { to: '/public-cemetery-burial-record-maintenance-guide', label: 'Public Cemetery Burial Records & Maintenance', icon: FileText },
+  { to: '/cemetery-navigator', labelKey: 'nav.cemeteryNavigator', fallback: 'Cemetery Land Record & Grievance', icon: Landmark },
   { to: '/cremation-booking-fee-audit', label: 'Cremation Fee & Receipt Audit', icon: ReceiptText },
   { to: '/crematorium-environmental-compliance', labelKey: 'nav.crematoriumEnvironmentalHub', fallback: 'Crematorium Environmental Information', icon: ShieldCheck },
   { to: '/weighbridge-calibration-guide', labelKey: 'nav.weighbridgeCalibration', fallback: 'Weighbridge & Market Measurement', icon: Scale },

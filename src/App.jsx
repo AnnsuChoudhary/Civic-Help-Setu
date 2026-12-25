@@ -561,6 +561,7 @@ const IllegalDumpingHotspotWorkspace = lazy(() => import('./pages/IllegalDumping
 const WaterMeterDisputeWorkspace = lazy(() => import('./pages/WaterMeterDisputeWorkspace'));
 const PortalAccessibilityFeedbackWorkspace = lazy(() => import('./pages/PortalAccessibilityFeedbackWorkspace'));
 const CooperativeHousingWorkspace = lazy(() => import('./pages/CooperativeHousingWorkspace'));
+const CemeteryNavigatorWorkspace = lazy(() => import('./pages/CemeteryNavigatorWorkspace'));
 const MediationDirectoryWorkspace = lazy(() => import('./pages/MediationDirectoryWorkspace'));
 const DataQualityLineageWorkspace = lazy(() => import('./pages/DataQualityLineageWorkspace'));
 const UtilityMeterEvidenceWorkspace = lazy(() => import('./pages/UtilityMeterEvidenceWorkspace'));
@@ -1179,6 +1180,9 @@ function AppRoot() {
                             <Route path="/cooperative-housing" element={<CooperativeHousingWorkspace />} />
                             <Route path="/cooperative-housing-records" element={<CooperativeHousingWorkspace />} />
                             <Route path="/registrar-complaint-prep" element={<CooperativeHousingWorkspace />} />
+                            <Route path="/cemetery-navigator" element={<CemeteryNavigatorWorkspace />} />
+                            <Route path="/cemetery-land-records" element={<CemeteryNavigatorWorkspace />} />
+                            <Route path="/cemetery-grievance-guide" element={<CemeteryNavigatorWorkspace />} />
                             <Route path="/mediation-directory" element={<MediationDirectoryWorkspace />} />
                             <Route path="/mediation-suitability" element={<MediationDirectoryWorkspace />} />
                             <Route path="/community-mediation-directory" element={<MediationDirectoryWorkspace />} />
