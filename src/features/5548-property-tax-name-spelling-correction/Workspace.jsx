@@ -1,15 +1,11 @@
-import React,{useMemo,useState}from'react';
-  import'./workspace.css';
-  import{buildRecord,getProgress,matchesQuery}from'./engine.js';
-  const cfg={
+import React,{useMemo,useState}from'react'; import'./workspace.css'; import{buildRecord,getProgress,matchesQuery}from'./engine.js'; const cfg={
   "title": "Municipal Property Tax Name Spelling Correction Preparation Checklist",
   "summary": "Prepare a request to correct a spelling error in a municipal property-tax record by checking the local authority's rules, supporting documents and acknowledgement process. Ownership changes require a separate process.",
   "tasks": [
     {
       "id": "record",
       "label": "Identify the property-tax account and local body",
-      "detail": "Use the official tax receipt to identify the municipal authority;
-  do not enter the full account or property identifier here."
+      "detail": "Use the official tax receipt to identify the municipal authority; do not enter the full account or property identifier here."
     },
     {
       "id": "error",
@@ -54,15 +50,7 @@ import React,{useMemo,useState}from'react';
     "Municipal fee schedule and receipt instructions",
     "Official mutation / ownership-transfer rules where relevant"
   ]
-};
-  export default function Workspace(){const[q,Sq]=useState(''),[done,Sd]=useState([]),[municipality,Sm]=useState(''),[ward,Sw]=useState(''),[date,Sdt]=useState(''),[type,St]=useState('Spelling correction enquiry'),[notes,Sn]=useState(''),[msg,Smsg]=useState('');
-  const p=getProgress(cfg.tasks,done),items=useMemo(()=>cfg.tasks.filter(x=>matchesQuery(x,q)),[q]),record=useMemo(()=>buildRecord({title:cfg.title,place:municipality,authority:ward,date,category:type,notes,completed:cfg.tasks.filter(x=>done.includes(x.id)).map(x=>x.label)}),[municipality,ward,date,type,notes,done]);
-  const toggle=id=>Sd(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);
-  function download(){const u=URL.createObjectURL(new Blob([record],{type:'text/plain;
-  charset=utf-8'})),a=document.createElement('a');
-  a.href=u;
-  a.download='property-tax-name-correction-notes.txt';
-  a.click();
+}; export default function Workspace(){const[q,Sq]=useState(''),[done,Sd]=useState([]),[municipality,Sm]=useState(''),[ward,Sw]=useState(''),[date,Sdt]=useState(''),[type,St]=useState('Spelling correction enquiry'),[notes,Sn]=useState(''),[msg,Smsg]=useState(''); const p=getProgress(cfg.tasks,done),items=useMemo(()=>cfg.tasks.filter(x=>matchesQuery(x,q)),[q]),record=useMemo(()=>buildRecord({title:cfg.title,place:municipality,authority:ward,date,category:type,notes,completed:cfg.tasks.filter(x=>done.includes(x.id)).map(x=>x.label)}),[municipality,ward,date,type,notes,done]); const toggle=id=>Sd(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]); function download(){const u=URL.createObjectURL(new Blob([record],{type:'text/plain; charset=utf-8'})),a=document.createElement('a'); a.href=u; a.download='property-tax-name-correction-notes.txt'; a.click();
   URL.revokeObjectURL(u);
   Smsg('Correction preparation note downloaded.')}
   return <main className="cg-page">
