@@ -193,6 +193,7 @@ const StudentExamReviewGuidePage = lazy(() => import('./pages/StudentExamReviewG
 const EligibilityRulesCheckWorkspace = lazy(() => import('./pages/EligibilityRulesCheckWorkspace'));
 const StudentEducationGrievanceEvidencePage = lazy(() => import('./pages/StudentEducationGrievanceEvidencePage'));
 const UniversityGrievanceOmbudspersonPage = lazy(() => import('./pages/UniversityGrievanceOmbudspersonPage'));
+const DegreeCertificateTrackerPage = lazy(() => import('./pages/DegreeCertificateTrackerPage'));
 const EligibilityPolicyStaffWorkspace = lazy(() => import('./pages/EligibilityPolicyStaffWorkspace'));
 const StudentFeeWaiverRenewalGuidePage = lazy(() => import('./pages/StudentFeeWaiverRenewalGuidePage'));
 const WorkplaceCrecheAccessWorkspace = lazy(() => import('./pages/WorkplaceCrecheAccessWorkspace'));
@@ -811,6 +812,8 @@ function AppRoot() {
                             <Route path="/university-grievance-ombudsperson" element={<UniversityGrievanceOmbudspersonPage />} />
                             <Route path="/student-grievance-tracker" element={<UniversityGrievanceOmbudspersonPage />} />
                             <Route path="/services/university-grievance-ombudsperson" element={<UniversityGrievanceOmbudspersonPage />} />
+                            <Route path="/degree-certificate-tracker" element={<DegreeCertificateTrackerPage />} />
+                            <Route path="/services/degree-certificate-tracker" element={<DegreeCertificateTrackerPage />} />
                             <Route path="/plain-language-review" element={<PlainLanguageReviewPage />} />
                             <Route path="/public-notice-translation-review" element={<NoticeTranslationReviewPage />} />
                             <Route path="/comparison" element={<ComparisonWorkspace />} />
