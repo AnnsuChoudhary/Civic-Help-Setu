@@ -1,0 +1,100 @@
+.rule-editor__effective-date-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--border-main, #cbd5e1);
+  border-radius: 0.75rem;
+  background: var(--bg-secondary, #f8fafc);
+}
+
+.rule-editor__effective-date-picker label {
+  margin: 0;
+  color: var(--text-primary, #172033);
+  font-size: 0.82rem;
+  font-weight: 750;
+}
+
+.rule-editor__effective-date-picker input[type='date'] {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border-main, #94a3b8);
+  border-radius: 0.55rem;
+  background: var(--bg-surface, #fff);
+  color: var(--text-primary, #172033);
+  font: inherit;
+  color-scheme: light dark;
+}
+
+.rule-editor__effective-date-picker input[type='date']:focus-visible,
+.rule-editor__effective-date-picker button:focus-visible {
+  outline: 3px solid var(--accent-main, #2563eb);
+  outline-offset: 2px;
+}
+
+.rule-editor__selected-date-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem 0.75rem;
+  margin-bottom: 0.35rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border-light, #cbd5e1);
+  border-radius: 0.6rem;
+  background: var(--glass-bg, #fff);
+  color: var(--text-secondary, #475569);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.rule-editor__selected-date-summary strong {
+  grid-column: 1 / -1;
+  color: var(--text-primary, #172033);
+  font-size: 0.82rem;
+}
+
+.rule-editor__date-help,
+.rule-editor__date-error {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.rule-editor__date-help {
+  color: var(--text-secondary, #475569);
+}
+
+.rule-editor__date-error {
+  padding: 0.6rem 0.7rem;
+  border-inline-start: 3px solid #b91c1c;
+  border-radius: 0.35rem;
+  background: rgba(185, 28, 28, 0.08);
+  color: var(--text-primary, #172033);
+}
+
+@media (max-width: 480px) {
+  .rule-editor__effective-date-picker {
+    padding: 0.75rem;
+  }
+
+  .rule-editor__selected-date-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rule-editor__selected-date-summary strong {
+    grid-column: auto;
+  }
+
+  .rule-editor__effective-date-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .rule-editor__effective-date-actions button {
+    min-height: 2.75rem;
+  }
+}
