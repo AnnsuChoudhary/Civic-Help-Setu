@@ -540,6 +540,7 @@ const BusStopAmenityDefectWorkspace = lazy(() => import('./pages/BusStopAmenityD
 const BusContractPerformancePortal = lazy(() => import('./pages/BusContractPerformancePortal'));
 const BuildingAccessibilityAuditWorkspace = lazy(() => import('./pages/BuildingAccessibilityAuditWorkspace'));
 const WasteCollectionReliabilityWorkspace = lazy(() => import('./pages/WasteCollectionReliabilityWorkspace'));
+const MswRouteReconciliationWorkspace = lazy(() => import('./pages/MswRouteReconciliationWorkspace'));
 const IllegalDumpingHotspotWorkspace = lazy(() => import('./pages/IllegalDumpingHotspotWorkspace'));
 const WaterMeterDisputeWorkspace = lazy(() => import('./pages/WaterMeterDisputeWorkspace'));
 const PortalAccessibilityFeedbackWorkspace = lazy(() => import('./pages/PortalAccessibilityFeedbackWorkspace'));
@@ -1108,6 +1109,8 @@ function AppRoot() {
                             <Route path="/public-ambulance-service-feedback" element={<AmbulanceServiceFeedbackWorkspace />} />
                             <Route path="/waste-collection-reliability" element={<WasteCollectionReliabilityWorkspace />} />
                             <Route path="/missed-pickup-tracker" element={<WasteCollectionReliabilityWorkspace />} />
+                            <Route path="/msw-route-reconciliation" element={<MswRouteReconciliationWorkspace />} />
+                            <Route path="/msw-missed-pickup-reconciliation" element={<MswRouteReconciliationWorkspace />} />
                             <Route path="/illegal-dumping" element={<IllegalDumpingHotspotWorkspace />} />
                             <Route path="/illegal-dumping-hotspots" element={<IllegalDumpingHotspotWorkspace />} />
                             <Route path="/water-meter-dispute" element={<WaterMeterDisputeWorkspace />} />

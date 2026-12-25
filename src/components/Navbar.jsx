@@ -440,6 +440,7 @@ const EXPLORE_LINKS = [
   { to: '/unorganised-worker-welfare', labelKey: 'workerWelfareJourney.navLabel', fallback: 'Worker Welfare Pathway Guide', icon: BookOpen },
   { to: '/noise-pollution-workspace', label: 'Noise Pollution & Curfew', icon: Volume2 },
   { to: '/solid-waste-workspace', label: 'Solid Waste & NGT', icon: Recycle },
+  { to: '/msw-route-reconciliation', label: 'MSW Collection Route Reconciliation & Missed-Pickup', icon: Recycle },
   { to: '/route-planning', label: 'Route Planning & Audit', icon: Route },
   { to: '/bus-contract-performance', labelKey: 'nav.busContractPortal', fallback: 'Bus Contract & Missed Trips', icon: Route },
   { to: '/clinical-establishment-workspace', label: 'Clinical Establishment & Patient Rights', icon: HeartPulse },
