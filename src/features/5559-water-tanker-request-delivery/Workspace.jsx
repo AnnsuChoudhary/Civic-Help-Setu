@@ -1,6 +1,9 @@
 import React,{useMemo,useState}from'react';
+
 import'./workspace.css';
+
 import{buildRecord,getProgress,matchesQuery}from'./engine.js';
+
 const cfg={
   "title": "Public Water Tanker Request and Delivery Complaint Guide",
   "summary": "Prepare a municipal water-tanker request or missed-delivery complaint using the local service rules and verified ward contact. This workspace does not dispatch tankers or show live delivery status.",
@@ -56,13 +59,21 @@ const cfg={
 };
 
 export default function Workspace(){const[q,Sq]=useState(''),[done,Sd]=useState([]),[ward,Sw]=useState(''),[authority,Sa]=useState(''),[date,Sdt]=useState(''),[kind,Sk]=useState('Request not lodged'),[notes,Sn]=useState(''),[msg,Sm]=useState('');
+
 const p=getProgress(cfg.tasks,done),items=useMemo(()=>cfg.tasks.filter(x=>matchesQuery(x,q)),[q]),record=useMemo(()=>buildRecord({title:cfg.title,place:ward,authority,date,category:kind,notes,completed:cfg.tasks.filter(x=>done.includes(x.id)).map(x=>x.label)}),[ward,authority,date,kind,notes,done]);
+
 const toggle=id=>Sd(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);
+
 function download(){const u=URL.createObjectURL(new Blob([record],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');
+
 a.href=u;
+
 a.download='water-tanker-request-notes.txt';
+
 a.click();
+
 URL.revokeObjectURL(u);
+
 Sm('Tanker request note downloaded. This does not dispatch a vehicle.')}return <main className="cg-page">
 <header className="cg-hero">
 <span className="cg-kicker">Water supply · Tanker service</span>
@@ -125,11 +136,17 @@ Sm('Tanker request note downloaded. This does not dispatch a vehicle.')}return <
 <div className="cg-actions">
 <button type="button" onClick={download}>Download request note</button>
 <button className="cg-secondary" type="button" onClick={()=>{Sw('');
+
 Sa('');
+
 Sdt('');
+
 Sk('Request not lodged');
+
 Sn('');
+
 Sd([]);
+
 Sm('Worksheet cleared.')}}>Clear</button>
 </div>
 <p className="cg-status" aria-live="polite">{msg||'No tanker request is transmitted from this page.'}</p>
