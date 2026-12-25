@@ -1,6 +1,9 @@
 import React,{useMemo,useState}from'react';
+
 import'./workspace.css';
+
 import{buildRecord,getProgress,matchesQuery}from'./engine.js';
+
 const cfg={
   "title": "Public Railway Parcel Office Complaint Channel Guide",
   "summary": "Prepare a clear railway parcel-service complaint using consignment details, office jurisdiction and official grievance channels. This tool does not track parcels or determine liability.",
@@ -56,13 +59,21 @@ const cfg={
 };
 
 export default function Workspace(){const[q,Sq]=useState(''),[done,Sd]=useState([]),[office,So]=useState(''),[zone,Sz]=useState(''),[date,Sdte]=useState(''),[issue,Si]=useState('Not classified'),[notes,Sn]=useState(''),[msg,Sm]=useState('');
+
 const p=getProgress(cfg.tasks,done),items=useMemo(()=>cfg.tasks.filter(x=>matchesQuery(x,q)),[q]),record=useMemo(()=>buildRecord({title:cfg.title,place:office,authority:zone,date,category:issue,notes,completed:cfg.tasks.filter(x=>done.includes(x.id)).map(x=>x.label)}),[office,zone,date,issue,notes,done]);
+
 const toggle=id=>Sd(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);
+
 function download(){const u=URL.createObjectURL(new Blob([record],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');
+
 a.href=u;
+
 a.download='railway-parcel-complaint-preparation.txt';
+
 a.click();
+
 URL.revokeObjectURL(u);
+
 Sm('Complaint preparation note downloaded. Keep your original parcel receipt safe.')}return <main className="cg-page">
 <header className="cg-hero">
 <span className="cg-kicker">Railway services · Parcel support</span>
@@ -125,11 +136,17 @@ Sm('Complaint preparation note downloaded. Keep your original parcel receipt saf
 <div className="cg-actions">
 <button type="button" onClick={download}>Download complaint note</button>
 <button className="cg-secondary" type="button" onClick={()=>{So('');
+
 Sz('');
+
 Sdte('');
+
 Si('Not classified');
+
 Sn('');
+
 Sd([]);
+
 Sm('Worksheet cleared.')}}>Clear</button>
 </div>
 <p className="cg-status" aria-live="polite">{msg||'This page does not access parcel tracking or submit a complaint.'}</p>
