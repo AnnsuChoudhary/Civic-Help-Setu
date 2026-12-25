@@ -35,7 +35,7 @@ import {
   getFacilityCondition,
   getSeasonalNoticeType,
   getAuthorityType,
-} from '../../features/nsoc26-4340-fisher-community-landing-site-access/models/fisherSiteModel.js';
+} from '../models/fisherSiteModel.js';
 import {
   importRecords,
   getAllRecords,
@@ -45,8 +45,8 @@ import {
   exportRecords,
   validateSourceProvenance,
   validateFisherSite,
-} from '../../features/nsoc26-4340-fisher-community-landing-site-access/services/fisherSiteService.js';
-import { DEFAULT_STALENESS_THRESHOLD_DAYS } from '../../features/nsoc26-4340-fisher-community-landing-site-access/models/fisherSiteModel.js';
+} from '../services/fisherSiteService.js';
+import { DEFAULT_STALENESS_THRESHOLD_DAYS } from '../models/fisherSiteModel.js';
 
 // ---------------------------------------------------------------------------
 // UI Strings - support multilingual content via locale keys
