@@ -64,22 +64,16 @@ export default {
   ],
   "scenarios": [
     {
-      "title": "Passenger needs boarding help"
+      "title": "Passenger needs boarding help",
+      "response": "Use the operator's published channel and confirm what can be arranged for the route."
     },
     {
-      "title": "Use the operator's published channel and confirm what can be arranged for the route."
+      "title": "Stop has no safe access",
+      "response": "Report the stop and barrier to the agency responsible for its infrastructure."
     },
     {
-      "title": "Stop has no safe access"
-    },
-    {
-      "title": "Report the stop and barrier to the agency responsible for its infrastructure."
-    },
-    {
-      "title": "Operator and stop authority differ"
-    },
-    {
-      "title": "Contact operator for journey help and local road authority for stop infrastructure."
+      "title": "Operator and stop authority differ",
+      "response": "Contact the operator for journey help and the local road authority for stop infrastructure."
     }
   ],
   "sourceHints": [
