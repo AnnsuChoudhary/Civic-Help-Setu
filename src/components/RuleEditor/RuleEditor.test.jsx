@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { RuleEditor } from './RuleEditor';
 
 describe('RuleEditor effective date range picker', () => {
@@ -19,12 +20,14 @@ describe('RuleEditor effective date range picker', () => {
     expect(html).toContain('aria-expanded="false"');
   });
 
-  it('keeps the date picker inputs labelled and constrains the end date', () => {
-    const html = renderToStaticMarkup(<RuleEditor initialRule={initialRule} />);
+  it('opens a labelled picker and displays the selected range before applying it', () => {
+    render(<RuleEditor initialRule={initialRule} />);
+    fireEvent.click(screen.getByRole('button', { name: /Active since/ }));
 
-    expect(html).toContain('id="rule-effective-start"');
-    expect(html).toContain('id="rule-effective-end"');
-    expect(html).toContain('Selected range');
-    expect(html).toContain('rule-editor__date-help');
+    expect(screen.getByRole('group', { name: 'Choose effective date range' })).toBeTruthy();
+    expect(screen.getByLabelText('From').value).toBe('2026-01-15');
+    expect(screen.getByLabelText('To (optional)').value).toBe('2026-12-31');
+    expect(screen.getByText('Selected range')).toBeTruthy();
+    expect(screen.getByLabelText('To (optional)').min).toBe('2026-01-15');
   });
 });
