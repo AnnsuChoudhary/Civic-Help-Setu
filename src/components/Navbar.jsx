@@ -578,6 +578,7 @@ const EXPLORE_LINKS = [
   { to: '/public-grievance-appeal-escalation-deadline', label: 'Public Grievance Appeal Escalation Deadline', icon: BookOpen },
   { to: '/rti-fee-payment-receipt-troubleshooter', label: 'RTI Fee Payment Receipt Troubleshooter', icon: BookOpen },
   { to: '/public-crematorium-booking', label: 'Public Crematorium & Burial Ground Booking', icon: FileText },
+  { to: '/government-polytechnic-fee-concession-refund', label: 'Polytechnic Fee Concession & Refund', icon: GraduationCap },
   { to: '/land-record-certified-copy-preparation', label: 'Land Record Certified Copy Preparation', icon: Landmark },
   { to: '/maternity-benefit-status-escalation', label: 'Maternity Benefit Status & Escalation', icon: HeartHandshake },
   { to: '/government-scholarship-renewal-deadline-missing-documents', label: "Scholarship Renewal & Missing Documents", icon: GraduationCap },
