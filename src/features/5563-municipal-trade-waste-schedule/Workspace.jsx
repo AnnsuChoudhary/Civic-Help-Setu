@@ -1,6 +1,9 @@
 import React,{useMemo,useState}from'react';
+
 import'./workspace.css';
+
 import{buildRecord,getProgress,matchesQuery}from'./engine.js';
+
 const cfg={
   "title": "Public Municipal Trade Waste Collection Schedule Finder",
   "summary": "Prepare a business-specific enquiry about municipal trade-waste collection days, accepted waste streams and missed-pickup reporting. Collection rules vary by local body and commercial category.",
@@ -56,13 +59,21 @@ const cfg={
 };
 
 export default function Workspace(){const[q,Sq]=useState(''),[done,Sd]=useState([]),[ward,Sw]=useState(''),[business,Sb]=useState(''),[day,Sd2]=useState('Not confirmed'),[date,Sdt]=useState(''),[notes,Sn]=useState(''),[msg,Sm]=useState('');
+
 const p=getProgress(cfg.tasks,done),items=useMemo(()=>cfg.tasks.filter(x=>matchesQuery(x,q)),[q]),record=useMemo(()=>buildRecord({title:cfg.title,place:ward,authority:business,date,category:day,notes,completed:cfg.tasks.filter(x=>done.includes(x.id)).map(x=>x.label)}),[ward,business,date,day,notes,done]);
+
 const toggle=id=>Sd(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);
+
 function download(){const u=URL.createObjectURL(new Blob([record],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');
+
 a.href=u;
+
 a.download='trade-waste-collection-enquiry.txt';
+
 a.click();
+
 URL.revokeObjectURL(u);
+
 Sm('Collection enquiry note downloaded. Confirm the schedule with the ward office.')}return <main className="cg-page">
 <header className="cg-hero">
 <span className="cg-kicker">Municipal services · Commercial waste</span>
@@ -123,11 +134,17 @@ Sm('Collection enquiry note downloaded. Confirm the schedule with the ward offic
 <div className="cg-actions">
 <button type="button" onClick={download}>Download collection note</button>
 <button className="cg-secondary" type="button" onClick={()=>{Sw('');
+
 Sb('');
+
 Sdt('');
+
 Sd2('Not confirmed');
+
 Sn('');
+
 Sd([]);
+
 Sm('Worksheet cleared.')}}>Clear</button>
 </div>
 <p className="cg-status" aria-live="polite">{msg||'This worksheet does not dispatch a vehicle or lodge a municipal request.'}</p>
