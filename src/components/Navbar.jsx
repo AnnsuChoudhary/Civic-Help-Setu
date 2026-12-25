@@ -437,6 +437,7 @@ const EXPLORE_LINKS = [
   { to: '/animal-carcass-removal', label: 'Carcass Removal & Receipt', icon: ShieldAlert },
   { to: '/public-veterinary-hospital-vaccination-camp-guide', label: 'Public Veterinary Hospital Service and Livestock Vaccination Camp Enquiry', icon: HeartPulse },
   { to: '/unorganised-worker-profile-update', label: 'Unorganised Worker Profile Update', icon: BookOpen },
+  { to: '/unorganised-worker-welfare', labelKey: 'workerWelfareJourney.navLabel', fallback: 'Worker Welfare Pathway Guide', icon: BookOpen },
   { to: '/noise-pollution-workspace', label: 'Noise Pollution & Curfew', icon: Volume2 },
   { to: '/solid-waste-workspace', label: 'Solid Waste & NGT', icon: Recycle },
   { to: '/route-planning', label: 'Route Planning & Audit', icon: Route },
