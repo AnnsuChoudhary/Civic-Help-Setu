@@ -21,6 +21,7 @@ import RouteErrorBoundary from './components/common/RouteErrorBoundary';
 import RouteMetadata from './components/RouteMetadata';
 import { ServiceCardSkeletonGrid } from './components/ServiceCardSkeleton';
 const PublicHospitalRecordCopyGuide = lazy(() => import('./pages/PublicHospitalRecordCopyGuide'));
+const DomesticWorkerWelfareGuide = lazy(() => import('./pages/DomesticWorkerWelfareGuide'));
 const CitizenDataWallet = lazy(() => import('./pages/CitizenDataWallet'));
 
 import VerifiableEvidenceBundleWorkspace from './pages/VerifiableEvidenceBundleWorkspace';
@@ -85,6 +86,7 @@ const PropertyTaxObjectionGuide = lazy(() => import('./pages/PropertyTaxObjectio
 const SewerSepticServiceGuidePage = lazy(() => import('./pages/SewerSepticServiceGuidePage'));
 const MunicipalWaterConnectionGuidePage = lazy(() => import('./pages/MunicipalWaterConnectionGuidePage'));
 const MunicipalStormwaterGuidePage = lazy(() => import('./pages/MunicipalStormwaterGuidePage'));
+const StormwaterAccountabilityPage = lazy(() => import('./pages/StormwaterAccountabilityPage'));
 const BuildingPlanApprovalGuide = lazy(() => import('./pages/BuildingPlanApprovalGuide'));
 const OccupancyCompletionCertificateGuide = lazy(() => import('./pages/OccupancyCompletionCertificateGuide'));
 const LandMutationFollowupGuide = lazy(() => import('./pages/LandMutationFollowupGuide'));
@@ -193,6 +195,7 @@ const StudentExamReviewGuidePage = lazy(() => import('./pages/StudentExamReviewG
 const EligibilityRulesCheckWorkspace = lazy(() => import('./pages/EligibilityRulesCheckWorkspace'));
 const StudentEducationGrievanceEvidencePage = lazy(() => import('./pages/StudentEducationGrievanceEvidencePage'));
 const UniversityGrievanceOmbudspersonPage = lazy(() => import('./pages/UniversityGrievanceOmbudspersonPage'));
+const DegreeCertificateTrackerPage = lazy(() => import('./pages/DegreeCertificateTrackerPage'));
 const EligibilityPolicyStaffWorkspace = lazy(() => import('./pages/EligibilityPolicyStaffWorkspace'));
 const StudentFeeWaiverRenewalGuidePage = lazy(() => import('./pages/StudentFeeWaiverRenewalGuidePage'));
 const WorkplaceCrecheAccessWorkspace = lazy(() => import('./pages/WorkplaceCrecheAccessWorkspace'));
@@ -485,6 +488,7 @@ const WbKanyashreePathwaysPage = lazy(() => import('./pages/WbKanyashreePathways
 const MpBirthCorrectionGuidePage = lazy(() => import('./pages/MpBirthCorrectionGuidePage'));
 const WeighbridgeMeasurementGuidePage = lazy(() => import('./pages/WeighbridgeMeasurementGuidePage'));
 const WeighbridgeCalibrationWorkspace = lazy(() => import('./pages/WeighbridgeCalibrationWorkspace'));
+const AgriculturalProcurementDisputePage = lazy(() => import('./pages/AgriculturalProcurementDisputePage'));
 const BusPassNavigatorWorkspace = lazy(() => import('./pages/BusPassNavigatorWorkspace'));
 const CivicTechIntegrationSandboxWorkspace = lazy(() => import('./pages/CivicTechIntegrationSandboxWorkspace'));
 const DigitalEvidenceLockerWorkspace = lazy(() => import('./pages/DigitalEvidenceLockerWorkspace'));
@@ -642,6 +646,7 @@ function AppRoot() {
                           <Routes>
                             <Route path="/" element={<Home />} />
                             <Route path="/public-hospital-medical-record-copy-request" element={<PublicHospitalRecordCopyGuide />} />
+                            <Route path="/domestic-worker-welfare-registration-benefits" element={<DomesticWorkerWelfareGuide />} />
                             <Route path="/login/*" element={<Login />} />
                             <Route path="/login" element={<Login />} />
                             <Route path="/signup/*" element={<SignUpPage />} />
@@ -732,6 +737,9 @@ function AppRoot() {
                             <Route path="/student-support/fee-waiver-renewal" element={<StudentFeeWaiverRenewalGuidePage />} />
                             <Route path="/market-measurement-complaint-guide" element={<WeighbridgeMeasurementGuidePage />} />
                             <Route path="/weighbridge-calibration-guide" element={<WeighbridgeCalibrationWorkspace />} />
+                            <Route path="/agricultural-procurement-dispute" element={<AgriculturalProcurementDisputePage />} />
+                            <Route path="/procurement-weighment-dispute" element={<AgriculturalProcurementDisputePage />} />
+                            <Route path="/farmer-payment-deduction-dispute" element={<AgriculturalProcurementDisputePage />} />
                             <Route path="/public-weighbridge-calibration" element={<WeighbridgeCalibrationWorkspace />} />
                             <Route path="/weighbridge-complaint-guide" element={<WeighbridgeCalibrationWorkspace />} />
                             <Route path="/tree-permission-guide" element={<TreePermissionGuidePage />} />
@@ -812,6 +820,8 @@ function AppRoot() {
                             <Route path="/university-grievance-ombudsperson" element={<UniversityGrievanceOmbudspersonPage />} />
                             <Route path="/student-grievance-tracker" element={<UniversityGrievanceOmbudspersonPage />} />
                             <Route path="/services/university-grievance-ombudsperson" element={<UniversityGrievanceOmbudspersonPage />} />
+                            <Route path="/degree-certificate-tracker" element={<DegreeCertificateTrackerPage />} />
+                            <Route path="/services/degree-certificate-tracker" element={<DegreeCertificateTrackerPage />} />
                             <Route path="/plain-language-review" element={<PlainLanguageReviewPage />} />
                             <Route path="/public-notice-translation-review" element={<NoticeTranslationReviewPage />} />
                             <Route path="/comparison" element={<ComparisonWorkspace />} />
@@ -881,6 +891,8 @@ function AppRoot() {
                             <Route path="/flood-board" element={<UpFloodResponseBoard />} />
                             <Route path="/up-floods" element={<UpFloodResponseBoard />} />
                             <Route path="/waterlogging" element={<UpFloodResponseBoard />} />
+                            <Route path="/stormwater-accountability" element={<StormwaterAccountabilityPage />} />
+                            <Route path="/urban-flood-accountability" element={<StormwaterAccountabilityPage />} />
 
                             {/* Counter journey simulator — public catalogue, evaluable for any citizen */}
                             <Route path="/counter-journey" element={<CounterJourney />} />
