@@ -1,6 +1,9 @@
 import React,{useMemo,useState}from'react';
+
 import'./workspace.css';
+
 import{buildRecord,getProgress,matchesQuery}from'./engine.js';
+
 const cfg={
   "title": "Government Women’s Working Hostel Enquiry and Facility Checklist",
   "summary": "Prepare an enquiry about a government women's working hostel, published eligibility, accommodation terms and safety or accessibility facilities. Availability and admission rules must be confirmed with the responsible authority.",
@@ -56,13 +59,21 @@ const cfg={
 };
 
 export default function Workspace(){const[q,Sq]=useState(''),[done,Sd]=useState([]),[hostel,Sh]=useState(''),[district,Sd2]=useState(''),[date,Sdt]=useState(''),[status,Ss]=useState('Not confirmed'),[notes,Sn]=useState(''),[msg,Sm]=useState('');
+
 const p=getProgress(cfg.tasks,done),items=useMemo(()=>cfg.tasks.filter(x=>matchesQuery(x,q)),[q]),record=useMemo(()=>buildRecord({title:cfg.title,place:hostel,authority:district,date,category:status,notes,completed:cfg.tasks.filter(x=>done.includes(x.id)).map(x=>x.label)}),[hostel,district,date,status,notes,done]);
+
 const toggle=id=>Sd(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);
+
 function download(){const u=URL.createObjectURL(new Blob([record],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');
+
 a.href=u;
+
 a.download='working-hostel-enquiry-checklist.txt';
+
 a.click();
+
 URL.revokeObjectURL(u);
+
 Sm('Hostel enquiry checklist downloaded.')}return <main className="cg-page">
 <header className="cg-hero">
 <span className="cg-kicker">Accommodation · Working women</span>
