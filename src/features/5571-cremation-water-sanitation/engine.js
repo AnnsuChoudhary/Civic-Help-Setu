@@ -1,12 +1,17 @@
 export function getProgress(items, completedIds) {
   const total = items.length;
+
   const completed = items.filter((item) => completedIds.includes(item.id)).length;
+
   return { total, completed, percent: total ? Math.round((completed / total) * 100) : 0 };
+
 }
 
 export function matchesQuery(item, query) {
   const needle = String(query || '').trim().toLowerCase();
+
   return !needle || [item.label, item.detail].some((value) => String(value || '').toLowerCase().includes(needle));
+
 }
 
 export function buildPreparationSummary({ title, location, authority, observedOn, description, channel, completed }) {
@@ -26,4 +31,5 @@ export function buildPreparationSummary({ title, location, authority, observedOn
     '',
     'This is a citizen-prepared note only. It is not an official complaint, inspection result or service-status confirmation.'
   ].join('\n');
+
 }
