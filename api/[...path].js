@@ -208,7 +208,11 @@ import {
 import accessibilityInspector from "./_lib/handlers/accessibility-inspector.js";
 
 import publicToilets from "./_lib/handlers/public-toilets.js";
+
+import toiletAuditNetwork from "./_lib/handlers/toilet-audit-network.js";
+
 import publicToiletAuditNetwork from "./_lib/handlers/public-toilet-audit-network.js";
+
 import documentVerification from "./_lib/handlers/document-verification.js";
 import duplicateGrievances from "./_lib/handlers/duplicate-grievances.js";
 import toiletInspections from "./_lib/handlers/toilet-inspections.js";
@@ -395,7 +399,11 @@ const baseHandlers = {
   "document-verification": documentVerification,
   "official-url-validator": officialUrlValidator,
   "public-toilets": publicToilets,
+
+  "public-toilet-audit-network": toiletAuditNetwork,
+
   "public-toilet-audit-network": publicToiletAuditNetwork,
+
   "duplicate-grievances": duplicateGrievances,
   "toilet-inspections": toiletInspections,
   "form-ocr-review": formOcrReview,

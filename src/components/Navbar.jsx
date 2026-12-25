@@ -1583,6 +1583,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/public-toilet-audit-network',
+                activeTarget: '/public-toilet-audit-network',
+                label: t('nav.toiletAuditNetwork', 'Toilet Audit Network'),
+                icon: ShieldCheck,
+              })}
+
+              {renderNavLink({
                 to: '/library-directory',
                 label: 'Public Libraries',
                 icon: BookOpen,
