@@ -72,7 +72,7 @@ const PublicNoticeDigestModal = ({ isOpen, onClose, serviceId = null, serviceNam
         padding: '1rem',
       }}
     >
-      <div
+      <style>{`\n        .civic-notice-card{min-width:0;overflow-wrap:anywhere}\n        .civic-notice-card a:focus-visible{outline:3px solid var(--accent-main);outline-offset:3px}\n        .civic-notice-card .civic-notice-priority{max-width:100%;overflow-wrap:anywhere}\n        @media(max-width:560px){.civic-notice-card{padding:1rem!important;gap:.8rem!important}.civic-notice-card .btn{width:100%;box-sizing:border-box}.civic-notice-card h3{font-size:.98rem!important}}\n      `}</style>\n      <div
         className="glass-panel"
         style={{
           width: '100%',
@@ -256,7 +256,8 @@ const PublicNoticeDigestModal = ({ isOpen, onClose, serviceId = null, serviceNam
             notices.map((notice) => (
               <article
                 key={notice.id}
-                className="card"
+                className="card civic-notice-card"
+                aria-labelledby={`civic-notice-title-${notice.id}`}
                 style={{
                   padding: '1.25rem',
                   borderRadius: '0.85rem',
@@ -264,10 +265,12 @@ const PublicNoticeDigestModal = ({ isOpen, onClose, serviceId = null, serviceNam
                   background: 'rgba(255, 255, 255, 0.02)',
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: '0.75rem',
+                  gap: '0.9rem',
+                  minWidth: 0,
+                  boxSizing: 'border-box',
                 }}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.75rem', minWidth: 0 }}>
                   <div>
                     <span
                       style={{
@@ -283,13 +286,21 @@ const PublicNoticeDigestModal = ({ isOpen, onClose, serviceId = null, serviceNam
                     >
                       {NOTICE_CATEGORIES.find((c) => c.id === notice.category)?.label || 'Notice'}
                     </span>
+                    {notice.priority && (
+                      <span className="civic-notice-priority" style={{ display: 'inline-flex', alignItems: 'center', marginTop: '0.35rem', padding: '0.2rem 0.55rem', borderRadius: '999px', border: '1px solid var(--border-main)', color: 'var(--text-primary)', fontSize: '0.72rem', fontWeight: 750 }}>
+                        Priority: {notice.priority}
+                      </span>
+                    )}
                     <h3
+                      id={`civic-notice-title-${notice.id}`}
                       style={{
                         fontSize: '1rem',
                         fontWeight: '700',
                         margin: '0.4rem 0 0',
                         color: 'var(--text-primary)',
-                        lineHeight: 1.35,
+                        lineHeight: 1.4,
+                        overflowWrap: 'anywhere',
+                        maxWidth: '62ch',
                       }}
                     >
                       {notice.title}
@@ -308,7 +319,11 @@ const PublicNoticeDigestModal = ({ isOpen, onClose, serviceId = null, serviceNam
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '0.35rem',
-                        flexShrink: 0,
+                        flex: '0 1 auto',
+                        maxWidth: '100%',
+                        minHeight: '2.5rem',
+                        whiteSpace: 'normal',
+                        justifyContent: 'center',
                       }}
                     >
                       <ExternalLink size={14} /> View Gazette Source
@@ -334,21 +349,23 @@ const PublicNoticeDigestModal = ({ isOpen, onClose, serviceId = null, serviceNam
                   style={{
                     display: 'flex',
                     flexWrap: 'wrap',
-                    gap: '1.25rem',
-                    padding: '0.65rem 0.85rem',
+                    gap: '0.75rem 1.25rem',
+                    padding: '0.8rem 0.9rem',
+                    alignItems: 'stretch',
+                    border: '1px solid var(--border-light, rgba(255,255,255,.08))',
                     background: 'rgba(0, 0, 0, 0.25)',
                     borderRadius: '0.5rem',
                     fontSize: '0.8rem',
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#38bdf8' }}>
+                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.45rem', color: '#38bdf8', flex: '1 1 11rem', minWidth: 0 }}>
                     <Calendar size={15} />
                     <span>
                       <strong>Gazette Published:</strong> {formatDate(notice.gazettePublicationDate)}
                     </span>
                   </div>
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#10b981' }}>
+                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.45rem', color: '#10b981', flex: '1 1 11rem', minWidth: 0 }}>
                     <Clock size={15} />
                     <span>
                       <strong>Civic Help Setu Reviewed:</strong> {formatDate(notice.reviewedAtDate)}
@@ -356,7 +373,7 @@ const PublicNoticeDigestModal = ({ isOpen, onClose, serviceId = null, serviceNam
                   </div>
 
                   {notice.reviewedBy && (
-                    <div style={{ color: 'var(--text-tertiary)' }}>
+                    <div style={{ color: 'var(--text-tertiary)', flex: '1 1 9rem', minWidth: 0, overflowWrap: 'anywhere' }}>
                       <span>By: {notice.reviewedBy}</span>
                     </div>
                   )}
