@@ -20,6 +20,7 @@ import RouteErrorFallback from './components/common/RouteErrorFallback';
 import RouteErrorBoundary from './components/common/RouteErrorBoundary';
 import RouteMetadata from './components/RouteMetadata';
 import { ServiceCardSkeletonGrid } from './components/ServiceCardSkeleton';
+const FootpathObstructionComplaintGuide = lazy(() => import('./pages/FootpathObstructionComplaintGuide'));
 const PublicLibraryAccessGuide = lazy(() => import('./pages/PublicLibraryAccessGuide'));
 const StreetVendorRenewalGuide = lazy(() => import('./pages/StreetVendorRenewalGuide'));
 const CremationGroundRulesGuide = lazy(() => import('./pages/CremationGroundRulesGuide'));
@@ -659,6 +660,7 @@ function AppRoot() {
                         <Suspense fallback={<div className="section" role="status" aria-live="polite"><div className="container">Loading page…</div></div>}>
                           <Routes>
                             <Route path="/" element={<Home />} />
+                            <Route path="/municipal-footpath-obstruction-complaint" element={<FootpathObstructionComplaintGuide />} />
                             <Route path="/public-library-membership-accessible-format" element={<PublicLibraryAccessGuide />} />
                             <Route path="/street-vendor-certificate-renewal-survey" element={<StreetVendorRenewalGuide />} />
                             <Route path="/public-cremation-ground-booking-fee-verification" element={<CremationGroundRulesGuide />} />
