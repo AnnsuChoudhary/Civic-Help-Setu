@@ -546,6 +546,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated, account-isolated cooperative housing complaint preparation drafts, checklist states, and sanitized attachment metadata (zero raw files, Aadhaar, PAN, phone, email, IFSC, or credentials)'
   },
+  'chs_irrigation_canal_v1': {
+    owner: 'Civic/IrrigationCanalWorkspace',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent and scoped per account reference; supports export, immediate deletion, and purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated, account-isolated irrigation canal water-access grievance drafts, checklist states, and sanitized attachment metadata (zero raw files, Aadhaar, PAN, phone, email, IFSC, or credentials)'
+  },
   'chs_cemetery_navigator_v1': {
     owner: 'Civic/CemeteryNavigatorWorkspace',
     storageType: 'localStorage',

@@ -62,6 +62,7 @@ import {
 } from './publicProjectService';
 import { createDraftSource, reviewAndPublishSource } from './legalSourceService';
 import { createSourceGovernanceEngine as createCooperativeHousingGovernanceEngine } from './cooperativeHousingService';
+import { createCanalGovernanceEngine } from './irrigationCanalService';
 import { createCemeteryGovernanceEngine } from './cemeteryNavigatorService';
 import { createDataQualityGovernanceEngine } from './dataQualityPortalService';
 import { createSourceGovernanceEngine as createProductSafetyGovernanceEngine } from './productSafetyService';
@@ -168,6 +169,15 @@ const CALLS = {
     }),
   'cooperativeHousing.audit': () =>
     createCooperativeHousingGovernanceEngine({ enforceClientPermission: true }).getAuditLog(getCurrentActor()),
+  'irrigationCanal.review': () =>
+    createCanalGovernanceEngine({ enforceClientPermission: true }).moderateItem(getCurrentActor(), {
+      targetKind: 'source',
+      targetId: 'src-mh-mwr-act-2017',
+      decision: 'approved',
+      reason: 'Verified official irrigation department source',
+    }),
+  'irrigationCanal.audit': () =>
+    createCanalGovernanceEngine({ enforceClientPermission: true }).getAuditLog(getCurrentActor()),
   'cemeteryNavigator.review': () =>
     createCemeteryGovernanceEngine({ enforceClientPermission: true }).moderateItem(getCurrentActor(), {
       targetKind: 'source',

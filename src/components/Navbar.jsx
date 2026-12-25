@@ -90,10 +90,16 @@ const PATH_ALIASES = {
     '/cooperative-housing-records',
     '/registrar-complaint-prep',
   ],
+  '/irrigation-canal': [
+    '/irrigation-canal',
+    '/canal-rotation-schedule',
+    '/tail-end-water-grievance',
+  ],
   '/product-safety-workspace': [
     '/product-safety-workspace',
     '/product-safety-routing',
     '/consumer-product-incident-prep',
+  ],
   '/cemetery-navigator': [
     '/cemetery-navigator',
     '/cemetery-land-records',
@@ -443,7 +449,7 @@ const EXPLORE_LINKS = [
   { to: '/trade-licence-noc-planner', label: 'Trade Licence & NOC Planner', icon: Store },
   { to: '/fee-evidence', label: 'Fee Evidence Assistant', icon: ReceiptText },
   { to: '/parking-fee-dispute', labelKey: 'nav.parkingFeeDispute', fallback: 'Parking Fee & Receipt Check', icon: ReceiptText },
-  { to: '/rental-checklist', labelKey: 'nav.rentalChecklist', fallback: 'Rental Checklist', icon: KeyRound },
+  { to: '/rental-checklist', label: 'Rental Checklist', icon: KeyRound },
   { to: '/address-change-planner', labelKey: 'nav.addressChange', fallback: 'Address Change Planner', icon: Navigation },
   { to: '/safe-migration-game', labelKey: 'nav.safeMigrationGame', fallback: 'Safe Migration Planning Game', icon: Compass },
   { to: '/form-field-explainer', labelKey: 'nav.formExplainer', fallback: 'Form Field Explainer', icon: HelpCircle },
@@ -1502,6 +1508,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 activeTarget: '/data-quality-lineage',
                 label: t('nav.dataQualityPortal', 'Public Data Quality & Lineage'),
                 icon: Database,
+              })}
+
+              {renderNavLink({
+                to: '/irrigation-canal',
+                activeTarget: '/irrigation-canal',
+                label: t('nav.irrigationCanal', 'Irrigation Canal Rotation & Grievance'),
+                icon: Droplets,
               })}
 
               {renderNavLink({

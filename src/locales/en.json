@@ -115,6 +115,7 @@
     "pdsEposCaseBuilder": "PDS ePoS & Ration Denial",
     "stormwaterAccountability": "Stormwater Accountability",
     "cooperativeHousing": "Cooperative Housing & Registrar",
+    "irrigationCanal": "Irrigation Canal Rotation & Grievance",
     "dataQualityPortal": "Public Data Quality & Lineage",
     "crematoriumEnvironmentalHub": "Crematorium Environmental Information",
     "weighbridgeCalibration": "Weighbridge & Market Measurement",
@@ -533,6 +534,19 @@
     "tabs": {
       "records": "1. Public Records & Search",
       "complaint": "2. Registrar Complaint Prep",
+      "authorities": "3. Authorities & Governance",
+      "summary": "4. Summary, Review & Glossary"
+    }
+  },
+  "irrigationCanal": {
+    "eyebrow": "Irrigation Canal & Water Access Workspace",
+    "badge": "Public Records • Privacy-First • Registration-Free Export",
+    "title": "Irrigation Canal Rotation Schedule & Tail-End Water Access Grievance Planner",
+    "subtitle": "Organise canal registration details, publicly shareable rotation schedules, outlet rosters, verified irrigation authority rules, and jurisdiction-specific water-access grievance packets.",
+    "subtitlePlain": "Check your canal's rotation schedule and outlet records, strip private metadata from evidence photos, and prepare a grievance checklist for the irrigation authority.",
+    "tabs": {
+      "records": "1. Public Records & Search",
+      "grievance": "2. Water-Access Grievance Prep",
       "authorities": "3. Authorities & Governance",
       "summary": "4. Summary, Review & Glossary"
     }
