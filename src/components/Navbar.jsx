@@ -1740,6 +1740,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: 'Apprenticeship Profile Correction',
                 icon: BookOpen,
               })}
+              {renderNavLink({
+                to: '/apprenticeship-certificate-navigator',
+                activeTarget: '/apprenticeship-certificate-navigator',
+                label: 'Apprenticeship Certificate Navigator',
+                icon: ShieldCheck,
+              })}
 
               {renderNavLink({
                 to: '/citizen-drafts',

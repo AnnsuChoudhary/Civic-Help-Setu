@@ -170,6 +170,7 @@ const StudentNssNccGuidePage = lazy(() => import('./pages/StudentNssNccGuidePage
 const StudentGovernmentSkillCentreGuidePage = lazy(() => import('./pages/StudentGovernmentSkillCentreGuidePage'));
 const SkillAssessmentRecheckGuide = lazy(() => import('./pages/SkillAssessmentRecheckGuide'));
 const ApprenticeshipProfileCorrectionWorkspace = lazy(() => import('./pages/ApprenticeshipProfileCorrectionWorkspace'));
+const ApprenticeshipCertificateNavigatorPage = lazy(() => import('./pages/ApprenticeshipCertificateNavigatorPage'));
 const GovernmentItiTransferGuide = lazy(() => import('./pages/GovernmentItiTransferGuide'));
 const NationalCivicDocumentHub = lazy(() => import('./pages/NationalCivicDocumentHub'));
 const StudentResearchInternshipGuidePage = lazy(() => import('./pages/StudentResearchInternshipGuidePage'));
@@ -908,6 +909,8 @@ function AppRoot() {
                             <Route path="/water-tanker" element={<WaterTankerTracker />} />
                             <Route path="/water-tankers" element={<WaterTankerTracker />} />
                             <Route path="/apprenticeship-profile-correction" element={<ApprenticeshipProfileCorrectionWorkspace />} />
+                            <Route path="/apprenticeship-certificate-navigator" element={<ApprenticeshipCertificateNavigatorPage />} />
+                            <Route path="/services/apprenticeship-certificate-navigator" element={<ApprenticeshipCertificateNavigatorPage />} />
                             <Route path="/government-iti-trade-change-institute-transfer-guide" element={<GovernmentItiTransferGuide />} />
                             <Route path="/roadworks" element={<RoadworkNoticeboard />} />
                             <Route path="/water-points" element={<WaterPointLocator />} />
