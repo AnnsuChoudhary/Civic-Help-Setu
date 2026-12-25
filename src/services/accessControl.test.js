@@ -65,6 +65,7 @@ import { executeGenerationJob, migrateSyntheticStores, runSyntheticValidation, l
 import { moderateCommunityHallSource, readCommunityHallAuditLog } from './communityHallDisputeService';
 import { createSourceGovernanceEngine as createUtilityMeterGovernanceEngine } from './utilityMeterEvidenceService';
 import { createWaterbodySafetyGovernanceEngine } from './waterbodySafetyService';
+import { createMediationGovernanceEngine } from './mediationDirectoryService';
 
 const memoryStorage = () => {
   const data = new Map();
@@ -196,6 +197,15 @@ const CALLS = {
     createWaterbodySafetyGovernanceEngine({ enforceClientPermission: true }).getReviewQueue(getCurrentActor()),
   'waterbodySafetyDirectory.audit': () =>
     createWaterbodySafetyGovernanceEngine({ enforceClientPermission: true }).getAuditLog(getCurrentActor()),
+  'mediationDirectory.review': () =>
+    createMediationGovernanceEngine({ enforceClientPermission: true }).moderateItem(getCurrentActor(), {
+      targetKind: 'centre',
+      targetId: 'mc-nalsa-adr-national',
+      decision: 'approved',
+      reason: 'Verified official NALSA directory entry',
+    }),
+  'mediationDirectory.audit': () =>
+    createMediationGovernanceEngine({ enforceClientPermission: true }).getAuditLog(getCurrentActor()),
 };
 
 const outcome = (fn) => {
