@@ -323,3 +323,79 @@
 .home-faq-disclaimer svg{flex:0 0 auto;color:var(--accent-main)}
 @media(max-width:720px){.home-faq-list{grid-template-columns:minmax(0,1fr);gap:.65rem}.home-faq-item__question{min-height:3.9rem;padding:1rem 3rem 1rem 1rem;font-size:.93rem}}
 @media(prefers-reduced-motion:reduce){.home-faq-item,.home-faq-item__question::after{transition:none}.home-faq-item:hover{transform:none}}
+
+
+/* Homepage statistics cards (#5943). */
+.home-statistics-section { padding-block: clamp(2.5rem, 5vw, 4rem); }
+.home-statistics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(.75rem, 1.8vw, 1.25rem);
+  align-items: stretch;
+}
+.home-statistics-card {
+  display: grid;
+  grid-template-rows: auto minmax(3.25rem, auto) auto 1fr;
+  align-content: start;
+  gap: .55rem;
+  min-width: 0;
+  min-height: 12.5rem;
+  padding: clamp(1rem, 2.5vw, 1.35rem);
+  border: 1px solid var(--border-main);
+  border-radius: 1rem;
+  background: var(--glass-bg);
+  color: var(--text-primary);
+}
+.home-statistics-card__icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--border-main);
+  border-radius: .75rem;
+  background: var(--bg-main);
+  color: var(--accent-main);
+}
+.home-statistics-card__number {
+  display: flex;
+  align-items: flex-end;
+  min-height: 3.25rem;
+  font-size: clamp(2rem, 4vw, 2.65rem);
+  font-weight: 850;
+  letter-spacing: -.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+.home-statistics-card__label {
+  margin: 0;
+  font-size: .95rem;
+  font-weight: 750;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+.home-statistics-card__caption {
+  margin: 0;
+  max-width: 28ch;
+  font-size: .8rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+.home-statistics-note {
+  margin: 1rem 0 0;
+  color: var(--text-tertiary);
+  font-size: .75rem;
+  line-height: 1.5;
+  text-align: center;
+}
+@media (max-width: 900px) {
+  .home-statistics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .home-statistics-grid { gap: .65rem; }
+  .home-statistics-card { min-height: 11.5rem; padding: .9rem; }
+  .home-statistics-card__number { font-size: clamp(1.75rem, 9vw, 2.25rem); }
+  .home-statistics-card__label { font-size: .88rem; }
+  .home-statistics-card__caption { font-size: .74rem; }
+}
