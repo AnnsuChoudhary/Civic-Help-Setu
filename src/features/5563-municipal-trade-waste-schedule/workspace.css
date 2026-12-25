@@ -183,7 +183,6 @@
 .cg-side {
   grid-template-columns:repeat(2,minmax(0,1fr))
 }
-
 }
 @media(max-width:540px) {
   .cg-fields,.cg-side {
@@ -195,13 +194,11 @@
 .cg-actions button {
   width:100%
 }
-
 }
 @media(prefers-reduced-motion:reduce) {
   .cg-track i {
   transition:none
 }
-
 }
 @media print {
   .cg-search,.cg-actions,.cg-side {
@@ -215,5 +212,4 @@
   box-shadow:none;
   break-inside:avoid
 }
-
 }
