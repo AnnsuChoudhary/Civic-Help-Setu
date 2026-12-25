@@ -8,3 +8,11 @@
 .legal-referral a { text-decoration: underline; }
 .legal-referral button { white-space: normal; max-width: 100%; }
 .legal-referral :focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.referral-directory { padding: 1rem; margin-block: 1.5rem; border: 1px solid var(--border-main, currentColor); border-radius: .75rem; overflow-wrap: anywhere; }
+.referral-directory :is(label, select, textarea) { display: block; margin-block: .6rem; }
+.referral-directory :is(select, textarea) { max-width: 100%; font: inherit; padding: .5rem; }
+.referral-directory :is(aside, li) { padding: 1rem; border: 1px solid currentColor; border-radius: .5rem; margin-block: .75rem; }
+.referral-directory .referral-list { padding: 0; list-style: none; }
+.referral-directory button { margin: .3rem; white-space: normal; }
+.referral-directory a { color: inherit; text-decoration: underline; }
+.referral-directory :focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }

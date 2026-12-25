@@ -1,0 +1,9 @@
+.records-tracker { border: 1px solid var(--border-main, currentColor); border-radius: .75rem; padding: 1rem; margin-block: 1rem; overflow-wrap: anywhere; }
+.records-tracker :is(label, textarea, select, input[type=date]) { display: block; max-width: 100%; margin-block: .6rem; }
+.records-tracker :is(textarea, select, input[type=date]) { font: inherit; padding: .5rem; box-sizing: border-box; }
+.records-tracker textarea { width: 100%; min-height: 5rem; }
+.records-tracker fieldset { min-width: 0; border: 1px solid currentColor; padding: .75rem; margin-block: .75rem; }
+.records-tracker button { margin: .3rem; white-space: normal; }
+.records-tracker pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.records-tracker a { color: inherit; text-decoration: underline; }
+.records-tracker :focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }

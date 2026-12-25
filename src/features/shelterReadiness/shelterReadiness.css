@@ -1,0 +1,20 @@
+.shelter-readiness { max-width: 65rem; margin: auto; padding: clamp(1rem, 3vw, 2rem); color: var(--text-primary, inherit); overflow-wrap: anywhere; }
+.shelter-readiness :is(label, select, input, button) { font: inherit; }
+.shelter-readiness label { display: block; margin: .6rem 0; }
+.shelter-readiness :is(select, input[type="datetime-local"]) { display: block; max-width: 100%; box-sizing: border-box; padding: .45rem; color: inherit; background: var(--bg-surface, Canvas); border: 1px solid currentColor; border-radius: .25rem; }
+.shelter-readiness :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.shelter-readiness :is(fieldset, article, .shelter-map) { border: 1px solid currentColor; border-radius: .4rem; padding: 1rem; margin: 1rem 0; min-width: 0; }
+.shelter-readiness .shelter-warning { border-inline-start: .35rem solid currentColor; padding: .75rem; }
+.shelter-readiness .shelter-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 1rem; }
+.shelter-readiness .shelter-map svg { width: 100%; max-width: 36rem; display: block; }
+.shelter-readiness dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: .5rem; }
+.shelter-readiness dt { font-weight: 600; }
+.shelter-readiness dd { margin: 0; }
+.shelter-readiness button { padding: .5rem .8rem; margin: .3rem; cursor: pointer; }
+.shelter-readiness summary { cursor: pointer; font-weight: 600; }
+.shelter-readiness a { text-decoration: underline; }
+@media print {
+  .shelter-readiness { color: black; background: white; max-width: none; }
+  .shelter-readiness :is(.shelter-actions, .shelter-controls, .shelter-local, .shelter-map) { display: none !important; }
+  .shelter-readiness article { break-inside: avoid; }
+}

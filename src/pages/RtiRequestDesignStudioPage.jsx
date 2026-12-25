@@ -1,5 +1,7 @@
+import Disclosure from '../components/disclosure/Disclosure';
 import { useContext, useEffect } from 'react';
 import { FileSearch } from 'lucide-react';
+import RecordsTracker from '../components/recordsTracker/RecordsTracker';
 import StandardPageHeader from '../components/common/StandardPageHeader';
 import RtiRequestDesignStudio from '../components/rtiStudio/RtiRequestDesignStudio';
 import { RTI_STUDIO_SCENARIO_PACK } from '../data/rtiStudioScenarios';
@@ -36,6 +38,7 @@ export default function RtiRequestDesignStudioPage({
   return (
     <div className="rti-page section">
       <div className="container">
+        <Disclosure />
         <StandardPageHeader
           eyebrow={t('rtiStudio.eyebrow', 'Civic Record-Seeking Practice Lab')}
           eyebrowIcon={<FileSearch size={16} />}
@@ -50,6 +53,8 @@ export default function RtiRequestDesignStudioPage({
             'Practise framing narrow, record-seeking RTI applications, routing to the likely custodian PIO, protecting personal privacy under Section 10, and avoiding requests that ask authorities to invent explanations.'
           )}
         />
+
+        <RecordsTracker />
 
         <RtiRequestDesignStudio
           scenarioPack={scenarioPack}
