@@ -160,6 +160,7 @@ import agentMemoryScope from "./_lib/handlers/agent-memory-scope.js";
 import footpathResolution from "./_lib/handlers/footpath-resolution.js";
 import challanReview from "./_lib/handlers/traffic-echallan-review.js";
 
+import apprenticeshipDisputeReview from "./_lib/handlers/apprenticeship-dispute-review.js";
 import foodInspectionTracker from "./_lib/handlers/food-safety-inspection-tracker.js";
 
 import waterQualityNavigator from "./_lib/handlers/drinking-water-quality-navigator.js";
@@ -325,6 +326,7 @@ const baseHandlers = {
   "footpath-resolution": footpathResolution,
   "traffic-echallan-review": challanReview,
 
+  "apprenticeship-dispute-review": apprenticeshipDisputeReview,
   "food-safety-inspection-tracker": foodInspectionTracker,
 
   "drinking-water-quality-navigator": waterQualityNavigator,
