@@ -64,22 +64,16 @@ export default {
   ],
   "scenarios": [
     {
-      "title": "Attendance not approved"
+      "title": "Attendance is not approved",
+      "response": "Ask the supervisor or coordinator which approval remains pending."
     },
     {
-      "title": "Ask supervisor or coordinator which approval remains pending."
+      "title": "Programme says payment was initiated",
+      "response": "Request a non-sensitive reference and check with the bank officially."
     },
     {
-      "title": "Programme says payment initiated"
-    },
-    {
-      "title": "Request a non-sensitive reference and check with bank officially."
-    },
-    {
-      "title": "Caller asks for OTP or PIN"
-    },
-    {
-      "title": "Do not share it; contact programme and bank through independently verified details."
+      "title": "Caller asks for OTP or PIN",
+      "response": "Do not share it; contact the programme and bank through independently verified details."
     }
   ],
   "sourceHints": [
