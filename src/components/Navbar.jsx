@@ -94,10 +94,12 @@ const PATH_ALIASES = {
     '/cemetery-navigator',
     '/cemetery-land-records',
     '/cemetery-grievance-guide',
+  ],
   '/waterbody-safety-directory': [
     '/waterbody-safety-directory',
     '/waterbody-recreation-notices',
     '/waterbody-access-restrictions',
+  ],
   '/mediation-directory': [
     '/mediation-directory',
     '/mediation-suitability',
@@ -162,6 +164,11 @@ const PATH_ALIASES = {
     '/weighbridge-calibration-guide',
     '/public-weighbridge-calibration',
     '/weighbridge-complaint-guide',
+  ],
+  '/market-auction-transparency': [
+    '/market-auction-transparency',
+    '/mandi-auction-transparency',
+    '/trader-licence-transparency',
   ],
   '/agricultural-procurement-dispute': [
     '/agricultural-procurement-dispute',
@@ -379,6 +386,7 @@ const EXPLORE_LINKS = [
   { to: '/cremation-booking-fee-audit', label: 'Cremation Fee & Receipt Audit', icon: ReceiptText },
   { to: '/crematorium-environmental-compliance', labelKey: 'nav.crematoriumEnvironmentalHub', fallback: 'Crematorium Environmental Information', icon: ShieldCheck },
   { to: '/weighbridge-calibration-guide', labelKey: 'nav.weighbridgeCalibration', fallback: 'Weighbridge & Market Measurement', icon: Scale },
+  { to: '/market-auction-transparency', labelKey: 'nav.marketAuctionTransparency', fallback: 'Market Auction & Trader Licence', icon: Store },
   { to: '/agricultural-procurement-dispute', labelKey: 'nav.agriculturalProcurementDispute', fallback: 'Agricultural Procurement Dispute Builder', icon: Wheat },
   { to: '/water-tanker', label: 'Water Tanker Tracker', icon: Droplets },
   { to: '/cooperative-housing', labelKey: 'nav.cooperativeHousing', fallback: 'Cooperative Housing & Registrar', icon: Building2 },
