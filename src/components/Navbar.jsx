@@ -578,6 +578,7 @@ const EXPLORE_LINKS = [
   { to: '/public-grievance-appeal-escalation-deadline', label: 'Public Grievance Appeal Escalation Deadline', icon: BookOpen },
   { to: '/rti-fee-payment-receipt-troubleshooter', label: 'RTI Fee Payment Receipt Troubleshooter', icon: BookOpen },
   { to: '/public-crematorium-booking', label: 'Public Crematorium & Burial Ground Booking', icon: FileText },
+  { to: '/street-vendor-certificate-renewal-survey', label: "Street Vendor Certificate Renewal & Survey", icon: Store },
   { to: '/public-cremation-ground-booking-fee-verification', label: "Cremation Ground Booking & Fee Verification", icon: Building2 },
   { to: '/government-assistive-device-repair-maintenance', label: "Assistive Device Repair & Maintenance", icon: Accessibility },
   { to: '/anganwadi-coverage-worker-contact-verification', label: 'Anganwadi Coverage & Worker Verification', icon: Users },
