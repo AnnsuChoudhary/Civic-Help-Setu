@@ -363,6 +363,7 @@ const ServiceDetails = ({ previewService = null }) => {
 
               {service.department && (
                 <div
+                  role="group"
                   aria-label={`Issuing authority: ${service.department}`}
                   style={{
                     display: 'flex',
