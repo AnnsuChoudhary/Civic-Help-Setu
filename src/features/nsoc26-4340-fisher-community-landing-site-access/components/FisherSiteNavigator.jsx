@@ -43,6 +43,7 @@ import {
   getStaleSourceWarnings,
   getFilterOptions,
   exportRecords,
+  deleteRecord,
   validateSourceProvenance,
   validateFisherSite,
 } from '../services/fisherSiteService.js';
@@ -232,7 +233,7 @@ function useUiStrings(locale = 'en') {
  */
 const FisherSiteNavigator = () => {
   const [locale, setLocale] = useState('en');
-  const [uiStrings] = useUiStrings(locale);
+  const uiStrings = useUiStrings(locale);
 
   // State: current site being viewed/edited
   const [currentSite, setCurrentSite] = useState(null);
@@ -338,40 +339,46 @@ const FisherSiteNavigator = () => {
    * @param {boolean} filter.staleOk - Whether to allow stale sources
    */
   function handleFilterChange(filter) {
-    if (filter.reset) {
-      // Reset all filters
-      setActiveRegion('');
-      setActiveAccessRule('');
-      setActivePermitStatus('');
-      setActiveFacilityType('');
-      setSearchTerm('');
-      setShowOfficialOnly(true);
-      setAllowStale(false);
-      loadData();
-      return;
-    }
+    const next = filter.reset
+      ? {
+          region: '',
+          accessRule: '',
+          permitStatus: '',
+          facilityType: '',
+          officialOnly: true,
+          staleOk: false,
+        }
+      : {
+          region: filter.region ?? activeRegion,
+          accessRule: filter.accessRule ?? activeAccessRule,
+          permitStatus: filter.permitStatus ?? activePermitStatus,
+          facilityType: filter.facilityType ?? activeFacilityType,
+          officialOnly: filter.officialOnly ?? showOfficialOnly,
+          staleOk: filter.staleOk ?? allowStale,
+        };
+
+    setActiveRegion(next.region);
+    setActiveAccessRule(next.accessRule);
+    setActivePermitStatus(next.permitStatus);
+    setActiveFacilityType(next.facilityType);
+    setShowOfficialOnly(next.officialOnly);
+    setAllowStale(next.staleOk);
+    if (filter.reset) setSearchTerm('');
 
     const results = searchRecords({
-      officialOnly: filter.officialOnly,
-      staleOk: filter.staleOk,
-      term: searchTerm,
-      region: filter.region,
-      accessRule: filter.accessRule,
-      permitStatus: filter.permitStatus,
-      facilityType: filter.facilityType,
+      ...next,
+      term: filter.reset ? '' : searchTerm,
     });
     setFilteredRecords(results.records);
-    setShowOfficialOnly(filter.officialOnly);
-    // Note: allowStale is tracked separately in the UI
   }
 
   /**
    * Handle staleness threshold change.
    * @param {number} threshold - Days threshold
    */
-  function handleStalenessChange(threshold) {
-    const warnings = getStaleSourceWarnings(threshold);
-    setStaleWarnings(warnings);
+  function handleStalenessChange(checked) {
+    handleFilterChange({ staleOk: checked });
+    setStaleWarnings(getStaleSourceWarnings(DEFAULT_STALENESS_THRESHOLD_DAYS));
   }
 
   /**
@@ -534,7 +541,7 @@ const FisherSiteNavigator = () => {
           <div className="filter-group">
             <label>{uiStrings.region}: </label>
             <select
-              value={activeRegion || uiStrings.allSites}
+              value={activeRegion}
               onChange={(e) => handleFilterChange({ region: e.target.value || '', reset: false })}
               aria-label={uiStrings.region}
               className="filter-select"
@@ -633,7 +640,7 @@ const FisherSiteNavigator = () => {
               <input
                 type="checkbox"
                 checked={allowStale}
-                onChange={(e) => handleStalenessChange(e.target ? 30 : DEFAULT_STALENESS_THRESHOLD_DAYS)}
+                onChange={(e) => handleStalenessChange(e.target.checked)}
                 aria-label={uiStrings.allowStale}
               />
               {uiStrings.allowStale}
