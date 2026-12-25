@@ -106,6 +106,8 @@ export const PERMISSIONS = {
   'cooperativeHousing.audit': { roles: ['admin'], resource: 'chs_cooperative_housing_v1', description: 'Inspect cooperative housing society source moderation audit trails' },
   'dataQualityPortal.review': { roles: ['admin'], resource: 'chs_data_quality_portal_v1', description: 'Moderate dataset provenance records and correction-request statuses' },
   'dataQualityPortal.audit': { roles: ['admin'], resource: 'chs_data_quality_portal_v1', description: 'Inspect hash-chained public data quality moderation audit logs' },
+  'productSafety.review': { roles: ['admin'], resource: 'chs_product_safety_v1', description: 'Approve, mark needs_correction, reject, or retire consumer product safety sources and user incident submissions' },
+  'productSafety.audit': { roles: ['admin'], resource: 'chs_product_safety_v1', description: 'Inspect consumer product safety source moderation audit trails' },
   'weighbridgeCalibration.review': { roles: ['admin'], resource: 'chs_weighbridge_calibration_v1', description: 'Approve, request correction, reject, ingest, or retire weighbridge calibration sources and submissions' },
   'weighbridgeCalibration.audit': { roles: ['admin'], resource: 'chs_weighbridge_calibration_v1', description: 'Read weighbridge calibration source moderation audit logs' },
   'busPassNavigator.review': { roles: ['admin'], resource: 'chs_bus_pass_navigator_v1', description: 'Approve, request correction, reject, ingest, or retire bus pass sources and submissions' },

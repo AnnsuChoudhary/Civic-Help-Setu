@@ -64,6 +64,7 @@ import { createDraftSource, reviewAndPublishSource } from './legalSourceService'
 import { createSourceGovernanceEngine as createCooperativeHousingGovernanceEngine } from './cooperativeHousingService';
 import { createCemeteryGovernanceEngine } from './cemeteryNavigatorService';
 import { createDataQualityGovernanceEngine } from './dataQualityPortalService';
+import { createSourceGovernanceEngine as createProductSafetyGovernanceEngine } from './productSafetyService';
 import { executeGenerationJob, migrateSyntheticStores, runSyntheticValidation, listProfiles } from './syntheticDatasetService';
 import { moderateCommunityHallSource, readCommunityHallAuditLog } from './communityHallDisputeService';
 import { createSourceGovernanceEngine as createUtilityMeterGovernanceEngine } from './utilityMeterEvidenceService';
@@ -185,6 +186,15 @@ const CALLS = {
     }),
   'dataQualityPortal.audit': () =>
     createDataQualityGovernanceEngine({ enforceClientPermission: true }).getAuditLog(getCurrentActor()),
+  'productSafety.review': () =>
+    createProductSafetyGovernanceEngine({ enforceClientPermission: true }).moderateItem(getCurrentActor(), {
+      targetKind: 'source',
+      targetId: 'src-bis-electrical-safety',
+      decision: 'approved',
+      reason: 'Verified BIS portal details',
+    }),
+  'productSafety.audit': () =>
+    createProductSafetyGovernanceEngine({ enforceClientPermission: true }).getAuditLog(getCurrentActor()),
   'weighbridgeCalibration.review': () => createSourceGovernanceEngine().getReviewQueue(),
   'weighbridgeCalibration.audit': () => createSourceGovernanceEngine().getAuditLog(),
 

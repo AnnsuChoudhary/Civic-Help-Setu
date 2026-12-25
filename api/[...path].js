@@ -193,6 +193,7 @@ import cooperativeHousing from "./_lib/handlers/cooperative-housing.js";
 import cemeteryNavigator from "./_lib/handlers/cemetery-navigator.js";
 import mediationDirectory from "./_lib/handlers/mediation-directory.js";
 import dataQualityLineage from "./_lib/handlers/data-quality-lineage.js";
+import productSafety from "./_lib/handlers/product-safety.js";
 import weighbridgeCalibration from "./_lib/handlers/weighbridge-calibration.js";
 import utilityMeterEvidence from "./_lib/handlers/utility-meter-evidence.js";
 import benefitPaymentReversals from "./_lib/handlers/benefit-payment-reversals.js";
@@ -476,6 +477,7 @@ const baseHandlers = {
   "cemetery-navigator": cemeteryNavigator,
   "mediation-directory": mediationDirectory,
   "data-quality-lineage": dataQualityLineage,
+  "product-safety": productSafety,
   "weighbridge-calibration": weighbridgeCalibration,
   "utility-meter-evidence": utilityMeterEvidence,
   "zk-attribute-proof-verify": zkAttributeProofVerify,
@@ -818,6 +820,7 @@ export function createApiDispatcher({
       "cooperative-housing",
       "mediation-directory",
       "data-quality-lineage",
+      "product-safety",
       "weighbridge-calibration",
       "utility-meter-evidence",
       "property-tax-objection",

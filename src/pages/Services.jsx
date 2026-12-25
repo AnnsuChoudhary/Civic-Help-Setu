@@ -894,6 +894,22 @@ const Services = () => {
               Data Quality &amp; Version Lineage
             </Link>
             <Link
+              to="/product-safety-workspace"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Product Safety &amp; Regulator Routing
+            </Link>
+            <Link
               to="/mediation-directory"
               style={{
                 padding: '0.55rem 1.25rem',

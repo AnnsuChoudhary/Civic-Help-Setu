@@ -129,6 +129,7 @@
     "mediationDirectory": "Mediation Directory & Triage",
     "waterbodySafetyDirectory": "Waterbody Safety & Access Notices",
     "cemeteryNavigator": "Cemetery Land Record & Grievance",
+    "productSafety": "Product Safety & Regulator Routing",
     "signIn": "Sign In",
     "signOut": "Sign Out",
     "toggleTheme": "Toggle Theme"
@@ -795,6 +796,19 @@
       "checklist": "2. Checklist & Private Evidence",
       "summary": "3. Summary, Export & Corrections",
       "review": "4. Maintainer Review Queue"
+    }
+  },
+  "productSafety": {
+    "eyebrow": "Consumer Product Safety & Regulator Routing",
+    "badge": "No Auto-Submit • Authority Safe Handling • Redacted Export",
+    "title": "Consumer Product Safety Incident Evidence & Regulator Routing Workspace",
+    "plainTitle": "Check Which Safety Authority Handles a Product Issue",
+    "subtitle": "Identify the likely regulator and manufacturer channel, follow authority-sourced safe-handling guidance, build a private incident chronology, and export a redacted evidence pack without auto-submitting.",
+    "tabs": {
+      "routing": "1. Category & Regulator Routing",
+      "evidence": "2. Evidence, Chronology & Safe Files",
+      "records": "3. Recalls vs Complaints vs Incidents",
+      "export": "4. Redacted Export & Glossary"
     }
   },
   "cemeteryNavigator": {
