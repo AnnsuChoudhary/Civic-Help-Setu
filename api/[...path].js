@@ -190,6 +190,7 @@ import {
 import accessibilityInspector from "./_lib/handlers/accessibility-inspector.js";
 
 import publicToilets from "./_lib/handlers/public-toilets.js";
+import toiletAuditNetwork from "./_lib/handlers/toilet-audit-network.js";
 import documentVerification from "./_lib/handlers/document-verification.js";
 import duplicateGrievances from "./_lib/handlers/duplicate-grievances.js";
 import toiletInspections from "./_lib/handlers/toilet-inspections.js";
@@ -366,6 +367,7 @@ const baseHandlers = {
   "document-verification": documentVerification,
   "official-url-validator": officialUrlValidator,
   "public-toilets": publicToilets,
+  "public-toilet-audit-network": toiletAuditNetwork,
   "duplicate-grievances": duplicateGrievances,
   "toilet-inspections": toiletInspections,
   "form-ocr-review": formOcrReview,
@@ -740,6 +742,7 @@ export function createApiDispatcher({
       "public-asset-damage",
       "flood-depth-reports",
       "toilet-inspections",
+      "public-toilet-audit-network",
       "illegal-dumping-hotspots",
       "signal-outage-reports",
       "eligibility-policies",

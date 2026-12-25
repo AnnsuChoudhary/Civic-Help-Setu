@@ -19,6 +19,7 @@
     "schoolZoneSafety": "School Zone Safety",
     "rentalChecklist": "Rental Checklist",
     "neighbourhoodResource": "Neighbourhood Resource Exchange",
+    "toiletAuditNetwork": "Toilet Audit Network",
     "transgenderCertificate": "Transgender Certificate & Welfare",
     "addressChange": "Address Change Planner",
     "formExplainer": "Form Field Explainer",
@@ -646,5 +647,17 @@
       "correction": "4. Correction Prep & Governance"
     }
 
+  },
+  "toiletAuditNetwork": {
+    "eyebrow": "Civic Sanitation Audit Network · #4317",
+    "badge": "Source-Verified · Zero-PII · Not a Submission Portal",
+    "title": "Public Toilet Availability, Accessibility & Maintenance Audit Network",
+    "subtitle": "Search authoritative public toilet standards, multi-state facility audit records, and official authority pathways; prepare neutral checklists and private local evidence; and queue source corrections for maintainer review.",
+    "tabs": {
+      "directory": "1. Directory & Source Audit",
+      "checklist": "2. Checklist & Private Evidence",
+      "summary": "3. Summary, Export & Corrections",
+      "review": "4. Maintainer Review Queue"
+    }
   }
 }
