@@ -486,6 +486,7 @@ const RteAdmissionWorkspace = lazy(() => import('./pages/RteAdmissionWorkspace')
 const EvidenceDossierWorkspace = lazy(() => import('./pages/EvidenceDossierWorkspace'));
 const ChangeFeedPage = lazy(() => import('./pages/ChangeFeedPage'));
 const NfsaRationWorkspace = lazy(() => import('./pages/NfsaRationWorkspace'));
+const PdsEposCaseBuilderPage = lazy(() => import('./pages/PdsEposCaseBuilderPage'));
 const PortalChangeMonitorWorkspace = lazy(() => import('./pages/PortalChangeMonitorWorkspace'));
 const FeeEvidenceAssistant = lazy(() => import('./pages/FeeEvidenceAssistant'));
 const ParkingFeeDisputePage = lazy(() => import('./pages/ParkingFeeDisputePage'));
@@ -868,6 +869,8 @@ function AppRoot() {
                             <Route path="/cremation-booking-fee-audit" element={<CremationBookingFeeAuditWorkspace />} />
                             <Route path="/services/cremation-booking-fee-audit" element={<CremationBookingFeeAuditWorkspace />} />
                             <Route path="/pds-shops" element={<FairPriceShopBoard />} />
+                            <Route path="/pds-epos-case-builder" element={<PdsEposCaseBuilderPage />} />
+                            <Route path="/ration-denial-case-builder" element={<PdsEposCaseBuilderPage />} />
                             <Route path="/fair-price-shops" element={<FairPriceShopBoard />} />
                             <Route path="/tenders" element={<TenderReadinessWorkspace />} />
                             <Route path="/tender-readiness" element={<TenderReadinessWorkspace />} />

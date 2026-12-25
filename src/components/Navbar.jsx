@@ -62,6 +62,7 @@ import {
   MonitorCheck,
   EyeOff,
   Globe2,
+  Accessibility,
 } from 'lucide-react';
 
 import { useAuth } from '../context/AuthContext';
@@ -585,19 +586,19 @@ const EXPLORE_LINKS = [
   { to: '/rti-fee-payment-receipt-troubleshooter', label: 'RTI Fee Payment Receipt Troubleshooter', icon: BookOpen },
   { to: '/public-crematorium-booking', label: 'Public Crematorium & Burial Ground Booking', icon: FileText },
   { to: '/public-research-fellowship-progress-certificate', label: 'Research Fellowship Progress Certificate', icon: GraduationCap },
-  { to: '/municipal-footpath-obstruction-complaint', label: "Footpath Obstruction Complaint Preparation", icon: MapPin },
-  { to: '/public-library-membership-accessible-format', label: "Public Library Membership & Accessible Formats", icon: BookOpen },
-  { to: '/street-vendor-certificate-renewal-survey', label: "Street Vendor Certificate Renewal & Survey", icon: Store },
-  { to: '/public-cremation-ground-booking-fee-verification', label: "Cremation Ground Booking & Fee Verification", icon: Building2 },
-  { to: '/government-assistive-device-repair-maintenance', label: "Assistive Device Repair & Maintenance", icon: Accessibility },
+  { to: '/municipal-footpath-obstruction-complaint', label: 'Footpath Obstruction Complaint Preparation', icon: MapPin },
+  { to: '/public-library-membership-accessible-format', label: 'Public Library Membership & Accessible Formats', icon: BookOpen },
+  { to: '/street-vendor-certificate-renewal-survey', label: 'Street Vendor Certificate Renewal & Survey', icon: Store },
+  { to: '/public-cremation-ground-booking-fee-verification', label: 'Cremation Ground Booking & Fee Verification', icon: Building2 },
+  { to: '/government-assistive-device-repair-maintenance', label: 'Assistive Device Repair & Maintenance', icon: Accessibility },
   { to: '/anganwadi-coverage-worker-contact-verification', label: 'Anganwadi Coverage & Worker Verification', icon: Users },
   { to: '/government-polytechnic-fee-concession-refund', label: 'Polytechnic Fee Concession & Refund', icon: GraduationCap },
   { to: '/land-record-certified-copy-preparation', label: 'Land Record Certified Copy Preparation', icon: Landmark },
   { to: '/maternity-benefit-status-escalation', label: 'Maternity Benefit Status & Escalation', icon: HeartHandshake },
-  { to: '/government-scholarship-renewal-deadline-missing-documents', label: "Scholarship Renewal & Missing Documents", icon: GraduationCap },
-  { to: '/government-student-hostel-application-waitlist', label: "Government Student Hostel Application & Waiting List", icon: School },
-  { to: '/public-hospital-medical-record-copy-request', label: "Public Hospital Medical Record Copy Request", icon: FileText },
-  { to: '/domestic-worker-welfare-registration-benefits', label: "Domestic Worker Welfare Registration & Benefits", icon: HeartHandshake },
+  { to: '/government-scholarship-renewal-deadline-missing-documents', label: 'Scholarship Renewal & Missing Documents', icon: GraduationCap },
+  { to: '/government-student-hostel-application-waitlist', label: 'Government Student Hostel Application & Waiting List', icon: School },
+  { to: '/public-hospital-medical-record-copy-request', label: 'Public Hospital Medical Record Copy Request', icon: FileText },
+  { to: '/domestic-worker-welfare-registration-benefits', label: 'Domestic Worker Welfare Registration & Benefits', icon: HeartHandshake },
   { to: '/birth-registration-correction', label: 'Birth Registration Correction Guide', icon: FileText },
   { to: '/government-document-download-signature-verification', label: 'Government Document Download Signature Verification', icon: BookOpen },
   { to: '/disaster-relief-compensation', label: 'Disaster Relief Compensation Guide', icon: FileText },
@@ -1532,6 +1533,14 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: 'Fair Price Shops (PDS)',
                 icon: Store,
               })}
+
+              {renderNavLink({
+                to: '/pds-epos-case-builder',
+                activeTarget: '/pds-epos-case-builder',
+                label: t('nav.pdsEposCaseBuilder', 'PDS ePoS & Ration Denial'),
+                icon: Store,
+              })}
+
               {renderNavLink({
                 to: '/school-disability-accommodation-planner',
                 activeTarget: '/school-disability-accommodation-planner',
@@ -2374,14 +2383,11 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({ to: '/public-toilet-feedback', label: 'Public Toilet Condition & Feedback', activeTarget: '/public-toilet-feedback' })}
               {renderNavLink({ to: '/sewer-septic-service-guide', label: 'Sewer Connection & Septic Service Guide', activeTarget: '/sewer-septic-service-guide' })}
               {renderNavLink({ to: '/municipal-water-connection-guide', label: 'Municipal Water Connection & Meter Guide', activeTarget: '/municipal-water-connection-guide' })}
-              {renderNavLink({ to: '/rooftop-solar-net-metering', label: 'Rooftop Solar Net-Metering Application Guide', activeTarget: '/rooftop-solar-net-metering' })}
               {renderNavLink({ to: '/electricity-meter-testing-dispute', label: 'Electricity Meter Testing & Billing Dispute Guide', activeTarget: '/electricity-meter-testing-dispute' })}
               {renderNavLink({ to: '/public-library-access', label: 'Student Public Library Membership and Digital Resource Access Guide', activeTarget: '/public-library-access' })}
               {renderNavLink({ to: '/municipal-stormwater-reporting', label: 'Stormwater Drain Blockage Reporting Guide', activeTarget: '/municipal-stormwater-reporting' })}
               {renderNavLink({ to: '/placement-fee-fraud', label: 'Student Recruitment Drive Fee and Placement Fraud Awareness', activeTarget: '/placement-fee-fraud' })}
               {renderNavLink({ to: '/placement-cell-standards', label: 'Student Placement Cell Service Standards and Complaint Route', activeTarget: '/placement-cell-standards' })}
-              {renderNavLink({ to: '/internship-agreement-review', label: 'Internship Agreement and Unfair Bond Clause Explainer', activeTarget: '/internship-agreement-review' })}
-
               {renderNavLink({ to: '/campus-electricity-complaint', label: 'Student Campus Electricity and Power-Outage Service Complaint Guide', activeTarget: '/campus-electricity-complaint' })}
               {renderNavLink({ to: '/campus-water-sanitation', label: 'Student Campus Drinking Water and Sanitation Complaint Tracker', activeTarget: '/campus-water-sanitation' })}
 

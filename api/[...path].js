@@ -61,6 +61,7 @@ import formFieldTranslationMemory from "./_lib/handlers/form-field-translation-m
 import libraryResourceDirectory from "./_lib/handlers/library-resource-directory.js";
 import pdsReview from "./_lib/handlers/pds-review.js";
 import pdsObservations from "./_lib/handlers/pds-observations.js";
+import pdsEposCaseBuilder from "./_lib/handlers/pds-epos-case-builder.js";
 import pensionLifeCertificate from "./_lib/handlers/pension-life-certificate.js";
 import parkMaintenanceSchedule from "./_lib/handlers/park-maintenance-schedule.js";
 import counterAppointments from "./_lib/handlers/counter-appointments.js";
@@ -346,6 +347,7 @@ const baseHandlers = {
   "open-contracting-analytics": openContractingAnalytics,
   "pds-observations": pdsObservations,
   "pds-review": pdsReview,
+  "pds-epos-case-builder": pdsEposCaseBuilder,
   "park-maintenance-schedule": parkMaintenanceSchedule,
   "counter-appointments": counterAppointments,
   "office-service-hours": officeServiceHours,
@@ -749,6 +751,7 @@ export function createApiDispatcher({
       "roadwork-notices",
       "water-point-locator",
       "parking-fee-dispute",
+      "pds-epos-case-builder",
       "stormwater-accountability",
       "tree-plantation-survival",
       "tree-health-reports",

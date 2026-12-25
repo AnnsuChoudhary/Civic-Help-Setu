@@ -111,6 +111,7 @@
     "gharaundaGuide": "Gharaunda Adult Group-Home Guide",
     "labourRightsScenario": "Labour Rights Scenario Engine",
     "parkingFeeDispute": "Parking Fee & Receipt Check",
+    "pdsEposCaseBuilder": "PDS ePoS & Ration Denial",
     "stormwaterAccountability": "Stormwater Accountability",
     "cooperativeHousing": "Cooperative Housing & Registrar",
     "dataQualityPortal": "Public Data Quality & Lineage",
@@ -773,6 +774,12 @@
     "tabCorrection": "Report Record Issue",
     "tabReview": "Maintainer Review",
     "searchLabel": "Search phrase, authority, state/city, category, or ID"
+  },
+  "pdsEposCaseBuilder": {
+    "eyebrow": "NFSA / PDS Documentation Workspace",
+    "badge": "No account required · Local-only evidence",
+    "title": "PDS ePoS Transaction Failure & Ration Denial Case Builder",
+    "subtitle": "Document failed biometric or OTP transactions, quantity discrepancies, ONORC portability issues, receipts, and official grievance routes without uploading personal files to our servers."
   },
   "toiletAuditNetwork": {
     "eyebrow": "Civic Sanitation Audit Network · #4317",
