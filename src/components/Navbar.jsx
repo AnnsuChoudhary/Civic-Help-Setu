@@ -1602,6 +1602,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/school-continuity-planner',
+                label: 'School Continuity Planner',
+                icon: ClipboardList,
+              })}
+
+              {renderNavLink({
                 to: '/exam-accommodation-planner',
                 label: 'Exam Accommodation Planner',
                 icon: FileText,
