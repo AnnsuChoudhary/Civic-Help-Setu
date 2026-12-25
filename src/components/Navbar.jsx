@@ -569,6 +569,7 @@ const EXPLORE_LINKS = [
   { to: '/public-grievance-appeal-escalation-deadline', label: 'Public Grievance Appeal Escalation Deadline', icon: BookOpen },
   { to: '/rti-fee-payment-receipt-troubleshooter', label: 'RTI Fee Payment Receipt Troubleshooter', icon: BookOpen },
   { to: '/public-crematorium-booking', label: 'Public Crematorium & Burial Ground Booking', icon: FileText },
+  { to: '/maternity-benefit-status-escalation', label: 'Maternity Benefit Status & Escalation', icon: HeartHandshake },
   { to: '/government-scholarship-renewal-deadline-missing-documents', label: "Scholarship Renewal & Missing Documents", icon: GraduationCap },
   { to: '/government-student-hostel-application-waitlist', label: "Government Student Hostel Application & Waiting List", icon: School },
   { to: '/public-hospital-medical-record-copy-request', label: "Public Hospital Medical Record Copy Request", icon: FileText },
