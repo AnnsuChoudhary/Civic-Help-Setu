@@ -2,12 +2,34 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import Planner from './Planner';
+import { tasks, validPlan as validCityPlan } from './tasks';
+import { validPlan as validAreaPlan } from './plan';
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
-const choose = area => fireEvent.change(screen.getByRole('combobox'), { target: { value: area } });
+const choose = value => fireEvent.change(screen.getByRole('combobox'), { target: { value } });
 const click = text => fireEvent.click(screen.getByText(text));
 
-it('separates selected tasks, preserves language progress and resets across jurisdictions', () => {
+it('validates city and area task plans independently', () => {
+  expect(validCityPlan({ city: 'chennai', selected: ['registration'], done: [] })).toBe(true);
+  expect(validCityPlan({ city: 'other', selected: ['registration'], done: [] })).toBe(false);
+  expect(validCityPlan({ city: 'chennai', selected: ['registration'], done: ['pension'] })).toBe(false);
+  expect(validAreaPlan({ area: 'gcc', tasks: ['register'], done: [] })).toBe(true);
+  expect(validAreaPlan({ area: 'other', tasks: ['notify'], done: ['release'] })).toBe(false);
+  expect(tasks('kolkata').registration.url).not.toBe(tasks('chennai').registration.url);
+});
+
+it('keeps municipal guidance scoped and preserves completion through language changes', () => {
+  render(<Planner />);
+  choose('chennai');
+  fireEvent.click(screen.getByLabelText('Pension'));
+  expect(screen.queryByRole('heading', { name: /Registration/ })).toBeNull();
+  fireEvent.click(screen.getByLabelText('Pension', { selector: 'article input' }));
+  expect(screen.getByText('1 / 1 completed')).toBeTruthy();
+  click('हिन्दी');
+  expect(screen.getByText('1 / 1 पूरे')).toBeTruthy();
+});
+
+it('separates first arrangements and later administration and resets area selection', () => {
   render(<Planner />);
   choose('gcc');
   click('Certificate');
@@ -25,7 +47,23 @@ it('separates selected tasks, preserves language progress and resets across juri
   expect(screen.queryByRole('link')).toBeNull();
 });
 
-it('sends only consented checklist fields and no notes', async () => {
+it('requires consent before sharing a municipal checklist', async () => {
+  const request = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ read: 'a'.repeat(32), revoke: 'a'.repeat(32) + '.' + 'b'.repeat(32) }) });
+  vi.stubGlobal('fetch', request);
+  render(<Planner />);
+  choose('kolkata');
+  fireEvent.click(screen.getByLabelText('Life insurance'));
+  const button = screen.getByText('Create read-only copy');
+  expect(button.disabled).toBe(true);
+  fireEvent.click(screen.getByLabelText(/I agree to store/));
+  fireEvent.click(button);
+  await screen.findByLabelText(/Revocation code/);
+  expect(JSON.parse(request.mock.calls[0][1].body)).toEqual({
+    action: 'create', consent: true, plan: { city: 'kolkata', selected: ['insurance'], done: [] },
+  });
+});
+
+it('shares only consented area checklist fields and excludes private notes', async () => {
   const request = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ access: 'abc', revoke: 'xyz' }) });
   vi.stubGlobal('fetch', request);
   render(<Planner />);
@@ -41,7 +79,7 @@ it('sends only consented checklist fields and no notes', async () => {
   });
 });
 
-it('leaves the checklist available when sharing fails', async () => {
+it('keeps the printable checklist available when sharing fails', async () => {
   vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error()));
   render(<Planner />);
   choose('ndmc');

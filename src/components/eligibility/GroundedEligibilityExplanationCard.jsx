@@ -179,6 +179,70 @@ export default function GroundedEligibilityExplanationCard({ assessment }) {
         </div>
       )}
 
+      <aside
+        role="note"
+        aria-label="Indicative eligibility disclaimer"
+        className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-3 text-sm text-amber-950 dark:border-amber-700 dark:bg-amber-950/30 dark:text-amber-100"
+      >
+        <div className="flex items-start gap-2">
+          <ShieldCheck size={17} aria-hidden="true" className="mt-0.5 shrink-0" />
+          <div>
+            <strong className="block">Indicative result only — not an official eligibility decision</strong>
+            <p className="mt-1 leading-5">
+              This explanation is based on the information entered and the rules available to this guide.
+              It cannot confirm entitlement, guarantee approval, or replace document checks by the responsible department.
+            </p>
+            <ul className="mt-2 list-disc space-y-1 pl-4 text-xs leading-5">
+              <li>Check the latest scheme notification and jurisdiction-specific conditions.</li>
+              <li>Ask the issuing authority to confirm missing or conflicting records.</li>
+              <li>Do not share Aadhaar, bank credentials, OTPs or full identity documents in feedback.</li>
+            </ul>
+            <p className="mt-2 text-xs leading-5">
+              A positive indication is not a sanction, payment confirmation, certificate or legal determination.
+            </p>
+            <div className="mt-3 border-t border-amber-300 pt-3 dark:border-amber-700">
+              <strong className="text-xs">Before relying on this result</strong>
+              <ul className="mt-2 list-disc space-y-1 pl-4 text-xs leading-5">
+                <li>Confirm that the scheme is currently open in your state or district.</li>
+                <li>Check age, income, residence and category rules against the latest official notification.</li>
+                <li>Ask whether supporting documents must be original, certified or digitally signed.</li>
+                <li>Confirm application windows, fees and appeal routes directly with the issuing office.</li>
+                <li>Keep an acknowledgement when you submit documents through an official channel.</li>
+              </ul>
+              <p className="mt-2 text-xs leading-5">
+                If the guide and an official notification differ, follow the current instruction from the responsible authority and report the outdated guide.
+              </p>
+            </div>
+            <div className="mt-3 rounded-md border border-amber-300/70 p-3">
+              <strong className="block text-xs">What this result does not do</strong>
+              <ul className="mt-2 list-disc space-y-1 pl-4 text-xs leading-5">
+                <li>It does not verify original certificates or supporting evidence.</li>
+                <li>It does not check every local circular, quota or exceptional rule.</li>
+                <li>It does not reserve a place in a scheme or create a legal right to payment.</li>
+                <li>It does not replace an appeal, review or written decision from the authority.</li>
+              </ul>
+            </div>
+            <p className="mt-3 text-xs leading-5">
+              Treat missing answers as unresolved rather than assuming that a requirement is satisfied.
+              Keep a copy of the official notice used when you prepare an application.
+            </p>
+            <p className="mt-2 text-xs leading-5">
+              This information may not include every exception, local circular, court direction or recent policy amendment.
+              Always compare the guide with the current notice for the exact scheme and jurisdiction.
+            </p>
+            <p className="mt-2 text-xs leading-5">
+              If you cannot find an official source, contact the department before paying a fee or sharing documents.
+              Keep the written response or acknowledgement for your own records.
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2 text-xs">
+              <span className="rounded border border-amber-400 px-2 py-1">No approval guarantee</span>
+              <span className="rounded border border-amber-400 px-2 py-1">No payment guarantee</span>
+              <span className="rounded border border-amber-400 px-2 py-1">Authority verification required</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
       {/* Mandatory Official Verification Footer */}
       <footer style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.76rem', color: 'var(--text-tertiary)', borderTop: `1px solid ${theme.border}`, paddingTop: '0.5rem' }}>
         <Building2 size={13} style={{ flexShrink: 0 }} />

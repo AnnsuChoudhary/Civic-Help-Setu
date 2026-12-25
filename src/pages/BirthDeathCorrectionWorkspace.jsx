@@ -1,3 +1,4 @@
+import DecisionGuide from '../components/civilCorrection/DecisionGuide';
 import { useEffect, useState } from 'react';
 import {
   COMPETENT_REGISTRARS,
@@ -112,6 +113,8 @@ export default function BirthDeathCorrectionWorkspace() {
           </a>
         </p>
       </header>
+
+      <DecisionGuide />
 
       <div role="note" className="mb-6 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
         <strong>Legal-Review Disclaimer:</strong> Guidance Only — Not Legal Advice. Confirm exact state rules,

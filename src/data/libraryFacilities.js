@@ -1,3 +1,7 @@
+import { records } from './libraryAccessRecords';
+
+const annaAccess = records.find(record => record.id === 'anna');
+
 // Verified public library membership and civic learning resource seed directory (#727).
 // Every record links to a dated official government, municipal, or institutional portal/gazette source.
 // Live seat tracking is strictly prohibited and explicit unavailable states are maintained for unconfirmed items.
@@ -96,8 +100,8 @@ export const VERIFIED_LIBRARY_FACILITIES = [
       {
         name: 'National Digital Library of India (NDLI)',
         provider: 'Ministry of Education & IIT Kharagpur',
-        accessType: 'open_access',
-        url: 'https://ndl.iitkgp.ac.in',
+        accessType: 'mixed_access',
+        url: 'https://ndl.iitkgp.ac.in/faq',
         description: 'Vast national repository of textbooks, academic articles, thesis papers, and video lectures spanning primary to postgraduate education.',
       },
       {
@@ -293,55 +297,16 @@ export const VERIFIED_LIBRARY_FACILITIES = [
       readingRoomHours: 'Own Books Reading Section: 08:00 AM - 09:00 PM daily',
       closedDays: ['Pongal', 'Tamil New Year', 'Gandhi Jayanti', 'Ayudha Puja'],
     },
-    membershipCategories: [
-      {
-        category: 'general_adult',
-        eligibility: 'All citizens for reference. Lending service open to residents of Tamil Nadu.',
-        annualFee: 150,
-        cautionDeposit: 300,
-        isDepositRefundable: true,
-        maxBooksAllowed: 3,
-        loanPeriodDays: 14,
-      },
-      {
-        category: 'children',
-        eligibility: 'Children aged 4 to 14 years.',
-        annualFee: 50,
-        cautionDeposit: 150,
-        isDepositRefundable: true,
-        maxBooksAllowed: 2,
-        loanPeriodDays: 14,
-      },
-      {
-        category: 'student',
-        eligibility: 'Competitive examination aspirants and college students.',
-        annualFee: 100,
-        cautionDeposit: 200,
-        isDepositRefundable: true,
-        maxBooksAllowed: 3,
-        loanPeriodDays: 14,
-      },
-    ],
-    statutoryCharges: {
-      isFree: false,
-      feeSchedule: [
-        { item: 'Annual Adult Lending Membership', amount: 150, notes: 'Renewal annually' },
-        { item: 'Children Section Membership', amount: 50, notes: 'Includes activity hall entry' },
-        { item: 'Own Book Reading Section Day Pass', amount: 0, notes: 'Completely free for students' },
-      ],
-      cautionDeposit: {
-        amount: 300,
-        refundable: true,
-        refundTimeline: 'Within 21 working days after clearance',
-      },
-      lateFinesPerDay: 1,
-    },
+    // The standard category template assumes a deposit and computes a total.
+    // Use the published terms directly instead.
+    membershipCategories: [],
+    membershipSummary: annaAccess.facts.fees[0],
+    statutoryCharges: { isFree: false, lateFinesPerDay: 1 },
     renewalRules: {
-      loanPeriodDays: 14,
+      loanPeriodDays: 30,
       maxRenewalsAllowed: 2,
       onlineRenewalAvailable: true,
-      renewalWindowDays: 2,
-      conditions: 'Online renewal available on the TN Public Libraries portal if not requested by another member.',
+      conditions: annaAccess.facts.borrowing[0] + ' ' + annaAccess.sources.catalogue,
     },
     digitalLearningResources: [
       {
@@ -360,21 +325,8 @@ export const VERIFIED_LIBRARY_FACILITIES = [
       },
     ],
     requiredDocuments: [
-      {
-        name: 'Proof of Residence in Tamil Nadu',
-        type: 'required',
-        condition: 'Aadhaar card, Ration card, or Electricity bill in applicant or parent name.',
-      },
-      {
-        name: 'Passport Photograph',
-        type: 'required',
-        condition: 'One passport photograph for biometric smart ID creation.',
-      },
-      {
-        name: 'Student ID Card',
-        type: 'conditional',
-        condition: 'Required to avail student concession tariff.',
-      },
+      { name: 'Government-recognised photo ID with address', type: 'required' },
+      { name: 'Local address proof', type: 'conditional', condition: annaAccess.facts.membership[0] },
     ],
     accessibility: {
       wheelchairAccessible: true,
@@ -384,10 +336,10 @@ export const VERIFIED_LIBRARY_FACILITIES = [
       accessibleRestrooms: true,
     },
     auditMetadata: {
-      sourceUrl: 'https://annacentenarylibrary.org/membership-guidelines',
-      effectiveDate: '2024-01-15',
-      lastVerified: '2026-11-01',
-      verifiedBy: 'Tamil Nadu Public Library Commission',
+      sourceUrl: annaAccess.sources.membership,
+      effectiveDate: null, // No effective date published on the fee page.
+      lastVerified: annaAccess.checked,
+      verifiedBy: 'Anna Centenary Library (published membership terms)',
     },
   },
   {
