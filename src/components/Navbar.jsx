@@ -94,6 +94,11 @@ const PATH_ALIASES = {
     '/dataset-quality-portal',
     '/dataset-version-lineage',
   ],
+  '/crematorium-environmental-compliance': [
+    '/crematorium-environmental-compliance',
+    '/burial-ground-environmental-compliance',
+    '/cremation-environmental-hub',
+  ],
   '/utility-meter-evidence': [
     '/utility-meter-evidence',
     '/meter-bill-correction',
@@ -352,6 +357,7 @@ const EXPLORE_LINKS = [
   { to: '/crematorium-directory', label: 'Crematorium Directory', icon: Users },
   { to: '/public-cemetery-burial-record-maintenance-guide', label: 'Public Cemetery Burial Records & Maintenance', icon: FileText },
   { to: '/cremation-booking-fee-audit', label: 'Cremation Fee & Receipt Audit', icon: ReceiptText },
+  { to: '/crematorium-environmental-compliance', labelKey: 'nav.crematoriumEnvironmentalHub', fallback: 'Crematorium Environmental Information', icon: ShieldCheck },
   { to: '/weighbridge-calibration-guide', labelKey: 'nav.weighbridgeCalibration', fallback: 'Weighbridge & Market Measurement', icon: Scale },
   { to: '/agricultural-procurement-dispute', labelKey: 'nav.agriculturalProcurementDispute', fallback: 'Agricultural Procurement Dispute Builder', icon: Wheat },
   { to: '/water-tanker', label: 'Water Tanker Tracker', icon: Droplets },
