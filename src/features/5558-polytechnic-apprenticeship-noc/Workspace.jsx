@@ -1,6 +1,9 @@
 import React,{useMemo,useState}from'react';
+
 import'./workspace.css';
+
 import{buildRecord,getProgress,matchesQuery}from'./engine.js';
+
 const cfg={
   "title": "Government Polytechnic Apprenticeship NOC Request Preparation Guide",
   "summary": "Help polytechnic students prepare a request for an apprenticeship no-objection certificate by checking institute rules, training details and approval contacts. The institute alone can confirm its current process.",
@@ -56,13 +59,21 @@ const cfg={
 };
 
 export default function Workspace(){const[q,Sq]=useState(''),[done,Sd]=useState([]),[institute,Si]=useState(''),[department,Sdpt]=useState(''),[start,Sst]=useState(''),[status,Ss]=useState('Not submitted'),[notes,Sn]=useState(''),[msg,Sm]=useState('');
+
 const p=getProgress(cfg.tasks,done),items=useMemo(()=>cfg.tasks.filter(x=>matchesQuery(x,q)),[q]),record=useMemo(()=>buildRecord({title:cfg.title,place:institute,authority:department,date:start,category:status,notes,completed:cfg.tasks.filter(x=>done.includes(x.id)).map(x=>x.label)}),[institute,department,start,status,notes,done]);
+
 const toggle=id=>Sd(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);
+
 function download(){const u=URL.createObjectURL(new Blob([record],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');
+
 a.href=u;
+
 a.download='polytechnic-apprenticeship-noc-request.txt';
+
 a.click();
+
 URL.revokeObjectURL(u);
+
 Sm('NOC preparation note downloaded.')}return <main className="cg-page">
 <header className="cg-hero">
 <span className="cg-kicker">Technical education · Apprenticeship</span>
@@ -124,11 +135,17 @@ Sm('NOC preparation note downloaded.')}return <main className="cg-page">
 <div className="cg-actions">
 <button type="button" onClick={download}>Download NOC request note</button>
 <button className="cg-secondary" type="button" onClick={()=>{Si('');
+
 Sdpt('');
+
 Sst('');
+
 Ss('Not submitted');
+
 Sn('');
+
 Sd([]);
+
 Sm('Worksheet cleared.')}}>Clear</button>
 </div>
 <p className="cg-status" aria-live="polite">{msg||'The certificate must be issued by the authorised institute office.'}</p>
