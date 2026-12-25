@@ -109,6 +109,7 @@ import studentJourney from "./_lib/handlers/student-journey.js";
 
 import workflowCompletionAnalytics from "./_lib/handlers/workflow-completion-analytics.js";
 import wasteCollectionReliability from "./_lib/handlers/waste-collection-reliability.js";
+import mswRouteReconciliation from "./_lib/handlers/msw-route-reconciliation.js";
 import waterMeterDispute from "./_lib/handlers/water-meter-dispute.js";
 import civicSurveys from "./_lib/handlers/civic-surveys.js";
 import firewallScan from "./_lib/handlers/firewall-scan.js";
@@ -435,6 +436,7 @@ const baseHandlers = {
   "education-barriers": educationBarriers,
   "student-journey": studentJourney,
   "waste-collection-reliability": wasteCollectionReliability,
+  "msw-route-reconciliation": mswRouteReconciliation,
   "water-meter-dispute": waterMeterDispute,
   "cooperative-housing": cooperativeHousing,
   "data-quality-lineage": dataQualityLineage,
