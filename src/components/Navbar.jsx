@@ -2324,6 +2324,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: 'University Student Grievance & Ombudsperson Tracker',
                 icon: GraduationCap
               })}
+              {renderNavLink({
+                to: '/degree-certificate-tracker',
+                activeTarget: '/degree-certificate-tracker',
+                label: 'Degree Certificate Dispatch & Duplicate Tracker',
+                icon: GraduationCap
+              })}
               {renderNavLink({ to: '/abc-credit-transfer', label: "Student Academic Bank of Credits (ABC) Account and Credit Transfer Guide", activeTarget: '/abc-credit-transfer' })}
               {renderNavLink({ to: '/student-record-mismatch', label: "Student Name and Date-of-Birth Record Mismatch Resolution Guide", activeTarget: '/student-record-mismatch' })}
 
