@@ -138,6 +138,11 @@ const PATH_ALIASES = {
     '/public-weighbridge-calibration',
     '/weighbridge-complaint-guide',
   ],
+  '/market-auction-transparency': [
+    '/market-auction-transparency',
+    '/mandi-auction-transparency',
+    '/trader-licence-transparency',
+  ],
   '/university-grievance-ombudsperson': [
     '/university-grievance-ombudsperson',
     '/student-grievance-tracker',
@@ -347,6 +352,7 @@ const EXPLORE_LINKS = [
   { to: '/public-cemetery-burial-record-maintenance-guide', label: 'Public Cemetery Burial Records & Maintenance', icon: FileText },
   { to: '/cremation-booking-fee-audit', label: 'Cremation Fee & Receipt Audit', icon: ReceiptText },
   { to: '/weighbridge-calibration-guide', labelKey: 'nav.weighbridgeCalibration', fallback: 'Weighbridge & Market Measurement', icon: Scale },
+  { to: '/market-auction-transparency', labelKey: 'nav.marketAuctionTransparency', fallback: 'Market Auction & Trader Licence', icon: Store },
   { to: '/water-tanker', label: 'Water Tanker Tracker', icon: Droplets },
   { to: '/cooperative-housing', labelKey: 'nav.cooperativeHousing', fallback: 'Cooperative Housing & Registrar', icon: Building2 },
   { to: '/data-quality-lineage', labelKey: 'nav.dataQualityPortal', fallback: 'Public Data Quality & Lineage', icon: Database },
