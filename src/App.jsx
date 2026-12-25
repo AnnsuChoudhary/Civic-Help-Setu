@@ -1056,6 +1056,9 @@ function AppRoot() {
                             <Route path="/status" element={<ServiceAvailabilityStatusPage />} />
                             <Route path="/service-status" element={<ServiceAvailabilityStatusPage />} />
                             <Route path="/heritage-site-navigator" element={<HeritageSiteNavigator />} />
+                            <Route path="/fisher-community-landing-site" element={
+                              lazy(() => import('./features/nsoc26-4340-fisher-community-landing-site-access/components/FisherSiteNavigator'))
+                            } />
                             <Route path="/student-support/government-hostel-admission" element={<StudentGovernmentHostelAdmissionGuidePage />} />
                             <Route path="/draft-retention" element={<DraftRetentionCleanupWorkspace />} />
                             <Route path="/draft-cleanup" element={<DraftRetentionCleanupWorkspace />} />
