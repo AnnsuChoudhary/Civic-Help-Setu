@@ -426,6 +426,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated device-local school transfer checklist progress and sanitized preparation notes (zero OTPs, passwords, Aadhaar, or student PII)'
   },
+  'chs_school_continuity_planner_v1': {
+    owner: 'Features/SchoolContinuityPlanner',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Local-only drafts saved only with explicit consent; supports per-child reset, JSON export, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated multi-child isolated school transfer continuity checklists, subject mappings, and timeline drafts (no Aadhaar, OTPs, passwords, phone numbers, emails, or student IDs)'
+  },
   'chs_scholarship_reconciliation_v1': {
     owner: 'Civic/ScholarshipReconciliationWorkspace',
     storageType: 'localStorage',
@@ -512,7 +520,7 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
     retention: 'Only stored with explicit user consent; supports clearing and full purge on consent withdrawal',
     consentRequired: true,
-    description: 'Consent-gated local state-to-state portability checklist progress, document readiness ticks, and masked interstate case handover tracker (zero Aadhaar, bank/IFSC, or credentials)'
+    description: 'Consent-gated local portability checklist, district context, document readiness, masked handover tracker, and source-review drafts with submission status (zero Aadhaar, bank/IFSC, or credentials)'
   },
   'chs_gig_worker_journey_v1': {
     owner: 'Civic/GigWorkerJourney',
@@ -520,7 +528,7 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
     retention: 'Only stored with explicit user consent; supports individual deletion and full purge on consent withdrawal',
     consentRequired: true,
-    description: 'Consent-gated local-only document readiness statuses, evidence preparation ticks, and manual status timeline entries for Gig & Platform Worker Registration Journey (zero credentials or sensitive PII)'
+    description: 'Consent-gated local-only document readiness, evidence ticks, manual status timeline, district context, and unsubmitted source correction drafts for Gig & Platform Worker Registration Journey (zero credentials or sensitive PII)'
   },
   'chs_bocw_benefit_reconciliation_v1': {
     owner: 'Civic/BocwBenefitReconciliation',
@@ -528,7 +536,7 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
     retention: 'Only stored with explicit user consent; supports clearing and full purge on consent withdrawal',
     consentRequired: true,
-    description: 'Consent-gated local BOCW worker registration dates, 4-stage checklist progress, and masked grievance evidence log (zero sensitive uploads, Aadhaar, PAN, bank/IFSC, or credentials)'
+    description: 'Consent-gated local BOCW jurisdiction context, registration dates, checklist progress, masked evidence chronology, and private source-review drafts (no sensitive uploads, Aadhaar, PAN, bank/IFSC, or credentials)'
   },
   'chs_cooperative_housing_v1': {
     owner: 'Civic/CooperativeHousingWorkspace',
@@ -657,6 +665,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Only stored when explicit device-local consent is enabled; supports JSON draft export, immediate deletion, and full purge on consent withdrawal',
     consentRequired: true,
     description: 'Consent-gated private clinical establishment explorer stage, disclosure checklist ticks, and sanitized non-PII notes (zero OTPs, passwords, Aadhaar, ABHA, PAN, phone, email, or patient records)'
+  },
+  'chs_public_childcare_explorer_v1': {
+    owner: 'Civic/PublicChildcareExplorer',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored when explicit device-local consent is enabled; supports sanitized JSON draft export, immediate deletion, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated public childcare explorer caregiver checklist ticks and facility-level observation notes (zero children names, images/videos, DOBs, individual attendance logs, OTPs, passwords, Aadhaar, PAN, phone, or email)'
   },
   'chs_patient_rights_records_v1': {
     owner: 'Civic/PatientRightsMedicalRecordWorkflow',
