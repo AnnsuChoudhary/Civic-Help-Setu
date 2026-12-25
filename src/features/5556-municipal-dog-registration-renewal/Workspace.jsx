@@ -1,6 +1,9 @@
 import React,{useMemo,useState}from'react';
+
 import'./workspace.css';
+
 import{buildRecord,getProgress,matchesQuery}from'./engine.js';
+
 const cfg={
   "title": "Municipal Dog Registration and Pet Licence Renewal Guide",
   "summary": "Prepare a municipal pet registration or licence renewal enquiry using the local body's current rules, vaccination requirements and fee schedule. Requirements differ by city and animal category.",
@@ -56,13 +59,21 @@ const cfg={
 };
 
 export default function Workspace(){const[q,Sq]=useState(''),[done,Sd]=useState([]),[municipality,Sm]=useState(''),[ward,Sw]=useState(''),[date,Sdt]=useState(''),[action,Sa]=useState('New registration enquiry'),[notes,Sn]=useState(''),[msg,Smsg]=useState('');
+
 const p=getProgress(cfg.tasks,done),items=useMemo(()=>cfg.tasks.filter(x=>matchesQuery(x,q)),[q]),record=useMemo(()=>buildRecord({title:cfg.title,place:municipality,authority:ward,date,category:action,notes,completed:cfg.tasks.filter(x=>done.includes(x.id)).map(x=>x.label)}),[municipality,ward,date,action,notes,done]);
+
 const toggle=id=>Sd(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);
+
 function download(){const u=URL.createObjectURL(new Blob([record],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');
+
 a.href=u;
+
 a.download='pet-licence-enquiry-notes.txt';
+
 a.click();
+
 URL.revokeObjectURL(u);
+
 Smsg('Pet licence preparation note downloaded.')}return <main className="cg-page">
 <header className="cg-hero">
 <span className="cg-kicker">Municipal services · Pet licensing</span>
@@ -123,11 +134,17 @@ Smsg('Pet licence preparation note downloaded.')}return <main className="cg-page
 <div className="cg-actions">
 <button type="button" onClick={download}>Download licence note</button>
 <button className="cg-secondary" type="button" onClick={()=>{Sm('');
+
 Sw('');
+
 Sdt('');
+
 Sa('New registration enquiry');
+
 Sn('');
+
 Sd([]);
+
 Smsg('Worksheet cleared.')}}>Clear</button>
 </div>
 <p className="cg-status" aria-live="polite">{msg||'This guide does not register a pet or issue a licence.'}</p>
