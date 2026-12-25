@@ -51,6 +51,7 @@
     "labourRightsScenario": "Labour Rights Scenario Engine",
 
     "parkingFeeDispute": "Parking Fee & Receipt Check",
+    "pdsEposCaseBuilder": "PDS ePoS & Ration Denial",
 
     "cooperativeHousing": "Cooperative Housing & Registrar",
     "dataQualityPortal": "Public Data Quality & Lineage",
@@ -646,5 +647,11 @@
       "correction": "4. Correction Prep & Governance"
     }
 
+  },
+  "pdsEposCaseBuilder": {
+    "eyebrow": "NFSA / PDS Documentation Workspace",
+    "badge": "No account required · Local-only evidence",
+    "title": "PDS ePoS Transaction Failure & Ration Denial Case Builder",
+    "subtitle": "Document failed biometric or OTP transactions, quantity discrepancies, ONORC portability issues, receipts, and official grievance routes without uploading personal files to our servers."
   }
 }

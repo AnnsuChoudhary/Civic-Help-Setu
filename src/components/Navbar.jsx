@@ -1621,6 +1621,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: 'Fair Price Shops (PDS)',
                 icon: Store
               })}
+
+              {renderNavLink({
+                to: '/pds-epos-case-builder',
+                activeTarget: '/pds-epos-case-builder',
+                label: t('nav.pdsEposCaseBuilder', 'PDS ePoS & Ration Denial'),
+                icon: Store
+              })}
               {renderNavLink({to: '/school-disability-accommodation-planner', activeTarget: '/school-disability-accommodation-planner', label: 'School Disability Accommodation Planner', icon: BookOpen})}
 
               {renderNavLink({

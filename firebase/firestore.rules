@@ -828,6 +828,18 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // PDS ePoS transaction failure & ration denial case builder (#4307): server API only (Admin SDK transactions).
+    // Private citizen drafts reuse users/{uid}/drafts and users/{uid}/checklists (owner-only above).
+    match /pdsEposSourceReviews/{recordId} {
+      allow read, write: if false;
+    }
+    match /pdsEposCorrectionReports/{receiptCode} {
+      allow read, write: if false;
+    }
+    match /pdsEposReviewAudit/{auditId} {
+      allow read, write: if false;
+    }
+
     // ---------- everything else ----------
     match /{document=**} {
       allow read, write: if false;
