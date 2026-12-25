@@ -261,23 +261,19 @@ const Services = () => {
 
   const hasFilterFacets = Boolean(
     activeCategory !== 'All' ||
-    selectedMode !== 'All' ||
-    eligibilityQuery.trim() !== '' ||
-    selectedDifficulty !== 'All' ||
-    selectedDepartment !== 'All' ||
-    selectedFee !== 'All' ||
-    selectedSpeed !== 'All' ||
-    selectedState !== 'All' ||
-    selectedDistrict !== 'All' ||
-    selectedBeneficiary !== 'All' ||
-    selectedScope !== 'All'
+      selectedMode !== 'All' ||
+      eligibilityQuery.trim() !== '' ||
+      selectedDifficulty !== 'All' ||
+      selectedDepartment !== 'All' ||
+      selectedFee !== 'All' ||
+      selectedSpeed !== 'All' ||
+      selectedState !== 'All' ||
+      selectedDistrict !== 'All' ||
+      selectedBeneficiary !== 'All' ||
+      selectedScope !== 'All'
   );
 
-  const hasActiveFilters = Boolean(
-    hasFilterFacets ||
-    searchQuery ||
-    sortBy !== 'relevance'
-  );
+  const hasActiveFilters = Boolean(hasFilterFacets || searchQuery || sortBy !== 'relevance');
 
   const filteredServices = useMemo(() => {
     const ranked = rankAndFilterServices(allServices, {
@@ -294,7 +290,8 @@ const Services = () => {
       sortBy,
     });
     return ranked.filter((service) => {
-      const rawBeneficiaries = service.beneficiaryGroup || service.targetBeneficiaries || service.beneficiaries || [];
+      const rawBeneficiaries =
+        service.beneficiaryGroup || service.targetBeneficiaries || service.beneficiaries || [];
       const beneficiaries = (Array.isArray(rawBeneficiaries) ? rawBeneficiaries : [rawBeneficiaries])
         .filter((value) => typeof value === 'string')
         .map((value) => value.toLowerCase());
@@ -896,6 +893,22 @@ const Services = () => {
               Mediation Directory &amp; Suitability Guide
             </Link>
             <Link
+              to="/crematorium-environmental-compliance"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Crematorium Environmental Information
+            </Link>
+            <Link
               to="/weighbridge-calibration-guide"
               style={{
                 padding: '0.55rem 1.25rem',
@@ -910,6 +923,22 @@ const Services = () => {
               }}
             >
               Weighbridge calibration &amp; measurement guide
+            </Link>
+            <Link
+              to="/agricultural-procurement-dispute"
+              style={{
+                padding: '0.55rem 1.25rem',
+                borderRadius: '99px',
+                border: '1px solid var(--border-main)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              Agricultural procurement dispute preparation
             </Link>
             <Link
               to="/utility-meter-evidence"
@@ -995,13 +1024,31 @@ const Services = () => {
           onSelectChip={handleSelectChip}
         />
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem' }}>
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '0.75rem',
+          }}
+        >
           <QuickFilterPresets activePresetId={activePresetId} onSelectPreset={handleSelectPreset} />
           <DirectoryShareLink buildLink={buildShareLink} resetKey={searchParams.toString()} />
         </div>
         <noscript>
-          <form method="get" action="/services" style={{ marginBottom: '1rem', display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-            <input type="text" name="q" defaultValue={searchQuery} aria-label="Search civic services" placeholder="Search services..." />
+          <form
+            method="get"
+            action="/services"
+            style={{ marginBottom: '1rem', display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}
+          >
+            <input
+              type="text"
+              name="q"
+              defaultValue={searchQuery}
+              aria-label="Search civic services"
+              placeholder="Search services..."
+            />
             <button type="submit">Apply Directory Filters</button>
           </form>
         </noscript>
@@ -1068,7 +1115,9 @@ const Services = () => {
         />
 
         <RegionalDirectoryStatus services={filteredServices} />
-        {selectedState !== 'All' && <StateServiceLandingPanel stateName={selectedState} services={allServices} />}
+        {selectedState !== 'All' && (
+          <StateServiceLandingPanel stateName={selectedState} services={allServices} />
+        )}
         <StateServiceCoverageMatrix services={allServices} />
         <ApplicationChannelDirectory services={allServices} />
         <CategoryBreadcrumbs
@@ -1077,7 +1126,6 @@ const Services = () => {
           searchParams={searchParams}
         />
         <ClearCategoryFilterAction category={activeCategory} onClear={() => handleCategoryChange('All')} />
-
 
         <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">
           {isSearchPending ? searchStatusText : ''}
@@ -1135,10 +1183,17 @@ const Services = () => {
             </>
           )}
         </div>
-        <p className="sr-only" role="status" aria-live="polite">{directoryAnnouncement}</p>
-        <p className="sr-only" role="status" aria-live="polite">{filterUrlAnnouncement}</p>
+        <p className="sr-only" role="status" aria-live="polite">
+          {directoryAnnouncement}
+        </p>
+        <p className="sr-only" role="status" aria-live="polite">
+          {filterUrlAnnouncement}
+        </p>
 
-        <MultiServicePreparationPanel selectedServices={comparedServices} onRemoveService={handleRemoveCompared} />
+        <MultiServicePreparationPanel
+          selectedServices={comparedServices}
+          onRemoveService={handleRemoveCompared}
+        />
 
         <ComparisonFloatingTray
           comparedServices={comparedServices}
@@ -1146,7 +1201,9 @@ const Services = () => {
           onClear={handleClearCompared}
           onRemove={handleRemoveCompared}
         />
-        <p className="sr-only" role="status" aria-live="polite">{compareNotice}</p>
+        <p className="sr-only" role="status" aria-live="polite">
+          {compareNotice}
+        </p>
         {compareFull && (
           <p className="compare-limit-note">
             Comparison is full ({MAX_COMPARE_LIMIT} services). Remove one to add another.
@@ -1161,10 +1218,7 @@ const Services = () => {
           onClear={handleClearCompared}
         />
 
-        <RtiBuilderModal
-          isOpen={isRtiModalOpen}
-          onClose={() => setIsRtiModalOpen(false)}
-        />
+        <RtiBuilderModal isOpen={isRtiModalOpen} onClose={() => setIsRtiModalOpen(false)} />
 
         <GrievanceClassificationRouterModal
           isOpen={isGrievanceRouterOpen}
