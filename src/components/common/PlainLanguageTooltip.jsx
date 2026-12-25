@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Info } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 
@@ -12,6 +12,7 @@ const PlainLanguageTooltip = ({
 }) => {
   const { language, isPlainLanguage } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
+  const tooltipId = useId();
 
   let activeDef = definition;
   if (language === 'hi' && definitionHi) activeDef = definitionHi;
@@ -40,7 +41,7 @@ const PlainLanguageTooltip = ({
       <button
         type="button"
         aria-expanded={isOpen}
-        aria-describedby={isOpen ? 'plain-language-tooltip' : undefined}
+        aria-describedby={isOpen ? tooltipId : undefined}
         onClick={() => setIsOpen((previous) => !previous)}
         style={{
           appearance: 'none',
@@ -64,7 +65,7 @@ const PlainLanguageTooltip = ({
 
       {isOpen && (
         <span
-          id="plain-language-tooltip"
+          id={tooltipId}
           role="tooltip"
           className="animate-fade-in"
           style={{
