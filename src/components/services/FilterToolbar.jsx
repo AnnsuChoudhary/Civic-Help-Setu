@@ -46,7 +46,7 @@ const FilterToolbar = ({
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [activeSuggestion, setActiveSuggestion] = useState(-1);
   const [voicePanelOpen, setVoicePanelOpen] = useState(false);
-  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+
   const suggestionListId = 'service-search-suggestions';
   const voice = useVoiceSearch();
 
