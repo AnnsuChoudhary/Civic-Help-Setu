@@ -585,6 +585,7 @@ const EXPLORE_LINKS = [
   { to: '/public-grievance-appeal-escalation-deadline', label: 'Public Grievance Appeal Escalation Deadline', icon: BookOpen },
   { to: '/rti-fee-payment-receipt-troubleshooter', label: 'RTI Fee Payment Receipt Troubleshooter', icon: BookOpen },
   { to: '/public-crematorium-booking', label: 'Public Crematorium & Burial Ground Booking', icon: FileText },
+  { to: '/guides/student-exam-fee-reimbursement', label: 'Exam Fee Reimbursement Finder', icon: GraduationCap },
   { to: '/guides/student-coaching-attendance-continuity', label: 'Coaching Attendance & Continuity', icon: GraduationCap },
   { to: '/guides/student-coaching-centre-transfer', label: 'Coaching Centre Transfer', icon: GraduationCap },
   { to: '/public-research-fellowship-progress-certificate', label: 'Research Fellowship Progress Certificate', icon: GraduationCap },

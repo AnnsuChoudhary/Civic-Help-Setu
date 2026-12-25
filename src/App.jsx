@@ -20,6 +20,7 @@ import RouteErrorFallback from './components/common/RouteErrorFallback';
 import RouteErrorBoundary from './components/common/RouteErrorBoundary';
 import RouteMetadata from './components/RouteMetadata';
 import { ServiceCardSkeletonGrid } from './components/ServiceCardSkeleton';
+const StudentCompetitiveExamFeeReimbursementFinder = lazy(() => import('./pages/StudentCompetitiveExamFeeReimbursementFinder'));
 const StudentCoachingAttendanceContinuityGuide = lazy(() => import('./pages/StudentCoachingAttendanceContinuityGuide'));
 const StudentCoachingCentreTransferGuide = lazy(() => import('./pages/StudentCoachingCentreTransferGuide'));
 const ResearchFellowshipCertificateGuide = lazy(() => import('./pages/ResearchFellowshipCertificateGuide'));
@@ -666,6 +667,7 @@ function AppRoot() {
                         <Suspense fallback={<div className="section" role="status" aria-live="polite"><div className="container">Loading page…</div></div>}>
                           <Routes>
                             <Route path="/" element={<Home />} />
+                            <Route path="/guides/student-exam-fee-reimbursement" element={<StudentCompetitiveExamFeeReimbursementFinder />} />
                             <Route path="/guides/student-coaching-attendance-continuity" element={<StudentCoachingAttendanceContinuityGuide />} />
                             <Route path="/guides/student-coaching-centre-transfer" element={<StudentCoachingCentreTransferGuide />} />
                             <Route path="/public-research-fellowship-progress-certificate" element={<ResearchFellowshipCertificateGuide />} />
