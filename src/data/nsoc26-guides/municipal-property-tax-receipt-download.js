@@ -64,22 +64,16 @@ export default {
   ],
   "scenarios": [
     {
-      "title": "Payment succeeded but PDF is missing"
+      "title": "Payment succeeded but PDF is missing",
+      "response": "Check payment history and published processing time before retrying payment."
     },
     {
-      "title": "Check payment history and published processing time before retrying payment."
+      "title": "Receipt has wrong assessment period",
+      "response": "Ask the tax office for correction guidance using the receipt reference."
     },
     {
-      "title": "Receipt has wrong assessment period"
-    },
-    {
-      "title": "Ask the tax office for correction guidance using the receipt reference."
-    },
-    {
-      "title": "Download button fails"
-    },
-    {
-      "title": "Follow official browser guidance or contact the portal helpdesk."
+      "title": "Download button fails",
+      "response": "Follow official browser guidance or contact the portal helpdesk."
     }
   ],
   "sourceHints": [
