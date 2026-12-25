@@ -64,22 +64,16 @@ export default {
   ],
   "scenarios": [
     {
-      "title": "Only a spelling typo appears"
+      "title": "Only a spelling typo appears",
+      "response": "Use the current notice and check which fields may be corrected."
     },
     {
-      "title": "Use the current notice and check which fields may be corrected."
+      "title": "Correction window has closed",
+      "response": "Ask the official helpdesk whether any notified extension or alternate route exists."
     },
     {
-      "title": "Correction window has closed"
-    },
-    {
-      "title": "Ask the official helpdesk whether any notified extension or alternate route exists."
-    },
-    {
-      "title": "A revised card is needed"
-    },
-    {
-      "title": "Check whether it is issued automatically or must be downloaded again."
+      "title": "A revised card is needed",
+      "response": "Check whether it is issued automatically or must be downloaded again."
     }
   ],
   "sourceHints": [
