@@ -159,6 +159,7 @@ import boardClaims from "./_lib/handlers/construction-worker-claims.js";
 import agentMemoryScope from "./_lib/handlers/agent-memory-scope.js";
 import footpathResolution from "./_lib/handlers/footpath-resolution.js";
 import challanReview from "./_lib/handlers/traffic-echallan-review.js";
+import waterQualityNavigator from "./_lib/handlers/drinking-water-quality-navigator.js";
 import schoolMealOversight from "./_lib/handlers/school-meal-oversight.js";
 import sewerOverflow from "./_lib/handlers/sewer-overflow-reporting.js";
 import streetlightMonitor from "./_lib/handlers/streetlight-repair-monitor.js";
@@ -311,6 +312,7 @@ const baseHandlers = {
   "agent-memory-scope": agentMemoryScope,
   "footpath-resolution": footpathResolution,
   "traffic-echallan-review": challanReview,
+  "drinking-water-quality-navigator": waterQualityNavigator,
   "school-meal-oversight": schoolMealOversight,
   "sewer-overflow-reporting": sewerOverflow,
   "streetlight-repair-monitor": streetlightMonitor,
