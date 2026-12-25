@@ -554,6 +554,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated, account-isolated validation rule configurations, correction-request preparation drafts, and reviewed notice text (zero raw files or personal identifiers)'
   },
+  'chs_mediation_directory_v1': {
+    owner: 'Civic/MediationDirectoryWorkspace',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent and scoped per account reference; supports export, immediate deletion, and purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated, account-isolated mediation triage selections, preparation checklist progress, and non-PII notes (zero Aadhaar, PAN, phone, email, IFSC, or credentials)'
+  },
   'chs_weighbridge_calibration_v1': {
     owner: 'Civic/WeighbridgeCalibrationWorkspace',
     storageType: 'localStorage',

@@ -182,6 +182,7 @@ import streetlightOutageReports from "./_lib/handlers/streetlight-outage-reports
 import signalOutageReports from "./_lib/handlers/signal-outage-reports.js";
 import eligibilityPolicies from "./_lib/handlers/eligibility-policies.js";
 import cooperativeHousing from "./_lib/handlers/cooperative-housing.js";
+import mediationDirectory from "./_lib/handlers/mediation-directory.js";
 import dataQualityLineage from "./_lib/handlers/data-quality-lineage.js";
 import weighbridgeCalibration from "./_lib/handlers/weighbridge-calibration.js";
 import utilityMeterEvidence from "./_lib/handlers/utility-meter-evidence.js";
@@ -445,6 +446,7 @@ const baseHandlers = {
   "msw-route-reconciliation": mswRouteReconciliation,
   "water-meter-dispute": waterMeterDispute,
   "cooperative-housing": cooperativeHousing,
+  "mediation-directory": mediationDirectory,
   "data-quality-lineage": dataQualityLineage,
   "weighbridge-calibration": weighbridgeCalibration,
   "utility-meter-evidence": utilityMeterEvidence,
@@ -783,6 +785,7 @@ export function createApiDispatcher({
       "waste-collection-reliability",
       "water-meter-dispute",
       "cooperative-housing",
+      "mediation-directory",
       "data-quality-lineage",
       "weighbridge-calibration",
       "utility-meter-evidence",

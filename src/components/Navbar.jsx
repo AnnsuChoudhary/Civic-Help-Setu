@@ -89,6 +89,11 @@ const PATH_ALIASES = {
     '/cooperative-housing-records',
     '/registrar-complaint-prep',
   ],
+  '/mediation-directory': [
+    '/mediation-directory',
+    '/mediation-suitability',
+    '/community-mediation-directory',
+  ],
   '/data-quality-lineage': [
     '/data-quality-lineage',
     '/dataset-quality-portal',
@@ -362,6 +367,7 @@ const EXPLORE_LINKS = [
   { to: '/agricultural-procurement-dispute', labelKey: 'nav.agriculturalProcurementDispute', fallback: 'Agricultural Procurement Dispute Builder', icon: Wheat },
   { to: '/water-tanker', label: 'Water Tanker Tracker', icon: Droplets },
   { to: '/cooperative-housing', labelKey: 'nav.cooperativeHousing', fallback: 'Cooperative Housing & Registrar', icon: Building2 },
+  { to: '/mediation-directory', labelKey: 'nav.mediationDirectory', fallback: 'Mediation Directory & Suitability Triage', icon: Scale },
   { to: '/data-quality-lineage', labelKey: 'nav.dataQualityPortal', fallback: 'Public Data Quality & Lineage', icon: Database },
   { to: '/utility-meter-evidence', labelKey: 'nav.utilityMeterEvidence', fallback: 'Meter & Estimated Bill Evidence', icon: ReceiptText },
   { to: '/up-heatwave-relief', labelKey: 'nav.heatwaveRelief', fallback: 'UP Heatwave & Cooling Map', icon: Sun },

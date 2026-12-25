@@ -123,6 +123,7 @@
     "benefitPaymentReversal": "Benefit Payment Reversal Assistant",
     "womenDisabilitySupport": "Women & Disability Support",
     "caregiverBenefits": "Caregiver Benefit Directory",
+    "mediationDirectory": "Mediation Directory & Triage",
     "signIn": "Sign In",
     "signOut": "Sign Out",
     "toggleTheme": "Toggle Theme"
@@ -783,6 +784,21 @@
       "checklist": "2. Checklist & Private Evidence",
       "summary": "3. Summary, Export & Corrections",
       "review": "4. Maintainer Review Queue"
+    }
+  },
+  "mediationDirectory": {
+    "eyebrow": "Public ADR & Mediation Directory",
+    "badge": "Verified Sources • Safety-First Triage • Provider Determines Suitability",
+    "title": "Public Community Mediation Centre Directory & Dispute Suitability Guide",
+    "plainTitle": "Find a Public Mediation Centre & Check Safety Before You Start",
+    "subtitle": "Explore verified mediation centres, Legal Services Authorities (NALSA/SLSA/DLSA), and court-connected programmes with safety-first exclusions and non-binding suitability guidance.",
+    "subtitlePlain": "See local court and legal-aid mediation centres, check when safety help should come first, and prepare your notes before visiting.",
+    "unofficialTranslationLabel": "Unofficial UI translation notice: interface labels are translated; statutory scope and official centre citations remain in English.",
+    "tabs": {
+      "directory": "1. Verified Mediation Directory",
+      "triage": "2. Suitability & Safety Triage",
+      "checklist": "3. Checklist & Consent Guide",
+      "governance": "4. Freshness, Corrections & Glossary"
     }
   },
   "agriProcurement": {
