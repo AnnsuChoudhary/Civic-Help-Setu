@@ -100,6 +100,7 @@ import parkingFeeDispute from "./_lib/handlers/parking-fee-dispute.js";
 import stormwaterAccountability from "./_lib/handlers/stormwater-accountability.js";
 
 import clinicalEstablishmentReports from "./_lib/handlers/clinical-establishment-reports.js";
+import apprenticeshipComplianceReports from "./_lib/handlers/apprenticeship-compliance-reports.js";
 import publicChildcareReports from "./_lib/handlers/public-childcare-reports.js";
 import patientRightsReports from "./_lib/handlers/patient-rights-reports.js";
 import studentGrievanceReports from "./_lib/handlers/student-grievance-reports.js";
@@ -434,6 +435,7 @@ const baseHandlers = {
   "stormwater-accountability": stormwaterAccountability,
 
   "clinical-establishment-reports": clinicalEstablishmentReports,
+  "apprenticeship-compliance-reports": apprenticeshipComplianceReports,
   "public-childcare-reports": publicChildcareReports,
   "patient-rights-reports": patientRightsReports,
   "student-grievance-reports": studentGrievanceReports,
@@ -762,6 +764,7 @@ export function createApiDispatcher({
       "library-resource-directory",
       "anganwadi-calendar",
       "public-childcare-reports",
+      "apprenticeship-compliance-reports",
       "school-defect-register",
       "duplicate-grievances",
       "road-sign-inspections",

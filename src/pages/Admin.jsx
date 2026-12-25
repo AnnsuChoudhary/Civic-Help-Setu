@@ -41,6 +41,7 @@ import PdsObservationQueue from '../components/admin/PdsObservationQueue';
 import WaterTankerReviewQueue from '../components/admin/WaterTankerReviewQueue';
 import ClinicalEstablishmentReviewQueue from '../components/admin/ClinicalEstablishmentReviewQueue';
 import PublicChildcareReviewQueue from '../components/admin/PublicChildcareReviewQueue';
+import ApprenticeshipComplianceReviewQueue from '../components/admin/ApprenticeshipComplianceReviewQueue';
 import PatientRightsReviewQueue from '../components/admin/PatientRightsReviewQueue';
 import StudentGrievanceReviewQueue from '../components/admin/StudentGrievanceReviewQueue';
 import MedicinePriceReviewQueue from '../components/admin/MedicinePriceReviewQueue';
@@ -1267,6 +1268,7 @@ const Admin = () => {
           </div>
           <ClinicalEstablishmentReviewQueue />
           <PublicChildcareReviewQueue />
+          <ApprenticeshipComplianceReviewQueue />
           <PatientRightsReviewQueue />
           <StudentGrievanceReviewQueue />
           <MedicinePriceReviewQueue />

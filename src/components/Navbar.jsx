@@ -129,6 +129,11 @@ const PATH_ALIASES = {
     '/facility-disclosure-explorer',
     '/services/clinical-establishment-explorer',
   ],
+  '/apprenticeship-compliance-explorer': [
+    '/apprenticeship-compliance-explorer',
+    '/apprenticeship-evidence-explorer',
+    '/services/apprenticeship-compliance-explorer',
+  ],
   '/public-childcare-explorer': [
     '/public-childcare-explorer',
     '/childcare-facility-explorer',
@@ -458,6 +463,7 @@ const EXPLORE_LINKS = [
   { to: '/bus-contract-performance', labelKey: 'nav.busContractPortal', fallback: 'Bus Contract & Missed Trips', icon: Route },
   { to: '/clinical-establishment-workspace', label: 'Clinical Establishment & Patient Rights', icon: HeartPulse },
   { to: '/clinical-establishment-explorer', label: 'Clinical Establishment & Facility Explorer', icon: HeartPulse },
+  { to: '/apprenticeship-compliance-explorer', label: 'Apprenticeship Compliance & Training Quality Explorer', icon: School },
   { to: '/public-childcare-explorer', activeTarget: '/public-childcare-explorer', label: 'Public Childcare & Inspection Explorer', icon: HeartHandshake },
   { to: '/patient-rights-workflow', label: 'Patient Rights & Medical Record Access', icon: HeartPulse },
   { to: '/medicine-price-control', label: 'Medicine Price-Control & Essential Drugs', icon: HeartPulse },
