@@ -1,7 +1,4 @@
-import React,{useMemo,useState}from'react';
-  import'./workspace.css';
-  import{buildRecord,getProgress,matchesQuery}from'./engine.js';
-  const cfg={
+import React,{useMemo,useState}from'react'; import'./workspace.css'; import{buildRecord,getProgress,matchesQuery}from'./engine.js'; const cfg={
   "title": "Government Skill Training Course Attendance Certificate Request Guide",
   "summary": "Prepare a request for a skill-training attendance certificate by checking the training provider's attendance record, certificate rules and official issuing office. This tool does not verify attendance or issue certificates.",
   "tasks": [
@@ -33,8 +30,7 @@ import React,{useMemo,useState}from'react';
     {
       "id": "correction",
       "label": "Prepare evidence for a correction request",
-      "detail": "Keep non-sensitive dates and approved leave acknowledgements;
-  do not upload identity or medical records here."
+      "detail": "Keep non-sensitive dates and approved leave acknowledgements; do not upload identity or medical records here."
     },
     {
       "id": "receipt",
@@ -54,15 +50,7 @@ import React,{useMemo,useState}from'react';
     "Skill India / relevant State skill-development portal where applicable",
     "District skill office or scheme's certificate issuing authority"
   ]
-};
-  export default function Workspace(){const[q,Sq]=useState(''),[done,Sd]=useState([]),[course,Sc]=useState(''),[centre,St]=useState(''),[date,Sdt]=useState(''),[status,Ss]=useState('Not checked'),[notes,Sn]=useState(''),[msg,Sm]=useState('');
-  const p=getProgress(cfg.tasks,done),items=useMemo(()=>cfg.tasks.filter(x=>matchesQuery(x,q)),[q]),record=useMemo(()=>buildRecord({title:cfg.title,place:course,authority:centre,date,category:status,notes,completed:cfg.tasks.filter(x=>done.includes(x.id)).map(x=>x.label)}),[course,centre,date,status,notes,done]);
-  const toggle=id=>Sd(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);
-  function download(){const u=URL.createObjectURL(new Blob([record],{type:'text/plain;
-  charset=utf-8'})),a=document.createElement('a');
-  a.href=u;
-  a.download='skill-training-certificate-request.txt';
-  a.click();
+}; export default function Workspace(){const[q,Sq]=useState(''),[done,Sd]=useState([]),[course,Sc]=useState(''),[centre,St]=useState(''),[date,Sdt]=useState(''),[status,Ss]=useState('Not checked'),[notes,Sn]=useState(''),[msg,Sm]=useState(''); const p=getProgress(cfg.tasks,done),items=useMemo(()=>cfg.tasks.filter(x=>matchesQuery(x,q)),[q]),record=useMemo(()=>buildRecord({title:cfg.title,place:course,authority:centre,date,category:status,notes,completed:cfg.tasks.filter(x=>done.includes(x.id)).map(x=>x.label)}),[course,centre,date,status,notes,done]); const toggle=id=>Sd(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]); function download(){const u=URL.createObjectURL(new Blob([record],{type:'text/plain; charset=utf-8'})),a=document.createElement('a'); a.href=u; a.download='skill-training-certificate-request.txt'; a.click();
   URL.revokeObjectURL(u);
   Sm('Certificate request note downloaded. The issuing provider must verify attendance.')}
   return <main className="cg-page">
