@@ -54,116 +54,116 @@ import React,{useMemo,useState}from'react'; import'./workspace.css'; import{buil
   URL.revokeObjectURL(u);
   Smsg('Correction preparation note downloaded.')}
   return <main className="cg-page">
-header className="cg-hero">
-span className="cg-kicker">Municipal records · Property tax
+<header className="cg-hero">
+<span className="cg-kicker">Municipal records · Property tax
 </span>
-h1>{cfg.title}
-/h1>
-p>{cfg.summary}
-/p>
-div className="cg-alert" role="note">
-b>Correction scope:</b> A spelling correction is not the same as changing ownership or title. Confirm the municipal classification before applying and do not enter full property identifiers in this worksheet.
+<h1>{cfg.title}
+</h1>
+<p>{cfg.summary}
+</p>
+<div className="cg-alert" role="note">
+<b>Correction scope:</b> A spelling correction is not the same as changing ownership or title. Confirm the municipal classification before applying and do not enter full property identifiers in this worksheet.
 </div>
-div className="cg-progress">
-div>
-span>Preparation progress
+<div className="cg-progress">
+<div>
+<span>Preparation progress
 </span>
-b>{p.completed}/{p.total} · {p.percent}%</b>
-/div>
-div className="cg-track">
-i style={{width:p.percent+'%'}}/>
-/div>
-/div>
-/header>
-div className="cg-grid">
-section className="cg-main">
-article className="cg-card">
-span className="cg-kicker">01 · Confirm the correction type
+<b>{p.completed}/{p.total} · {p.percent}%</b>
+</div>
+<div className="cg-track">
+<i style={{width:p.percent+'%'}}/>
+</div>
+</div>
+</header>
+<div className="cg-grid">
+<section className="cg-main">
+<article className="cg-card">
+<span className="cg-kicker">01 · Confirm the correction type
 </span>
-h2>Name correction checklist
+<h2>Name correction checklist
 </h2>
-input className="cg-search" aria-label="Search checklist" value={q} onChange={e=>Sq(e.target.value)} placeholder="Search requirements…"/>{items.map(x=>
-label className={done.includes(x.id)?'cg-task done':'cg-task'} key={x.id}>
-input type="checkbox" checked={done.includes(x.id)} onChange={()=>toggle(x.id)}/>
-span>
-b>{x.label}
-/b>
-small>{x.detail}
-/small>
-/span>
-/label>)}{!items.length&&<p className="cg-muted">No matching requirements.
+<input className="cg-search" aria-label="Search checklist" value={q} onChange={e=>Sq(e.target.value)} placeholder="Search requirements…"/>{items.map(x=>
+<label className={done.includes(x.id)?'cg-task done':'cg-task'} key={x.id}>
+<input type="checkbox" checked={done.includes(x.id)} onChange={()=>toggle(x.id)}/>
+<span>
+<b>{x.label}
+</b>
+<small>{x.detail}
+</small>
+</span>
+</label>)}{!items.length&&<p className="cg-muted">No matching requirements.
 </p>}
-/article>
-article className="cg-card">
-span className="cg-kicker">02 · Ask the tax office
+</article>
+<article className="cg-card">
+<span className="cg-kicker">02 · Ask the tax office
 </span>
-h2>Questions to clarify
+<h2>Questions to clarify
 </h2>
-ul>{cfg.prompts.map(x=>
-li key={x}>{x}
-/li>)}
-/ul>
-/article>
-article className="cg-card">
-span className="cg-kicker">03 · Keep a private reference
+<ul>{cfg.prompts.map(x=>
+<li key={x}>{x}
+</li>)}
+</ul>
+</article>
+<article className="cg-card">
+<span className="cg-kicker">03 · Keep a private reference
 </span>
-h2>Correction worksheet
+<h2>Correction worksheet
 </h2>
-div className="cg-fields">
-label>Municipality<input value={municipality} onChange={e=>Sm(e.target.value)} maxLength={140}/>
-/label>
-label>Ward / tax office<input value={ward} onChange={e=>Sw(e.target.value)} maxLength={140}/>
-/label>
-label>Date rules checked<input type="date" value={date} onChange={e=>Sdt(e.target.value)}/>
-/label>
-label>Request type<select value={type} onChange={e=>St(e.target.value)}>
-option>Spelling correction enquiry</option>
-option>Clerical data correction</option>
-option>Ownership / mutation query</option>
-option>Document checklist clarification</option>
-option>Updated extract request</option>
-/select>
-/label>
-label className="cg-wide">Non-sensitive discrepancy / office response<textarea value={notes} onChange={e=>Sn(e.target.value)} maxLength={900} placeholder="Describe the field needing correction without entering the full owner name, account number or property address."/>
-/label>
-/div>
-div className="cg-actions">
-button type="button" onClick={download}>Download correction note</button>
-button className="cg-secondary" type="button" onClick={()=>{Sm('');
+<div className="cg-fields">
+<label>Municipality<input value={municipality} onChange={e=>Sm(e.target.value)} maxLength={140}/>
+</label>
+<label>Ward / tax office<input value={ward} onChange={e=>Sw(e.target.value)} maxLength={140}/>
+</label>
+<label>Date rules checked<input type="date" value={date} onChange={e=>Sdt(e.target.value)}/>
+</label>
+<label>Request type<select value={type} onChange={e=>St(e.target.value)}>
+<option>Spelling correction enquiry</option>
+<option>Clerical data correction</option>
+<option>Ownership / mutation query</option>
+<option>Document checklist clarification</option>
+<option>Updated extract request</option>
+</select>
+</label>
+<label className="cg-wide">Non-sensitive discrepancy / office response<textarea value={notes} onChange={e=>Sn(e.target.value)} maxLength={900} placeholder="Describe the field needing correction without entering the full owner name, account number or property address."/>
+</label>
+</div>
+<div className="cg-actions">
+<button type="button" onClick={download}>Download correction note</button>
+<button className="cg-secondary" type="button" onClick={()=>{Sm('');
   Sw('');
   Sdt('');
   St('Spelling correction enquiry');
   Sn('');
   Sd([]);
   Smsg('Worksheet cleared.')}}>Clear</button>
-/div>
-p className="cg-status" aria-live="polite">{msg||'This tool does not alter tax records or determine ownership.'}
-/p>
-/article>
-/section>
-aside className="cg-side">
-article className="cg-card">
-h2>Official sources
+</div>
+<p className="cg-status" aria-live="polite">{msg||'This tool does not alter tax records or determine ownership.'}
+</p>
+</article>
+</section>
+<aside className="cg-side">
+<article className="cg-card">
+<h2>Official sources
 </h2>
-ul>{cfg.verify.map(x=>
-li key={x}>{x}
-/li>)}
-/ul>
-/article>
-article className="cg-card">
-h2>Keep documents safe
+<ul>{cfg.verify.map(x=>
+<li key={x}>{x}
+</li>)}
+</ul>
+</article>
+<article className="cg-card">
+<h2>Keep documents safe
 </h2>
-ul>
-li>Use the official portal or municipal counter.
+<ul>
+<li>Use the official portal or municipal counter.
 </li>
-li>Share proof documents only when required.
+<li>Share proof documents only when required.
 </li>
-li>Keep the acknowledgement and fee receipt.
+<li>Keep the acknowledgement and fee receipt.
 </li>
-li>Verify the corrected extract after approval.
+<li>Verify the corrected extract after approval.
 </li>
-/ul>
-/article>
-/aside>
-/div>
+</ul>
+</article>
+</aside>
+</div>
 /main>}
