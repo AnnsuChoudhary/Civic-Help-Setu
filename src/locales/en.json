@@ -49,20 +49,18 @@
     "migrantWelfarePortability": "Migrant Welfare Portability",
     "gharaundaGuide": "Gharaunda Adult Group-Home Guide",
     "labourRightsScenario": "Labour Rights Scenario Engine",
-
     "parkingFeeDispute": "Parking Fee & Receipt Check",
     "stormwaterAccountability": "Stormwater Accountability",
-
     "cooperativeHousing": "Cooperative Housing & Registrar",
     "dataQualityPortal": "Public Data Quality & Lineage",
     "weighbridgeCalibration": "Weighbridge & Market Measurement",
+    "agriculturalProcurementDispute": "Agricultural Procurement Dispute Builder",
     "busPassNavigator": "Bus Pass & Concession Navigator",
     "communityHallDispute": "Community Hall Fee & Dispute Assistant",
     "utilityMeterEvidence": "Meter & Estimated Bill Evidence",
     "benefitPaymentReversal": "Benefit Payment Reversal Assistant",
     "womenDisabilitySupport": "Women & Disability Support",
     "caregiverBenefits": "Caregiver Benefit Directory",
-
     "signIn": "Sign In",
     "signOut": "Sign Out",
     "toggleTheme": "Toggle Theme"
@@ -434,7 +432,6 @@
       "pdsSummary": "Scenario temporarily paused while state Food & Civil Supplies grievance notification timelines undergo source-date verification.",
       "pdsSummary_plain": "This practice notice is paused while reviewers confirm the latest official timelines."
     }
-
   },
   "parkingDispute": {
     "eyebrow": "Parking Fee & Receipt Check",
@@ -449,7 +446,6 @@
     "tabReview": "Maintainer Review",
     "sourcesHeading": "Search Official Parking Tariffs & Grievance Channels",
     "searchLabel": "Search phrase, authority, city, or ID"
-
   },
   "climateTownPlanner": {
     "eyebrow": "Inclusive Urban Resilience Simulation",
@@ -646,9 +642,7 @@
       "lineage": "3. Version Lineage & Diffs",
       "correction": "4. Correction Prep & Governance"
     }
-
   },
-
   "stormwaterAccountability": {
     "eyebrow": "Urban Flooding & Stormwater Drainage Accountability",
     "badge": "No complaints submitted here",
@@ -662,7 +656,6 @@
     "tabReview": "Maintainer Review",
     "searchLabel": "Search phrase, authority, state/city, category, or ID"
   },
-
   "toiletAuditNetwork": {
     "eyebrow": "Civic Sanitation Audit Network · #4317",
     "badge": "Source-Verified · Zero-PII · Not a Submission Portal",
@@ -674,6 +667,112 @@
       "summary": "3. Summary, Export & Corrections",
       "review": "4. Maintainer Review Queue"
     }
-
+  },
+  "agriProcurement": {
+    "eyebrow": "Agricultural procurement preparation",
+    "title": "Agricultural Procurement Weighment, Quality Deduction and Payment Dispute Builder",
+    "subtitle": "Organise records and a dated chronology, then prepare neutral questions and source-linked next steps for your own review.",
+    "badge": "Private session · No filing or eligibility decision",
+    "scopeNotice": "Market rules, public procurement procedures, private terms, deductions, and payment schedules differ by transaction and jurisdiction. This workspace does not decide whether a deduction is allowed, a payment is due, or a dispute will succeed.",
+    "sourcesHeading": "Official source and route directory",
+    "sourcesIntro": "Sources are shown with their authority, jurisdiction, dates, and limits. No state or local route is inferred where a current primary source is not included.",
+    "searchSources": "Search sources",
+    "channelFilter": "Transaction context",
+    "allContexts": "All contexts",
+    "reset": "Reset filters",
+    "authority": "Issuing authority",
+    "jurisdiction": "Jurisdiction",
+    "publicationDate": "Publication date",
+    "effectiveDate": "Effective date",
+    "notStated": "Not stated by source",
+    "lastVerified": "Last verified",
+    "openSource": "Open original source",
+    "emptySources": "No source matches these filters. Reset filters or use the official authority route shown in its current notice.",
+    "sourceFreshnessNote": "The source review date is a maintenance check, not proof that a rule is active. Missing publication/effective dates remain unstated.",
+    "workspaceHeading": "Build a private procurement record",
+    "workspaceIntro": "The worksheet exists in this page session only. Do not enter account credentials, full identity numbers, private addresses, or personal names. No files are uploaded or saved.",
+    "stateLabel": "State or Union Territory",
+    "chooseState": "Choose jurisdiction",
+    "channelLabel": "Transaction channel",
+    "typeLabel": "Dispute topic",
+    "observedDate": "Date shown on your record (optional)",
+    "fciCmrScope": "Show the FCI notice only if this concerns a rice miller delivering custom-milled rice (CMR) to FCI. It is not a general farmer/MSP grievance route.",
+    "routeGuidanceHeading": "Possible route and limits",
+    "routeNoGuarantee": "A route suggestion is informational and does not confirm jurisdiction, acceptance, filing, or outcome.",
+    "recordDetailsHeading": "Details copied from records (optional; user-entered)",
+    "quantityOnRecord": "Quantity shown on record",
+    "quantityObserved": "Quantity you recorded or observed",
+    "qualityReason": "Quality or grading explanation shown",
+    "deductionLabel": "Deduction label shown",
+    "amountShown": "Amount shown on record",
+    "amountReceived": "Amount received as shown by your own record",
+    "expectedDate": "Expected payment date stated in a record (optional)",
+    "paymentDate": "Payment date shown on a record (optional)",
+    "notesLabel": "Short factual notes (optional)",
+    "notesHint": "Describe only what the record says or what you observed. Do not allege wrongdoing or enter personal details.",
+    "evidenceHeading": "Evidence inventory — checklist only; no upload",
+    "timelineHeading": "User-entered timeline",
+    "timelineIntro": "Dates and descriptions are your notes, not an official status or statutory deadline.",
+    "eventDate": "Event date",
+    "eventType": "Event type",
+    "eventNotes": "Factual event note (optional)",
+    "eventRequired": "Choose an event date and type before adding it.",
+    "eventTooLong": "Timeline notes must be 1,000 characters or fewer.",
+    "removeSensitive": "Remove personal identifiers, account details, contact details, and credentials.",
+    "addEvent": "Add timeline event",
+    "removeEvent": "Remove event",
+    "emptyTimeline": "No user-entered events yet.",
+    "privacyHeading": "Privacy reminder",
+    "privacyBody": "This page does not need Aadhaar/PAN, bank credentials, OTPs, account numbers, private addresses, trader identity, or uploaded documents. Notes remain in page memory only. Pattern masking on download is limited; read the complete file before sharing.",
+    "sensitiveDetected": "Sensitive-looking details were found. Remove them before preparing a summary.",
+    "validationHeading": "Please review these fields:",
+    "prepareSummary": "Prepare and review summary",
+    "print": "Print page",
+    "markContacted": "Mark that I contacted an authority",
+    "markResponse": "Mark that I recorded a response",
+    "closeWorkspace": "Mark worksheet closed",
+    "summaryReady": "Summary prepared for your review. Nothing was sent.",
+    "summaryHeading": "Editable preparation summary",
+    "summaryEditorLabel": "Review and edit before downloading",
+    "summaryDisclaimer": "The summary is not submitted automatically. Confirm all details, source dates, and scope before sharing.",
+    "download": "Download text summary",
+    "downloaded": "A text summary was downloaded. Review it before sharing.",
+    "boundariesHeading": "Route boundaries and review",
+    "marketBoundary": "Regulated market procedures depend on the market and state source. The e-NAM references describe platform context, not a universal fee, deadline, or deduction rule.",
+    "publicBoundary": "For a public procurement issue, first identify the agency and the route in its current notice. CPGRAMS describes a government-service grievance channel, with exclusions; it is not a private-buyer dispute channel.",
+    "privateBoundary": "For a private buyer, this worksheet does not identify an authority or interpret contract terms. Use the written terms and verify any outside route with the relevant official source.",
+    "reviewBoundary": "Official source records change only through a maintainer-reviewed code change with a dated primary source and an appended history entry. User observations are never promoted to official facts.",
+    "offlineNote": "The source directory and worksheet work without live data requests. External portals require connectivity; if a portal is unavailable, verify its current status later. No source ingestion or submission occurs automatically.",
+    "freshness": {
+      "unknown": "Verification date unknown",
+      "future-dated": "Verification date needs review",
+      "stale": "Source review overdue"
+    },
+    "channels": {
+      "regulatedMarket": "Regulated market / mandi",
+      "publicProcurement": "Public procurement agency",
+      "privateBuyer": "Private buyer",
+      "unknown": "Not sure / not identified"
+    },
+    "types": {
+      "weighment": "Weighment or quantity",
+      "quality": "Quality or grading",
+      "deduction": "Deduction or rejection",
+      "payment": "Payment timeline",
+      "records": "Missing or conflicting records"
+    },
+    "evidence": {
+      "procurement-or-auction-slip": "Procurement, auction, or lot slip",
+      "weighment-record": "Weighment slip or receipt",
+      "quality-record": "Quality, grading, or assaying record",
+      "deduction-record": "Written deduction or rejection explanation",
+      "payment-record": "Payment statement or receipt",
+      "written-communication": "Written communication or acknowledgement"
+    },
+    "workflow": {
+      "user-marked-contacted": "You marked an external contact as made. This is not verified by the app.",
+      "response-recorded": "You marked a response as recorded. This is not verified by the app.",
+      "closed-by-user": "You marked this private worksheet closed."
+    }
   }
 }
