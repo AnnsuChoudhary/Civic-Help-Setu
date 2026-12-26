@@ -1,0 +1,6 @@
+import React from 'react';
+import {describe,it,expect} from 'vitest';
+import {render,screen,fireEvent} from '@testing-library/react';
+import Page from '../CommunityHealthCentreDirectory.jsx';
+import guide from '../../../data/nsoc26-guides/5886.js';
+describe('CommunityHealthCentreDirectory',()=>{it('renders its dedicated service workspace',()=>{render(<Page guide={guide}/>);expect(screen.getByRole('heading',{level:1,name:guide.title})).toBeTruthy();expect(screen.getByText(/Preparation checklist/)).toBeTruthy();});it('filters and completes checklist tasks',()=>{render(<Page guide={guide}/>);fireEvent.change(screen.getByRole('searchbox'),{target:{value:guide.checklist[0].label.slice(0,7)}});fireEvent.click(screen.getByRole('button',{name:/complete visible/i}));expect(screen.getByText(/checks completed/)).toBeTruthy();});it('keeps invalid source URLs from becoming links',()=>{render(<Page guide={guide}/>);fireEvent.change(screen.getByLabelText(/official source url/i),{target:{value:'javascript:alert(1)'}});expect(screen.queryByText(/open entered source/i)).toBeNull();});});
