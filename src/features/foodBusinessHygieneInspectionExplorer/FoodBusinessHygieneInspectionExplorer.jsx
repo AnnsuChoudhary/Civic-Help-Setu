@@ -565,10 +565,13 @@ function GuideTab() {
         <dd>{jurisdiction.portalName}</dd>
         <dt>Terminology:</dt>
         <dd>
-          {Object.entries(jurisdiction.terminology).map(([key, term]) => (
-            <dt key={key}>{key}</dt>
-            <dd>{term}</dd>
-          ))}
+          <ul>
+            {Object.entries(jurisdiction.terminology).map(([key, term]) => (
+              <li key={key}>
+                <strong>{key}:</strong> {term}
+              </li>
+            ))}
+          </ul>
         </dd>
       </dl>
 
