@@ -3,110 +3,99 @@ import { Link } from 'react-router-dom';
 import './community-health-centre-service-directory.css';
 
 const safeUrl = (value) => {
-  try { const url = new URL(value); return ['https:', 'http:'].includes(url.protocol); }
+  try { return ['https:', 'http:'].includes(new URL(value).protocol); }
   catch { return false; }
 };
 
 export default function CommunityHealthCentreDirectory({ guide }) {
-  const [completed, setCompleted] = useState({});
-  const [search, setSearch] = useState('');
+  const [done, setDone] = useState({});
+  const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('all');
   const [expanded, setExpanded] = useState(0);
   const [jurisdiction, setJurisdiction] = useState('');
   const [authority, setAuthority] = useState('');
   const [source, setSource] = useState('');
-  const [checkedOn, setCheckedOn] = useState('');
+  const [checked, setChecked] = useState('');
   const [notes, setNotes] = useState('');
-  const [notice, setNotice] = useState('');
-  const count = guide.checklist.filter((item) => completed[item.id]).length;
+  const [message, setMessage] = useState('');
+  const count = guide.checklist.filter((item) => done[item.id]).length;
   const percent = Math.round((count / Math.max(guide.checklist.length, 1)) * 100);
   const visible = useMemo(() => guide.checklist.filter((item) => {
-    const matches = (item.label + ' ' + item.detail).toLowerCase().includes(search.toLowerCase());
-    const state = completed[item.id] ? 'done' : 'open';
-    return matches && (filter === 'all' || filter === state);
-  }), [guide.checklist, completed, search, filter]);
-  const sourceOkay = safeUrl(source);
-  const sourceState = !source ? 'Add an official source to begin verification.' : !sourceOkay ? 'Enter a valid HTTP or HTTPS URL.' : !checkedOn ? 'Source URL recorded; verification date is still missing.' : 'Verification date recorded. Recheck the live official notice before relying on it.';
-  const exportText = useMemo(() => [
-    guide.title, '',
-    'Jurisdiction: ' + (jurisdiction || 'Not recorded'),
-    'Authority: ' + (authority || 'To be confirmed'),
-    'Source: ' + (source || 'Not supplied'),
-    'Checked on: ' + (checkedOn || 'Not supplied'), '',
-    'Checklist:',
-    ...guide.checklist.map((item) => (completed[item.id] ? '[x] ' : '[ ] ') + item.label),
-    '', 'Private notes:', notes || 'None',
-    '', 'This is a citizen-prepared note, not an official submission or confirmation.'
-  ].join('\n'), [guide, jurisdiction, authority, source, checkedOn, completed, notes]);
+    const matches = (item.label + ' ' + item.detail).toLowerCase().includes(query.toLowerCase());
+    const status = done[item.id] ? 'done' : 'open';
+    return matches && (filter === 'all' || filter === status);
+  }), [guide.checklist, done, query, filter]);
+  const validSource = safeUrl(source);
+  const sourceStatus = !source ? 'Add an official source to begin verification.' : !validSource ? 'Enter a valid HTTP or HTTPS URL.' : !checked ? 'URL recorded; verification date is missing.' : 'Date recorded. Recheck the live official notice before relying on it.';
+  const note = useMemo(() => [
+    guide.title, 'Jurisdiction: ' + jurisdiction, 'Authority: ' + authority,
+    'Source: ' + source, 'Checked: ' + checked, '',
+    ...guide.checklist.map((item) => (done[item.id] ? '[x] ' : '[ ] ') + item.label),
+    '', 'Private notes: ' + notes,
+    '', 'This is a preparation note, not an official submission.'
+  ].join('\n'), [guide, jurisdiction, authority, source, checked, done, notes]);
 
   function downloadNote() {
-    const blob = new Blob([exportText], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
+    const url = URL.createObjectURL(new Blob([note], { type: 'text/plain;charset=utf-8' }));
     const anchor = document.createElement('a');
     anchor.href = url;
-    anchor.download = 'community-health-centre-service-directory-preparation-note.txt';
+    anchor.download = 'community-health-centre-service-directory-notes.txt';
     anchor.click();
     URL.revokeObjectURL(url);
-    setNotice('Your preparation note has been generated locally.');
+    setMessage('Preparation note downloaded.');
   }
 
   async function copyNote() {
     try {
-      await navigator.clipboard.writeText(exportText);
-      setNotice('Preparation note copied.');
+      await navigator.clipboard.writeText(note);
+      setMessage('Preparation note copied.');
     } catch {
-      setNotice('Clipboard access is unavailable. Use the download option instead.');
+      setMessage('Clipboard unavailable. Use Download note instead.');
     }
   }
 
-  function toggleAll() {
-    const next = {};
-    visible.forEach((item) => { next[item.id] = true; });
-    setCompleted((current) => ({ ...current, ...next }));
+  function completeVisible() {
+    setDone((current) => ({ ...current, ...Object.fromEntries(visible.map((item) => [item.id, true])) }));
   }
 
-  return <main className="community-health-centre-service-directory-page">
-    <div className="community-health-centre-service-directory-top"><Link to="/nsoc26-guides">← Back to all guides</Link><span>Citizen preparation workspace</span></div>
-    <header className="community-health-centre-service-directory-hero">
-      <div className="community-health-centre-service-directory-eyebrow">CIVIC HELP SETU · SERVICE WORKSPACE</div>
-      <h1>{guide.title}</h1>
-      <p>{guide.summary}</p>
-      <div className="community-health-centre-service-directory-hero-stats"><span><strong>{guide.steps.length}</strong> guided stages</span><span><strong>{guide.checklist.length}</strong> preparation checks</span><span><strong>{guide.scenarios.length}</strong> common situations</span></div>
-    </header>
-    <section className="community-health-centre-service-directory-notice"><strong>Before you begin</strong><p>{guide.jurisdictionNote}</p><p>Verify current rules and contacts with the responsible authority. This workspace does not submit forms or retrieve confidential records.</p></section>
-    <section className="community-health-centre-service-directory-panel">
-      <div className="community-health-centre-service-directory-panel-heading"><div><span className="community-health-centre-service-directory-kicker">YOUR PROGRESS</span><h2>Preparation checklist</h2><p>Track what you have checked. Progress is kept in this page session.</p></div><div className="community-health-centre-service-directory-progress-number">{percent}%</div></div>
-      <div className="community-health-centre-service-directory-progress"><span style={{width: percent + '%'}} /></div>
-      <div className="community-health-centre-service-directory-toolbar"><input aria-label="Search checklist" type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search preparation tasks..." /><select aria-label="Filter checklist" value={filter} onChange={(event) => setFilter(event.target.value)}><option value="all">All tasks</option><option value="open">To do</option><option value="done">Completed</option></select><button type="button" onClick={toggleAll}>Complete visible</button></div>
-      <p className="community-health-centre-service-directory-count" aria-live="polite">{count} of {guide.checklist.length} checks completed · {visible.length} shown</p>
-      <div className="community-health-centre-service-directory-tasks">{visible.map((item) => <label className="community-health-centre-service-directory-task" key={item.id}><input type="checkbox" checked={Boolean(completed[item.id])} onChange={(event) => setCompleted((current) => ({...current,[item.id]:event.target.checked}))} /><span><strong>{item.label}</strong><small>{item.detail}</small></span></label>)}</div>
-    </section>
-    <section className="community-health-centre-service-directory-panel">
-      <span className="community-health-centre-service-directory-kicker">STEP-BY-STEP</span><h2>Service journey</h2>
-      <div className="community-health-centre-service-directory-journey">{guide.steps.map((step,index) => <article className="community-health-centre-service-directory-journey-item" key={step.title}><button type="button" aria-expanded={expanded===index} onClick={() => setExpanded(expanded===index?-1:index)}><span>{String(index+1).padStart(2,'0')}</span><strong>{step.title}</strong><span>{expanded===index?'−':'+'}</span></button>{expanded===index&&<p>{step.detail}</p>}</article>)}</div>
-    </section>
-    <section className="community-health-centre-service-directory-panel">
-      <span className="community-health-centre-service-directory-kicker">PRACTICAL GUIDANCE</span><h2>Common situations</h2>
-      <div className="community-health-centre-service-directory-situations">{guide.scenarios.map((item) => <article key={item.title}><h3>{item.title}</h3><p>{item.response}</p></article>)}</div>
-    </section>
-    <section className="community-health-centre-service-directory-panel">
-      <span className="community-health-centre-service-directory-kicker">SOURCE REVIEW</span><h2>Verify information for your area</h2>
-      <div className="community-health-centre-service-directory-sources">{guide.sourceHints.map((hint) => <p key={hint}>{hint}</p>)}</div>
-      <div className="community-health-centre-service-directory-form-grid">
-        <label>State / UT and district<input value={jurisdiction} onChange={(event)=>setJurisdiction(event.target.value)} placeholder="Enter your jurisdiction" /></label>
-        <label>Responsible authority<input value={authority} onChange={(event)=>setAuthority(event.target.value)} placeholder="Confirm from official notice" /></label>
-        <label>Official source URL<input type="url" value={source} onChange={(event)=>setSource(event.target.value)} placeholder="https://..." /></label>
-        <label>Last checked<input type="date" value={checkedOn} onChange={(event)=>setCheckedOn(event.target.value)} /></label>
-      </div>
-      <p className="community-health-centre-service-directory-source-state" role="status">{sourceState}</p>
-      {sourceOkay&&<a href={source} target="_blank" rel="noreferrer">Open entered source in a new tab ↗</a>}
-    </section>
-    <section className="community-health-centre-service-directory-panel">
-      <span className="community-health-centre-service-directory-kicker">PRIVATE NOTES</span><h2>Prepare your next enquiry</h2>
-      <label className="community-health-centre-service-directory-notes">Notes (do not enter passwords, OTPs or sensitive identifiers)<textarea maxLength={1600} value={notes} onChange={(event)=>setNotes(event.target.value)} placeholder="Record questions, dates and follow-up actions..." /></label>
-      <div className="community-health-centre-service-directory-actions"><button type="button" onClick={copyNote}>Copy preparation note</button><button type="button" onClick={downloadNote}>Download note</button><button type="button" className="secondary" onClick={()=>{setNotes('');setNotice('Notes cleared.')}}>Clear notes</button></div>
-      <p className="community-health-centre-service-directory-status" aria-live="polite">{notice || 'Your notes remain in this browser page session until you leave.'}</p>
-    </section>
-    <footer className="community-health-centre-service-directory-footer">Use the latest official notice as the authority. A saved checklist is not an application, approval or live status result.</footer>
-  </main>;
+  return (
+    <main className="community-health-centre-service-directory-page">
+      <div className="top"><Link to="/nsoc26-guides">← All service guides</Link><span>Citizen preparation workspace</span></div>
+      <header className="hero">
+        <small>CIVIC HELP SETU · SERVICE WORKSPACE</small>
+        <h1>{guide.title}</h1>
+        <p>{guide.summary}</p>
+        <div className="stats"><span>{guide.steps.length} guided stages</span><span>{guide.checklist.length} preparation checks</span><span>{guide.scenarios.length} common situations</span></div>
+      </header>
+      <section className="notice"><strong>Before you begin</strong><p>{guide.jurisdictionNote}</p><p>This workspace does not submit forms or retrieve confidential records.</p></section>
+      <section className="panel">
+        <div className="panel-head"><div><small>YOUR PROGRESS</small><h2>Preparation checklist</h2><p>Track what you have checked. Progress stays in this page session.</p></div><strong className="percent">{percent}%</strong></div>
+        <div className="progress"><span style={{ width: percent + '%' }} /></div>
+        <div className="toolbar">
+          <input aria-label="Search checklist" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search preparation tasks" />
+          <select aria-label="Filter checklist" value={filter} onChange={(event) => setFilter(event.target.value)}><option value="all">All tasks</option><option value="open">To do</option><option value="done">Completed</option></select>
+          <button type="button" onClick={completeVisible}>Complete visible</button>
+        </div>
+        <p aria-live="polite">{count} of {guide.checklist.length} checks completed · {visible.length} shown</p>
+        <div className="tasks">{visible.map((item) => <label className="task" key={item.id}><input type="checkbox" checked={Boolean(done[item.id])} onChange={(event) => setDone((current) => ({ ...current, [item.id]: event.target.checked }))} /><span><b>{item.label}</b><small>{item.detail}</small></span></label>)}</div>
+      </section>
+      <section className="panel"><small>STEP-BY-STEP</small><h2>Service journey</h2><div className="journey">{guide.steps.map((step, index) => <article key={step.title}><button type="button" aria-expanded={expanded === index} onClick={() => setExpanded(expanded === index ? -1 : index)}><span>{String(index + 1).padStart(2, '0')}</span>{step.title}<span>{expanded === index ? '−' : '+'}</span></button>{expanded === index && <p>{step.detail}</p>}</article>)}</div></section>
+      <section className="panel"><small>PRACTICAL GUIDANCE</small><h2>Common situations</h2><div className="situations">{guide.scenarios.map((item) => <article key={item.title}><h3>{item.title}</h3><p>{item.response}</p></article>)}</div></section>
+      <section className="panel"><small>SOURCE REVIEW</small><h2>Verify information for your area</h2><div className="sources">{guide.sourceHints.map((hint) => <p key={hint}>{hint}</p>)}</div>
+        <div className="fields">
+          <label>State / UT and district<input value={jurisdiction} onChange={(event) => setJurisdiction(event.target.value)} /></label>
+          <label>Responsible authority<input value={authority} onChange={(event) => setAuthority(event.target.value)} /></label>
+          <label>Official source URL<input aria-label="Official source URL" type="url" value={source} onChange={(event) => setSource(event.target.value)} placeholder="https://..." /></label>
+          <label>Last checked<input type="date" value={checked} onChange={(event) => setChecked(event.target.value)} /></label>
+        </div>
+        <p role="status">{sourceStatus}</p>{validSource && <a href={source} target="_blank" rel="noreferrer">Open entered source in a new tab ↗</a>}
+      </section>
+      <section className="panel"><small>PRIVATE NOTES</small><h2>Prepare your next enquiry</h2>
+        <label className="notes">Notes — do not enter passwords, OTPs or sensitive identifiers<textarea maxLength={1600} value={notes} onChange={(event) => setNotes(event.target.value)} /></label>
+        <div className="actions"><button type="button" onClick={copyNote}>Copy preparation note</button><button type="button" onClick={downloadNote}>Download note</button><button type="button" className="secondary" onClick={() => { setNotes(''); setMessage('Notes cleared.'); }}>Clear notes</button></div>
+        <p role="status">{message || 'Your notes remain in this page session until you leave.'}</p>
+      </section>
+      <footer>Use the latest official notice as the authority. A saved checklist is not an application, approval or live status result.</footer>
+    </main>
+  );
 }
