@@ -344,7 +344,7 @@ export default function FoodBusinessHygieneInspectionExplorer() {
               <option key={stage} value={stage}>
                 {stage}
               </option>
-            ))
+            ))}
           </select>
         </div>
 
