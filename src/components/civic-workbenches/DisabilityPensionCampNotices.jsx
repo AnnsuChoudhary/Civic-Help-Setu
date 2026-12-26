@@ -13,11 +13,11 @@ function buildCsv(rows) {
   const columns = ['title','category','jurisdiction','status','priority','sourceUrl','publishedAt','lastVerifiedAt','verificationQuestion'];
   return [columns.join(','), ...rows.map((row) => columns.map((key) => escapeCsv(row[key])).join(','))].join('\\n');
 }
-function downloadFile(name, text, type = 'text/plain;charset=utf-8') {
+  function downloadFile(name, text, type = 'text/plain;charset=utf-8') {
   const url = URL.createObjectURL(new Blob([text], { type }));
   const anchor = document.createElement('a'); anchor.href = url; anchor.download = name; anchor.click(); URL.revokeObjectURL(url);
 }
-function validateRecord(record) {
+  function validateRecord(record) {
   const errors = [];
   if (!record.title?.trim()) errors.push('Add a clear notice title.');
   if (!record.jurisdiction?.trim() || record.jurisdiction === 'Select State / UT and district') errors.push('Select a real State / UT and district.');
@@ -25,7 +25,7 @@ function validateRecord(record) {
   if (record.status === 'verified' && !safeDate(record.lastVerifiedAt)) errors.push('A verified item needs a last-verified date.');
   return errors;
 }
-function statusFor(record, staleAfterDays) {
+  function statusFor(record, staleAfterDays) {
   if (record.status === 'verified' && ageInDays(record.lastVerifiedAt) > staleAfterDays) return 'stale';
   return record.status || 'needs-source';
 }
@@ -89,25 +89,181 @@ export default function DisabilityPensionCampNotices({ guide }) {
     catch { setMessage('Saved draft could not be read.'); }
   }
   function resetFilters() { setQuery(''); setStatus('all'); setCategory('all'); setPriority('all'); setSort('priority'); setPage(1); }
-
   return <main className="dpc-workbench" aria-labelledby="dpc-title">
-    <div className="dpc-breadcrumb"><Link to="/nsoc26-guides">All service guides</Link><span aria-hidden="true">/</span><span>Camp notice directory</span></div>
-    <header className="dpc-hero"><p className="dpc-eyebrow">District information workspace</p><h1 id="dpc-title">{guide.title}</h1><p>{guide.summary}</p><div className="dpc-hero-actions"><button type="button" onClick={() => setShowHelp((value)=>!value)} aria-expanded={showHelp}>How to use this directory</button><button type="button" className="dpc-button-secondary" onClick={() => setShowReviewer((value)=>!value)} aria-expanded={showReviewer}>Reviewer tools</button></div></header>
-    {showHelp && <section className="dpc-panel" aria-label="Directory guidance"><h2>Use official notices, not assumptions</h2><p>Choose the district, locate a current notice on an official department website, and record its URL and verification date. Seed rows are prompts only; they are not real camps, schedules or eligibility decisions.</p><p>Do not enter Aadhaar numbers, medical records, bank details, OTPs or other sensitive personal information.</p></section>}
-    <section className="dpc-stat-grid" aria-label="Directory status summary">{Object.entries(STATUS_LABELS).map(([key,label])=><article className="dpc-stat" key={key}><span>{label}</span><strong>{counts[key] || 0}</strong></article>)}</section>
-    <section className="dpc-panel"><div className="dpc-section-heading"><div><h2>Find a notice or preparation prompt</h2><p>Search across title, category, jurisdiction and verification questions.</p></div><span className="dpc-result-count">{visible.length} results</span></div>
-      <div className="dpc-filters"><label>Search<input type="search" value={query} onChange={(event)=>{setQuery(event.target.value);setPage(1);}} placeholder="Search camp, district or service" /></label><label>Source status<select value={status} onChange={(event)=>{setStatus(event.target.value);setPage(1);}}><option value="all">All statuses</option>{Object.entries(STATUS_LABELS).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label><label>Category<select value={category} onChange={(event)=>{setCategory(event.target.value);setPage(1);}}><option value="all">All categories</option>{categories.map((item)=><option key={item}>{item}</option>)}</select></label><label>Priority<select value={priority} onChange={(event)=>{setPriority(event.target.value);setPage(1);}}><option value="all">All priorities</option><option value="time-sensitive">Time-sensitive</option><option value="important">Important</option><option value="normal">Normal</option></select></label><label>Sort by<select value={sort} onChange={(event)=>setSort(event.target.value)}><option value="priority">Priority</option><option value="title">Title</option><option value="status">Status</option></select></label><button type="button" className="dpc-button-secondary" onClick={resetFilters}>Clear filters</button></div>
-      {pageRows.length ? <div className="dpc-record-list">{pageRows.map((record)=><button type="button" className={'dpc-record '+(selectedId===record.id?'is-selected':'')} key={record.id} onClick={()=>{setSelectedId(record.id);setDraft(null);}}><span className="dpc-record-top"><strong>{record.title}</strong><span className={'dpc-status dpc-status-'+statusFor(record,config.staleAfterDays)}>{STATUS_LABELS[statusFor(record,config.staleAfterDays)]}</span></span><span>{record.category} · {record.jurisdiction}</span><small>{record.description}</small></button>)}</div> : <div className="dpc-empty"><h3>No matching records</h3><p>Try another search term or clear one of the filters. Unavailable information is not guessed.</p><button type="button" onClick={resetFilters}>Reset search</button></div>}
-      <div className="dpc-pagination"><button type="button" disabled={page<=1} onClick={()=>setPage((value)=>Math.max(1,value-1))}>Previous</button><span>Page {page} of {pageCount}</span><button type="button" disabled={page>=pageCount} onClick={()=>setPage((value)=>Math.min(pageCount,value+1))}>Next</button></div>
+    <div className="dpc-breadcrumb">
+  <Link to="/nsoc26-guides">All service guides</Link>
+  <span aria-hidden="true">/</span>
+  <span>Camp notice directory</span>
+  </div>
+    <header className="dpc-hero">
+  <p className="dpc-eyebrow">District information workspace</p>
+  <h1 id="dpc-title">{guide.title}</h1>
+  <p>{guide.summary}</p>
+  <div className="dpc-hero-actions">
+  <button type="button" onClick={() => setShowHelp((value)=>!value)} aria-expanded={showHelp}>How to use this directory</button>
+  <button type="button" className="dpc-button-secondary" onClick={() => setShowReviewer((value)=>!value)} aria-expanded={showReviewer}>Reviewer tools</button>
+  </div>
+  </header>
+    {showHelp && <section className="dpc-panel" aria-label="Directory guidance">
+  <h2>Use official notices, not assumptions</h2>
+  <p>Choose the district, locate a current notice on an official department website, and record its URL and verification date. Seed rows are prompts only; they are not real camps, schedules or eligibility decisions.</p>
+  <p>Do not enter Aadhaar numbers, medical records, bank details, OTPs or other sensitive personal information.</p>
+  </section>}
+    <section className="dpc-stat-grid" aria-label="Directory status summary">{Object.entries(STATUS_LABELS).map(([key,label])=>
+  <article className="dpc-stat" key={key}>
+  <span>{label}</span>
+  <strong>{counts[key] || 0}</strong>
+  </article>)}</section>
+    <section className="dpc-panel">
+  <div className="dpc-section-heading">
+  <div>
+  <h2>Find a notice or preparation prompt</h2>
+  <p>Search across title, category, jurisdiction and verification questions.</p>
+  </div>
+  <span className="dpc-result-count">{visible.length} results</span>
+  </div>
+      <div className="dpc-filters">
+  <label>Search<input type="search" value={query} onChange={(event)=>{setQuery(event.target.value);
+  setPage(1);}} placeholder="Search camp, district or service" />
+  </label>
+  <label>Source status<select value={status} onChange={(event)=>{setStatus(event.target.value);
+  setPage(1);}}>
+  <option value="all">All statuses</option>{Object.entries(STATUS_LABELS).map(([key,label])=>
+  <option key={key} value={key}>{label}</option>)}</select>
+  </label>
+  <label>Category<select value={category} onChange={(event)=>{setCategory(event.target.value);
+  setPage(1);}}>
+  <option value="all">All categories</option>{categories.map((item)=>
+  <option key={item}>{item}</option>)}</select>
+  </label>
+  <label>Priority<select value={priority} onChange={(event)=>{setPriority(event.target.value);
+  setPage(1);}}>
+  <option value="all">All priorities</option>
+  <option value="time-sensitive">Time-sensitive</option>
+  <option value="important">Important</option>
+  <option value="normal">Normal</option>
+  </select>
+  </label>
+  <label>Sort by<select value={sort} onChange={(event)=>setSort(event.target.value)}>
+  <option value="priority">Priority</option>
+  <option value="title">Title</option>
+  <option value="status">Status</option>
+  </select>
+  </label>
+  <button type="button" className="dpc-button-secondary" onClick={resetFilters}>Clear filters</button>
+  </div>
+      {pageRows.length ? <div className="dpc-record-list">{pageRows.map((record)=>
+  <button type="button" className={'dpc-record '+(selectedId===record.id?'is-selected':'')} key={record.id} onClick={()=>{setSelectedId(record.id);
+  setDraft(null);}}>
+  <span className="dpc-record-top">
+  <strong>{record.title}</strong>
+  <span className={'dpc-status dpc-status-'+statusFor(record,config.staleAfterDays)}>{STATUS_LABELS[statusFor(record,config.staleAfterDays)]}</span>
+  </span>
+  <span>{record.category} · {record.jurisdiction}</span>
+  <small>{record.description}</small>
+  </button>)}</div> : <div className="dpc-empty">
+  <h3>No matching records</h3>
+  <p>Try another search term or clear one of the filters. Unavailable information is not guessed.</p>
+  <button type="button" onClick={resetFilters}>Reset search</button>
+  </div>}
+      <div className="dpc-pagination">
+  <button type="button" disabled={page<=1} onClick={()=>setPage((value)=>Math.max(1,value-1))}>Previous</button>
+  <span>Page {page} of {pageCount}</span>
+  <button type="button" disabled={page>=pageCount} onClick={()=>setPage((value)=>Math.min(pageCount,value+1))}>Next</button>
+  </div>
     </section>
-    <section className="dpc-panel" aria-live="polite"><div className="dpc-section-heading"><div><h2>Selected record</h2><p>Source attribution and review state are shown separately from general guidance.</p></div>{selected && <button type="button" onClick={()=>beginEdit(selected)}>Edit local record</button>}</div>
-      {selected ? <><h3>{selected.title}</h3><p>{selected.description}</p><dl className="dpc-details"><div><dt>Category</dt><dd>{selected.category}</dd></div><div><dt>Jurisdiction</dt><dd>{selected.jurisdiction}</dd></div><div><dt>Priority</dt><dd>{selected.priority}</dd></div><div><dt>Current state</dt><dd>{STATUS_LABELS[statusFor(selected,config.staleAfterDays)]}</dd></div><div><dt>Published</dt><dd>{selected.publishedAt || 'Not supplied'}</dd></div><div><dt>Last verified</dt><dd>{selected.lastVerifiedAt || 'Not verified'}</dd></div></dl><p className="dpc-verification-question"><strong>Verification question:</strong> {selected.verificationQuestion}</p>{isWebUrl(selected.sourceUrl)?<p><a href={selected.sourceUrl} target="_blank" rel="noreferrer">Open cited source</a></p>:<p className="dpc-warning">No official source URL is attached. Treat this item as unverified.</p>}
-      {draft && <div className="dpc-edit-form"><h3>Edit preparation record</h3><label>Title<input value={draft.title} onChange={(e)=>setDraft({...draft,title:e.target.value})}/></label><label>Jurisdiction<input value={draft.jurisdiction} onChange={(e)=>setDraft({...draft,jurisdiction:e.target.value})}/></label><label>Source URL<input type="url" value={draft.sourceUrl} onChange={(e)=>setDraft({...draft,sourceUrl:e.target.value})} placeholder="https:// official department URL"/></label><label>Publication date<input type="date" value={draft.publishedAt} onChange={(e)=>setDraft({...draft,publishedAt:e.target.value})}/></label><label>Last verified date<input type="date" value={draft.lastVerifiedAt} onChange={(e)=>setDraft({...draft,lastVerifiedAt:e.target.value})}/></label><div className="dpc-actions"><button type="button" onClick={saveDraft}>Save record</button><button type="button" className="dpc-button-secondary" onClick={()=>setDraft(null)}>Cancel</button></div></div>}
+    <section className="dpc-panel" aria-live="polite">
+  <div className="dpc-section-heading">
+  <div>
+  <h2>Selected record</h2>
+  <p>Source attribution and review state are shown separately from general guidance.</p>
+  </div>{selected && <button type="button" onClick={()=>beginEdit(selected)}>Edit local record</button>}</div>
+      {selected ? <>
+  <h3>{selected.title}</h3>
+  <p>{selected.description}</p>
+  <dl className="dpc-details">
+  <div>
+  <dt>Category</dt>
+  <dd>{selected.category}</dd>
+  </div>
+  <div>
+  <dt>Jurisdiction</dt>
+  <dd>{selected.jurisdiction}</dd>
+  </div>
+  <div>
+  <dt>Priority</dt>
+  <dd>{selected.priority}</dd>
+  </div>
+  <div>
+  <dt>Current state</dt>
+  <dd>{STATUS_LABELS[statusFor(selected,config.staleAfterDays)]}</dd>
+  </div>
+  <div>
+  <dt>Published</dt>
+  <dd>{selected.publishedAt || 'Not supplied'}</dd>
+  </div>
+  <div>
+  <dt>Last verified</dt>
+  <dd>{selected.lastVerifiedAt || 'Not verified'}</dd>
+  </div>
+  </dl>
+  <p className="dpc-verification-question">
+  <strong>Verification question:</strong> {selected.verificationQuestion}</p>{isWebUrl(selected.sourceUrl)?<p>
+  <a href={selected.sourceUrl} target="_blank" rel="noreferrer">Open cited source</a>
+  </p>:<p className="dpc-warning">No official source URL is attached. Treat this item as unverified.</p>}
+      {draft && <div className="dpc-edit-form">
+  <h3>Edit preparation record</h3>
+  <label>Title<input value={draft.title} onChange={(e)=>setDraft({...draft,title:e.target.value})}/>
+  </label>
+  <label>Jurisdiction<input value={draft.jurisdiction} onChange={(e)=>setDraft({...draft,jurisdiction:e.target.value})}/>
+  </label>
+  <label>Source URL<input type="url" value={draft.sourceUrl} onChange={(e)=>setDraft({...draft,sourceUrl:e.target.value})} placeholder="https:// official department URL"/>
+  </label>
+  <label>Publication date<input type="date" value={draft.publishedAt} onChange={(e)=>setDraft({...draft,publishedAt:e.target.value})}/>
+  </label>
+  <label>Last verified date<input type="date" value={draft.lastVerifiedAt} onChange={(e)=>setDraft({...draft,lastVerifiedAt:e.target.value})}/>
+  </label>
+  <div className="dpc-actions">
+  <button type="button" onClick={saveDraft}>Save record</button>
+  <button type="button" className="dpc-button-secondary" onClick={()=>setDraft(null)}>Cancel</button>
+  </div>
+  </div>}
       </> : <p>Select a row to see its source and verification details.</p>}
     </section>
-    {showReviewer && <section className="dpc-panel"><h2>Review and maintenance controls</h2><p>These controls update this local session only. They do not publish a notice or alter an official record.</p>{selected && <div className="dpc-review-actions"><label>Set review state<select value={selected.status} onChange={(e)=>changeStatus(selected,e.target.value)}>{Object.entries(STATUS_LABELS).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label><button type="button" onClick={()=>updateRecord(selected.id,{status:'in-review'},'Sent to review queue')}>Queue for review</button><button type="button" onClick={()=>updateRecord(selected.id,{status:'conflicting'},'Flagged conflicting information')}>Flag conflict</button></div>}<div className="dpc-actions"><button type="button" onClick={saveLocalDraft}>Save local draft</button><button type="button" className="dpc-button-secondary" onClick={restoreLocalDraft}>Restore local draft</button><button type="button" className="dpc-button-secondary" onClick={()=>downloadFile('disability-pension-camp-directory.csv',buildCsv(records),'text/csv;charset=utf-8')}>Export directory CSV</button><button type="button" className="dpc-button-secondary" onClick={()=>window.print()}>Print summary</button></div></section>}
-    <section className="dpc-panel"><h2>Audit and source history</h2><p>Events are local notes with timestamps, not an official government audit trail.</p>{events.length ? <ol className="dpc-event-list">{events.map((event)=><li key={event.id}><strong>{event.action}</strong><span>{event.recordId} · {new Date(event.at).toLocaleString()}</span><small>{event.note}</small></li>)}</ol> : <p className="dpc-muted">No local changes recorded in this session.</p>}</section>
-    <section className="dpc-panel"><h2>Official source discovery</h2><ul><li><a href="https://services.india.gov.in/" target="_blank" rel="noreferrer">National Government Services Portal</a> — starting point for locating public services.</li><li><a href="https://www.india.gov.in/" target="_blank" rel="noreferrer">National Portal of India</a> — discover official State / UT and department websites.</li></ul><p className="dpc-muted">These portals are discovery starting points, not confirmation of a specific district camp or current schedule.</p></section>
-    <p className="dpc-live-message" role="status">{message}</p><footer className="dpc-disclaimer">Civic Help Setu is an independent information aid. It is not a government department, does not determine pension eligibility and does not submit applications. Verify every date, venue and requirement with the issuing authority.</footer>
+    {showReviewer && <section className="dpc-panel">
+  <h2>Review and maintenance controls</h2>
+  <p>These controls update this local session only. They do not publish a notice or alter an official record.</p>{selected && <div className="dpc-review-actions">
+  <label>Set review state<select value={selected.status} onChange={(e)=>changeStatus(selected,e.target.value)}>{Object.entries(STATUS_LABELS).map(([key,label])=>
+  <option key={key} value={key}>{label}</option>)}</select>
+  </label>
+  <button type="button" onClick={()=>updateRecord(selected.id,{status:'in-review'},'Sent to review queue')}>Queue for review</button>
+  <button type="button" onClick={()=>updateRecord(selected.id,{status:'conflicting'},'Flagged conflicting information')}>Flag conflict</button>
+  </div>}<div className="dpc-actions">
+  <button type="button" onClick={saveLocalDraft}>Save local draft</button>
+  <button type="button" className="dpc-button-secondary" onClick={restoreLocalDraft}>Restore local draft</button>
+  <button type="button" className="dpc-button-secondary" onClick={()=>downloadFile('disability-pension-camp-directory.csv',buildCsv(records),'text/csv;charset=utf-8')}>Export directory CSV</button>
+  <button type="button" className="dpc-button-secondary" onClick={()=>window.print()}>Print summary</button>
+  </div>
+  </section>}
+    <section className="dpc-panel">
+  <h2>Audit and source history</h2>
+  <p>Events are local notes with timestamps, not an official government audit trail.</p>{events.length ? <ol className="dpc-event-list">{events.map((event)=>
+  <li key={event.id}>
+  <strong>{event.action}</strong>
+  <span>{event.recordId} · {new Date(event.at).toLocaleString()}</span>
+  <small>{event.note}</small>
+  </li>)}</ol> : <p className="dpc-muted">No local changes recorded in this session.</p>}</section>
+    <section className="dpc-panel">
+  <h2>Official source discovery</h2>
+  <ul>
+  <li>
+  <a href="https://services.india.gov.in/" target="_blank" rel="noreferrer">National Government Services Portal</a> — starting point for locating public services.</li>
+  <li>
+  <a href="https://www.india.gov.in/" target="_blank" rel="noreferrer">National Portal of India</a> — discover official State / UT and department websites.</li>
+  </ul>
+  <p className="dpc-muted">These portals are discovery starting points, not confirmation of a specific district camp or current schedule.</p>
+  </section>
+    <p className="dpc-live-message" role="status">{message}</p>
+  <footer className="dpc-disclaimer">Civic Help Setu is an independent information aid. It is not a government department, does not determine pension eligibility and does not submit applications. Verify every date, venue and requirement with the issuing authority.</footer>
   </main>;
 }
