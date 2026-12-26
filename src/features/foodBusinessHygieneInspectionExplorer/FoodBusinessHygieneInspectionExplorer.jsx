@@ -449,8 +449,8 @@ function ExplorerTab() {
             <div
               key={rec.id}
               className={`record-item ${isHighlighted ? 'highlighted' : ''}
-                ${ws.status === CHECKLIST_STATUSES[5] ? 'complied' : ''
-                  ws.status === CHECKLIST_STATUSES[6] ? 'stayed' : ''}`}
+                ${ws.status === CHECKLIST_STATUSES[5] ? 'complied' : ''}
+                ${ws.status === CHECKLIST_STATUSES[6] ? 'stayed' : ''}`}
               onClick={() => setSelectedRecordId(rec.id)}
             >
               <div className="record-header">
@@ -765,7 +765,7 @@ function ChecklistTab() {
               <span>, {selectedRecord.jurisdiction}</span>
             )}
           </p>
-        }
+        </div>
       )}
 
       <form onSubmit={(e) => {
@@ -782,7 +782,7 @@ function ChecklistTab() {
                 <input
                   type="checkbox"
                   checked={false}
-                  onChange={(e) => /* toggle handling */}
+                  onChange={() => {}}
                   data-id={item.id}
                 />
                 {item.label}
@@ -839,17 +839,17 @@ function ExportTab() {
           <h3>Export Summary</h3>
           <dl>
             <dt>Business Name:</dt>
-            <dd>{selectedRecord.businessName || '—'}</dt>
+            <dd>{selectedRecord.businessName || '—'}</dd>
             <dt>Record Stage:</dt>
-            <dd>{selectedRecord.recordStageDisplay}</dt>
+            <dd>{selectedRecord.recordStageDisplay}</dd>
             <dt>Jurisdiction:</dt>
-            <dd>{selectedRecord.jurisdiction}</dt>
+            <dd>{selectedRecord.jurisdiction}</dd>
             <dt>Authority:</dt>
-            <dd>{selectedRecord.responsibleAuthority}</dt>
+            <dd>{selectedRecord.responsibleAuthority}</dd>
             <dt>Published Status:</dt>
-            <dd>{selectedRecord.publishedStatus || '—'}</dt>
+            <dd>{selectedRecord.publishedStatus || '—'}</dd>
             <dt>Last Verified:</dt>
-            <dd>{selectedRecord.lastVerifiedDate || '—'}</dt>
+            <dd>{selectedRecord.lastVerifiedDate || '—'}</dd>
             <dt>Freshness:</dt>
             <dd>{selectedRecord.isFresh ? 'Within verification window' : 'Stale — verify on portal'}</dd>
           </dl>
