@@ -334,11 +334,13 @@ export default function FoodBusinessHygieneInspectionExplorer() {
             onChange={(e) => handleFilterChange('category', e.target.value)}
           >
             <option value="all">All</option>
-            {ENTITY_DISTINCTIONS.COMPLAINT,
-            ENTITY_DISTINCTIONS.INSPECTION_OBSERVATION,
-            ENTITY_DISTINCTIONS.NOTICE,
-            ENTITY_DISTINCTIONS.FINAL_ORDER,
-            ENTITY_DISTINCTIONS.APPEAL_OUTCOME}.map((stage) => (
+            {[
+              ENTITY_DISTINCTIONS.COMPLAINT,
+              ENTITY_DISTINCTIONS.INSPECTION_OBSERVATION,
+              ENTITY_DISTINCTIONS.NOTICE,
+              ENTITY_DISTINCTIONS.FINAL_ORDER,
+              ENTITY_DISTINCTIONS.APPEAL_OUTCOME,
+            ].map((stage) => (
               <option key={stage} value={stage}>
                 {stage}
               </option>
