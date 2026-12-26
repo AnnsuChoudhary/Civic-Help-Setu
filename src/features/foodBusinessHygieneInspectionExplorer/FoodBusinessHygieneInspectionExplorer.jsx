@@ -9,7 +9,6 @@ import {
   SAMPLE_FOOD_SAFETY_RECORDS,
 } from './catalog';
 import {
-  RECORD_STATUS_LABELS,
   filterAndSortRecords,
   formatNoticeStatus,
   isNoticeActive,
@@ -19,7 +18,7 @@ import {
   CORRECTION_REASONS,
   validDate,
   todayUtc,
-} from './models.js';
+} from './catalog.js';
 import { loadWorkspaceState, saveWorkspaceState } from './storage';
 import './explorer.css';
 
