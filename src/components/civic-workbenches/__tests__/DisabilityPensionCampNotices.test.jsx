@@ -2,7 +2,7 @@ import React from 'react';
 import { describe, expect, it } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import DisabilityPensionCampNotices from '../DisabilityPensionCampNotices.jsx';
-import guide from '../../../../data/civic-workbenches/disability-pension-camp-notices.js';
+import guide from '../../../data/civic-workbenches/disability-pension-camp-notices.js';
 
 describe('DisabilityPensionCampNotices', () => {
   it('renders the directory and clearly labels the seeded rows as unverified', () => {
