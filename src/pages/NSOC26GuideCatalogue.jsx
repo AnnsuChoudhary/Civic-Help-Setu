@@ -50,7 +50,15 @@ function GuideCard({ guide }) {
   </article>;
 }
 
+const FEATURE_PAGES = import.meta.glob('../components/nsoc26-guides/*.jsx', { eager: true });
+
 function GuideDetail({ guide }) {
+  const FeaturePage = guide.pageComponent ? FEATURE_PAGES[`../components/nsoc26-guides/${guide.pageComponent}.jsx`]?.default : null;
+  if (FeaturePage) return <FeaturePage guide={guide} />;
+  return <GenericGuideDetail guide={guide} />;
+}
+
+function GenericGuideDetail({ guide }) {
   const [done, setDone] = useState({});
   const [jurisdiction, setJurisdiction] = useState('');
   const [authority, setAuthority] = useState('');
