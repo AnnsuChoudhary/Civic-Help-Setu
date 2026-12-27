@@ -117,6 +117,7 @@
     "anganwadiSupplyNavigator": "Anganwadi Service & Nutrition Navigator",
     "schoolMealOversight": "School Midday Meal Oversight",
     "footpathResolution": "Footpath & Walking Route Planner",
+    "roadExcavationTracker": "Road Excavation & Restoration",
     "stormwaterAccountability": "Stormwater Accountability",
     "cooperativeHousing": "Cooperative Housing & Registrar",
     "publicHousingAllotment": "Public Housing Draw & Waitlist",
@@ -1206,6 +1207,21 @@
     "resetFilters": "Reset filters",
     "tabs": {
       "builder": "1. Route Sketch & Authority Map",
+      "sources": "2. Official Sources & Appeals",
+      "evidence": "3. Private Evidence & Checklist",
+      "summary": "4. Editable Summary & Export"
+    }
+  },
+  "roadExcavation": {
+    "backServices": "All Services",
+    "eyebrow": "Public Works & Road Restoration Compliance",
+    "badge": "No account required · Local-only evidence",
+    "title": "Road Excavation Permit and Post-Work Restoration Compliance Tracker",
+    "subtitle": "Compare visible roadworks against published permits, restoration timelines, utility ownership, safety barriers, and documented completion — with separated 5-tier authority mapping and zero automatic filing.",
+    "subtitlePlain": "Compare visible road digging, barriers, and repair work with published permits and official portals. Keep personal details and Aadhaar out of this tool.",
+    "resetFilters": "Reset filters",
+    "tabs": {
+      "builder": "1. Observation & Authority Map",
       "sources": "2. Official Sources & Appeals",
       "evidence": "3. Private Evidence & Checklist",
       "summary": "4. Editable Summary & Export"

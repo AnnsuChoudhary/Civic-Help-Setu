@@ -203,6 +203,12 @@ const PATH_ALIASES = {
     '/services/footpath-resolution',
     '/learn/footpath-resolution',
   ],
+  '/road-excavation-tracker': [
+    '/road-excavation-tracker',
+    '/road-excavation-compliance',
+    '/services/road-excavation-tracker',
+    '/learn/road-excavation-tracker',
+  ],
   '/patient-rights-workflow': [
     '/patient-rights-workflow',
     '/medical-record-access-workflow',
@@ -621,6 +627,7 @@ const EXPLORE_LINKS = [
   { to: '/open-contracting', labelKey: 'nav.openContracting', fallback: 'Procurement Red Flags', icon: ShieldAlert },
   { to: '/municipal-contract-monitor', labelKey: 'nav.municipalContractMonitor', fallback: 'Municipal Contract Monitor', icon: FileText },
   { to: '/road-safety', labelKey: 'nav.roadSafety', fallback: 'Road Safety Blackspots', icon: AlertTriangle },
+  { to: '/road-excavation-tracker', labelKey: 'nav.roadExcavationTracker', fallback: 'Road Excavation & Restoration', icon: AlertTriangle },
   { to: '/water-interruption-tanker-request-directory', label: 'Water Interruption Tanker Request Directory', icon: BookOpen },
   { to: '/flood-board', labelKey: 'nav.floodBoard', fallback: 'UP Flood & Drain Response', icon: Droplets },
   { to: '/school-zone-safety', labelKey: 'nav.schoolZoneSafety', fallback: 'School Zone Safety', icon: School },
@@ -2421,6 +2428,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({
                 to: '/road-safety',
                 label: t('nav.roadSafety', 'Road Safety Blackspots'),
+                icon: AlertTriangle,
+              })}
+
+              {renderNavLink({
+                to: '/road-excavation-tracker',
+                activeTarget: '/road-excavation-tracker',
+                label: t('nav.roadExcavationTracker', 'Road Excavation & Restoration'),
                 icon: AlertTriangle,
               })}
               {renderNavLink({
