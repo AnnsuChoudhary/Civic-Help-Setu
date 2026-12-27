@@ -1,3 +1,4 @@
+import Mentorship from '../features/mentorship/Mentorship';
 import ContributorDigest from '../features/contributorDigest/ContributorDigest';
 import ContributorGraphics from '../features/contributorGraphics/ContributorGraphics';
 import React, { useState } from 'react';
@@ -13,7 +14,6 @@ import {
   FileCheck2,
   Palette,
   CheckCircle2,
-  ExternalLink,
   Terminal,
   Users,
   ArrowUpRight,
@@ -384,6 +384,7 @@ const OpenSource = () => {
         </div>
 
         <LiveContributorsSection />
+        <Mentorship />
         <ContributorRecognitionDashboard />
 
         <ContributorRecognitionNomination />
