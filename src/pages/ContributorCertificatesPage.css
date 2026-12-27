@@ -593,3 +593,46 @@
 @media (max-width: 640px) {
   .ccp-commit-contributor { grid-template-columns: 1.7rem 2.3rem minmax(0, 1fr); }
 }
+
+
+/* On-demand, printable certificate preview */
+.ccp-view-certificate { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; margin-left: auto; padding: .55rem .75rem; border: 1px solid rgba(125,211,252,.42); border-radius: 9px; color: #e0f2fe; background: rgba(3,105,161,.28); font: inherit; font-size: .76rem; font-weight: 800; cursor: pointer; position: relative; z-index: 2; white-space: nowrap; }
+.ccp-view-certificate:hover { background: rgba(3,105,161,.48); border-color: #7dd3fc; }
+.ccp-view-certificate:focus-visible, .ccp-certificate-modal button:focus-visible { outline: 3px solid #7dd3fc; outline-offset: 3px; }
+.ccp-certificate-modal-backdrop { position: fixed; inset: 0; z-index: 1200; display: grid; place-items: center; padding: 1rem; overflow-y: auto; background: rgba(2,6,23,.82); backdrop-filter: blur(8px); }
+.ccp-certificate-modal { position: relative; box-sizing: border-box; width: min(100%, 720px); max-height: calc(100vh - 2rem); overflow-y: auto; padding: clamp(1.5rem, 5vw, 3.2rem); border: 2px solid rgba(203,213,225,.55); border-radius: 20px; color: #172033; background: linear-gradient(145deg, #fff, #f1f5f9 68%, #e2e8f0); box-shadow: 0 28px 90px rgba(0,0,0,.48); text-align: center; }
+.ccp-certificate-modal.ccp-certificate-bronze { border-color: #c08457; background: linear-gradient(145deg,#fffaf5,#f8e6d7); }
+.ccp-certificate-modal.ccp-certificate-silver { border-color: #94a3b8; background: linear-gradient(145deg,#fff,#e2e8f0); }
+.ccp-certificate-modal.ccp-certificate-blue { border-color: #38bdf8; background: linear-gradient(145deg,#f0f9ff,#dbeafe); }
+.ccp-certificate-modal.ccp-certificate-gold { border-color: #d4a017; background: linear-gradient(145deg,#fffdf0,#fef3c7); }
+.ccp-certificate-modal-close { position: absolute; top: .8rem; right: .8rem; display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid rgba(71,85,105,.25); border-radius: 50%; color: #334155; background: rgba(255,255,255,.8); cursor: pointer; }
+.ccp-preview-topline { display: flex; justify-content: space-between; gap: .75rem; padding-bottom: .8rem; border-bottom: 1px solid rgba(71,85,105,.25); color: #475569; font-size: .65rem; font-weight: 900; letter-spacing: .15em; }
+.ccp-preview-emblem { display: grid; place-items: center; width: 68px; height: 68px; margin: 1.5rem auto .9rem; border: 2px solid #64748b; border-radius: 50%; color: #334155; background: rgba(255,255,255,.65); }
+.ccp-preview-kicker { margin: 0; color: #475569; font-size: .72rem; font-weight: 900; letter-spacing: .22em; }
+.ccp-certificate-modal h2 { margin: .65rem 0; color: #172033; font-family: var(--font-heading, Georgia, serif); font-size: clamp(1.5rem, 4vw, 2.35rem); }
+.ccp-preview-presented { margin: 1.4rem 0 .3rem; color: #475569; }
+.ccp-preview-recipient { display: block; color: #0f172a; font-family: var(--font-heading, Georgia, serif); font-size: clamp(1.5rem, 5vw, 2.4rem); overflow-wrap: anywhere; }
+.ccp-preview-description { max-width: 52ch; margin: .8rem auto 1.2rem; color: #475569; line-height: 1.55; }
+.ccp-preview-count { display: inline-grid; gap: .15rem; margin: .4rem auto 1rem; padding: .8rem 1.4rem; border: 1px solid rgba(71,85,105,.24); border-radius: 12px; background: rgba(255,255,255,.55); }
+.ccp-preview-count strong { color: #0f172a; font-size: 1.8rem; }
+.ccp-preview-count span { color: #475569; font-size: .72rem; }
+.ccp-preview-signature { display: grid; justify-items: center; gap: .2rem; margin: 1.1rem auto; }
+.ccp-preview-signature .ccp-owner-signature-script { color: #1e3a8a; }
+.ccp-preview-signature .ccp-owner-signature-rule { background: linear-gradient(90deg,transparent,#334155,transparent); }
+.ccp-preview-signature strong { color: #172033; font-size: .85rem; }
+.ccp-preview-signature small { color: #475569; font-size: .75rem; }
+.ccp-preview-disclaimer { margin: 1.2rem auto 0; max-width: 66ch; color: #64748b; font-size: .68rem; line-height: 1.5; }
+.ccp-preview-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .65rem; margin-top: 1.4rem; }
+@media (max-width: 640px) {
+  .ccp-view-certificate { margin: .3rem 0 0; }
+  .ccp-certificate-modal-backdrop { padding: .5rem; }
+  .ccp-certificate-modal { padding: 1.2rem .9rem; max-height: calc(100vh - 1rem); }
+  .ccp-preview-topline { font-size: .55rem; }
+}
+@media print {
+  body:has(.ccp-certificate-modal) * { visibility: hidden !important; }
+  .ccp-certificate-modal-backdrop, .ccp-certificate-modal-backdrop * { visibility: visible !important; }
+  .ccp-certificate-modal-backdrop { position: absolute; inset: 0; padding: 0; background: #fff; overflow: visible; }
+  .ccp-certificate-modal { width: 100%; max-height: none; overflow: visible; border-radius: 0; box-shadow: none; }
+  .ccp-certificate-modal-close, .ccp-preview-actions { display: none !important; }
+}
