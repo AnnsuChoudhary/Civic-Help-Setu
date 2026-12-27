@@ -372,6 +372,7 @@ const ScamTriagePage = lazy(() => import('./pages/ScamTriagePage'));
 const HealthDirectoryPage = lazy(() => import('./pages/HealthDirectoryPage'));
 const WasteCollectionPage = lazy(() => import('./pages/WasteCollectionPage'));
 const BulkWastePickupPage = lazy(() => import('./pages/BulkWastePickupPage'));
+const BwgComplianceGuidancePage = lazy(() => import('./pages/BwgComplianceGuidancePage'));
 const EwasteCollectionGuidePage = lazy(() => import('./pages/EwasteCollectionGuidePage'));
 const ConstructionDebrisFinderPage = lazy(() => import('./pages/ConstructionDebrisFinderPage'));
 const AlgorithmRegistryPage = lazy(() => import('./pages/AlgorithmRegistryPage'));
@@ -943,8 +944,10 @@ function AppRoot() {
                             <Route path="/health-services" element={<HealthDirectoryPage />} />
                             <Route path="/waste-collection" element={<WasteCollectionPage />} />
                             <Route path="/bulk-waste-pickup" element={<BulkWastePickupPage />} />
+                            <Route path="/bwg-compliance-tracker" element={<BwgComplianceGuidancePage />} />
                             <Route path="/student-support/bank-dbt-readiness" element={<StudentBankDBTReadinessPage />} />
                             <Route path="/services/bulk-waste-pickup" element={<BulkWastePickupPage />} />
+                            <Route path="/services/bwg-compliance-tracker" element={<BwgComplianceGuidancePage />} />
                             <Route path="/ewaste-collection" element={<EwasteCollectionGuidePage />} />
                             <Route path="/construction-debris" element={<ConstructionDebrisFinderPage />} />
                             <Route path="/cd-waste-finder" element={<ConstructionDebrisFinderPage />} />
