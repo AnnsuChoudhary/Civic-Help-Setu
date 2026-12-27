@@ -48,6 +48,7 @@ import contactVerificationCampaign from "./_lib/handlers/contact-verification-ca
 import publicContactDirectory from "./_lib/handlers/public-contact-directory.js";
 import mentorship from "./_lib/handlers/mentorship.js";
 import civicContributionPipeline from "./_lib/handlers/civic-contribution-pipeline.js";
+import contributorRecognitionNominations from "./_lib/handlers/contributor-recognition-nominations.js";
 import counterDemandReports from "./_lib/handlers/counter-demand-reports.js";
 import bereavement from "./_lib/handlers/bereavement.js";
 import crematorium from "./_lib/handlers/crematorium-corrections.js";
@@ -356,6 +357,7 @@ const baseHandlers = {
   "community-hall-dispute": communityHallDispute,
   "mentorship": mentorship,
   "civic-contribution-pipeline": civicContributionPipeline,
+  "contributor-recognition-nominations": contributorRecognitionNominations,
   "counter-demand-reports": counterDemandReports,
   "bereavement": bereavement,
   "crematorium-corrections": crematorium,
@@ -863,6 +865,7 @@ export function createApiDispatcher({
       "civic-contract-test-marketplace",
       "civic-recommendation-experimentation",
       "recommendation-fairness-audit",
+      "contributor-recognition-nominations",
       "civic-source-freshness-prediction",
       "counter-journey",
       "handwritten-intake",
@@ -895,6 +898,10 @@ export function createApiDispatcher({
       if (routeHandler === cemeteryNavigator) return await cemeteryNavigator(req, res);
       // Private veterinary moderation must never enter shared cache or replay storage.
       if (routeHandler === veterinaryReports) return await veterinaryReports(req, res);
+      // Recognition review queues, notifications, and audit logs must never enter shared cache.
+      if (routeHandler === contributorRecognitionNominations) {
+        return await contributorRecognitionNominations(req, res);
+      }
       // Do not cache or replay anonymous accessibility reports.
       if (routeHandler === shelterAccess) return await shelterAccess(req, res);
       if (routeHandler === childcare) return await childcare(req, res);
