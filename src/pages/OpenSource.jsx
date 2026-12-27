@@ -1,3 +1,4 @@
+import ContributorDigest from '../features/contributorDigest/ContributorDigest';
 import ContributorGraphics from '../features/contributorGraphics/ContributorGraphics';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -379,6 +380,7 @@ const OpenSource = () => {
         </div>
 
         <LiveContributorsSection />
+        <ContributorDigest />
 
         <CommunityAppreciationWall />
 
