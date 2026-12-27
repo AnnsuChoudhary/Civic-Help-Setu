@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import {
   Award,
   BadgeCheck,
+  CheckCircle2,
   CircleHelp,
   ExternalLink,
   GitPullRequest,
@@ -118,7 +119,8 @@ export default function ContributorCertificatesPage() {
 
   const totalMergedPRs = (snapshot.pullRequests || []).filter((pr) => isHumanLogin(pr.login)).length;
   const eligibleCount = leaderboard.filter((item) => item.tier).length;
-  const isVerifiedSnapshot = isComplete && !snapshot.incomplete;
+  const totalPagesFetched = snapshot.pagesFetched || 0;
+  const isVerifiedSnapshot = ['success', 'empty'].includes(snapshot.status) && !snapshot.incomplete;
   const hasPartialData = (snapshot.pullRequests || []).length > 0 && !isVerifiedSnapshot;
 
   return (
@@ -142,6 +144,7 @@ export default function ContributorCertificatesPage() {
           <div className="ccp-sync-meta">
             <span className={isVerifiedSnapshot ? 'ccp-live-status is-live' : 'ccp-live-status'}><span />{isVerifiedSnapshot ? 'GitHub data synced' : hasPartialData ? 'Partial GitHub data' : 'Waiting for GitHub data'}</span>
             <span>{lastSynced ? `Last checked ${formatDate(lastSynced.toISOString())} · ${lastSynced.toLocaleTimeString()}` : 'Checking repository contribution history…'}</span>
+            {isVerifiedSnapshot && <span>{totalPagesFetched} GitHub API page(s) scanned</span>}
           </div>
         </header>
 
@@ -181,7 +184,7 @@ export default function ContributorCertificatesPage() {
                     <span className="ccp-avatar" aria-hidden="true">{contributor.login.slice(0, 1).toUpperCase()}</span>
                     <div className="ccp-contributor-main">
                       <a className="ccp-contributor-name" href={`https://github.com/${encodeURIComponent(contributor.login)}`} target="_blank" rel="noreferrer">@{contributor.login} <ExternalLink size={12} /></a>
-                      <span className="ccp-contributor-meta">Last merged PR: {formatDate(contributor.latestMerge)}</span>
+                      <span className="ccp-contributor-meta">Last merged PR: {formatDate(contributor.latestMerge)} · {contributor.pullRequests.length} verified merged PRs</span>
                       <div className="ccp-earned-badges">
                         {contributor.badges.map((badge) => <span className={`ccp-earned-badge ccp-badge-${badge.id}`} key={badge.id} title={badge.detail}><badge.icon size={12} />{badge.label}</span>)}
                         {contributor.badges.length === 0 && <span className="ccp-badge-pending">No milestone badge yet</span>}
@@ -191,6 +194,23 @@ export default function ContributorCertificatesPage() {
                       <strong>{contributor.mergedPRs}</strong><span>merged PRs</span>
                       {contributor.tier ? <span className={`ccp-tier-pill ccp-tier-${contributor.tier.tone}`}><TierIcon size={13} />{contributor.tier.name}</span> : <span className="ccp-tier-pending">Next: 1 merged PR</span>}
                     </div>
+                    <details className="ccp-pr-details">
+                      <summary>View all {contributor.pullRequests.length} merged pull requests</summary>
+                      <div className="ccp-pr-list">
+                        {[...contributor.pullRequests].sort((a, b) => new Date(b.mergedAt) - new Date(a.mergedAt)).map((pr) => (
+                          <article className="ccp-pr-item" key={pr.number}>
+                            <div className="ccp-pr-item-heading">
+                              <a href={pr.htmlUrl || (REPO_URL + "/pull/" + pr.number)} target="_blank" rel="noreferrer">#{pr.number} · {pr.title || "Untitled pull request"} <ExternalLink size={12} /></a>
+                              <time dateTime={pr.mergedAt}>{formatDate(pr.mergedAt)}</time>
+                            </div>
+                            <div className="ccp-pr-item-meta">
+                              <span><CheckCircle2 size={13} /> Merged</span>
+                              {pr.labels?.length > 0 && <div className="ccp-pr-labels">{pr.labels.map((label) => <span key={label}>{label}</span>)}</div>}
+                            </div>
+                          </article>
+                        ))}
+                      </div>
+                    </details>
                   </article>
                 );
               })}
@@ -198,6 +218,7 @@ export default function ContributorCertificatesPage() {
             </div>
           )}
           {hasPartialData && <p className="ccp-provisional-note">Partial records are shown for transparency only. Refresh after the GitHub API limit resets to confirm the complete ranking.</p>}
+          {isVerifiedSnapshot && leaderboard.length > 0 && <p className="ccp-pr-data-note">Expand any contributor to inspect every merged PR number, title, merge date, labels, and original GitHub link included in their total.</p>}
         </section>
 
         <section className="ccp-live-section">
