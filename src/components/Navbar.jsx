@@ -191,6 +191,7 @@ const PATH_ALIASES = {
     '/streetlight-failure-monitor',
     '/services/streetlight-repair-monitor',
     '/learn/streetlight-repair-monitor',
+  ],
   '/anganwadi-supply-navigator': [
     '/anganwadi-supply-navigator',
     '/anganwadi-supply-monitor',
