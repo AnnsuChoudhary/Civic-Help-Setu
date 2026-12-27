@@ -201,10 +201,12 @@ const PATH_ALIASES = {
     '/street-vendor-hygiene-directory',
     '/vendor-hygiene-training',
     '/street-food-municipal-support',
+  ],
   '/pds-weighing-scale-tracker': [
     '/pds-weighing-scale-tracker',
     '/ration-scale-verification',
     '/fps-scale-complaint-tracker',
+  ],
   '/packaged-goods-evidence-guide': [
     '/packaged-goods-evidence-guide',
     '/legal-metrology-packaged-goods',
