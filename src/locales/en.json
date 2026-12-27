@@ -799,9 +799,21 @@
     "tabSources": "Sources & Authorities",
     "tabIncident": "Incident & Evidence",
     "tabSummary": "Summary & Checklist",
-    "tabCorrection": "Report Record Issue",
+    "tabCorrection": "Correction & Appeals",
     "tabReview": "Maintainer Review",
-    "searchLabel": "Search phrase, authority, state/city, category, or ID"
+    "searchLabel": "Search phrase, authority, state/city, category, or ID",
+    "sourcesHeading": "Authoritative Sources, Freshness & Responsibility Matrix",
+    "sourcesHeadingPlain": "Verified Flood & Drain Offices (Check Before Filing)",
+    "incidentHeading": "Incident Observation & Accountability Chain (Private Local Draft)",
+    "incidentHeadingPlain": "Note What Happened Safely (Saved Only on This Device)",
+    "summaryHeading": "Editable Summary & Source-Preserving Checklist",
+    "summaryHeadingPlain": "Review, Edit, and Copy or Print Your Draft Note",
+    "correctionHeading": "Report an Outdated Record or Appeal Automated Classification",
+    "correctionHeadingPlain": "Flag Wrong Information or Disagree With an Auto-Match",
+    "reviewHeading": "Maintainer Source Review Queue",
+    "resetFilters": "Reset filters",
+    "saveDraft": "Save draft locally (no account required)",
+    "clearDraft": "Clear local draft"
   },
   "pdsEposCaseBuilder": {
     "eyebrow": "NFSA / PDS Documentation Workspace",
