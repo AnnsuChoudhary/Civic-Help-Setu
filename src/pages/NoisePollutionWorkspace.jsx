@@ -1,3 +1,4 @@
+import NoiseGuide from '../features/noiseGuide/NoiseGuide';
 import { useState, useEffect, useCallback } from 'react';
 import {
   Volume2,
@@ -130,6 +131,7 @@ export default function NoisePollutionWorkspace() {
         </p>
       </div>
 
+      <NoiseGuide />
       {/* Tabs */}
       <div
         style={{
