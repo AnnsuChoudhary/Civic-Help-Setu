@@ -1,0 +1,63 @@
+.contributor-digest {
+  margin: 2rem auto;
+  max-width: 52rem;
+  background: white;
+  color: #173349;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid #b9cbd5;
+  border-radius: 1rem;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+  text-align: left;
+}
+.contributor-digest :is(h2, h3, h4, p, li, label, summary, legend) {
+  color: #173349;
+  margin-block: 0.65rem;
+}
+.contributor-digest article {
+  background: #edf7f5;
+  padding: 1rem;
+  border-left: 4px solid #14596a;
+}
+.contributor-digest a[href] {
+  color: #095891;
+  text-decoration: underline !important;
+}
+.contributor-digest :is(summary, button) {
+  cursor: pointer;
+}
+.contributor-digest fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+}
+.contributor-digest label {
+  display: block;
+}
+.contributor-digest input[type='checkbox'] {
+  margin-right: 0.6rem;
+}
+.contributor-digest :is(input:not([type='checkbox']), select, button) {
+  display: block;
+  border: 1px solid #315466;
+  border-radius: 0.5rem;
+  padding: 0.6rem;
+  min-height: 44px;
+  width: 100%;
+  max-width: 26rem;
+  box-sizing: border-box;
+  background: white;
+  color: #173349;
+  font: inherit;
+}
+.contributor-digest button {
+  display: inline-block;
+  width: auto;
+  background: #14596a;
+  color: white;
+  margin: 0.4rem 0.5rem 0.4rem 0;
+}
+.contributor-digest :focus-visible {
+  outline: 3px solid #ac4200;
+  outline-offset: 3px;
+}

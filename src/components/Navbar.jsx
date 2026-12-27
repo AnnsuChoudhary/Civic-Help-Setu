@@ -127,6 +127,11 @@ const PATH_ALIASES = {
     '/waterbody-recreation-notices',
     '/waterbody-access-restrictions',
   ],
+  '/community-pond-encroachment': [
+    '/community-pond-encroachment',
+    '/pond-encroachment-evidence',
+    '/pond-restoration-follow-up',
+  ],
   '/mediation-directory': [
     '/mediation-directory',
     '/mediation-suitability',
@@ -180,6 +185,29 @@ const PATH_ALIASES = {
     '/public-childcare-explorer',
     '/childcare-facility-explorer',
     '/services/public-childcare-explorer',
+  ],
+  '/streetlight-repair-monitor': [
+    '/streetlight-repair-monitor',
+    '/streetlight-failure-monitor',
+    '/services/streetlight-repair-monitor',
+    '/learn/streetlight-repair-monitor',
+  ],
+  '/anganwadi-supply-navigator': [
+    '/anganwadi-supply-navigator',
+    '/anganwadi-supply-monitor',
+    '/learn/anganwadi-supply-monitor',
+  ],
+  '/school-midday-meal-oversight': [
+    '/school-midday-meal-oversight',
+    '/school-meal-oversight',
+    '/services/school-midday-meal-oversight',
+    '/learn/school-meal-oversight',
+  ],
+  '/road-excavation-tracker': [
+    '/road-excavation-tracker',
+    '/road-excavation-compliance',
+    '/services/road-excavation-tracker',
+    '/learn/road-excavation-tracker',
   ],
   '/patient-rights-workflow': [
     '/patient-rights-workflow',
@@ -462,6 +490,7 @@ const EXPLORE_LINKS = [
   { to: '/product-safety-workspace', labelKey: 'nav.productSafety', fallback: 'Product Safety & Regulator Routing', icon: ShieldAlert },
   { to: '/consumer-facilitation-directory', labelKey: 'nav.consumerFacilitationDirectory', fallback: 'Consumer Facilitation Directory', icon: Scale },
   { to: '/waterbody-safety-directory', labelKey: 'nav.waterbodySafetyDirectory', fallback: 'Waterbody Safety & Access Notices', icon: Droplets },
+  { to: '/community-pond-encroachment', labelKey: 'nav.communityPondEncroachment', fallback: 'Community Pond Encroachment Evidence', icon: Droplets },
   { to: '/utility-meter-evidence', labelKey: 'nav.utilityMeterEvidence', fallback: 'Meter & Estimated Bill Evidence', icon: ReceiptText },
   { to: '/planned-shutdown-monitor', labelKey: 'nav.plannedShutdownMonitor', fallback: 'Planned Shutdown & Restoration Monitor', icon: MonitorCheck },
   { to: '/up-heatwave-relief', labelKey: 'nav.heatwaveRelief', fallback: 'UP Heatwave & Cooling Map', icon: Sun },
@@ -545,6 +574,7 @@ const EXPLORE_LINKS = [
   { to: '/public-veterinary-hospital-vaccination-camp-guide', label: 'Public Veterinary Hospital Service and Livestock Vaccination Camp Enquiry', icon: HeartPulse },
   { to: '/unorganised-worker-profile-update', label: 'Unorganised Worker Profile Update', icon: BookOpen },
   { to: '/unorganised-worker-welfare', labelKey: 'workerWelfareJourney.navLabel', fallback: 'Worker Welfare Pathway Guide', icon: BookOpen },
+  { to: '/unorganised-worker-scheme-resolution', label: 'Worker Scheme Enrollment & Duplicate Resolution', icon: BookOpen },
   { to: '/noise-pollution-workspace', label: 'Noise Pollution & Curfew', icon: Volume2 },
   { to: '/solid-waste-workspace', label: 'Solid Waste & NGT', icon: Recycle },
   { to: '/msw-route-reconciliation', label: 'MSW Collection Route Reconciliation & Missed-Pickup', icon: Recycle },
@@ -554,9 +584,12 @@ const EXPLORE_LINKS = [
   { to: '/clinical-establishment-explorer', label: 'Clinical Establishment & Facility Explorer', icon: HeartPulse },
   { to: '/apprenticeship-compliance-explorer', label: 'Apprenticeship Compliance & Training Quality Explorer', icon: School },
   { to: '/public-childcare-explorer', activeTarget: '/public-childcare-explorer', label: 'Public Childcare & Inspection Explorer', icon: HeartHandshake },
+  { to: '/anganwadi-supply-navigator', labelKey: 'nav.anganwadiSupplyNavigator', fallback: 'Anganwadi Service & Nutrition Navigator', icon: HeartHandshake },
+  { to: '/school-midday-meal-oversight', labelKey: 'nav.schoolMealOversight', fallback: 'School Midday Meal Oversight', icon: School },
   { to: '/patient-rights-workflow', label: 'Patient Rights & Medical Record Access', icon: HeartPulse },
   { to: '/medicine-price-control', label: 'Medicine Price-Control & Essential Drugs', icon: HeartPulse },
   { to: '/construction-worker-benefit-tracker', label: 'Construction Worker Benefit Tracker', icon: BookOpen },
+  { to: '/bocw-benefit-reconciliation', label: 'Construction Worker Renewal & Cess Benefit Navigator', icon: BookOpen },
   { to: '/learn/discharge-continuity-simulator', labelKey: 'nav.dischargeContinuitySimulator', fallback: 'Discharge Continuity Simulator', icon: HeartPulse },
   { to: '/outbreak-info-simulator', labelKey: 'nav.outbreakSimulator', fallback: 'Outbreak Info Simulator', icon: Radio },
   { to: '/electricity-consumer-workspace', label: 'Electricity & Consumer Rights', icon: Zap },
@@ -599,6 +632,7 @@ const EXPLORE_LINKS = [
   { to: '/open-contracting', labelKey: 'nav.openContracting', fallback: 'Procurement Red Flags', icon: ShieldAlert },
   { to: '/municipal-contract-monitor', labelKey: 'nav.municipalContractMonitor', fallback: 'Municipal Contract Monitor', icon: FileText },
   { to: '/road-safety', labelKey: 'nav.roadSafety', fallback: 'Road Safety Blackspots', icon: AlertTriangle },
+  { to: '/road-excavation-tracker', labelKey: 'nav.roadExcavationTracker', fallback: 'Road Excavation & Restoration', icon: AlertTriangle },
   { to: '/water-interruption-tanker-request-directory', label: 'Water Interruption Tanker Request Directory', icon: BookOpen },
   { to: '/flood-board', labelKey: 'nav.floodBoard', fallback: 'UP Flood & Drain Response', icon: Droplets },
   { to: '/school-zone-safety', labelKey: 'nav.schoolZoneSafety', fallback: 'School Zone Safety', icon: School },
@@ -607,6 +641,7 @@ const EXPLORE_LINKS = [
   { to: '/urban-tree-census-register', labelKey: 'nav.urbanTreeCensusRegister', fallback: 'Urban Tree Census & Objection Register', icon: Trees },
   { to: '/learn/climate-adaptation-town-planner', labelKey: 'nav.climateTownPlanner', fallback: 'Climate Adaptation Town Planner', icon: Trees },
   { to: '/streetlights', labelKey: 'nav.streetlights', fallback: 'Streetlight Outages', icon: Lightbulb },
+  { to: '/streetlight-repair-monitor', labelKey: 'nav.streetlightMonitor', fallback: 'Streetlight Failure & Repair Monitor', icon: Lightbulb },
   { to: '/portal-outage-directory', label: 'Official Portal Outage & Alternate Channel Directory', icon: AlertTriangle },
   { to: '/relief-operations', labelKey: 'nav.reliefOperations', fallback: 'Disaster Relief Operations', icon: HeartHandshake },
   { to: '/ghg-inventory', labelKey: 'nav.ghgInventory', fallback: 'GHG Inventory', icon: Leaf },
@@ -738,6 +773,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
   const [isOpen, setIsOpen] = useState(
     defaultOpen !== undefined ? defaultOpen : initialOpen
   );
+  const [avatarFailed, setAvatarFailed] = useState(false);
 
   const [showOfflineModal, setShowOfflineModal] = useState(false);
   const [showSosModal, setShowSosModal] = useState(false);
@@ -748,6 +784,10 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
   const menuButtonRef = useRef(null);
 
   const { user, logout } = useAuth();
+
+  useEffect(() => {
+    setAvatarFailed(false);
+  }, [user?.imageUrl]);
   const { theme, toggleTheme } = useTheme();
   const { t } = useLanguage();
   const { isOnline } = useNetwork();
@@ -1208,10 +1248,11 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                   borderBottom: '1px solid var(--border-main)',
                 }}
               >
-                {user.imageUrl ? (
+                {user.imageUrl && !avatarFailed ? (
                   <img
                     src={user.imageUrl}
                     alt=""
+                    onError={() => setAvatarFailed(true)}
                     style={{
                       width: '42px',
                       height: '42px',
@@ -1683,6 +1724,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/anganwadi-supply-navigator',
+                activeTarget: '/anganwadi-supply-navigator',
+                label: t('nav.anganwadiSupplyNavigator', 'Anganwadi Service & Nutrition Navigator'),
+                icon: HeartHandshake,
+              })}
+
+              {renderNavLink({
                 to: '/street-vendor-hygiene-directory',
                 activeTarget: '/street-vendor-hygiene-directory',
                 label: t('nav.streetFoodHygieneDirectory', 'Street Food Hygiene & Support'),
@@ -1701,6 +1749,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 activeTarget: '/school-disability-accommodation-planner',
                 label: 'School Disability Accommodation Planner',
                 icon: BookOpen,
+              })}
+
+              {renderNavLink({
+                to: '/school-midday-meal-oversight',
+                activeTarget: '/school-midday-meal-oversight',
+                label: t('nav.schoolMealOversight', 'School Midday Meal Oversight'),
+                icon: School,
               })}
 
               {renderNavLink({
@@ -2153,6 +2208,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: 'Construction Worker Benefit Tracker',
                 icon: BookOpen,
               })}
+              {renderNavLink({
+                to: '/bocw-benefit-reconciliation',
+                activeTarget: '/bocw-benefit-reconciliation',
+                label: 'Construction Worker Renewal & Cess Benefit Navigator',
+                icon: BookOpen,
+              })}
 
               {renderNavLink({
                 to: '/learn/discharge-continuity-simulator',
@@ -2375,6 +2436,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 label: t('nav.roadSafety', 'Road Safety Blackspots'),
                 icon: AlertTriangle,
               })}
+
+              {renderNavLink({
+                to: '/road-excavation-tracker',
+                activeTarget: '/road-excavation-tracker',
+                label: t('nav.roadExcavationTracker', 'Road Excavation & Restoration'),
+                icon: AlertTriangle,
+              })}
               {renderNavLink({
                 to: '/water-interruption-tanker-request-directory',
                 activeTarget: '/water-interruption-tanker-request-directory',
@@ -2432,6 +2500,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/streetlights',
                 activeTarget: '/streetlights',
                 label: t('nav.streetlights', 'Streetlight Outages'),
+                icon: Lightbulb,
+              })}
+
+              {renderNavLink({
+                to: '/streetlight-repair-monitor',
+                activeTarget: '/streetlight-repair-monitor',
+                label: t('nav.streetlightMonitor', 'Streetlight Failure & Repair Monitor'),
                 icon: Lightbulb,
               })}
 

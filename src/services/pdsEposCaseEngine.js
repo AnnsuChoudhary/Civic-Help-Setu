@@ -7,11 +7,13 @@
  */
 
 import {
+  APPEAL_TARGETS,
   AUTHORITY_LEVELS,
   AUTHORITY_LEVEL_LABELS,
   CASE_ISSUE_LABELS,
   CASE_ISSUE_TYPES,
   CORRECTION_REASONS,
+  CORRECTION_RESOLUTIONS,
   EVIDENCE_POLICY,
   FALLBACK_OFFERED_LABELS,
   FRESHNESS_MAX_AGE_DAYS,
@@ -27,6 +29,7 @@ import {
   RECORD_CATEGORIES,
   REVIEW_ACTIONS,
   SORT_OPTIONS,
+  SUBMISSION_KINDS,
   VERIFICATION_STATUSES,
   AUTH_FAILURE_MODE_LABELS,
   CARD_CATEGORY_LABELS,
@@ -305,11 +308,16 @@ export function evaluateSourceFreshness(record, referenceDate = new Date()) {
  * Validates required fields, dates, HTTPS URLs, enums, jurisdiction references,
  * and PII hygiene for a single PDS ePoS catalog record.
  */
-export function validatePdsEposRecord(record) {
+export function validatePdsEposRecord(record, { referenceDate = new Date() } = {}) {
   const errors = [];
   if (!record || typeof record !== 'object' || Array.isArray(record)) {
     return { valid: false, errors: ['Record must be a plain object.'] };
   }
+
+  const ref = referenceDate instanceof Date ? referenceDate : new Date(referenceDate);
+  const refUtc = Number.isFinite(ref.getTime())
+    ? Date.UTC(ref.getUTCFullYear(), ref.getUTCMonth(), ref.getUTCDate())
+    : null;
 
   if (typeof record.id !== 'string' || !RECORD_ID_REGEX.test(record.id)) {
     errors.push('id must match PDS-<AREA>-<BODY>-<NNN> format.');
@@ -372,20 +380,31 @@ export function validatePdsEposRecord(record) {
     }
     if (
       record.source.publicationDate !== null &&
-      record.source.publicationDate !== undefined &&
-      !parseIsoDateStrict(record.source.publicationDate)
+      record.source.publicationDate !== undefined
     ) {
-      errors.push('source.publicationDate must be null or a valid YYYY-MM-DD date.');
+      const pubDate = parseIsoDateStrict(record.source.publicationDate);
+      if (!pubDate) {
+        errors.push('source.publicationDate must be null or a valid YYYY-MM-DD date.');
+      } else if (refUtc !== null && pubDate.getTime() > refUtc) {
+        errors.push('source.publicationDate cannot be in the future.');
+      }
     }
     if (
       record.source.effectiveDate !== null &&
-      record.source.effectiveDate !== undefined &&
-      !parseIsoDateStrict(record.source.effectiveDate)
+      record.source.effectiveDate !== undefined
     ) {
-      errors.push('source.effectiveDate must be null or a valid YYYY-MM-DD date.');
+      const effDate = parseIsoDateStrict(record.source.effectiveDate);
+      if (!effDate) {
+        errors.push('source.effectiveDate must be null or a valid YYYY-MM-DD date.');
+      } else if (refUtc !== null && effDate.getTime() > refUtc) {
+        errors.push('source.effectiveDate cannot be in the future.');
+      }
     }
-    if (!parseIsoDateStrict(record.source.lastVerifiedDate)) {
+    const verifiedDate = parseIsoDateStrict(record.source.lastVerifiedDate);
+    if (!verifiedDate) {
       errors.push('source.lastVerifiedDate must be a valid YYYY-MM-DD date.');
+    } else if (refUtc !== null && verifiedDate.getTime() > refUtc) {
+      errors.push('source.lastVerifiedDate cannot be in the future.');
     }
   }
 
@@ -400,7 +419,7 @@ export function validatePdsEposRecord(record) {
     }
   }
 
-  // Separated official / explanatory / maintainer notes
+  // Separated official / explanatory / maintainer / community notes
   for (const field of ['officialRequirement', 'explanatoryTip', 'maintainerNote', 'limitationNotice']) {
     if (typeof record[field] !== 'string' || record[field].trim().length < 3) {
       errors.push(`${field} must be a non-empty string.`);
@@ -411,30 +430,49 @@ export function validatePdsEposRecord(record) {
       }
     }
   }
+  if (record.communityObservation !== undefined && record.communityObservation !== null) {
+    if (typeof record.communityObservation !== 'string') {
+      errors.push('communityObservation must be a string when provided.');
+    } else {
+      const scan = scanForSensitiveInput(record.communityObservation);
+      if (scan.hasSensitiveData) {
+        errors.push(`communityObservation appears to contain sensitive personal data (${scan.findings.map((f) => f.type).join(', ')}).`);
+      }
+    }
+  }
 
   return { valid: errors.length === 0, errors };
 }
 
 /**
- * Imports a batch of source records while preventing duplicate IDs and rejecting invalid entries
- * without mutating existing records.
+ * Imports a batch of source records while preventing duplicate IDs (case-insensitive)
+ * and rejecting invalid entries without mutating existing records.
  */
-export function importPdsEposSourceBatch(existingRecords = [], incomingRecords = []) {
-  const seenIds = new Set(existingRecords.map((r) => r.id));
+export function importPdsEposSourceBatch(
+  existingRecords = [],
+  incomingRecords = [],
+  { referenceDate = new Date() } = {}
+) {
+  const seenIds = new Set(
+    existingRecords
+      .map((r) => (typeof r?.id === 'string' ? r.id.trim().toUpperCase() : ''))
+      .filter(Boolean)
+  );
   const accepted = [];
   const rejected = [];
 
   for (const item of incomingRecords) {
-    const validation = validatePdsEposRecord(item);
+    const validation = validatePdsEposRecord(item, { referenceDate });
     if (!validation.valid) {
       rejected.push({ id: item?.id || null, reason: 'validation_failed', errors: validation.errors });
       continue;
     }
-    if (seenIds.has(item.id)) {
+    const normalizedId = item.id.trim().toUpperCase();
+    if (seenIds.has(normalizedId)) {
       rejected.push({ id: item.id, reason: 'duplicate_id', errors: [`Duplicate record ID: ${item.id}`] });
       continue;
     }
-    seenIds.add(item.id);
+    seenIds.add(normalizedId);
     accepted.push(item);
   }
 
@@ -458,12 +496,21 @@ export function getPdsEposCatalog({
   return records
     .map((record) => {
       const live = overlay?.[record.id];
+      const baseCommunityObservation =
+        record.communityObservation ||
+        'No unverified community observations attached; user-submitted notes remain strictly separate from official requirements.';
       const merged = live
         ? {
             ...record,
             verificationStatus: live.status || record.verificationStatus,
+            officialRequirement: live.officialRequirement || record.officialRequirement,
+            explanatoryTip: live.explanatoryTip || record.explanatoryTip,
+            maintainerNote: live.maintainerNote || record.maintainerNote,
+            limitationNotice: live.limitationNotice || record.limitationNotice,
+            communityObservation: baseCommunityObservation,
             source: {
               ...record.source,
+              url: live.url || record.source.url,
               lastVerifiedDate: live.lastVerifiedDate || record.source.lastVerifiedDate,
             },
             reviewMeta: {
@@ -476,6 +523,7 @@ export function getPdsEposCatalog({
           }
         : {
             ...record,
+            communityObservation: baseCommunityObservation,
             reviewMeta: { revision: 0, reviewer: null, reviewedAt: null, reason: null, action: null },
           };
 
@@ -488,6 +536,17 @@ export function getPdsEposCatalog({
     .filter((row) => includeRetired || row.verificationStatus !== 'retired');
 }
 
+const RANKING_EXPLANATIONS = Object.freeze({
+  relevance:
+    'Ranked deterministically by weighted field match score (id +20, title +12, issuingAuthority +8, jurisdiction +7, category +6, officialRequirement +4, explanatoryTip +3, selected state +10, fresh verified +2), then authorityLevel (Central → Institutional), then record id (A–Z).',
+  authority_asc:
+    'Ranked deterministically by authorityLevel (Central → State → District → Municipal → Institutional), then record id (A–Z).',
+  last_verified_desc:
+    'Ranked deterministically by source.lastVerifiedDate (newest first), then record id (A–Z).',
+  title_asc: 'Ranked deterministically by title (A–Z), then record id (A–Z).',
+  id_asc: 'Ranked deterministically by stable record id (A–Z).',
+});
+
 /**
  * Searches and filters records with deterministic ordering, active-filter metadata,
  * and plain-language match explanations (never implying eligibility).
@@ -495,6 +554,7 @@ export function getPdsEposCatalog({
 export function searchPdsEposRecords(records, filters = {}) {
   const query = sanitizePlainText(filters.query || '', { max: 120, multiline: false }).toLowerCase();
   const authorityLevel = filters.authorityLevel || '';
+  const localAuthority = sanitizePlainText(filters.localAuthority || '', { max: 120, multiline: false }).toLowerCase();
   const state = filters.state || '';
   const category = filters.category || '';
   const recordId = sanitizePlainText(filters.recordId || '', { max: 40, multiline: false }).toUpperCase();
@@ -505,6 +565,7 @@ export function searchPdsEposRecords(records, filters = {}) {
   const activeFilters = [];
   if (query) activeFilters.push({ key: 'query', label: `Phrase: "${query}"` });
   if (authorityLevel) activeFilters.push({ key: 'authorityLevel', label: `Authority: ${AUTHORITY_LEVEL_LABELS[authorityLevel] || authorityLevel}` });
+  if (localAuthority) activeFilters.push({ key: 'localAuthority', label: `Issuing authority: "${localAuthority}"` });
   if (state) activeFilters.push({ key: 'state', label: `Location: ${state}` });
   if (category) activeFilters.push({ key: 'category', label: `Category: ${category}` });
   if (recordId) activeFilters.push({ key: 'recordId', label: `ID: ${recordId}` });
@@ -516,6 +577,7 @@ export function searchPdsEposRecords(records, filters = {}) {
 
   for (const record of records) {
     if (authorityLevel && record.authorityLevel !== authorityLevel) continue;
+    if (localAuthority && !(record.source?.issuingAuthority || '').toLowerCase().includes(localAuthority)) continue;
     if (state) {
       const recState = record.jurisdiction?.state || '';
       const isCentral = recState === 'All-India / Central';
@@ -534,6 +596,10 @@ export function searchPdsEposRecords(records, filters = {}) {
       matchedFields.push('id');
     }
     if (authorityLevel) matchedFields.push('authorityLevel');
+    if (localAuthority) {
+      score += 15;
+      matchedFields.push('source.issuingAuthority');
+    }
     if (state) matchedFields.push('jurisdiction.state');
     if (category) matchedFields.push('category');
     if (verificationStatus) matchedFields.push('verificationStatus');
@@ -574,8 +640,8 @@ export function searchPdsEposRecords(records, filters = {}) {
 
     const matchExplanation =
       matchedFields.length > 0
-        ? `Matched on: ${matchedFields.join(', ')}. ${PRIVACY_AND_BOUNDARY_NOTICES.eligibilityBoundary}`
-        : `Included in catalog baseline ordering. ${PRIVACY_AND_BOUNDARY_NOTICES.eligibilityBoundary}`;
+        ? `Matched on: ${matchedFields.join(', ')}. ${RANKING_EXPLANATIONS[sortBy]} ${PRIVACY_AND_BOUNDARY_NOTICES.eligibilityBoundary}`
+        : `Baseline order (${sortBy}) using authorityLevel and stable id. ${PRIVACY_AND_BOUNDARY_NOTICES.eligibilityBoundary}`;
 
     results.push({
       ...record,
@@ -606,6 +672,7 @@ export function searchPdsEposRecords(records, filters = {}) {
     totalCount: results.length,
     activeFilters,
     sortBy,
+    rankingBasis: RANKING_EXPLANATIONS[sortBy],
     explanationNotice: PRIVACY_AND_BOUNDARY_NOTICES.eligibilityBoundary,
   };
 }
@@ -1002,26 +1069,60 @@ export function validateEvidenceMetadata(fileInfo = {}) {
 }
 
 /**
- * Zero-PII validation for public source correction submissions.
+ * Zero-PII validation for public source correction submissions and
+ * automated-classification appeals.
  */
 export function validateCorrectionPayload(payload) {
   const errors = [];
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
     return { valid: false, errors: ['Payload must be a JSON object.'] };
   }
-  const recordId = sanitizePlainText(payload.recordId || '', { max: 40, multiline: false });
-  const reason = sanitizePlainText(payload.reason || '', { max: 60, multiline: false });
+  const submissionKind = payload.submissionKind
+    ? sanitizePlainText(payload.submissionKind, { max: 40, multiline: false })
+    : 'source_correction';
+  const isAppeal = submissionKind === 'classification_appeal';
+  const recordIdRaw = sanitizePlainText(payload.recordId || '', { max: 40, multiline: false });
+  const recordId = recordIdRaw || (isAppeal ? 'CASE-CLASSIFICATION' : '');
+  const reason = sanitizePlainText(payload.reason || (isAppeal ? 'other_factual_error' : ''), {
+    max: 60,
+    multiline: false,
+  });
+  const appealTarget = isAppeal
+    ? sanitizePlainText(payload.appealTarget || 'discrepancy_observation', { max: 60, multiline: false })
+    : null;
+  const expectedClassification = isAppeal
+    ? sanitizePlainText(payload.expectedClassification || '', { max: 200, multiline: false })
+    : null;
   const note = sanitizePlainText(payload.note || '', { max: 400, multiline: true });
   const suggestedUrl = sanitizePlainText(payload.suggestedUrl || '', { max: 300, multiline: false });
 
-  if (!RECORD_ID_REGEX.test(recordId)) {
-    errors.push('Valid recordId is required (e.g., PDS-IN-NFSA-001).');
+  if (!SUBMISSION_KINDS.includes(submissionKind)) {
+    errors.push(`submissionKind must be one of: ${SUBMISSION_KINDS.join(', ')}.`);
   }
+  if (isAppeal) {
+    if (recordId !== 'CASE-CLASSIFICATION' && !RECORD_ID_REGEX.test(recordId)) {
+      errors.push('Appeal recordId must be CASE-CLASSIFICATION or a valid catalog record ID.');
+    }
+    if (!APPEAL_TARGETS.includes(appealTarget)) {
+      errors.push(`appealTarget must be one of: ${APPEAL_TARGETS.join(', ')}.`);
+    }
+    if (expectedClassification) {
+      const piiExpected = scanForSensitiveInput(expectedClassification);
+      if (piiExpected.hasSensitiveData) {
+        errors.push(`Remove personal/sensitive information from expectedClassification (${piiExpected.findings.map((f) => f.label).join('; ')}).`);
+      }
+    }
+  } else {
+    if (!RECORD_ID_REGEX.test(recordId)) {
+      errors.push('Valid recordId is required (e.g., PDS-IN-NFSA-001).');
+    }
+  }
+
   if (!CORRECTION_REASONS.includes(reason)) {
     errors.push(`reason must be one of: ${CORRECTION_REASONS.join(', ')}.`);
   }
   if (note.length < 10) {
-    errors.push('note must explain the factual error in at least 10 characters.');
+    errors.push('note must explain the factual error or appeal reason in at least 10 characters.');
   }
   if (suggestedUrl && !isValidHttpsUrl(suggestedUrl)) {
     errors.push('suggestedUrl, when provided, must be a valid HTTPS URL.');
@@ -1035,6 +1136,9 @@ export function validateCorrectionPayload(payload) {
     valid: errors.length === 0,
     errors,
     sanitized: {
+      submissionKind,
+      appealTarget,
+      expectedClassification: expectedClassification || null,
       recordId,
       reason,
       note,
@@ -1044,7 +1148,27 @@ export function validateCorrectionPayload(payload) {
 }
 
 /**
- * Server-side maintainer state transition validator with optimistic concurrency check.
+ * Validates a maintainer decision resolving/dismissing/escalating a pending correction or appeal.
+ */
+export function validateCorrectionResolution({ resolution, reason } = {}) {
+  const errors = [];
+  if (!CORRECTION_RESOLUTIONS.includes(resolution)) {
+    errors.push(`resolution must be one of: ${CORRECTION_RESOLUTIONS.join(', ')}.`);
+  }
+  const cleanReason = sanitizePlainText(reason || '', { max: 400, multiline: true });
+  if (cleanReason.length < 5) {
+    errors.push('A resolution reason of at least 5 characters is required.');
+  }
+  const pii = scanForSensitiveInput(cleanReason);
+  if (pii.hasSensitiveData) {
+    errors.push('Resolution reason must not include personal data.');
+  }
+  return { valid: errors.length === 0, errors, cleanReason };
+}
+
+/**
+ * Server-side maintainer state transition validator with optimistic concurrency check
+ * and structured field-level change tracking.
  */
 export function validateReviewTransition({
   record,
@@ -1053,6 +1177,8 @@ export function validateReviewTransition({
   reason,
   expectedRevision,
   isJurisdictionAllowed = true,
+  correctedFields = null,
+  now = new Date(),
 } = {}) {
   const errors = [];
   if (!record) return { valid: false, status: 404, errors: ['Catalog record not found.'] };
@@ -1069,6 +1195,33 @@ export function validateReviewTransition({
   const pii = scanForSensitiveInput(cleanReason);
   if (pii.hasSensitiveData) {
     errors.push('Review reason must not include personal data.');
+  }
+
+  const sanitizedCorrections = {};
+  if (correctedFields && typeof correctedFields === 'object' && !Array.isArray(correctedFields)) {
+    if (correctedFields.url !== undefined && correctedFields.url !== null && String(correctedFields.url).trim() !== '') {
+      const candidateUrl = sanitizePlainText(String(correctedFields.url), { max: 300, multiline: false });
+      if (!isValidHttpsUrl(candidateUrl)) {
+        errors.push('correctedFields.url must be a valid HTTPS URL.');
+      } else {
+        sanitizedCorrections.url = candidateUrl;
+      }
+    }
+    for (const field of ['officialRequirement', 'explanatoryTip', 'maintainerNote', 'limitationNotice']) {
+      if (correctedFields[field] !== undefined && correctedFields[field] !== null && String(correctedFields[field]).trim() !== '') {
+        const cleaned = sanitizePlainText(String(correctedFields[field]), { max: 800, multiline: true });
+        if (cleaned.length < 3) {
+          errors.push(`correctedFields.${field} must be at least 3 characters.`);
+        } else {
+          const fieldPii = scanForSensitiveInput(cleaned);
+          if (fieldPii.hasSensitiveData) {
+            errors.push(`correctedFields.${field} must not contain personal data.`);
+          } else {
+            sanitizedCorrections[field] = cleaned;
+          }
+        }
+      }
+    }
   }
 
   const currentRevision = Number.isInteger(currentReview?.revision) ? currentReview.revision : 0;
@@ -1091,11 +1244,37 @@ export function validateReviewTransition({
     reopen: 'unverified',
   };
 
+  const nextStatus = statusMap[action];
+  const prevStatus = currentReview?.status || record.verificationStatus;
+  const dateOnly = (now instanceof Date ? now : new Date(now)).toISOString().slice(0, 10);
+  const prevVerified = currentReview?.lastVerifiedDate || record.source?.lastVerifiedDate || null;
+  const nextVerified = action === 'approve' ? dateOnly : prevVerified;
+
+  const changes = [];
+  if (prevStatus !== nextStatus) {
+    changes.push({ field: 'verificationStatus', before: prevStatus, after: nextStatus });
+  }
+  if (prevVerified !== nextVerified) {
+    changes.push({ field: 'lastVerifiedDate', before: prevVerified, after: nextVerified });
+  }
+  for (const [field, afterVal] of Object.entries(sanitizedCorrections)) {
+    const beforeVal =
+      field === 'url'
+        ? currentReview?.url || record.source?.url || null
+        : currentReview?.[field] || record[field] || null;
+    if (beforeVal !== afterVal) {
+      changes.push({ field, before: beforeVal, after: afterVal });
+    }
+  }
+
   return {
     valid: true,
     status: 200,
-    nextStatus: statusMap[action],
+    nextStatus,
     nextRevision: currentRevision + 1,
+    nextVerifiedDate: nextVerified,
+    correctedFields: sanitizedCorrections,
+    changes,
     cleanReason,
   };
 }

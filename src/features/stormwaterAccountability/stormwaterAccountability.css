@@ -34,6 +34,10 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  color: var(--map-accent-text, #075985);
+}
+
+[data-theme='dark'] .sw-eyebrow {
   color: var(--accent-main, #38bdf8);
 }
 
@@ -58,18 +62,18 @@
 }
 
 .sw-badge--verified {
-  border-color: #10b981;
-  color: #10b981;
+  border-color: #047857;
+  color: #065f46;
 }
 
 .sw-badge--warn {
-  border-color: #f59e0b;
-  color: #d97706;
+  border-color: #b45309;
+  color: #92400e;
 }
 
 .sw-badge--danger {
-  border-color: #ef4444;
-  color: #dc2626;
+  border-color: #b91c1c;
+  color: #991b1b;
 }
 
 .sw-badge--muted {
@@ -77,11 +81,18 @@
   color: var(--text-secondary, #b4b4bd);
 }
 
+[data-theme='dark'] .sw-badge--verified {
+  border-color: #10b981;
+  color: #34d399;
+}
+
 [data-theme='dark'] .sw-badge--warn {
+  border-color: #f59e0b;
   color: #fbbf24;
 }
 
 [data-theme='dark'] .sw-badge--danger {
+  border-color: #ef4444;
   color: #f87171;
 }
 
@@ -145,9 +156,45 @@
 }
 
 .sw-tab[aria-selected='true'] {
-  background: var(--accent-main, #0ea5e9);
-  border-color: var(--accent-main, #0ea5e9);
+  background: #0369a1;
+  border-color: #0369a1;
+  color: #ffffff;
+}
+
+[data-theme='dark'] .sw-tab[aria-selected='true'] {
+  background: var(--accent-main, #38bdf8);
+  border-color: var(--accent-main, #38bdf8);
   color: #09090b;
+}
+
+.sw-journey {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 0.6rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.9rem 0 0.5rem;
+}
+
+.sw-journey li {
+  border: 1px solid var(--border-main, rgba(255, 255, 255, 0.14));
+  border-radius: 0.65rem;
+  padding: 0.55rem 0.7rem;
+  background: var(--bg-card, #121212);
+  font-size: 0.83rem;
+  line-height: 1.4;
+}
+
+.sw-print-only {
+  display: none;
+}
+
+.sw-print-pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1.5;
 }
 
 .sw-panel {
@@ -426,8 +473,12 @@
 @media print {
   .sw-tablist,
   .sw-actions-row,
-  .sw-controls-inline {
+  .sw-controls-inline,
+  .sw-summary-textarea {
     display: none !important;
+  }
+  .sw-print-only {
+    display: block !important;
   }
   .sw-page,
   .sw-panel {
