@@ -1,5 +1,7 @@
 import CourtLists from '../features/courtLists/CourtLists';
+import EventRoads from '../features/eventRoads/EventRoads';
 import { useCallback, useEffect, useState } from 'react';
+import HeritageRepair from '../features/heritageRepair/HeritageRepair';
 import NoticeCalendar from '../features/noticeCalendar/NoticeCalendar';
 import { publicNoticeArchiveService } from '../services/publicNoticeArchiveService';
 
@@ -131,8 +133,10 @@ export default function PublicNoticeArchiveWorkspace() {
         </p>
       </header>
 
-      <CourtLists offline={isOffline} />
+<CourtLists offline={isOffline} />
+      <EventRoads offline={isOffline} />
       <NoticeCalendar offline={isOffline} />
+      <HeritageRepair offline={isOffline} />
 
       {isOffline && (
         <div role="status" className="mb-4 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
