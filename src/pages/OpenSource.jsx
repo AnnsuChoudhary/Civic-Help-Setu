@@ -22,6 +22,7 @@ import {
 
 import ContributorWelcomeJourney from '../components/community/ContributorWelcomeJourney';
 import LiveContributorsSection from '../components/community/LiveContributorsSection';
+import ContributorRecognitionNomination from '../components/community/ContributorRecognitionNomination';
 import CommunityAppreciationWall from '../components/community/CommunityAppreciationWall';
 import ContributorPortfolioShowcase from '../components/community/ContributorPortfolioShowcase';
 import './OpenSource.css';
@@ -380,6 +381,8 @@ const OpenSource = () => {
         </div>
 
         <LiveContributorsSection />
+
+        <ContributorRecognitionNomination />
         <ContributorDigest />
 
         <CommunityAppreciationWall />
