@@ -91,6 +91,7 @@ const UTILITY_LINKS = [
   { to: '/public-health-insurance-guide', label: 'Disability Public Health & Insurance Guide' },
   { to: '/disability-tax-deduction', label: 'Disability Tax Deduction Assistant' },
   { to: '/public-works-tracker', label: 'Public Works Milestone Tracker' },
+  { to: '/road-excavation-tracker', label: 'Road Excavation Permit and Post-Work Restoration Compliance Tracker' },
   { to: '/scholarship-reconciliation', label: 'Scholarship reconciliation & verification' },
   { to: '/cooperative-housing', label: 'Cooperative Housing, Audit Guide & Registrar Prep' },
   { to: '/lpg-delivery-subsidy-guide', label: 'LPG Delivery & Subsidy Troubleshooting' },

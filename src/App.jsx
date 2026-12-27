@@ -529,6 +529,7 @@ const WeighbridgeMeasurementGuidePage = lazy(() => import('./pages/WeighbridgeMe
 const WeighbridgeCalibrationWorkspace = lazy(() => import('./pages/WeighbridgeCalibrationWorkspace'));
 const StreetFoodHygieneDirectoryPage = lazy(() => import('./pages/StreetFoodHygieneDirectoryPage'));
 const SchoolMealOversightPage = lazy(() => import('./pages/SchoolMealOversightPage'));
+const RoadExcavationTrackerPage = lazy(() => import('./pages/RoadExcavationTrackerPage'));
 const PdsWeighingScaleTrackerPage = lazy(() => import('./pages/PdsWeighingScaleTrackerPage'));
 const PackagedGoodsEvidenceWorkspace = lazy(() => import('./pages/PackagedGoodsEvidenceWorkspace'));
 const MarketAuctionTransparencyPage = lazy(() => import('./pages/MarketAuctionTransparencyPage'));
@@ -1521,6 +1522,9 @@ function AppRoot() {
                             <Route path="/road-safety" element={<RoadSafetyDashboard />} />
                             <Route path="/blackspots" element={<RoadSafetyDashboard />} />
                             <Route path="/road-sign-inspections" element={<RoadSignInspectionWorkspace />} />
+                            <Route path="/road-excavation-tracker" element={<RoadExcavationTrackerPage />} />
+                            <Route path="/road-excavation-compliance" element={<RoadExcavationTrackerPage />} />
+                            <Route path="/services/road-excavation-tracker" element={<RoadExcavationTrackerPage />} />
                             <Route path="/school-zone-safety" element={<UpSchoolZoneSafetyAudit />} />
                             <Route path="/school-safety" element={<UpSchoolZoneSafetyAudit />} />
                             <Route path="/up-school-safety" element={<UpSchoolZoneSafetyAudit />} />

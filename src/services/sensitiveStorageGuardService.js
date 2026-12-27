@@ -905,6 +905,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Stored locally per user/guest scope; supports immediate per-user clear and full purge on consent withdrawal',
     consentRequired: true,
     description: 'Per-user isolated midday meal availability/menu/hygiene observation draft, follow-up chronology, and evidence metadata inventory (zero student names, class/roll numbers, parent phones, Aadhaar, raw files, passwords, or OTPs)'
+  },
+  'chs_road_excavation_tracker_v1': {
+    owner: 'Features/RoadExcavationTracker',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Stored locally per user/guest scope; supports immediate per-user clear and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Per-user isolated road excavation permit comparison draft, checklist ticks, and evidence metadata inventory (zero Aadhaar, phone numbers, emails, passwords, OTPs, or raw image bytes)'
   }
 };
 
