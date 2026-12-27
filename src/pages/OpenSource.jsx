@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import Mentorship from '../features/mentorship/Mentorship';
+import { useState } from 'react';
 import {
   Code2,
   GitPullRequest,
@@ -10,7 +11,6 @@ import {
   FileCheck2,
   Palette,
   CheckCircle2,
-  ExternalLink,
   Terminal,
   Users,
   ArrowUpRight,
@@ -371,6 +371,7 @@ const OpenSource = () => {
         </div>
 
         <LiveContributorsSection />
+        <Mentorship />
       </section>
 
       {/* LOCAL SETUP */}

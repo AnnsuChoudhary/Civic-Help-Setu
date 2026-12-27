@@ -46,6 +46,7 @@ import communityFacility from "./_lib/handlers/community-facility-corrections.js
 import communityHallDispute from "./_lib/handlers/community-hall-dispute.js";
 import contactVerificationCampaign from "./_lib/handlers/contact-verification-campaign.js";
 import publicContactDirectory from "./_lib/handlers/public-contact-directory.js";
+import mentorship from "./_lib/handlers/mentorship.js";
 import civicContributionPipeline from "./_lib/handlers/civic-contribution-pipeline.js";
 import counterDemandReports from "./_lib/handlers/counter-demand-reports.js";
 import bereavement from "./_lib/handlers/bereavement.js";
@@ -353,6 +354,7 @@ const baseHandlers = {
   "accessibility-inspector": accessibilityInspector,
   "community-facility-corrections": communityFacility,
   "community-hall-dispute": communityHallDispute,
+  "mentorship": mentorship,
   "civic-contribution-pipeline": civicContributionPipeline,
   "counter-demand-reports": counterDemandReports,
   "bereavement": bereavement,
@@ -904,6 +906,7 @@ export function createApiDispatcher({
       if (routeHandler === civilSourceReview) return await civilSourceReview(req, res);
       if (routeHandler === foodInspectionTracker) return await foodInspectionTracker(req, res);
 
+      if (routeHandler === mentorship) return await mentorship(req, res);
       if (routeHandler === deviceSourceReview) return await deviceSourceReview(req, res);
 
       await initializeCacheSystem();
