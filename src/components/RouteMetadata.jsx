@@ -4,6 +4,7 @@ import { useLocation } from 'react-router-dom';
 const ROUTE_METADATA = [
   { test: /^\/$/, title: 'Civic Help Setu | Clear Civic Service Guidance', description: 'Find plain-language civic service guides, practical steps, and links to official sources.' },
   { test: /^\/services\/?$/, title: 'Service Directory | Civic Help Setu', description: 'Browse civic service guides by category and find the next steps and official destinations.' },
+  { test: /^\/(?:school-midday-meal-oversight|school-meal-oversight|services\/school-midday-meal-oversight|learn\/school-meal-oversight)\/?$/, title: 'School Midday Meal Quality and Delivery Oversight Portal | Civic Help Setu', description: 'Compare school meal availability, dated menus, and hygiene observations privately; verify Central, State, District, Municipal, and School responsibilities; and prepare reviewed follow-up summaries.' },
   { test: /^\/services\/[^/]+/, title: 'Service Guide | Civic Help Setu', description: 'Review a civic service guide, requirements, preparation steps, and recorded official sources.' },
   { test: /^\/eligibility\/?$/, title: 'Eligibility Checker | Civic Help Setu', description: 'Explore indicative eligibility guidance and verify current rules with the responsible authority.' },
   { test: /^\/acronyms\/?$/, title: 'Civic Dictionary | Civic Help Setu', description: 'Look up civic abbreviations and plain-language explanations used in public services.' },
@@ -13,6 +14,8 @@ const ROUTE_METADATA = [
   { test: /^\/(?:service-centre-receipt-recovery|failed-application-recovery)\/?$/, title: 'Service Centre Transaction Receipt & Failed Application Recovery | Civic Help Setu', description: 'Preserve masked transaction references, distinguish failed versus pending submissions, review jurisdiction-separated official sources, and print a redacted recovery summary.' },
   { test: /^\/assistant\/?$/, title: 'Civic Assistant | Civic Help Setu', description: 'Ask civic questions in everyday language and explore relevant service guidance.' },
   { test: /^\/open-source\/?$/, title: 'Open Source Community | Civic Help Setu', description: 'Learn about the Civic Help Setu project and its open-source community.' },
+  { test: /^\/(?:contributor-certificates|certificates)\/?$/, title: 'Contributor Certificates | Civic Help Setu', description: 'Preview rank-based contributor certificates, review transparent tier thresholds, and submit record dispute requests.' },
+  { test: /^\/verify-certificate(?:\/[^/]+)?\/?$/, title: 'Verify Contributor Certificate | Civic Help Setu', description: 'Verify a Civic Help Setu contributor certificate ID to check valid, revoked, corrected, or unknown status using approved public metadata only.' },
   { test: /^\/structured-feedback\/?$/, title: 'Share Feedback | Civic Help Setu', description: 'Share feedback about the Civic Help Setu experience.' },
   { test: /^\/(?:cooperative-housing|cooperative-housing-records|registrar-complaint-prep)\/?$/, title: 'Cooperative Housing Society Records & Registrar Prep | Civic Help Setu', description: 'Organise cooperative housing society registration details, AGM/audit records, member notices, and Registrar complaint packets.' },
   { test: /^\/(?:tenant-deposit-dispute|deposit-dispute-ledger|rent-authority-routes)\/?$/, title: 'Rental Tenancy Deposit Dispute Evidence & Legal Aid Guide | Civic Help Setu', description: 'Organize tenancy agreements, deposit payment metadata, handover evidence, jurisdiction-separated rules, and verified legal aid routes.' },
@@ -34,6 +37,7 @@ const ROUTE_METADATA = [
   { test: /^\/(?:crematorium-environmental-compliance|burial-ground-environmental-compliance|cremation-environmental-hub)\/?$/, title: 'Public Crematorium and Burial Ground Environmental Compliance Information Hub | Civic Help Setu', description: 'Review official environmental sources, distinguish historical guidance from current rules, and prepare a private, neutral concern summary without claiming a compliance finding.' },
   { test: /^\/(?:weighbridge-calibration-guide|public-weighbridge-calibration|weighbridge-complaint-guide)\/?$/, title: 'Public Weighbridge Calibration & Market Measurement Complaint Guide | Civic Help Setu', description: 'Preserve weighment slips and verification mark observations, sanitize evidence files locally, and prepare neutral Legal Metrology complaints.' },
   { test: /^\/(?:street-vendor-hygiene-directory|vendor-hygiene-training|street-food-municipal-support)\/?$/, title: 'Street Food Vendor Hygiene Training & Municipal Support Directory | Civic Help Setu', description: 'Explore source-linked hygiene training, licensing desks, potable-water standards, and public-health guidance with jurisdiction separation, freshness flags, and privacy-safe checklists.' },
+  { test: /^\/animal-bite-official-care-locator\/?$/, title: 'Animal Bite First-Response and Care Locator | Civic Help Setu', description: 'First-response signposting, jurisdiction-separated official health-facility links, municipal coordination channels, and a privacy-safe incident chronology.' },
   { test: /^\/(?:pds-weighing-scale-tracker|ration-scale-verification|fps-scale-complaint-tracker)\/?$/, title: 'PDS Weighing Scale Verification & Complaint Tracker | Civic Help Setu', description: 'Understand ration shop weighing-scale verification marks, compare printed receipt evidence, separate official rules by jurisdiction, and prepare a redacted complaint summary.' },
   { test: /^\/(?:packaged-goods-evidence-guide|legal-metrology-packaged-goods)\/?$/, title: 'Legal Metrology Packaged Goods Overcharge & Short-Weight Evidence Guide | Civic Help Setu', description: 'Preserve labels and receipts, organize a private evidence chronology, and locate verified Legal Metrology complaint channels by jurisdiction.' },
   { test: /^\/(?:market-auction-transparency|mandi-auction-transparency|trader-licence-transparency)\/?$/, title: 'Agricultural Market Auction & Trader Licence Transparency Monitor | Civic Help Setu', description: 'Review source-linked public mandi arrival data, auction procedures, market fee schedules and trader licence information with jurisdiction and freshness caveats.' },
@@ -49,6 +53,7 @@ const ROUTE_METADATA = [
   { test: /^\/(?:portal-outage-directory|alternate-service-channels)\/?$/, title: 'Official Portal Outage Notice & Alternate Service Channel Directory | Civic Help Setu', description: 'Review source-attributed portal outage notices, jurisdiction boundaries, freshness flags, and authorized alternate service channels with a privacy-safe preparation checklist.' },
   { test: /^\/(?:university-affiliation-monitor|college-recognition-monitor|services\/university-affiliation-monitor)\/?$/, title: 'University Affiliated College Recognition & Course Intake Change Monitor | Civic Help Setu', description: 'Compare provisional affiliation and final recognition, inspect course intake changes, order dates, historical versions, and official regulator portals before admission.' },
   { test: /^\/(?:lpg-delivery-subsidy-guide|lpg-subsidy-troubleshooting)\/?$/, title: 'LPG Delivery Exception & Subsidy Status Troubleshooting Guide | Civic Help Setu', description: 'Separate LPG delivery, booking, e-KYC account validation, and subsidy issues using plain-language checklists, jurisdiction-separated sources, and official channels.' },
+  { test: /^\/unorganised-worker-scheme-resolution\/?$/, title: 'Unorganised Worker Scheme Enrollment & Duplicate Profile Resolution | Civic Help Setu', description: 'Understand published unorganised worker registration steps, compare non-sensitive profile snapshots for duplicate risk, review jurisdiction-separated sources, and print a redacted summary.' },
 ];
 
 const WORKSPACE_ROUTE_LABELS = Object.freeze({
@@ -60,6 +65,9 @@ const WORKSPACE_ROUTE_LABELS = Object.freeze({
   '/eligibility': 'Eligibility guidance',
   '/structured-feedback': 'Civic feedback',
   '/open-source': 'Open source community',
+  '/contributor-certificates': 'Contributor certificates',
+  '/certificates': 'Contributor certificates',
+  '/verify-certificate': 'Verify contributor certificate',
   '/assistant': 'Civic assistant',
   '/track': 'Application tracking',
   '/privacy': 'Privacy information',

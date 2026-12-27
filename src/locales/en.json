@@ -114,6 +114,7 @@
     "labourRightsScenario": "Labour Rights Scenario Engine",
     "parkingFeeDispute": "Parking Fee & Receipt Check",
     "pdsEposCaseBuilder": "PDS ePoS & Ration Denial",
+    "schoolMealOversight": "School Midday Meal Oversight",
     "stormwaterAccountability": "Stormwater Accountability",
     "cooperativeHousing": "Cooperative Housing & Registrar",
     "publicHousingAllotment": "Public Housing Draw & Waitlist",
@@ -1093,7 +1094,7 @@
       "acknowledgement": "Record the date and acknowledgement for any contact you choose to make."
     }
   },
-"streetFoodHygiene": {
+  "streetFoodHygiene": {
     "eyebrow": "Urban Livelihoods · Food Hygiene & Municipal Support",
     "title": "Street Food Vendor Hygiene Training & Municipal Support Directory",
     "subtitle": "Explore source-linked hygiene training, licensing desks, potable-water standards, and public-health guidance with national, state, district, municipal, and agency rules kept separate.",
@@ -1142,5 +1143,19 @@
     "title": "Community Pond Encroachment Complaint Evidence & Restoration Follow-Up",
     "subtitle": "Organize public records, authority-specific checklists, dated factual observations, and a redacted printable follow-up summary.",
     "disclaimer": "Independent civic-information guide — not a government authority. Does not file complaints, verify live case status, or guarantee outcomes."
+  },
+  "schoolMealOversight": {
+    "eyebrow": "PM POSHAN / School Meal Oversight Workspace",
+    "badge": "No account required · Local-only evidence",
+    "title": "School Midday Meal Quality & Delivery Oversight Portal",
+    "subtitle": "Compare school meal availability, dated menus, and hygiene observations privately; separate Central, State, District, Municipal, and School responsibilities; and prepare reviewed follow-up summaries without publishing unverified accusations.",
+    "subtitlePlain": "Check if a meal was scheduled, compare one menu item cleanly, keep student names and Aadhaar out of this page, strip photo location tags on your device, and find the right school, block, district, or state office.",
+    "resetFilters": "Reset filters",
+    "tabs": {
+      "builder": "1. Observation & Authority Map",
+      "sources": "2. Official Sources & Appeals",
+      "evidence": "3. Private Evidence & Checklist",
+      "summary": "4. Editable Summary & Export"
+    }
   }
 }
