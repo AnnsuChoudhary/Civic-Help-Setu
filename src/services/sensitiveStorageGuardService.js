@@ -817,6 +817,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Only stored when explicit device-local consent is enabled; supports clear, sanitized export, and full purge on consent withdrawal',
     consentRequired: true,
     description: 'Consent-gated sanitized apprenticeship certificate verification and correction checklist, masked references, provider-change metadata, and acknowledgement chronology (zero Aadhaar, PAN, bank/IFSC, passwords, OTPs, or certificate QR secrets)'
+  },
+  'chs_school_tc_delay_escalation_v1': {
+    owner: 'Features/SchoolTransferCertificateEscalation',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored when explicit device-local consent is enabled; supports export, clear, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated local draft for school TC delay follow-up: jurisdiction selection, checklist progress, non-official follow-up notes, and redacted enquiry prep (zero Aadhaar, PAN, OTPs, passwords, bank credentials, phones, emails, or student IDs)'
   }
 };
 
