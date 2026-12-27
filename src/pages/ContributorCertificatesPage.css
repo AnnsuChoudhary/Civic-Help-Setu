@@ -686,3 +686,14 @@
  .ccp-formal-certificate { width:100%;min-height:175mm;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact }
  .ccp-certificate-modal-close,.ccp-preview-actions { display:none!important }
 }
+
+
+/* Use the established Civic Help Setu certificate component in the preview */
+.ccp-established-certificate-modal { width:min(100%,1040px);padding:1.15rem;background:#111827;border:1px solid rgba(203,213,225,.24); }
+.ccp-established-certificate-modal .cc-certificate { max-width:920px; }
+.ccp-established-certificate-modal .ccp-preview-actions { padding-bottom:.2rem; }
+@media(max-width:640px) { .ccp-established-certificate-modal { padding:.5rem; } }
+@media print {
+ .ccp-established-certificate-modal { width:100%;padding:0;background:#fff;border:0; }
+ .ccp-established-certificate-modal .cc-certificate { max-width:none;width:100%; }
+}
