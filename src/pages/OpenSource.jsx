@@ -1,3 +1,4 @@
+import ContributorGraphics from '../features/contributorGraphics/ContributorGraphics';
 import React, { useState } from 'react';
 import {
   Code2,
@@ -376,6 +377,7 @@ const OpenSource = () => {
         </div>
 
         <LiveContributorsSection />
+        <ContributorGraphics />
       </section>
 
       {/* VERIFIED CONTRIBUTOR CARDS & PORTFOLIOS (#6558) */}
