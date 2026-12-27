@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 
 import LiveContributorsSection from '../components/community/LiveContributorsSection';
+import ContributorImpactStories from '../components/community/ContributorImpactStories';
 import './OpenSource.css';
 
 const OpenSource = () => {
@@ -371,6 +372,11 @@ const OpenSource = () => {
         </div>
 
         <LiveContributorsSection />
+      </section>
+
+      {/* IMPACT STORIES */}
+      <section className="os-contributors-wrapper" id="impact-stories">
+        <ContributorImpactStories />
       </section>
 
       {/* LOCAL SETUP */}
