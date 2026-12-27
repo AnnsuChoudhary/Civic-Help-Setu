@@ -14,6 +14,26 @@ Recognition in Civic Help Setu must be transparent, tamper-proof, and grounded i
 | `ACCESSIBILITY_ADVOCATE` | Accessibility Advocate | Inclusivity | Delivered verified WCAG 2.1 AA improvements or screen reader fixes |
 | `TEST_GUARDIAN` | Test Guardian | Reliability | Contributed 5+ passing test cases to repository test suites |
 | `SECURITY_SENTINEL` | Security Sentinel | Security | Hardened security boundaries, CSP policies, or storage leak guards |
+| `ISSUE_RESOLVER` | Issue Resolver | Triage | Reproduced, clarified, or resolved 2+ verified community issues |
+| `DESIGN_CHAMPION` | Design Champion | Design | Delivered verified UI/UX design specs, prototypes, or usability improvements |
+| `RESEARCH_STEWARD` | Research Steward | Civic Data | Verified official civic rules, government portals, or policy datasets |
+| `REVIEW_MENTOR` | Review Mentor | Collaboration | Provided 3+ substantive, constructive pull request reviews |
+| `COMMUNITY_PILLAR` | Community Pillar | Community | Supported newcomers, answered discussions, or mentored 2+ contributors |
+
+## Tier Certificates & Synchronization (#6559)
+
+Certificates align with the configurable tiers in `src/data/contributorRankingConfig.js`:
+
+- **Apprentice** (30+ pts): Apprentice Contributor Certificate
+- **Builder** (75+ pts): Civic Builder Certificate
+- **Core Steward** (150+ pts): Core Steward Certificate
+- **Fellow** (300+ pts): Civic Help Setu Fellow Certificate
+
+`syncRecognitionAwards()` keeps both `ContributorBadgeLedger` and `CertificateLedger` idempotently synchronized with approved contributor rank records:
+
+- Issues newly qualified badges and certificates with deterministic evidence digests (`dig_xxxxxxxx`) and `calculationDigest`.
+- Repeated runs with unchanged approved records produce zero duplicate grants.
+- When approved records change (e.g., reverted PR, spam reclassification, removed GitHub record, or attribution fix), affected awards are marked `status: 'revoked'` with immutable tombstones (`revokedAt`, `revokedBy`, `revocationReason`) while preserving full history.
 
 ---
 
