@@ -517,6 +517,7 @@ const WbKanyashreePathwaysPage = lazy(() => import('./pages/WbKanyashreePathways
 const MpBirthCorrectionGuidePage = lazy(() => import('./pages/MpBirthCorrectionGuidePage'));
 const WeighbridgeMeasurementGuidePage = lazy(() => import('./pages/WeighbridgeMeasurementGuidePage'));
 const WeighbridgeCalibrationWorkspace = lazy(() => import('./pages/WeighbridgeCalibrationWorkspace'));
+const PdsWeighingScaleTrackerPage = lazy(() => import('./pages/PdsWeighingScaleTrackerPage'));
 const PackagedGoodsEvidenceWorkspace = lazy(() => import('./pages/PackagedGoodsEvidenceWorkspace'));
 const MarketAuctionTransparencyPage = lazy(() => import('./pages/MarketAuctionTransparencyPage'));
 const InlandPortCustomsDirectoryPage = lazy(() => import('./pages/InlandPortCustomsDirectoryPage'));
@@ -797,6 +798,9 @@ function AppRoot() {
                             <Route path="/student-support/fee-waiver-renewal" element={<StudentFeeWaiverRenewalGuidePage />} />
                             <Route path="/market-measurement-complaint-guide" element={<WeighbridgeMeasurementGuidePage />} />
                             <Route path="/weighbridge-calibration-guide" element={<WeighbridgeCalibrationWorkspace />} />
+                            <Route path="/pds-weighing-scale-tracker" element={<PdsWeighingScaleTrackerPage />} />
+                            <Route path="/ration-scale-verification" element={<PdsWeighingScaleTrackerPage />} />
+                            <Route path="/fps-scale-complaint-tracker" element={<PdsWeighingScaleTrackerPage />} />
                             <Route path="/packaged-goods-evidence-guide" element={<PackagedGoodsEvidenceWorkspace />} />
                             <Route path="/legal-metrology-packaged-goods" element={<PackagedGoodsEvidenceWorkspace />} />
                             <Route path="/market-auction-transparency" element={<MarketAuctionTransparencyPage />} />

@@ -197,6 +197,10 @@ const PATH_ALIASES = {
     '/public-weighbridge-calibration',
     '/weighbridge-complaint-guide',
   ],
+  '/pds-weighing-scale-tracker': [
+    '/pds-weighing-scale-tracker',
+    '/ration-scale-verification',
+    '/fps-scale-complaint-tracker',
   '/packaged-goods-evidence-guide': [
     '/packaged-goods-evidence-guide',
     '/legal-metrology-packaged-goods',
@@ -432,6 +436,7 @@ const EXPLORE_LINKS = [
   { to: '/cremation-booking-fee-audit', label: 'Cremation Fee & Receipt Audit', icon: ReceiptText },
   { to: '/crematorium-environmental-compliance', labelKey: 'nav.crematoriumEnvironmentalHub', fallback: 'Crematorium Environmental Information', icon: ShieldCheck },
   { to: '/weighbridge-calibration-guide', labelKey: 'nav.weighbridgeCalibration', fallback: 'Weighbridge & Market Measurement', icon: Scale },
+  { to: '/pds-weighing-scale-tracker', labelKey: 'nav.pdsWeighingScaleTracker', fallback: 'PDS Weighing Scale Verification', icon: Scale },
   { to: '/packaged-goods-evidence-guide', labelKey: 'nav.packagedGoodsGuide', fallback: 'Packaged Goods Overcharge & Short-Weight', icon: ReceiptText },
   { to: '/market-auction-transparency', labelKey: 'nav.marketAuctionTransparency', fallback: 'Market Auction & Trader Licence', icon: Store },
   { to: '/inland-port-customs-directory', labelKey: 'nav.inlandPortCustoms', fallback: 'Inland Port Customs Directory', icon: Landmark },
@@ -1662,6 +1667,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 activeTarget: '/pds-epos-case-builder',
                 label: t('nav.pdsEposCaseBuilder', 'PDS ePoS & Ration Denial'),
                 icon: Store,
+              })}
+
+              {renderNavLink({
+                to: '/pds-weighing-scale-tracker',
+                activeTarget: '/pds-weighing-scale-tracker',
+                label: t('nav.pdsWeighingScaleTracker', 'PDS Weighing Scale Verification'),
+                icon: Scale,
               })}
 
               {renderNavLink({
