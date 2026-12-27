@@ -242,7 +242,13 @@ export default function ContributorCertificatesPage() {
         const certificate = selectedCertificate;
         const issuedOn = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
         const certificateRef = 'CHS-' + new Date().getFullYear() + '-' + certificate.login.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
-        const verifiedBadges = certificate.badges.map((badge) => badge.label);
+        const verifiedBadges = certificate.badges.map((badge) => ({ label: badge.label, detail: badge.detail }));
+        const tierPalette = {
+          starter: { accentHex: '#b45309', badgeBgHex: '#ffedd5', badgeTextHex: '#7c2d12' },
+          builder: { accentHex: '#64748b', badgeBgHex: '#f1f5f9', badgeTextHex: '#334155' },
+          core: { accentHex: '#0284c7', badgeBgHex: '#e0f2fe', badgeTextHex: '#075985' },
+          champion: { accentHex: '#b7791f', badgeBgHex: '#fef3c7', badgeTextHex: '#78350f' }
+        }[certificate.tier?.id] || {};
         return (
           <div className="ccp-certificate-modal-backdrop" role="presentation" onMouseDown={(event) => {
             if (event.target === event.currentTarget) setSelectedCertificate(null);
@@ -255,6 +261,7 @@ export default function ContributorCertificatesPage() {
                   projectName: 'Civic Help Setu',
                   status: 'VALID',
                   rankLabel: certificate.tier?.name || 'Contributor',
+                  ...tierPalette,
                   githubUsername: certificate.login,
                   githubProfileUrl: certificate.html_url,
                   cycleId: 'NSOC26',
