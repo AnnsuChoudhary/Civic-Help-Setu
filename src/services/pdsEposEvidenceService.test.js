@@ -1,10 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   buildJsonChecklistExport,
   clearPrivateDraft,
   getDraftStorageKey,
   loadPrivateDraft,
   matchesMagicBytes,
+  revokeEvidencePreviewUrls,
   savePrivateDraft,
   validateAndPrepareEvidenceFile,
 } from './pdsEposEvidenceService.js';
@@ -145,5 +146,17 @@ describe('pdsEposEvidenceService', () => {
     expect(parsed.officialReferences[0].leavesPlatform).toBe(true);
     expect(parsed.officialReferences[0].source.url).toBe('https://nfs.delhi.gov.in/');
     expect(parsed.caseForm.processEvents[0].provenance).toBe('user_entered_unverified');
+  });
+
+  it('revokes only blob preview URLs safely', () => {
+    const revokeSpy = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+    const count = revokeEvidencePreviewUrls([
+      { id: '1', previewUrl: 'blob:https://example.test/1' },
+      { id: '2', previewUrl: 'https://example.test/ignored' },
+      { id: '3', previewUrl: null },
+    ]);
+    expect(count).toBe(1);
+    expect(revokeSpy).toHaveBeenCalledWith('blob:https://example.test/1');
+    revokeSpy.mockRestore();
   });
 });

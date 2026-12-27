@@ -829,7 +829,15 @@
     "eyebrow": "NFSA / PDS Documentation Workspace",
     "badge": "No account required · Local-only evidence",
     "title": "PDS ePoS Transaction Failure & Ration Denial Case Builder",
-    "subtitle": "Document failed biometric or OTP transactions, quantity discrepancies, ONORC portability issues, receipts, and official grievance routes without uploading personal files to our servers."
+    "subtitle": "Document failed biometric or OTP transactions, quantity discrepancies, ONORC portability issues, receipts, and official grievance routes without uploading personal files to our servers.",
+    "subtitlePlain": "Write down what happened at the ration shop without sharing Aadhaar or passwords, check which office handles your problem, keep photos private on your device, and prepare a summary to take to the official portal.",
+    "resetFilters": "Reset filters",
+    "tabs": {
+      "builder": "1. Case Builder & Routes",
+      "sources": "2. Official Sources & Search",
+      "evidence": "3. Evidence, Process History & Checklist",
+      "summary": "4. Summary, Export & Review"
+    }
   },
   "toiletAuditNetwork": {
     "eyebrow": "Civic Sanitation Audit Network · #4317",
