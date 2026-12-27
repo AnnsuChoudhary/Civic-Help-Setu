@@ -1,127 +1,435 @@
-.excavation-support .container {
-  max-width: 840px;
-  line-height: 1.6;
+.rex-trk-page {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  color: var(--text-primary, #17243b);
+  overflow-x: clip;
+}
+
+.rex-trk-page *,
+.rex-trk-page *::before,
+.rex-trk-page *::after {
+  box-sizing: border-box;
+}
+
+.rex-trk-top-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+  font-size: 0.92rem;
+}
+
+.rex-trk-top-links a,
+.rex-trk-ext-link {
+  color: #0b5d56;
+  font-weight: 600;
+  text-decoration: underline;
   overflow-wrap: anywhere;
 }
-.excavation-support h1 {
-  font-size: clamp(1.65rem, 5vw, 2.5rem);
+
+.rex-trk-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
 }
-.excavation-support h2 {
-  font-size: 1.3rem;
-  margin: 0 0 0.5rem;
-}
-.excavation-support article,
-.excavation-support .excavation-plan {
-  border: 1px solid var(--border-main, #94a3b8);
-  border-left: 5px solid #0f9488;
-  border-radius: 0.8rem;
-  margin-block: 1rem;
-  padding: 1rem;
-}
-.excavation-support .excavation-filters {
+
+.rex-trk-stack {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr));
   gap: 1rem;
+  min-width: 0;
 }
-.excavation-support label,
-.excavation-support summary {
-  display: block;
-  margin-block: 0.65rem;
+
+.rex-trk-card {
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-main, #cbd5e1);
+  border-radius: 0.85rem;
+  padding: 1.15rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rex-trk-mini-card {
+  background: var(--bg-subtle, #f8fafc);
+  border: 1px solid var(--border-main, #cbd5e1);
+  border-radius: 0.7rem;
+  padding: 0.9rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rex-trk-tier-active {
+  border-color: #0b5d56;
+  box-shadow: 0 0 0 1px #0b5d56;
+}
+
+.rex-trk-source-card {
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-main, #cbd5e1);
+  border-left: 4px solid #0b5d56;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rex-trk-source-card.is-stale {
+  border-left-color: #b45309;
+  background: #fffbeb;
+}
+
+.rex-trk-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.rex-trk-tab {
+  min-height: 44px;
+  padding: 0.6rem 0.95rem;
+  border: 1px solid #94a3b8;
+  border-radius: 0.65rem;
+  background: #ffffff;
+  color: #17243b;
+  font: inherit;
   font-weight: 600;
-}
-.excavation-support summary {
-  display: list-item;
   cursor: pointer;
+  max-width: 100%;
+  text-align: left;
 }
-.excavation-support :is(input:not([type='checkbox']), textarea, select) {
+
+.rex-trk-tab.is-active {
+  background: #0b5d56;
+  color: #ffffff;
+  border-color: #0b5d56;
+}
+
+.rex-trk-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 0.85rem;
+}
+
+.rex-trk-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 0.85rem;
+}
+
+.rex-trk-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 0.85rem;
+}
+
+.rex-trk-tier-grid,
+.rex-trk-journey-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 0.85rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+}
+
+.rex-trk-page label {
   display: block;
-  box-sizing: border-box;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.rex-trk-page input:not([type='checkbox']),
+.rex-trk-page select,
+.rex-trk-page textarea {
+  display: block;
   width: 100%;
   min-width: 0;
   min-height: 44px;
-  background: #fff;
-  color: #17243b;
+  padding: 0.55rem 0.7rem;
   font: inherit;
-  padding: 0.5rem;
+  color: #17243b;
+  background: #ffffff;
   border: 1px solid #64748b;
   border-radius: 0.5rem;
 }
-.excavation-support input[type='checkbox'] {
-  height: 1.1rem;
-  width: 1.1rem;
-  margin-right: 0.6rem;
+
+.rex-trk-page textarea {
+  min-height: 84px;
+  resize: vertical;
 }
-.excavation-support button {
-  padding: 0.65rem 0.9rem;
-  min-height: 44px;
-  background: #075c58;
-  color: white;
-  border: 0;
-  border-radius: 0.5rem;
-  font: inherit;
-  cursor: pointer;
-  margin: 0.25rem 0.35rem 0.25rem 0;
-  max-width: 100%;
-  overflow-wrap: anywhere;
-}
-.excavation-support button:disabled {
-  background: #505967;
-  cursor: not-allowed;
-}
-.excavation-support a {
-  text-decoration: underline;
-  color: inherit;
-}
-.excavation-support fieldset {
+
+.rex-trk-fieldset {
+  border: 1px solid var(--border-main, #cbd5e1);
+  border-radius: 0.65rem;
+  padding: 0.85rem;
+  margin: 0.85rem 0;
   min-width: 0;
-  padding: 0.65rem;
 }
-.excavation-support :focus-visible {
-  outline: 3px solid #0284c7;
-  outline-offset: 3px;
+
+.rex-trk-fieldset legend {
+  font-weight: 700;
+  padding: 0 0.35rem;
 }
-.excavation-support pre {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+
+.rex-trk-check-list,
+.rex-trk-evidence-list,
+.rex-trk-plain-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.65rem 0 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.rex-trk-check-label {
+  display: flex !important;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-weight: 500 !important;
+  cursor: pointer;
+}
+
+.rex-trk-check-label input[type='checkbox'] {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+
+.rex-trk-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 0.85rem 0;
+}
+
+.rex-trk-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.6rem 1rem;
+  border-radius: 0.55rem;
   font: inherit;
-}
-.excavation-support img {
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
   max-width: 100%;
+  overflow-wrap: anywhere;
 }
-.excavation-print {
-  display: none;
+
+.rex-trk-btn-primary {
+  background: #0b5d56;
+  color: #ffffff;
 }
-@media print {
-  .excavation-support .excavation-print {
-    display: block;
-  }
-  .excavation-support .excavation-cite {
-    display: none;
-  }
-  .excavation-support
-    :is(
-      button,
-      details,
-      .excavation-filters,
-      .excavation-plan img,
-      .excavation-plan label,
-      .excavation-plan fieldset
-    ) {
-    display: none;
-  }
+
+.rex-trk-btn-secondary {
+  background: #1e3a5f;
+  color: #ffffff;
 }
-@media print {
-  .excavation-support .excavation-plan[data-reviewed='false'],
-  .excavation-support .excavation-plan [role='status'] {
-    display: none;
-  }
+
+.rex-trk-btn-ghost {
+  background: #ffffff;
+  color: #17243b;
+  border-color: #64748b;
 }
-.excavation-support .excavation-status {
+
+.rex-trk-btn:disabled {
+  background: #64748b;
+  color: #ffffff;
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.rex-trk-banner {
+  border-radius: 0.65rem;
+  padding: 0.85rem 1rem;
+  margin: 0.75rem 0;
+  border: 1px solid #cbd5e1;
+  overflow-wrap: anywhere;
+}
+
+.rex-trk-banner-info {
+  background: #f0f9ff;
+  border-color: #0284c7;
+  color: #0c4a6e;
+}
+
+.rex-trk-banner-caution {
+  background: #fffbeb;
+  border-color: #d97706;
+  color: #78350f;
+}
+
+.rex-trk-banner-danger {
+  background: #fef2f2;
+  border-color: #dc2626;
+  color: #7f1d1d;
+}
+
+.rex-trk-banner-success {
+  background: #ecfdf5;
+  border-color: #059669;
+  color: #064e3b;
+}
+
+.rex-trk-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.45rem;
+}
+
+.rex-trk-badge {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
   font-weight: 700;
 }
-.excavation-support .excavation-cite {
-  font-size: 0.9rem;
+
+.rex-trk-badge-tier {
+  background: #e2e8f0;
+  color: #0f172a;
 }
-.excavation-support .excavation-plan {
-  border-left-color: #c67c12;
+
+.rex-trk-badge-info {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+.rex-trk-badge-danger {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.rex-trk-status-verified {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.rex-trk-status-partial,
+.rex-trk-status-missing,
+.rex-trk-status-unavailable_state_specific,
+.rex-trk-status-unverified {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.rex-trk-status-conflicting,
+.rex-trk-status-unsupported,
+.rex-trk-status-retired {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.rex-trk-dl {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.65rem 0;
+}
+
+.rex-trk-dl dt {
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-top: 0.35rem;
+}
+
+.rex-trk-dl dd {
+  margin: 0;
+}
+
+.rex-trk-row-between {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.rex-trk-toolbar-spaced {
+  margin: 0.75rem 0;
+}
+
+.rex-trk-bullet-list {
+  margin: 0.45rem 0 0 1.25rem;
+  padding: 0;
+}
+
+.rex-trk-muted {
+  color: #475569;
+  font-size: 0.92rem;
+}
+
+.rex-trk-status-line {
+  font-weight: 600;
+  color: #0b5d56;
+  margin: 0.5rem 0;
+}
+
+.rex-trk-evidence-item {
+  border: 1px solid #cbd5e1;
+  border-radius: 0.65rem;
+  padding: 0.75rem;
+  background: #f8fafc;
+}
+
+.rex-trk-preview-img {
+  max-width: 100%;
+  max-height: 220px;
+  border-radius: 0.4rem;
+  margin-top: 0.5rem;
+  border: 1px solid #cbd5e1;
+}
+
+.rex-trk-upload-row {
+  margin-top: 0.75rem;
+}
+
+.rex-trk-confirm-box {
+  margin: 0.9rem 0;
+  padding: 0.75rem;
+  border: 1px solid #94a3b8;
+  border-radius: 0.6rem;
+  background: #f8fafc;
+}
+
+.rex-trk-form-stack {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.rex-trk-subsection {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #cbd5e1;
+}
+
+.rex-trk-page :focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 2px;
+}
+
+.rex-trk-low-bandwidth .rex-trk-card,
+.rex-trk-low-bandwidth .rex-trk-mini-card {
+  box-shadow: none;
+  border-radius: 0.35rem;
+}
+
+@media (max-width: 768px) {
+  .rex-trk-grid-2,
+  .rex-trk-grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media print {
+  .rex-trk-no-print {
+    display: none !important;
+  }
 }
