@@ -544,7 +544,7 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
     retention: 'Only stored with explicit user consent; supports clearing and full purge on consent withdrawal',
     consentRequired: true,
-    description: 'Consent-gated local migrant worker ration portability exception checklist, non-sensitive context, and user-entered chronology (zero Aadhaar, ration card numbers, OTPs, passwords, bank/IFSC, or document uploads)'
+    description: 'Consent-gated local migrant worker ration portability exception checklist, non-sensitive context, and user-entered chronology (zero national IDs, ration card numbers, OTPs, passwords, bank/IFSC, or document uploads)'
   },
   'chs_gig_worker_journey_v1': {
     owner: 'Civic/GigWorkerJourney',
@@ -712,7 +712,7 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
     retention: 'Only stored with explicit user consent; cleared on reset or consent withdrawal',
     consentRequired: true,
-    description: 'Consent-gated, redacted local draft, checklist progress, user-entered incident chronology, and review overlay for Animal Bite First-Response and Care Locator (no passwords, OTPs, Aadhaar/PAN, phone numbers, emails, or bank details)'
+    description: 'Consent-gated, redacted local draft, checklist progress, user-entered incident chronology, and review overlay for Animal Bite First-Response and Care Locator (no passwords, OTPs, national IDs/PAN, phone numbers, emails, or bank details)'
   },
   'chs_utility_meter_evidence_v1': {
     owner: 'Civic/UtilityMeterEvidenceWorkspace',
@@ -888,7 +888,15 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
     retention: 'Only stored when explicit device-local consent is enabled; supports clear, sanitized export, and full purge on consent withdrawal',
     consentRequired: true,
-    description: 'Consent-gated sanitized apprenticeship certificate verification and correction checklist, masked references, provider-change metadata, and acknowledgement chronology (zero Aadhaar, PAN, bank/IFSC, passwords, OTPs, or certificate QR secrets)'
+    description: 'Consent-gated sanitized apprenticeship certificate verification and correction checklist, masked references, provider-change metadata, and acknowledgement chronology (zero national IDs, PAN, bank/IFSC, passwords, OTPs, or certificate QR secrets)'
+  },
+  'chs_anganwadi_supply_v1': {
+    owner: 'Features/AnganwadiSupplyNavigator',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Stored locally per user/guest scope; supports immediate per-user clear and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Per-user isolated Anganwadi service/supply gap checklist, non-identifying observation notes, process chronology, and evidence metadata inventory (zero child names, mother names, national IDs, health/MUAC records, raw files, passwords, or OTPs)'
   },
   'chs_school_tc_delay_escalation_v1': {
     owner: 'Features/SchoolTransferCertificateEscalation',
@@ -896,7 +904,7 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
     retention: 'Only stored when explicit device-local consent is enabled; supports export, clear, and full purge on consent withdrawal',
     consentRequired: true,
-    description: 'Consent-gated local draft for school TC delay follow-up: jurisdiction selection, checklist progress, non-official follow-up notes, and redacted enquiry prep (zero Aadhaar, PAN, OTPs, passwords, bank credentials, phones, emails, or student IDs)'
+    description: 'Consent-gated local draft for school TC delay follow-up: jurisdiction selection, checklist progress, non-official follow-up notes, and redacted enquiry prep (zero national IDs, PAN, OTPs, passwords, bank credentials, phones, emails, or student IDs)'
   },
   'chs_school_meal_oversight_v1': {
     owner: 'Features/SchoolMealOversightPortal',
@@ -904,7 +912,7 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
     retention: 'Stored locally per user/guest scope; supports immediate per-user clear and full purge on consent withdrawal',
     consentRequired: true,
-    description: 'Per-user isolated midday meal availability/menu/hygiene observation draft, follow-up chronology, and evidence metadata inventory (zero student names, class/roll numbers, parent phones, Aadhaar, raw files, passwords, or OTPs)'
+    description: 'Per-user isolated midday meal availability/menu/hygiene observation draft, follow-up chronology, and evidence metadata inventory (zero student names, class/roll numbers, parent phones, national IDs, raw files, passwords, or OTPs)'
   }
 };
 

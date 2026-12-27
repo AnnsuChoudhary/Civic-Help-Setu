@@ -177,6 +177,8 @@ export const ROUTE_PATTERNS = [
   '/public-childcare-explorer',
   '/childcare-facility-explorer',
   '/services/public-childcare-explorer',
+  '/anganwadi-supply-navigator',
+  '/anganwadi-supply-monitor',
   '/school-midday-meal-oversight',
   '/school-meal-oversight',
   '/services/school-midday-meal-oversight',

@@ -114,6 +114,7 @@
     "labourRightsScenario": "Labour Rights Scenario Engine",
     "parkingFeeDispute": "Parking Fee & Receipt Check",
     "pdsEposCaseBuilder": "PDS ePoS & Ration Denial",
+    "anganwadiSupplyNavigator": "Anganwadi Service & Nutrition Navigator",
     "schoolMealOversight": "School Midday Meal Oversight",
     "stormwaterAccountability": "Stormwater Accountability",
     "cooperativeHousing": "Cooperative Housing & Registrar",
@@ -1157,6 +1158,20 @@
     "unavailableTitle": "Official notice source feed is temporarily unavailable.",
     "staleTitle": "Stale-data warning: some sources are past their 90-day review window.",
     "summaryReady": "Draft enquiry template ready for your review. Nothing was sent."
+  },
+  "anganwadiSupplyNavigator": {
+    "eyebrow": "ICDS / Saksham Anganwadi Documentation Workspace",
+    "badge": "No account required · Local-only evidence",
+    "title": "Anganwadi Service Delivery & Nutrition Supply Monitoring Navigator",
+    "subtitle": "Compare scheduled Anganwadi services and nutrition supplies, keep private local evidence, map Central/State/District/Municipal/Institutional responsibilities, and prepare reviewed follow-up summaries.",
+    "subtitlePlain": "Check which Anganwadi service or meal was disrupted, keep child details and Aadhaar out of this page, strip photo metadata on your device, and locate the right block, district, or state office.",
+    "resetFilters": "Reset filters",
+    "tabs": {
+      "builder": "1. Navigator & Authority Map",
+      "sources": "2. Official Sources & Appeals",
+      "evidence": "3. Private Evidence & Checklist",
+      "summary": "4. Summary, Export & Review"
+    }
   },
   "communityPondEncroachment": {
     "eyebrow": "Civic Waterbody Evidence & Follow-Up",
