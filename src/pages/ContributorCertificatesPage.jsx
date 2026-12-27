@@ -114,7 +114,7 @@ export default function ContributorCertificatesPage() {
   const leaderboard = useMemo(() => buildLeaderboard(snapshot.pullRequests || []), [snapshot.pullRequests]);
   const filteredContributors = useMemo(() => {
     const normalized = query.trim().replace(/^@/, '').toLowerCase();
-    return normalized ? leaderboard.filter((item) => item.login.toLowerCase().includes(normalized)) : leaderboard;
+    return normalized ? leaderboard.filter((item) => item.login.toLowerCase().includes(normalized) || item.pullRequests.some((pr) => String(pr.number).includes(normalized) || pr.title.toLowerCase().includes(normalized) || pr.labels.some((label) => label.toLowerCase().includes(normalized)))) : leaderboard;
   }, [leaderboard, query]);
 
   const totalMergedPRs = (snapshot.pullRequests || []).filter((pr) => isHumanLogin(pr.login)).length;
