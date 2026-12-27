@@ -19,7 +19,7 @@ import { NON_ACCREDITATION_NOTICE } from '../services/contributorCertificateServ
 import './ContributorCertificatesPage.css';
 
 const REPO_URL = `https://github.com/${REPO_OWNER}/${REPO_NAME}`;
-const BOT_PATTERNS = [/\\[bot\\]$/i, /^dependabot/i, /^renovate/i, /^github-actions/i, /^allcontributors/i, /^codecov/i];
+const BOT_PATTERNS = [/\[bot\]$/i, /^dependabot/i, /^renovate/i, /^github-actions/i, /^allcontributors/i, /^codecov/i];
 
 const CERTIFICATE_TIERS = [
   { id: 'starter', name: 'First Contribution', min: 1, max: 2, title: 'Contributor Certificate', description: 'Recognizes the first verified merged contribution to Civic Help Setu.', icon: Award, tone: 'bronze' },
