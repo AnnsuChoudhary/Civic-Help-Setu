@@ -183,9 +183,10 @@ export default function ContributorCertificatesPage() {
                       <button
                         type="button"
                         className="ccp-view-certificate"
-                        onClick={() => setSelectedCertificate(contributor)}
-                        aria-label={`View ${contributor.login}'s certificate`}
-                        title="View certificate"
+                        onClick={() => isVerifiedSnapshot && setSelectedCertificate(contributor)}
+                        disabled={!isVerifiedSnapshot}
+                        aria-label={isVerifiedSnapshot ? `View ${contributor.login}'s certificate` : 'Certificate preview unavailable until GitHub sync completes'}
+                        title={isVerifiedSnapshot ? 'View certificate' : 'Complete GitHub sync to unlock certificate'}
                       >
                         <Eye size={16} aria-hidden="true" />
                         <span>View certificate</span>
@@ -239,29 +240,43 @@ export default function ContributorCertificatesPage() {
       {selectedCertificate && (() => {
         const certificate = selectedCertificate;
         const CertificateIcon = certificate.tier?.icon || Award;
+        const issuedOn = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+        const certificateRef = 'CHS-' + new Date().getFullYear() + '-' + certificate.login.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
         return (
           <div className="ccp-certificate-modal-backdrop" role="presentation" onMouseDown={(event) => {
             if (event.target === event.currentTarget) setSelectedCertificate(null);
           }}>
-            <section className={`ccp-certificate-modal ccp-certificate-${certificate.tier?.tone || 'pending'}`} role="dialog" aria-modal="true" aria-labelledby="ccp-preview-title">
+            <section className={"ccp-certificate-modal ccp-certificate-" + (certificate.tier?.tone || "pending")} role="dialog" aria-modal="true" aria-labelledby="ccp-preview-title">
               <button type="button" className="ccp-certificate-modal-close" onClick={() => setSelectedCertificate(null)} aria-label="Close certificate preview"><X size={20} /></button>
-              <div className="ccp-preview-topline"><span>CIVIC HELP SETU</span><span>CONTRIBUTOR RECOGNITION</span></div>
-              <div className="ccp-preview-emblem"><CertificateIcon size={38} /></div>
-              <p className="ccp-preview-kicker">CERTIFICATE OF APPRECIATION</p>
-              <h2 id="ccp-preview-title">{certificate.tier?.title || 'Contributor Certificate'}</h2>
-              <p className="ccp-preview-presented">This recognition is proudly presented to</p>
-              <strong className="ccp-preview-recipient">@{certificate.login}</strong>
-              <p className="ccp-preview-description">{certificate.tier?.description || 'In recognition of a contribution to Civic Help Setu.'}</p>
-              <div className="ccp-preview-count"><strong>{certificate.commits.toLocaleString()}</strong><span>verified repository commit contributions</span></div>
-              <div className="ccp-preview-signature">
-                <span className="ccp-owner-signature-script">Esha Jha</span>
-                <span className="ccp-owner-signature-rule" />
-                <strong>Esha Jha</strong>
-                <small>Repository Owner · Civic Help Setu</small>
+              <div className="ccp-formal-certificate">
+                <div className="ccp-certificate-inner-border" />
+                <div className="ccp-certificate-corner ccp-corner-tl">✦</div><div className="ccp-certificate-corner ccp-corner-tr">✦</div>
+                <div className="ccp-certificate-corner ccp-corner-bl">✦</div><div className="ccp-certificate-corner ccp-corner-br">✦</div>
+                <header className="ccp-formal-header">
+                  <div className="ccp-formal-brand-mark"><ShieldCheck size={28} /></div>
+                  <div className="ccp-formal-brand">CIVIC HELP SETU</div>
+                  <div className="ccp-formal-subbrand">OPEN-SOURCE CIVIC TECHNOLOGY</div>
+                  <div className="ccp-formal-rule"><span>✧</span></div>
+                </header>
+                <p className="ccp-formal-kicker">CERTIFICATE OF RECOGNITION</p>
+                <h2 id="ccp-preview-title">{certificate.tier?.title || "Contributor Certificate"}</h2>
+                <p className="ccp-formal-presented">This certificate is proudly presented to</p>
+                <strong className="ccp-formal-recipient">{certificate.login}</strong>
+                <p className="ccp-formal-body">In grateful recognition of your valuable contribution to the Civic Help Setu open-source project. Your efforts help make civic information and public services more accessible to everyone.</p>
+                <div className="ccp-formal-achievement">
+                  <div className="ccp-formal-award-icon"><CertificateIcon size={30} /></div>
+                  <div><strong>{certificate.commits.toLocaleString()}</strong><span>GITHUB REPOSITORY COMMITS</span></div>
+                </div>
+                <p className="ccp-formal-tier">{certificate.tier?.name || "Contributor"} · Commit-based recognition</p>
+                <div className="ccp-formal-footer">
+                  <div className="ccp-formal-signature"><span className="ccp-owner-signature-script">Esha Jha</span><span className="ccp-formal-signature-line" /><strong>Esha Jha</strong><small>Repository Owner</small></div>
+                  <div className="ccp-formal-seal"><span>✦</span><strong>COMMUNITY</strong><small>RECOGNITION</small></div>
+                  <div className="ccp-formal-date"><strong>{issuedOn}</strong><span>DATE OF ISSUE</span><small>{certificateRef}</small></div>
+                </div>
+                <p className="ccp-formal-disclaimer">{NON_ACCREDITATION_NOTICE}</p>
               </div>
-              <p className="ccp-preview-disclaimer">{NON_ACCREDITATION_NOTICE}</p>
               <div className="ccp-preview-actions">
-                <button type="button" className="ccp-btn ccp-btn-primary" onClick={() => window.print()}><Printer size={16} /> Print certificate</button>
+                <button type="button" className="ccp-btn ccp-btn-primary" onClick={() => window.print()}><Printer size={16} /> Print / Save as PDF</button>
                 <button type="button" className="ccp-btn ccp-btn-secondary" onClick={() => setSelectedCertificate(null)}>Close preview</button>
               </div>
             </section>
