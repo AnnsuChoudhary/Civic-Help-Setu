@@ -49,6 +49,14 @@ describe('stormwater accountability — service discovery & official-link regres
     expect(enLocale.nav.stormwaterAccountability).toBe('Stormwater Accountability');
     expect(enLocale.stormwaterAccountability.title).toBeTruthy();
 
+    for (const code of ['hi', 'bn', 'ta']) {
+      const loc = JSON.parse(readFileSync(join(ROOT, `src/locales/${code}.json`), 'utf8'));
+      expect(loc.nav.stormwaterAccountability).toBeTruthy();
+      expect(loc.nav.stormwaterAccountability).not.toBe(enLocale.nav.stormwaterAccountability);
+      expect(loc.stormwaterAccountability.title).toBeTruthy();
+      expect(loc.stormwaterAccountability.title).not.toBe(enLocale.stormwaterAccountability.title);
+    }
+
     const rules = readFileSync(join(ROOT, 'firebase/firestore.rules'), 'utf8');
     expect(rules).toContain('match /stormwaterSourceReviews/{recordId}');
     expect(rules).toContain('match /stormwaterCorrectionReports/{receiptCode}');

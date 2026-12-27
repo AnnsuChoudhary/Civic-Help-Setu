@@ -17,6 +17,8 @@ import { useOptionalAuth } from '../../context/AuthContext';
 import {
   ACCOUNTABILITY_STAGES,
   ACCOUNTABILITY_STAGE_LABELS,
+  APPEAL_TARGETS,
+  APPEAL_TARGET_LABELS,
   AUTHORITY_LEVELS,
   AUTHORITY_LEVEL_LABELS,
   CORRECTION_ISSUE_LABELS,
@@ -33,6 +35,8 @@ import {
   RECORD_CATEGORIES,
   RECORD_CATEGORY_LABELS,
   RELATED_INTERNAL_ROUTES,
+  SUBMISSION_KINDS,
+  SUBMISSION_KIND_LABELS,
   VERIFICATION_STATUSES,
   VERIFICATION_STATUS_LABELS,
   WORKSPACE_TAB_IDS,
@@ -53,6 +57,7 @@ import {
   formatFileSize,
   loadScopedDraft,
   processEvidenceFile,
+  revokeEvidencePreviewUrls,
   saveScopedDraft,
 } from '../../services/stormwaterEvidenceService';
 import {
@@ -60,6 +65,7 @@ import {
   submitStormwaterCorrection,
 } from '../../services/stormwaterAccountabilityClient';
 import { safeHttpUrl } from '../../utils/safeContent';
+import { getServiceFallbackStatus } from '../../utils/translationCoverage';
 import StormwaterSourceReviewQueue from './StormwaterSourceReviewQueue';
 import './stormwaterAccountability.css';
 
@@ -82,6 +88,7 @@ const EMPTY_DRAFT = {
 const INITIAL_FILTERS = {
   query: '',
   authorityLevel: 'all',
+  localAuthority: 'all',
   state: 'all',
   category: 'all',
   verificationStatus: 'all',
@@ -96,8 +103,7 @@ function badgeTone(status, isStale) {
   return 'sw-badge sw-badge--muted';
 }
 
-export default function StormwaterAccountabilityWorkspace() {
-  const languageCtx = useContext(LanguageContext);
+function StormwaterAccountabilityInner({ userId, languageCtx }) {
   const t = useCallback(
     (key, fallback) => {
       const val = languageCtx?.t?.(key);
@@ -106,11 +112,14 @@ export default function StormwaterAccountabilityWorkspace() {
     [languageCtx]
   );
 
-  const auth = useOptionalAuth();
-  const userId = auth?.user?.id || auth?.user?.uid || null;
+  const activeLanguage = languageCtx?.language || 'en';
+  const translationFallback = useMemo(
+    () => getServiceFallbackStatus(activeLanguage),
+    [activeLanguage]
+  );
 
   const [activeTab, setActiveTab] = useState('sources');
-  const [plainLanguage, setPlainLanguage] = useState(false);
+  const [plainLanguage, setPlainLanguage] = useState(Boolean(languageCtx?.isPlainLanguage));
   const [lowBandwidth, setLowBandwidth] = useState(false);
   const [announcement, setAnnouncement] = useState('');
 
@@ -133,13 +142,16 @@ export default function StormwaterAccountabilityWorkspace() {
   const [saveMessage, setSaveMessage] = useState('');
 
   // Summary review gate
-  const [summaryText, setSummaryText] = useState('');
+  const [editedSummaryText, setEditedSummaryText] = useState('');
   const [summaryEdited, setSummaryEdited] = useState(false);
   const [reviewConfirmed, setReviewConfirmed] = useState(false);
   const [exportStatus, setExportStatus] = useState('');
 
-  // Correction form
+  // Correction & appeal form
   const [corrForm, setCorrForm] = useState({
+    submissionKind: 'source_correction',
+    appealTarget: 'authority_mapping',
+    expectedClassification: '',
     recordId: 'SW-NAT-NDMA-001',
     issueType: 'outdated_authority_or_ward',
     note: '',
@@ -148,56 +160,76 @@ export default function StormwaterAccountabilityWorkspace() {
   const [corrState, setCorrState] = useState({ status: 'idle', message: '', receiptCode: '' });
 
   const tabRefs = useRef([]);
+  const evidenceItemsRef = useRef(evidenceItems);
+
+  useEffect(() => {
+    evidenceItemsRef.current = evidenceItems;
+  }, [evidenceItems]);
+
+  useEffect(() => {
+    return () => {
+      revokeEvidencePreviewUrls(evidenceItemsRef.current);
+    };
+  }, []);
 
   const announce = useCallback((msg) => {
     setAnnouncement(msg);
   }, []);
 
-  // Re-scope local draft when authenticated user changes (prevents cross-user leakage)
-  useEffect(() => {
-    const stored = loadScopedDraft(userId);
-    setDraft(stored?.draft || EMPTY_DRAFT);
-    setCheckedIds(stored?.checkedIds || []);
-    setEvidenceItems([]);
-    setSummaryEdited(false);
-    setReviewConfirmed(false);
-  }, [userId]);
+  const applyCatalogResponse = useCallback(
+    (res) => {
+      if (!res.ok) {
+        const bundled = getStormwaterCatalog();
+        setCatalogRecords(bundled.records);
+        setLiveReviewStatus('unavailable');
+        if (res.code === 'NETWORK_ERROR') {
+          setCatalogStatus('network_error');
+          setCatalogNotice(
+            `${res.message} Check your internet connection and retry, or continue preparing your offline draft using bundled reference sources.`
+          );
+        } else {
+          setCatalogStatus('server_error');
+          setCatalogNotice(
+            `Server returned HTTP ${res.status || 'error'}. Showing bundled baseline records; retry later or verify directly on the official government portals.`
+          );
+        }
+        announce('Live catalog unreachable; showing bundled public reference records.');
+        return;
+      }
 
-  const loadCatalog = useCallback(async () => {
+      const remoteRecords = Array.isArray(res.data?.records) ? res.data.records : [];
+      setCatalogRecords(remoteRecords.length > 0 ? remoteRecords : getStormwaterCatalog().records);
+      setLiveReviewStatus(res.data?.liveReviewStatus || 'unavailable');
+      setCatalogStatus(res.data?.liveReviewStatus === 'connected' ? 'ready' : 'partial');
+      if (res.data?.liveReviewStatus !== 'connected') {
+        setCatalogNotice(
+          'Live maintainer review overlay is currently unavailable; showing verified baseline records with client-side freshness checks.'
+        );
+      } else {
+        setCatalogNotice('');
+      }
+      announce(`Loaded ${remoteRecords.length} stormwater accountability reference records.`);
+    },
+    [announce]
+  );
+
+  const handleRefreshCatalog = useCallback(async () => {
     setCatalogStatus('loading');
     setCatalogNotice('');
     const res = await fetchStormwaterCatalog();
-
-    if (!res.ok) {
-      const bundled = getStormwaterCatalog();
-      setCatalogRecords(bundled.records);
-      setLiveReviewStatus('unavailable');
-      if (res.code === 'NETWORK_ERROR') {
-        setCatalogStatus('network_error');
-        setCatalogNotice(res.message);
-      } else {
-        setCatalogStatus('server_error');
-        setCatalogNotice(
-          `Server returned an error (${res.status || 'unknown'}). Showing bundled reference records instead.`
-        );
-      }
-      announce('Live catalog unreachable; showing bundled public reference records.');
-      return;
-    }
-
-    const remoteRecords = Array.isArray(res.data?.records) ? res.data.records : [];
-    setCatalogRecords(remoteRecords.length > 0 ? remoteRecords : getStormwaterCatalog().records);
-    setLiveReviewStatus(res.data?.liveReviewStatus || 'unavailable');
-    setCatalogStatus(res.data?.liveReviewStatus === 'connected' ? 'ready' : 'partial');
-    if (res.data?.liveReviewStatus !== 'connected') {
-      setCatalogNotice('Live maintainer review overlay is currently unavailable; showing verified baseline records with freshness checks.');
-    }
-    announce(`Loaded ${remoteRecords.length} stormwater accountability reference records.`);
-  }, [announce]);
+    applyCatalogResponse(res);
+  }, [applyCatalogResponse]);
 
   useEffect(() => {
-    loadCatalog();
-  }, [loadCatalog]);
+    let cancelled = false;
+    (async () => {
+      const res = await fetchStormwaterCatalog();
+      if (!cancelled) applyCatalogResponse(res);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [applyCatalogResponse]);
 
   const uniqueStates = useMemo(() => {
     const set = new Set();
@@ -205,6 +237,14 @@ export default function StormwaterAccountabilityWorkspace() {
       if (row.jurisdiction?.state && !row.jurisdiction.state.toLowerCase().includes('all states')) {
         set.add(row.jurisdiction.state);
       }
+    }
+    return Array.from(set).sort();
+  }, [catalogRecords]);
+
+  const uniqueAuthorities = useMemo(() => {
+    const set = new Set();
+    for (const row of catalogRecords) {
+      if (row.issuingAuthority) set.add(row.issuingAuthority);
     }
     return Array.from(set).sort();
   }, [catalogRecords]);
@@ -239,20 +279,39 @@ export default function StormwaterAccountabilityWorkspace() {
     [draft, evidenceItems, selectedSourceRecords]
   );
 
-  useEffect(() => {
-    if (!summaryEdited) {
-      setSummaryText(generatedSummary);
-    }
-  }, [generatedSummary, summaryEdited]);
+  const displayedSummary = summaryEdited ? editedSummaryText : generatedSummary;
+
+  const summaryPiiScan = useMemo(
+    () => scanForProhibitedPii(displayedSummary),
+    [displayedSummary]
+  );
 
   const hasActiveFilters =
     Boolean(filters.query.trim()) ||
     filters.authorityLevel !== 'all' ||
+    filters.localAuthority !== 'all' ||
     filters.state !== 'all' ||
     filters.category !== 'all' ||
     filters.verificationStatus !== 'all' ||
     filters.hideStale ||
     filters.sortBy !== 'relevance';
+
+  const handleResetFilters = () => {
+    setFilters(INITIAL_FILTERS);
+    announce('Filters reset without changing your draft, checklist, or selected sources.');
+  };
+
+  const openClassificationAppeal = (appealTarget, contextNote = '') => {
+    setCorrForm((prev) => ({
+      ...prev,
+      submissionKind: 'classification_appeal',
+      appealTarget,
+      issueType: appealTarget === 'authority_mapping' ? 'outdated_authority_or_ward' : 'misclassified_drainage_network',
+      note: contextNote || prev.note,
+    }));
+    setActiveTab('correction');
+    announce(`Opened appeal form for ${APPEAL_TARGET_LABELS[appealTarget] || appealTarget}.`);
+  };
 
   const handleTabKeyDown = (event, index) => {
     const total = WORKSPACE_TAB_IDS.length;
@@ -297,7 +356,10 @@ export default function StormwaterAccountabilityWorkspace() {
   const handleSaveDraft = () => {
     const res = saveScopedDraft(userId, { draft, checkedIds });
     if (res.saved) {
-      const msg = `Draft saved locally on this device (${userId ? 'account-scoped' : 'guest session'}).`;
+      const piiNote = draftPiiScan.hasPii
+        ? ' Warning: remove detected personal/payment details before copying or sharing externally.'
+        : '';
+      const msg = `Draft saved locally on this device (${userId ? 'account-scoped' : 'guest session'}).${piiNote}`;
       setSaveMessage(msg);
       announce(msg);
     } else {
@@ -307,24 +369,38 @@ export default function StormwaterAccountabilityWorkspace() {
   };
 
   const handleClearDraft = () => {
+    revokeEvidencePreviewUrls(evidenceItems);
     clearScopedDraft(userId);
     setDraft(EMPTY_DRAFT);
     setCheckedIds([]);
     setEvidenceItems([]);
     setSummaryEdited(false);
+    setEditedSummaryText('');
     setReviewConfirmed(false);
     setSaveMessage('Local draft and checklist cleared.');
     announce('Local draft and checklist cleared.');
   };
 
-  const handleCopySummary = async () => {
+  const guardSummaryExport = () => {
     if (!reviewConfirmed) {
-      setExportStatus('Confirm the review checkbox before copying your summary.');
-      announce('Confirm the review checkbox before copying your summary.');
-      return;
+      const msg = 'Confirm the review checkbox before copying, downloading, or printing your summary.';
+      setExportStatus(msg);
+      announce(msg);
+      return false;
     }
+    if (summaryPiiScan.hasPii) {
+      const msg = `Export blocked: personal or payment details detected (${summaryPiiScan.findings.map((f) => f.label).join(', ')}). Remove them from the summary first.`;
+      setExportStatus(msg);
+      announce(msg);
+      return false;
+    }
+    return true;
+  };
+
+  const handleCopySummary = async () => {
+    if (!guardSummaryExport()) return;
     const content = formatChecklistExport({
-      summaryText,
+      summaryText: displayedSummary,
       checklistItems: DEFAULT_CHECKLIST_ITEMS,
       checkedIds,
       sourceRecords: selectedSourceRecords,
@@ -339,12 +415,9 @@ export default function StormwaterAccountabilityWorkspace() {
   };
 
   const handleDownloadChecklist = () => {
-    if (!reviewConfirmed) {
-      setExportStatus('Confirm the review checkbox before downloading.');
-      return;
-    }
+    if (!guardSummaryExport()) return;
     const content = formatChecklistExport({
-      summaryText,
+      summaryText: displayedSummary,
       checklistItems: DEFAULT_CHECKLIST_ITEMS,
       checkedIds,
       sourceRecords: selectedSourceRecords,
@@ -362,9 +435,17 @@ export default function StormwaterAccountabilityWorkspace() {
     announce('Downloaded checklist text file.');
   };
 
+  const handlePrintChecklist = () => {
+    if (!guardSummaryExport()) return;
+    setExportStatus('Opening browser print dialog with full source provenance.');
+    window.print();
+  };
+
   const handleCorrectionSubmit = async (event) => {
     event.preventDefault();
-    const scan = scanForProhibitedPii(`${corrForm.note} ${corrForm.referenceUrl}`);
+    const scan = scanForProhibitedPii(
+      `${corrForm.note} ${corrForm.referenceUrl} ${corrForm.expectedClassification}`
+    );
     if (scan.hasPii) {
       const msg = `Remove personal or sensitive details (${scan.findings.map((f) => f.label).join(', ')}) before submitting.`;
       setCorrState({ status: 'error', message: msg, receiptCode: '' });
@@ -373,16 +454,37 @@ export default function StormwaterAccountabilityWorkspace() {
     }
 
     setCorrState({ status: 'loading', message: '', receiptCode: '' });
-    const res = await submitStormwaterCorrection(corrForm);
+    const payload =
+      corrForm.submissionKind === 'classification_appeal'
+        ? {
+            submissionKind: 'classification_appeal',
+            appealTarget: corrForm.appealTarget,
+            expectedClassification: corrForm.expectedClassification,
+            recordId: `AUTO-${corrForm.appealTarget.toUpperCase()}`,
+            issueType: corrForm.issueType,
+            note: corrForm.note,
+            referenceUrl: corrForm.referenceUrl,
+          }
+        : {
+            submissionKind: 'source_correction',
+            recordId: corrForm.recordId,
+            issueType: corrForm.issueType,
+            note: corrForm.note,
+            referenceUrl: corrForm.referenceUrl,
+          };
+
+    const res = await submitStormwaterCorrection(payload);
     if (!res.ok) {
       setCorrState({ status: 'error', message: res.message || 'Submission failed.', receiptCode: '' });
       announce(res.message || 'Correction request failed.');
       return;
     }
 
-    const msg = `Correction request queued (${res.data?.receiptCode}). No government complaint was submitted.`;
+    const msg = `${
+      corrForm.submissionKind === 'classification_appeal' ? 'Classification appeal' : 'Correction request'
+    } queued (${res.data?.receiptCode}). No government complaint was submitted.`;
     setCorrState({ status: 'success', message: msg, receiptCode: res.data?.receiptCode || '' });
-    setCorrForm((prev) => ({ ...prev, note: '', referenceUrl: '' }));
+    setCorrForm((prev) => ({ ...prev, note: '', referenceUrl: '', expectedClassification: '' }));
     announce(msg);
   };
 
@@ -390,9 +492,20 @@ export default function StormwaterAccountabilityWorkspace() {
     { id: 'sources', label: t('stormwaterAccountability.tabSources', 'Sources & Authorities') },
     { id: 'incident', label: t('stormwaterAccountability.tabIncident', 'Incident & Evidence') },
     { id: 'summary', label: t('stormwaterAccountability.tabSummary', 'Summary & Checklist') },
-    { id: 'correction', label: t('stormwaterAccountability.tabCorrection', 'Report Record Issue') },
+    { id: 'correction', label: t('stormwaterAccountability.tabCorrection', 'Correction & Appeals') },
     { id: 'review', label: t('stormwaterAccountability.tabReview', 'Maintainer Review') },
   ];
+
+  const printSnapshot = useMemo(
+    () =>
+      formatChecklistExport({
+        summaryText: displayedSummary,
+        checklistItems: DEFAULT_CHECKLIST_ITEMS,
+        checkedIds,
+        sourceRecords: selectedSourceRecords,
+      }),
+    [displayedSummary, checkedIds, selectedSourceRecords]
+  );
 
   return (
     <main className="sw-page" id="main-content">
@@ -413,7 +526,10 @@ export default function StormwaterAccountabilityWorkspace() {
               type="button"
               className="sw-btn"
               aria-pressed={plainLanguage}
-              onClick={() => setPlainLanguage((prev) => !prev)}
+              onClick={() => {
+                setPlainLanguage((prev) => !prev);
+                announce(`Plain language mode ${!plainLanguage ? 'enabled' : 'disabled'}.`);
+              }}
             >
               {plainLanguage ? 'Standard labels' : 'Plain language'}
             </button>
@@ -421,7 +537,10 @@ export default function StormwaterAccountabilityWorkspace() {
               type="button"
               className="sw-btn"
               aria-pressed={lowBandwidth}
-              onClick={() => setLowBandwidth((prev) => !prev)}
+              onClick={() => {
+                setLowBandwidth((prev) => !prev);
+                announce(`Low-bandwidth mode ${!lowBandwidth ? 'enabled' : 'disabled'}.`);
+              }}
             >
               {lowBandwidth ? 'Standard view' : 'Low-bandwidth mode'}
             </button>
@@ -444,13 +563,23 @@ export default function StormwaterAccountabilityWorkspace() {
                 'Connect resident observations, rainfall context checks, ward and inter-agency responsibility, work order tracking, and private evidence into an auditable civic preparation workflow.'
               )}
         </p>
+
+        {!lowBandwidth && (
+          <ol className="sw-journey" aria-label="Accountability workflow steps">
+            <li><strong>1. Discover:</strong> Search official portals &amp; verify freshness.</li>
+            <li><strong>2. Map Authority:</strong> Distinguish central, state, district, municipal &amp; utility roles.</li>
+            <li><strong>3. Prepare Evidence:</strong> Keep photos private &amp; strip EXIF locally.</li>
+            <li><strong>4. Review &amp; Export:</strong> Edit summary, verify review gate, leave to file.</li>
+            <li><strong>5. Follow-up &amp; Appeal:</strong> Track work orders or challenge wrong matches.</li>
+          </ol>
+        )}
       </header>
       <FloodplainGuide userId={userId} />
 
       <div className="sw-banner" role="note">
         <AlertTriangle size={18} aria-hidden="true" style={{ flexShrink: 0, marginTop: 2 }} />
         <div>
-          <strong>Safety & platform boundary:</strong> {PRIVACY_AND_BOUNDARY_NOTICES.safetyNotice}{' '}
+          <strong>Safety &amp; platform boundary:</strong> {PRIVACY_AND_BOUNDARY_NOTICES.safetyNotice}{' '}
           {PRIVACY_AND_BOUNDARY_NOTICES.nonSubmissionBanner}
         </div>
       </div>
@@ -458,7 +587,14 @@ export default function StormwaterAccountabilityWorkspace() {
       <div className="sw-banner sw-banner--info" role="note">
         <ShieldAlert size={18} aria-hidden="true" style={{ flexShrink: 0, marginTop: 2 }} />
         <div>
-          <strong>Language & legal notice:</strong> {PRIVACY_AND_BOUNDARY_NOTICES.translationNotice}
+          <strong>Language &amp; legal notice:</strong> {PRIVACY_AND_BOUNDARY_NOTICES.translationNotice}
+          {translationFallback.usesEnglishServiceFallback && (
+            <span>
+              {' '}
+              ({translationFallback.interfaceCoverage.percent}% UI labels translated for{' '}
+              <code>{translationFallback.language}</code>; official source text remains in English.)
+            </span>
+          )}
         </div>
       </div>
 
@@ -501,8 +637,17 @@ export default function StormwaterAccountabilityWorkspace() {
       >
         <section className="sw-panel">
           <div className="sw-hero-top">
-            <h2>Authoritative Sources, Freshness & Responsibility Matrix</h2>
-            <button type="button" className="sw-btn" onClick={loadCatalog} disabled={catalogStatus === 'loading'}>
+            <h2>
+              {plainLanguage
+                ? t('stormwaterAccountability.sourcesHeadingPlain', 'Verified Flood & Drain Offices (Check Before Filing)')
+                : t('stormwaterAccountability.sourcesHeading', 'Authoritative Sources, Freshness & Responsibility Matrix')}
+            </h2>
+            <button
+              type="button"
+              className="sw-btn"
+              onClick={handleRefreshCatalog}
+              disabled={catalogStatus === 'loading'}
+            >
               <RefreshCw size={15} aria-hidden="true" />
               Refresh records
             </button>
@@ -514,7 +659,12 @@ export default function StormwaterAccountabilityWorkspace() {
           )}
           {(catalogStatus === 'partial' || catalogStatus === 'network_error' || catalogStatus === 'server_error') && (
             <div className="sw-banner" role="status">
-              {catalogNotice}
+              <div style={{ flex: 1 }}>
+                {catalogNotice}{' '}
+                <button type="button" className="sw-btn" onClick={handleRefreshCatalog}>
+                  Retry live check
+                </button>
+              </div>
             </div>
           )}
 
@@ -543,6 +693,22 @@ export default function StormwaterAccountabilityWorkspace() {
                 {AUTHORITY_LEVELS.map((lvl) => (
                   <option key={lvl} value={lvl}>
                     {AUTHORITY_LEVEL_LABELS[lvl]}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="sw-field">
+              <label htmlFor="sw-filter-local-authority">Local / issuing authority</label>
+              <select
+                id="sw-filter-local-authority"
+                value={filters.localAuthority}
+                onChange={(e) => setFilters((prev) => ({ ...prev, localAuthority: e.target.value }))}
+              >
+                <option value="all">All issuing authorities</option>
+                {uniqueAuthorities.map((authName) => (
+                  <option key={authName} value={authName}>
+                    {authName}
                   </option>
                 ))}
               </select>
@@ -630,30 +796,42 @@ export default function StormwaterAccountabilityWorkspace() {
               <button
                 type="button"
                 className="sw-btn"
-                onClick={() => setFilters(INITIAL_FILTERS)}
+                onClick={handleResetFilters}
               >
-                Reset filters
+                {t('stormwaterAccountability.resetFilters', 'Reset filters')}
               </button>
             )}
           </div>
 
           {filteredRecords.length === 0 ? (
             <div className="sw-banner" role="status">
-              No source records matched your current filters. Clear or broaden your search phrase,
-              state, or verification filter.
+              <div style={{ flex: 1 }}>
+                <strong>No source records matched your current filters.</strong> Clear or broaden
+                your search phrase, authority, state, or verification filter to view official
+                channels. Resetting filters keeps your incident draft and checklist intact.{' '}
+                {hasActiveFilters && (
+                  <button type="button" className="sw-btn" onClick={handleResetFilters}>
+                    {t('stormwaterAccountability.resetFilters', 'Reset filters')}
+                  </button>
+                )}
+              </div>
             </div>
           ) : (
             <div className="sw-card-grid">
               {filteredRecords.map((record) => {
                 const safeUrl = safeHttpUrl(record.url);
+                const safeContactUrl = safeHttpUrl(record.contactDestination);
                 const selected = selectedSourceIds.includes(record.id);
                 const maxDays = FRESHNESS_MAX_AGE_DAYS[record.freshnessTier] ?? 90;
+                const isStale = Boolean(record.freshness?.isStale);
+                const cannotVerifyCurrent = !record.canDisplayAsCurrentVerified;
+
                 return (
                   <article key={record.id} className="sw-source-card">
                     <div className="sw-source-card__header">
                       <span className="sw-badge">{record.id}</span>
-                      <span className={badgeTone(record.verificationStatus, record.freshness?.isStale)}>
-                        {record.freshness?.isStale
+                      <span className={badgeTone(record.verificationStatus, isStale)}>
+                        {isStale
                           ? 'Stale — re-verify'
                           : VERIFICATION_STATUS_LABELS[record.verificationStatus] || record.verificationStatus}
                       </span>
@@ -664,12 +842,34 @@ export default function StormwaterAccountabilityWorkspace() {
                       <strong>Issuing authority:</strong> {record.issuingAuthority} ({AUTHORITY_LEVEL_LABELS[record.authorityLevel]})
                       <br />
                       <strong>Jurisdiction:</strong> {record.jurisdiction?.state}
+                      {record.jurisdiction?.district ? ` · ${record.jurisdiction.district}` : ''}
                       {record.jurisdiction?.municipality ? ` · ${record.jurisdiction.municipality}` : ''}
+                      {record.jurisdiction?.ward ? ` · ${record.jurisdiction.ward}` : ''}
                       <br />
                       <strong>Publication date:</strong> {record.publicationDate || 'Not confirmed'}
                       <br />
                       <strong>Last verified:</strong> {record.lastVerifiedDate || 'Not confirmed'} (freshness limit: {maxDays}d)
+                      <br />
+                      <strong>Fees:</strong> {record.fees || 'Unavailable / not confirmed'}
+                      <br />
+                      <strong>Deadlines:</strong> {record.deadlines || 'Unavailable / not confirmed'}
+                      <br />
+                      <strong>Contact destination:</strong>{' '}
+                      {safeContactUrl ? (
+                        <a href={safeContactUrl} target="_blank" rel="noopener noreferrer">
+                          {safeContactUrl} (leaves platform)
+                        </a>
+                      ) : (
+                        'Unavailable / not confirmed on this record'
+                      )}
                     </div>
+
+                    {cannotVerifyCurrent && record.freshness?.reason && (
+                      <div className="sw-banner" role="note" style={{ margin: '0.25rem 0', padding: '0.55rem 0.7rem' }}>
+                        <strong>{isStale ? 'Stale source guard:' : 'Verification notice:'}</strong>{' '}
+                        {record.freshness.reason}
+                      </div>
+                    )}
 
                     {record.conflictingNotes && (
                       <div className="sw-banner" role="note" style={{ margin: '0.25rem 0', padding: '0.55rem 0.7rem' }}>
@@ -684,7 +884,11 @@ export default function StormwaterAccountabilityWorkspace() {
                     )}
 
                     <div className="sw-details-box">
-                      <strong>Official requirements:</strong>
+                      <strong>
+                        {isStale
+                          ? 'Archived requirements (STALE — confirm on official portal):'
+                          : 'Official requirements:'}
+                      </strong>
                       <ul className="sw-meta-list">
                         {(record.officialRequirements || []).map((reqItem) => (
                           <li key={reqItem}>{reqItem}</li>
@@ -704,6 +908,18 @@ export default function StormwaterAccountabilityWorkspace() {
                             </ul>
                           </div>
                         )}
+                        <div className="sw-details-box">
+                          <strong>Community / user observations (unverified):</strong>
+                          {record.userObservations?.length > 0 ? (
+                            <ul className="sw-meta-list">
+                              {record.userObservations.map((obs) => (
+                                <li key={obs}>{obs}</li>
+                              ))}
+                            </ul>
+                          ) : (
+                            <div className="sw-muted">None attached to this official source record.</div>
+                          )}
+                        </div>
                         {record.maintainerNotes?.length > 0 && (
                           <div className="sw-details-box">
                             <strong>Maintainer notes:</strong>
@@ -719,6 +935,8 @@ export default function StormwaterAccountabilityWorkspace() {
 
                     <div className="sw-details-box sw-muted">
                       <strong>Match explanation:</strong> {(record.matchReasons || []).join(' · ')}
+                      <br />
+                      <span>{record.rankingExplanation}</span>
                     </div>
 
                     <div className="sw-actions-row">
@@ -752,15 +970,29 @@ export default function StormwaterAccountabilityWorkspace() {
         </section>
 
         <section className="sw-panel" aria-labelledby="sw-authority-matrix-heading">
-          <h2 id="sw-authority-matrix-heading">End-to-End Authority Responsibility Map</h2>
+          <div className="sw-hero-top">
+            <h2 id="sw-authority-matrix-heading">End-to-End Authority Responsibility Map</h2>
+            <button
+              type="button"
+              className="sw-btn"
+              onClick={() => openClassificationAppeal('authority_mapping')}
+            >
+              Appeal authority mapping
+            </button>
+          </div>
           <p className="sw-muted">
-            Updates dynamically from your incident state, drainage network uncertainty, and road/rail proximity.
-            Nothing here auto-assigns an unverified ward officer or live helpline.
+            Distinguishes resident preparation plus all five official tiers (central, state, district,
+            municipal, and institutional). Nothing here auto-assigns an unverified ward officer or live helpline.
           </p>
           <div className="sw-card-grid">
             {authoritySteps.map((step) => (
               <div key={step.step} className="sw-authority-step">
-                <span className="sw-badge">Step {step.step} · {AUTHORITY_LEVEL_LABELS[step.authorityLevel]}</span>
+                <span className="sw-badge">
+                  Step {step.step} ·{' '}
+                  {step.isOfficialAuthority
+                    ? AUTHORITY_LEVEL_LABELS[step.authorityLevel]
+                    : step.authorityTierLabel}
+                </span>
                 <h3>{step.stage}</h3>
                 <p><strong>{step.authorityName}</strong></p>
                 <p className="sw-muted">{step.responsibility}</p>
@@ -782,13 +1014,26 @@ export default function StormwaterAccountabilityWorkspace() {
         hidden={activeTab !== 'incident'}
       >
         <section className="sw-panel">
-          <h2>Incident Observation & Accountability Chain (Private Local Draft)</h2>
+          <h2>
+            {plainLanguage
+              ? t('stormwaterAccountability.incidentHeadingPlain', 'Note What Happened Safely (Saved Only on This Device)')
+              : t('stormwaterAccountability.incidentHeading', 'Incident Observation & Accountability Chain (Private Local Draft)')}
+          </h2>
           <p className="sw-muted">{PRIVACY_AND_BOUNDARY_NOTICES.piiWarning}</p>
 
           {draftPiiScan.hasPii && (
             <div className="sw-banner sw-banner--danger" role="alert">
-              <strong>Possible personal/sensitive information detected:</strong>{' '}
-              {draftPiiScan.findings.map((f) => f.label).join(', ')}. Please remove it before saving or sharing.
+              <div style={{ flex: 1 }}>
+                <strong>Possible personal/sensitive information detected:</strong>{' '}
+                {draftPiiScan.findings.map((f) => f.label).join(', ')}. Please remove it before saving or sharing.{' '}
+                <button
+                  type="button"
+                  className="sw-btn"
+                  onClick={() => openClassificationAppeal('pii_screening')}
+                >
+                  Appeal false-positive check
+                </button>
+              </div>
             </div>
           )}
 
@@ -853,7 +1098,7 @@ export default function StormwaterAccountabilityWorkspace() {
             </div>
 
             <div className="sw-field">
-              <label htmlFor="sw-observed">Observed date & time</label>
+              <label htmlFor="sw-observed">Observed date &amp; time</label>
               <input
                 id="sw-observed"
                 type="datetime-local"
@@ -900,6 +1145,7 @@ export default function StormwaterAccountabilityWorkspace() {
                 onChange={(e) => setDraft((prev) => ({ ...prev, landmark: e.target.value }))}
               />
             </div>
+
             <div className="sw-field">
               <label htmlFor="sw-work-order-ref">Work order / tender ref (optional public ref)</label>
               <input
@@ -947,11 +1193,18 @@ export default function StormwaterAccountabilityWorkspace() {
 
           <div className="sw-actions-row">
             <button type="button" className="sw-btn sw-btn--primary" onClick={handleSaveDraft}>
-              Save draft locally (no account required)
+              {t('stormwaterAccountability.saveDraft', 'Save draft locally (no account required)')}
             </button>
             <button type="button" className="sw-btn" onClick={handleClearDraft}>
               <Trash2 size={15} aria-hidden="true" />
-              Clear local draft
+              {t('stormwaterAccountability.clearDraft', 'Clear local draft')}
+            </button>
+            <button
+              type="button"
+              className="sw-btn"
+              onClick={() => openClassificationAppeal('drainage_network_classification')}
+            >
+              Appeal drainage / network classification
             </button>
           </div>
           {saveMessage && <p className="sw-muted" role="status">{saveMessage}</p>}
@@ -961,7 +1214,7 @@ export default function StormwaterAccountabilityWorkspace() {
           <h2 id="sw-evidence-heading">Private Evidence Vault (Browser-Only)</h2>
           <div className="sw-banner sw-banner--info" role="note">
             <div>
-              <strong>Privacy, retention & metadata disclosure:</strong>{' '}
+              <strong>Privacy, retention &amp; metadata disclosure:</strong>{' '}
               {PRIVACY_AND_BOUNDARY_NOTICES.evidenceDefaultPrivate}{' '}
               {PRIVACY_AND_BOUNDARY_NOTICES.evidenceRetention}{' '}
               {PRIVACY_AND_BOUNDARY_NOTICES.metadataNotice}
@@ -1020,7 +1273,7 @@ export default function StormwaterAccountabilityWorkspace() {
                     type="button"
                     className="sw-btn"
                     onClick={() => {
-                      if (item.previewUrl && URL.revokeObjectURL) URL.revokeObjectURL(item.previewUrl);
+                      revokeEvidencePreviewUrls([item]);
                       setEvidenceItems((prev) => prev.filter((x) => x.id !== item.id));
                     }}
                   >
@@ -1041,24 +1294,40 @@ export default function StormwaterAccountabilityWorkspace() {
         hidden={activeTab !== 'summary'}
       >
         <section className="sw-panel">
-          <h2>Editable Summary & Source-Preserving Checklist</h2>
+          <h2>
+            {plainLanguage
+              ? t('stormwaterAccountability.summaryHeadingPlain', 'Review, Edit, and Copy or Print Your Draft Note')
+              : t('stormwaterAccountability.summaryHeading', 'Editable Summary & Source-Preserving Checklist')}
+          </h2>
           <p className="sw-muted">
             Review and edit the draft summary carefully before copying, downloading, or printing.
-            Official source records attached in Tab 1 are preserved in exported checklists.
+            Official source records attached in Tab 1 are preserved in exported and printed checklists.
           </p>
+
+          {summaryPiiScan.hasPii && (
+            <div className="sw-banner sw-banner--danger" role="alert">
+              <strong>Prohibited details detected in summary:</strong>{' '}
+              {summaryPiiScan.findings.map((f) => f.label).join(', ')}. Copy, download, and print are
+              blocked until removed.
+            </div>
+          )}
 
           <div className="sw-field">
             <label htmlFor="sw-summary-box">Editable draft summary (not submitted)</label>
             <textarea
               id="sw-summary-box"
               className="sw-summary-textarea"
-              value={summaryText}
+              value={displayedSummary}
               onChange={(e) => {
-                setSummaryText(e.target.value);
+                setEditedSummaryText(e.target.value);
                 setSummaryEdited(true);
                 setReviewConfirmed(false);
               }}
             />
+          </div>
+
+          <div className="sw-print-only" aria-hidden="true">
+            <pre className="sw-print-pre">{printSnapshot}</pre>
           </div>
 
           <label style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start', marginTop: '0.85rem' }}>
@@ -1077,13 +1346,13 @@ export default function StormwaterAccountabilityWorkspace() {
           <div className="sw-actions-row">
             <button type="button" className="sw-btn sw-btn--primary" onClick={handleCopySummary}>
               <ClipboardCopy size={15} aria-hidden="true" />
-              Copy summary & checklist
+              Copy summary &amp; checklist
             </button>
             <button type="button" className="sw-btn" onClick={handleDownloadChecklist}>
               <Download size={15} aria-hidden="true" />
               Download (.txt)
             </button>
-            <button type="button" className="sw-btn" onClick={() => window.print()}>
+            <button type="button" className="sw-btn" onClick={handlePrintChecklist}>
               <Printer size={15} aria-hidden="true" />
               Print
             </button>
@@ -1093,7 +1362,8 @@ export default function StormwaterAccountabilityWorkspace() {
                 className="sw-btn"
                 onClick={() => {
                   setSummaryEdited(false);
-                  setSummaryText(generatedSummary);
+                  setEditedSummaryText('');
+                  setReviewConfirmed(false);
                 }}
               >
                 Regenerate from form
@@ -1108,7 +1378,7 @@ export default function StormwaterAccountabilityWorkspace() {
         </section>
 
         <section className="sw-panel">
-          <h3>Verification & Follow-Up Checklist ({checkedIds.length}/{DEFAULT_CHECKLIST_ITEMS.length})</h3>
+          <h3>Verification &amp; Follow-Up Checklist ({checkedIds.length}/{DEFAULT_CHECKLIST_ITEMS.length})</h3>
           <ul className="sw-checklist">
             {DEFAULT_CHECKLIST_ITEMS.map((item) => {
               const checked = checkedIds.includes(item.id);
@@ -1135,7 +1405,7 @@ export default function StormwaterAccountabilityWorkspace() {
         </section>
       </div>
 
-      {/* TAB 4: Correction Request */}
+      {/* TAB 4: Correction & Appeals */}
       <div
         id="sw-tabpanel-correction"
         role="tabpanel"
@@ -1143,28 +1413,64 @@ export default function StormwaterAccountabilityWorkspace() {
         hidden={activeTab !== 'correction'}
       >
         <section className="sw-panel">
-          <h2>Report an Outdated, Conflicting, or Incorrect Record</h2>
+          <h2>
+            {plainLanguage
+              ? t('stormwaterAccountability.correctionHeadingPlain', 'Flag Wrong Information or Disagree With an Auto-Match')
+              : t('stormwaterAccountability.correctionHeading', 'Report an Outdated Record or Appeal Automated Classification')}
+          </h2>
           <p className="sw-muted">
-            Correction requests are rate-limited, screened for personal data, and queued for
-            maintainer review. They do not file a drainage complaint with a municipality.
+            Correction requests and automated classification appeals are rate-limited, screened for
+            personal data, and queued for maintainer review. They do not file a drainage complaint
+            with a municipality.
           </p>
 
           <form onSubmit={handleCorrectionSubmit}>
             <div className="sw-two-col">
               <div className="sw-field">
-                <label htmlFor="sw-corr-record">Source record ID</label>
+                <label htmlFor="sw-corr-kind">Submission type</label>
                 <select
-                  id="sw-corr-record"
-                  value={corrForm.recordId}
-                  onChange={(e) => setCorrForm((prev) => ({ ...prev, recordId: e.target.value }))}
+                  id="sw-corr-kind"
+                  value={corrForm.submissionKind}
+                  onChange={(e) => setCorrForm((prev) => ({ ...prev, submissionKind: e.target.value }))}
                 >
-                  {catalogRecords.map((r) => (
-                    <option key={r.id} value={r.id}>
-                      {r.id} — {r.title}
-                    </option>
+                  {SUBMISSION_KINDS.map((kind) => (
+                    <option key={kind} value={kind}>{SUBMISSION_KIND_LABELS[kind]}</option>
                   ))}
                 </select>
               </div>
+
+              {corrForm.submissionKind === 'classification_appeal' ? (
+                <div className="sw-field">
+                  <label htmlFor="sw-corr-appeal-target">Automated classification being appealed</label>
+                  <select
+                    id="sw-corr-appeal-target"
+                    value={corrForm.appealTarget}
+                    onChange={(e) => setCorrForm((prev) => ({ ...prev, appealTarget: e.target.value }))}
+                  >
+                    {APPEAL_TARGETS.map((target) => (
+                      <option key={target} value={target}>{APPEAL_TARGET_LABELS[target]}</option>
+                    ))}
+                  </select>
+                </div>
+              ) : (
+                <div className="sw-field">
+                  <label htmlFor="sw-corr-record">Source record ID</label>
+                  <select
+                    id="sw-corr-record"
+                    value={corrForm.recordId}
+                    onChange={(e) => setCorrForm((prev) => ({ ...prev, recordId: e.target.value }))}
+                  >
+                    {catalogRecords.map((r) => (
+                      <option key={r.id} value={r.id}>
+                        {r.id} — {r.title}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+            </div>
+
+            <div className="sw-two-col" style={{ marginTop: '0.8rem' }}>
               <div className="sw-field">
                 <label htmlFor="sw-corr-type">Issue type</label>
                 <select
@@ -1177,18 +1483,46 @@ export default function StormwaterAccountabilityWorkspace() {
                   ))}
                 </select>
               </div>
+
+              {corrForm.submissionKind === 'classification_appeal' ? (
+                <div className="sw-field">
+                  <label htmlFor="sw-corr-expected">Expected classification or authority (optional, no PII)</label>
+                  <input
+                    id="sw-corr-expected"
+                    type="text"
+                    placeholder="e.g. State PWD maintains this arterial culvert"
+                    value={corrForm.expectedClassification}
+                    onChange={(e) =>
+                      setCorrForm((prev) => ({ ...prev, expectedClassification: e.target.value }))
+                    }
+                  />
+                </div>
+              ) : (
+                <div className="sw-field">
+                  <label htmlFor="sw-corr-url">Official HTTPS reference URL (optional)</label>
+                  <input
+                    id="sw-corr-url"
+                    type="url"
+                    placeholder="https://..."
+                    value={corrForm.referenceUrl}
+                    onChange={(e) => setCorrForm((prev) => ({ ...prev, referenceUrl: e.target.value }))}
+                  />
+                </div>
+              )}
             </div>
 
-            <div className="sw-field" style={{ marginTop: '0.8rem' }}>
-              <label htmlFor="sw-corr-url">Official HTTPS reference URL (optional)</label>
-              <input
-                id="sw-corr-url"
-                type="url"
-                placeholder="https://..."
-                value={corrForm.referenceUrl}
-                onChange={(e) => setCorrForm((prev) => ({ ...prev, referenceUrl: e.target.value }))}
-              />
-            </div>
+            {corrForm.submissionKind === 'classification_appeal' && (
+              <div className="sw-field" style={{ marginTop: '0.8rem' }}>
+                <label htmlFor="sw-corr-url">Official HTTPS reference URL (optional)</label>
+                <input
+                  id="sw-corr-url"
+                  type="url"
+                  placeholder="https://..."
+                  value={corrForm.referenceUrl}
+                  onChange={(e) => setCorrForm((prev) => ({ ...prev, referenceUrl: e.target.value }))}
+                />
+              </div>
+            )}
 
             <div className="sw-field" style={{ marginTop: '0.8rem' }}>
               <label htmlFor="sw-corr-note">What looks inaccurate, stale, or misclassified? (no PII)</label>
@@ -1209,7 +1543,11 @@ export default function StormwaterAccountabilityWorkspace() {
                 className="sw-btn sw-btn--primary"
                 disabled={corrState.status === 'loading'}
               >
-                {corrState.status === 'loading' ? 'Submitting…' : 'Submit correction request'}
+                {corrState.status === 'loading'
+                  ? 'Submitting…'
+                  : corrForm.submissionKind === 'classification_appeal'
+                    ? 'Submit classification appeal'
+                    : 'Submit correction request'}
               </button>
             </div>
           </form>
@@ -1234,8 +1572,22 @@ export default function StormwaterAccountabilityWorkspace() {
         aria-labelledby="sw-tab-review"
         hidden={activeTab !== 'review'}
       >
-        <StormwaterSourceReviewQueue onAnnounce={announce} onReviewUpdated={loadCatalog} />
+        <StormwaterSourceReviewQueue onAnnounce={announce} onReviewUpdated={handleRefreshCatalog} />
       </div>
     </main>
+  );
+}
+
+export default function StormwaterAccountabilityWorkspace() {
+  const languageCtx = useContext(LanguageContext);
+  const auth = useOptionalAuth();
+  const userId = auth?.user?.id || auth?.user?.uid || null;
+
+  return (
+    <StormwaterAccountabilityInner
+      key={userId || 'guest'}
+      userId={userId}
+      languageCtx={languageCtx}
+    />
   );
 }
