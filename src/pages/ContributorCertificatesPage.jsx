@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import {
   Award,
   BadgeCheck,
-  CheckCircle2,
   CircleHelp,
   ExternalLink,
   GitPullRequest,
@@ -119,7 +118,6 @@ export default function ContributorCertificatesPage() {
 
   const totalMergedPRs = (snapshot.pullRequests || []).filter((pr) => isHumanLogin(pr.login)).length;
   const eligibleCount = leaderboard.filter((item) => item.tier).length;
-  const isComplete = snapshot.status === 'success' || snapshot.status === 'empty';
   const isVerifiedSnapshot = isComplete && !snapshot.incomplete;
   const hasPartialData = (snapshot.pullRequests || []).length > 0 && !isVerifiedSnapshot;
 
