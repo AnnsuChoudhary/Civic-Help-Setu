@@ -1140,3 +1140,78 @@
     transform: none;
   }
 }
+
+
+/* Repository commit milestones are displayed on contributor profiles, not certificates. */
+.cc-commit-milestones {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--cc-accent-border);
+  border-radius: 1rem;
+  background: linear-gradient(145deg, var(--cc-accent-soft), var(--cc-card, transparent) 72%);
+}
+.cc-commit-milestones .cc-section-label {
+  margin-bottom: .75rem;
+}
+.cc-commit-milestone-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: .6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cc-commit-milestone {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  min-width: 0;
+  padding: .65rem .7rem;
+  border: 1px solid var(--cc-accent-border);
+  border-radius: .8rem;
+  background: var(--cc-card, rgba(255,255,255,.04));
+}
+.cc-commit-milestone-icon {
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  flex: 0 0 2.35rem;
+  border: 1px solid var(--cc-accent-border);
+  border-radius: .75rem;
+  color: var(--cc-accent);
+  background: var(--cc-accent-soft);
+}
+.cc-commit-milestone-copy {
+  display: grid;
+  gap: .12rem;
+  min-width: 0;
+}
+.cc-commit-milestone-copy strong {
+  color: var(--cc-text);
+  font-size: .78rem;
+  line-height: 1.25;
+}
+.cc-commit-milestone-copy small {
+  color: var(--cc-text-muted);
+  font-size: .68rem;
+  line-height: 1.3;
+}
+.cc-commit-milestone-earned {
+  margin-left: auto;
+  padding: .2rem .42rem;
+  border-radius: 999px;
+  color: #047857;
+  background: rgba(16,185,129,.12);
+  font-size: .61rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.cc-commit-milestone-empty {
+  grid-column: 1 / -1;
+  color: var(--cc-text-muted);
+  font-size: .82rem;
+}
+@media (max-width: 560px) {
+  .cc-commit-milestone-list { grid-template-columns: 1fr; }
+}
