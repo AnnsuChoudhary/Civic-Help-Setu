@@ -458,6 +458,7 @@ const AccessibilityRouteBuilderPage = lazy(() => import('./pages/AccessibilityRo
 const BenchRestPointInventoryWorkspace = lazy(() => import('./pages/BenchRestPointInventoryWorkspace'));
 const StreetlightOutageWorkspace = lazy(() => import('./pages/StreetlightOutageWorkspace'));
 const StreetlightOutageReportingWorkspace = lazy(() => import('./pages/StreetlightOutageReportingWorkspace'));
+const StreetlightMonitorPage = lazy(() => import('./pages/StreetlightMonitorPage'));
 const ReliefOperationsWorkspace = lazy(() => import('./pages/ReliefOperationsWorkspace'));
 const DisasterReliefBoardWorkspace = lazy(() => import('./pages/DisasterReliefBoardWorkspace'));
 const FloodDepthReportingWorkspace = lazy(() => import('./pages/FloodDepthReportingWorkspace'));
@@ -1539,6 +1540,9 @@ function AppRoot() {
                             <Route path="/services/streetlight-outages" element={<StreetlightOutageWorkspace />} />
                             <Route path="/streetlight-outage-reports" element={<StreetlightOutageReportingWorkspace />} />
                             <Route path="/report-streetlight" element={<StreetlightOutageReportingWorkspace />} />
+                            <Route path="/streetlight-repair-monitor" element={<StreetlightMonitorPage />} />
+                            <Route path="/streetlight-failure-monitor" element={<StreetlightMonitorPage />} />
+                            <Route path="/services/streetlight-repair-monitor" element={<StreetlightMonitorPage />} />
                             <Route path="/relief-operations" element={<ReliefOperationsWorkspace />} />
                             <Route path="/disaster-relief" element={<ReliefOperationsWorkspace />} />
                             <Route path="/services/relief-operations" element={<ReliefOperationsWorkspace />} />

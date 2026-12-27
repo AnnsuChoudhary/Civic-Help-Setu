@@ -135,6 +135,7 @@
     "communityHallDispute": "Community Hall Fee & Dispute Assistant",
     "utilityMeterEvidence": "Meter & Estimated Bill Evidence",
     "plannedShutdownMonitor": "Planned Shutdown & Restoration Monitor",
+    "streetlightMonitor": "Streetlight Failure & Repair Monitor",
     "benefitPaymentReversal": "Benefit Payment Reversal Assistant",
     "womenDisabilitySupport": "Women & Disability Support",
     "caregiverBenefits": "Caregiver Benefit Directory",
@@ -1160,6 +1161,22 @@
     "unavailableTitle": "Official notice source feed is temporarily unavailable.",
     "staleTitle": "Stale-data warning: some sources are past their 90-day review window.",
     "summaryReady": "Draft enquiry template ready for your review. Nothing was sent."
+  },
+  "streetlightMonitor": {
+    "back": "All learning tools",
+    "eyebrow": "Municipal Lighting & Service-Level Accountability",
+    "badge": "No account required · Private by default",
+    "title": "Streetlight Failure Mapping & Repair Service-Level Monitor",
+    "subtitle": "Map broken streetlights, dark stretches, repeat outages, and accessibility impacts by ward; verify authoritative sources across Central, State, District, Municipal, and Institutional tiers; and prepare editable follow-up summaries privately.",
+    "place": "State / Municipality",
+    "topic": "Source category",
+    "reset": "Reset filters",
+    "tabs": {
+      "discover": "1. Ward Map & Authorities",
+      "evidence": "2. Ward Cells & Evidence",
+      "summary": "3. Editable Summary & Export",
+      "review": "4. Governance & Maintainer Review"
+    }
   },
   "anganwadiSupplyNavigator": {
     "eyebrow": "ICDS / Saksham Anganwadi Documentation Workspace",

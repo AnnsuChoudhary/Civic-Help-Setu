@@ -874,6 +874,7 @@ export function createApiDispatcher({
       "neighbourhood-resource-exchange",
       "road-hazards",
       "streetlight-outage-reports",
+      "streetlight-repair-monitor",
       "form-ocr-review",
     ];
     const delegatedRoute = delegatedApiRoutes.find(

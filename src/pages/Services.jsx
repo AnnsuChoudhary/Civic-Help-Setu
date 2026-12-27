@@ -126,6 +126,7 @@ const UTILITY_LINKS = [
   { to: '/waterbody-safety-directory', label: 'Waterbody Safety & Access Notices' },
   { to: '/community-pond-encroachment', label: 'Community Pond Encroachment Evidence & Restoration Follow-Up' },
   { to: '/apprenticeship-compliance-explorer', label: 'Apprenticeship Compliance & Evidence Explorer' },
+  { to: '/streetlight-repair-monitor', label: 'Streetlight Failure Mapping & Repair Service-Level Monitor' },
 ];
 
 const Services = () => {

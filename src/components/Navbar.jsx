@@ -186,6 +186,12 @@ const PATH_ALIASES = {
     '/childcare-facility-explorer',
     '/services/public-childcare-explorer',
   ],
+  '/streetlight-repair-monitor': [
+    '/streetlight-repair-monitor',
+    '/streetlight-failure-monitor',
+    '/services/streetlight-repair-monitor',
+    '/learn/streetlight-repair-monitor',
+  ],
   '/anganwadi-supply-navigator': [
     '/anganwadi-supply-navigator',
     '/anganwadi-supply-monitor',
@@ -636,6 +642,7 @@ const EXPLORE_LINKS = [
   { to: '/tree-health', labelKey: 'nav.treeHealth', fallback: 'Tree Health Inventory', icon: Trees },
   { to: '/learn/climate-adaptation-town-planner', labelKey: 'nav.climateTownPlanner', fallback: 'Climate Adaptation Town Planner', icon: Trees },
   { to: '/streetlights', labelKey: 'nav.streetlights', fallback: 'Streetlight Outages', icon: Lightbulb },
+  { to: '/streetlight-repair-monitor', labelKey: 'nav.streetlightMonitor', fallback: 'Streetlight Failure & Repair Monitor', icon: Lightbulb },
   { to: '/portal-outage-directory', label: 'Official Portal Outage & Alternate Channel Directory', icon: AlertTriangle },
   { to: '/relief-operations', labelKey: 'nav.reliefOperations', fallback: 'Disaster Relief Operations', icon: HeartHandshake },
   { to: '/ghg-inventory', labelKey: 'nav.ghgInventory', fallback: 'GHG Inventory', icon: Leaf },
@@ -2494,6 +2501,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/streetlights',
                 activeTarget: '/streetlights',
                 label: t('nav.streetlights', 'Streetlight Outages'),
+                icon: Lightbulb,
+              })}
+
+              {renderNavLink({
+                to: '/streetlight-repair-monitor',
+                activeTarget: '/streetlight-repair-monitor',
+                label: t('nav.streetlightMonitor', 'Streetlight Failure & Repair Monitor'),
                 icon: Lightbulb,
               })}
 
