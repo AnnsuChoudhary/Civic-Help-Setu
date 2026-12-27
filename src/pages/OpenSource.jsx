@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 
 import LiveContributorsSection from '../components/community/LiveContributorsSection';
+import ContributorMilestoneTimeline from '../components/community/ContributorMilestoneTimeline';
 import './OpenSource.css';
 
 const OpenSource = () => {
@@ -371,6 +372,11 @@ const OpenSource = () => {
         </div>
 
         <LiveContributorsSection />
+      </section>
+
+      {/* CONTRIBUTOR MILESTONE TIMELINE (#6562) */}
+      <section className="os-section" id="milestone-timeline">
+        <ContributorMilestoneTimeline />
       </section>
 
       {/* LOCAL SETUP */}
