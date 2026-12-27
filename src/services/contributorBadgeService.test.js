@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import {
   BADGE_DEFINITIONS,
+  CERTIFICATE_DEFINITIONS,
   RANK_BADGE_DEFINITIONS,
   getAllBadgeCatalogue,
   getBadgeDefinition,
@@ -10,20 +11,24 @@ import {
   sanitizeEvidence,
   formatEarnedDate,
   evaluateBadgeCriteria,
+  evaluateBadgesForProfile,
   evaluateRankBadge,
   evaluateContributorBadges,
   createCorrectionRequestPayload,
-  ContributorBadgeLedger
+  ContributorBadgeLedger,
+  CertificateLedger,
+  syncRecognitionAwards
 } from './contributorBadgeService.js';
-import { CONTRIBUTOR_TIERS } from './contributorRankingService.js';
+import { CONTRIBUTOR_TIERS, calculateExplainableRank } from './contributorRankingService.js';
+import { CONTRIBUTION_STATUSES, CONTRIBUTION_TYPES } from '../data/contributorRankingConfig.js';
 
 describe('contributorBadgeService', () => {
   describe('catalogue integrity & separation of milestones vs ranks', () => {
-    it('defines all 10 achievement milestone badges and 5 rank badges separately', () => {
+    it('defines all achievement milestone badges and 5 rank badges separately', () => {
       const catalogue = getAllBadgeCatalogue();
-      expect(Object.keys(BADGE_DEFINITIONS).length).toBe(10);
+      expect(Object.keys(BADGE_DEFINITIONS).length).toBe(15);
       expect(Object.keys(RANK_BADGE_DEFINITIONS).length).toBe(5);
-      expect(catalogue.milestones.length).toBe(10);
+      expect(catalogue.milestones.length).toBe(15);
       expect(catalogue.ranks.length).toBe(5);
 
       const milestoneIds = new Set(catalogue.milestones.map((b) => b.id));
@@ -433,7 +438,6 @@ describe('contributorBadgeService', () => {
       ]);
       expect(ledger.getRankForUser('dev_one')?.tier).toBe(CONTRIBUTOR_TIERS.INITIATE);
 
-      // Revert PR #55
       ledger.reconcileFromActivity('dev_one', [
         ...initialEvents,
         {
@@ -457,6 +461,82 @@ describe('contributorBadgeService', () => {
       expect(() => {
         ledger.awardBadge('dependabot[bot]', 'FIRST_MERGED_PR', { prNumber: 1 });
       }).toThrow(/bot/i);
+    });
+  });
+
+  describe('#6559 inclusive badges, certificates & synchronization', () => {
+    it('defines expanded non-code badges and tier certificates', () => {
+      expect(BADGE_DEFINITIONS.DESIGN_CHAMPION).toBeTruthy();
+      expect(BADGE_DEFINITIONS.RESEARCH_STEWARD).toBeTruthy();
+      expect(BADGE_DEFINITIONS.REVIEW_MENTOR).toBeTruthy();
+      expect(BADGE_DEFINITIONS.COMMUNITY_PILLAR).toBeTruthy();
+      expect(BADGE_DEFINITIONS.ISSUE_RESOLVER).toBeTruthy();
+      expect(CERTIFICATE_DEFINITIONS.APPRENTICE.minScore).toBe(30);
+      expect(CERTIFICATE_DEFINITIONS.FELLOW.minScore).toBe(300);
+    });
+
+    it('synchronizes badges and certificates idempotently and preserves revocation tombstones when approved records change', () => {
+      const badgeLedger = new ContributorBadgeLedger();
+      const certLedger = new CertificateLedger();
+
+      const events = [
+        { id: 'github:r:pr:1', username: 'asha', category: CONTRIBUTION_TYPES.ACCESSIBILITY, status: CONTRIBUTION_STATUSES.MERGED, timestamp: '2026-03-01T00:00:00Z' },
+        { id: 'github:r:pr:2', username: 'asha', category: CONTRIBUTION_TYPES.DESIGN, status: CONTRIBUTION_STATUSES.MERGED, timestamp: '2026-03-02T00:00:00Z' }
+      ];
+      const profile1 = calculateExplainableRank('asha', events);
+      expect(profile1.totalScore).toBe(34);
+
+      const firstSync = syncRecognitionAwards({
+        approvedProfiles: [profile1],
+        badgeLedger,
+        certificateLedger: certLedger,
+        actor: 'GoldRay19',
+        reason: 'Approved cycle 1',
+        timestamp: 1000
+      });
+      expect(firstSync.issuedBadges.map((b) => b.badgeId).sort()).toEqual([
+        'ACCESSIBILITY_ADVOCATE',
+        'DESIGN_CHAMPION'
+      ]);
+      expect(firstSync.issuedCertificates.map((c) => c.tierId)).toEqual(['APPRENTICE']);
+
+      const secondSync = syncRecognitionAwards({
+        approvedProfiles: [profile1],
+        badgeLedger,
+        certificateLedger: certLedger,
+        actor: 'GoldRay19',
+        reason: 'No-op re-sync',
+        timestamp: 2000
+      });
+      expect(secondSync.issuedBadges).toHaveLength(0);
+      expect(secondSync.revokedBadges).toHaveLength(0);
+      expect(secondSync.issuedCertificates).toHaveLength(0);
+      expect(secondSync.revokedCertificates).toHaveLength(0);
+      expect(secondSync.unchanged).toBe(3);
+
+      const revertedProfile = calculateExplainableRank('asha', [
+        events[0],
+        { ...events[1], status: CONTRIBUTION_STATUSES.UNMERGED }
+      ]);
+      expect(revertedProfile.totalScore).toBe(18);
+      const revSync = syncRecognitionAwards({
+        approvedProfiles: [revertedProfile],
+        badgeLedger,
+        certificateLedger: certLedger,
+        actor: 'GoldRay19',
+        reason: 'PR #2 reverted upstream',
+        timestamp: 3000
+      });
+      expect(revSync.revokedBadges.map((b) => b.badgeId)).toEqual(['DESIGN_CHAMPION']);
+      expect(revSync.revokedCertificates.map((c) => c.tierId)).toEqual(['APPRENTICE']);
+      expect(badgeLedger.getBadgesForUser('asha').map((b) => b.badgeId)).toEqual(['ACCESSIBILITY_ADVOCATE']);
+      expect(badgeLedger.getBadgeHistory('asha')).toHaveLength(2);
+      expect(certLedger.getCertificateHistory('asha')[0].status).toBe('revoked');
+      expect(certLedger.getCertificateHistory('asha')[0].revocationReason).toContain('PR #2 reverted upstream');
+
+      const verdicts = evaluateBadgesForProfile(revertedProfile);
+      expect(verdicts.find((v) => v.badgeId === 'ACCESSIBILITY_ADVOCATE').qualified).toBe(true);
+      expect(verdicts.find((v) => v.badgeId === 'DESIGN_CHAMPION').qualified).toBe(false);
     });
   });
 });

@@ -1,62 +1,107 @@
-# Multi-Signal Contributor Ranking Engine
+# Transparent Multi-Signal Contributor Ranking Engine (#6559)
 
-## Motivation & Problem Statement
-Open-source civic projects often suffer from distorted contributor recognition metrics that rely strictly on raw commit counts or line volume. Such simplistic measurements encourage gaming (e.g. superficial formatting PRs or micro-commits) while neglecting vital contributions such as thorough code reviews, test writing, comprehensive documentation, and issue reproduction.
+## Overview & Fairness Principles
 
-The Civic Help Setu Multi-Signal Contributor Ranking Engine establishes a balanced, transparent, and fair scoring framework.
+Civic Help Setu connects verified public project activity to explainable, fair, and inclusive contributor recognition.
+
+- **Not raw commits alone:** Rankings never rely on raw commit count alone. Code and non-code contributions are recognized side by side.
+- **Not a measure of personal worth:** Ranks are a lightweight recognition snapshot of verifiable public activity — they do **not** imply a contributor's personal worth or the quality of all their work.
+- **Configurable single source of truth:** All categories, weights, cycle caps, tier thresholds, review rules, tie-breaking rules, exclusion statuses, and transparency statements live in [`src/data/contributorRankingConfig.js`](../src/data/contributorRankingConfig.js) (`v2.0.0`). UI components read from this config instead of hard-coding thresholds.
 
 ---
 
-## Scoring Architecture & Signal Weights
+## Recognized Contribution Categories (9 Types)
 
-| Contribution Vector | Weight (Pts) | Guardrails & Anti-Gaming Rules |
-| :--- | :--- | :--- |
-| **Merged Feature PR** | +25 pts | Requires review approval; core functionality delivery |
-| **Merged Bugfix PR** | +18 pts | Addresses verified bug or regression |
-| **Documentation PR** | +10 pts | Capped at 50 pts per evaluation cycle to prevent doc spam |
-| **Constructive Code Review** | +8 pts | Inline comments & PR approvals; capped at 80 pts |
-| **Test Suite Contribution** | +15 pts | Unit, integration, or smoke test coverage additions |
-| **Issue Triage & Reproduction**| +5 pts | Triaging citizen/developer reports; capped at 30 pts |
-| **Spam / Malicious PR Penalty**| -30 pts | Deterrent penalty applied by repository maintainers |
+| Category ID | Label | Type | Base Weight | Cycle Cap | Review Rule |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `merged_code` | Merged Code | Code | +20 pts (`feature: 25`, `bugfix: 18`, `refactor: 16`, `chore: 10`) | Uncapped | Merged into default branch after maintainer review |
+| `issue_resolution` | Issue Resolution | Non-code | +10 pts | 60 pts | Confirmed reproduction, clarification, or linked resolution |
+| `documentation` | Documentation | Non-code | +12 pts | 60 pts | Substantive guides, docs, or translations; capped to curb micro-edit churn |
+| `testing` | Testing & QA | Code | +15 pts | Uncapped | Unit, integration, regression, or QA tests verifying real behavior |
+| `accessibility` | Accessibility | Non-code | +18 pts | Uncapped | Verified WCAG AA, ARIA, keyboard, or screen-reader fixes |
+| `design` | Design & UX | Non-code | +16 pts | 80 pts | Public design specs, Figma prototypes, or approved UI/UX work |
+| `research` | Research & Verification | Non-code | +15 pts | 75 pts | Official government portal/fee/policy verification with cited sources |
+| `reviews` | Reviews & Critique | Non-code | +8 pts | 80 pts | Substantive inline feedback (excludes generic "LGTM" / "+1" / short comments) |
+| `community_support` | Community Support | Non-code | +10 pts | 60 pts | Mentoring, onboarding, and helpful discussion/triage support |
+
+---
+
+## Exclusion & Documented Exception Rules
+
+The following items are **excluded from qualifying totals** unless a maintainer records a documented exception:
+
+- `spam` / invalid submissions
+- `duplicate` work
+- `abandoned` pull requests or stale issues
+- `unmerged` or reverted changes
+- `removed` upstream GitHub records
+- `bot` / automated accounts (`[bot]`, `dependabot`, `renovate`, `github-actions`, `allcontributors`, `codecov`)
+- Raw commit-only records (`sourceType: 'commit'`)
+- Low-signal review comments shorter than 15 characters or matching generic patterns (`"LGTM"`, `"+1"`, `"looks good"`, `"approved"`, `"thanks"`)
+
+**Documented exceptions** must record:
+- `approvedBy` (maintainer/admin handle)
+- `reason` (plain-language justification)
+- optional `documentedUrl` (public HTTPS reference link)
+
+When upstream GitHub data changes or is deleted after an exception or attribution lock was applied, reconciliation preserves the historical decision and flags `needsReview: true` for maintainer review.
 
 ---
 
 ## Progressive Recognition Tiers
 
-1. **Initiate** (0 – 29 pts): Newcomers taking their first steps in the codebase.
-2. **Apprentice** (30 – 74 pts): Consistent contributors with multiple validated PRs.
-3. **Builder** (75 – 149 pts): Seasoned engineers delivering substantive features and tests.
-4. **Core Steward** (150 – 299 pts): Active reviewers and architecture contributors.
-5. **Fellow** (300+ pts): Long-term pillars steering repository quality and community growth.
+| Tier ID | Label | Minimum Score | Certificate Issued |
+| :--- | :--- | :--- | :--- |
+| `INITIATE` | Initiate | 0 pts | Entry tier (no certificate) |
+| `APPRENTICE` | Apprentice | 30 pts | Apprentice Contributor Certificate |
+| `BUILDER` | Builder | 75 pts | Civic Builder Certificate |
+| `CORE_STEWARD` | Core Steward | 150 pts | Core Steward Certificate |
+| `FELLOW` | Fellow | 300 pts | Civic Help Setu Fellow Certificate |
 
 ---
 
-## Transparency & Explainability Guarantees
+## Tie-Handling Rules (Plain Language)
 
-- **Zero Black-Box Metrics**: Every score breakdown details exactly which PRs, reviews, and tests contributed to the point tally.
-- **Automated Bot Exclusion**: Accounts matching known bots (`[bot]`, `dependabot`, `renovate`, `github-actions`) are omitted from public leaderboards.
-- **Score Floor**: Total score is floored at 0 to prevent negative point debt.
-
----
-
-## Community Governance & Anti-Gaming Protocols
-
-1. **Sybil Resistance & Activity Scrubbing**:
-   Contributors attempting to split work across multiple disposable accounts are identified via commit signatures and IP/session fingerprints during audit reviews.
-2. **Review Quality Safeguards**:
-   Automated or repetitive comments such as "LGTM" or "+1" are filtered out from qualifying as constructive code reviews; qualified reviews must contain actionable change requests or substantive code feedback.
-3. **Appeals and Manual Re-evaluation**:
-   Contributors may submit scoring appeals if legitimate contributions were incorrectly penalized or flagged by automated filters.
-4. **Decentralized Leaderboard Export**:
-   Leaderboard state is serialized periodically to versioned JSON feeds, enabling community dashboards to render live standing tables without querying live database instances.
+1. **Higher qualifying score** across all 9 categories.
+2. **Broader contribution diversity** (number of distinct qualifying categories).
+3. **More verified qualifying events** (excluding spam, duplicates, and raw commits).
+4. **Earlier milestone completion** (earliest timestamp reaching the current tier threshold).
+5. **Alphabetical handle** (case-insensitive deterministic fallback). Exact score ties are always visibly labeled as tied along with the tie-break rule used.
 
 ---
 
-## Verification & Execution
+## Personal Progress, Attribution Reports & Maintainer Governance
 
-Run unit test suite:
+- Contributors can inspect their qualifying activity, excluded activity (with reasons), next milestone progress, suggested diverse ways to advance, and badge/certificate history in `ContributorRecognitionDashboard`.
+- Any contributor can submit an attribution error report with an optional public HTTPS evidence link.
+- **Permission control:** Manual score adjustments, attribution corrections, documented exceptions, edge-case resolutions, and audit trail inspection require `maintainer` or `admin` role (`ContributionGovernanceStore`).
+- **Mandatory reason & immutable audit trail:** Every maintainer action requires a clear reason (≥ 5 chars) and appends a frozen before/after audit record.
+
+---
+
+## Periodic & Annual Recaps
+
+- `generatePeriodicRecap()` produces privacy-safe annual/quarterly/monthly summaries celebrating diverse code and non-code categories with links to public work.
+- Private fields (`email`, `privateNotes`, `ip`, `token`, etc.) and embedded email addresses are stripped automatically.
+- Recaps never expose penalties, spam lists, revocations, or public demotions/shaming.
+- `formatRecapMarkdown()` exports shareable Markdown recaps.
+
+---
+
+## Data Limitations
+
+- GitHub API rate limits and pagination windows may temporarily delay recent activity.
+- Offline mentorship, private security reports, community calls, and external research are not automatically visible to GitHub ingestion and may require maintainer attribution.
+- Edited, reverted, or deleted GitHub records are reconciled on the next recalculation cycle; previously issued awards keep immutable revocation tombstones if reversed.
+- Automated bot accounts are excluded from rankings and recognition awards.
+
+---
+
+## Backward Compatibility & Verification
+
+Legacy exports (`SCORING_WEIGHTS`, `CONTRIBUTOR_TIERS`, `isBotAccount`, `resolveContributorTier`, `calculateContributorScore`, `ContributorRankingEngine`) remain intact for existing callers.
+
+Run tests:
 ```bash
-npx vitest run src/services/contributorRankingService.test.js
+npx vitest run src/services/contributorRankingService.test.js src/services/contributorActivityService.test.js src/services/contributorBadgeService.test.js src/components/community/ContributorRecognitionDashboard.test.jsx
 ```
-Automated GitHub workflows recalculate contributor scores nightly and upon PR merges to `main`.
-

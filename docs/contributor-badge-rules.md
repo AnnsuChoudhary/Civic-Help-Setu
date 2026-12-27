@@ -39,8 +39,28 @@ All visual assets are rendered by `src/components/community/ContributorBadgeEmbl
 | `SECURITY_SENTINEL` | Security Sentinel | `badge-security-sentinel` · `shield-crest` · `Lock` | Deep Sapphire (`#0284c7` → `#0369a1`) | Recognizes security boundary, CSP, or privacy hardening. | `securityPRCount >= 1` (PR tagged `security` or `hardening`) |
 | `REVIEW_ALLY` | Review Ally | `badge-review-ally` · `ribbon-seal` · `MessageSquareCheck` | Warm Amber (`#d97706` → `#b45309`) | Thanks contributors for constructive public code reviews. | `publicReviewsConducted >= 3` (private reviews & trivial `"LGTM"`/`"+1"` excluded) |
 | `SUSTAINED_STEWARD` | Sustained Steward | `badge-sustained-steward` · `laurel-medallion` · `CalendarCheck2` | Sunrise Gold (`#ca8a04` → `#a16207`) | Celebrates steady, long-term community stewardship. | `activeWeeks >= 4` OR `activeMonths >= 2` from verified public events |
+| `ISSUE_RESOLVER` | Issue Resolver | `badge-issue-resolver` · `hexagon` · `AlertCircle` | Teal / Slate | Recognizes reproducing, clarifying, or resolving community issues. | 2+ verified community issues resolved (branch spec) |
+| `DESIGN_CHAMPION` | Design Champion | `badge-design-champion` · `diamond` · `Palette` | Royal Plum | Recognizes verified UI/UX design specs, prototypes, or usability fixes. | Verified design deliverables (branch spec) |
+| `RESEARCH_STEWARD` | Research Steward | `badge-research-steward` · `octagon` · `Compass` | Terracotta | Recognizes verified official civic rules, portals, or policy datasets. | Verified policy/portal datasets (branch spec) |
+| `REVIEW_MENTOR` | Review Mentor | `badge-review-mentor` · `ribbon-seal` · `MessageSquareCheck` | Warm Amber | Recognizes substantive, constructive pull request reviews. | 3+ substantive PR reviews (branch spec) |
+| `COMMUNITY_PILLAR` | Community Pillar | `badge-community-pillar` · `laurel-medallion` · `Users` | Sunrise Gold | Recognizes onboarding support, discussions, and contributor mentorship. | Supported newcomers or mentored 2+ contributors (branch spec) |
 
 No milestone badge relies on popularity, star counts, or arbitrary maintainer preference.
+
+## Tier Certificates & Synchronization (#6559)
+
+Certificates align with the configurable tiers in `src/data/contributorRankingConfig.js`:
+
+- **Apprentice** (30+ pts): Apprentice Contributor Certificate
+- **Builder** (75+ pts): Civic Builder Certificate
+- **Core Steward** (150+ pts): Core Steward Certificate
+- **Fellow** (300+ pts): Civic Help Setu Fellow Certificate
+
+`syncRecognitionAwards()` keeps both `ContributorBadgeLedger` and `CertificateLedger` idempotently synchronized with approved contributor rank records:
+
+- Issues newly qualified badges and certificates with deterministic evidence digests (`dig_xxxxxxxx`) and `calculationDigest`.
+- Repeated runs with unchanged approved records produce zero duplicate grants.
+- When approved records change (e.g., reverted PR, spam reclassification, removed GitHub record, or attribution fix), affected awards are marked `status: 'revoked'` with immutable tombstones (`revokedAt`, `revokedBy`, `revocationReason`) while preserving full history.
 
 ---
 
@@ -91,4 +111,3 @@ Rank badges reflect cumulative weighted scores from `contributorRankingService.j
 Run the badge service and UI tests:
 ```bash
 npx vitest run src/services/contributorBadgeService.test.js src/services/contributorRankingService.test.js src/components/community/ContributorBadgeShowcase.test.jsx src/components/community/ContributorRecognitionDirectory.test.jsx
-```

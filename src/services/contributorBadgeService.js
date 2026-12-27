@@ -6,20 +6,16 @@
  * - Achievement Milestone Badges (BADGE_DEFINITIONS, badgeType: 'milestone'):
  *   Celebrate specific verified contributions across onboarding, documentation,
  *   accessibility, civic research, bug fixing, feature delivery, testing,
- *   security, constructive public code review, and sustained participation.
+ *   security, constructive public code review, sustained participation, triage,
+ *   design, and mentorship.
  * - Contributor Rank Badges (RANK_BADGE_DEFINITIONS, badgeType: 'rank'):
  *   Reflect cumulative weighted standing from contributorRankingService.js
  *   (INITIATE -> APPRENTICE -> BUILDER -> CORE_STEWARD -> FELLOW).
- *
- * Privacy & Fairness Guarantees:
- * - Private review activity and personal data (email, IP, location, private
- *   comments, tokens) are never stored, exported, or displayed.
- * - Automated bot accounts and reverted/revoked/draft/spam events are excluded.
- * - Singular milestone awards are strictly idempotent and cannot be duplicated.
- * - Revocations append immutable tombstones without erasing audit history.
- * - Every badge links to safe GitHub URLs and documents a correction path.
+ * - (#6559) Tier certificates and idempotent synchronization with approved
+ *   rank/achievement records via syncRecognitionAwards().
  */
 
+import { DEFAULT_RANKING_CONFIG, getSortedTiers } from '../data/contributorRankingConfig.js';
 import {
   CONTRIBUTOR_TIERS,
   calculateContributorScore,
@@ -351,12 +347,141 @@ export const BADGE_DEFINITIONS = Object.freeze({
     thresholds: { activeWeeks: 4, activeMonths: 2 },
     isSingular: true,
     revocationNote: 'Re-evaluated if reverted events shrink the active contribution span below threshold.'
+  },
+  ISSUE_RESOLVER: {
+    id: 'ISSUE_RESOLVER',
+    assetId: 'badge-issue-resolver',
+    name: 'Issue Resolver',
+    badgeType: 'milestone',
+    category: 'TRIAGE',
+    categoryLabel: 'Issue Triage',
+    shape: 'hexagon',
+    icon: 'CheckCircle2',
+    palette: {
+      enamelStart: '#0d9488',
+      enamelEnd: '#0f766e',
+      accent: '#ccfbf1',
+      stroke: '#115e59',
+      textLight: '#0f766e',
+      textDark: '#5eead4'
+    },
+    meaning: 'Recognizes reproducing, clarifying, or resolving verified community issues.',
+    description: 'Reproduced, clarified, or resolved 2+ verified community issues',
+    criteriaSummary: '2+ verified community issues resolved',
+    eligibilityRules: ['At least 2 verified community issues resolved or triaged.'],
+    howToEarn: 'Help reproduce, scope, and resolve open community issues.',
+    thresholds: { issuesResolvedCount: 2 },
+    isSingular: true,
+    revocationNote: 'Tombstoned if qualifying triage records are invalidated.'
+  },
+  DESIGN_CHAMPION: {
+    id: 'DESIGN_CHAMPION',
+    assetId: 'badge-design-champion',
+    name: 'Design Champion',
+    badgeType: 'milestone',
+    category: 'DESIGN',
+    categoryLabel: 'Design',
+    shape: 'diamond',
+    icon: 'Palette',
+    palette: {
+      enamelStart: '#a855f7',
+      enamelEnd: '#7e22ce',
+      accent: '#f3e8ff',
+      stroke: '#581c87',
+      textLight: '#7e22ce',
+      textDark: '#d8b4fe'
+    },
+    meaning: 'Celebrates UI/UX design specs, prototypes, and usability improvements.',
+    description: 'Delivered verified UI/UX design specs, prototypes, or usability improvements',
+    criteriaSummary: '1+ verified design contribution',
+    eligibilityRules: ['At least 1 verified UI/UX design contribution.'],
+    howToEarn: 'Contribute design specs, prototypes, or usability fixes.',
+    thresholds: { designCount: 1 },
+    isSingular: true,
+    revocationNote: 'Tombstoned if qualifying design records are reverted.'
+  },
+  RESEARCH_STEWARD: {
+    id: 'RESEARCH_STEWARD',
+    assetId: 'badge-research-steward',
+    name: 'Research Steward',
+    badgeType: 'milestone',
+    category: 'CIVIC_DATA',
+    categoryLabel: 'Civic Data',
+    shape: 'octagon',
+    icon: 'SearchCheck',
+    palette: {
+      enamelStart: '#ea580c',
+      enamelEnd: '#9a3412',
+      accent: '#ffedd5',
+      stroke: '#7c2d12',
+      textLight: '#9a3412',
+      textDark: '#fdba74'
+    },
+    meaning: 'Recognizes verified policy datasets and official government portal audits.',
+    description: 'Verified official civic rules, government portals, or policy datasets',
+    criteriaSummary: '1+ verified research/policy dataset contribution',
+    eligibilityRules: ['At least 1 verified civic policy or data research contribution.'],
+    howToEarn: 'Verify and document official civic rules or datasets.',
+    thresholds: { researchCount: 1 },
+    isSingular: true,
+    revocationNote: 'Tombstoned if cited policy data is invalidated.'
+  },
+  REVIEW_MENTOR: {
+    id: 'REVIEW_MENTOR',
+    assetId: 'badge-review-mentor',
+    name: 'Review Mentor',
+    badgeType: 'milestone',
+    category: 'COLLABORATION',
+    categoryLabel: 'Code Review',
+    shape: 'ribbon-seal',
+    icon: 'MessageSquareHeart',
+    palette: {
+      enamelStart: '#d97706',
+      enamelEnd: '#92400e',
+      accent: '#fef3c7',
+      stroke: '#78350f',
+      textLight: '#92400e',
+      textDark: '#fbbf24'
+    },
+    meaning: 'Honors substantive, constructive pull request reviews and collaboration.',
+    description: 'Provided 3+ substantive, constructive pull request reviews',
+    criteriaSummary: '3+ substantive pull request reviews',
+    eligibilityRules: ['At least 3 substantive public pull request reviews.'],
+    howToEarn: 'Provide thorough, actionable feedback on open pull requests.',
+    thresholds: { reviewsCount: 3 },
+    isSingular: true,
+    revocationNote: 'Tombstoned if reviews are retracted or invalidated.'
+  },
+  COMMUNITY_PILLAR: {
+    id: 'COMMUNITY_PILLAR',
+    assetId: 'badge-community-pillar',
+    name: 'Community Pillar',
+    badgeType: 'milestone',
+    category: 'COMMUNITY',
+    categoryLabel: 'Community',
+    shape: 'laurel-medallion',
+    icon: 'Users',
+    palette: {
+      enamelStart: '#ca8a04',
+      enamelEnd: '#854d0e',
+      accent: '#fef9c3',
+      stroke: '#713f12',
+      textLight: '#854d0e',
+      textDark: '#fde047'
+    },
+    meaning: 'Celebrates onboarding newcomers, answering discussions, and contributor mentorship.',
+    description: 'Supported newcomers, answered discussions, or mentored 2+ contributors',
+    criteriaSummary: '2+ verified community support or mentorship contributions',
+    eligibilityRules: ['At least 2 verified community support/mentorship contributions.'],
+    howToEarn: 'Guide newcomers and answer discussions across the repository.',
+    thresholds: { communitySupportCount: 2 },
+    isSingular: true,
+    revocationNote: 'Tombstoned if qualifying support records are invalidated.'
   }
 });
 
 /**
  * Contributor Rank Badge Catalogue (cumulative score tiers from contributorRankingService.js).
- * Kept strictly separate from achievement milestones (BADGE_DEFINITIONS).
  */
 export const RANK_BADGE_DEFINITIONS = Object.freeze({
   RANK_INITIATE: {
@@ -516,9 +641,21 @@ export const RANK_BADGE_DEFINITIONS = Object.freeze({
   }
 });
 
-/**
- * Returns the full documented badge catalogue with milestones and ranks strictly partitioned.
- */
+export const CERTIFICATE_DEFINITIONS = Object.freeze(
+  getSortedTiers(DEFAULT_RANKING_CONFIG)
+    .filter((tier) => Boolean(tier.certificateTitle))
+    .reduce((acc, tier) => {
+      acc[tier.id] = Object.freeze({
+        id: `CERT_${tier.id}`,
+        tierId: tier.id,
+        title: tier.certificateTitle,
+        minScore: tier.minScore,
+        description: tier.summary
+      });
+      return acc;
+    }, {})
+);
+
 export function getAllBadgeCatalogue() {
   return {
     schemaVersion: BADGE_SCHEMA_VERSION,
@@ -527,31 +664,16 @@ export function getAllBadgeCatalogue() {
   };
 }
 
-/**
- * Resolves a badge definition by ID from either milestone or rank definitions.
- * @param {string} badgeId
- * @returns {Object|null}
- */
 export function getBadgeDefinition(badgeId) {
   if (!badgeId) return null;
   return BADGE_DEFINITIONS[badgeId] || RANK_BADGE_DEFINITIONS[badgeId] || null;
 }
 
-/**
- * Returns the rank badge definition for a given contributor tier identifier.
- * @param {string} tier
- * @returns {Object}
- */
 export function getRankBadgeForTier(tier) {
   const match = Object.values(RANK_BADGE_DEFINITIONS).find((rank) => rank.tier === tier);
   return match || RANK_BADGE_DEFINITIONS.RANK_INITIATE;
 }
 
-/**
- * Computes deterministic evidence fingerprint from verification metadata.
- * @param {Object} evidence
- * @returns {string} Hexadecimal hash digest
- */
 export function generateEvidenceDigest(evidence = {}) {
   const serialized = JSON.stringify({
     pr: evidence.prNumber ?? null,
@@ -568,11 +690,6 @@ export function generateEvidenceDigest(evidence = {}) {
   return `dig_${Math.abs(hash).toString(16).padStart(8, '0')}`;
 }
 
-/**
- * Normalizes a GitHub username consistently for deduplication.
- * @param {string} username
- * @returns {string}
- */
 export function normalizeUsername(username = '') {
   if (typeof username !== 'string') return '';
   return username.trim();
@@ -582,13 +699,6 @@ function getUserKey(username = '') {
   return normalizeUsername(username).toLowerCase();
 }
 
-/**
- * Validates and restricts qualifying contribution URLs to safe HTTPS GitHub links.
- * Rejects javascript:, data:, http:, and unrelated external origins.
- * @param {string} url
- * @param {string} [allowedBaseUrl]
- * @returns {string|null}
- */
 export function validateContributionUrl(url, allowedBaseUrl = DEFAULT_REPO_URL) {
   if (typeof url !== 'string' || !url.trim()) return null;
   try {
@@ -609,12 +719,6 @@ export function validateContributionUrl(url, allowedBaseUrl = DEFAULT_REPO_URL) 
   }
 }
 
-/**
- * Builds a verified public URL for a pull request or commit on the target repo.
- * @param {Object} ref
- * @param {string} [repoUrl]
- * @returns {string|null}
- */
 export function buildContributionLink({ url, prNumber, commitSha } = {}, repoUrl = DEFAULT_REPO_URL) {
   const validated = validateContributionUrl(url, repoUrl);
   if (validated) return validated;
@@ -629,12 +733,6 @@ export function buildContributionLink({ url, prNumber, commitSha } = {}, repoUrl
   return null;
 }
 
-/**
- * Removes private, personal, or sensitive keys before storing, exporting, or displaying evidence.
- * @param {Object} evidence
- * @param {string} [repoUrl]
- * @returns {Object}
- */
 export function sanitizeEvidence(evidence = {}, repoUrl = DEFAULT_REPO_URL) {
   if (!evidence || typeof evidence !== 'object') return {};
 
@@ -673,7 +771,6 @@ export function sanitizeEvidence(evidence = {}, repoUrl = DEFAULT_REPO_URL) {
     }
   }
 
-  // Deduplicate qualifying links by URL
   const seenUrls = new Set();
   const dedupedLinks = qualifyingLinks.filter((entry) => {
     if (seenUrls.has(entry.url)) return false;
@@ -687,7 +784,6 @@ export function sanitizeEvidence(evidence = {}, repoUrl = DEFAULT_REPO_URL) {
     qualifyingLinks: dedupedLinks
   };
 
-  // Explicitly ensure no private/sensitive fields ever leak in even if future fields are added
   for (const key of PRIVATE_OR_SENSITIVE_KEYS) {
     if (key in clean) delete clean[key];
   }
@@ -695,11 +791,6 @@ export function sanitizeEvidence(evidence = {}, repoUrl = DEFAULT_REPO_URL) {
   return clean;
 }
 
-/**
- * Formats an ISO or millisecond earning timestamp safely for display.
- * @param {number|string|null|undefined} timestamp
- * @returns {string}
- */
 export function formatEarnedDate(timestamp) {
   if (timestamp === null || timestamp === undefined || timestamp === '') return 'Date unavailable';
   const date = new Date(timestamp);
@@ -759,12 +850,6 @@ function isTrivialReview(event = {}) {
   return false;
 }
 
-/**
- * Validates whether an activity summary satisfies milestone badge awarding criteria.
- * @param {string} badgeId Target milestone badge identifier
- * @param {Object} activity Submission activity record
- * @returns {Object} Award qualification verdict with explanation and progress
- */
 export function evaluateBadgeCriteria(badgeId, activity = {}) {
   const badgeDef = BADGE_DEFINITIONS[badgeId];
   if (!badgeDef) {
@@ -791,7 +876,12 @@ export function evaluateBadgeCriteria(badgeId, activity = {}) {
     testsAuthored = 0,
     publicReviewsConducted = 0,
     activeWeeks = 0,
-    activeMonths = 0
+    activeMonths = 0,
+    issuesResolvedCount = 0,
+    designCount = 0,
+    researchCount = 0,
+    reviewsCount = 0,
+    communitySupportCount = 0
   } = activity;
 
   const totalA11y = Number(accessibilityPRCount) + (hasAccessibilityTag && Number(accessibilityPRCount) === 0 ? 1 : 0);
@@ -809,176 +899,111 @@ export function evaluateBadgeCriteria(badgeId, activity = {}) {
   switch (badgeId) {
     case 'FIRST_MERGED_PR':
       return totalMerged >= 1
-        ? {
-            qualified: true,
-            reason: 'Contributor has at least 1 merged pull request',
-            explanation: `Earned after landing ${totalMerged} verified merged pull request${totalMerged === 1 ? '' : 's'}.`,
-            progress: { current: Math.min(totalMerged, 1), target: 1 }
-          }
-        : {
-            qualified: false,
-            reason: 'Requires at least 1 merged pull request',
-            explanation: 'Land your first reviewed pull request into main to unlock this badge.',
-            progress: { current: 0, target: 1 }
-          };
+        ? { qualified: true, reason: 'Contributor has at least 1 merged pull request', explanation: `Earned after landing ${totalMerged} verified merged pull request${totalMerged === 1 ? '' : 's'}.` }
+        : { qualified: false, reason: 'Requires at least 1 merged pull request', explanation: 'Land your first reviewed pull request into main to unlock this badge.' };
 
     case 'DOC_STEWARD':
       return totalDocs >= 3
-        ? {
-            qualified: true,
-            reason: 'Authored/edited 3 or more documentation assets',
-            explanation: `Earned for improving ${totalDocs} public documentation files or user guides.`,
-            progress: { current: Math.min(totalDocs, 3), target: 3 }
-          }
-        : {
-            qualified: false,
-            reason: `Requires 3 documentation assets; found ${totalDocs}`,
-            explanation: `Update ${3 - totalDocs} more documentation file${3 - totalDocs === 1 ? '' : 's'} in merged PRs.`,
-            progress: { current: totalDocs, target: 3 }
-          };
+        ? { qualified: true, reason: 'Authored/edited 3 or more documentation assets', explanation: `Earned for improving ${totalDocs} public documentation files or user guides.` }
+        : { qualified: false, reason: `Requires 3 documentation assets; found ${totalDocs}`, explanation: `Update ${3 - totalDocs} more documentation file${3 - totalDocs === 1 ? '' : 's'} in merged PRs.` };
 
     case 'ACCESSIBILITY_ADVOCATE':
       return totalA11y >= 1
-        ? {
-            qualified: true,
-            reason: 'Completed verified accessibility/WCAG improvement',
-            explanation: `Earned for ${totalA11y} merged accessibility/a11y contribution${totalA11y === 1 ? '' : 's'}.`,
-            progress: { current: 1, target: 1 }
-          }
-        : {
-            qualified: false,
-            reason: 'Requires PR tagged with accessibility or a11y labels',
-            explanation: 'Land a merged pull request labeled accessibility or a11y.',
-            progress: { current: 0, target: 1 }
-          };
+        ? { qualified: true, reason: 'Completed verified accessibility/WCAG improvement', explanation: `Earned for ${totalA11y} merged accessibility/a11y contribution${totalA11y === 1 ? '' : 's'}.` }
+        : { qualified: false, reason: 'Requires PR tagged with accessibility or a11y labels', explanation: 'Land a merged pull request labeled accessibility or a11y.' };
 
     case 'CIVIC_RESEARCHER':
       return totalResearch >= 1
-        ? {
-            qualified: true,
-            reason: 'Completed verified civic research or public data contribution',
-            explanation: `Earned for ${totalResearch} verified civic research or data contribution${totalResearch === 1 ? '' : 's'}.`,
-            progress: { current: 1, target: 1 }
-          }
-        : {
-            qualified: false,
-            reason: 'Requires PR tagged with civic-research, civic-data, or research labels',
-            explanation: 'Contribute a merged guide or dataset tagged civic-research, civic-data, or research.',
-            progress: { current: 0, target: 1 }
-          };
+        ? { qualified: true, reason: 'Completed verified civic research or public data contribution', explanation: `Earned for ${totalResearch} verified civic research or data contribution${totalResearch === 1 ? '' : 's'}.` }
+        : { qualified: false, reason: 'Requires PR tagged with civic-research, civic-data, or research labels', explanation: 'Contribute a merged guide or dataset tagged civic-research, civic-data, or research.' };
 
     case 'BUG_SQUASHER':
       return totalBugfix >= 2
-        ? {
-            qualified: true,
-            reason: 'Resolved 2 or more verified bugs via merged pull requests',
-            explanation: `Earned for resolving ${totalBugfix} verified bugfix pull requests.`,
-            progress: { current: 2, target: 2 }
-          }
-        : {
-            qualified: false,
-            reason: `Requires at least 2 merged bugfix PRs; found ${totalBugfix}`,
-            explanation: `Merge ${2 - totalBugfix} more PR${2 - totalBugfix === 1 ? '' : 's'} labeled bug, bugfix, or fix.`,
-            progress: { current: totalBugfix, target: 2 }
-          };
+        ? { qualified: true, reason: 'Resolved 2 or more verified bugs via merged pull requests', explanation: `Earned for resolving ${totalBugfix} verified bugfix pull requests.` }
+        : { qualified: false, reason: `Requires at least 2 merged bugfix PRs; found ${totalBugfix}`, explanation: `Merge ${2 - totalBugfix} more PR${2 - totalBugfix === 1 ? '' : 's'} labeled bug, bugfix, or fix.` };
 
     case 'FEATURE_BUILDER':
       return totalFeature >= 2
-        ? {
-            qualified: true,
-            reason: 'Delivered 2 or more verified feature pull requests',
-            explanation: `Earned for shipping ${totalFeature} verified feature pull requests.`,
-            progress: { current: 2, target: 2 }
-          }
-        : {
-            qualified: false,
-            reason: `Requires at least 2 merged feature PRs; found ${totalFeature}`,
-            explanation: `Merge ${2 - totalFeature} more PR${2 - totalFeature === 1 ? '' : 's'} labeled feature or enhancement.`,
-            progress: { current: totalFeature, target: 2 }
-          };
+        ? { qualified: true, reason: 'Delivered 2 or more verified feature pull requests', explanation: `Earned for shipping ${totalFeature} verified feature pull requests.` }
+        : { qualified: false, reason: `Requires at least 2 merged feature PRs; found ${totalFeature}`, explanation: `Merge ${2 - totalFeature} more PR${2 - totalFeature === 1 ? '' : 's'} labeled feature or enhancement.` };
 
     case 'TEST_GUARDIAN':
       return totalTests >= 5
-        ? {
-            qualified: true,
-            reason: 'Contributed 5 or more comprehensive test cases',
-            explanation: `Earned for authoring ${totalTests} verified automated test cases.`,
-            progress: { current: 5, target: 5 }
-          }
-        : {
-            qualified: false,
-            reason: `Requires at least 5 test cases; found ${totalTests}`,
-            explanation: `Add ${5 - totalTests} more verified test case${5 - totalTests === 1 ? '' : 's'} in merged PRs.`,
-            progress: { current: totalTests, target: 5 }
-          };
+        ? { qualified: true, reason: 'Contributed 5 or more comprehensive test cases', explanation: `Earned for authoring ${totalTests} verified automated test cases.` }
+        : { qualified: false, reason: `Requires at least 5 test cases; found ${totalTests}`, explanation: `Add ${5 - totalTests} more verified test case${5 - totalTests === 1 ? '' : 's'} in merged PRs.` };
 
     case 'SECURITY_SENTINEL':
       return totalSecurity >= 1
-        ? {
-            qualified: true,
-            reason: 'Landed verified security defense or hardening patch',
-            explanation: `Earned for ${totalSecurity} merged security hardening patch${totalSecurity === 1 ? '' : 'es'}.`,
-            progress: { current: 1, target: 1 }
-          }
-        : {
-            qualified: false,
-            reason: 'Requires PR tagged with security hardening labels',
-            explanation: 'Land a merged PR tagged security or hardening.',
-            progress: { current: 0, target: 1 }
-          };
+        ? { qualified: true, reason: 'Landed verified security defense or hardening patch', explanation: `Earned for ${totalSecurity} merged security hardening patch${totalSecurity === 1 ? '' : 'es'}.` }
+        : { qualified: false, reason: 'Requires PR tagged with security hardening labels', explanation: 'Land a merged PR tagged security or hardening.' };
 
     case 'REVIEW_ALLY':
       return totalReviews >= 3
-        ? {
-            qualified: true,
-            reason: 'Completed 3 or more constructive public code reviews',
-            explanation: `Earned for ${totalReviews} constructive public code reviews (private reviews excluded).`,
-            progress: { current: 3, target: 3 }
-          }
-        : {
-            qualified: false,
-            reason: `Requires at least 3 constructive public reviews; found ${totalReviews}`,
-            explanation: `Complete ${3 - totalReviews} more constructive public pull request review${3 - totalReviews === 1 ? '' : 's'}.`,
-            progress: { current: totalReviews, target: 3 }
-          };
+        ? { qualified: true, reason: 'Completed 3 or more constructive public code reviews', explanation: `Earned for ${totalReviews} constructive public code reviews (private reviews excluded).` }
+        : { qualified: false, reason: `Requires at least 3 constructive public reviews; found ${totalReviews}`, explanation: `Complete ${3 - totalReviews} more constructive public pull request review${3 - totalReviews === 1 ? '' : 's'}.` };
 
     case 'SUSTAINED_STEWARD':
       if (totalWeeks >= 4 || totalMonths >= 2) {
-        const span = totalMonths >= 2
-          ? `${totalMonths} distinct months`
-          : `${totalWeeks} distinct weeks`;
-        return {
-          qualified: true,
-          reason: `Sustained verified contributions across ${span}`,
-          explanation: `Earned for steady public contributions spanning ${span}.`,
-          progress: {
-            current: totalMonths >= 2 ? 2 : Math.min(totalWeeks, 4),
-            target: totalMonths >= 2 ? 2 : 4
-          }
-        };
+        const span = totalMonths >= 2 ? `${totalMonths} distinct months` : `${totalWeeks} distinct weeks`;
+        return { qualified: true, reason: `Sustained verified contributions across ${span}`, explanation: `Earned for steady public contributions spanning ${span}.` };
       }
-      return {
-        qualified: false,
-        reason: `Requires 4 active weeks or 2 active months; found ${totalWeeks} weeks, ${totalMonths} months`,
-        explanation: 'Contribute verified activity across 4 distinct weeks or 2 distinct calendar months.',
-        progress: { current: totalWeeks, target: 4 }
-      };
+      return { qualified: false, reason: `Requires 4 active weeks or 2 active months; found ${totalWeeks} weeks, ${totalMonths} months`, explanation: 'Contribute verified activity across 4 distinct weeks or 2 distinct calendar months.' };
+
+    case 'ISSUE_RESOLVER':
+      return (Number(issuesResolvedCount) || 0) >= 2
+        ? { qualified: true, reason: 'Resolved or reproduced 2 or more verified issues' }
+        : { qualified: false, reason: `Requires 2 resolved issues; found ${Number(issuesResolvedCount) || 0}` };
+
+    case 'DESIGN_CHAMPION':
+      return (Number(designCount) || 0) >= 1
+        ? { qualified: true, reason: 'Contributed verified UI/UX design or usability work' }
+        : { qualified: false, reason: 'Requires at least 1 verified design contribution' };
+
+    case 'RESEARCH_STEWARD':
+      return (Number(researchCount) || 0) >= 1
+        ? { qualified: true, reason: 'Completed verified civic policy or data research' }
+        : { qualified: false, reason: 'Requires at least 1 verified research contribution' };
+
+    case 'REVIEW_MENTOR':
+      return (Number(reviewsCount) || 0) >= 3
+        ? { qualified: true, reason: 'Provided 3 or more substantive pull request reviews' }
+        : { qualified: false, reason: `Requires 3 substantive reviews; found ${Number(reviewsCount) || 0}` };
+
+    case 'COMMUNITY_PILLAR':
+      return (Number(communitySupportCount) || 0) >= 2
+        ? { qualified: true, reason: 'Provided verified community support or mentorship 2+ times' }
+        : { qualified: false, reason: `Requires 2 community support contributions; found ${Number(communitySupportCount) || 0}` };
 
     default:
-      return {
-        qualified: false,
-        reason: 'Unsupported rule criteria',
-        explanation: 'No evaluation rule is registered for this badge.'
-      };
+      return { qualified: false, reason: 'Unsupported rule criteria', explanation: 'No evaluation rule is registered for this badge.' };
   }
 }
 
-/**
- * Evaluates a contributor's rank badge independently from milestone badges.
- * Delegates scoring strictly to contributorRankingService.js so rank rules never drift.
- * @param {Object|number} signalsOrScore
- * @returns {Object}
- */
+export function evaluateBadgesForProfile(profile = {}) {
+  const breakdown = profile.breakdown || {};
+  const qualifying = Array.isArray(profile.qualifyingEvents) ? profile.qualifyingEvents : [];
+
+  const activity = {
+    mergedPRCount: breakdown.merged_code?.count || 0,
+    docsEditedCount: breakdown.documentation?.count || 0,
+    hasAccessibilityTag: (breakdown.accessibility?.count || 0) > 0,
+    hasSecurityTag: qualifying.some(
+      (e) => Array.isArray(e.labels) && e.labels.some((l) => /security|csp|hardening/i.test(String(l)))
+    ),
+    testsAuthored: (breakdown.testing?.count || 0) >= 1 ? Math.max(5, breakdown.testing.count) : 0,
+    issuesResolvedCount: breakdown.issue_resolution?.count || 0,
+    designCount: breakdown.design?.count || 0,
+    researchCount: breakdown.research?.count || 0,
+    reviewsCount: breakdown.reviews?.count || 0,
+    communitySupportCount: breakdown.community_support?.count || 0
+  };
+
+  return Object.keys(BADGE_DEFINITIONS).map((badgeId) => {
+    const verdict = evaluateBadgeCriteria(badgeId, activity);
+    return { badgeId, ...verdict };
+  });
+}
+
 export function evaluateRankBadge(signalsOrScore = {}) {
   if (typeof signalsOrScore === 'number') {
     const safeScore = Math.max(0, Number.isFinite(signalsOrScore) ? signalsOrScore : 0);
@@ -998,16 +1023,7 @@ export function evaluateRankBadge(signalsOrScore = {}) {
 
   const scored = calculateContributorScore(signalsOrScore);
   if (scored.isBot) {
-    return {
-      badgeType: 'rank',
-      badgeId: null,
-      tier: null,
-      name: null,
-      totalScore: 0,
-      isBot: true,
-      explanation: scored.rationale,
-      definition: null
-    };
+    return { badgeType: 'rank', badgeId: null, tier: null, name: null, totalScore: 0, isBot: true, explanation: scored.rationale, definition: null };
   }
 
   const rankBadge = getRankBadgeForTier(scored.tier);
@@ -1024,36 +1040,17 @@ export function evaluateRankBadge(signalsOrScore = {}) {
   };
 }
 
-/**
- * Reproducibly evaluates all milestone badges AND rank standing from raw verified project events.
- * Order-independent: replaying identical events in any order yields identical awards and digests.
- * Strictly excludes bots, private reviews, reverted/revoked/invalid/draft/spam events, and duplicates.
- *
- * @param {string} username Contributor GitHub handle
- * @param {Array<Object>} rawEvents Verified project activity events
- * @param {Object} [options]
- * @returns {Object} Deterministic evaluation snapshot
- */
 export function evaluateContributorBadges(username, rawEvents = [], options = {}) {
   const cleanUser = normalizeUsername(username);
   const repoUrl = options.repoUrl || DEFAULT_REPO_URL;
 
   if (!cleanUser || isBotAccount(cleanUser)) {
-    return {
-      username: cleanUser,
-      isBot: true,
-      summary: null,
-      milestones: [],
-      rank: evaluateRankBadge({ username: cleanUser || 'bot' }),
-      excludedEvents: [],
-      deduplicatedCount: 0
-    };
+    return { username: cleanUser, isBot: true, summary: null, milestones: [], rank: evaluateRankBadge({ username: cleanUser || 'bot' }), excludedEvents: [], deduplicatedCount: 0 };
   }
 
   const userKey = getUserKey(cleanUser);
   const events = Array.isArray(rawEvents) ? rawEvents : [];
 
-  // Pass 1: Identify any reverted or revoked PRs / event IDs regardless of input order
   const revokedPrs = new Set();
   const revokedEventIds = new Set();
   for (const ev of events) {
@@ -1065,7 +1062,6 @@ export function evaluateContributorBadges(username, rawEvents = [], options = {}
     }
   }
 
-  // Pass 2: Normalize, filter, and deduplicate valid events for this contributor
   const seenKeys = new Set();
   const seenPrKeys = new Set();
   const validEvents = [];
@@ -1088,51 +1084,30 @@ export function evaluateContributorBadges(username, rawEvents = [], options = {}
 
     const status = String(ev.status || 'merged').trim().toLowerCase();
     if (REVOKED_STATUSES.has(status)) {
-      excludedEvents.push({
-        eventId: ev.eventId || null,
-        prNumber: ev.prNumber ?? null,
-        reason: 'reverted_or_revoked'
-      });
+      excludedEvents.push({ eventId: ev.eventId || null, prNumber: ev.prNumber ?? null, reason: 'reverted_or_revoked' });
       continue;
     }
 
     if (INVALID_STATUSES.has(status) || !VALID_MERGED_STATUSES.has(status)) {
-      excludedEvents.push({
-        eventId: ev.eventId || null,
-        prNumber: ev.prNumber ?? null,
-        reason: `invalid_status_${status || 'unknown'}`
-      });
+      excludedEvents.push({ eventId: ev.eventId || null, prNumber: ev.prNumber ?? null, reason: `invalid_status_${status || 'unknown'}` });
       continue;
     }
 
-    const prNum = Number.isInteger(Number(ev.prNumber)) && Number(ev.prNumber) > 0
-      ? Number(ev.prNumber)
-      : null;
-
+    const prNum = Number.isInteger(Number(ev.prNumber)) && Number(ev.prNumber) > 0 ? Number(ev.prNumber) : null;
     if ((prNum && revokedPrs.has(prNum)) || (ev.eventId && revokedEventIds.has(String(ev.eventId)))) {
-      excludedEvents.push({
-        eventId: ev.eventId || null,
-        prNumber: prNum,
-        reason: 'qualifying_pr_reverted'
-      });
+      excludedEvents.push({ eventId: ev.eventId || null, prNumber: prNum, reason: 'qualifying_pr_reverted' });
       continue;
     }
 
     const type = String(ev.type || 'merged_pr').trim().toLowerCase();
     if (type === 'code_review' && isTrivialReview(ev)) {
-      excludedEvents.push({
-        eventId: ev.eventId || null,
-        prNumber: prNum,
-        reason: 'non_constructive_review'
-      });
+      excludedEvents.push({ eventId: ev.eventId || null, prNumber: prNum, reason: 'non_constructive_review' });
       continue;
     }
 
     const ts = toTimestampMs(ev.timestamp);
     const prKey = prNum && type !== 'code_review' ? `pr:${type}:${prNum}` : null;
-    const dedupeKey = ev.eventId
-      ? `id:${ev.eventId}`
-      : (prKey || `sig:${type}:${prNum || ''}:${ev.commitSha || ''}:${ts}`);
+    const dedupeKey = ev.eventId ? `id:${ev.eventId}` : (prKey || `sig:${type}:${prNum || ''}:${ev.commitSha || ''}:${ts}`);
 
     if (seenKeys.has(dedupeKey) || (prKey && seenPrKeys.has(prKey))) {
       deduplicatedCount += 1;
@@ -1155,10 +1130,8 @@ export function evaluateContributorBadges(username, rawEvents = [], options = {}
     });
   }
 
-  // Deterministic ordering by timestamp then key
   validEvents.sort((a, b) => (a.timestamp - b.timestamp) || a.dedupeKey.localeCompare(b.dedupeKey));
 
-  // Pass 3: Aggregate objective signals and track qualifying evidence per badge
   const summary = {
     mergedPRCount: 0,
     docsEditedCount: 0,
@@ -1198,27 +1171,21 @@ export function evaluateContributorBadges(username, rawEvents = [], options = {}
       pushEvidence('REVIEW_ALLY', ev);
       continue;
     }
-
     if (ev.type === 'issue_triage') {
       summary.issuesTriaged += 1;
       continue;
     }
-
     if (ev.type === 'doc_update') {
-      const docCount = ev.docsEditedCount > 0 ? ev.docsEditedCount : 1;
-      summary.docsEditedCount += docCount;
+      summary.docsEditedCount += ev.docsEditedCount > 0 ? ev.docsEditedCount : 1;
       pushEvidence('DOC_STEWARD', ev);
       continue;
     }
-
     if (ev.type === 'test_suite') {
-      const testCount = ev.testsAuthored > 0 ? ev.testsAuthored : 1;
-      summary.testsAuthored += testCount;
+      summary.testsAuthored += ev.testsAuthored > 0 ? ev.testsAuthored : 1;
       pushEvidence('TEST_GUARDIAN', ev);
       continue;
     }
 
-    // merged_pr (default)
     summary.mergedPRCount += 1;
     pushEvidence('FIRST_MERGED_PR', ev);
 
@@ -1226,32 +1193,26 @@ export function evaluateContributorBadges(username, rawEvents = [], options = {}
       summary.docsEditedCount += ev.docsEditedCount > 0 ? ev.docsEditedCount : 1;
       pushEvidence('DOC_STEWARD', ev);
     }
-
     if (hasAnyTag(ev.tags, ['accessibility', 'a11y'])) {
       summary.accessibilityPRCount += 1;
       pushEvidence('ACCESSIBILITY_ADVOCATE', ev);
     }
-
     if (hasAnyTag(ev.tags, ['civic-research', 'civic-data', 'research'])) {
       summary.civicResearchPRCount += 1;
       pushEvidence('CIVIC_RESEARCHER', ev);
     }
-
     if (hasAnyTag(ev.tags, ['bug', 'bugfix', 'fix'])) {
       summary.mergedBugfixPRs += 1;
       pushEvidence('BUG_SQUASHER', ev);
     }
-
     if (hasAnyTag(ev.tags, ['feature', 'enhancement'])) {
       summary.mergedFeaturePRs += 1;
       pushEvidence('FEATURE_BUILDER', ev);
     }
-
     if (hasAnyTag(ev.tags, ['security', 'hardening'])) {
       summary.securityPRCount += 1;
       pushEvidence('SECURITY_SENTINEL', ev);
     }
-
     if (ev.testsAuthored > 0 || hasAnyTag(ev.tags, ['test', 'testing', 'qa'])) {
       summary.testsAuthored += ev.testsAuthored > 0 ? ev.testsAuthored : 1;
       pushEvidence('TEST_GUARDIAN', ev);
@@ -1261,7 +1222,6 @@ export function evaluateContributorBadges(username, rawEvents = [], options = {}
   summary.activeWeeks = activeWeekSet.size;
   summary.activeMonths = activeMonthSet.size;
 
-  // Evaluate milestone badges in stable catalogue order
   const milestones = [];
   for (const def of Object.values(BADGE_DEFINITIONS)) {
     const verdict = evaluateBadgeCriteria(def.id, summary);
@@ -1278,11 +1238,7 @@ export function evaluateContributorBadges(username, rawEvents = [], options = {}
       }))
       .filter((item) => Boolean(item.url));
 
-    const cleanEvidence = sanitizeEvidence({
-      prNumber: anchor.prNumber,
-      commitSha: anchor.commitSha,
-      qualifyingLinks
-    }, repoUrl);
+    const cleanEvidence = sanitizeEvidence({ prNumber: anchor.prNumber, commitSha: anchor.commitSha, qualifyingLinks }, repoUrl);
 
     milestones.push({
       badgeId: def.id,
@@ -1296,17 +1252,11 @@ export function evaluateContributorBadges(username, rawEvents = [], options = {}
       reason: verdict.reason,
       evidence: {
         ...cleanEvidence,
-        digest: generateEvidenceDigest({
-          prNumber: cleanEvidence.prNumber,
-          commitSha: cleanEvidence.commitSha,
-          author: cleanUser,
-          timestamp: anchor.timestamp || 0
-        })
+        digest: generateEvidenceDigest({ prNumber: cleanEvidence.prNumber, commitSha: cleanEvidence.commitSha, author: cleanUser, timestamp: anchor.timestamp || 0 })
       }
     });
   }
 
-  // Evaluate rank badge independently using contributorRankingService
   const rank = evaluateRankBadge({
     username: cleanUser,
     mergedFeaturePRs: summary.mergedFeaturePRs,
@@ -1317,33 +1267,12 @@ export function evaluateContributorBadges(username, rawEvents = [], options = {}
     issuesTriaged: summary.issuesTriaged
   });
 
-  return {
-    username: cleanUser,
-    isBot: false,
-    summary,
-    milestones,
-    rank,
-    excludedEvents,
-    deduplicatedCount
-  };
+  return { username: cleanUser, isBot: false, summary, milestones, rank, excludedEvents, deduplicatedCount };
 }
 
-/**
- * Generates a structured, privacy-safe correction/appeal request payload when
- * a contributor believes a badge is missing or awarded in error.
- */
-export function createCorrectionRequestPayload({
-  username,
-  badgeId,
-  issueType = 'missing_badge',
-  reason = '',
-  prNumbers = [],
-  repoUrl = DEFAULT_REPO_URL
-} = {}) {
+export function createCorrectionRequestPayload({ username, badgeId, issueType = 'missing_badge', reason = '', prNumbers = [], repoUrl = DEFAULT_REPO_URL } = {}) {
   const cleanUser = normalizeUsername(username);
-  const safePrs = Array.isArray(prNumbers)
-    ? Array.from(new Set(prNumbers.map((n) => Number(n)).filter((n) => Number.isInteger(n) && n > 0)))
-    : [];
+  const safePrs = Array.isArray(prNumbers) ? Array.from(new Set(prNumbers.map((n) => Number(n)).filter((n) => Number.isInteger(n) && n > 0))) : [];
   const base = repoUrl.replace(/\/+$/, '');
   const title = issueType === 'incorrect_award'
     ? `[Badge Correction] Review award ${badgeId || 'badge'} for @${cleanUser || 'contributor'}`
@@ -1361,23 +1290,15 @@ export function createCorrectionRequestPayload({
   ];
 
   const issueUrl = `${base}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
-
-  return {
-    username: cleanUser,
-    badgeId: badgeId || null,
-    issueType: issueType === 'incorrect_award' ? 'incorrect_award' : 'missing_badge',
-    prNumbers: safePrs,
-    title,
-    issueUrl: validateContributionUrl(issueUrl, repoUrl) || `${base}/issues/new`
-  };
+  return { username: cleanUser, badgeId: badgeId || null, issueType: issueType === 'incorrect_award' ? 'incorrect_award' : 'missing_badge', prNumbers: safePrs, title, issueUrl: validateContributionUrl(issueUrl, repoUrl) || `${base}/issues/new` };
 }
 
 export class ContributorBadgeLedger {
   constructor(options = {}) {
     this.repoUrl = options.repoUrl || DEFAULT_REPO_URL;
-    this.ledger = new Map(); // normalizedKey -> Array<BadgeGrant>
-    this.ranks = new Map(); // normalizedKey -> RankEvaluation
-    this.auditLog = new Map(); // normalizedKey -> Array<AuditEntry>
+    this.ledger = new Map();
+    this.ranks = new Map();
+    this.auditLog = new Map();
   }
 
   _appendAudit(userKey, entry) {
@@ -1386,34 +1307,17 @@ export class ContributorBadgeLedger {
     this.auditLog.set(userKey, log);
   }
 
-  /**
-   * Awards an evidence-backed milestone badge to a contributor (idempotent).
-   * @param {string} username Contributor GitHub handle
-   * @param {string} badgeId Milestone badge definition ID
-   * @param {Object} evidence Supporting proof metadata (sanitized before storage)
-   * @returns {Object} Awarded badge record
-   */
   awardBadge(username, badgeId, evidence = {}) {
-    if (!BADGE_DEFINITIONS[badgeId]) {
-      throw new Error(`Invalid badge ID: ${badgeId}`);
-    }
+    if (!BADGE_DEFINITIONS[badgeId]) throw new Error(`Invalid badge ID: ${badgeId}`);
 
     const cleanUser = normalizeUsername(username);
-    if (!cleanUser) {
-      throw new Error('Contributor username is required');
-    }
-    if (isBotAccount(cleanUser)) {
-      throw new Error(`Automated bot accounts cannot receive badges: ${cleanUser}`);
-    }
+    if (!cleanUser) throw new Error('Contributor username is required');
+    if (isBotAccount(cleanUser)) throw new Error(`Automated bot accounts cannot receive badges: ${cleanUser}`);
 
     const userKey = getUserKey(cleanUser);
     const userBadges = this.ledger.get(userKey) || [];
-
-    // Prevent duplicate awarding of active singular lifetime badges
-    const existingActive = userBadges.find((b) => b.badgeId === badgeId && !b.revoked);
-    if (existingActive) {
-      return existingActive;
-    }
+    const existingActive = userBadges.find((b) => b.badgeId === badgeId && !b.revoked && b.status !== 'revoked');
+    if (existingActive) return existingActive;
 
     const awardedAt = evidence.timestamp || Date.now();
     const sanitized = sanitizeEvidence(evidence, this.repoUrl);
@@ -1425,90 +1329,56 @@ export class ContributorBadgeLedger {
       badgeName: def.name,
       category: def.category,
       username: cleanUser,
-      status: 'earned',
+      status: 'active',
       awardedAt,
       revoked: false,
+      revokedAt: null,
+      revokedBy: null,
+      revocationReason: null,
       explanation: evidence.explanation || def.description,
       evidence: {
         ...sanitized,
-        digest: generateEvidenceDigest({
-          prNumber: sanitized.prNumber,
-          commitSha: sanitized.commitSha,
-          author: cleanUser,
-          timestamp: awardedAt
-        })
+        calculationDigest: evidence.calculationDigest ?? null,
+        digest: generateEvidenceDigest({ prNumber: sanitized.prNumber, commitSha: sanitized.commitSha, author: cleanUser, timestamp: awardedAt })
       }
     };
 
     userBadges.push(record);
     this.ledger.set(userKey, userBadges);
-    this._appendAudit(userKey, {
-      action: 'AWARDED',
-      badgeId,
-      timestamp: awardedAt,
-      digest: record.evidence.digest
-    });
+    this._appendAudit(userKey, { action: 'AWARDED', badgeId, timestamp: awardedAt, digest: record.evidence.digest });
     return record;
   }
 
-  /**
-   * Revokes an earned badge by recording an immutable tombstone without erasing audit history.
-   * @param {string} username
-   * @param {string} badgeId
-   * @param {Object} details
-   * @returns {Object|null}
-   */
-  revokeBadge(username, badgeId, details = {}) {
+  revokeBadge(username, badgeId, { actor = 'system', reason = 'Qualifying contribution was reverted or invalidated', timestamp, revokedAt, revertedPrNumber = null } = {}) {
     const userKey = getUserKey(username);
     const userBadges = this.ledger.get(userKey) || [];
-    const target = userBadges.find((b) => b.badgeId === badgeId && !b.revoked);
+    const target = userBadges.find((b) => b.badgeId === badgeId && !b.revoked && b.status !== 'revoked');
     if (!target) return null;
 
-    const revokedAt = details.revokedAt || Date.now();
+    const revTime = revokedAt || timestamp || Date.now();
+    const cleanReason = String(reason).trim();
     target.revoked = true;
     target.status = 'revoked';
-    target.tombstone = {
-      reason: String(details.reason || 'Qualifying contribution was reverted or invalidated').trim(),
-      revokedAt,
-      revertedPrNumber: details.revertedPrNumber ? Number(details.revertedPrNumber) : null
-    };
+    target.revokedAt = revTime;
+    target.revokedBy = actor;
+    target.revocationReason = cleanReason;
+    target.tombstone = { reason: cleanReason, revokedAt: revTime, revertedPrNumber: revertedPrNumber ? Number(revertedPrNumber) : null };
 
-    this._appendAudit(userKey, {
-      action: 'REVOKED',
-      badgeId,
-      timestamp: revokedAt,
-      reason: target.tombstone.reason,
-      revertedPrNumber: target.tombstone.revertedPrNumber
-    });
-
+    this._appendAudit(userKey, { action: 'REVOKED', badgeId, timestamp: revTime, actor, reason: cleanReason, revertedPrNumber: target.tombstone.revertedPrNumber });
     return target;
   }
 
-  /**
-   * Reconciles a contributor's milestones and rank deterministically from verified activity events.
-   * Revokes previously earned milestone badges that no longer qualify after reverts/invalidations.
-   * @param {string} username
-   * @param {Array<Object>} events
-   * @param {Object} [options]
-   * @returns {Object}
-   */
   reconcileFromActivity(username, events = [], options = {}) {
-    const evaluation = evaluateContributorBadges(username, events, {
-      repoUrl: options.repoUrl || this.repoUrl
-    });
+    const evaluation = evaluateContributorBadges(username, events, { repoUrl: options.repoUrl || this.repoUrl });
     const userKey = getUserKey(username);
-
-    if (evaluation.isBot) {
-      return evaluation;
-    }
+    if (evaluation.isBot) return evaluation;
 
     const qualifiedIds = new Set(evaluation.milestones.map((m) => m.badgeId));
-
-    // Tombstone previously active badges that no longer qualify
     const current = this.ledger.get(userKey) || [];
     for (const grant of current) {
-      if (!grant.revoked && !qualifiedIds.has(grant.badgeId)) {
+      if (!grant.revoked && grant.status !== 'revoked' && !qualifiedIds.has(grant.badgeId)) {
         this.revokeBadge(evaluation.username, grant.badgeId, {
+          actor: options.actor || 'system',
           reason: 'Qualifying activity no longer meets badge criteria after reconciliation',
           revokedAt: options.reconciledAt || Date.now(),
           revertedPrNumber: grant.evidence?.prNumber || null
@@ -1516,7 +1386,6 @@ export class ContributorBadgeLedger {
       }
     }
 
-    // Award newly qualified milestones (idempotent if already active)
     for (const milestone of evaluation.milestones) {
       this.awardBadge(evaluation.username, milestone.badgeId, {
         prNumber: milestone.evidence.prNumber,
@@ -1527,26 +1396,22 @@ export class ContributorBadgeLedger {
       });
     }
 
-    // Store rank evaluation separately from milestones
     this.ranks.set(userKey, evaluation.rank);
-
     return evaluation;
   }
 
-  /**
-   * Returns milestone badges for a contributor (active only by default).
-   * @param {string} username
-   * @param {Object} [options]
-   * @returns {Array<Object>}
-   */
   getBadgesForUser(username, options = {}) {
     const userBadges = this.ledger.get(getUserKey(username)) || [];
     if (options.includeRevoked) return [...userBadges];
-    return userBadges.filter((b) => !b.revoked);
+    return userBadges.filter((b) => !b.revoked && b.status !== 'revoked');
   }
 
   getMilestonesForUser(username, options = {}) {
     return this.getBadgesForUser(username, options);
+  }
+
+  getBadgeHistory(username) {
+    return [...(this.ledger.get(getUserKey(username)) || [])];
   }
 
   getRankForUser(username) {
@@ -1557,11 +1422,6 @@ export class ContributorBadgeLedger {
     return [...(this.auditLog.get(getUserKey(username)) || [])];
   }
 
-  /**
-   * Exports a privacy-safe portable JSON record separating milestones, tombstones, and rank.
-   * @param {string} username
-   * @returns {Object}
-   */
   exportPortableRecord(username) {
     const cleanUser = normalizeUsername(username);
     const allBadges = this.getBadgesForUser(cleanUser, { includeRevoked: true });
@@ -1569,10 +1429,205 @@ export class ContributorBadgeLedger {
       schemaVersion: BADGE_SCHEMA_VERSION,
       repository: this.repoUrl,
       username: cleanUser,
-      milestones: allBadges.filter((b) => !b.revoked),
-      revokedMilestones: allBadges.filter((b) => b.revoked),
+      milestones: allBadges.filter((b) => !b.revoked && b.status !== 'revoked'),
+      revokedMilestones: allBadges.filter((b) => b.revoked || b.status === 'revoked'),
       rank: this.getRankForUser(cleanUser),
       auditLog: this.getAuditLog(cleanUser)
     };
   }
+
+  exportRecords() {
+    const all = [];
+    for (const records of this.ledger.values()) {
+      all.push(...records.map((r) => ({ ...r, evidence: { ...r.evidence } })));
+    }
+    return all;
+  }
+}
+
+export class CertificateLedger {
+  constructor() {
+    this.ledger = new Map();
+  }
+
+  issueCertificate(username, tierId, evidence = {}) {
+    const def = CERTIFICATE_DEFINITIONS[tierId];
+    if (!def) throw new Error(`Invalid certificate tier ID: ${tierId}`);
+
+    const userCerts = this.ledger.get(username) || [];
+    const existing = userCerts.find((c) => c.tierId === tierId && c.status !== 'revoked');
+    if (existing) return existing;
+
+    const record = {
+      certificateId: def.id,
+      tierId: def.tierId,
+      title: def.title,
+      username,
+      status: 'active',
+      issuedAt: evidence.timestamp || Date.now(),
+      revokedAt: null,
+      revokedBy: null,
+      revocationReason: null,
+      evidence: {
+        totalScore: evidence.totalScore ?? 0,
+        configVersion: evidence.configVersion ?? DEFAULT_RANKING_CONFIG.version,
+        calculationDigest: evidence.calculationDigest ?? null,
+        digest: generateEvidenceDigest({
+          prNumber: evidence.totalScore ?? 0,
+          commitSha: evidence.calculationDigest || tierId,
+          author: username,
+          timestamp: evidence.timestamp || 0
+        })
+      }
+    };
+
+    userCerts.push(record);
+    this.ledger.set(username, userCerts);
+    return record;
+  }
+
+  revokeCertificate(username, tierId, { actor = 'system', reason = 'Approved rank changed', timestamp = Date.now() } = {}) {
+    const userCerts = this.ledger.get(username) || [];
+    const target = userCerts.find((c) => c.tierId === tierId && c.status !== 'revoked');
+    if (!target) return null;
+
+    target.status = 'revoked';
+    target.revokedAt = timestamp;
+    target.revokedBy = actor;
+    target.revocationReason = reason;
+    return target;
+  }
+
+  getCertificatesForUser(username) {
+    return (this.ledger.get(username) || []).filter((c) => c.status !== 'revoked');
+  }
+
+  getCertificateHistory(username) {
+    return [...(this.ledger.get(username) || [])];
+  }
+
+  exportRecords() {
+    const all = [];
+    for (const records of this.ledger.values()) {
+      all.push(...records.map((r) => ({ ...r, evidence: { ...r.evidence } })));
+    }
+    return all;
+  }
+}
+
+export function syncRecognitionAwards({
+  approvedProfiles = [],
+  badgeLedger,
+  certificateLedger,
+  actor = 'system',
+  reason = 'Synchronized with approved rank records',
+  timestamp = Date.now()
+} = {}) {
+  const issuedBadges = [];
+  const revokedBadges = [];
+  const issuedCertificates = [];
+  const revokedCertificates = [];
+  const syncAuditEvents = [];
+  let unchanged = 0;
+
+  const profilesByUser = new Map();
+  for (const profile of approvedProfiles) {
+    if (!profile || profile.isBot || !profile.username) continue;
+    profilesByUser.set(profile.username, profile);
+  }
+
+  const allUsers = new Set(profilesByUser.keys());
+  if (badgeLedger?.ledger) {
+    for (const user of badgeLedger.ledger.keys()) allUsers.add(user);
+  }
+  if (certificateLedger?.ledger) {
+    for (const user of certificateLedger.ledger.keys()) allUsers.add(user);
+  }
+
+  for (const username of allUsers) {
+    const profile = profilesByUser.get(username) || {
+      username,
+      totalScore: 0,
+      tier: 'INITIATE',
+      breakdown: {},
+      qualifyingEvents: [],
+      calculationDigest: null
+    };
+
+    if (badgeLedger) {
+      const verdicts = evaluateBadgesForProfile(profile);
+      const qualifiedBadgeIds = new Set(verdicts.filter((v) => v.qualified).map((v) => v.badgeId));
+      const activeBadges = badgeLedger.getBadgesForUser(username);
+      const activeBadgeIds = new Set(activeBadges.map((b) => b.badgeId));
+
+      for (const badgeId of qualifiedBadgeIds) {
+        if (activeBadgeIds.has(badgeId)) {
+          unchanged += 1;
+          continue;
+        }
+        const firstEvent = profile.qualifyingEvents?.[0];
+        const grant = badgeLedger.awardBadge(username, badgeId, {
+          prNumber: firstEvent?.externalId ?? null,
+          commitSha: firstEvent?.fingerprint ?? null,
+          calculationDigest: profile.calculationDigest ?? null,
+          timestamp
+        });
+        issuedBadges.push(grant);
+        syncAuditEvents.push({ type: 'BADGE_ISSUED', username, badgeId, actor, reason, timestamp });
+      }
+
+      for (const active of activeBadges) {
+        if (qualifiedBadgeIds.has(active.badgeId)) continue;
+        const revoked = badgeLedger.revokeBadge(username, active.badgeId, {
+          actor,
+          reason: `Revoked during sync: ${reason}`,
+          timestamp
+        });
+        if (revoked) {
+          revokedBadges.push(revoked);
+          syncAuditEvents.push({ type: 'BADGE_REVOKED', username, badgeId: active.badgeId, actor, reason: revoked.revocationReason, timestamp });
+        }
+      }
+    }
+
+    if (certificateLedger) {
+      const eligibleTierIds = new Set(
+        Object.values(CERTIFICATE_DEFINITIONS)
+          .filter((def) => (profile.totalScore || 0) >= def.minScore)
+          .map((def) => def.tierId)
+      );
+      const activeCerts = certificateLedger.getCertificatesForUser(username);
+      const activeTierIds = new Set(activeCerts.map((c) => c.tierId));
+
+      for (const tierId of eligibleTierIds) {
+        if (activeTierIds.has(tierId)) {
+          unchanged += 1;
+          continue;
+        }
+        const cert = certificateLedger.issueCertificate(username, tierId, {
+          totalScore: profile.totalScore || 0,
+          configVersion: profile.configVersion,
+          calculationDigest: profile.calculationDigest,
+          timestamp
+        });
+        issuedCertificates.push(cert);
+        syncAuditEvents.push({ type: 'CERTIFICATE_ISSUED', username, tierId, actor, reason, timestamp });
+      }
+
+      for (const active of activeCerts) {
+        if (eligibleTierIds.has(active.tierId)) continue;
+        const revoked = certificateLedger.revokeCertificate(username, active.tierId, {
+          actor,
+          reason: `Revoked during sync: ${reason}`,
+          timestamp
+        });
+        if (revoked) {
+          revokedCertificates.push(revoked);
+          syncAuditEvents.push({ type: 'CERTIFICATE_REVOKED', username, tierId: active.tierId, actor, reason: revoked.revocationReason, timestamp });
+        }
+      }
+    }
+  }
+
+  return { issuedBadges, revokedBadges, issuedCertificates, revokedCertificates, unchanged, syncAuditEvents };
 }
