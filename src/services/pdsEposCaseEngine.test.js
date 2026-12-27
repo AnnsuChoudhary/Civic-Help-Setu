@@ -12,6 +12,7 @@ import {
   scanForSensitiveInput,
   searchPdsEposRecords,
   validateCorrectionPayload,
+  validateCorrectionResolution,
   validateEvidenceMetadata,
   validatePdsEposRecord,
   validateReviewTransition,
@@ -33,30 +34,37 @@ describe('pdsEposCaseEngine', () => {
     expect(PDS_EPOS_SOURCE_CATALOG.length).toBeGreaterThanOrEqual(15);
   });
 
-  it('rejects fixtures with missing fields, invalid dates, and unsafe URLs', () => {
-    expect(validatePdsEposRecord(PDS_EPOS_EDGE_FIXTURES.missingFields).valid).toBe(false);
-    expect(validatePdsEposRecord(PDS_EPOS_EDGE_FIXTURES.invalidDate).valid).toBe(false);
-    expect(validatePdsEposRecord(PDS_EPOS_EDGE_FIXTURES.unsafeUrl).valid).toBe(false);
-    expect(validatePdsEposRecord(PDS_EPOS_EDGE_FIXTURES.validMinimal).valid).toBe(true);
+  it('rejects fixtures with missing fields, invalid dates, future dates, and unsafe URLs', () => {
+    expect(validatePdsEposRecord(PDS_EPOS_EDGE_FIXTURES.missingFields, { referenceDate: REF_DATE }).valid).toBe(false);
+    expect(validatePdsEposRecord(PDS_EPOS_EDGE_FIXTURES.invalidDate, { referenceDate: REF_DATE }).valid).toBe(false);
+    expect(validatePdsEposRecord(PDS_EPOS_EDGE_FIXTURES.futureVerifiedDate, { referenceDate: REF_DATE }).valid).toBe(false);
+    expect(validatePdsEposRecord(PDS_EPOS_EDGE_FIXTURES.missingLastVerified, { referenceDate: REF_DATE }).valid).toBe(false);
+    expect(validatePdsEposRecord(PDS_EPOS_EDGE_FIXTURES.unsafeUrl, { referenceDate: REF_DATE }).valid).toBe(false);
+    expect(validatePdsEposRecord(PDS_EPOS_EDGE_FIXTURES.validMinimal, { referenceDate: REF_DATE }).valid).toBe(true);
     expect(
-      validatePdsEposRecord({
-        ...PDS_EPOS_EDGE_FIXTURES.validMinimal,
-        source: { ...PDS_EPOS_EDGE_FIXTURES.validMinimal.source, effectiveDate: '2026-02-30' },
-      }).valid,
+      validatePdsEposRecord(
+        {
+          ...PDS_EPOS_EDGE_FIXTURES.validMinimal,
+          source: { ...PDS_EPOS_EDGE_FIXTURES.validMinimal.source, effectiveDate: '2026-02-30' },
+        },
+        { referenceDate: REF_DATE },
+      ).valid,
     ).toBe(false);
   });
 
-  it('prevents duplicate record IDs and invalid records during batch import', () => {
+  it('prevents case-variant duplicate record IDs and invalid records during batch import', () => {
     const res = importPdsEposSourceBatch(
       PDS_EPOS_SOURCE_CATALOG,
       [
         ...PDS_EPOS_EDGE_FIXTURES.duplicateBatch,
+        { ...PDS_EPOS_EDGE_FIXTURES.validMinimal, id: PDS_EPOS_SOURCE_CATALOG[0].id.toLowerCase() },
         PDS_EPOS_EDGE_FIXTURES.missingFields,
-      ]
+      ],
+      { referenceDate: REF_DATE }
     );
     expect(res.acceptedCount).toBe(1);
-    expect(res.rejectedCount).toBe(2);
-    expect(res.rejected.map((r) => r.reason)).toEqual(['duplicate_id', 'validation_failed']);
+    expect(res.rejectedCount).toBe(3);
+    expect(res.rejected.map((r) => r.reason)).toEqual(['duplicate_id', 'validation_failed', 'validation_failed']);
     expect(res.records.length).toBe(PDS_EPOS_SOURCE_CATALOG.length + 1);
   });
 
@@ -79,23 +87,34 @@ describe('pdsEposCaseEngine', () => {
     expect(conflict.isStale).toBe(false);
     expect(conflict.canPresentAsCurrentVerified).toBe(false);
 
+    const missing = evaluateSourceFreshness(PDS_EPOS_EDGE_FIXTURES.missingLastVerified, REF_DATE);
+    expect(missing.freshnessState).toBe('missing');
+    expect(missing.canPresentAsCurrentVerified).toBe(false);
+
+    const unverified = evaluateSourceFreshness(PDS_EPOS_EDGE_FIXTURES.unverifiedRecord, REF_DATE);
+    expect(unverified.isStale).toBe(false);
+    expect(unverified.canPresentAsCurrentVerified).toBe(false);
+
     const freshVerified = evaluateSourceFreshness(PDS_EPOS_EDGE_FIXTURES.validMinimal, REF_DATE);
     expect(freshVerified.isStale).toBe(false);
     expect(freshVerified.canPresentAsCurrentVerified).toBe(true);
   });
 
-  it('supports multi-filter search with predictable sorting and match explanations', () => {
+  it('supports multi-filter search with local authority filter, predictable sorting, and ranking explanations', () => {
     const catalog = getPdsEposCatalog({ referenceDate: REF_DATE });
     const res = searchPdsEposRecords(catalog, {
       query: 'ONORC',
       authorityLevel: 'central',
+      localAuthority: 'DFPD',
       sortBy: 'id_asc',
     });
     expect(res.totalCount).toBeGreaterThanOrEqual(1);
     expect(res.items[0].id).toBe('PDS-IN-HELP-007');
-    expect(res.activeFilters.length).toBe(2);
+    expect(res.activeFilters.length).toBe(3);
+    expect(res.rankingBasis).toContain('record id');
     expect(res.items[0].matchExplanation).toContain('Matched on:');
     expect(res.items[0].matchExplanation).toContain('does NOT imply');
+    expect(res.items[0].communityObservation).toBeTruthy();
   });
 
   it('maps workflow steps across authority levels and handles unavailable state portals explicitly', () => {
@@ -265,9 +284,31 @@ describe('pdsEposCaseEngine', () => {
       suggestedUrl: 'https://nfsa.gov.in/',
     });
     expect(goodCor.valid).toBe(true);
+    expect(goodCor.sanitized.submissionKind).toBe('source_correction');
+
+    const appeal = validateCorrectionPayload({
+      submissionKind: 'classification_appeal',
+      appealTarget: 'discrepancy_observation',
+      expectedClassification: 'Portability issue requires state-level portal verification',
+      recordId: 'CASE-CLASSIFICATION',
+      note: 'Automated observation omitted inter-state destination check when intra-state was picked.',
+    });
+    expect(appeal.valid).toBe(true);
+    expect(appeal.sanitized.submissionKind).toBe('classification_appeal');
+
+    const badAppealPii = validateCorrectionPayload({
+      submissionKind: 'classification_appeal',
+      appealTarget: 'discrepancy_observation',
+      expectedClassification: 'Aadhaar 1234 5678 9012 mismatch',
+      note: 'Automated observation needs manual review.',
+    });
+    expect(badAppealPii.valid).toBe(false);
+
+    expect(validateCorrectionResolution({ resolution: 'resolved', reason: 'bad' }).valid).toBe(false);
+    expect(validateCorrectionResolution({ resolution: 'resolved', reason: 'Updated URL after verifying portal.' }).valid).toBe(true);
   });
 
-  it('enforces maintainer review transition rules including optimistic concurrency and jurisdiction scope', () => {
+  it('enforces maintainer review transition rules including field diffs, optimistic concurrency, and jurisdiction scope', () => {
     const record = PDS_EPOS_SOURCE_CATALOG[0];
     expect(
       validateReviewTransition({
@@ -302,10 +343,17 @@ describe('pdsEposCaseEngine', () => {
       action: 'correct',
       reason: 'Portal transitioned URL structure',
       expectedRevision: 2,
+      correctedFields: {
+        url: 'https://nfsa.gov.in/portal/online_grievance_portal.aspx',
+        maintainerNote: 'Updated canonical portal path after state notice.',
+      },
+      now: REF_DATE,
     });
     expect(ok.valid).toBe(true);
     expect(ok.nextStatus).toBe('conflicting');
     expect(ok.nextRevision).toBe(3);
+    expect(ok.changes.some((c) => c.field === 'url')).toBe(true);
+    expect(ok.changes.some((c) => c.field === 'verificationStatus')).toBe(true);
   });
 
   it('validates evidence file metadata and generates summary preserving source context', () => {
