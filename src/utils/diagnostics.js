@@ -175,6 +175,8 @@ export const ROUTE_PATTERNS = [
   '/public-childcare-explorer',
   '/childcare-facility-explorer',
   '/services/public-childcare-explorer',
+  '/anganwadi-supply-navigator',
+  '/anganwadi-supply-monitor',
   '/patient-rights-workflow',
   '/medical-record-access-workflow',
   '/services/patient-rights-workflow',

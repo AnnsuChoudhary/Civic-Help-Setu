@@ -873,6 +873,18 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // Anganwadi service delivery & nutrition supply monitoring navigator (#4288 / #4308): server API only.
+    // Private citizen drafts remain strictly browser-local per user scope (zero child health data or PII).
+    match /anganwadiSupplyReviews/{recordId} {
+      allow read, write: if false;
+    }
+    match /anganwadiSupplyCorrections/{receiptCode} {
+      allow read, write: if false;
+    }
+    match /anganwadiSupplyAudit/{auditId} {
+      allow read, write: if false;
+    }
+
     // ---------- everything else ----------
     match /{document=**} {
       allow read, write: if false;

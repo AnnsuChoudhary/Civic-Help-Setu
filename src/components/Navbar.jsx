@@ -181,6 +181,11 @@ const PATH_ALIASES = {
     '/childcare-facility-explorer',
     '/services/public-childcare-explorer',
   ],
+  '/anganwadi-supply-navigator': [
+    '/anganwadi-supply-navigator',
+    '/anganwadi-supply-monitor',
+    '/learn/anganwadi-supply-monitor',
+  ],
   '/patient-rights-workflow': [
     '/patient-rights-workflow',
     '/medical-record-access-workflow',
@@ -549,6 +554,7 @@ const EXPLORE_LINKS = [
   { to: '/clinical-establishment-explorer', label: 'Clinical Establishment & Facility Explorer', icon: HeartPulse },
   { to: '/apprenticeship-compliance-explorer', label: 'Apprenticeship Compliance & Training Quality Explorer', icon: School },
   { to: '/public-childcare-explorer', activeTarget: '/public-childcare-explorer', label: 'Public Childcare & Inspection Explorer', icon: HeartHandshake },
+  { to: '/anganwadi-supply-navigator', labelKey: 'nav.anganwadiSupplyNavigator', fallback: 'Anganwadi Service & Nutrition Navigator', icon: HeartHandshake },
   { to: '/patient-rights-workflow', label: 'Patient Rights & Medical Record Access', icon: HeartPulse },
   { to: '/medicine-price-control', label: 'Medicine Price-Control & Essential Drugs', icon: HeartPulse },
   { to: '/construction-worker-benefit-tracker', label: 'Construction Worker Benefit Tracker', icon: BookOpen },
@@ -1674,6 +1680,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 activeTarget: '/pds-epos-case-builder',
                 label: t('nav.pdsEposCaseBuilder', 'PDS ePoS & Ration Denial'),
                 icon: Store,
+              })}
+
+              {renderNavLink({
+                to: '/anganwadi-supply-navigator',
+                activeTarget: '/anganwadi-supply-navigator',
+                label: t('nav.anganwadiSupplyNavigator', 'Anganwadi Service & Nutrition Navigator'),
+                icon: HeartHandshake,
               })}
 
               {renderNavLink({

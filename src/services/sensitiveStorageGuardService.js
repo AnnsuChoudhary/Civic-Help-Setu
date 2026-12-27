@@ -857,6 +857,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Only stored when explicit device-local consent is enabled; supports clear, sanitized export, and full purge on consent withdrawal',
     consentRequired: true,
     description: 'Consent-gated sanitized apprenticeship certificate verification and correction checklist, masked references, provider-change metadata, and acknowledgement chronology (zero national IDs, PAN, bank/IFSC, passwords, OTPs, or certificate QR secrets)'
+  },
+  'chs_anganwadi_supply_v1': {
+    owner: 'Features/AnganwadiSupplyNavigator',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Stored locally per user/guest scope; supports immediate per-user clear and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Per-user isolated Anganwadi service/supply gap checklist, non-identifying observation notes, process chronology, and evidence metadata inventory (zero child names, mother names, Aadhaar, health/MUAC records, raw files, passwords, or OTPs)'
   }
 };
 

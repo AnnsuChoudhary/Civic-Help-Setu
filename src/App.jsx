@@ -518,6 +518,7 @@ const MpBirthCorrectionGuidePage = lazy(() => import('./pages/MpBirthCorrectionG
 const WeighbridgeMeasurementGuidePage = lazy(() => import('./pages/WeighbridgeMeasurementGuidePage'));
 const WeighbridgeCalibrationWorkspace = lazy(() => import('./pages/WeighbridgeCalibrationWorkspace'));
 const StreetFoodHygieneDirectoryPage = lazy(() => import('./pages/StreetFoodHygieneDirectoryPage'));
+const AnganwadiSupplyNavigatorPage = lazy(() => import('./pages/AnganwadiSupplyNavigatorPage'));
 const PdsWeighingScaleTrackerPage = lazy(() => import('./pages/PdsWeighingScaleTrackerPage'));
 const PackagedGoodsEvidenceWorkspace = lazy(() => import('./pages/PackagedGoodsEvidenceWorkspace'));
 const MarketAuctionTransparencyPage = lazy(() => import('./pages/MarketAuctionTransparencyPage'));
@@ -1620,6 +1621,8 @@ function AppRoot() {
                             <Route path="/community-learning-directory" element={<LibraryResourceDirectoryWorkspace />} />
                             <Route path="/anganwadi-calendar" element={<AnganwadiCalendarWorkspace />} />
                             <Route path="/anganwadi-services" element={<AnganwadiCalendarWorkspace />} />
+                            <Route path="/anganwadi-supply-navigator" element={<AnganwadiSupplyNavigatorPage />} />
+                            <Route path="/anganwadi-supply-monitor" element={<AnganwadiSupplyNavigatorPage />} />
                             <Route path="/school-defect-register" element={<SchoolDefectRegisterWorkspace />} />
                             <Route path="/school-infrastructure-register" element={<SchoolDefectRegisterWorkspace />} />
                             <Route path="/school-infrastructure-audit-quest" element={<SchoolAuditQuestPage />} />
