@@ -109,6 +109,7 @@ const UTILITY_LINKS = [
   { to: '/weighbridge-calibration-guide', label: 'Weighbridge calibration & measurement guide' },
   { to: '/street-vendor-hygiene-directory', label: 'Street food vendor hygiene training & municipal support directory' },
   { to: '/pds-weighing-scale-tracker', label: 'PDS weighing scale verification & complaint tracker' },
+  { to: '/pds-epos-case-builder', label: 'PDS ePoS transaction failure & ration denial case builder' },
   { to: '/packaged-goods-evidence-guide', label: 'Packaged goods overcharge & short-weight guide' },
   { to: '/market-auction-transparency', label: 'Agricultural market auction & trader licence transparency' },
   { to: '/university-affiliation-monitor', label: 'University affiliation & course intake monitor' },

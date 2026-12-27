@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { RefreshCw, ShieldAlert, ShieldCheck } from 'lucide-react';
 import {
+  CORRECTION_RESOLUTION_LABELS,
+  CORRECTION_RESOLUTIONS,
   REVIEW_ACTIONS,
   REVIEW_ACTION_LABELS,
   VERIFICATION_STATUS_LABELS,
@@ -8,6 +10,7 @@ import {
 import {
   fetchPdsEposAuditTrail,
   fetchPdsEposReviewQueue,
+  submitPdsEposCorrectionDecision,
   submitPdsEposReviewDecision,
 } from '../../services/pdsEposCaseClient';
 import { useOptionalAuth } from '../../context/AuthContext';
@@ -27,7 +30,11 @@ export default function PdsEposSourceReviewQueue({ onCatalogUpdated }) {
   const [selectedId, setSelectedId] = useState('');
   const [action, setAction] = useState('approve');
   const [reason, setReason] = useState('');
+  const [correctedUrl, setCorrectedUrl] = useState('');
+  const [correctedNote, setCorrectedNote] = useState('');
   const [linkedReceipt, setLinkedReceipt] = useState('');
+  const [resolutionNotes, setResolutionNotes] = useState({});
+  const [resolvingCode, setResolvingCode] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
   const loadQueue = useCallback(async () => {
@@ -60,10 +67,36 @@ export default function PdsEposSourceReviewQueue({ onCatalogUpdated }) {
   }, [getSessionToken, selectedId]);
 
   useEffect(() => {
-    if (isUiAdmin && getSessionToken) {
-      loadQueue();
+    if (!isUiAdmin || !getSessionToken) return undefined;
+    let active = true;
+    async function initLoad() {
+      try {
+        const token = await getSessionToken();
+        if (!active) return;
+        if (!token) {
+          setError('A verified session token is required. Maintainer permissions are enforced server-side.');
+          return;
+        }
+        const [queueRes, auditRes] = await Promise.all([
+          fetchPdsEposReviewQueue(token),
+          fetchPdsEposAuditTrail(token),
+        ]);
+        if (!active) return;
+        const nextRecords = queueRes?.records || [];
+        setRecords(nextRecords);
+        setCorrections(queueRes?.pendingCorrections || []);
+        setAuditEntries(auditRes?.entries || []);
+        setSelectedId((prev) => prev || nextRecords[0]?.id || '');
+        setStatusMsg(`Loaded ${nextRecords.length} reviewable source record(s).`);
+      } catch (err) {
+        if (active) setError(err?.message || 'Unable to load maintainer review queue.');
+      }
     }
-  }, [isUiAdmin, getSessionToken, loadQueue]);
+    initLoad();
+    return () => {
+      active = false;
+    };
+  }, [isUiAdmin, getSessionToken]);
 
   const selectedRecord = records.find((r) => r.id === selectedId) || null;
 
@@ -76,14 +109,21 @@ export default function PdsEposSourceReviewQueue({ onCatalogUpdated }) {
     try {
       const token = getSessionToken ? await getSessionToken() : null;
       if (!token) throw new Error('Verified maintainer token required.');
+      const correctedFields = {};
+      if (correctedUrl.trim()) correctedFields.url = correctedUrl.trim();
+      if (correctedNote.trim()) correctedFields.maintainerNote = correctedNote.trim();
+
       await submitPdsEposReviewDecision(token, {
         recordId: selectedRecord.id,
         action,
         reason,
         expectedRevision: selectedRecord.reviewMeta?.revision ?? 0,
         correctionReceiptCode: linkedReceipt || undefined,
+        correctedFields: Object.keys(correctedFields).length > 0 ? correctedFields : undefined,
       });
       setReason('');
+      setCorrectedUrl('');
+      setCorrectedNote('');
       setLinkedReceipt('');
       setStatusMsg(`Review decision "${action}" recorded for ${selectedRecord.id}.`);
       await loadQueue();
@@ -95,13 +135,35 @@ export default function PdsEposSourceReviewQueue({ onCatalogUpdated }) {
     }
   };
 
+  const handleCorrectionDecision = async (corr, resolution) => {
+    setResolvingCode(corr.receiptCode);
+    setError('');
+    setStatusMsg('');
+    try {
+      const token = getSessionToken ? await getSessionToken() : null;
+      if (!token) throw new Error('Verified maintainer token required.');
+      const resReason = (resolutionNotes[corr.receiptCode] || '').trim() || `Maintainer marked ${resolution}.`;
+      await submitPdsEposCorrectionDecision(token, {
+        receiptCode: corr.receiptCode,
+        resolution,
+        reason: resReason,
+      });
+      setStatusMsg(`Submission ${corr.receiptCode} marked as ${resolution}.`);
+      await loadQueue();
+    } catch (err) {
+      setError(err?.message || 'Unable to record correction decision.');
+    } finally {
+      setResolvingCode('');
+    }
+  };
+
   if (!isUiAdmin) {
     return (
       <section className="pds-epos-card" aria-labelledby="pds-review-denied-heading">
         <div className="pds-epos-banner pds-epos-banner--warn" role="status">
           <ShieldAlert size={18} aria-hidden="true" />
           <div>
-            <h3 id="pds-review-denied-heading">Maintainer Review Restricted</h3>
+            <h2 id="pds-review-denied-heading">Maintainer Review Restricted</h2>
             <p className="pds-epos-muted">
               Only authenticated accounts carrying the server-verified <code>admin</code> role in
               Clerk metadata can approve, correct, retire, or reopen official source records. Roles
@@ -199,6 +261,31 @@ export default function PdsEposSourceReviewQueue({ onCatalogUpdated }) {
           />
         </div>
 
+        <div className="pds-epos-field">
+          <label htmlFor="pds-review-url">Updated official HTTPS URL (optional, for corrections)</label>
+          <input
+            id="pds-review-url"
+            type="url"
+            className="pds-epos-input"
+            value={correctedUrl}
+            onChange={(e) => setCorrectedUrl(e.target.value)}
+            placeholder="https://..."
+          />
+        </div>
+
+        <div className="pds-epos-field">
+          <label htmlFor="pds-review-note">Updated maintainer note (optional)</label>
+          <input
+            id="pds-review-note"
+            type="text"
+            maxLength={400}
+            className="pds-epos-input"
+            value={correctedNote}
+            onChange={(e) => setCorrectedNote(e.target.value)}
+            placeholder="Updated verification note..."
+          />
+        </div>
+
         <div className="pds-epos-actions">
           <button
             type="submit"
@@ -211,14 +298,44 @@ export default function PdsEposSourceReviewQueue({ onCatalogUpdated }) {
       </form>
 
       <div>
-        <h3>Pending correction requests ({corrections.length})</h3>
+        <h3>Pending corrections &amp; classification appeals ({corrections.length})</h3>
         {corrections.length === 0 ? (
-          <p className="pds-epos-muted">No pending correction requests in your jurisdiction scope.</p>
+          <p className="pds-epos-muted">No pending correction requests or appeals in your jurisdiction scope.</p>
         ) : (
-          <ul>
+          <ul className="pds-epos-grid" style={{ listStyle: 'none', padding: 0 }}>
             {corrections.map((c) => (
-              <li key={c.receiptCode}>
-                <strong>{c.receiptCode}</strong> · {c.recordId} · {c.reason} — {c.note}
+              <li key={c.receiptCode} className="pds-epos-evidence-item">
+                <div>
+                  <strong>{c.receiptCode}</strong> · {c.submissionKind || 'source_correction'} · {c.recordId} · {c.reason}
+                  {c.appealTarget && <p className="pds-epos-muted">Appeal target: {c.appealTarget}</p>}
+                  <p className="pds-epos-muted">{c.note}</p>
+                  <div className="pds-epos-field" style={{ marginTop: '0.4rem' }}>
+                    <label htmlFor={`pds-res-${c.receiptCode}`}>Resolution note (min 5 chars)</label>
+                    <input
+                      id={`pds-res-${c.receiptCode}`}
+                      type="text"
+                      className="pds-epos-input"
+                      value={resolutionNotes[c.receiptCode] || ''}
+                      onChange={(e) =>
+                        setResolutionNotes((prev) => ({ ...prev, [c.receiptCode]: e.target.value }))
+                      }
+                      placeholder="Explain decision..."
+                    />
+                  </div>
+                </div>
+                <div className="pds-epos-actions">
+                  {CORRECTION_RESOLUTIONS.map((resKey) => (
+                    <button
+                      key={resKey}
+                      type="button"
+                      className="pds-epos-btn"
+                      disabled={resolvingCode === c.receiptCode}
+                      onClick={() => handleCorrectionDecision(c, resKey)}
+                    >
+                      {CORRECTION_RESOLUTION_LABELS[resKey]}
+                    </button>
+                  ))}
+                </div>
               </li>
             ))}
           </ul>
@@ -234,6 +351,12 @@ export default function PdsEposSourceReviewQueue({ onCatalogUpdated }) {
             {auditEntries.slice(0, 12).map((entry) => (
               <li key={entry.id}>
                 <strong>{entry.recordId}</strong> rev {entry.revision}: {entry.action} ({entry.previousStatus} → {entry.nextStatus}) by {entry.reviewer} on {entry.at} — {entry.reason}
+                {Array.isArray(entry.changes) && entry.changes.length > 0 && (
+                  <span>
+                    {' '}
+                    [Changes: {entry.changes.map((ch) => `${ch.field}: ${ch.before ?? 'null'} -> ${ch.after ?? 'null'}`).join('; ')}]
+                  </span>
+                )}
               </li>
             ))}
           </ul>

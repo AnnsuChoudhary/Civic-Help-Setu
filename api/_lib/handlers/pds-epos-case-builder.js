@@ -2,11 +2,12 @@
  * Serverless API handler for PDS ePoS Transaction Failure and Ration Denial Case Builder (#4307).
  *
  * Routes (mounted at /api/pds-epos-case-builder via api/[...path].js):
- *   GET  /api/pds-epos-case-builder              Public catalog + live review status overlay (no PII)
- *   POST /api/pds-epos-case-builder/corrections  Public rate-limited zero-PII correction request
- *   GET  /api/pds-epos-case-builder/reviews      Maintainer-only review queue & pending corrections
- *   GET  /api/pds-epos-case-builder/audit        Maintainer-only append-only review audit trail
- *   POST /api/pds-epos-case-builder/review       Maintainer-only approve / correct / retire / reopen
+ *   GET  /api/pds-epos-case-builder                    Public catalog + live review status overlay (no PII)
+ *   POST /api/pds-epos-case-builder/corrections        Public rate-limited zero-PII correction or appeal
+ *   GET  /api/pds-epos-case-builder/reviews            Maintainer-only review queue & pending corrections
+ *   GET  /api/pds-epos-case-builder/audit              Maintainer-only append-only review audit trail
+ *   POST /api/pds-epos-case-builder/review             Maintainer-only approve / correct / retire / reopen
+ *   POST /api/pds-epos-case-builder/correction-decision Maintainer-only resolve / dismiss / escalate request
  *
  * Security invariants:
  *  - Maintainer role comes strictly from verified Clerk JWT + publicMetadata.role (never email/displayName).
@@ -26,6 +27,7 @@ import {
 import {
   getPdsEposCatalog,
   validateCorrectionPayload,
+  validateCorrectionResolution,
   validateReviewTransition,
 } from '../../../src/services/pdsEposCaseEngine.js';
 import { sanitizePlainText } from '../../../src/utils/safeContent.js';
@@ -136,6 +138,11 @@ export function createPdsEposCaseBuilderHandler({
                   status: data.status,
                   revision: data.revision ?? 0,
                   lastVerifiedDate: data.lastVerifiedDate || null,
+                  url: data.url || null,
+                  officialRequirement: data.officialRequirement || null,
+                  explanatoryTip: data.explanatoryTip || null,
+                  maintainerNote: data.maintainerNote || null,
+                  limitationNotice: data.limitationNotice || null,
                   action: data.lastAction || null,
                   reviewedAt: data.reviewedAt || null,
                 };
@@ -178,21 +185,25 @@ export function createPdsEposCaseBuilderHandler({
           return reply(400, { error: 'Validation failed.', errors: validation.errors });
         }
 
+        const isAppeal = validation.sanitized.submissionKind === 'classification_appeal';
         const catalogMatch = PDS_EPOS_SOURCE_CATALOG.find((r) => r.id === validation.sanitized.recordId);
-        if (!catalogMatch) {
+        if (!isAppeal && !catalogMatch) {
           return reply(404, { error: 'Referenced recordId does not exist in catalog.' });
         }
 
-        const flightKey = `pds-cor:${key}:${validation.sanitized.recordId}:${validation.sanitized.reason}`;
+        const flightKey = `pds-cor:${key}:${validation.sanitized.submissionKind}:${validation.sanitized.recordId}:${validation.sanitized.reason}`;
         const result = await singleFlight.run(flightKey, async () => {
           const ts = now().toISOString();
-          const receiptCode = makeReceiptCode(validation.sanitized.recordId, ts);
+          const receiptCode = makeReceiptCode(`${validation.sanitized.submissionKind}:${validation.sanitized.recordId}`, ts);
           const db = await getStore();
           if (!db) {
             return { persisted: false, receiptCode, queuedAt: ts };
           }
           await db.collection(CORRECTIONS_COLLECTION).doc(receiptCode).set({
             receiptCode,
+            submissionKind: validation.sanitized.submissionKind,
+            appealTarget: validation.sanitized.appealTarget,
+            expectedClassification: validation.sanitized.expectedClassification,
             recordId: validation.sanitized.recordId,
             reason: validation.sanitized.reason,
             note: validation.sanitized.note,
@@ -203,14 +214,20 @@ export function createPdsEposCaseBuilderHandler({
           return { persisted: true, receiptCode, queuedAt: ts };
         });
 
+        const baseMessage = isAppeal
+          ? 'Classification appeal queued for maintainer review. Live records remain unchanged until verified.'
+          : 'Correction request queued for maintainer review. Live records remain unchanged until verified.';
+
         return reply(result.persisted ? 201 : 202, {
           status: 'pending_review',
+          submissionKind: validation.sanitized.submissionKind,
+          appealTarget: validation.sanitized.appealTarget,
           receiptCode: result.receiptCode,
           queuedAt: result.queuedAt,
           persisted: result.persisted,
           message: result.persisted
-            ? 'Correction request queued for maintainer review. Live records remain unchanged until verified.'
-            : 'Live review store is currently unavailable; correction validated locally only.',
+            ? baseMessage
+            : 'Live review store is currently unavailable; submission validated locally only.',
         });
       }
 
@@ -237,6 +254,8 @@ export function createPdsEposCaseBuilderHandler({
         const pendingCorrections = (correctionSnap.docs || [])
           .map((d) => d.data())
           .filter((c) => {
+            if (!c) return false;
+            if (c.recordId === 'CASE-CLASSIFICATION') return !auth.actor.jurisdiction || auth.actor.jurisdiction === '*';
             const rec = PDS_EPOS_SOURCE_CATALOG.find((r) => r.id === c.recordId);
             return rec ? isJurisdictionPermitted(auth.actor.jurisdiction, rec) : false;
           });
@@ -258,7 +277,15 @@ export function createPdsEposCaseBuilderHandler({
         if (!db) return reply(503, { error: 'Audit store unavailable.' });
 
         const snap = await db.collection(AUDIT_COLLECTION).orderBy('at', 'desc').limit(100).get();
-        const entries = (snap.docs || []).map((d) => ({ id: d.id, ...d.data() }));
+        const entries = (snap.docs || [])
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .filter((entry) => {
+            if (entry.recordId === 'CASE-CLASSIFICATION') {
+              return !auth.actor.jurisdiction || auth.actor.jurisdiction === '*';
+            }
+            const rec = PDS_EPOS_SOURCE_CATALOG.find((r) => r.id === entry.recordId);
+            return rec ? isJurisdictionPermitted(auth.actor.jurisdiction, rec) : true;
+          });
         return reply(200, { entries });
       }
 
@@ -278,8 +305,8 @@ export function createPdsEposCaseBuilderHandler({
         if (!db) return reply(503, { error: 'Review store unavailable.' });
 
         const reviewRef = db.collection(REVIEWS_COLLECTION).doc(recordId || '_missing');
-        const ts = now().toISOString();
-        const dateOnly = ts.slice(0, 10);
+        const currentNow = now();
+        const ts = currentNow.toISOString();
 
         const outcome = await db.runTransaction(async (tx) => {
           const snap = await tx.get(reviewRef);
@@ -291,12 +318,15 @@ export function createPdsEposCaseBuilderHandler({
             reason: parsed.value?.reason,
             expectedRevision: parsed.value?.expectedRevision,
             isJurisdictionAllowed: isJurisdictionPermitted(auth.actor.jurisdiction, record),
+            correctedFields: parsed.value?.correctedFields,
+            now: currentNow,
           });
           if (!decision.valid) {
             return { ok: false, status: decision.status, errors: decision.errors };
           }
 
           const nextDoc = {
+            ...(currentReview || {}),
             recordId: record.id,
             status: decision.nextStatus,
             revision: decision.nextRevision,
@@ -304,12 +334,12 @@ export function createPdsEposCaseBuilderHandler({
             reason: decision.cleanReason,
             reviewer: auth.actor.id,
             reviewedAt: ts,
-            lastVerifiedDate:
-              parsed.value.action === 'approve' ? dateOnly : currentReview?.lastVerifiedDate || record.source.lastVerifiedDate,
+            lastVerifiedDate: decision.nextVerifiedDate,
+            ...decision.correctedFields,
           };
           tx.set(reviewRef, nextDoc);
 
-          const auditId = `${record.id}-${decision.nextRevision}-${Date.now()}`;
+          const auditId = `${record.id}-${decision.nextRevision}-${currentNow.getTime()}`;
           const auditRef = db.collection(AUDIT_COLLECTION).doc(auditId);
           tx.set(auditRef, {
             recordId: record.id,
@@ -317,6 +347,7 @@ export function createPdsEposCaseBuilderHandler({
             previousStatus: currentReview?.status || record.verificationStatus,
             nextStatus: decision.nextStatus,
             revision: decision.nextRevision,
+            changes: decision.changes,
             reason: decision.cleanReason,
             reviewer: auth.actor.id,
             at: ts,
@@ -333,13 +364,88 @@ export function createPdsEposCaseBuilderHandler({
             }
           }
 
-          return { ok: true, status: 200, review: nextDoc };
+          return { ok: true, status: 200, review: nextDoc, changes: decision.changes, auditId };
         });
 
         if (!outcome.ok) {
           return reply(outcome.status, { error: outcome.errors[0], errors: outcome.errors });
         }
-        return reply(200, { review: outcome.review });
+        return reply(200, { review: outcome.review, changes: outcome.changes, auditId: outcome.auditId });
+      }
+
+      // 6. Maintainer POST /api/pds-epos-case-builder/correction-decision
+      if (method === 'POST' && action === 'correction-decision') {
+        const auth = await authorizeMaintainer(verifyActor, req);
+        if (!auth.ok) return reply(auth.status, { error: auth.error });
+
+        const parsed = parseBody(req.body);
+        if (parsed.tooLarge) return reply(413, { error: 'Payload too large.' });
+        if (parsed.invalidJson) return reply(400, { error: 'Invalid JSON payload.' });
+
+        const receiptCode = sanitizePlainText(parsed.value?.receiptCode || '', { max: 64, multiline: false });
+        if (!receiptCode) {
+          return reply(400, { error: 'receiptCode is required.' });
+        }
+
+        const check = validateCorrectionResolution({
+          resolution: parsed.value?.resolution,
+          reason: parsed.value?.reason,
+        });
+        if (!check.valid) {
+          return reply(400, { error: check.errors[0], errors: check.errors });
+        }
+
+        const db = await getStore();
+        if (!db) return reply(503, { error: 'Review store unavailable.' });
+
+        const corrRef = db.collection(CORRECTIONS_COLLECTION).doc(receiptCode);
+        const corrDoc = await corrRef.get();
+        if (!corrDoc?.exists) {
+          return reply(404, { error: 'Correction or appeal receipt not found.' });
+        }
+        const corrData = corrDoc.data() || {};
+        if (corrData.recordId === 'CASE-CLASSIFICATION') {
+          if (auth.actor.jurisdiction && auth.actor.jurisdiction !== '*') {
+            return reply(403, { error: 'Reviewer jurisdiction scope does not cover national case appeals.' });
+          }
+        } else {
+          const matchedRecord = PDS_EPOS_SOURCE_CATALOG.find((r) => r.id === corrData.recordId);
+          if (matchedRecord && !isJurisdictionPermitted(auth.actor.jurisdiction, matchedRecord)) {
+            return reply(403, { error: 'Reviewer jurisdiction scope does not cover this record.' });
+          }
+        }
+
+        const currentNow = now();
+        const ts = currentNow.toISOString();
+        const previousStatus = corrData.status || 'pending_review';
+        const updatedCorrection = {
+          ...corrData,
+          status: parsed.value.resolution,
+          resolutionReason: check.cleanReason,
+          resolvedBy: auth.actor.id,
+          resolvedAt: ts,
+        };
+        await corrRef.set(updatedCorrection, { merge: true });
+
+        const auditId = `COR-${receiptCode}-${currentNow.getTime()}`;
+        await db.collection(AUDIT_COLLECTION).doc(auditId).set({
+          recordId: corrData.recordId || 'CASE-CLASSIFICATION',
+          action: 'correction_decision',
+          receiptCode,
+          previousStatus,
+          nextStatus: parsed.value.resolution,
+          revision: 1,
+          changes: [{ field: 'correctionStatus', before: previousStatus, after: parsed.value.resolution }],
+          reason: check.cleanReason,
+          reviewer: auth.actor.id,
+          at: ts,
+        });
+
+        return reply(200, {
+          ok: true,
+          correction: updatedCorrection,
+          auditId,
+        });
       }
 
       return reply(404, { error: `Unknown PDS ePoS route: ${method} /${action}` });
