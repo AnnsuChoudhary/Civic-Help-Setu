@@ -714,7 +714,7 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Only stored with explicit user consent and isolated per account scope; supports immediate clear and full purge on consent withdrawal',
     consentRequired: true,
     description: 'Consent-gated, account-isolated checklist progress, zone/jurisdiction filter preferences, and redacted user-entered notes for Municipal ABC Coverage Map (zero passwords, OTPs, full ID numbers, bank/IFSC details, phone numbers, emails, or exact GPS coordinates)'
-
+  },
   'chs_animal_bite_referral_v1': {
     owner: 'Civic/AnimalBiteCareLocatorWorkspace',
     storageType: 'localStorage',
@@ -722,7 +722,6 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Only stored with explicit user consent; cleared on reset or consent withdrawal',
     consentRequired: true,
     description: 'Consent-gated, redacted local draft, checklist progress, user-entered incident chronology, and review overlay for Animal Bite First-Response and Care Locator (no passwords, OTPs, national IDs/PAN, phone numbers, emails, or bank details)'
-
   },
   'chs_utility_meter_evidence_v1': {
     owner: 'Civic/UtilityMeterEvidenceWorkspace',
