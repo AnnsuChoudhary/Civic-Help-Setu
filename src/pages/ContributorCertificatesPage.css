@@ -544,3 +544,38 @@
   .ccp-pr-details { grid-column: 1 / -1; }
   .ccp-pr-item-heading { flex-direction: column; gap: .25rem; }
 }
+
+
+/* Contributor cards with a visible merged-PR total and certificate artwork */
+.ccp-contributor-row { grid-template-columns: 2.25rem 2.6rem minmax(0, 1fr) minmax(6rem, auto); align-items: start; }
+.ccp-contributor-result { min-width: 6rem; padding: .65rem .8rem; border: 1px solid rgba(125,211,252,.22); border-radius: 13px; background: linear-gradient(145deg, rgba(14,116,144,.16), rgba(30,41,59,.25)); }
+.ccp-contributor-result > strong { color: #f8fafc; font-size: 1.8rem; line-height: 1; }
+.ccp-contributor-result .ccp-count-caption { color: #7dd3fc; font-size: .65rem; font-weight: 750; white-space: normal; text-align: right; }
+.ccp-certificate-card { grid-column: 3 / -1; display: flex; align-items: center; gap: .8rem; min-width: 0; padding: .85rem 1rem; border: 1px solid rgba(148,163,184,.28); border-radius: 13px; background: linear-gradient(110deg, rgba(51,65,85,.28), rgba(15,23,42,.55)); position: relative; overflow: hidden; }
+.ccp-certificate-card::after { content: "✧"; position: absolute; right: 18%; top: -1.2rem; color: rgba(255,255,255,.08); font-size: 5rem; pointer-events: none; }
+.ccp-certificate-emblem { display: grid; place-items: center; flex: 0 0 46px; width: 46px; height: 46px; border-radius: 50%; color: #e2e8f0; background: rgba(148,163,184,.16); border: 1px solid rgba(203,213,225,.35); }
+.ccp-certificate-copy { display: grid; gap: .18rem; min-width: 0; position: relative; z-index: 1; }
+.ccp-certificate-overline { color: #cbd5e1; font-size: .62rem; font-weight: 900; letter-spacing: .14em; }
+.ccp-certificate-copy strong { color: #f8fafc; font-family: var(--font-heading, 'Outfit', sans-serif); font-size: .92rem; }
+.ccp-certificate-copy small { color: #cbd5e1; font-size: .72rem; line-height: 1.4; }
+.ccp-certificate-seal { margin-left: auto; flex: 0 0 auto; padding: .28rem .48rem; border: 1px solid rgba(203,213,225,.3); border-radius: 999px; color: #e2e8f0; font-size: .58rem; font-weight: 900; letter-spacing: .08em; position: relative; z-index: 1; }
+.ccp-certificate-bronze { border-color: rgba(251,146,60,.4); background: linear-gradient(110deg, rgba(124,45,18,.26), rgba(41,24,18,.65)); }
+.ccp-certificate-bronze .ccp-certificate-emblem { color: #fdba74; border-color: rgba(251,146,60,.55); background: rgba(194,65,12,.2); }
+.ccp-certificate-bronze .ccp-certificate-overline { color: #fdba74; }
+.ccp-certificate-silver { border-color: rgba(203,213,225,.48); background: linear-gradient(110deg, rgba(71,85,105,.32), rgba(30,41,59,.65)); }
+.ccp-certificate-silver .ccp-certificate-emblem { color: #f1f5f9; border-color: rgba(226,232,240,.65); }
+.ccp-certificate-blue { border-color: rgba(56,189,248,.42); background: linear-gradient(110deg, rgba(7,89,133,.3), rgba(15,23,42,.7)); }
+.ccp-certificate-blue .ccp-certificate-emblem { color: #7dd3fc; border-color: rgba(125,211,252,.6); background: rgba(2,132,199,.2); }
+.ccp-certificate-blue .ccp-certificate-overline { color: #7dd3fc; }
+.ccp-certificate-gold { border-color: rgba(250,204,21,.5); background: linear-gradient(110deg, rgba(133,77,14,.32), rgba(66,42,10,.58)); box-shadow: inset 0 0 22px rgba(250,204,21,.04); }
+.ccp-certificate-gold .ccp-certificate-emblem { color: #fde68a; border-color: rgba(250,204,21,.65); background: rgba(202,138,4,.2); }
+.ccp-certificate-gold .ccp-certificate-overline { color: #fde68a; }
+.ccp-certificate-gold .ccp-certificate-seal { color: #fde68a; border-color: rgba(250,204,21,.45); }
+.ccp-certificate-pending { border-style: dashed; opacity: .82; }
+@media (max-width: 640px) {
+  .ccp-contributor-row { grid-template-columns: 1.7rem 2.3rem minmax(0, 1fr); }
+  .ccp-contributor-result { grid-column: 3; align-items: flex-start; min-width: 0; flex-direction: row; flex-wrap: wrap; }
+  .ccp-contributor-result .ccp-count-caption { text-align: left; }
+  .ccp-certificate-card { grid-column: 1 / -1; align-items: flex-start; padding: .75rem; }
+  .ccp-certificate-seal { display: none; }
+}
