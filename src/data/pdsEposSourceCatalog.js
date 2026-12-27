@@ -313,6 +313,8 @@ export const PDS_EPOS_SOURCE_CATALOG = Object.freeze([
       'ONORC central helpline 14445 is published for ration-card portability support. Many States/UTs also operate toll-free helpline 1967 or state-specific 1800 numbers listed in the NFSA directory.',
     explanatoryTip:
       'Call availability for 1967 varies by telecom operator and State/UT routing. If 1967 does not connect, check the state-specific 1800 toll-free number on the official directory.',
+    communityObservation:
+      'Unverified citizen observations frequently note busy tone or telecom routing differences on 1967 across circles; always cross-check your State 1800 number on the NFSA directory.',
     maintainerNote:
       'Marked `conflicting` intentionally because 1967 connectivity is operator/state-dependent and multiple states also list parallel 1800/1967 numbers.',
     limitationNotice:
@@ -500,6 +502,8 @@ export const PDS_EPOS_SOURCE_CATALOG = Object.freeze([
       'Tracks ePoS-based FPS transaction status for Delhi ration shops. Some public documentation also references `dl.smartpds.nic.in` during Smart PDS rollout transitions.',
     explanatoryTip:
       'If `epos.delhi.gov.in` does not open on your connection, verify the active link from `nfs.delhi.gov.in` rather than trusting third-party search ads.',
+    communityObservation:
+      'Unverified resident reports occasionally note intermittent DNS or portal transitions between legacy ePoS and Smart PDS links during monthly allotment peaks.',
     maintainerNote:
       'Marked `conflicting` due to co-existing legacy ePoS (`epos.delhi.gov.in`) and Smart PDS (`dl.smartpds.nic.in`) references. Verify canonical target monthly.',
     limitationNotice:
@@ -671,6 +675,8 @@ export const PDS_EPOS_SOURCE_CATALOG = Object.freeze([
       'Ahara provides Karnataka ration-card services, e-status checks, and PDS grievance options. Legacy references still cite `ahara.kar.nic.in`, which redirects to `ahara.karnataka.gov.in`.',
     explanatoryTip:
       'Always verify the `.karnataka.gov.in` HTTPS domain in your browser bar before entering any lookup number.',
+    communityObservation:
+      'Unverified citizen correction reports note older printed ration shop posters still cite `ahara.kar.nic.in`.',
     maintainerNote:
       'Marked `conflicting` to flag legacy domain transition (`ahara.kar.nic.in` → `ahara.karnataka.gov.in`). Review every 60 days.',
     limitationNotice:

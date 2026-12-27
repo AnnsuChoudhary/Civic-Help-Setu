@@ -26,8 +26,10 @@ import {
   STORMWATER_SOURCE_CATALOG,
 } from '../../../src/data/stormwaterSourceCatalog.js';
 import {
+  evaluateSourceFreshness,
   getStormwaterCatalog,
   validateCorrectionPayload,
+  validateCorrectionResolution,
   validateReviewTransition,
 } from '../../../src/services/stormwaterAccountabilityEngine.js';
 import { sanitizePlainText } from '../../../src/utils/safeContent.js';
@@ -124,6 +126,10 @@ export function createStormwaterAccountabilityHandler({
                 reviewOverlay[doc.id] = {
                   verificationStatus: data.verificationStatus,
                   lastVerifiedDate: data.lastVerifiedDate,
+                  url: data.url,
+                  contactDestination: data.contactDestination,
+                  fees: data.fees,
+                  deadlines: data.deadlines,
                   revision: data.revision ?? 0,
                   updatedAt: data.updatedAt || null,
                   reviewerRole: data.reviewerRole || null,
@@ -180,18 +186,19 @@ export function createStormwaterAccountabilityHandler({
           });
         }
 
+        const isAppeal = check.sanitized.submissionKind === 'classification_appeal';
         const targetExists = STORMWATER_SOURCE_CATALOG.some((r) => r.id === check.sanitized.recordId);
-        if (!targetExists) {
+        if (!isAppeal && !targetExists) {
           return reply(404, {
             error: 'Target source record identifier was not found.',
             code: 'RECORD_NOT_FOUND',
           });
         }
 
-        const flightKey = `${check.sanitized.recordId}:${check.sanitized.issueType}:${check.sanitized.note.slice(0, 60)}`;
+        const flightKey = `${check.sanitized.submissionKind}:${check.sanitized.recordId}:${check.sanitized.issueType}:${check.sanitized.note.slice(0, 60)}`;
         const result = await singleFlight.run(flightKey, async () => {
           const ts = now().toISOString();
-          const receiptCode = makeReceiptCode(check.sanitized.recordId, ts);
+          const receiptCode = makeReceiptCode(`${check.sanitized.recordId}:${check.sanitized.submissionKind}`, ts);
 
           const db = await getStore();
           if (!db) {
@@ -200,6 +207,9 @@ export function createStormwaterAccountabilityHandler({
 
           await db.collection(CORRECTIONS_COLLECTION).doc(receiptCode).set({
             receiptCode,
+            submissionKind: check.sanitized.submissionKind,
+            appealTarget: check.sanitized.appealTarget,
+            expectedClassification: check.sanitized.expectedClassification,
             recordId: check.sanitized.recordId,
             issueType: check.sanitized.issueType,
             note: check.sanitized.note,
@@ -217,15 +227,20 @@ export function createStormwaterAccountabilityHandler({
 
         return reply(201, {
           receiptCode: result.receiptCode,
+          submissionKind: check.sanitized.submissionKind,
+          appealTarget: check.sanitized.appealTarget,
           recordId: check.sanitized.recordId,
           status: 'pending_review',
           createdAt: result.createdAt,
-          message: 'Correction request queued for maintainer review. No government complaint was submitted.',
+          message:
+            check.sanitized.submissionKind === 'classification_appeal'
+              ? 'Classification appeal queued for maintainer review. No government complaint was submitted.'
+              : 'Correction request queued for maintainer review. No government complaint was submitted.',
         });
       }
 
       // Maintainer-authenticated endpoints below
-      if (action === 'reviews' || action === 'audit' || action === 'review') {
+      if (action === 'reviews' || action === 'audit' || action === 'review' || action === 'correction-decision') {
         const actor = await verifyActor(req);
         if (!actor?.ok) {
           return reply(actor?.status || 401, {
@@ -264,13 +279,24 @@ export function createStormwaterAccountabilityHandler({
             .filter((row) => isJurisdictionPermitted(actor.jurisdiction, row))
             .map((row) => {
               const overlay = reviewMap.get(row.id) || {};
+              const effectiveStatus = overlay.verificationStatus || row.verificationStatus;
+              const effectiveDate = overlay.lastVerifiedDate || row.lastVerifiedDate;
+              const freshness = evaluateSourceFreshness(
+                { ...row, verificationStatus: effectiveStatus, lastVerifiedDate: effectiveDate },
+                { now: now() }
+              );
               return {
                 recordId: row.id,
                 title: row.title,
                 state: row.jurisdiction?.state || 'All States / UTs',
                 authorityLevel: row.authorityLevel,
-                verificationStatus: overlay.verificationStatus || row.verificationStatus,
-                lastVerifiedDate: overlay.lastVerifiedDate || row.lastVerifiedDate,
+                url: overlay.url || row.url,
+                fees: overlay.fees || row.fees,
+                deadlines: overlay.deadlines || row.deadlines,
+                verificationStatus: effectiveStatus,
+                lastVerifiedDate: effectiveDate,
+                isStale: freshness.isStale,
+                freshnessReason: freshness.reason,
                 revision: overlay.revision ?? 0,
                 updatedAt: overlay.updatedAt || null,
                 maintainerNote: overlay.maintainerNote || null,
@@ -280,7 +306,11 @@ export function createStormwaterAccountabilityHandler({
           const corrSnap = await db.collection(CORRECTIONS_COLLECTION).limit(50).get();
           const pendingCorrections = (corrSnap?.docs || [])
             .map((d) => (typeof d.data === 'function' ? d.data() : d))
-            .filter((c) => c && c.status === 'pending_review');
+            .filter((c) => {
+              if (!c || c.status !== 'pending_review') return false;
+              const matched = STORMWATER_SOURCE_CATALOG.find((r) => r.id === c.recordId);
+              return matched ? isJurisdictionPermitted(actor.jurisdiction, matched) : true;
+            });
 
           return reply(200, {
             items,
@@ -294,7 +324,11 @@ export function createStormwaterAccountabilityHandler({
           const auditSnap = await db.collection(AUDIT_COLLECTION).limit(100).get();
           const entries = (auditSnap?.docs || [])
             .map((d) => (typeof d.data === 'function' ? d.data() : d))
-            .filter(Boolean)
+            .filter((entry) => {
+              if (!entry) return false;
+              const matched = STORMWATER_SOURCE_CATALOG.find((r) => r.id === entry.recordId);
+              return matched ? isJurisdictionPermitted(actor.jurisdiction, matched) : true;
+            })
             .sort((a, b) => String(b.timestamp || '').localeCompare(String(a.timestamp || '')));
 
           return reply(200, { entries });
@@ -332,6 +366,8 @@ export function createStormwaterAccountabilityHandler({
             reason: body.reason,
             currentRevision,
             expectedRevision: body.revision,
+            currentOverlay: currentData,
+            correctedFields: body.correctedFields,
             now: now(),
           });
 
@@ -343,13 +379,12 @@ export function createStormwaterAccountabilityHandler({
             });
           }
 
-          const ts = now().toISOString();
+          const currentNow = now();
+          const ts = currentNow.toISOString();
           const updatedReview = {
+            ...currentData,
             recordId,
-            verificationStatus: check.update.verificationStatus,
-            lastVerifiedDate: check.update.lastVerifiedDate,
-            revision: check.update.revision,
-            maintainerNote: check.update.maintainerNote,
+            ...check.update,
             reviewerRole: actor.role,
             reviewerId: actor.actorId || 'admin',
             updatedAt: ts,
@@ -357,13 +392,14 @@ export function createStormwaterAccountabilityHandler({
 
           await reviewRef.set(updatedReview);
 
-          const auditId = `SW-AUD-${recordId}-${updatedReview.revision}-${Date.now().toString(36)}`;
+          const auditId = `SW-AUD-${recordId}-${updatedReview.revision}-${currentNow.getTime().toString(36)}`;
           await db.collection(AUDIT_COLLECTION).doc(auditId).set({
             auditId,
             recordId,
             action: body.action,
             previousStatus: currentData.verificationStatus || target.verificationStatus,
             nextStatus: updatedReview.verificationStatus,
+            changes: check.changes,
             reason: sanitizePlainText(body.reason || '', { max: 500, multiline: true }).trim(),
             reviewerId: actor.actorId || 'admin',
             reviewerRole: actor.role,
@@ -374,6 +410,78 @@ export function createStormwaterAccountabilityHandler({
           return reply(200, {
             ok: true,
             review: updatedReview,
+            changes: check.changes,
+            auditId,
+          });
+        }
+
+        // 6. POST /api/stormwater-accountability/correction-decision
+        if (method === 'POST' && action === 'correction-decision') {
+          const parsed = parseBody(req.body);
+          if (parsed.tooLarge) return reply(413, { error: 'Payload too large.', code: 'PAYLOAD_TOO_LARGE' });
+          if (parsed.invalidJson) return reply(400, { error: 'Invalid JSON body.', code: 'INVALID_JSON' });
+
+          const body = parsed.value || {};
+          const receiptCode = sanitizePlainText(body.receiptCode || '', { max: 64, multiline: false }).trim();
+          if (!receiptCode) {
+            return reply(400, { error: 'receiptCode is required.', code: 'VALIDATION_ERROR' });
+          }
+
+          const check = validateCorrectionResolution({
+            resolution: body.resolution,
+            reason: body.reason,
+          });
+          if (!check.valid) {
+            return reply(400, { error: check.errors[0], errors: check.errors, code: 'VALIDATION_ERROR' });
+          }
+
+          const corrRef = db.collection(CORRECTIONS_COLLECTION).doc(receiptCode);
+          const corrDoc = await corrRef.get();
+          if (!corrDoc?.exists) {
+            return reply(404, { error: 'Correction or appeal receipt not found.', code: 'RECORD_NOT_FOUND' });
+          }
+          const corrData = corrDoc.data() || {};
+          const matchedRecord = STORMWATER_SOURCE_CATALOG.find((r) => r.id === corrData.recordId);
+          if (matchedRecord && !isJurisdictionPermitted(actor.jurisdiction, matchedRecord)) {
+            return reply(403, {
+              error: 'Your maintainer jurisdiction scope does not permit resolving this item.',
+              code: 'JURISDICTION_DENIED',
+            });
+          }
+
+          const currentNow = now();
+          const ts = currentNow.toISOString();
+          const updatedCorr = {
+            ...corrData,
+            status: check.sanitized.resolution,
+            resolutionReason: check.sanitized.reason,
+            reviewedBy: actor.actorId || 'admin',
+            reviewedRole: actor.role,
+            reviewedAt: ts,
+          };
+          await corrRef.set(updatedCorr);
+
+          const auditId = `SW-AUD-COR-${receiptCode}-${currentNow.getTime().toString(36)}`;
+          await db.collection(AUDIT_COLLECTION).doc(auditId).set({
+            auditId,
+            recordId: corrData.recordId || receiptCode,
+            receiptCode,
+            action: `correction_${check.sanitized.resolution}`,
+            previousStatus: corrData.status || 'pending_review',
+            nextStatus: check.sanitized.resolution,
+            changes: [
+              { field: 'correctionStatus', before: corrData.status || 'pending_review', after: check.sanitized.resolution },
+            ],
+            reason: check.sanitized.reason,
+            reviewerId: actor.actorId || 'admin',
+            reviewerRole: actor.role,
+            revision: 1,
+            timestamp: ts,
+          });
+
+          return reply(200, {
+            ok: true,
+            correction: updatedCorr,
             auditId,
           });
         }
