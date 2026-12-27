@@ -124,28 +124,26 @@ describe('Contributor Certificate UI and Verification Pages (#6556)', () => {
     expect(html).toContain('Certificate Not Found');
   });
 
-  it('renders ContributorCertificatesPage with accessible tabs, privacy defaults, and preview', () => {
-    const registry = createSampleCertificateRegistry();
+  it('renders live merged-PR recognition criteria and badge milestones', () => {
     const html = renderToStaticMarkup(
       <MemoryRouter initialEntries={['/contributor-certificates']}>
         <Routes>
-          <Route
-            path="/contributor-certificates"
-            element={<ContributorCertificatesPage registryOverride={registry} />}
-          />
+          <Route path="/contributor-certificates" element={<ContributorCertificatesPage />} />
         </Routes>
       </MemoryRouter>
     );
 
-    expect(html).toContain('Rank-Based Contributor Certificates');
-    expect(html).toContain('role="tablist"');
-    expect(html).toContain('Preview &amp; Download');
-    expect(html).toContain('Rank Thresholds &amp; Rules');
-    expect(html).toContain('Verify Certificate');
-    expect(html).toContain('Disputes &amp; Manual Review');
-    expect(html).toContain('@sample-outstanding-dev');
-    expect(html).toContain('GitHub Username Only (Default &amp; Recommended)');
-    expect(html).toContain('Download Print-Ready PDF');
+    expect(html).toContain('Every merged PR moves us forward.');
+    expect(html).toContain('Contributor leaderboard');
+    expect(html).toContain('Certificate criteria');
+    expect(html).toContain('1–2 merged PRs');
+    expect(html).toContain('3–4 merged PRs');
+    expect(html).toContain('5–9 merged PRs');
+    expect(html).toContain('10+ merged PRs');
+    expect(html).toContain('First Merge');
+    expect(html).toContain('Rising Contributor');
+    expect(html).toContain('Civic Builder');
+    expect(html).toContain('Community Steward');
     expect(html).toContain('not a government-accredited qualification');
   });
 });
