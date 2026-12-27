@@ -192,7 +192,16 @@ export default function ContributorCertificatesPage() {
                     </div>
                     <div className="ccp-contributor-result">
                       <strong>{contributor.mergedPRs}</strong><span>merged PRs</span>
-                      {contributor.tier ? <span className={`ccp-tier-pill ccp-tier-${contributor.tier.tone}`}><TierIcon size={13} />{contributor.tier.name}</span> : <span className="ccp-tier-pending">Next: 1 merged PR</span>}
+                      <span className="ccp-count-caption">Verified repository total</span>
+                    </div>
+                    <div className={`ccp-certificate-card ${contributor.tier ? `ccp-certificate-${contributor.tier.tone}` : 'ccp-certificate-pending'}`}>
+                      <div className="ccp-certificate-emblem"><TierIcon size={25} /></div>
+                      <div className="ccp-certificate-copy">
+                        <span className="ccp-certificate-overline">{contributor.tier ? 'CERTIFICATE UNLOCKED' : 'NEXT RECOGNITION MILESTONE'}</span>
+                        <strong>{contributor.tier ? contributor.tier.title : 'First Contribution Certificate'}</strong>
+                        <small>{contributor.tier ? contributor.tier.description : 'Earn your first certificate when your first pull request is merged.'}</small>
+                      </div>
+                      <span className="ccp-certificate-seal">{contributor.tier ? 'VERIFIED' : 'IN PROGRESS'}</span>
                     </div>
                     <details className="ccp-pr-details">
                       <summary>View all {contributor.pullRequests.length} merged pull requests</summary>
