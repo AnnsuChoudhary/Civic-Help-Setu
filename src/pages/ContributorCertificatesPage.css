@@ -579,3 +579,17 @@
   .ccp-certificate-card { grid-column: 1 / -1; align-items: flex-start; padding: .75rem; }
   .ccp-certificate-seal { display: none; }
 }
+
+
+/* Commit-based contributor recognition and repository-owner acknowledgement */
+.ccp-commit-contributor { grid-template-columns: 2.25rem 2.6rem minmax(0, 1fr) minmax(6rem, auto); }
+.ccp-avatar-image { object-fit: cover; border: 1px solid rgba(125, 211, 252, .3); }
+.ccp-owner-signature { display: grid; justify-items: center; gap: .35rem; margin: 2rem auto 1.25rem; padding: 1.4rem 1rem; max-width: 390px; border-top: 1px solid var(--border-main, rgba(255,255,255,.16)); text-align: center; }
+.ccp-owner-signature-label { color: var(--text-secondary); font-size: .65rem; font-weight: 850; letter-spacing: .2em; }
+.ccp-owner-signature-script { color: #bae6fd; font-family: "Brush Script MT", "Segoe Script", cursive; font-size: 2.5rem; font-style: italic; line-height: 1.2; }
+.ccp-owner-signature-rule { width: 150px; height: 1px; background: linear-gradient(90deg, transparent, #7dd3fc, transparent); }
+.ccp-owner-signature strong { color: var(--text-primary); font-size: .86rem; letter-spacing: .04em; }
+.ccp-owner-signature small { color: var(--text-secondary); font-size: .75rem; }
+@media (max-width: 640px) {
+  .ccp-commit-contributor { grid-template-columns: 1.7rem 2.3rem minmax(0, 1fr); }
+}
