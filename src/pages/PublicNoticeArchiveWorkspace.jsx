@@ -1,3 +1,4 @@
+import EventRoads from '../features/eventRoads/EventRoads';
 import { useCallback, useEffect, useState } from 'react';
 import NoticeCalendar from '../features/noticeCalendar/NoticeCalendar';
 import { publicNoticeArchiveService } from '../services/publicNoticeArchiveService';
@@ -130,6 +131,7 @@ export default function PublicNoticeArchiveWorkspace() {
         </p>
       </header>
 
+      <EventRoads offline={isOffline} />
       <NoticeCalendar offline={isOffline} />
 
       {isOffline && (
