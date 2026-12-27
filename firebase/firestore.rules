@@ -873,6 +873,18 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // Government School Building Safety and Essential Facilities Audit (#4290): server API only.
+    // Private citizen drafts remain strictly browser-local per user scope (zero raw files or PII).
+    match /schoolBuildingSafetyReviews/{recordId} {
+      allow read, write: if false;
+    }
+    match /schoolBuildingSafetyCorrections/{receiptCode} {
+      allow read, write: if false;
+    }
+    match /schoolBuildingSafetyAudit/{auditId} {
+      allow read, write: if false;
+    }
+
     // ---------- everything else ----------
     match /{document=**} {
       allow read, write: if false;

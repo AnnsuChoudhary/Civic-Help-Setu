@@ -395,6 +395,9 @@ export const ROUTE_PATTERNS = [
   '/apprenticeship-compliance-explorer',
   '/apprenticeship-evidence-explorer',
   '/services/apprenticeship-compliance-explorer',
+  '/government-school-building-safety',
+  '/school-building-safety-audit',
+  '/services/government-school-building-safety',
 ];
 
 export const UNKNOWN_ROUTE = '/[other]';

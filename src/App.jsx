@@ -641,6 +641,7 @@ const LibraryResourceDirectoryWorkspace = lazy(() => import('./pages/LibraryReso
 const AnganwadiCalendarWorkspace = lazy(() => import('./pages/AnganwadiCalendarWorkspace'));
 const DocumentExpiryCalendarPage = lazy(() => import('./pages/DocumentExpiryCalendarPage'));
 const SchoolDefectRegisterWorkspace = lazy(() => import('./pages/SchoolDefectRegisterWorkspace'));
+const GovernmentSchoolBuildingSafetyPage = lazy(() => import('./pages/GovernmentSchoolBuildingSafetyPage'));
 const SchoolAuditQuestPage = lazy(() => import('./pages/SchoolAuditQuestPage'));
 const ComplaintTriageWorkspace = lazy(() => import('./pages/ComplaintTriageWorkspace'));
 const DocumentVerificationWorkspace = lazy(() => import('./pages/DocumentVerificationWorkspace'));
@@ -1622,6 +1623,9 @@ function AppRoot() {
                             <Route path="/anganwadi-services" element={<AnganwadiCalendarWorkspace />} />
                             <Route path="/school-defect-register" element={<SchoolDefectRegisterWorkspace />} />
                             <Route path="/school-infrastructure-register" element={<SchoolDefectRegisterWorkspace />} />
+                            <Route path="/government-school-building-safety" element={<GovernmentSchoolBuildingSafetyPage />} />
+                            <Route path="/school-building-safety-audit" element={<GovernmentSchoolBuildingSafetyPage />} />
+                            <Route path="/services/government-school-building-safety" element={<GovernmentSchoolBuildingSafetyPage />} />
                             <Route path="/school-infrastructure-audit-quest" element={<SchoolAuditQuestPage />} />
                             <Route path="/school-audit-quest" element={<SchoolAuditQuestPage />} />
                             <Route path="/school-infrastructure-quest" element={<SchoolAuditQuestPage />} />

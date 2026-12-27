@@ -78,6 +78,7 @@
     "volunteer": "Volunteer Coordination",
     "roadSafety": "Road Safety Blackspots",
     "schoolZoneSafety": "School Zone Safety",
+    "governmentSchoolBuildingSafety": "School Building Safety Audit",
     "streetFoodHygieneDirectory": "Street Food Hygiene & Support",
     "rentalChecklist": "Rental Checklist",
     "neighbourhoodResource": "Neighbourhood Resource Exchange",
@@ -1135,5 +1136,17 @@
     "unavailableTitle": "Official notice source feed is temporarily unavailable.",
     "staleTitle": "Stale-data warning: some sources are past their 90-day review window.",
     "summaryReady": "Draft enquiry template ready for your review. Nothing was sent."
+  },
+  "schoolBuildingSafety": {
+    "eyebrow": "Public School Infrastructure & Safety Audit",
+    "title": "Government School Building Safety and Essential Facilities Audit",
+    "subtitle": "Evidence-led checklist for classrooms, sanitation, drinking water, electrical safety, fire exits, ramps, and repair follow-up with separated Central, State, District, Municipal, and School responsibilities.",
+    "tabs": {
+      "directory": "1. Standards & Authorities",
+      "checklist": "2. 7-Dimension Checklist",
+      "followup": "3. Repair Follow-Up",
+      "export": "4. Summary & Export",
+      "review": "5. Corrections & Audit"
+    }
   }
 }
