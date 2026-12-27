@@ -1,4 +1,6 @@
+import ContributorGraphics from '../features/contributorGraphics/ContributorGraphics';
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Code2,
   GitPullRequest,
@@ -17,8 +19,10 @@ import {
   Sparkles,
 } from 'lucide-react';
 
+import ContributorWelcomeJourney from '../components/community/ContributorWelcomeJourney';
 import LiveContributorsSection from '../components/community/LiveContributorsSection';
 import CommunityAppreciationWall from '../components/community/CommunityAppreciationWall';
+import ContributorPortfolioShowcase from '../components/community/ContributorPortfolioShowcase';
 import './OpenSource.css';
 
 const OpenSource = () => {
@@ -238,6 +242,9 @@ const OpenSource = () => {
         </a>
       </section>
 
+      {/* PERSONALIZED CONTRIBUTOR WELCOME JOURNEY */}
+      <ContributorWelcomeJourney />
+
       {/* PRINCIPLES */}
       <section className="os-section">
         <div className="os-section-heading">
@@ -374,6 +381,22 @@ const OpenSource = () => {
         <LiveContributorsSection />
 
         <CommunityAppreciationWall />
+
+        <div className="os-hero-actions" style={{ justifyContent: 'center', marginTop: '1.5rem' }}>
+          <Link to="/contributor-certificates" className="os-btn os-btn-primary">
+            <FileCheck2 size={18} />
+            Contributor Certificates
+          </Link>
+          <Link to="/verify-certificate" className="os-btn os-btn-outline">
+            <Shield size={18} />
+            Verify a Certificate
+          </Link>
+        </div>
+
+        <ContributorGraphics />
+
+        {/* VERIFIED CONTRIBUTOR CARDS & PORTFOLIOS (#6558) */}
+        <ContributorPortfolioShowcase />
       </section>
 
       {/* LOCAL SETUP */}

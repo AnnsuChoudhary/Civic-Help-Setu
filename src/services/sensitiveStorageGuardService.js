@@ -234,6 +234,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Sanitized local bulk waste pickup checklist, custom locality rules, and masked booking reference tracker (no personal data)'
   },
+  'chs_bwg_compliance_tracker_v1': {
+    owner: 'Services/BwgComplianceGuidance',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user clears saved draft or withdraws storage consent',
+    consentRequired: true,
+    description: 'Consent-gated local BWG compliance checklist, non-personal notice reference tracker, and draft recovery state (no credentials or PII)'
+  },
   'chs_animal_carcass_removal_v1': {
     owner: 'Services/AnimalCarcassRemoval',
     storageType: 'localStorage',
@@ -530,6 +538,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated local portability checklist, district context, document readiness, masked handover tracker, and source-review drafts with submission status (zero national IDs, bank/IFSC, or credentials)'
   },
+  'chs_ration_portability_exception_v1': {
+    owner: 'Civic/RationPortabilityExceptionGuide',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent; supports clearing and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated local migrant worker ration portability exception checklist, non-sensitive context, and user-entered chronology (zero Aadhaar, ration card numbers, OTPs, passwords, bank/IFSC, or document uploads)'
+  },
   'chs_gig_worker_journey_v1': {
     owner: 'Civic/GigWorkerJourney',
     storageType: 'localStorage',
@@ -634,6 +650,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated, account-isolated waterbody safety watchlist selections, preparation checklist state, and non-PII notes (zero raw bytes, exact sensitive GPS coordinates, national IDs, PAN, phone, email, or tokens)'
   },
+  'chs_pond_encroachment_v1': {
+    owner: 'Civic/CommunityPondEncroachmentPage',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent and scoped per account reference; supports immediate deletion and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated, account-isolated community pond encroachment checklist progress, masked acknowledgement references, and non-PII dated observations (zero raw bytes, exact GPS coordinates, national IDs, PAN, phone, email, IFSC, or tokens)'
+  },
   'chs_apprenticeship_compliance_explorer_v1': {
     owner: 'Civic/ApprenticeshipComplianceExplorer',
     storageType: 'localStorage',
@@ -681,6 +705,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Only stored with explicit user consent and isolated per account scope; supports immediate clear and full purge on consent withdrawal',
     consentRequired: true,
     description: 'Consent-gated, account-isolated checklist progress, jurisdiction filter preferences, and redacted user-entered preparation reminders for Street Food Vendor Hygiene Directory (zero passwords, OTPs, full ID numbers, bank/IFSC details, phone numbers, or emails)'
+  },
+  'chs_animal_bite_referral_v1': {
+    owner: 'Civic/AnimalBiteCareLocatorWorkspace',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent; cleared on reset or consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated, redacted local draft, checklist progress, user-entered incident chronology, and review overlay for Animal Bite First-Response and Care Locator (no passwords, OTPs, Aadhaar/PAN, phone numbers, emails, or bank details)'
   },
   'chs_utility_meter_evidence_v1': {
     owner: 'Civic/UtilityMeterEvidenceWorkspace',
@@ -856,7 +888,23 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
     retention: 'Only stored when explicit device-local consent is enabled; supports clear, sanitized export, and full purge on consent withdrawal',
     consentRequired: true,
-    description: 'Consent-gated sanitized apprenticeship certificate verification and correction checklist, masked references, provider-change metadata, and acknowledgement chronology (zero national IDs, PAN, bank/IFSC, passwords, OTPs, or certificate QR secrets)'
+    description: 'Consent-gated sanitized apprenticeship certificate verification and correction checklist, masked references, provider-change metadata, and acknowledgement chronology (zero Aadhaar, PAN, bank/IFSC, passwords, OTPs, or certificate QR secrets)'
+  },
+  'chs_school_tc_delay_escalation_v1': {
+    owner: 'Features/SchoolTransferCertificateEscalation',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored when explicit device-local consent is enabled; supports export, clear, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated local draft for school TC delay follow-up: jurisdiction selection, checklist progress, non-official follow-up notes, and redacted enquiry prep (zero Aadhaar, PAN, OTPs, passwords, bank credentials, phones, emails, or student IDs)'
+  },
+  'chs_school_meal_oversight_v1': {
+    owner: 'Features/SchoolMealOversightPortal',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Stored locally per user/guest scope; supports immediate per-user clear and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Per-user isolated midday meal availability/menu/hygiene observation draft, follow-up chronology, and evidence metadata inventory (zero student names, class/roll numbers, parent phones, Aadhaar, raw files, passwords, or OTPs)'
   }
 };
 

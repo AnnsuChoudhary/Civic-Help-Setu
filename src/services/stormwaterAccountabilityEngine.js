@@ -15,9 +15,11 @@
  */
 
 import {
+  APPEAL_TARGETS,
   AUTHORITY_LEVELS,
   AUTHORITY_LEVEL_LABELS,
   CORRECTION_ISSUE_TYPES,
+  CORRECTION_RESOLUTIONS,
   DATA_COMPLETENESS_STATES,
   EVIDENCE_CATEGORY_LABELS,
   EVIDENCE_POLICY,
@@ -25,11 +27,13 @@ import {
   FRESHNESS_TIERS,
   INCIDENT_TYPES,
   INCIDENT_TYPE_LABELS,
+  JURISDICTION_SCOPES,
   PRIVACY_AND_BOUNDARY_NOTICES,
   PROHIBITED_PII_PATTERNS,
   RAINFALL_CONTEXT_LABELS,
   RECORD_CATEGORIES,
   REVIEW_ACTIONS,
+  SUBMISSION_KINDS,
   VERIFICATION_STATUSES,
   WORK_ORDER_STATE_LABELS,
   ACCOUNTABILITY_STAGE_LABELS,
@@ -119,11 +123,33 @@ export function validateSourceRecord(record, { now = new Date() } = {}) {
   if (!record.jurisdiction || typeof record.jurisdiction !== 'object') {
     errors.push('jurisdiction object is required.');
   } else {
-    if (!record.jurisdiction.scope || typeof record.jurisdiction.scope !== 'string') {
-      errors.push('jurisdiction.scope is required.');
+    if (!JURISDICTION_SCOPES.includes(record.jurisdiction.scope)) {
+      errors.push(`jurisdiction.scope must be one of: ${JURISDICTION_SCOPES.join(', ')}.`);
     }
     if (!record.jurisdiction.state || typeof record.jurisdiction.state !== 'string' || !record.jurisdiction.state.trim()) {
       errors.push('jurisdiction.state is required.');
+    }
+    if (record.jurisdiction.scope === 'municipal') {
+      if (typeof record.jurisdiction.municipality !== 'string' || !record.jurisdiction.municipality.trim()) {
+        errors.push('jurisdiction.municipality is required for municipal scope.');
+      }
+      if (typeof record.jurisdiction.state === 'string' && record.jurisdiction.state.toLowerCase().includes('all states')) {
+        errors.push('jurisdiction.state cannot be national wildcard for municipal scope.');
+      }
+    }
+    if (
+      record.jurisdiction.scope === 'district' &&
+      (typeof record.jurisdiction.district !== 'string' || !record.jurisdiction.district.trim())
+    ) {
+      errors.push('jurisdiction.district is required for district scope.');
+    }
+  }
+
+  for (const listField of ['officialRequirements', 'explanatoryTips', 'userObservations', 'maintainerNotes']) {
+    if (record[listField] !== undefined) {
+      if (!Array.isArray(record[listField]) || record[listField].some((item) => typeof item !== 'string')) {
+        errors.push(`${listField} must be an array of strings when provided.`);
+      }
     }
   }
 
@@ -181,6 +207,52 @@ export function deduplicateSourceRecords(records = []) {
   }
 
   return { unique, duplicates, duplicateCount: duplicates.length };
+}
+
+/**
+ * Validates and deduplicates incoming source records at ingestion/refresh time against
+ * existing catalog entries without mutating either collection.
+ */
+export function ingestSourceRecords(rawRecords = [], existingRecords = [], { now = new Date() } = {}) {
+  const seen = new Set();
+  for (const existing of existingRecords || []) {
+    if (typeof existing?.id === 'string' && existing.id.trim()) {
+      seen.add(existing.id.trim().toUpperCase());
+    }
+  }
+
+  const accepted = [];
+  const rejected = [];
+  const duplicates = [];
+
+  for (const record of rawRecords || []) {
+    const idKey = typeof record?.id === 'string' ? record.id.trim().toUpperCase() : '';
+    if (idKey && seen.has(idKey)) {
+      duplicates.push({ id: idKey, reason: 'duplicate_id', record });
+      continue;
+    }
+
+    const validation = validateSourceRecord(record, { now });
+    if (!validation.valid) {
+      rejected.push({ id: idKey || null, errors: validation.errors, warnings: validation.warnings, record });
+      continue;
+    }
+
+    seen.add(idKey);
+    accepted.push({ record, warnings: validation.warnings });
+  }
+
+  return {
+    accepted,
+    rejected,
+    duplicates,
+    summary: {
+      totalInput: Array.isArray(rawRecords) ? rawRecords.length : 0,
+      acceptedCount: accepted.length,
+      rejectedCount: rejected.length,
+      duplicateCount: duplicates.length,
+    },
+  };
 }
 
 /**
@@ -267,6 +339,18 @@ export function getStormwaterCatalog({
 
     const candidate = {
       ...record,
+      url: isHttpsSafeUrl(overlay?.url) ? overlay.url : record.url,
+      contactDestination:
+        overlay?.contactDestination === null
+          ? null
+          : isHttpsSafeUrl(overlay?.contactDestination)
+            ? overlay.contactDestination
+            : record.contactDestination,
+      fees: typeof overlay?.fees === 'string' && overlay.fees.trim() ? sanitizePlainText(overlay.fees, { max: 200, multiline: false }) : record.fees,
+      deadlines:
+        typeof overlay?.deadlines === 'string' && overlay.deadlines.trim()
+          ? sanitizePlainText(overlay.deadlines, { max: 240, multiline: false })
+          : record.deadlines,
       verificationStatus: mergedStatus,
       lastVerifiedDate: mergedLastVerified,
       maintainerNotes: mergedMaintainerNotes,
@@ -304,6 +388,7 @@ export function searchStormwaterSources(
   {
     query = '',
     authorityLevel = 'all',
+    localAuthority = 'all',
     state = 'all',
     category = 'all',
     verificationStatus = 'all',
@@ -321,6 +406,12 @@ export function searchStormwaterSources(
     if (!includeRetired && record.verificationStatus === 'retired') continue;
     if (hideStale && record.freshness?.isStale) continue;
     if (authorityLevel !== 'all' && record.authorityLevel !== authorityLevel) continue;
+    if (
+      localAuthority !== 'all' &&
+      !(record.issuingAuthority || '').toLowerCase().includes(String(localAuthority).toLowerCase())
+    ) {
+      continue;
+    }
     if (category !== 'all' && record.category !== category) continue;
     if (verificationStatus !== 'all') {
       const effective = record.freshness?.effectiveVerificationStatus || record.verificationStatus;
@@ -392,6 +483,7 @@ export function searchStormwaterSources(
       );
     }
     if (authorityLevel !== 'all') matchReasons.push(`Authority level: ${AUTHORITY_LEVEL_LABELS[authorityLevel] || authorityLevel}`);
+    if (localAuthority !== 'all') matchReasons.push(`Issuing authority filter: ${localAuthority}`);
     if (category !== 'all') matchReasons.push(`Category filter: ${category}`);
 
     if (record.canDisplayAsCurrentVerified) score += 2;
@@ -400,17 +492,24 @@ export function searchStormwaterSources(
       ...record,
       searchScore: score,
       matchReasons,
+      rankingExplanation:
+        'Weighted rank: ID (10) · title (6) · authority & location (5) · category (4) · keywords (3) · all-term bonus (+4) · verified (+2), tie-broken by record ID.',
       eligibilityNotice: PRIVACY_AND_BOUNDARY_NOTICES.rankingExplanationNote,
     });
   }
 
   matched.sort((a, b) => {
-    if (sortBy === 'title') return (a.title || '').localeCompare(b.title || '');
+    if (sortBy === 'title') {
+      const cmp = (a.title || '').localeCompare(b.title || '');
+      return cmp !== 0 ? cmp : (a.id || '').localeCompare(b.id || '');
+    }
     if (sortBy === 'lastVerified') {
-      return (Date.parse(b.lastVerifiedDate || 0) || 0) - (Date.parse(a.lastVerifiedDate || 0) || 0);
+      const cmp = (Date.parse(b.lastVerifiedDate || 0) || 0) - (Date.parse(a.lastVerifiedDate || 0) || 0);
+      return cmp !== 0 ? cmp : (a.id || '').localeCompare(b.id || '');
     }
     if (sortBy === 'authority') {
-      return AUTHORITY_LEVELS.indexOf(a.authorityLevel) - AUTHORITY_LEVELS.indexOf(b.authorityLevel);
+      const cmp = AUTHORITY_LEVELS.indexOf(a.authorityLevel) - AUTHORITY_LEVELS.indexOf(b.authorityLevel);
+      return cmp !== 0 ? cmp : (a.id || '').localeCompare(b.id || '');
     }
     // Deterministic relevance ordering
     if (b.searchScore !== a.searchScore) return b.searchScore - a.searchScore;
@@ -425,16 +524,19 @@ export function searchStormwaterSources(
 
 /**
  * Maps an urban flooding workflow step to its competent authority tier without guessing
- * unverified local officers or helplines.
+ * unverified local officers or helplines. Distinguishes resident prep plus all five official
+ * authority tiers: central, state, district, municipal, and institutional.
  */
 export function mapWorkflowToAuthorities({ state = '', incidentType = 'blocked_stormwater_drain', nearHighwayOrRail = false } = {}) {
   const normalizedState = sanitizePlainText(state, { max: 80, multiline: false }).trim();
   const steps = [
     {
       step: 1,
-      stage: 'Observation & Safety Check',
-      authorityLevel: 'institutional',
-      authorityName: 'Self / Resident Observation (No authority assigned)',
+      stage: 'Observation & Safety Preparation',
+      authorityLevel: 'resident',
+      isOfficialAuthority: false,
+      authorityTierLabel: 'Resident preparation (no official authority assigned)',
+      authorityName: 'Self / Resident Observation (Unverified preparation)',
       responsibility: 'Record safe, public-area observations and avoid entering floodwater or open drains.',
       verified: true,
     },
@@ -442,7 +544,8 @@ export function mapWorkflowToAuthorities({ state = '', incidentType = 'blocked_s
       step: 2,
       stage: 'Rainfall Context Verification',
       authorityLevel: 'central',
-      authorityName: 'India Meteorological Department (IMD)',
+      isOfficialAuthority: true,
+      authorityName: 'India Meteorological Department (IMD) & NDMA Guidance',
       responsibility: 'Check official rainfall warnings and nowcasts directly on mausam.imd.gov.in.',
       url: 'https://mausam.imd.gov.in/',
       verified: true,
@@ -451,6 +554,7 @@ export function mapWorkflowToAuthorities({ state = '', incidentType = 'blocked_s
       step: 3,
       stage: 'Primary Drain / Road Responsibility',
       authorityLevel: nearHighwayOrRail ? 'institutional' : 'municipal',
+      isOfficialAuthority: true,
       authorityName: nearHighwayOrRail
         ? 'Road-Owning / Railway / Metro / Highway Agency (confirm asset owner)'
         : `Municipal Corporation / Urban Local Body${normalizedState ? ` (${normalizedState})` : ''}`,
@@ -464,28 +568,44 @@ export function mapWorkflowToAuthorities({ state = '', incidentType = 'blocked_s
     },
     {
       step: 4,
+      stage: nearHighwayOrRail ? 'Municipal Outfall & Feeder Check' : 'Inter-Agency Road / Utility Handoff Check',
+      authorityLevel: nearHighwayOrRail ? 'municipal' : 'institutional',
+      isOfficialAuthority: true,
+      authorityName: nearHighwayOrRail
+        ? `Municipal SWD Wing${normalizedState ? ` (${normalizedState})` : ''} (Downstream Connection)`
+        : 'Institutional Asset Owner (State PWD, NHAI, Railway, Metro, or Utility)',
+      responsibility: nearHighwayOrRail
+        ? 'Check municipal stormwater outfall records when highway/rail culverts discharge into ward drains.'
+        : 'Verify road-owning or utility agency responsibility if the drain lies along a highway, metro line, or railway boundary.',
+      verified: false,
+    },
+    {
+      step: 5,
       stage: 'Multi-Ward / Severe Flooding Coordination',
       authorityLevel: 'district',
+      isOfficialAuthority: true,
       authorityName: 'District Disaster Management Authority (DDMA) / District Collector',
       responsibility: 'Inter-department coordination when waterlogging affects multiple wards or emergency access.',
       url: 'https://ndmindia.mha.gov.in/',
       verified: false,
     },
     {
-      step: 5,
-      stage: 'Unresolved Grievance Escalation',
+      step: 6,
+      stage: 'State Escalation & State RTI Oversight',
       authorityLevel: 'state',
-      authorityName: 'State Urban Development / State Grievance Portal or CPGRAMS',
-      responsibility: 'Escalate with private complaint acknowledgement number if local redressal does not respond.',
+      isOfficialAuthority: true,
+      authorityName: `State Urban Development / State Grievance Portal${normalizedState ? ` (${normalizedState})` : ''}`,
+      responsibility: 'Escalate unresolved municipal grievances and file State RTI requests for ward desilting work orders with the State/Municipal PIO.',
       url: 'https://pgportal.gov.in/',
-      verified: true,
+      verified: false,
     },
     {
-      step: 6,
-      stage: 'Work Order / Desilting Audit Trail',
+      step: 7,
+      stage: 'Central Portal Escalation & Central RTI Records',
       authorityLevel: 'central',
-      authorityName: 'RTI Online (Central agencies) or State / Municipal PIO',
-      responsibility: 'Request copies of ward desilting schedules, work orders, and completion certificates via the applicable RTI authority.',
+      isOfficialAuthority: true,
+      authorityName: 'CPGRAMS & Central RTI Online (Central Public Authorities)',
+      responsibility: 'Escalate central-agency drain/highway/rail complaints via pgportal.gov.in and request central agency work-order records via rtionline.gov.in.',
       url: 'https://rtionline.gov.in/',
       verified: true,
     },
@@ -495,7 +615,7 @@ export function mapWorkflowToAuthorities({ state = '', incidentType = 'blocked_s
 }
 
 /**
- * Validates a citizen correction request before storing on the server.
+ * Validates a citizen correction request or automated classification appeal before storing on the server.
  */
 export function validateCorrectionPayload(payload) {
   const errors = [];
@@ -503,14 +623,41 @@ export function validateCorrectionPayload(payload) {
     return { valid: false, errors: ['Correction payload must be a JSON object.'], sanitized: null };
   }
 
-  const recordId = sanitizePlainText(payload.recordId || '', { max: 64, multiline: false }).trim();
+  const submissionKind = payload.submissionKind
+    ? sanitizePlainText(payload.submissionKind, { max: 40, multiline: false }).trim()
+    : 'source_correction';
+
+  if (!SUBMISSION_KINDS.includes(submissionKind)) {
+    errors.push(`submissionKind must be one of: ${SUBMISSION_KINDS.join(', ')}.`);
+  }
+
+  const appealTarget = payload.appealTarget
+    ? sanitizePlainText(payload.appealTarget, { max: 64, multiline: false }).trim()
+    : null;
+  const expectedClassification = payload.expectedClassification
+    ? sanitizePlainText(payload.expectedClassification, { max: 160, multiline: false }).trim()
+    : null;
+
+  let recordId = sanitizePlainText(payload.recordId || '', { max: 64, multiline: false }).trim();
   const issueType = sanitizePlainText(payload.issueType || '', { max: 64, multiline: false }).trim();
   const note = sanitizePlainText(payload.note || '', { max: 800, multiline: true }).trim();
   const referenceUrlRaw = typeof payload.referenceUrl === 'string' ? payload.referenceUrl.trim() : '';
 
-  if (!recordId || !/^[A-Z0-9][A-Z0-9_-]{3,63}$/.test(recordId)) {
+  if (submissionKind === 'classification_appeal') {
+    if (!appealTarget || !APPEAL_TARGETS.includes(appealTarget)) {
+      errors.push(`appealTarget must be one of: ${APPEAL_TARGETS.join(', ')}.`);
+    }
+    if (!recordId && appealTarget) {
+      recordId = `AUTO-${appealTarget.toUpperCase()}`;
+    }
+  } else if (!recordId || !/^[A-Z0-9][A-Z0-9_-]{3,63}$/.test(recordId)) {
     errors.push('recordId must match an existing catalog record identifier.');
   }
+
+  if (recordId && !/^[A-Z0-9][A-Z0-9_-]{3,63}$/.test(recordId)) {
+    errors.push('recordId format is invalid.');
+  }
+
   if (!CORRECTION_ISSUE_TYPES.includes(issueType)) {
     errors.push(`issueType must be one of: ${CORRECTION_ISSUE_TYPES.join(', ')}.`);
   }
@@ -521,7 +668,7 @@ export function validateCorrectionPayload(payload) {
     errors.push('referenceUrl, when provided, must be a valid https:// URL.');
   }
 
-  const piiScan = scanForProhibitedPii(`${note} ${referenceUrlRaw}`);
+  const piiScan = scanForProhibitedPii(`${note} ${referenceUrlRaw} ${expectedClassification || ''}`);
   if (piiScan.hasPii) {
     errors.push(
       `Personal or sensitive details detected (${piiScan.findings.map((f) => f.label).join(', ')}). Remove them before submitting.`
@@ -534,6 +681,9 @@ export function validateCorrectionPayload(payload) {
     sanitized:
       errors.length === 0
         ? {
+            submissionKind,
+            appealTarget: submissionKind === 'classification_appeal' ? appealTarget : null,
+            expectedClassification: submissionKind === 'classification_appeal' ? expectedClassification : null,
             recordId,
             issueType,
             note,
@@ -544,9 +694,19 @@ export function validateCorrectionPayload(payload) {
 }
 
 /**
- * Validates maintainer review state transitions and enforces reason & revision checks.
+ * Validates maintainer review state transitions, optional safe field updates,
+ * structured audit diff generation, and optimistic concurrency revision checks.
  */
-export function validateReviewTransition({ record, action, reason, currentRevision = 0, expectedRevision, now = new Date() }) {
+export function validateReviewTransition({
+  record,
+  action,
+  reason,
+  currentRevision = 0,
+  expectedRevision,
+  currentOverlay = {},
+  correctedFields = null,
+  now = new Date(),
+}) {
   const errors = [];
   if (!record) errors.push('Target source record not found.');
   if (!REVIEW_ACTIONS.includes(action)) {
@@ -563,6 +723,32 @@ export function validateReviewTransition({ record, action, reason, currentRevisi
     errors.push(`Revision conflict: expected ${expectedRevision}, current is ${currentRevision}. Refresh and retry.`);
   }
 
+  const fieldUpdates = {};
+  if (correctedFields && typeof correctedFields === 'object') {
+    if (correctedFields.url !== undefined && correctedFields.url !== '') {
+      if (!isHttpsSafeUrl(correctedFields.url)) {
+        errors.push('Corrected url must be a valid https:// URL.');
+      } else {
+        fieldUpdates.url = correctedFields.url.trim();
+      }
+    }
+    if (correctedFields.contactDestination !== undefined) {
+      if (correctedFields.contactDestination === null || correctedFields.contactDestination === '') {
+        fieldUpdates.contactDestination = null;
+      } else if (!isHttpsSafeUrl(correctedFields.contactDestination)) {
+        errors.push('Corrected contactDestination must be a valid https:// URL or null.');
+      } else {
+        fieldUpdates.contactDestination = correctedFields.contactDestination.trim();
+      }
+    }
+    if (typeof correctedFields.fees === 'string' && correctedFields.fees.trim()) {
+      fieldUpdates.fees = sanitizePlainText(correctedFields.fees, { max: 200, multiline: false });
+    }
+    if (typeof correctedFields.deadlines === 'string' && correctedFields.deadlines.trim()) {
+      fieldUpdates.deadlines = sanitizePlainText(correctedFields.deadlines, { max: 240, multiline: false });
+    }
+  }
+
   if (errors.length > 0) {
     return { valid: false, errors, statusCode: errors[0].startsWith('Revision conflict') ? 409 : 400 };
   }
@@ -575,16 +761,56 @@ export function validateReviewTransition({ record, action, reason, currentRevisi
     reopen: 'unverified',
   };
 
+  const prevStatus = currentOverlay.verificationStatus || record.verificationStatus;
+  const nextStatus = nextStatusMap[action];
+  const prevVerifiedDate = currentOverlay.lastVerifiedDate || record.lastVerifiedDate;
+  const nextVerifiedDate = action === 'approve' ? todayIso : prevVerifiedDate;
+
+  const changes = [];
+  if (prevStatus !== nextStatus) {
+    changes.push({ field: 'verificationStatus', before: prevStatus, after: nextStatus });
+  }
+  if (prevVerifiedDate !== nextVerifiedDate) {
+    changes.push({ field: 'lastVerifiedDate', before: prevVerifiedDate, after: nextVerifiedDate });
+  }
+  for (const [k, afterVal] of Object.entries(fieldUpdates)) {
+    const beforeVal = currentOverlay[k] !== undefined ? currentOverlay[k] : record[k];
+    if (beforeVal !== afterVal) {
+      changes.push({ field: k, before: beforeVal ?? null, after: afterVal ?? null });
+    }
+  }
+
   return {
     valid: true,
     errors: [],
     statusCode: 200,
+    changes,
     update: {
-      verificationStatus: nextStatusMap[action],
-      lastVerifiedDate: action === 'approve' ? todayIso : record.lastVerifiedDate,
+      verificationStatus: nextStatus,
+      lastVerifiedDate: nextVerifiedDate,
       revision: Number(currentRevision) + 1,
       maintainerNote: `[${todayIso}] (${action}) ${cleanReason}`,
+      ...fieldUpdates,
     },
+  };
+}
+
+/**
+ * Validates maintainer resolution of a pending correction request or classification appeal.
+ */
+export function validateCorrectionResolution({ resolution, reason } = {}) {
+  const errors = [];
+  if (!CORRECTION_RESOLUTIONS.includes(resolution)) {
+    errors.push(`resolution must be one of: ${CORRECTION_RESOLUTIONS.join(', ')}.`);
+  }
+  const cleanReason = sanitizePlainText(reason || '', { max: 500, multiline: true }).trim();
+  if (cleanReason.length < 5) {
+    errors.push('reason must be at least 5 characters.');
+  }
+  return {
+    valid: errors.length === 0,
+    errors,
+    sanitized: errors.length === 0 ? { resolution, reason: cleanReason } : null,
   };
 }
 
@@ -669,7 +895,11 @@ export function buildAccountabilitySummary(draft = {}, evidenceItems = [], sourc
   } else {
     sourceRecords.forEach((src) => {
       const status = src.freshness?.effectiveVerificationStatus || src.verificationStatus || 'unverified';
-      const staleFlag = src.freshness?.isStale ? ' [STALE — RE-VERIFY]' : '';
+      const staleFlag = src.freshness?.isStale
+        ? ' [STALE — DO NOT TREAT AS CURRENT VERIFIED FACT]'
+        : !src.canDisplayAsCurrentVerified
+          ? ' [UNVERIFIED / PARTIAL — CONFIRM LOCALLY]'
+          : '';
       lines.push(
         `- [${src.id}] ${src.title} | Authority: ${src.issuingAuthority} | Status: ${status}${staleFlag} | Last verified: ${src.lastVerifiedDate || 'unknown'} | URL: ${src.url}`
       );
