@@ -1,3 +1,4 @@
+import ContributorDigest from '../features/contributorDigest/ContributorDigest';
 import React, { useState } from 'react';
 import {
   Code2,
@@ -371,6 +372,7 @@ const OpenSource = () => {
         </div>
 
         <LiveContributorsSection />
+        <ContributorDigest />
       </section>
 
       {/* LOCAL SETUP */}
