@@ -1,570 +1,235 @@
-import { useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Award,
-  ShieldCheck,
-  Eye,
-  Scale,
-  Download,
-  Printer,
-  FileSearch,
-  AlertCircle,
+  BadgeCheck,
   CheckCircle2,
-  Lock,
+  CircleHelp,
+  ExternalLink,
   GitPullRequest,
-  ArrowRight
+  Medal,
+  RefreshCw,
+  Search,
+  ShieldCheck,
+  Sparkles,
+  Trophy
 } from 'lucide-react';
-import ContributorCertificateCard from '../components/certificates/ContributorCertificateCard.jsx';
-import { downloadCertificatePdf } from '../services/contributorCertificatePdf.js';
-import {
-  CERTIFICATE_TIERS,
-  DISPLAY_PREFERENCES,
-  NON_ACCREDITATION_NOTICE,
-  SCORING_WEIGHTS,
-  createCertificatePreview
-} from '../services/contributorCertificateService.js';
-import {
-  SAMPLE_CONTRIBUTION_SIGNALS,
-  createSampleCertificateRegistry,
-  DEMO_CERTIFICATE_IDS
-} from '../data/contributorCertificatesData.js';
+import { fetchAllMergedPullRequests, REPO_OWNER, REPO_NAME } from '../services/githubContributorsService.js';
+import { NON_ACCREDITATION_NOTICE } from '../services/contributorCertificateService.js';
 import './ContributorCertificatesPage.css';
 
-const TABS = [
-  { id: 'preview', label: 'Preview & Download', icon: Eye },
-  { id: 'tiers', label: 'Rank Thresholds & Rules', icon: Scale },
-  { id: 'verify', label: 'Verify Certificate', icon: ShieldCheck },
-  { id: 'disputes', label: 'Disputes & Manual Review', icon: AlertCircle }
+const REPO_URL = `https://github.com/${REPO_OWNER}/${REPO_NAME}`;
+const BOT_PATTERNS = [/\\[bot\\]$/i, /^dependabot/i, /^renovate/i, /^github-actions/i, /^allcontributors/i, /^codecov/i];
+
+const CERTIFICATE_TIERS = [
+  { id: 'starter', name: 'First Contribution', min: 1, max: 2, title: 'Contributor Certificate', description: 'Recognizes the first verified merged contribution to Civic Help Setu.', icon: Award, tone: 'bronze' },
+  { id: 'builder', name: 'Community Builder', min: 3, max: 4, title: 'Community Builder Certificate', description: 'Recognizes contributors who have merged multiple improvements into the project.', icon: Medal, tone: 'silver' },
+  { id: 'core', name: 'Core Contributor', min: 5, max: 9, title: 'Core Contributor Certificate', description: 'Recognizes sustained delivery and continued collaboration across the repository.', icon: ShieldCheck, tone: 'blue' },
+  { id: 'champion', name: 'Project Champion', min: 10, max: Infinity, title: 'Project Champion Certificate', description: 'Recognizes a substantial record of merged contributions to the public-good project.', icon: Trophy, tone: 'gold' }
 ];
 
-export default function ContributorCertificatesPage({ registryOverride = null }) {
-  const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState('preview');
+const BADGE_MILESTONES = [
+  { id: 'first-merge', count: 1, label: 'First Merge', detail: 'Your first pull request merged', icon: GitPullRequest },
+  { id: 'rising-star', count: 3, label: 'Rising Contributor', detail: 'Three merged pull requests', icon: Sparkles },
+  { id: 'builder', count: 5, label: 'Civic Builder', detail: 'Five merged pull requests', icon: Medal },
+  { id: 'champion', count: 10, label: 'Project Champion', detail: 'Ten merged pull requests', icon: Trophy },
+  { id: 'steward', count: 20, label: 'Community Steward', detail: 'Twenty merged pull requests', icon: ShieldCheck }
+];
 
-  const registry = useMemo(
-    () => registryOverride || createSampleCertificateRegistry(),
-    [registryOverride]
-  );
+function isHumanLogin(login = '') {
+  return typeof login === 'string' && login.trim() && !BOT_PATTERNS.some((pattern) => pattern.test(login.trim()));
+}
 
-  // Preview-before-publish state
-  const [selectedSampleUser, setSelectedSampleUser] = useState(
-    SAMPLE_CONTRIBUTION_SIGNALS[0].githubUsername
-  );
-  const [displayPreference, setDisplayPreference] = useState(DISPLAY_PREFERENCES.GITHUB_USERNAME);
-  const [preferredDisplayName, setPreferredDisplayName] = useState('');
-  const [consentToPublishName, setConsentToPublishName] = useState(false);
-  const [actionNotice, setActionNotice] = useState('');
+function getTier(count) {
+  return [...CERTIFICATE_TIERS].reverse().find((tier) => count >= tier.min) || null;
+}
 
-  // Quick verification lookup state
-  const [lookupId, setLookupId] = useState('');
-
-  // Dispute / manual review state
-  const [disputeUser, setDisputeUser] = useState('');
-  const [disputeCertId, setDisputeCertId] = useState('');
-  const [disputeReason, setDisputeReason] = useState('');
-  const [disputeEvidenceUrl, setDisputeEvidenceUrl] = useState('');
-  const [disputeStatus, setDisputeStatus] = useState(null);
-  const [submittedDisputes, setSubmittedDisputes] = useState([]);
-
-  const activeSignals = useMemo(
-    () =>
-      SAMPLE_CONTRIBUTION_SIGNALS.find((s) => s.githubUsername === selectedSampleUser) ||
-      SAMPLE_CONTRIBUTION_SIGNALS[0],
-    [selectedSampleUser]
-  );
-
-  const previewResult = useMemo(
-    () =>
-      createCertificatePreview(activeSignals, {
-        displayPreference,
-        preferredDisplayName,
-        consentToPublishName,
-        issueDate: '2026-12-27',
-        verifiedBadges: activeSignals.verifiedBadges
-      }),
-    [activeSignals, displayPreference, preferredDisplayName, consentToPublishName]
-  );
-
-  const handleDownloadPreviewPdf = () => {
-    if (!previewResult.preview) return;
-    const filename = downloadCertificatePdf(previewResult.preview);
-    setActionNotice(`Downloaded print-ready preview PDF: ${filename}`);
-  };
-
-  const handlePrint = () => {
-    if (typeof window !== 'undefined' && typeof window.print === 'function') {
-      window.print();
+function buildLeaderboard(pullRequests) {
+  const grouped = new Map();
+  for (const pr of pullRequests) {
+    if (!isHumanLogin(pr.login)) continue;
+    const key = pr.login.toLowerCase();
+    const current = grouped.get(key) || {
+      login: pr.login,
+      mergedPRs: 0,
+      latestMerge: '',
+      pullRequests: []
+    };
+    current.mergedPRs += 1;
+    current.pullRequests.push(pr);
+    if (pr.mergedAt && (!current.latestMerge || pr.mergedAt > current.latestMerge)) {
+      current.latestMerge = pr.mergedAt;
     }
-  };
+    grouped.set(key, current);
+  }
+  return [...grouped.values()]
+    .map((contributor) => ({ ...contributor, tier: getTier(contributor.mergedPRs), badges: BADGE_MILESTONES.filter((badge) => contributor.mergedPRs >= badge.count) }))
+    .sort((a, b) => b.mergedPRs - a.mergedPRs || a.login.localeCompare(b.login));
+}
 
-  const handleVerifySubmit = (event) => {
-    event.preventDefault();
-    const cleaned = lookupId.trim().toUpperCase();
-    if (!cleaned) return;
-    navigate(`/verify-certificate/${encodeURIComponent(cleaned)}`);
-  };
+function formatDate(value) {
+  if (!value) return '—';
+  return new Intl.DateTimeFormat(undefined, { year: 'numeric', month: 'short', day: 'numeric' }).format(new Date(value));
+}
 
-  const handleDisputeSubmit = (event) => {
-    event.preventDefault();
+export default function ContributorCertificatesPage() {
+  const [snapshot, setSnapshot] = useState({ status: 'loading', pullRequests: [], incomplete: false, errorMessage: '' });
+  const [isRefreshing, setIsRefreshing] = useState(false);
+  const [lastSynced, setLastSynced] = useState(null);
+  const [query, setQuery] = useState('');
+
+  const syncContributions = async () => {
+    setIsRefreshing(true);
     try {
-      const record = registry.submitDispute({
-        githubUsername: disputeUser,
-        certificateId: disputeCertId || undefined,
-        reason: disputeReason,
-        evidenceLinks: disputeEvidenceUrl ? [disputeEvidenceUrl] : []
-      });
-      setSubmittedDisputes((prev) => [record, ...prev]);
-      setDisputeStatus({
-        type: 'success',
-        message: `Manual review request ${record.disputeId} recorded for @${record.githubUsername}. Issued certificates are never silently altered.`
-      });
-      setDisputeUser('');
-      setDisputeCertId('');
-      setDisputeReason('');
-      setDisputeEvidenceUrl('');
+      const result = await fetchAllMergedPullRequests({ perPage: 100, maxPages: 50 });
+      setSnapshot(result);
+      setLastSynced(new Date());
     } catch (error) {
-      setDisputeStatus({
-        type: 'error',
-        message: error?.message || 'Unable to submit dispute request.'
-      });
+      setSnapshot({ status: 'error', pullRequests: [], incomplete: true, errorMessage: error?.message || 'Unable to load GitHub contribution data.' });
+    } finally {
+      setIsRefreshing(false);
     }
   };
 
-  const publicCertificates = useMemo(() => registry.listPublicCertificates(), [registry]);
+  useEffect(() => {
+    let mounted = true;
+    const load = async () => {
+      setIsRefreshing(true);
+      try {
+        const result = await fetchAllMergedPullRequests({ perPage: 100, maxPages: 50 });
+        if (mounted) {
+          setSnapshot(result);
+          setLastSynced(new Date());
+        }
+      } catch (error) {
+        if (mounted) setSnapshot({ status: 'error', pullRequests: [], incomplete: true, errorMessage: error?.message || 'Unable to load GitHub contribution data.' });
+      } finally {
+        if (mounted) setIsRefreshing(false);
+      }
+    };
+    load();
+    return () => { mounted = false; };
+  }, []);
+
+  const leaderboard = useMemo(() => buildLeaderboard(snapshot.pullRequests || []), [snapshot.pullRequests]);
+  const filteredContributors = useMemo(() => {
+    const normalized = query.trim().replace(/^@/, '').toLowerCase();
+    return normalized ? leaderboard.filter((item) => item.login.toLowerCase().includes(normalized)) : leaderboard;
+  }, [leaderboard, query]);
+
+  const totalMergedPRs = (snapshot.pullRequests || []).filter((pr) => isHumanLogin(pr.login)).length;
+  const eligibleCount = leaderboard.filter((item) => item.tier).length;
+  const isComplete = snapshot.status === 'success' || snapshot.status === 'empty';
+  const isVerifiedSnapshot = isComplete && !snapshot.incomplete;
+  const hasPartialData = (snapshot.pullRequests || []).length > 0 && !isVerifiedSnapshot;
 
   return (
-    <main className="ccp-page">
+    <main className="ccp-page ccp-live-page">
       <div className="ccp-container">
-        <header className="ccp-hero ccp-no-print">
-          <div className="ccp-eyebrow">
-            <Award size={16} aria-hidden="true" />
-            <span>CIVIC HELP SETU · CONTRIBUTOR RECOGNITION</span>
-          </div>
-          <h1>Rank-Based Contributor Certificates</h1>
+        <header className="ccp-hero ccp-live-hero">
+          <div className="ccp-eyebrow"><Award size={16} aria-hidden="true" /><span>CIVIC HELP SETU · OPEN-SOURCE RECOGNITION</span></div>
+          <h1>Every merged PR moves us forward.</h1>
           <p>
-            Meaningful, verifiable recognition tied to merged pull requests and approved
-            participation signals — never raw commit counts alone. Every certificate defaults
-            to your public GitHub username and includes a permanent verification ID.
+            Contributor certificates and milestone badges are calculated from the public merged pull-request history of
+            <a href={REPO_URL} target="_blank" rel="noreferrer"> {REPO_OWNER}/{REPO_NAME} <ExternalLink size={13} aria-hidden="true" /></a>.
+            Only merged pull requests count. Open, closed-unmerged, duplicate, and bot activity is excluded.
           </p>
           <div className="ccp-hero-actions">
-            <Link to="/verify-certificate" className="ccp-btn ccp-btn-primary">
-              <ShieldCheck size={17} aria-hidden="true" />
-              Verify a Certificate
-            </Link>
-            <Link to="/open-source" className="ccp-btn ccp-btn-secondary">
-              Open Source Community Hub
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
+            <a className="ccp-btn ccp-btn-primary" href={REPO_URL + '/pulls?q=is%3Apr+is%3Amerged'} target="_blank" rel="noreferrer"><GitPullRequest size={17} /> View merged PRs</a>
+            <Link to="/open-source" className="ccp-btn ccp-btn-secondary">Community hub</Link>
+            <button type="button" className="ccp-btn ccp-btn-secondary" onClick={syncContributions} disabled={isRefreshing}>
+              <RefreshCw size={16} className={isRefreshing ? 'ccp-spin' : ''} /> {isRefreshing ? 'Syncing GitHub…' : 'Refresh GitHub data'}
+            </button>
+          </div>
+          <div className="ccp-sync-meta">
+            <span className={isVerifiedSnapshot ? 'ccp-live-status is-live' : 'ccp-live-status'}><span />{isVerifiedSnapshot ? 'GitHub data synced' : hasPartialData ? 'Partial GitHub data' : 'Waiting for GitHub data'}</span>
+            <span>{lastSynced ? `Last checked ${formatDate(lastSynced.toISOString())} · ${lastSynced.toLocaleTimeString()}` : 'Checking repository contribution history…'}</span>
           </div>
         </header>
 
-        {/* Accessible Tabs */}
-        <div className="ccp-tabs ccp-no-print" role="tablist" aria-label="Contributor certificate sections">
-          {TABS.map((tab) => {
-            const Icon = tab.icon;
-            const selected = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                id={`ccp-tab-${tab.id}`}
-                aria-selected={selected}
-                aria-controls={`ccp-panel-${tab.id}`}
-                className={`ccp-tab ${selected ? 'active' : ''}`}
-                onClick={() => setActiveTab(tab.id)}
-              >
-                <Icon size={16} aria-hidden="true" />
-                <span>{tab.label}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* TAB 1: Preview & Download */}
-        {activeTab === 'preview' && (
-          <section
-            role="tabpanel"
-            id="ccp-panel-preview"
-            aria-labelledby="ccp-tab-preview"
-            className="ccp-panel"
-          >
-            <div className="ccp-controls-card ccp-no-print">
-              <div className="ccp-controls-header">
-                <h2>Preview Before Publication</h2>
-                <p>
-                  Choose a sample verified record and configure your privacy preference before
-                  any certificate is published.
-                </p>
-              </div>
-
-              <div className="ccp-form-grid">
-                <div className="ccp-field">
-                  <label htmlFor="ccp-sample-select">Sample Contributor Record</label>
-                  <select
-                    id="ccp-sample-select"
-                    value={selectedSampleUser}
-                    onChange={(e) => setSelectedSampleUser(e.target.value)}
-                  >
-                    {SAMPLE_CONTRIBUTION_SIGNALS.map((sample) => (
-                      <option key={sample.githubUsername} value={sample.githubUsername}>
-                        @{sample.githubUsername} ({sample.mergedFeaturePRs + sample.mergedBugfixPRs + sample.mergedDocPRs} merged PRs)
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="ccp-field">
-                  <label htmlFor="ccp-display-pref">Name Display Preference</label>
-                  <select
-                    id="ccp-display-pref"
-                    value={displayPreference}
-                    onChange={(e) => {
-                      setDisplayPreference(e.target.value);
-                      if (e.target.value === DISPLAY_PREFERENCES.GITHUB_USERNAME) {
-                        setConsentToPublishName(false);
-                      }
-                    }}
-                  >
-                    <option value={DISPLAY_PREFERENCES.GITHUB_USERNAME}>
-                      GitHub Username Only (Default &amp; Recommended)
-                    </option>
-                    <option value={DISPLAY_PREFERENCES.CUSTOM_NAME}>
-                      Preferred Display Name (Opt-In)
-                    </option>
-                    <option value={DISPLAY_PREFERENCES.LEGAL_NAME}>
-                      Legal Name (Explicit Opt-In Only)
-                    </option>
-                  </select>
-                </div>
-              </div>
-
-              {displayPreference !== DISPLAY_PREFERENCES.GITHUB_USERNAME && (
-                <div className="ccp-privacy-optin">
-                  <div className="ccp-field">
-                    <label htmlFor="ccp-display-name-input">
-                      Name to print on certificate (never inferred; email addresses rejected)
-                    </label>
-                    <input
-                      id="ccp-display-name-input"
-                      type="text"
-                      value={preferredDisplayName}
-                      onChange={(e) => setPreferredDisplayName(e.target.value)}
-                      placeholder="Enter your chosen display name"
-                      maxLength={80}
-                    />
-                  </div>
-                  <label className="ccp-checkbox">
-                    <input
-                      type="checkbox"
-                      checked={consentToPublishName}
-                      onChange={(e) => setConsentToPublishName(e.target.checked)}
-                    />
-                    <span>
-                      I explicitly consent to publishing this name on the public certificate
-                      and verification page.
-                    </span>
-                  </label>
-                </div>
-              )}
-
-              <div className="ccp-eligibility-box" role="status">
-                <CheckCircle2 size={18} aria-hidden="true" />
-                <div>
-                  <strong>Eligibility Calculation:</strong> {previewResult.eligibility.reason}
-                  <span className="ccp-raw-note">
-                    Raw commit count ({activeSignals.rawCommits}) is shown for transparency only and is excluded from ranking.
-                  </span>
-                </div>
-              </div>
-
-              <div className="ccp-action-row">
-                <button
-                  type="button"
-                  className="ccp-btn ccp-btn-primary"
-                  onClick={handleDownloadPreviewPdf}
-                  disabled={!previewResult.preview}
-                >
-                  <Download size={16} aria-hidden="true" />
-                  Download Print-Ready PDF
-                </button>
-                <button
-                  type="button"
-                  className="ccp-btn ccp-btn-secondary"
-                  onClick={handlePrint}
-                  disabled={!previewResult.preview}
-                >
-                  <Printer size={16} aria-hidden="true" />
-                  Print Certificate
-                </button>
-                {actionNotice && (
-                  <span className="ccp-notice" role="status">{actionNotice}</span>
-                )}
-              </div>
+        {snapshot.status === 'loading' && (
+          <div className="ccp-live-message"><RefreshCw size={18} className="ccp-spin" /> Loading merged pull requests from GitHub…</div>
+        )}
+        {(snapshot.status === 'error' || snapshot.status === 'rate_limited' || snapshot.incomplete) && (
+          <div className="ccp-live-warning" role="status">
+            <CircleHelp size={19} />
+            <div>
+              <strong>{snapshot.status === 'rate_limited' ? 'GitHub rate limit reached' : snapshot.incomplete ? 'Contribution sync is incomplete' : 'GitHub data is temporarily unavailable'}</strong>
+              <p>{snapshot.errorMessage || 'The API did not return the complete merged pull-request history. Displayed counts are provisional and must not be treated as final certificate eligibility.'}</p>
+              <span>Certificate eligibility is confirmed only after a complete repository sync.</span>
             </div>
-
-            {previewResult.preview && (
-              <div className="ccp-cert-stage">
-                <ContributorCertificateCard certificate={previewResult.preview} />
-              </div>
-            )}
-          </section>
+          </div>
         )}
 
-        {/* TAB 2: Rank Thresholds & Rules */}
-        {activeTab === 'tiers' && (
-          <section
-            role="tabpanel"
-            id="ccp-panel-tiers"
-            aria-labelledby="ccp-tab-tiers"
-            className="ccp-panel"
-          >
-            <div className="ccp-card">
-              <h2>Transparent Certificate Tiers &amp; Eligibility Rules</h2>
-              <p className="ccp-muted-text">
-                Built directly on <code>contributorRankingService.js</code>. Thresholds below are
-                transparent defaults pending final maintainer sign-off before each issuance cycle.
-              </p>
+        <section className="ccp-live-stats" aria-label="Repository contribution summary">
+          <article className="ccp-stat-card"><span className="ccp-stat-icon"><GitPullRequest size={19} /></span><strong>{isVerifiedSnapshot ? totalMergedPRs.toLocaleString() : '—'}</strong><span>Verified merged PRs</span></article>
+          <article className="ccp-stat-card"><span className="ccp-stat-icon"><BadgeCheck size={19} /></span><strong>{isVerifiedSnapshot ? leaderboard.length.toLocaleString() : '—'}</strong><span>Contributors recognized</span></article>
+          <article className="ccp-stat-card"><span className="ccp-stat-icon"><Trophy size={19} /></span><strong>{isVerifiedSnapshot ? eligibleCount.toLocaleString() : '—'}</strong><span>Certificate milestones reached</span></article>
+        </section>
 
-              <div className="ccp-table-wrap">
-                <table className="ccp-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">Certificate Tier</th>
-                      <th scope="col">Score Range</th>
-                      <th scope="col">Minimum Verified PRs</th>
-                      <th scope="col">Ranking Engine Mapping</th>
-                      <th scope="col">Criteria Summary</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {[...CERTIFICATE_TIERS].reverse().map((tier) => (
-                      <tr key={tier.id}>
-                        <td><strong>{tier.label}</strong></td>
-                        <td>
-                          {tier.maxScore === null ? `${tier.minScore}+ pts` : `${tier.minScore}–${tier.maxScore} pts`}
-                        </td>
-                        <td>
-                          {tier.id === 'contributor'
-                            ? '1 merged PR or 1 approved signal'
-                            : `${tier.minMergedPRs} merged PRs`}
-                        </td>
-                        <td><code>{tier.rankingTier}</code></td>
-                        <td>{tier.description}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-
-              <h3 className="ccp-subheading">Multi-Signal Scoring Weights &amp; Anti-Gaming Caps</h3>
-              <ul className="ccp-rules-grid">
-                <li><GitPullRequest size={16} aria-hidden="true" /> <strong>Merged Feature PR:</strong> +{SCORING_WEIGHTS.MERGED_FEATURE_PR} pts</li>
-                <li><GitPullRequest size={16} aria-hidden="true" /> <strong>Merged Bugfix PR:</strong> +{SCORING_WEIGHTS.MERGED_BUGFIX_PR} pts</li>
-                <li><GitPullRequest size={16} aria-hidden="true" /> <strong>Documentation PR:</strong> +{SCORING_WEIGHTS.MERGED_DOC_PR} pts (capped at 50 pts)</li>
-                <li><CheckCircle2 size={16} aria-hidden="true" /> <strong>Constructive Review:</strong> +{SCORING_WEIGHTS.CONSTRUCTIVE_CODE_REVIEW} pts (capped at 80 pts)</li>
-                <li><ShieldCheck size={16} aria-hidden="true" /> <strong>Test Suite Contribution:</strong> +{SCORING_WEIGHTS.TEST_SUITE_CONTRIBUTION} pts</li>
-                <li><AlertCircle size={16} aria-hidden="true" /> <strong>Valid Issue Triage:</strong> +{SCORING_WEIGHTS.VALID_ISSUE_TRIAGE} pts (capped at 30 pts)</li>
-              </ul>
-
-              <div className="ccp-privacy-summary">
-                <Lock size={18} aria-hidden="true" />
-                <div>
-                  <h3>Privacy, Fairness &amp; Pagination Guarantees</h3>
-                  <ul>
-                    <li>Automated bots (<code>dependabot</code>, <code>renovate</code>, <code>github-actions</code>, <code>[bot]</code>) are excluded.</li>
-                    <li>Raw commit count alone never qualifies a contributor for a certificate.</li>
-                    <li>GitHub syncing paginates through all pages (<code>per_page=100</code> + <code>Link</code> header) and flags rate-limit interruptions as incomplete rather than skipping contributors.</li>
-                    <li>Legal names, emails, and private activity are never inferred or published.</li>
-                    <li>Issued certificates are immutable: corrections create a new ID and mark the old record <code>SUPERSEDED</code>; revocations record an auditable tombstone reason.</li>
-                  </ul>
-                </div>
-              </div>
+        <section className="ccp-live-section">
+          <div className="ccp-section-heading">
+            <div><span className="ccp-section-kicker">LIVE REPOSITORY RECORD</span><h2>Contributor leaderboard</h2><p>Ranked by the number of pull requests actually merged into the repository.</p></div>
+            <label className="ccp-search"><Search size={17} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find GitHub username…" aria-label="Find GitHub username" /></label>
+          </div>
+          {isVerifiedSnapshot && leaderboard.length === 0 && <div className="ccp-empty-state">No human contributor merged pull requests were found in the repository history.</div>}
+          {leaderboard.length > 0 && (
+            <div className="ccp-leaderboard">
+              {filteredContributors.map((contributor, index) => {
+                const TierIcon = contributor.tier?.icon || GitPullRequest;
+                return (
+                  <article className="ccp-contributor-row" key={contributor.login}>
+                    <span className="ccp-rank-number">#{index + 1}</span>
+                    <span className="ccp-avatar" aria-hidden="true">{contributor.login.slice(0, 1).toUpperCase()}</span>
+                    <div className="ccp-contributor-main">
+                      <a className="ccp-contributor-name" href={`https://github.com/${encodeURIComponent(contributor.login)}`} target="_blank" rel="noreferrer">@{contributor.login} <ExternalLink size={12} /></a>
+                      <span className="ccp-contributor-meta">Last merged PR: {formatDate(contributor.latestMerge)}</span>
+                      <div className="ccp-earned-badges">
+                        {contributor.badges.map((badge) => <span className={`ccp-earned-badge ccp-badge-${badge.id}`} key={badge.id} title={badge.detail}><badge.icon size={12} />{badge.label}</span>)}
+                        {contributor.badges.length === 0 && <span className="ccp-badge-pending">No milestone badge yet</span>}
+                      </div>
+                    </div>
+                    <div className="ccp-contributor-result">
+                      <strong>{contributor.mergedPRs}</strong><span>merged PRs</span>
+                      {contributor.tier ? <span className={`ccp-tier-pill ccp-tier-${contributor.tier.tone}`}><TierIcon size={13} />{contributor.tier.name}</span> : <span className="ccp-tier-pending">Next: 1 merged PR</span>}
+                    </div>
+                  </article>
+                );
+              })}
+              {filteredContributors.length === 0 && <div className="ccp-empty-state">No contributor matches “{query}”.</div>}
             </div>
-          </section>
-        )}
+          )}
+          {hasPartialData && <p className="ccp-provisional-note">Partial records are shown for transparency only. Refresh after the GitHub API limit resets to confirm the complete ranking.</p>}
+        </section>
 
-        {/* TAB 3: Verify Certificate */}
-        {activeTab === 'verify' && (
-          <section
-            role="tabpanel"
-            id="ccp-panel-verify"
-            aria-labelledby="ccp-tab-verify"
-            className="ccp-panel"
-          >
-            <div className="ccp-card">
-              <h2>Public Certificate Verification</h2>
-              <p className="ccp-muted-text">
-                Look up any certificate ID to validate its authenticity and inspect only approved public metadata.
-              </p>
-
-              <form className="ccp-inline-search" onSubmit={handleVerifySubmit}>
-                <label htmlFor="ccp-lookup-id" className="sr-only">Certificate ID</label>
-                <input
-                  id="ccp-lookup-id"
-                  type="text"
-                  value={lookupId}
-                  onChange={(e) => setLookupId(e.target.value)}
-                  placeholder="CHS-CERT-2026-A1B2C3D4"
-                />
-                <button type="submit" className="ccp-btn ccp-btn-primary">
-                  <FileSearch size={16} aria-hidden="true" />
-                  Verify
-                </button>
-              </form>
-
-              <h3 className="ccp-subheading">Sample Public Registry Records (Synthetic Demo Data)</h3>
-              <div className="ccp-table-wrap">
-                <table className="ccp-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">Certificate ID</th>
-                      <th scope="col">Display Name</th>
-                      <th scope="col">Rank</th>
-                      <th scope="col">Status</th>
-                      <th scope="col">Action</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {publicCertificates.map((cert) => (
-                      <tr key={cert.certificateId}>
-                        <td><code>{cert.certificateId}</code></td>
-                        <td>{cert.displayName}</td>
-                        <td>{cert.rankLabel}</td>
-                        <td>
-                          <span className={`ccp-pill ccp-pill-${cert.status.toLowerCase()}`}>
-                            {cert.status}
-                          </span>
-                        </td>
-                        <td>
-                          <Link
-                            to={`/verify-certificate/${encodeURIComponent(cert.certificateId)}`}
-                            className="ccp-verify-link"
-                          >
-                            Inspect
-                          </Link>
-                        </td>
-                      </tr>
-                    ))}
-                    <tr>
-                      <td><code>{DEMO_CERTIFICATE_IDS.UNKNOWN}</code></td>
-                      <td>—</td>
-                      <td>—</td>
-                      <td><span className="ccp-pill ccp-pill-unknown">UNKNOWN</span></td>
-                      <td>
-                        <Link
-                          to={`/verify-certificate/${encodeURIComponent(DEMO_CERTIFICATE_IDS.UNKNOWN)}`}
-                          className="ccp-verify-link"
-                        >
-                          Test Unknown
-                        </Link>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
+        <section className="ccp-live-section">
+          <div className="ccp-section-heading"><div><span className="ccp-section-kicker">CLEAR & CONSISTENT RULES</span><h2>Certificate criteria</h2><p>Milestones are based on cumulative merged PRs in this repository, not commit volume or open PRs.</p></div></div>
+          <div className="ccp-tier-grid">
+            {CERTIFICATE_TIERS.map((tier) => {
+              const Icon = tier.icon;
+              return <article className={`ccp-tier-card ccp-tier-card-${tier.tone}`} key={tier.id}>
+                <span className="ccp-tier-icon"><Icon size={22} /></span>
+                <span className="ccp-tier-range">{tier.max === Infinity ? `${tier.min}+ merged PRs` : `${tier.min}–${tier.max} merged PRs`}</span>
+                <h3>{tier.name}</h3><strong>{tier.title}</strong><p>{tier.description}</p>
+              </article>;
+            })}
+          </div>
+          <div className="ccp-badge-section">
+            <div><h3>Milestone badges</h3><p>Badges unlock automatically as the verified merged-PR total reaches each milestone.</p></div>
+            <div className="ccp-badge-grid">
+              {BADGE_MILESTONES.map((badge) => {
+                const Icon = badge.icon;
+                return <div className="ccp-badge-rule" key={badge.id}><span><Icon size={19} /></span><div><strong>{badge.label}</strong><small>{badge.count} merged {badge.count === 1 ? 'PR' : 'PRs'} · {badge.detail}</small></div></div>;
+              })}
             </div>
-          </section>
-        )}
+          </div>
+        </section>
 
-        {/* TAB 4: Disputes & Manual Review */}
-        {activeTab === 'disputes' && (
-          <section
-            role="tabpanel"
-            id="ccp-panel-disputes"
-            aria-labelledby="ccp-tab-disputes"
-            className="ccp-panel"
-          >
-            <div className="ccp-card">
-              <h2>Contribution Record Dispute &amp; Manual Review</h2>
-              <p className="ccp-muted-text">
-                Believe a merged PR, review, or participation signal was missed? Submit a manual
-                review request using only your public GitHub username and public GitHub links.
-                Do not share email addresses, legal IDs, or private information.
-              </p>
-
-              <form className="ccp-dispute-form" onSubmit={handleDisputeSubmit}>
-                <div className="ccp-form-grid">
-                  <div className="ccp-field">
-                    <label htmlFor="ccp-dispute-user">Public GitHub Username *</label>
-                    <input
-                      id="ccp-dispute-user"
-                      type="text"
-                      required
-                      value={disputeUser}
-                      onChange={(e) => setDisputeUser(e.target.value)}
-                      placeholder="octocat"
-                    />
-                  </div>
-                  <div className="ccp-field">
-                    <label htmlFor="ccp-dispute-cert">Certificate ID (optional)</label>
-                    <input
-                      id="ccp-dispute-cert"
-                      type="text"
-                      value={disputeCertId}
-                      onChange={(e) => setDisputeCertId(e.target.value)}
-                      placeholder="CHS-CERT-2026-..."
-                    />
-                  </div>
-                </div>
-
-                <div className="ccp-field">
-                  <label htmlFor="ccp-dispute-url">Public GitHub PR or Issue Link (optional)</label>
-                  <input
-                    id="ccp-dispute-url"
-                    type="url"
-                    value={disputeEvidenceUrl}
-                    onChange={(e) => setDisputeEvidenceUrl(e.target.value)}
-                    placeholder="https://github.com/GoldRay19/Civic-Help-Setu/pull/..."
-                  />
-                </div>
-
-                <div className="ccp-field">
-                  <label htmlFor="ccp-dispute-reason">Describe the discrepancy *</label>
-                  <textarea
-                    id="ccp-dispute-reason"
-                    rows={4}
-                    required
-                    value={disputeReason}
-                    onChange={(e) => setDisputeReason(e.target.value)}
-                    placeholder="Explain which merged contribution or approved signal should be re-evaluated (min 15 characters)."
-                  />
-                </div>
-
-                <button type="submit" className="ccp-btn ccp-btn-primary">
-                  Submit for Manual Review
-                </button>
-              </form>
-
-              {disputeStatus && (
-                <div
-                  className={`ccp-feedback ccp-feedback-${disputeStatus.type}`}
-                  role={disputeStatus.type === 'error' ? 'alert' : 'status'}
-                >
-                  {disputeStatus.message}
-                </div>
-              )}
-
-              {submittedDisputes.length > 0 && (
-                <div className="ccp-dispute-list">
-                  <h3>Submitted Requests (Current Session)</h3>
-                  <ul>
-                    {submittedDisputes.map((d) => (
-                      <li key={d.disputeId}>
-                        <strong>{d.disputeId}</strong> · @{d.githubUsername} · <span>{d.status}</span>
-                        <p>{d.reason}</p>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-          </section>
-        )}
-
-        <footer className="ccp-footer-note ccp-no-print">
-          <p>{NON_ACCREDITATION_NOTICE}</p>
-        </footer>
+        <section className="ccp-live-note">
+          <ShieldCheck size={20} />
+          <div><strong>Fair, transparent recognition</strong><p>Counts are based on merged PRs returned by GitHub's public repository API and are refreshed when this page syncs. Bot accounts are excluded. Reverted or removed contributions may require maintainer review before formal certificate issuance. A certificate is a community recognition only, not an academic, government, or employment qualification.</p></div>
+        </section>
+        <footer className="ccp-footer-note"><p>{NON_ACCREDITATION_NOTICE}</p><Link to="/verify-certificate">Certificate verification <ExternalLink size={13} /></Link></footer>
       </div>
     </main>
   );
