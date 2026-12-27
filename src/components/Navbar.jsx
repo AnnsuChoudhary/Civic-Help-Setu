@@ -209,6 +209,11 @@ const PATH_ALIASES = {
     '/services/road-excavation-tracker',
     '/learn/road-excavation-tracker',
   ],
+  '/public-toilet-audit-network': [
+    '/public-toilet-audit-network',
+    '/toilet-audit-network',
+    '/services/public-toilet-audit-network',
+  ],
   '/patient-rights-workflow': [
     '/patient-rights-workflow',
     '/medical-record-access-workflow',

@@ -677,11 +677,11 @@ export const TOILET_AUDIT_CATALOG_RECORDS = Object.freeze([
       jurisdiction: 'Mumbai (Ward G-North)',
       url: 'https://portal.mcgm.gov.in/',
       publicationDate: null,
-      publicationDateNote: 'Last checked date exceeds the 30-day maintenance_response freshness interval; flagged stale so temporary closure is not shown as live verified fact.',
+      publicationDateNote: 'Last checked date exceeds the 7-day live_status freshness interval; flagged stale so temporary closure is not shown as live verified fact.',
       lastVerifiedDate: '2026-05-10',
     },
     verificationStatus: VERIFICATION_STATUS.NEEDS_VERIFICATION,
-    freshnessTier: FRESHNESS_TIERS.MAINTENANCE_RESPONSE,
+    freshnessTier: FRESHNESS_TIERS.LIVE_STATUS,
     auditDimensions: {
       opening_status: {
         summary: 'Previously marked under maintenance for sewer line replacement (last verified 2026-05-10 — STALE; confirm on-site).',
@@ -905,7 +905,7 @@ export const TOILET_AUDIT_CATALOG_RECORDS = Object.freeze([
     title: 'State Commissioner for Persons with Disabilities — Accessibility Escalation',
     plainLanguageTitle: 'State-level escalation when a public toilet is inaccessible',
     authorityLevel: AUTHORITY_LEVELS.STATE,
-    jurisdictionCode: 'IN-CENTRAL',
+    jurisdictionCode: 'IN-STATE-GENERIC',
     jurisdiction: {
       scope: 'state',
       state: 'All States / UTs (Verify State Office)',

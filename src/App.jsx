@@ -1303,6 +1303,7 @@ function AppRoot() {
                             <Route path="/public-toilet-status-board" element={<PublicToiletDirectory />} />
                             <Route path="/public-toilet-audit-network" element={<PublicToiletAuditNetworkPage />} />
                             <Route path="/toilet-audit-network" element={<PublicToiletAuditNetworkPage />} />
+                            <Route path="/services/public-toilet-audit-network" element={<PublicToiletAuditNetworkPage />} />
                             <Route path="/public-toilet-reporter" element={<PublicToiletReporterWorkspace />} />
                             <Route path="/report-public-toilet" element={<PublicToiletReporterWorkspace />} />
                             <Route path="/pedestrian-barrier-map" element={<AccessibleRouteBarrierWorkspace />} />

@@ -855,14 +855,16 @@
     }
   },
   "toiletAuditNetwork": {
-    "eyebrow": "Civic Sanitation Audit Network · #4317",
+    "eyebrow": "Civic Sanitation Audit Network · #4297",
     "badge": "Source-Verified · Zero-PII · Not a Submission Portal",
     "title": "Public Toilet Availability, Accessibility & Maintenance Audit Network",
-    "subtitle": "Search authoritative public toilet standards, multi-state facility audit records, and official authority pathways; prepare neutral checklists and private local evidence; and queue source corrections for maintainer review.",
+    "subtitle": "Search authoritative public toilet standards, multi-state facility audit records, and official authority pathways; prepare neutral checklists and private local evidence; and queue source corrections or appeals for maintainer review.",
+    "subtitlePlain": "Check public toilet rules, wheelchair access, water, cleanliness, safety, and where to report problems. No account needed and private files stay on your device.",
+    "resetFilters": "Reset all filters",
     "tabs": {
       "directory": "1. Directory & Source Audit",
       "checklist": "2. Checklist & Private Evidence",
-      "summary": "3. Summary, Export & Corrections",
+      "summary": "3. Summary, Export & Appeals",
       "review": "4. Maintainer Review Queue"
     }
   },
