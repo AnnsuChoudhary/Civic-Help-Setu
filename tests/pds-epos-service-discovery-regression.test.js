@@ -43,4 +43,24 @@ describe('PDS ePoS Case Builder service discovery & regression checks', () => {
       expect(() => new URL(record.source.url)).not.toThrow();
     }
   });
+
+  it('registers route metadata, services discovery link, and multilingual non-English UI translations', () => {
+    const metadataSource = fs.readFileSync(path.join(ROOT, 'src/components/RouteMetadata.jsx'), 'utf8');
+    expect(metadataSource).toContain('pds-epos-case-builder');
+    expect(metadataSource).toContain('ration-denial-case-builder');
+
+    const servicesSource = fs.readFileSync(path.join(ROOT, 'src/pages/Services.jsx'), 'utf8');
+    expect(servicesSource).toContain("to: '/pds-epos-case-builder'");
+    expect(servicesSource).toContain("to: '/pds-weighing-scale-tracker'");
+
+    const enLocale = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/locales/en.json'), 'utf8'));
+    for (const code of ['hi', 'bn', 'ta']) {
+      const loc = JSON.parse(fs.readFileSync(path.join(ROOT, `src/locales/${code}.json`), 'utf8'));
+      expect(loc.nav.pdsEposCaseBuilder).toBeTruthy();
+      expect(loc.nav.pdsEposCaseBuilder).not.toBe(enLocale.nav.pdsEposCaseBuilder);
+      expect(loc.pdsEposCaseBuilder.title).toBeTruthy();
+      expect(loc.pdsEposCaseBuilder.title).not.toBe(enLocale.pdsEposCaseBuilder.title);
+      expect(loc.pdsEposCaseBuilder.tabs.builder).toBeTruthy();
+    }
+  });
 });

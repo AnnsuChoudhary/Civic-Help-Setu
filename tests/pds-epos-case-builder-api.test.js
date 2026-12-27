@@ -202,4 +202,88 @@ describe('pds-epos-case-builder API handler', () => {
     expect(audit.body.entries.length).toBe(1);
     expect(audit.body.entries[0].reviewer).toBe('admin-dl');
   });
+
+  it('queues automated classification appeals, records field-level diffs, resolves corrections, and isolates audit scope', async () => {
+    const db = createMockDb();
+    const publicHandler = createPdsEposCaseBuilderHandler({
+      getStore: async () => db,
+      rateLimiter: createRateLimiter({ limit: 5, windowMs: 60000 }),
+      singleFlight: createSingleFlight(),
+      now: () => new Date('2026-12-26T10:00:00Z'),
+    });
+
+    const appealRes = await invoke(publicHandler, {
+      method: 'POST',
+      url: '/api/pds-epos-case-builder/corrections',
+      body: {
+        submissionKind: 'classification_appeal',
+        appealTarget: 'authority_route_mapping',
+        expectedClassification: 'Include State Food Commission step',
+        recordId: 'PDS-DL-FCS-001',
+        reason: 'wrong_jurisdiction_or_authority',
+        note: 'Route map should display updated Delhi portal guidance link.',
+      },
+    });
+    expect(appealRes.status).toBe(201);
+    expect(appealRes.body.submissionKind).toBe('classification_appeal');
+
+    const delhiAdmin = createPdsEposCaseBuilderHandler({
+      getStore: async () => db,
+      verifyActor: async () => ({ id: 'admin-dl', role: 'admin', jurisdiction: 'Delhi' }),
+      now: () => new Date('2026-12-26T11:00:00Z'),
+    });
+    const mhAdmin = createPdsEposCaseBuilderHandler({
+      getStore: async () => db,
+      verifyActor: async () => ({ id: 'admin-mh', role: 'admin', jurisdiction: 'Maharashtra' }),
+      now: () => new Date('2026-12-26T11:05:00Z'),
+    });
+
+    const reviewRes = await invoke(delhiAdmin, {
+      method: 'POST',
+      url: '/api/pds-epos-case-builder/review',
+      body: {
+        recordId: 'PDS-DL-FCS-001',
+        action: 'correct',
+        reason: 'Updated canonical Delhi portal URL',
+        expectedRevision: 0,
+        correctedFields: {
+          url: 'https://nfs.delhi.gov.in/Citizen/CitizenHome.aspx',
+        },
+      },
+    });
+    expect(reviewRes.status).toBe(200);
+    expect(reviewRes.body.changes.some((c) => c.field === 'url')).toBe(true);
+
+    // Public GET must expose corrected URL
+    const publicGet = await invoke(publicHandler, { method: 'GET', url: '/api/pds-epos-case-builder' });
+    const delhiRec = publicGet.body.items.find((r) => r.id === 'PDS-DL-FCS-001');
+    expect(delhiRec.source.url).toBe('https://nfs.delhi.gov.in/Citizen/CitizenHome.aspx');
+
+    // Out-of-scope admin cannot resolve Delhi correction or read Delhi audit entries
+    const forbiddenDecision = await invoke(mhAdmin, {
+      method: 'POST',
+      url: '/api/pds-epos-case-builder/correction-decision',
+      body: {
+        receiptCode: appealRes.body.receiptCode,
+        resolution: 'resolved',
+        reason: 'Out of scope attempt',
+      },
+    });
+    expect(forbiddenDecision.status).toBe(403);
+    const mhAudit = await invoke(mhAdmin, { method: 'GET', url: '/api/pds-epos-case-builder/audit' });
+    expect(mhAudit.body.entries.length).toBe(0);
+
+    // In-scope admin resolves correction appeal
+    const decisionRes = await invoke(delhiAdmin, {
+      method: 'POST',
+      url: '/api/pds-epos-case-builder/correction-decision',
+      body: {
+        receiptCode: appealRes.body.receiptCode,
+        resolution: 'resolved',
+        reason: 'Applied verified Delhi link update.',
+      },
+    });
+    expect(decisionRes.status).toBe(200);
+    expect(decisionRes.body.correction.status).toBe('resolved');
+  });
 });
