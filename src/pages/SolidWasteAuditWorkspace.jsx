@@ -216,6 +216,26 @@ export default function SolidWasteAuditWorkspace() {
             Rule 15/16 Municipal Notice &amp; NGT Section 14 Application
           </span>
         </div>
+        <div style={{ marginTop: '1rem', display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+          <a
+            href="/bwg-compliance-tracker"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.4rem',
+              fontSize: '0.85rem',
+              fontWeight: 600,
+              padding: '0.45rem 0.85rem',
+              borderRadius: '0.5rem',
+              border: '1px solid rgba(16, 185, 129, 0.5)',
+              color: '#34d399',
+              background: 'rgba(16, 185, 129, 0.12)',
+              textDecoration: 'none',
+            }}
+          >
+            Open BWG Compliance Guidance &amp; Notice Tracker &rarr;
+          </a>
+        </div>
       </div>
 
       {/* Tabs Navigation */}

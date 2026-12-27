@@ -234,6 +234,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Sanitized local bulk waste pickup checklist, custom locality rules, and masked booking reference tracker (no personal data)'
   },
+  'chs_bwg_compliance_tracker_v1': {
+    owner: 'Services/BwgComplianceGuidance',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Until user clears saved draft or withdraws storage consent',
+    consentRequired: true,
+    description: 'Consent-gated local BWG compliance checklist, non-personal notice reference tracker, and draft recovery state (no credentials or PII)'
+  },
   'chs_animal_carcass_removal_v1': {
     owner: 'Services/AnimalCarcassRemoval',
     storageType: 'localStorage',
