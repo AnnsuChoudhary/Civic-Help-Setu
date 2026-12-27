@@ -523,3 +523,24 @@
   .ccp-tier-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .ccp-spin { animation: none; } }
+
+
+/* Expandable, auditable merged pull-request records */
+.ccp-pr-details { grid-column: 3 / -1; min-width: 0; margin-top: .25rem; }
+.ccp-pr-details > summary { width: fit-content; cursor: pointer; color: #7dd3fc; font-size: .78rem; font-weight: 800; list-style-position: inside; padding: .35rem 0; }
+.ccp-pr-details > summary:hover { color: #bae6fd; }
+.ccp-pr-list { display: grid; gap: .55rem; margin-top: .55rem; padding: .8rem; border: 1px solid var(--border-main, rgba(255,255,255,.12)); border-radius: 12px; background: var(--bg-secondary, #0a0a0a); }
+.ccp-pr-item { padding: .7rem .75rem; border: 1px solid var(--border-main, rgba(255,255,255,.1)); border-radius: 10px; background: var(--bg-card, #121212); }
+.ccp-pr-item-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: .8rem; }
+.ccp-pr-item-heading a { display: inline-flex; align-items: center; gap: .3rem; color: var(--text-primary); font-size: .82rem; font-weight: 750; line-height: 1.45; text-decoration: none; }
+.ccp-pr-item-heading a:hover { color: #7dd3fc; }
+.ccp-pr-item-heading time { flex: 0 0 auto; color: var(--text-secondary); font-size: .72rem; }
+.ccp-pr-item-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin-top: .45rem; }
+.ccp-pr-item-meta > span { display: inline-flex; align-items: center; gap: .25rem; color: #6ee7b7; font-size: .7rem; font-weight: 800; }
+.ccp-pr-labels { display: flex; flex-wrap: wrap; gap: .3rem; }
+.ccp-pr-labels span { padding: .16rem .42rem; border: 1px solid rgba(125,211,252,.18); border-radius: 999px; color: #bae6fd; background: rgba(14,116,144,.12); font-size: .65rem; }
+.ccp-pr-data-note { margin-top: .8rem; color: var(--text-secondary); font-size: .78rem; line-height: 1.5; }
+@media (max-width: 640px) {
+  .ccp-pr-details { grid-column: 1 / -1; }
+  .ccp-pr-item-heading { flex-direction: column; gap: .25rem; }
+}
