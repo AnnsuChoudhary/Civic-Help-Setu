@@ -77,6 +77,7 @@ import { createPlannedShutdownGovernanceEngine } from './plannedShutdownMonitorS
 import { createWaterbodySafetyGovernanceEngine } from './waterbodySafetyService';
 import { createMediationGovernanceEngine } from './mediationDirectoryService';
 import { createStreetFoodHygieneGovernanceEngine } from './streetFoodHygieneService';
+import { createUrbanTreeCensusGovernanceEngine } from './urbanTreeCensusService';
 
 const memoryStorage = () => {
   const data = new Map();
@@ -289,6 +290,14 @@ const CALLS = {
     }),
   'streetFoodHygiene.audit': () =>
     createStreetFoodHygieneGovernanceEngine({ enforceClientPermission: true }).getAuditLog(),
+  'urbanTreeCensus.review': () =>
+    createUrbanTreeCensusGovernanceEngine({ enforceClientPermission: true }).reviewRecord({
+      recordId: 'utc-muni-pune-pmc-tree-census',
+      nextStatus: 'stale',
+      reason: 'Scheduled link freshness re-check requested',
+    }),
+  'urbanTreeCensus.audit': () =>
+    createUrbanTreeCensusGovernanceEngine({ enforceClientPermission: true }).getAuditLog(),
 };
 
 // Some permissions are UI/API gates rather than service methods with a dedicated fixture.
