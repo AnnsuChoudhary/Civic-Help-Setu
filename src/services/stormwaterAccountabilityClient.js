@@ -71,3 +71,11 @@ export function submitMaintainerReviewAction(payload, { token } = {}) {
     body: JSON.stringify(payload),
   });
 }
+
+export function submitCorrectionResolution(payload, { token } = {}) {
+  return safeFetchJson(`${STORMWATER_API_BASE}/correction-decision`, {
+    method: 'POST',
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+    body: JSON.stringify(payload),
+  });
+}

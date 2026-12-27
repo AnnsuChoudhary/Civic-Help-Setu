@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   checkPngDimensions,
   clearScopedDraft,
@@ -7,6 +7,7 @@ import {
   loadScopedDraft,
   matchesMagicBytes,
   processEvidenceFile,
+  revokeEvidencePreviewUrls,
   saveScopedDraft,
 } from './stormwaterEvidenceService.js';
 
@@ -79,7 +80,7 @@ describe('stormwaterEvidenceService (#4306)', () => {
     expect(loadScopedDraft('user-b', storage)?.draft?.city).toBe('Chennai');
   });
 
-  it('preserves full source provenance in exported checklists', () => {
+  it('preserves full source provenance and stale warnings in exported checklists and revokes preview URLs cleanly', () => {
     const out = formatChecklistExport({
       summaryText: 'DRAFT SUMMARY',
       checklistItems: [{ id: 'c1', group: 'Safety', label: 'Stay clear of open drains' }],
@@ -93,6 +94,7 @@ describe('stormwaterEvidenceService (#4306)', () => {
           publicationDate: null,
           lastVerifiedDate: '2026-12-20',
           url: 'https://ndma.gov.in/',
+          freshness: { effectiveVerificationStatus: 'unverified', isStale: true },
         },
       ],
     });
@@ -100,5 +102,11 @@ describe('stormwaterEvidenceService (#4306)', () => {
     expect(out).toContain('SW-NAT-NDMA-001');
     expect(out).toContain('https://ndma.gov.in/');
     expect(out).toContain('Last verified: 2026-12-20');
+    expect(out).toContain('[STALE — RE-VERIFY BEFORE CITING]');
+
+    const revokeSpy = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+    revokeEvidencePreviewUrls([{ previewUrl: 'blob:http://localhost/123' }, { previewUrl: null }]);
+    expect(revokeSpy).toHaveBeenCalledWith('blob:http://localhost/123');
+    revokeSpy.mockRestore();
   });
 });
