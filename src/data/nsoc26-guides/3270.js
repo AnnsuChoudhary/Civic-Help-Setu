@@ -42,7 +42,7 @@ export default {
     {
       "id": "err-001",
       "label": "Account status error",
-      "detail": "Is any account showing a status you do not recognize (e.g., "settled" when you closed it, or "default" when you paid on time)?"
+      "detail": "Is any account showing a status you do not recognize (e.g., 'settled' when you closed it, or 'default' when you paid on time)?"
     },
     {
       "id": "err-002",
@@ -77,12 +77,12 @@ export default {
     {
       "id": "err-008",
       "label": "Default status error",
-      "detail": "Is there a "default" or "written-off" status that you believe is incorrect?"
+      "detail": "Is there a 'default' or 'written-off' status that you believe is incorrect?"
     }
   ],
   "scenarios": [
     {
-      "title": "Error: Account shown as "settled" but you closed it",
+      "title": "Error: Account shown as 'settled' but you closed it",
       "response": "Raise a dispute with the CIC, providing your closure confirmation and account details. The lender must verify and correct the status within 30 days."
     },
     {
