@@ -192,7 +192,56 @@ describe('stormwater-accountability API integration (#4306)', () => {
     expect(rJurisdiction.statusCode).toBe(403);
   });
 
-  it('approves, records audit entry, detects revision conflict, and surfaces overlay on public GET', async () => {
+  it('accepts automated classification appeals without PII and lets scoped maintainers resolve them', async () => {
+    const store = createFakeStore();
+    const handler = createStormwaterAccountabilityHandler({
+      getStore: async () => store,
+      verifyActor: async () => ({ ok: true, actorId: 'admin_global', role: 'admin', jurisdiction: '*' }),
+      now: fixedNow,
+    });
+
+    const appealRes = createMockRes();
+    await handler(
+      {
+        method: 'POST',
+        url: '/api/stormwater-accountability/corrections',
+        headers: { 'x-real-ip': '203.0.113.55' },
+        body: {
+          submissionKind: 'classification_appeal',
+          appealTarget: 'authority_mapping',
+          expectedClassification: 'State PWD highway culvert',
+          issueType: 'outdated_authority_or_ward',
+          note: 'Service road culvert adjacent to highway is maintained by State PWD.',
+        },
+      },
+      appealRes
+    );
+    expect(appealRes.statusCode).toBe(201);
+    expect(appealRes.body.submissionKind).toBe('classification_appeal');
+
+    const resolveRes = createMockRes();
+    await handler(
+      {
+        method: 'POST',
+        url: '/api/stormwater-accountability/correction-decision',
+        headers: {},
+        body: {
+          receiptCode: appealRes.body.receiptCode,
+          resolution: 'accepted_updated',
+          reason: 'Updated authority guidance note for highway-adjacent drains.',
+        },
+      },
+      resolveRes
+    );
+    expect(resolveRes.statusCode).toBe(200);
+    expect(resolveRes.body.correction.status).toBe('accepted_updated');
+
+    const auditRes = createMockRes();
+    await handler({ method: 'GET', url: '/api/stormwater-accountability/audit', headers: {} }, auditRes);
+    expect(auditRes.body.entries.some((e) => e.receiptCode === appealRes.body.receiptCode)).toBe(true);
+  });
+
+  it('approves with field diffs, records audit entry, detects revision conflict, and filters audit by jurisdiction', async () => {
     const store = createFakeStore();
     const handler = createStormwaterAccountabilityHandler({
       getStore: async () => store,
@@ -209,14 +258,16 @@ describe('stormwater-accountability API integration (#4306)', () => {
         body: {
           recordId: 'SW-DL-MCD-008',
           action: 'approve',
-          reason: 'Confirmed current portal availability.',
+          reason: 'Confirmed current portal availability and URL.',
           revision: 0,
+          correctedFields: { url: 'https://mcdonline.nic.in/portal' },
         },
       },
       approveRes
     );
     expect(approveRes.statusCode).toBe(200);
     expect(approveRes.body.review.revision).toBe(1);
+    expect(approveRes.body.changes.some((c) => c.field === 'url')).toBe(true);
 
     const conflictRes = createMockRes();
     await handler(
@@ -240,12 +291,24 @@ describe('stormwater-accountability API integration (#4306)', () => {
     expect(auditRes.statusCode).toBe(200);
     expect(auditRes.body.entries).toHaveLength(1);
     expect(auditRes.body.entries[0].reviewerId).toBe('admin_global');
+    expect(auditRes.body.entries[0].changes.length).toBeGreaterThanOrEqual(2);
+
+    // Scoped Karnataka admin should not see Delhi MCD audit entries
+    const kaHandler = createStormwaterAccountabilityHandler({
+      getStore: async () => store,
+      verifyActor: async () => ({ ok: true, actorId: 'admin_ka', role: 'admin', jurisdiction: 'Karnataka' }),
+      now: fixedNow,
+    });
+    const kaAuditRes = createMockRes();
+    await kaHandler({ method: 'GET', url: '/api/stormwater-accountability/audit', headers: {} }, kaAuditRes);
+    expect(kaAuditRes.body.entries).toHaveLength(0);
 
     const getRes = createMockRes();
     await handler({ method: 'GET', url: '/api/stormwater-accountability', headers: {} }, getRes);
     expect(getRes.body.liveReviewStatus).toBe('connected');
     const updated = getRes.body.records.find((r) => r.id === 'SW-DL-MCD-008');
     expect(updated.verificationStatus).toBe('verified');
+    expect(updated.url).toBe('https://mcdonline.nic.in/portal');
     expect(updated.reviewRevision).toBe(1);
   });
 });

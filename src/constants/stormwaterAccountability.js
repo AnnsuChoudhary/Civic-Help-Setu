@@ -10,6 +10,14 @@ export const STORMWATER_DRAFT_SCHEMA_VERSION = 1;
 export const STORMWATER_API_BASE = '/api/stormwater-accountability';
 export const STORMWATER_DRAFT_STORAGE_PREFIX = 'civicbridge_stormwater_accountability_draft_v1';
 
+export const JURISDICTION_SCOPES = Object.freeze([
+  'national',
+  'state',
+  'district',
+  'municipal',
+  'institutional',
+]);
+
 export const AUTHORITY_LEVELS = Object.freeze([
   'central',
   'state',
@@ -189,6 +197,42 @@ export const CORRECTION_ISSUE_TYPES = Object.freeze([
   'other',
 ]);
 
+export const SUBMISSION_KINDS = Object.freeze([
+  'source_correction',
+  'classification_appeal',
+]);
+
+export const SUBMISSION_KIND_LABELS = Object.freeze({
+  source_correction: 'Source record correction',
+  classification_appeal: 'Automated classification or mapping appeal',
+});
+
+export const APPEAL_TARGETS = Object.freeze([
+  'authority_mapping',
+  'drainage_network_classification',
+  'pii_screening',
+  'search_ranking',
+  'freshness_flag',
+]);
+
+export const APPEAL_TARGET_LABELS = Object.freeze({
+  authority_mapping: 'Jurisdiction / authority tier mapping',
+  drainage_network_classification: 'Stormwater vs sewer network classification',
+  pii_screening: 'Automated PII / credential detection false positive',
+  search_ranking: 'Search ordering or match explanation',
+  freshness_flag: 'Source freshness / staleness flag',
+});
+
+export const CORRECTION_RESOLUTIONS = Object.freeze([
+  'accepted_updated',
+  'dismissed_no_change',
+]);
+
+export const CORRECTION_RESOLUTION_LABELS = Object.freeze({
+  accepted_updated: 'Accept & mark resolved',
+  dismissed_no_change: 'Dismiss with reason',
+});
+
 export const CORRECTION_ISSUE_LABELS = Object.freeze({
   broken_or_moved_url: 'Broken or moved official URL',
   outdated_authority_or_ward: 'Outdated authority or ward mapping',
@@ -274,7 +318,7 @@ export const PRIVACY_AND_BOUNDARY_NOTICES = Object.freeze({
   safetyNotice:
     'Safety first: never enter moving floodwater, open drains, or manholes, and stay clear of exposed electrical cables or submerged equipment. In immediate danger to life, contact your locally verified emergency service.',
   rankingExplanationNote:
-    'Search matching uses keyword overlap, category, authority level, and jurisdiction filters. A match NEVER implies eligibility, live safety status, or confirmed agency responsibility.',
+    'Search ranking is deterministic: record ID (weight 10), title (6), issuing authority & location (5), category (4), keywords (3), all-term match bonus (+4), and current verified status (+2), tie-broken alphabetically by record ID. A match NEVER implies eligibility, live safety status, or confirmed agency responsibility.',
 });
 
 export const WORKSPACE_TAB_IDS = Object.freeze([
@@ -292,6 +336,8 @@ export const PROHIBITED_PII_PATTERNS = Object.freeze([
   { id: 'email', label: 'Email address', regex: /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i },
   { id: 'secret', label: 'Password/OTP/PIN keyword with value', regex: /\b(?:password|passcode|otp|cvv|pin)\s*[:=]\s*\S+/i },
   { id: 'bank_ifsc', label: 'Bank IFSC code', regex: /\b[A-Z]{4}0[A-Z0-9]{6}\b/i },
+  { id: 'upi_id', label: 'UPI payment handle', regex: /\b[a-z0-9._-]{2,}@(?:upi|ybl|okaxis|okhdfcbank|okicici|oksbi|ibl|axl|paytm|apl)\b/i },
+  { id: 'payment_card', label: 'Payment card or long account number', regex: /\b\d{13,19}\b|\b\d{4}[\s-]\d{4}[\s-]\d{4}[\s-]\d{1,7}\b/ },
   { id: 'door_address', label: 'Exact house/flat/door number', regex: /\b(?:flat|door|house|plot|apartment|apt)\s*(?:no\.?|number|#)?\s*[a-z0-9/-]+\b/i },
   { id: 'vehicle_plate', label: 'Vehicle registration plate', regex: /\b[A-Z]{2}[\s-]?\d{1,2}[\s-]?[A-Z]{1,3}[\s-]?\d{4}\b/i },
 ]);

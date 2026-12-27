@@ -13,6 +13,7 @@ import CivicEntitlementReadinessCard from '../components/profile/CivicEntitlemen
 import VoluntaryProfileRecommendationPanel from '../components/profile/VoluntaryProfileRecommendationPanel';
 import NotificationPreferenceCenter from '../components/profile/NotificationPreferenceCenter';
 import ShareableProfileModal from '../components/profile/ShareableProfileModal';
+import AppreciationProfileSection from '../components/community/AppreciationProfileSection';
 import { isEmailVerified } from '../services/emailVerificationService';
 
 /* ─────────────────────────── Enhanced Field Component ─────────────────────────── */
@@ -996,6 +997,8 @@ const Profile = () => {
             </div>
 
             <VoluntaryProfileRecommendationPanel onUpdate={() => setDataVersion((v) => v + 1)} />
+
+            <AppreciationProfileSection user={user} />
 
             <ClearMyDataPanel onCleared={() => setDataVersion((v) => v + 1)} />
           </div>

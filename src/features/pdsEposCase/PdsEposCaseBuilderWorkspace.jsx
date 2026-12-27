@@ -23,6 +23,8 @@ import { useLanguage } from '../../context/LanguageContext';
 import { useOptionalAuth } from '../../context/AuthContext';
 import { useNetwork } from '../../context/NetworkContext';
 import {
+  APPEAL_TARGET_LABELS,
+  APPEAL_TARGETS,
   AUTH_FAILURE_MODE_LABELS,
   AUTH_FAILURE_MODES,
   AUTHORITY_LEVEL_LABELS,
@@ -49,6 +51,9 @@ import {
   RECORD_CATEGORIES,
   SORT_OPTION_LABELS,
   SORT_OPTIONS,
+  SUBMISSION_KIND_LABELS,
+  SUBMISSION_KINDS,
+  USER_JOURNEY_STEPS,
   VERIFICATION_STATUS_LABELS,
   VERIFICATION_STATUSES,
 } from '../../constants/pdsEposCase';
@@ -70,6 +75,7 @@ import {
   buildJsonChecklistExport,
   clearPrivateDraft,
   loadPrivateDraft,
+  revokeEvidencePreviewUrls,
   savePrivateDraft,
   triggerSafeDownload,
   validateAndPrepareEvidenceFile,
@@ -79,14 +85,15 @@ import {
   submitPdsEposCorrection,
 } from '../../services/pdsEposCaseClient';
 import { safeHttpUrl } from '../../utils/safeContent';
+import { getServiceFallbackStatus } from '../../utils/translationCoverage';
 import PdsEposSourceReviewQueue from './PdsEposSourceReviewQueue';
 import './pdsEposCase.css';
 
 const TABS = [
-  { id: 'builder', label: '1. Case Builder & Routes' },
-  { id: 'sources', label: '2. Official Sources & Search' },
-  { id: 'evidence', label: '3. Evidence, Process History & Checklist' },
-  { id: 'summary', label: '4. Summary, Export & Review' },
+  { id: 'builder', key: 'pdsEposCaseBuilder.tabs.builder', label: '1. Case Builder & Routes' },
+  { id: 'sources', key: 'pdsEposCaseBuilder.tabs.sources', label: '2. Official Sources & Search' },
+  { id: 'evidence', key: 'pdsEposCaseBuilder.tabs.evidence', label: '3. Evidence, Process History & Checklist' },
+  { id: 'summary', key: 'pdsEposCaseBuilder.tabs.summary', label: '4. Summary, Export & Review' },
 ];
 
 const INITIAL_FORM = {
@@ -120,15 +127,27 @@ const EMPTY_PROCESS_EVENT = {
 
 const STATE_OPTIONS = [...PDS_EPOS_SUPPORTED_STATES, 'Other / Unlisted State or UT'];
 
-export default function PdsEposCaseBuilderWorkspace({
+export default function PdsEposCaseBuilderWorkspace(props = {}) {
+  const auth = useOptionalAuth();
+  const userId = auth?.user?.id || null;
+  return <PdsEposCaseBuilderInner key={userId || 'guest'} userId={userId} {...props} />;
+}
+
+function PdsEposCaseBuilderInner({
+  userId = null,
   initialTab = 'builder',
   skipLiveFetch = false,
 } = {}) {
-  const { t } = useLanguage();
-  const auth = useOptionalAuth();
+  const { t, language, isPlainLanguage: globalPlainLanguage } = useLanguage();
   const network = useNetwork();
-  const userId = auth?.user?.id || null;
   const isOnline = network?.isOnline ?? true;
+
+  const [initialSavedDraft] = useState(() => loadPrivateDraft(userId));
+
+  const [plainLanguage, setPlainLanguage] = useState(Boolean(globalPlainLanguage));
+  const [lowBandwidth, setLowBandwidth] = useState(false);
+
+  const translationStatus = useMemo(() => getServiceFallbackStatus(language), [language]);
 
   const [activeTab, setActiveTab] = useState(initialTab);
   const tabRefs = useRef([]);
@@ -136,24 +155,37 @@ export default function PdsEposCaseBuilderWorkspace({
   const [catalogRecords, setCatalogRecords] = useState(() =>
     getPdsEposCatalog({ records: PDS_EPOS_SOURCE_CATALOG })
   );
-  const [catalogLoadState, setCatalogLoadState] = useState(skipLiveFetch ? 'partial_offline' : 'loading'); // loading | live | partial_offline | network_error | server_error
-  const [catalogNotice, setCatalogNotice] = useState('');
+  const [catalogLoadState, setCatalogLoadState] = useState(() =>
+    skipLiveFetch || !isOnline ? 'partial_offline' : 'loading'
+  ); // loading | live | partial_offline | network_error | server_error
+  const [catalogNotice, setCatalogNotice] = useState(() =>
+    !skipLiveFetch && !isOnline
+      ? 'You appear offline. Showing bundled official source catalog; live maintainer review status is unavailable.'
+      : ''
+  );
 
-  const [caseForm, setCaseForm] = useState(INITIAL_FORM);
-  const [checkedIds, setCheckedIds] = useState({});
-  const [evidenceItems, setEvidenceItems] = useState([]);
+  const [caseForm, setCaseForm] = useState(() => ({
+    ...INITIAL_FORM,
+    ...(initialSavedDraft?.caseForm || {}),
+  }));
+  const [checkedIds, setCheckedIds] = useState(() => initialSavedDraft?.checkedIds || {});
+  const [evidenceItems, setEvidenceItems] = useState(() => initialSavedDraft?.evidenceItems || []);
   const [evidenceError, setEvidenceError] = useState('');
+  const evidenceItemsRef = useRef(evidenceItems);
 
-  const [summaryDraft, setSummaryDraft] = useState('');
-  const [summaryEdited, setSummaryEdited] = useState(false);
+  const [summaryDraft, setSummaryDraft] = useState(() => initialSavedDraft?.customSummary || '');
+  const [summaryEdited, setSummaryEdited] = useState(() => Boolean(initialSavedDraft?.customSummary));
   const [reviewConfirmed, setReviewConfirmed] = useState(false);
 
-  const [announcement, setAnnouncement] = useState('');
+  const [announcement, setAnnouncement] = useState(() =>
+    initialSavedDraft ? 'Loaded saved private draft for your browser session.' : ''
+  );
 
   // Filters state
   const [filters, setFilters] = useState({
     query: '',
     authorityLevel: '',
+    localAuthority: '',
     state: '',
     category: '',
     recordId: '',
@@ -162,7 +194,10 @@ export default function PdsEposCaseBuilderWorkspace({
     sortBy: 'relevance',
   });
 
-  // Public correction form state
+  // Public correction & classification appeal form state
+  const [submissionKind, setSubmissionKind] = useState('source_correction');
+  const [appealTarget, setAppealTarget] = useState('discrepancy_observation');
+  const [expectedClassification, setExpectedClassification] = useState('');
   const [correctionRecordId, setCorrectionRecordId] = useState('PDS-IN-NFSA-001');
   const [correctionReason, setCorrectionReason] = useState('outdated_portal_process');
   const [correctionNote, setCorrectionNote] = useState('');
@@ -217,26 +252,73 @@ export default function PdsEposCaseBuilderWorkspace({
   }, [isOnline]);
 
   useEffect(() => {
-    if (!skipLiveFetch) refreshCatalog();
-  }, [refreshCatalog, skipLiveFetch]);
+    if (skipLiveFetch) return undefined;
+    let active = true;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5000);
 
-  // Load scoped draft when auth user changes
-  useEffect(() => {
-    const saved = loadPrivateDraft(userId);
-    if (saved) {
-      setCaseForm((prev) => ({ ...prev, ...(saved.caseForm || {}) }));
-      setCheckedIds(saved.checkedIds || {});
-      setEvidenceItems(saved.evidenceItems || []);
-      if (saved.customSummary) {
-        setSummaryDraft(saved.customSummary);
-        setSummaryEdited(true);
+    async function loadInitialCatalog() {
+      if (!isOnline) {
+        if (!active) return;
+        setCatalogRecords(getPdsEposCatalog({ records: PDS_EPOS_SOURCE_CATALOG }));
+        setCatalogLoadState('partial_offline');
+        setCatalogNotice('You appear offline. Showing bundled official source catalog; live maintainer review status is unavailable.');
+        return;
       }
-      announce('Loaded saved private draft for your browser session.');
+      try {
+        const data = await fetchPdsEposCatalog({ signal: controller.signal });
+        if (!active) return;
+        if (Array.isArray(data?.items) && data.items.length > 0) {
+          setCatalogRecords(data.items);
+          setCatalogLoadState(data.liveReviewStatus === 'connected' ? 'live' : 'partial_offline');
+          setCatalogNotice(
+            data.liveReviewStatus === 'connected'
+              ? `Loaded ${data.items.length} catalog records with live review status.`
+              : 'Loaded catalog records; live review overlay is currently unavailable.'
+          );
+        } else {
+          setCatalogRecords(getPdsEposCatalog({ records: PDS_EPOS_SOURCE_CATALOG }));
+          setCatalogLoadState('partial_offline');
+          setCatalogNotice('Remote catalog returned partial data. Using bundled authoritative baseline.');
+        }
+      } catch (err) {
+        if (!active) return;
+        setCatalogRecords(getPdsEposCatalog({ records: PDS_EPOS_SOURCE_CATALOG }));
+        if (err?.status >= 500) {
+          setCatalogLoadState('server_error');
+          setCatalogNotice(`Server error (${err.status}) fetching live overlay. Bundled source catalog remains usable.`);
+        } else {
+          setCatalogLoadState('network_error');
+          setCatalogNotice('Network issue contacting live review service. Bundled source catalog remains usable.');
+        }
+      } finally {
+        clearTimeout(timer);
+      }
     }
+
+    loadInitialCatalog();
     return () => {
-      // Clear any object URLs created for image previews on unmount/scope switch
+      active = false;
+      clearTimeout(timer);
+      controller.abort();
     };
-  }, [userId, announce]);
+  }, [isOnline, skipLiveFetch]);
+
+  useEffect(() => {
+    evidenceItemsRef.current = evidenceItems;
+  }, [evidenceItems]);
+
+  useEffect(() => () => {
+    revokeEvidencePreviewUrls(evidenceItemsRef.current);
+  }, []);
+
+  const localAuthorities = useMemo(
+    () =>
+      Array.from(
+        new Set(catalogRecords.map((r) => r.source?.issuingAuthority).filter(Boolean))
+      ).sort((a, b) => a.localeCompare(b)),
+    [catalogRecords]
+  );
 
   const observation = useMemo(() => evaluateRationDiscrepancy(caseForm), [caseForm]);
 
@@ -362,6 +444,7 @@ export default function PdsEposCaseBuilderWorkspace({
   };
 
   const handleClearDraft = () => {
+    revokeEvidencePreviewUrls(evidenceItems);
     clearPrivateDraft(userId);
     setCaseForm(INITIAL_FORM);
     setCheckedIds({});
@@ -437,6 +520,12 @@ export default function PdsEposCaseBuilderWorkspace({
     setCorrectionStatus(null);
     try {
       const res = await submitPdsEposCorrection({
+        submissionKind,
+        appealTarget: submissionKind === 'classification_appeal' ? appealTarget : undefined,
+        expectedClassification:
+          submissionKind === 'classification_appeal' && expectedClassification.trim()
+            ? expectedClassification.trim()
+            : undefined,
         recordId: correctionRecordId,
         reason: correctionReason,
         note: correctionNote,
@@ -445,7 +534,10 @@ export default function PdsEposCaseBuilderWorkspace({
       setCorrectionStatus({ ok: true, message: `${res.message} Receipt: ${res.receiptCode}` });
       setCorrectionNote('');
       setCorrectionUrl('');
-      announce(`Correction queued with receipt ${res.receiptCode}.`);
+      setExpectedClassification('');
+      announce(
+        `${submissionKind === 'classification_appeal' ? 'Classification appeal' : 'Correction'} queued with receipt ${res.receiptCode}.`
+      );
     } catch (err) {
       setCorrectionStatus({ ok: false, message: err?.message || 'Unable to submit correction request.' });
       announce(`Correction submission error: ${err?.message || 'error'}`);
@@ -454,10 +546,24 @@ export default function PdsEposCaseBuilderWorkspace({
     }
   };
 
+  const openClassificationAppeal = (target, recordId = 'CASE-CLASSIFICATION') => {
+    setSubmissionKind('classification_appeal');
+    setAppealTarget(target);
+    setCorrectionRecordId(recordId);
+    setActiveTab('sources');
+    announce('Opened automated classification appeal form.');
+    if (typeof document !== 'undefined') {
+      setTimeout(() => {
+        document.getElementById('pds-correction-form')?.scrollIntoView?.({ behavior: 'smooth' });
+      }, 0);
+    }
+  };
+
   const resetFilters = () => {
     setFilters({
       query: '',
       authorityLevel: '',
+      localAuthority: '',
       state: '',
       category: '',
       recordId: '',
@@ -476,19 +582,82 @@ export default function PdsEposCaseBuilderWorkspace({
         eyebrow={t('pdsEposCaseBuilder.eyebrow', 'NFSA / PDS Documentation Workspace')}
         eyebrowIcon={<ShieldCheck size={16} aria-hidden="true" />}
         title={t(
-          'pdsEntitlementDealer.title',
-          'PDS Entitlement Exception & Dealer Grievance Evidence Workspace'
+          'pdsEposCaseBuilder.title',
+          'PDS ePoS Transaction Failure & Ration Denial Case Builder'
         )}
-        subtitle={t(
-          'pdsEntitlementDealer.subtitle',
-          'Organize entitlement exceptions, shop interactions, notices, acknowledgement history, evidence, and official grievance routes without uploading personal files to our servers.'
-        )}
+        subtitle={
+          plainLanguage
+            ? t(
+                'pdsEposCaseBuilder.subtitlePlain',
+                'Write down what happened at the ration shop without sharing Aadhaar or passwords, check which office handles your problem, keep photos private on your device, and prepare a summary to take to the official portal.'
+              )
+            : t(
+                'pdsEposCaseBuilder.subtitle',
+                'Document failed biometric or OTP transactions, quantity discrepancies, ONORC portability issues, receipts, and official grievance routes without uploading personal files to our servers.'
+              )
+        }
         badgeText={t('pdsEposCaseBuilder.badge', 'No account required · Local-only evidence')}
         badgeType="accent"
         align="left"
       />
 
       <UntranslatedBadge />
+
+      <div className="pds-epos-actions pds-epos-no-print" role="region" aria-label="Workspace display preferences">
+        <button
+          type="button"
+          className="pds-epos-btn"
+          aria-pressed={plainLanguage}
+          onClick={() => {
+            const next = !plainLanguage;
+            setPlainLanguage(next);
+            announce(next ? 'Plain-language mode enabled.' : 'Standard terminology mode enabled.');
+          }}
+        >
+          {plainLanguage ? 'Plain-language explanations: On' : 'Plain-language explanations: Off'}
+        </button>
+        <button
+          type="button"
+          className="pds-epos-btn"
+          aria-pressed={lowBandwidth}
+          onClick={() => {
+            const next = !lowBandwidth;
+            setLowBandwidth(next);
+            announce(next ? 'Low-bandwidth text mode enabled.' : 'Standard display mode enabled.');
+          }}
+        >
+          {lowBandwidth ? 'Low-bandwidth mode: On' : 'Low-bandwidth mode: Off'}
+        </button>
+      </div>
+
+      {translationStatus.usesEnglishServiceFallback && (
+        <div className="pds-epos-banner" role="note">
+          <span>{PRIVACY_AND_BOUNDARY_NOTICES.translationBoundary}</span>
+        </div>
+      )}
+
+      <nav className="pds-epos-card pds-epos-no-print" aria-label="Guided case preparation journey">
+        <h2 style={{ fontSize: '0.96rem' }}>Case Preparation Journey (Discovery → Evidence → Official Portal → Follow-up)</h2>
+        <ol className="pds-epos-journey">
+          {USER_JOURNEY_STEPS.map((step) => (
+            <li key={step.id}>
+              <strong>{step.title}</strong>
+              <p className="pds-epos-muted" style={{ marginTop: '0.25rem' }}>{step.detail}</p>
+              <button
+                type="button"
+                className="pds-epos-btn"
+                style={{ marginTop: '0.45rem', padding: '0.3rem 0.65rem', fontSize: '0.78rem' }}
+                onClick={() => {
+                  setActiveTab(step.tabId);
+                  announce(`Switched to ${step.title}`);
+                }}
+              >
+                Open step
+              </button>
+            </li>
+          ))}
+        </ol>
+      </nav>
 
       <div className="pds-epos-banner pds-epos-banner--warn" role="note">
         <AlertTriangle size={18} aria-hidden="true" style={{ flexShrink: 0 }} />
@@ -552,7 +721,7 @@ export default function PdsEposCaseBuilderWorkspace({
             onClick={() => setActiveTab(tab.id)}
             onKeyDown={(e) => handleTabKeyDown(e, idx)}
           >
-            {tab.label}
+            {t(tab.key, tab.label)}
           </button>
         ))}
       </div>
@@ -795,7 +964,11 @@ export default function PdsEposCaseBuilderWorkspace({
 
           {/* Neutral Observation Output */}
           <section className="pds-epos-card" aria-labelledby="pds-observation-heading">
-            <h2 id="pds-observation-heading">Structured Observation ({observation.classificationLabel})</h2>
+            <h2 id="pds-observation-heading">
+              {plainLanguage
+                ? 'What Your Details Show (Your Note Only — Not an Official Finding)'
+                : `Structured Observation (${observation.classificationLabel})`}
+            </h2>
             <ul>
               {observation.observations.map((obs) => (
                 <li key={obs}>{obs}</li>
@@ -806,13 +979,25 @@ export default function PdsEposCaseBuilderWorkspace({
                 Note: {cav}
               </p>
             ))}
+            <div className="pds-epos-actions pds-epos-no-print">
+              <button
+                type="button"
+                className="pds-epos-btn"
+                onClick={() => openClassificationAppeal('discrepancy_observation', 'CASE-CLASSIFICATION')}
+              >
+                <Flag size={14} aria-hidden="true" />
+                Appeal automated observation
+              </button>
+            </div>
           </section>
 
           {/* Step-by-Step Authority Mapping */}
           <section className="pds-epos-card" aria-labelledby="pds-authority-map-heading">
             <h2 id="pds-authority-map-heading" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
               <Landmark size={18} aria-hidden="true" />
-              Official Authority Route Map
+              {plainLanguage
+                ? 'Which Office Handles Each Step'
+                : 'Official Authority Route Map'}
             </h2>
             {authorityMap.unavailableNotice && (
               <div className="pds-epos-banner pds-epos-banner--warn" role="status">
@@ -838,6 +1023,11 @@ export default function PdsEposCaseBuilderWorkspace({
                       {step.record?.freshness?.isStale && (
                         <span className="pds-epos-badge pds-epos-badge--stale">Stale — verify before relying</span>
                       )}
+                      {step.record && !step.record.freshness?.canPresentAsCurrentVerified && (
+                        <span className="pds-epos-badge pds-epos-badge--conflicting">
+                          Not presented as current verified fact
+                        </span>
+                      )}
                     </div>
                     <h3>{step.stage}</h3>
                     <p className="pds-epos-muted">{step.note}</p>
@@ -850,17 +1040,29 @@ export default function PdsEposCaseBuilderWorkspace({
                         {step.record.source.lastVerifiedDate || 'Unknown'}
                       </div>
                     )}
-                    {href && (
-                      <a
-                        className="pds-epos-link"
-                        href={href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Visit official destination (leaves Civic Help Setu)
-                        <ExternalLink size={14} aria-hidden="true" />
-                      </a>
-                    )}
+                    <div className="pds-epos-actions">
+                      {href && (
+                        <a
+                          className="pds-epos-link"
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Visit official destination (leaves Civic Help Setu)
+                          <ExternalLink size={14} aria-hidden="true" />
+                        </a>
+                      )}
+                      {step.record && (
+                        <button
+                          type="button"
+                          className="pds-epos-btn pds-epos-no-print"
+                          onClick={() => openClassificationAppeal('authority_route_mapping', step.record.id)}
+                        >
+                          <Flag size={14} aria-hidden="true" />
+                          Appeal route mapping
+                        </button>
+                      )}
+                    </div>
                   </article>
                 );
               })}
@@ -924,6 +1126,22 @@ export default function PdsEposCaseBuilderWorkspace({
                 </select>
               </div>
               <div className="pds-epos-field">
+                <label htmlFor="pds-filter-local-authority">Local / issuing authority</label>
+                <select
+                  id="pds-filter-local-authority"
+                  className="pds-epos-select"
+                  value={filters.localAuthority}
+                  onChange={(e) => setFilters((p) => ({ ...p, localAuthority: e.target.value }))}
+                >
+                  <option value="">All issuing authorities</option>
+                  {localAuthorities.map((authName) => (
+                    <option key={authName} value={authName}>
+                      {authName}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="pds-epos-field">
                 <label htmlFor="pds-filter-state">Location / State</label>
                 <select
                   id="pds-filter-state"
@@ -972,6 +1190,22 @@ export default function PdsEposCaseBuilderWorkspace({
                 </select>
               </div>
               <div className="pds-epos-field">
+                <label htmlFor="pds-filter-freshness">Freshness status</label>
+                <select
+                  id="pds-filter-freshness"
+                  className="pds-epos-select"
+                  value={filters.freshnessState}
+                  onChange={(e) => setFilters((p) => ({ ...p, freshnessState: e.target.value }))}
+                >
+                  <option value="">All freshness states</option>
+                  <option value="fresh">Fresh (within review interval)</option>
+                  <option value="stale">Stale (review overdue)</option>
+                  <option value="missing">Missing verification date</option>
+                  <option value="invalid_date">Invalid date</option>
+                  <option value="future_date">Future date</option>
+                </select>
+              </div>
+              <div className="pds-epos-field">
                 <label htmlFor="pds-filter-sort">Sort order</label>
                 <select
                   id="pds-filter-sort"
@@ -988,10 +1222,12 @@ export default function PdsEposCaseBuilderWorkspace({
               </div>
             </div>
 
+            <p className="pds-epos-muted">{searchResult.rankingBasis}</p>
+
             <div className="pds-epos-actions">
               <button type="button" className="pds-epos-btn" onClick={resetFilters}>
                 <RotateCcw size={14} aria-hidden="true" />
-                Reset filters
+                {t('pdsEposCaseBuilder.resetFilters', 'Reset filters')}
               </button>
               <span className="pds-epos-muted">
                 Showing {searchResult.totalCount} of {catalogRecords.length} record(s)
@@ -1057,10 +1293,16 @@ export default function PdsEposCaseBuilderWorkspace({
                     <div className="pds-epos-split-block pds-epos-split-block--tip">
                       <strong>Explanatory tip:</strong> {rec.explanatoryTip}
                     </div>
+                    <div className="pds-epos-split-block pds-epos-split-block--community">
+                      <strong>Community observation (unverified):</strong> {rec.communityObservation}
+                    </div>
                     <div className="pds-epos-split-block pds-epos-split-block--maintainer">
                       <strong>Maintainer note:</strong> {rec.maintainerNote}
                     </div>
 
+                    <p className="pds-epos-muted">
+                      <strong>Limitation:</strong> {rec.limitationNotice}
+                    </p>
                     <p className="pds-epos-muted">
                       <strong>Match explanation:</strong> {rec.matchExplanation}
                     </p>
@@ -1076,12 +1318,21 @@ export default function PdsEposCaseBuilderWorkspace({
                         type="button"
                         className="pds-epos-btn pds-epos-no-print"
                         onClick={() => {
+                          setSubmissionKind('source_correction');
                           setCorrectionRecordId(rec.id);
                           document.getElementById('pds-correction-form')?.scrollIntoView({ behavior: 'smooth' });
                         }}
                       >
                         <Flag size={14} aria-hidden="true" />
                         Report correction
+                      </button>
+                      <button
+                        type="button"
+                        className="pds-epos-btn pds-epos-no-print"
+                        onClick={() => openClassificationAppeal('freshness_or_status', rec.id)}
+                      >
+                        <Flag size={14} aria-hidden="true" />
+                        Appeal status / scope
                       </button>
                     </div>
                   </article>
@@ -1090,22 +1341,48 @@ export default function PdsEposCaseBuilderWorkspace({
             </div>
           )}
 
-          {/* Public Zero-PII Correction Path */}
+          {/* Public Zero-PII Correction & Classification Appeal Path */}
           <section id="pds-correction-form" className="pds-epos-card" aria-labelledby="pds-cor-heading">
-            <h2 id="pds-cor-heading">Report a Record Error or Outdated Link (No Personal Data)</h2>
+            <h2 id="pds-cor-heading">Report a Record Error or Outdated Link, or Appeal Automated Classification (No Personal Data)</h2>
             <p className="pds-epos-muted">
-              Correction requests enter a maintainer review queue and never modify live records
-              automatically.
+              {PRIVACY_AND_BOUNDARY_NOTICES.communityBoundary} Submissions enter a maintainer review
+              queue and never alter live records automatically.
             </p>
             <form onSubmit={handleCorrectionSubmit} className="pds-epos-grid pds-epos-grid--2">
               <div className="pds-epos-field">
-                <label htmlFor="pds-cor-record">Catalog record ID</label>
+                <label htmlFor="pds-cor-kind">Submission type</label>
+                <select
+                  id="pds-cor-kind"
+                  className="pds-epos-select"
+                  value={submissionKind}
+                  onChange={(e) => {
+                    const nextKind = e.target.value;
+                    setSubmissionKind(nextKind);
+                    if (nextKind === 'source_correction' && correctionRecordId === 'CASE-CLASSIFICATION') {
+                      setCorrectionRecordId('PDS-IN-NFSA-001');
+                    }
+                  }}
+                >
+                  {SUBMISSION_KINDS.map((kind) => (
+                    <option key={kind} value={kind}>
+                      {SUBMISSION_KIND_LABELS[kind]}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="pds-epos-field">
+                <label htmlFor="pds-cor-record">Catalog record or classification context</label>
                 <select
                   id="pds-cor-record"
                   className="pds-epos-select"
                   value={correctionRecordId}
                   onChange={(e) => setCorrectionRecordId(e.target.value)}
                 >
+                  {submissionKind === 'classification_appeal' && (
+                    <option value="CASE-CLASSIFICATION">
+                      CASE-CLASSIFICATION — Automated case observation / route output
+                    </option>
+                  )}
                   {catalogRecords.map((r) => (
                     <option key={r.id} value={r.id}>
                       {r.id} — {r.title}
@@ -1113,6 +1390,37 @@ export default function PdsEposCaseBuilderWorkspace({
                   ))}
                 </select>
               </div>
+              {submissionKind === 'classification_appeal' && (
+                <>
+                  <div className="pds-epos-field">
+                    <label htmlFor="pds-cor-appeal-target">Appeal target</label>
+                    <select
+                      id="pds-cor-appeal-target"
+                      className="pds-epos-select"
+                      value={appealTarget}
+                      onChange={(e) => setAppealTarget(e.target.value)}
+                    >
+                      {APPEAL_TARGETS.map((tgt) => (
+                        <option key={tgt} value={tgt}>
+                          {APPEAL_TARGET_LABELS[tgt]}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="pds-epos-field">
+                    <label htmlFor="pds-cor-expected">Expected classification or route (optional, zero PII)</label>
+                    <input
+                      id="pds-cor-expected"
+                      type="text"
+                      maxLength={200}
+                      className="pds-epos-input"
+                      value={expectedClassification}
+                      onChange={(e) => setExpectedClassification(e.target.value)}
+                      placeholder="e.g., Should include State Food Commission step or mark portal partial"
+                    />
+                  </div>
+                </>
+              )}
               <div className="pds-epos-field">
                 <label htmlFor="pds-cor-reason">Issue type</label>
                 <select
@@ -1140,7 +1448,7 @@ export default function PdsEposCaseBuilderWorkspace({
                 />
               </div>
               <div className="pds-epos-field">
-                <label htmlFor="pds-cor-note">Factual correction note (min 10 chars, zero PII)</label>
+                <label htmlFor="pds-cor-note">Factual correction or appeal note (min 10 chars, zero PII)</label>
                 <input
                   id="pds-cor-note"
                   type="text"
@@ -1150,7 +1458,7 @@ export default function PdsEposCaseBuilderWorkspace({
                   className="pds-epos-input"
                   value={correctionNote}
                   onChange={(e) => setCorrectionNote(e.target.value)}
-                  placeholder="Describe the broken link, changed helpline, or outdated rule..."
+                  placeholder="Describe the broken link, changed helpline, or why the automated output looks wrong..."
                 />
               </div>
               <div className="pds-epos-actions">
@@ -1159,7 +1467,11 @@ export default function PdsEposCaseBuilderWorkspace({
                   className="pds-epos-btn pds-epos-btn--primary"
                   disabled={correctionSubmitting || correctionNote.trim().length < 10}
                 >
-                  {correctionSubmitting ? 'Submitting...' : 'Queue correction for review'}
+                  {correctionSubmitting
+                    ? 'Submitting...'
+                    : submissionKind === 'classification_appeal'
+                      ? 'Queue classification appeal for review'
+                      : 'Queue correction for review'}
                 </button>
               </div>
             </form>
@@ -1225,7 +1537,7 @@ export default function PdsEposCaseBuilderWorkspace({
                 {evidenceItems.map((item) => (
                   <div key={item.id} className="pds-epos-evidence-item">
                     <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', minWidth: 0 }}>
-                      {item.previewUrl && (
+                      {!lowBandwidth && item.previewUrl && (
                         <img
                           src={item.previewUrl}
                           alt={`Local preview of ${item.name}`}
@@ -1386,6 +1698,7 @@ export default function PdsEposCaseBuilderWorkspace({
                     onChange={(e) => {
                       setCheckedIds((prev) => ({ ...prev, [item.id]: e.target.checked }));
                       setReviewConfirmed(false);
+                      announce(`${e.target.checked ? 'Checked' : 'Unchecked'} checklist item: ${item.group}`);
                     }}
                   />
                   <span>
@@ -1470,7 +1783,15 @@ export default function PdsEposCaseBuilderWorkspace({
               <input
                 type="checkbox"
                 checked={reviewConfirmed}
-                onChange={(e) => setReviewConfirmed(e.target.checked)}
+                onChange={(e) => {
+                  const checked = e.target.checked;
+                  setReviewConfirmed(checked);
+                  announce(
+                    checked
+                      ? 'Summary review confirmed. Copy, download, and print exports enabled.'
+                      : 'Summary review confirmation cleared. Exports locked.'
+                  );
+                }}
               />
               <span>
                 <CheckCircle2 size={14} aria-hidden="true" style={{ verticalAlign: 'middle', marginRight: '0.35rem' }} />
@@ -1479,6 +1800,11 @@ export default function PdsEposCaseBuilderWorkspace({
                 government authority.
               </span>
             </label>
+
+            <div className="pds-epos-print-only" aria-hidden={!reviewConfirmed}>
+              <h3>Reviewed Case Preparation Summary (Print View)</h3>
+              <pre className="pds-epos-print-pre">{effectiveSummary}</pre>
+            </div>
 
             <div className="pds-epos-actions pds-epos-no-print">
               <button
@@ -1521,6 +1847,20 @@ export default function PdsEposCaseBuilderWorkspace({
           </section>
 
           <PdsEposSourceReviewQueue onCatalogUpdated={refreshCatalog} />
+
+          <section className="pds-epos-card pds-epos-no-print" aria-labelledby="pds-companion-heading">
+            <h2 id="pds-companion-heading">Related Civic Help Setu PDS Guides</h2>
+            <p className="pds-epos-muted">
+              Existing specialized tools stay independent and are preserved for focused workflows:
+            </p>
+            <div className="pds-epos-actions">
+              <a className="pds-epos-link" href="/pds-shops">Fair Price Shop Board</a>
+              <a className="pds-epos-link" href="/nfsa-ration-workspace">NFSA Ration Workspace</a>
+              <a className="pds-epos-link" href="/ration-portability-troubleshooter">ONORC Portability Troubleshooter</a>
+              <a className="pds-epos-link" href="/pds-weighing-scale-tracker">PDS Weighing Scale Tracker</a>
+              <a className="pds-epos-link" href="/pds-inspection-disclosure">PDS Inspection Disclosure</a>
+            </div>
+          </section>
         </div>
       )}
     </div>

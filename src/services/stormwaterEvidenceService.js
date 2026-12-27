@@ -257,6 +257,19 @@ export function clearScopedDraft(userId, storage = typeof localStorage !== 'unde
   }
 }
 
+export function revokeEvidencePreviewUrls(items = []) {
+  if (typeof URL === 'undefined' || typeof URL.revokeObjectURL !== 'function') return;
+  for (const item of items || []) {
+    if (item?.previewUrl) {
+      try {
+        URL.revokeObjectURL(item.previewUrl);
+      } catch {
+        // Ignore already-revoked object URLs.
+      }
+    }
+  }
+}
+
 /**
  * Generates downloadable plain-text checklist content preserving full source context.
  */
@@ -277,8 +290,10 @@ export function formatChecklistExport({ summaryText = '', checklistItems = [], c
     lines.push('- No specific catalog records selected.');
   } else {
     sourceRecords.forEach((src) => {
+      const effectiveStatus = src.freshness?.effectiveVerificationStatus || src.verificationStatus || 'unverified';
+      const staleTag = src.freshness?.isStale ? ' [STALE — RE-VERIFY BEFORE CITING]' : '';
       lines.push(
-        `- ${src.id}: ${src.title} | Issuing authority: ${src.issuingAuthority} | State: ${src.jurisdiction?.state || 'Unknown'} | Publication date: ${src.publicationDate || 'Not confirmed'} | Last verified: ${src.lastVerifiedDate || 'Not confirmed'} | URL: ${src.url}`
+        `- ${src.id}: ${src.title} | Issuing authority: ${src.issuingAuthority} | State: ${src.jurisdiction?.state || 'Unknown'} | Status: ${effectiveStatus}${staleTag} | Publication date: ${src.publicationDate || 'Not confirmed'} | Last verified: ${src.lastVerifiedDate || 'Not confirmed'} | URL: ${src.url}`
       );
     });
   }
