@@ -22,6 +22,7 @@ import {
 
 import ContributorWelcomeJourney from '../components/community/ContributorWelcomeJourney';
 import LiveContributorsSection from '../components/community/LiveContributorsSection';
+import ContributorMilestoneTimeline from '../components/community/ContributorMilestoneTimeline';
 import ContributorRecognitionDashboard from '../components/community/ContributorRecognitionDashboard';
 import ContributorRecognitionNomination from '../components/community/ContributorRecognitionNomination';
 import CommunityAppreciationWall from '../components/community/CommunityAppreciationWall';
@@ -404,6 +405,11 @@ const OpenSource = () => {
 
         {/* VERIFIED CONTRIBUTOR CARDS & PORTFOLIOS (#6558) */}
         <ContributorPortfolioShowcase />
+      </section>
+
+      {/* CONTRIBUTOR MILESTONE TIMELINE (#6562) */}
+      <section className="os-section" id="milestone-timeline">
+        <ContributorMilestoneTimeline />
       </section>
 
       {/* LOCAL SETUP */}
