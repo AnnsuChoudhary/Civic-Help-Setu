@@ -860,6 +860,8 @@ service cloud.firestore {
       allow read, write: if false;
     }
     match /toiletAuditLog/{auditId} {
+      allow read, write: if false;
+    }
 
     // Private citizen drafts stay scoped per user in localStorage (or users/{uid}/drafts above).
     match /publicToiletAuditReviews/{recordId} {
@@ -869,7 +871,18 @@ service cloud.firestore {
       allow read, write: if false;
     }
     match /publicToiletAuditLog/{auditId} {
+      allow read, write: if false;
+    }
 
+    // Anganwadi service delivery & nutrition supply monitoring navigator (#4288 / #4308): server API only.
+    // Private citizen drafts remain strictly browser-local per user scope (zero child health data or PII).
+    match /anganwadiSupplyReviews/{recordId} {
+      allow read, write: if false;
+    }
+    match /anganwadiSupplyCorrections/{receiptCode} {
+      allow read, write: if false;
+    }
+    match /anganwadiSupplyAudit/{auditId} {
       allow read, write: if false;
     }
 
@@ -894,6 +907,18 @@ service cloud.firestore {
       allow read, write: if false;
     }
     match /schoolMealAudit/{auditId} {
+      allow read, write: if false;
+    }
+
+    // Road Excavation Permit & Post-Work Restoration Compliance Tracker (#4295 / #4315): server API only.
+    // Private resident drafts stay browser-local per user scope (zero Aadhaar, contacts, or raw photos).
+    match /roadExcavationReviews/{recordId} {
+      allow read, write: if false;
+    }
+    match /roadExcavationCorrections/{receiptCode} {
+      allow read, write: if false;
+    }
+    match /roadExcavationAudit/{auditId} {
       allow read, write: if false;
     }
 

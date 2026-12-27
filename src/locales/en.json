@@ -114,7 +114,9 @@
     "labourRightsScenario": "Labour Rights Scenario Engine",
     "parkingFeeDispute": "Parking Fee & Receipt Check",
     "pdsEposCaseBuilder": "PDS ePoS & Ration Denial",
+    "anganwadiSupplyNavigator": "Anganwadi Service & Nutrition Navigator",
     "schoolMealOversight": "School Midday Meal Oversight",
+    "roadExcavationTracker": "Road Excavation & Restoration",
     "stormwaterAccountability": "Stormwater Accountability",
     "cooperativeHousing": "Cooperative Housing & Registrar",
     "publicHousingAllotment": "Public Housing Draw & Waitlist",
@@ -1175,6 +1177,20 @@
       "review": "4. Governance & Maintainer Review"
     }
   },
+  "anganwadiSupplyNavigator": {
+    "eyebrow": "ICDS / Saksham Anganwadi Documentation Workspace",
+    "badge": "No account required · Local-only evidence",
+    "title": "Anganwadi Service Delivery & Nutrition Supply Monitoring Navigator",
+    "subtitle": "Compare scheduled Anganwadi services and nutrition supplies, keep private local evidence, map Central/State/District/Municipal/Institutional responsibilities, and prepare reviewed follow-up summaries.",
+    "subtitlePlain": "Check which Anganwadi service or meal was disrupted, keep child details and Aadhaar out of this page, strip photo metadata on your device, and locate the right block, district, or state office.",
+    "resetFilters": "Reset filters",
+    "tabs": {
+      "builder": "1. Navigator & Authority Map",
+      "sources": "2. Official Sources & Appeals",
+      "evidence": "3. Private Evidence & Checklist",
+      "summary": "4. Summary, Export & Review"
+    }
+  },
   "communityPondEncroachment": {
     "eyebrow": "Civic Waterbody Evidence & Follow-Up",
     "title": "Community Pond Encroachment Complaint Evidence & Restoration Follow-Up",
@@ -1187,6 +1203,21 @@
     "title": "School Midday Meal Quality & Delivery Oversight Portal",
     "subtitle": "Compare school meal availability, dated menus, and hygiene observations privately; separate Central, State, District, Municipal, and School responsibilities; and prepare reviewed follow-up summaries without publishing unverified accusations.",
     "subtitlePlain": "Check if a meal was scheduled, compare one menu item cleanly, keep student names and Aadhaar out of this page, strip photo location tags on your device, and find the right school, block, district, or state office.",
+    "resetFilters": "Reset filters",
+    "tabs": {
+      "builder": "1. Observation & Authority Map",
+      "sources": "2. Official Sources & Appeals",
+      "evidence": "3. Private Evidence & Checklist",
+      "summary": "4. Editable Summary & Export"
+    }
+  },
+  "roadExcavation": {
+    "backServices": "All Services",
+    "eyebrow": "Public Works & Road Restoration Compliance",
+    "badge": "No account required · Local-only evidence",
+    "title": "Road Excavation Permit and Post-Work Restoration Compliance Tracker",
+    "subtitle": "Compare visible roadworks against published permits, restoration timelines, utility ownership, safety barriers, and documented completion — with separated 5-tier authority mapping and zero automatic filing.",
+    "subtitlePlain": "Compare visible road digging, barriers, and repair work with published permits and official portals. Keep personal details and Aadhaar out of this tool.",
     "resetFilters": "Reset filters",
     "tabs": {
       "builder": "1. Observation & Authority Map",
