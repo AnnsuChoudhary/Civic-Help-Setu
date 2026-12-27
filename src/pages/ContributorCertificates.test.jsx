@@ -88,6 +88,8 @@ describe('Contributor Certificate UI and Verification Pages (#6556)', () => {
     expect(html).toContain('Community Steward');
     expect(html).toContain('Esha Jha');
     expect(html).toContain('Repository Owner · Civic Help Setu');
+    expect(html).toContain('View certificate');
+    expect(html).toContain('aria-label="View');
     expect(html).toContain('not a government-accredited qualification');
     expect(html).not.toContain('merged PR');
     expect(html).not.toContain('pull request');
