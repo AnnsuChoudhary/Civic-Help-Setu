@@ -22,6 +22,7 @@ import {
 
 import ContributorWelcomeJourney from '../components/community/ContributorWelcomeJourney';
 import LiveContributorsSection from '../components/community/LiveContributorsSection';
+import ContributorImpactStories from '../components/community/ContributorImpactStories';
 import ContributorMilestoneTimeline from '../components/community/ContributorMilestoneTimeline';
 import ContributorRecognitionDashboard from '../components/community/ContributorRecognitionDashboard';
 import ContributorRecognitionNomination from '../components/community/ContributorRecognitionNomination';
@@ -410,6 +411,11 @@ const OpenSource = () => {
       {/* CONTRIBUTOR MILESTONE TIMELINE (#6562) */}
       <section className="os-section" id="milestone-timeline">
         <ContributorMilestoneTimeline />
+      </section>
+
+      {/* IMPACT STORIES */}
+      <section className="os-contributors-wrapper" id="impact-stories">
+        <ContributorImpactStories />
       </section>
 
       {/* LOCAL SETUP */}
