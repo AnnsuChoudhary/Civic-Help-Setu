@@ -674,6 +674,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated local packaged-goods label/receipt checklist progress, redacted product observations, and private evidence chronology (zero passwords, OTPs, national IDs, PAN, phone, email, or bank credentials)'
   },
+  'chs_street_food_hygiene_v1': {
+    owner: 'Civic/StreetFoodHygieneDirectoryPage',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent and isolated per account scope; supports immediate clear and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated, account-isolated checklist progress, jurisdiction filter preferences, and redacted user-entered preparation reminders for Street Food Vendor Hygiene Directory (zero passwords, OTPs, full ID numbers, bank/IFSC details, phone numbers, or emails)'
+  },
   'chs_utility_meter_evidence_v1': {
     owner: 'Civic/UtilityMeterEvidenceWorkspace',
     storageType: 'localStorage',

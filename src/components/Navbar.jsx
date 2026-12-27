@@ -197,6 +197,10 @@ const PATH_ALIASES = {
     '/public-weighbridge-calibration',
     '/weighbridge-complaint-guide',
   ],
+  '/street-vendor-hygiene-directory': [
+    '/street-vendor-hygiene-directory',
+    '/vendor-hygiene-training',
+    '/street-food-municipal-support',
   '/pds-weighing-scale-tracker': [
     '/pds-weighing-scale-tracker',
     '/ration-scale-verification',
@@ -439,6 +443,7 @@ const EXPLORE_LINKS = [
   { to: '/pds-weighing-scale-tracker', labelKey: 'nav.pdsWeighingScaleTracker', fallback: 'PDS Weighing Scale Verification', icon: Scale },
   { to: '/packaged-goods-evidence-guide', labelKey: 'nav.packagedGoodsGuide', fallback: 'Packaged Goods Overcharge & Short-Weight', icon: ReceiptText },
   { to: '/market-auction-transparency', labelKey: 'nav.marketAuctionTransparency', fallback: 'Market Auction & Trader Licence', icon: Store },
+  { to: '/street-vendor-hygiene-directory', labelKey: 'nav.streetFoodHygieneDirectory', fallback: 'Street Food Hygiene & Support', icon: Store },
   { to: '/inland-port-customs-directory', labelKey: 'nav.inlandPortCustoms', fallback: 'Inland Port Customs Directory', icon: Landmark },
   { to: '/agricultural-procurement-dispute', labelKey: 'nav.agriculturalProcurementDispute', fallback: 'Agricultural Procurement Dispute Builder', icon: Wheat },
   { to: '/water-tanker', label: 'Water Tanker Tracker', icon: Droplets },
@@ -1666,6 +1671,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/pds-epos-case-builder',
                 activeTarget: '/pds-epos-case-builder',
                 label: t('nav.pdsEposCaseBuilder', 'PDS ePoS & Ration Denial'),
+                icon: Store,
+              })}
+
+              {renderNavLink({
+                to: '/street-vendor-hygiene-directory',
+                activeTarget: '/street-vendor-hygiene-directory',
+                label: t('nav.streetFoodHygieneDirectory', 'Street Food Hygiene & Support'),
                 icon: Store,
               })}
 

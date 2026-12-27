@@ -517,6 +517,7 @@ const WbKanyashreePathwaysPage = lazy(() => import('./pages/WbKanyashreePathways
 const MpBirthCorrectionGuidePage = lazy(() => import('./pages/MpBirthCorrectionGuidePage'));
 const WeighbridgeMeasurementGuidePage = lazy(() => import('./pages/WeighbridgeMeasurementGuidePage'));
 const WeighbridgeCalibrationWorkspace = lazy(() => import('./pages/WeighbridgeCalibrationWorkspace'));
+const StreetFoodHygieneDirectoryPage = lazy(() => import('./pages/StreetFoodHygieneDirectoryPage'));
 const PdsWeighingScaleTrackerPage = lazy(() => import('./pages/PdsWeighingScaleTrackerPage'));
 const PackagedGoodsEvidenceWorkspace = lazy(() => import('./pages/PackagedGoodsEvidenceWorkspace'));
 const MarketAuctionTransparencyPage = lazy(() => import('./pages/MarketAuctionTransparencyPage'));
@@ -1377,6 +1378,9 @@ function AppRoot() {
                             <Route path="/drip-pricing-audit" element={<DarkPatternsWorkspace />} />
                             <Route path="/ccpa-redressal" element={<DarkPatternsWorkspace />} />
                             <Route path="/street-vendor-workspace" element={<StreetVendorWorkspace />} />
+                            <Route path="/street-vendor-hygiene-directory" element={<StreetFoodHygieneDirectoryPage />} />
+                            <Route path="/vendor-hygiene-training" element={<StreetFoodHygieneDirectoryPage />} />
+                            <Route path="/street-food-municipal-support" element={<StreetFoodHygieneDirectoryPage />} />
                             <Route path="/municipal-hawker-stall-allocation-notice-guide" element={<HawkerStallAllocationGuide />} />
                             <Route path="/vendor-eviction-immunity" element={<StreetVendorWorkspace />} />
                             <Route path="/public-playground-equipment-safety-report" element={<PlaygroundSafetyReportWorkspace />} />
