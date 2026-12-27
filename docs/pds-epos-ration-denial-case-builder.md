@@ -1,19 +1,20 @@
-# Public Distribution System (PDS) ePoS Transaction Failure and Ration Denial Case Builder (#4307)
+# Public Distribution System (PDS) ePoS Transaction Failure and Ration Denial Case Builder (#4287 / #4307)
 
 ## 1. Repository Reconnaissance & Existing Overlap
 
-Before implementing #4307, existing PDS/NFSA routes, components, services, and data contracts were audited and preserved untouched to avoid regressions and merge conflicts:
+Before implementing #4287 / #4307 (and re-auditing #4287 against `origin/main`), existing PDS/NFSA routes, components, services, and data contracts were audited and preserved untouched to avoid regressions and merge conflicts:
 
 | Area | Existing Asset | Reuse / Boundary Decision |
 |------|----------------|---------------------------|
-| NFSA entitlement & Section 15/16 drafter | `src/pages/NfsaRationWorkspace.jsx` (`/nfsa-ration-workspace`), `src/services/nfsaRationService.js`, `src/services/nfsaRationStorage.js` | Focuses on PHH/AAY quota calculation and Section 8 FSA draft petitions. Does **not** provide a multi-state versioned source catalog, configurable freshness gating, EXIF-stripped local evidence inventory, public zero-PII correction queue, or server-side Clerk RBAC maintainer review. Kept untouched. |
+| NFSA entitlement & Section 15/16 drafter | `src/pages/NfsaRationWorkspace.jsx` (`/nfsa-ration-workspace`), `src/services/nfsaRationService.js`, `src/services/nfsaRationStorage.js` | Focuses on PHH/AAY quota calculation and Section 8 FSA draft petitions. Does **not** provide a multi-state versioned source catalog, configurable freshness gating, EXIF-stripped local evidence inventory, public zero-PII correction/appeal queue, or server-side Clerk RBAC maintainer review. Kept untouched. |
 | ONORC portability guide | `src/pages/RationPortabilityTroubleshooter.jsx` (`/ration-portability-troubleshooter`), `src/pages/OneNationOneRationCardPortabilityWorkspace.jsx` | Simple checklist walkthroughs for portability troubleshooting. Kept untouched. |
 | Fair Price Shop board & contract | `src/data/pdsContract.js`, `src/data/pdsShops.js`, `api/_lib/handlers/pds-review.js`, `api/_lib/handlers/pds-observations.js` | Shop directory/monitoring with `pdsMonitorReviews`. Kept untouched. |
-| Ration denial evidence helper | `src/services/rationDenialEvidenceService.js` | Lightweight issue #3583 helper. Kept untouched. |
+| PDS weighing scale verification tracker | `src/pages/PdsWeighingScaleTrackerPage.jsx` (`/pds-weighing-scale-tracker`) | Legal Metrology weighing-scale calibration and verification mark tracker (#6122). Cross-linked and kept untouched. |
+| Ration denial evidence helper & shop grievance guide | `src/services/rationDenialEvidenceService.js`, `src/features/public-distribution-ration-shop-grievance-tracker/`, `src/features/ration-card-member-addition-deletion-guide/` | Focused single-topic guides/helpers (#3583, #6392, #6385). Kept untouched. |
 | Inspection disclosure viewer | `src/pages/PdsInspectionDisclosureViewer.jsx` (`/pds-inspection-disclosure`) | Checklist viewer for shop inspections. Kept untouched. |
 | Auth & role model | `src/context/AuthContext.jsx`, `src/services/roleService.js`, `api/_lib/handlers/agent-approval-inbox.js` (`defaultVerifyApprovalActor`) | Reused directly. Roles come strictly from Clerk `publicMetadata.role`, never email or display name. |
 | Security & safety | `src/utils/safeContent.js` (`sanitizePlainText`, `safeHttpUrl`), `api/_lib/abuseGuard.js` (`createRateLimiter`, `createSingleFlight`, `clientKey`) | Reused directly. Zero `dangerouslySetInnerHTML`, `innerHTML`, or `document.write`. |
-| Localization & theme | `src/context/LanguageContext.jsx`, `src/components/common/UntranslatedBadge.jsx`, `src/components/common/StandardPageHeader.jsx` | Interface labels added to `src/locales/en.json`. Official source records stay English with `UntranslatedBadge` shown on non-English locales. |
+| Localization & theme | `src/context/LanguageContext.jsx`, `src/components/common/UntranslatedBadge.jsx`, `src/components/common/StandardPageHeader.jsx`, `src/utils/translationCoverage.js` | Interface labels added to `en.json`, `hi.json`, `bn.json`, and `ta.json` with plain-language toggle (`subtitlePlain`). Official source records stay English with `UntranslatedBadge` shown on non-English locales. |
 | Firestore rules | `firebase/firestore.rules` | Added server-only (`allow read, write: if false`) rules for `pdsEposSourceReviews`, `pdsEposCorrectionReports`, and `pdsEposReviewAudit`. Private drafts stay strictly browser-local / owner-only. |
 
 ## 2. End-to-End User Journey, Roles & Boundaries
@@ -23,13 +24,13 @@ Before implementing #4307, existing PDS/NFSA routes, components, services, and d
   - Route alias: `/ration-denial-case-builder`
   - API base: `/api/pds-epos-case-builder`
 - **Roles:**
-  1. **Guest / Anonymous Citizen:** Builds case timelines and observations, maps official authorities across central/state/district/municipal/institutional tiers, searches verified/stale/conflicting sources, validates/strips receipt image metadata locally, saves/clears browser drafts (no account required), exports reviewed checklists/summaries, and queues zero-PII record correction requests.
+  1. **Guest / Anonymous Citizen:** Builds case timelines and observations, maps official authorities across central/state/district/municipal/institutional tiers, searches verified/stale/conflicting sources, validates/strips receipt image metadata locally, saves/clears browser drafts (no account required), exports reviewed checklists/summaries, and queues zero-PII record correction requests or automated-classification appeals.
   2. **Signed-in Citizen:** Same capabilities with local draft storage scoped to `user.id` so shared browser profiles cannot read each other's drafts.
-  3. **Maintainer (`admin` in Clerk `publicMetadata.role`):** Accesses `/api/pds-epos-case-builder/reviews`, `/audit`, and `POST /review` (server-side verified JWT + optional jurisdiction scope) to approve, mark `conflicting` (`correct`), retire, or reopen records with mandatory reasons and optimistic concurrency checks (`409`).
+  3. **Maintainer (`admin` in Clerk `publicMetadata.role`):** Accesses `/api/pds-epos-case-builder/reviews`, `/audit`, `POST /review`, and `POST /correction-decision` (server-side verified JWT + optional jurisdiction scope) to approve, correct (including field updates with diff tracking), retire, or reopen records and resolve/dismiss/escalate pending corrections/appeals with mandatory reasons and optimistic concurrency checks (`409`).
 - **Outputs:**
-  - Neutral **reported observation** summary (distinguished clearly from verified findings).
+  - Neutral **reported observation** summary (distinguished clearly from verified findings), with an inline shortcut to appeal any automated observation or authority route mapping.
   - Step-by-step authority route map with explicit external-link markers `(leaves Civic Help Setu)`.
-  - Separated **Official requirement**, **Explanatory tip**, and **Maintainer note** cards.
+  - Separated **Official requirement**, **Explanatory tip**, **Community observation (unverified)**, and **Maintainer note** cards.
   - Editable plain-text summary + TXT/JSON/Print export preserving source context — strictly gated behind user review checkbox.
 - **Boundaries:**
   - Never asks for passwords, OTPs, PINs, payment credentials, Aadhaar, full ration card numbers, phone numbers, names, faces, or residential addresses.
@@ -53,16 +54,16 @@ Before implementing #4307, existing PDS/NFSA routes, components, services, and d
 
 ## 4. Provenance, Freshness Intervals & Moderation Policy
 
-- **Versioned schema:** Every record carries `id` (`PDS-<AREA>-<BODY>-<NNN>`), `schemaVersion` (`1.0.0`), `recordVersion`, `authorityLevel`, `category`, `jurisdiction`, `source` (`title`, `issuingAuthority`, `jurisdiction`, `url`, `publicationDate`, `lastVerifiedDate`), `verificationStatus`, `freshnessTier`, `officialRequirement`, `explanatoryTip`, `maintainerNote`, and `limitationNotice`.
+- **Versioned schema:** Every record carries `id` (`PDS-<AREA>-<BODY>-<NNN>`), `schemaVersion` (`1.0.0`), `recordVersion`, `authorityLevel`, `category`, `jurisdiction`, `source` (`title`, `issuingAuthority`, `jurisdiction`, `url`, `publicationDate`, `lastVerifiedDate`), `verificationStatus`, `freshnessTier`, `officialRequirement`, `explanatoryTip`, `communityObservation`, `maintainerNote`, and `limitationNotice`.
 - **Freshness tiers (`src/constants/pdsEposCase.js`):**
   - `epos_portal_status`: **30 days**
   - `state_grievance_portal`: **60 days**
   - `helpline_directory`: **90 days**
   - `statutory_rules`: **180 days**
-- **Stale & conflict gating:** Records past their tier threshold or carrying missing/invalid/future verification dates return `isStale: true` and `canPresentAsCurrentVerified: false`, preventing them from appearing as current verified facts.
+- **Stale & conflict gating:** Records past their tier threshold or carrying missing/invalid/future verification dates return `isStale: true` and `canPresentAsCurrentVerified: false`, preventing them from appearing as current verified facts. Ingestion validation rejects future `publicationDate`, `effectiveDate`, and `lastVerifiedDate` values.
 - **No-guess policy:** Uninspected gazette publication dates are stored as `null` rather than guessed.
-- **Duplicate prevention:** `importPdsEposSourceBatch()` rejects invalid entries and duplicate stable IDs without overwriting existing records.
-- **Moderation & audit policy:** Public corrections (`POST /corrections`) are rate-limited, single-flight deduplicated, zero-PII validated, and queued as `pending_review`. Only server-verified `admin` maintainers within jurisdiction scope can transition record status, with mandatory 5–400 character reasons, optimistic revision locking (`409`), timestamps, reviewer attribution, and append-only audit logs.
+- **Duplicate prevention:** `importPdsEposSourceBatch()` rejects invalid entries and duplicate stable IDs (case-insensitive) without overwriting existing records.
+- **Moderation & audit policy:** Public corrections and classification appeals (`POST /corrections`) are rate-limited, single-flight deduplicated, zero-PII validated, and queued as `pending_review`. Only server-verified `admin` maintainers within jurisdiction scope can transition record status, update source fields, or resolve/dismiss/escalate pending items (`POST /correction-decision`), with mandatory 5–400 character reasons, optimistic revision locking (`409`), timestamps, reviewer attribution, field-level `changes` diffs, and jurisdiction-filtered append-only audit logs.
 - **Update ownership:** Civic Help Setu food-security maintainers review `epos_portal_status` records monthly, state portals bi-monthly, helplines quarterly, and statutory frameworks semi-annually.
 
 ## 5. Privacy, Evidence Handling & Known Limitations

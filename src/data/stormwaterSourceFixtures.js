@@ -189,4 +189,22 @@ export const STORMWATER_EDGE_FIXTURES = Object.freeze({
     observedAt: '2026-12-24T10:00',
     description: 'Contact 9876543210 or test@example.com, Aadhaar 1234 5678 9012, PAN ABCDE1234F, MH 01 AB 1234, password: secret123',
   }),
+
+  invalidJurisdictionRecord: Object.freeze({
+    id: 'FIX-BADJUR-009',
+    version: '1.0.0',
+    title: 'Record with Invalid Jurisdiction Scope',
+    issuingAuthority: 'Sample Urban Body',
+    authorityLevel: 'municipal',
+    category: 'stormwater_drainage_ops',
+    jurisdiction: { scope: 'unknown_tier', state: 'All States / UTs', district: null, municipality: '', ward: null },
+    url: 'https://pgportal.gov.in/',
+    publicationDate: '2026-10-01',
+    lastVerifiedDate: '2026-12-20',
+    freshnessTier: 'municipal_grievance',
+    verificationStatus: 'unverified',
+  }),
+
+  piiPaymentCredentialsText:
+    'Send receipt to resident@okicici or card 4532 1234 5678 9012, IFSC SBIN0001234.',
 });

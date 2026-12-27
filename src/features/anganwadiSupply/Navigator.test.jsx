@@ -1,124 +1,259 @@
 // @vitest-environment jsdom
 import { act } from 'react';
 import { createRoot } from 'react-dom/client';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
-import { it, expect, vi, afterEach } from 'vitest';
-import routes from '../../learn/routes/anganwadi-supply-monitor';
-import { privateImage } from '../challanReview/files';
-let root;
-const actor = vi.hoisted(() => ({ user: null }));
-vi.mock('../../context/AuthContext', () => ({ useOptionalAuth: () => actor }));
-afterEach(() => {
-  if (root) act(() => root.unmount());
-  actor.user = null;
-  document.body.replaceChildren();
-  vi.unstubAllGlobals();
-});
-async function mount(fetcher = vi.fn(async () => ({ ok: false }))) {
-  vi.stubGlobal('fetch', fetcher);
-  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
-  const { default: Navigator } = await routes[0].load();
-  const host = document.createElement('div');
-  document.body.append(host);
-  root = createRoot(host);
-  await act(async () =>
-    root.render(
-      <MemoryRouter>
-        <Navigator />
-      </MemoryRouter>,
-    ),
-  );
-  return host;
-}
-function change(node, value) {
-  act(() => {
-    node.value = value;
-    node.dispatchEvent(new Event('change', { bubbles: true }));
-  });
-}
-function click(host, text) {
-  act(() => [...host.querySelectorAll('button')].find((b) => b.textContent === text).click());
-}
-it('announces failures and separates comparisons across states and accounts', async () => {
-  const fetcher = vi.fn(async () => ({ ok: false }));
-  const host = await mount(fetcher);
-  expect(host.querySelector('[role=status]').textContent).toContain('unavailable');
-  const city = host.querySelector('select');
-  change(city, 'HP');
-  const plan = host.querySelector('.awc-supply-plan');
-  for (const el of plan.querySelectorAll('input,select,textarea'))
-    expect(el.labels.length).toBeGreaterThan(0);
-  const link = plan.querySelector('select');
-  change(link, 'Unavailable');
-  expect(plan.querySelector('[role=status]').textContent).toContain('service');
-  const approve = [...plan.querySelectorAll('[type=checkbox]')].at(-1);
-  act(() => approve.click());
-  expect(plan.querySelector('button').disabled).toBe(false);
-  change(link, 'Available');
-  expect(plan.querySelector('button').disabled).toBe(true);
-  change(city, 'UP');
-  expect(link.value).toBe('Unknown');
-  change(city, 'HP');
-  expect(link.value).toBe('Available');
-  expect(fetcher).toHaveBeenCalledTimes(1);
-  actor.user = { id: 'another' };
-  const { default: Navigator } = await routes[0].load();
-  await act(async () =>
-    root.render(
-      <MemoryRouter>
-        <Navigator />
-      </MemoryRouter>,
-    ),
-  );
-  change(host.querySelector('select'), 'HP');
-  expect(host.querySelector('.awc-supply-plan select').value).toBe('Unknown');
-  click(host, 'Reset filters');
-  expect(host.querySelectorAll('article')).toHaveLength(6);
-});
-it('restores inventory with current references and rejects wrong city', async () => {
-  const { blank } = await import('./plan');
-  const host = await mount(async () => ({
-    ok: true,
-    json: async () => ({ 'up-report': { state: 'approved', revision: 0 } }),
-  }));
-  expect(host.textContent).toContain('Partial review');
-  expect(host.querySelector('a[href="https://jansunwai.up.nic.in/"]')).toBeTruthy();
-  change(host.querySelector('select'), 'UP');
-  const input = host.querySelector('input[accept=".json"]');
-  const data = { ...blank, area: 'UP', items: ['Dated notice'], references: ['example.com'] };
-  const file = {
-    name: 'plan.json',
-    size: 850,
-    type: 'application/json',
-    text: async () => JSON.stringify(data),
-  };
-  Object.defineProperty(input, 'files', { value: [file] });
-  await act(async () => input.dispatchEvent(new Event('change', { bubbles: true })));
-  expect(host.querySelector('pre').textContent).toContain('[x] Dated notice');
-  expect(host.querySelector('pre').textContent).not.toContain('example.com');
-  expect(host.querySelector('.awc-supply-plan button').disabled).toBe(true);
-  data.area = 'HP';
-  await act(async () => input.dispatchEvent(new Event('change', { bubbles: true })));
-  expect(host.textContent).toContain('Cannot restore');
-  await expect(privateImage(new File(['x'], 'test.png', { type: 'text/plain' }))).rejects.toThrow();
-});
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { LanguageProvider } from '../../context/LanguageContext';
+import { NetworkProvider } from '../../context/NetworkContext';
+import Navigator from './Navigator';
+import AnganwadiSourceReviewQueue from './AnganwadiSourceReviewQueue';
 
-it('keeps keyboard focus in filter order and announces the filtered count', async () => {
-  const host = await mount();
-  const controls = [
-    ...host.querySelectorAll('.awc-supply-filters select,.awc-supply-filters input'),
-  ];
-  expect(controls.map((el) => el.labels[0].textContent.trim().split('·')[0].slice(0, 4))).toEqual([
-    'Stat',
-    'Cate',
-    'Sear',
-  ]);
-  for (const control of controls) {
-    control.focus();
-    expect(document.activeElement).toBe(control);
-    expect(control.tabIndex).toBe(0);
-  }
-  change(controls[0], 'HP');
-  change(controls[1], 'Services');
-  expect(host.querySelector('[role=status]').textContent).toContain('1 result');
+const mockAuth = vi.hoisted(() => ({
+  user: null,
+  getSessionToken: vi.fn(async () => null),
+}));
+
+vi.mock('../../context/AuthContext', () => ({
+  useAuth: () => mockAuth,
+  useOptionalAuth: () => mockAuth,
+  AuthProvider: ({ children }) => children,
+}));
+
+function renderStatic(props = {}) {
+  return renderToStaticMarkup(
+    <MemoryRouter>
+      <LanguageProvider>
+        <NetworkProvider>
+          <Navigator skipLiveFetch {...props} />
+        </NetworkProvider>
+      </LanguageProvider>
+    </MemoryRouter>
+  );
+}
+
+describe('Anganwadi Supply Navigator — integration, accessibility & recovery states', () => {
+  let root;
+
+  beforeEach(() => {
+    mockAuth.user = null;
+    vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+    if (typeof localStorage !== 'undefined') localStorage.clear();
+  });
+
+  afterEach(() => {
+    if (root) {
+      act(() => root.unmount());
+      root = null;
+    }
+    document.body.replaceChildren();
+    vi.unstubAllGlobals();
+  });
+
+  it('renders single h1, non-submission/zero-child-PII notices, keyboard tablist, and external link disclosure', () => {
+    const html = renderStatic({ initialTab: 'builder' });
+    expect((html.match(/<h1\b/g) || []).length).toBe(1);
+    expect(html).toContain('Anganwadi Service Delivery &amp; Nutrition Supply Monitoring Navigator');
+    expect(html).toContain('does NOT submit complaints');
+    expect(html).toContain('Zero child-health or personal data');
+    expect(html).toContain('role="tablist"');
+    expect((html.match(/role="tab"/g) || []).length).toBe(4);
+    expect(html).toContain('aria-live="polite"');
+    expect(html).toContain('role="tabpanel"');
+    expect(html).toContain('target="_blank"');
+    expect(html).toContain('rel="noopener noreferrer"');
+    expect(html).toContain('leaves Civic Help Setu');
+    expect(html).toContain('Reported observation (not a verified finding)');
+  });
+
+  it('pairs form labels cleanly and preserves separated source cards & appeal form on Sources tab', () => {
+    const htmlBuilder = renderStatic({ initialTab: 'builder' });
+    for (const id of [
+      'awc-issue-type',
+      'awc-state',
+      'awc-beneficiary-group',
+      'awc-schedule-source',
+      'awc-observed-status',
+      'awc-centre-account',
+      'awc-observation-date',
+    ]) {
+      expect(htmlBuilder, `for="${id}"`).toContain(`for="${id}"`);
+      expect(htmlBuilder, `id="${id}"`).toContain(`id="${id}"`);
+    }
+
+    const htmlSources = renderStatic({ initialTab: 'sources' });
+    expect(htmlSources).toContain('Official requirement:');
+    expect(htmlSources).toContain('Explanatory tip:');
+    expect(htmlSources).toContain('Maintainer note:');
+    expect(htmlSources).toContain('Match explanation:');
+    expect(htmlSources).toContain('Report a Source Error or Appeal Automated Routing');
+    expect(htmlSources).toContain('AWC-IN-NCPCR-007');
+    expect(htmlSources).toContain('Outside routine supply scope');
+  });
+
+  it('explains retention & remaining exposure on Evidence tab and gates exports behind review on Summary tab', () => {
+    const htmlEv = renderStatic({ initialTab: 'evidence' });
+    expect(htmlEv).toContain('Retention &amp; Sharing Policy:');
+    expect(htmlEv).toContain('visible pixels');
+    expect(htmlEv).toContain('PDF internal metadata');
+    expect(htmlEv).toContain('Preparation Checklist');
+    expect(htmlEv).toContain('Save draft locally');
+
+    const htmlSum = renderStatic({ initialTab: 'summary' });
+    expect(htmlSum).toContain('Editable Preparation Summary');
+    expect(htmlSum).toContain('I have reviewed this summary');
+    expect(htmlSum).toContain('Maintainer Review Restricted');
+    expect((htmlSum.match(/disabled=""/g) || []).length).toBeGreaterThanOrEqual(4);
+  });
+
+  it('denies Maintainer Review UI to citizens even with an admin-like email address', () => {
+    mockAuth.user = { id: 'citizen-1', email: 'admin@wcd.gov.in', role: 'citizen' };
+    const html = renderToStaticMarkup(<AnganwadiSourceReviewQueue />);
+    expect(html).toContain('Maintainer Review Restricted');
+    expect(html).not.toContain('Record review decision');
+  });
+
+  it('supports keyboard tablist navigation, empty/reset filter context preservation, and 503/network recovery states', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => ({
+        ok: false,
+        status: 503,
+        json: async () => ({ error: 'Store unavailable' }),
+      }))
+    );
+
+    const host = document.createElement('div');
+    document.body.append(host);
+    root = createRoot(host);
+    await act(async () => {
+      root.render(
+        <MemoryRouter>
+          <LanguageProvider>
+            <NetworkProvider>
+              <Navigator />
+            </NetworkProvider>
+          </LanguageProvider>
+        </MemoryRouter>
+      );
+    });
+
+    // 503 recovery banner remains usable with bundled catalog
+    expect(host.querySelector('[role="status"]').textContent).toContain('server_error');
+
+    // Keyboard ArrowRight switches tabs cleanly and moves focus
+    const tabs = [...host.querySelectorAll('[role="tab"]')];
+    act(() => {
+      tabs[0].focus();
+      tabs[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    });
+    expect(tabs[1].getAttribute('aria-selected')).toBe('true');
+    expect(document.activeElement).toBe(tabs[1]);
+
+    // Filter to empty state and reset without losing context
+    const searchInput = host.querySelector('#awc-filter-query');
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+    act(() => {
+      setter.call(searchInput, 'zzzznonexistentterm');
+      searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    expect(host.textContent).toContain('No matching official records found');
+
+    const resetBtn = [...host.querySelectorAll('button')].find((b) =>
+      b.textContent.includes('Reset filters')
+    );
+    act(() => resetBtn.click());
+    expect(host.querySelectorAll('article').length).toBeGreaterThan(5);
+  });
+
+  it('prevents cross-user access to saved drafts on the same browser profile', async () => {
+    mockAuth.user = { id: 'user-one', role: 'citizen' };
+    const host = document.createElement('div');
+    document.body.append(host);
+    root = createRoot(host);
+
+    await act(async () => {
+      root.render(
+        <MemoryRouter>
+          <LanguageProvider>
+            <NetworkProvider>
+              <Navigator skipLiveFetch />
+            </NetworkProvider>
+          </LanguageProvider>
+        </MemoryRouter>
+      );
+    });
+
+    // Switch to Evidence tab and save a draft for user-one
+    act(() => host.querySelector('#awc-tab-evidence').click());
+    const notes = host.querySelector('#awc-user-notes');
+    const setVal = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set;
+    act(() => {
+      setVal.call(notes, 'Private user-one centre check note');
+      notes.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    const saveBtn = [...host.querySelectorAll('button')].find((b) =>
+      b.textContent.includes('Save draft locally')
+    );
+    act(() => saveBtn.click());
+
+    // Switch user to user-two
+    mockAuth.user = { id: 'user-two', role: 'citizen' };
+    await act(async () => {
+      root.render(
+        <MemoryRouter>
+          <LanguageProvider>
+            <NetworkProvider>
+              <Navigator skipLiveFetch initialTab="evidence" />
+            </NetworkProvider>
+          </LanguageProvider>
+        </MemoryRouter>
+      );
+    });
+
+    expect(host.querySelector('#awc-user-notes').value).toBe('');
+  });
+
+  it('supports editing summary text, gates export buttons until reviewed, and handles network/offline recovery states', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => {
+        throw new Error('Network down');
+      })
+    );
+
+    const host = document.createElement('div');
+    document.body.append(host);
+    root = createRoot(host);
+    await act(async () => {
+      root.render(
+        <MemoryRouter>
+          <LanguageProvider>
+            <NetworkProvider>
+              <Navigator initialTab="summary" />
+            </NetworkProvider>
+          </LanguageProvider>
+        </MemoryRouter>
+      );
+    });
+
+    expect(host.querySelector('[role="status"]').textContent).toContain('network_error');
+
+    const textarea = host.querySelector('#awc-summary-textarea');
+    const setVal = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set;
+    act(() => {
+      setVal.call(textarea, 'Edited summary with verified source context preserved.');
+      textarea.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    expect(textarea.value).toBe('Edited summary with verified source context preserved.');
+
+    const copyBtn = [...host.querySelectorAll('button')].find((b) =>
+      b.textContent.includes('Copy summary')
+    );
+    expect(copyBtn.disabled).toBe(true);
+
+    const reviewCheckbox = host.querySelector('#awc-panel-summary input[type="checkbox"]');
+    act(() => reviewCheckbox.click());
+    expect(copyBtn.disabled).toBe(false);
+  });
 });

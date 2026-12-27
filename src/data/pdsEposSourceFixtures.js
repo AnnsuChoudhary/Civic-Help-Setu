@@ -177,6 +177,56 @@ export const PDS_EPOS_EDGE_FIXTURES = Object.freeze({
 
   unavailableAuthorityState: 'Lakshadweep',
 
+  missingLastVerified: {
+    id: 'PDS-TEST-MISSVER-009',
+    schemaVersion: PDS_EPOS_SCHEMA_VERSION,
+    recordVersion: 1,
+    title: 'Missing Last-Verified Date Fixture',
+    authorityLevel: 'state',
+    category: 'state_grievance_portal',
+    jurisdiction: { scope: 'state', state: 'Goa', district: null, municipality: null },
+    source: {
+      title: 'Missing Verified Date Source',
+      issuingAuthority: 'Test Food Dept',
+      jurisdiction: 'Goa',
+      url: 'https://nfsa.gov.in/',
+      publicationDate: null,
+      lastVerifiedDate: null,
+    },
+    verificationStatus: 'verified',
+    freshnessTier: 'state_grievance_portal',
+    supportedIssueTypes: ['biometric_auth_failure'],
+    officialRequirement: 'Missing verification date test.',
+    explanatoryTip: 'Tip.',
+    maintainerNote: 'Note.',
+    limitationNotice: 'Verification date missing.',
+  },
+
+  unverifiedRecord: {
+    id: 'PDS-TEST-UNVER-010',
+    schemaVersion: PDS_EPOS_SCHEMA_VERSION,
+    recordVersion: 1,
+    title: 'Unverified Source Fixture',
+    authorityLevel: 'state',
+    category: 'epos_transaction_portal',
+    jurisdiction: { scope: 'state', state: 'Odisha', district: null, municipality: null },
+    source: {
+      title: 'Unverified ePoS Link',
+      issuingAuthority: 'Test Food Dept',
+      jurisdiction: 'Odisha',
+      url: 'https://nfsa.gov.in/',
+      publicationDate: null,
+      lastVerifiedDate: '2026-12-20',
+    },
+    verificationStatus: 'unverified',
+    freshnessTier: 'epos_portal_status',
+    supportedIssueTypes: ['epos_connectivity_outage'],
+    officialRequirement: 'Pending verification test.',
+    explanatoryTip: 'Tip.',
+    maintainerNote: 'Note.',
+    limitationNotice: 'Awaiting maintainer verification.',
+  },
+
   duplicateBatch: [
     {
       id: 'PDS-TEST-DUP-008',
