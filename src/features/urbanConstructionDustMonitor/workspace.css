@@ -1,0 +1,405 @@
+/* Mobile-first, accessible stylesheet for Urban Construction Dust Mitigation Monitor (#6481). */
+
+.ucdm-page {
+  padding: 1.5rem 1rem 3rem;
+  color: var(--text-primary, #0f172a);
+}
+
+.ucdm-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.ucdm-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ucdm-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.ucdm-inline-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary, #334155);
+}
+
+.ucdm-inline-control select,
+.ucdm-inline-control input,
+.ucdm-field input,
+.ucdm-field select,
+.ucdm-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-main, #cbd5e1);
+  background: var(--bg-surface, #ffffff);
+  color: var(--text-primary, #0f172a);
+  font: inherit;
+  min-height: 40px;
+}
+
+.ucdm-inline-control select,
+.ucdm-inline-control input {
+  width: auto;
+}
+
+.ucdm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.85rem;
+  min-height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--border-main, #cbd5e1);
+  background: var(--bg-surface, #ffffff);
+  color: var(--text-primary, #0f172a);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ucdm-btn--primary {
+  background: var(--accent-main, #0369a1);
+  border-color: var(--accent-main, #0369a1);
+  color: #ffffff;
+}
+
+.ucdm-btn--danger {
+  border-color: #b91c1c;
+  color: #991b1b;
+}
+
+.ucdm-btn:focus-visible,
+.ucdm-tab:focus-visible,
+.ucdm-field input:focus-visible,
+.ucdm-field select:focus-visible,
+.ucdm-field textarea:focus-visible,
+.ucdm-inline-control select:focus-visible,
+.ucdm-inline-control input:focus-visible,
+.ucdm-page a:focus-visible {
+  outline: 3px solid var(--accent-main, #0284c7);
+  outline-offset: 2px;
+}
+
+.ucdm-banner {
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border-main, #cbd5e1);
+  background: var(--glass-bg, #f8fafc);
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+
+.ucdm-banner--warning {
+  border-color: #b45309;
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.ucdm-banner--info {
+  border-color: #0369a1;
+  background: rgba(56, 189, 248, 0.1);
+}
+
+.ucdm-banner--success {
+  border-color: #047857;
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.ucdm-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.85rem;
+}
+
+.ucdm-metric-card {
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  background: var(--bg-surface, #ffffff);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.ucdm-metric-value {
+  font-size: 1.65rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.ucdm-metric-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary, #475569);
+}
+
+.ucdm-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  border-bottom: 1px solid var(--border-light, #e2e8f0);
+  padding-bottom: 0.5rem;
+}
+
+.ucdm-tab {
+  padding: 0.55rem 0.9rem;
+  min-height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--border-light, #e2e8f0);
+  background: var(--bg-surface, #ffffff);
+  color: var(--text-primary, #0f172a);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ucdm-tab[aria-selected='true'] {
+  background: var(--accent-main, #0369a1);
+  border-color: var(--accent-main, #0369a1);
+  color: #ffffff;
+}
+
+.ucdm-card {
+  border: 1px solid var(--border-light, #cbd5e1);
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  background: var(--bg-surface, #ffffff);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ucdm-card h2,
+.ucdm-card h3,
+.ucdm-card h4,
+.ucdm-card h5,
+.ucdm-card p {
+  margin: 0;
+}
+
+.ucdm-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.ucdm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.95rem;
+}
+
+.ucdm-filters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.85rem;
+  align-items: end;
+}
+
+.ucdm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ucdm-field label {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.ucdm-field-error {
+  color: #b91c1c;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.ucdm-chip {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-main, #cbd5e1);
+  background: var(--glass-bg, #f1f5f9);
+}
+
+.ucdm-chip--sample {
+  border-style: dashed;
+}
+
+.ucdm-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.ucdm-badge--verified {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: #047857;
+  color: #065f46;
+}
+
+.ucdm-badge--warning {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: #b45309;
+  color: #92400e;
+}
+
+.ucdm-badge--danger {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: #b91c1c;
+  color: #991b1b;
+}
+
+.ucdm-badge--citizen {
+  background: rgba(100, 116, 139, 0.14);
+  border-color: #475569;
+  color: #1e293b;
+}
+
+.ucdm-muted {
+  color: var(--text-secondary, #475569);
+  font-size: 0.9rem;
+}
+
+.ucdm-warning-text {
+  color: #92400e;
+  background: rgba(245, 158, 11, 0.12);
+  border-left: 3px solid #b45309;
+  padding: 0.45rem 0.65rem;
+  border-radius: 4px;
+  font-size: 0.88rem;
+}
+
+.ucdm-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--text-secondary, #475569);
+  border-top: 1px solid var(--border-light, #e2e8f0);
+  padding-top: 0.55rem;
+}
+
+.ucdm-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.92rem;
+}
+
+.ucdm-split-counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.6rem;
+}
+
+.ucdm-count-box {
+  border: 1px solid var(--border-light, #cbd5e1);
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.ucdm-count-box--citizen {
+  border-style: dashed;
+  background: rgba(100, 116, 139, 0.08);
+}
+
+.ucdm-count-value {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.ucdm-count-label {
+  font-size: 0.78rem;
+  color: var(--text-secondary, #475569);
+}
+
+.ucdm-subpanel {
+  border-top: 1px solid var(--border-light, #e2e8f0);
+  padding-top: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ucdm-action-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.ucdm-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.9rem;
+}
+
+.ucdm-checkbox input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+}
+
+.ucdm-summary-pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: var(--glass-bg, #f8fafc);
+  border: 1px solid var(--border-light, #cbd5e1);
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 0.84rem;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ucdm-page * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media print {
+  .ucdm-toolbar,
+  .ucdm-tablist,
+  .ucdm-btn,
+  .ucdm-filters-grid {
+    display: none !important;
+  }
+  .ucdm-card {
+    break-inside: avoid;
+    border: 1px solid #334155;
+  }
+}
