@@ -188,10 +188,8 @@ export default function ContributorCertificateCard({
               <dd>{certificate.issueDate}</dd>
             </div>
             <div>
-              <dt>Verified Record</dt>
-              <dd>
-                {certificate.score} pts · {certificate.qualifyingMergedPRs} merged PR(s)
-              </dd>
+              <dt>{certificate.evidenceLabel || 'Verified Record'}</dt>
+              <dd>{certificate.evidenceValue || `${certificate.score} pts · ${certificate.qualifyingMergedPRs} merged PR(s)`}</dd>
             </div>
 {certificate.digest && <div>
               <dt>Integrity Digest</dt>
