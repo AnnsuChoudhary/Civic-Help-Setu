@@ -1,3 +1,4 @@
+import EventRoads from '../features/eventRoads/EventRoads';
 import { useCallback, useEffect, useState } from 'react';
 import HeritageRepair from '../features/heritageRepair/HeritageRepair';
 import NoticeCalendar from '../features/noticeCalendar/NoticeCalendar';
@@ -131,6 +132,7 @@ export default function PublicNoticeArchiveWorkspace() {
         </p>
       </header>
 
+      <EventRoads offline={isOffline} />
       <NoticeCalendar offline={isOffline} />
       <HeritageRepair offline={isOffline} />
 
