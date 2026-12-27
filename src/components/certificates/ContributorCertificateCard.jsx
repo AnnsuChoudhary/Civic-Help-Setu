@@ -6,7 +6,12 @@ import {
   RefreshCw,
   Eye,
   ExternalLink,
-  ShieldCheck
+  ShieldCheck,
+  GitCommitHorizontal,
+  Medal,
+  Sparkles,
+  Trophy,
+  Star
 } from 'lucide-react';
 import { buildQrMatrix } from '../../services/profileQrService.js';
 import {
@@ -40,9 +45,11 @@ const STATUS_META = Object.freeze({
   }
 });
 
+const BADGE_ICONS = [GitCommitHorizontal, Sparkles, Medal, Trophy, ShieldCheck, Star];
+
 /**
- * Accessible, responsive, print-ready Contributor Certificate card.
- * Reuses `buildQrMatrix` to render a crisp vector QR SVG without raw HTML injection.
+ * Accessible, responsive, print-ready contributor certificate.
+ * Each earned commit milestone receives its own visual medal.
  */
 export default function ContributorCertificateCard({
   certificate,
@@ -104,9 +111,7 @@ export default function ContributorCertificateCard({
       aria-label={`${certificate.projectName || PROJECT_NAME} ${certificate.rankLabel} certificate for ${displayName}`}
     >
       <div className="cc-ribbon" aria-hidden="true" />
-
       <div className="cc-inner">
-        {/* Non-valid watermarks / banners */}
         {certificate.status !== CERTIFICATE_STATUS.VALID && (
           <div className={`cc-banner ${statusInfo.className}`} role="status">
             <StatusIcon size={16} aria-hidden="true" />
@@ -119,94 +124,69 @@ export default function ContributorCertificateCard({
           </div>
         )}
 
-        {/* Header */}
         <header className="cc-header">
           <div className="cc-brand">
-            <span className="cc-brand-icon" aria-hidden="true">
-              <ShieldCheck size={22} />
-            </span>
+            <span className="cc-brand-icon" aria-hidden="true"><ShieldCheck size={23} /></span>
             <div>
               <p className="cc-project-name">{certificate.projectName || PROJECT_NAME}</p>
-              <p className="cc-project-sub">Open-Source Community Recognition</p>
+              <p className="cc-project-sub">Open-source community recognition</p>
             </div>
           </div>
-
           <span className={`cc-status-chip ${statusInfo.className}`}>
             <StatusIcon size={14} aria-hidden="true" />
             <span>{statusInfo.label.split(' — ')[0]}</span>
           </span>
         </header>
 
-        {/* Main certificate body */}
         <div className="cc-body">
+          <p className="cc-eyebrow">A record of meaningful work</p>
           <h2 className="cc-title">Certificate of Contribution</h2>
-
-          <div className="cc-rank-badge">
-            <Award size={16} aria-hidden="true" />
-            <span>{certificate.rankLabel}</span>
-          </div>
-
-          <p className="cc-presented">This certificate is awarded to</p>
-
+          <div className="cc-rank-badge"><Award size={17} aria-hidden="true" /><span>{certificate.rankLabel}</span></div>
+          <p className="cc-presented">Proudly presented to</p>
           <p className="cc-recipient">{displayName}</p>
-
           <p className="cc-handle-row">
-            {isCustomDisplay ? 'Public GitHub identity: ' : 'Verified GitHub identity: '}
-            <a
-              href={githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="cc-handle-link"
-            >
-              @{certificate.githubUsername}
-              <ExternalLink size={13} aria-hidden="true" />
+            {isCustomDisplay ? 'Public GitHub identity:' : 'GitHub identity:'}
+            <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="cc-handle-link">
+              @{certificate.githubUsername}<ExternalLink size={13} aria-hidden="true" />
             </a>
             <span className="cc-sep" aria-hidden="true">·</span>
             <span>Cycle {certificate.cycleId}</span>
           </p>
-
           <p className="cc-statement">{certificate.recognitionStatement}</p>
 
           {Array.isArray(certificate.verifiedBadges) && certificate.verifiedBadges.length > 0 && (
-            <ul className="cc-badges-list" aria-label="Verified badges earned">
-              {certificate.verifiedBadges.map((badge) => (
-                <li key={badge} className="cc-badge-pill">{badge}</li>
-              ))}
-            </ul>
+            <section className="cc-achievements" aria-label="Earned contribution milestone badges">
+              <div className="cc-achievements-heading">
+                <span>Milestones unlocked</span>
+                <span>{certificate.verifiedBadges.length} earned</span>
+              </div>
+              <ul className="cc-badges-list">
+                {certificate.verifiedBadges.map((badge, index) => {
+                  const BadgeIcon = BADGE_ICONS[index % BADGE_ICONS.length];
+                  const label = typeof badge === 'string' ? badge : badge.label;
+                  const detail = typeof badge === 'string' ? 'Verified commit milestone' : badge.detail;
+                  return (
+                    <li key={label} className={`cc-badge-medal cc-badge-medal-${index % 6}`}>
+                      <span className="cc-badge-medal-icon"><BadgeIcon size={18} aria-hidden="true" /></span>
+                      <span className="cc-badge-medal-copy"><strong>{label}</strong><small>{detail || 'Verified commit milestone'}</small></span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
           )}
         </div>
 
-        {/* Footer metadata & QR */}
         <footer className="cc-footer">
           <dl className="cc-meta-grid">
-            <div>
-              <dt>Certificate ID</dt>
-              <dd className="cc-mono">{certificate.certificateId}</dd>
-            </div>
-            <div>
-              <dt>Issue Date</dt>
-              <dd>{certificate.issueDate}</dd>
-            </div>
-            <div>
-              <dt>{certificate.evidenceLabel || 'Verified Record'}</dt>
-              <dd>{certificate.evidenceValue || `${certificate.score} pts · ${certificate.qualifyingMergedPRs} merged PR(s)`}</dd>
-            </div>
-{certificate.digest && <div>
-              <dt>Integrity Digest</dt>
-              <dd className="cc-mono cc-digest" title={certificate.digest}>
-                {String(certificate.digest).slice(0, 26)}…
-              </dd>
-            </div>}
+            <div><dt>Certificate ID</dt><dd className="cc-mono">{certificate.certificateId}</dd></div>
+            <div><dt>Issue date</dt><dd>{certificate.issueDate}</dd></div>
+            <div><dt>{certificate.evidenceLabel || 'Verified Record'}</dt><dd>{certificate.evidenceValue || `${certificate.score} pts · ${certificate.qualifyingMergedPRs} merged PR(s)`}</dd></div>
+            {certificate.digest && <div><dt>Integrity digest</dt><dd className="cc-mono cc-digest" title={certificate.digest}>{String(certificate.digest).slice(0, 26)}…</dd></div>}
           </dl>
-
           {qrMatrix && (
             <div className="cc-qr-box">
-              <svg
-                className="cc-qr-svg"
-                viewBox={`0 0 ${qrMatrix.size} ${qrMatrix.size}`}
-                role="img"
-                aria-label={`QR code linking to verification page for certificate ${certificate.certificateId}`}
-              >
+              <svg className="cc-qr-svg" viewBox={`0 0 ${qrMatrix.size} ${qrMatrix.size}`} role="img" aria-label={`QR code linking to verification page for certificate ${certificate.certificateId}`}>
                 <rect width={qrMatrix.size} height={qrMatrix.size} fill="#ffffff" />
                 <path d={qrMatrix.path} fill="#0f172a" />
               </svg>
@@ -215,11 +195,12 @@ export default function ContributorCertificateCard({
           )}
         </footer>
 
-        <div className="cc-owner-acknowledgement"><span className="cc-owner-script">Esha Jha</span><strong>Esha Jha</strong><small>Repository Owner · Civic Help Setu</small></div>
-
-        <p className="cc-disclaimer">
-          {certificate.nonAccreditationNotice || NON_ACCREDITATION_NOTICE}
-        </p>
+        <div className="cc-owner-acknowledgement">
+          <span className="cc-owner-script" aria-hidden="true">Esha Jha</span>
+          <strong>Esha Jha</strong>
+          <small>Repository Owner · Civic Help Setu</small>
+        </div>
+        <p className="cc-disclaimer">{certificate.nonAccreditationNotice || NON_ACCREDITATION_NOTICE}</p>
       </div>
     </article>
   );
