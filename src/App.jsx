@@ -643,6 +643,7 @@ const CivicIssueCategoryGuidePage = lazy(() => import('./pages/CivicIssueCategor
 const AccessibilityBarrierSlaDashboard = lazy(() => import('./pages/AccessibilityBarrierSlaDashboard'));
 const WaterbodyRestorationWorkspace = lazy(() => import('./pages/WaterbodyRestorationWorkspace'));
 const WaterbodySafetyDirectoryWorkspace = lazy(() => import('./pages/WaterbodySafetyDirectoryWorkspace'));
+const CommunityPondEncroachmentPage = lazy(() => import('./pages/CommunityPondEncroachmentPage'));
 const TreePlantationSurvivalWorkspace = lazy(() => import('./pages/TreePlantationSurvivalWorkspace'));
 const ParkMaintenanceScheduleWorkspace = lazy(() => import('./pages/ParkMaintenanceScheduleWorkspace'));
 const ParkEquipmentRepairBoard = lazy(() => import('./pages/ParkEquipmentRepairBoard'));
@@ -1629,6 +1630,9 @@ function AppRoot() {
                             <Route path="/waterbody-safety-directory" element={<WaterbodySafetyDirectoryWorkspace />} />
                             <Route path="/waterbody-recreation-notices" element={<WaterbodySafetyDirectoryWorkspace />} />
                             <Route path="/waterbody-access-restrictions" element={<WaterbodySafetyDirectoryWorkspace />} />
+                            <Route path="/community-pond-encroachment" element={<CommunityPondEncroachmentPage />} />
+                            <Route path="/pond-encroachment-evidence" element={<CommunityPondEncroachmentPage />} />
+                            <Route path="/pond-restoration-follow-up" element={<CommunityPondEncroachmentPage />} />
                             <Route path="/tree-plantation-survival" element={<TreePlantationSurvivalWorkspace />} />
                             <Route path="/rti-fee-payment-receipt-troubleshooter" element={<RtiFeePaymentWorkspace />} />
                             <Route path="/green-asset-registry" element={<TreePlantationSurvivalWorkspace />} />

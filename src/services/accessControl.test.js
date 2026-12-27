@@ -77,6 +77,7 @@ import { createPlannedShutdownGovernanceEngine } from './plannedShutdownMonitorS
 import { createWaterbodySafetyGovernanceEngine } from './waterbodySafetyService';
 import { createMediationGovernanceEngine } from './mediationDirectoryService';
 import { createStreetFoodHygieneGovernanceEngine } from './streetFoodHygieneService';
+import { createPondGovernanceEngine } from './communityPondEncroachmentService';
 import { createAnimalBiteReferralGovernanceEngine } from './animalBiteReferralService';
 
 const memoryStorage = () => {
@@ -290,6 +291,18 @@ const CALLS = {
     }),
   'streetFoodHygiene.audit': () =>
     createStreetFoodHygieneGovernanceEngine({ enforceClientPermission: true }).getAuditLog(),
+  'pondEncroachment.flag': () =>
+    createPondGovernanceEngine().flagRecordIssue('rec-nat-jalshakti', {
+      issueType: 'stale',
+      note: 'Portal source due for re-verification.',
+    }),
+  'pondEncroachment.review': () =>
+    createPondGovernanceEngine().reviewRecord('rec-nat-jalshakti', {
+      action: 'mark_stale',
+      reviewerNote: 'Marked stale pending scheduled review.',
+    }),
+  'pondEncroachment.audit': () =>
+    createPondGovernanceEngine().getAuditLog(),
   'animalBiteReferral.review': () =>
     createAnimalBiteReferralGovernanceEngine({ enforceClientPermission: true }).reviewRecord({
       recordId: 'abr-nat-nhm-portal',
@@ -317,6 +330,7 @@ const CITIZEN_ALLOWED_ACTIONS = new Set([
   'flood.report.submit',
   'flood.route.advisory',
   'flood.route.read',
+  'pondEncroachment.flag',
 ]);
 const GATED_OUTSIDE_SERVICE_ACTIONS = new Set([
   'agentMemory.admin',
@@ -330,6 +344,7 @@ const GATED_OUTSIDE_SERVICE_ACTIONS = new Set([
   'flood.report.submit',
   'flood.route.advisory',
   'flood.route.read',
+  'pondEncroachment.flag',
 ]);
 
 const outcome = (fn) => {

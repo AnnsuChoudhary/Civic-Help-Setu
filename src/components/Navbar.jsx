@@ -127,6 +127,11 @@ const PATH_ALIASES = {
     '/waterbody-recreation-notices',
     '/waterbody-access-restrictions',
   ],
+  '/community-pond-encroachment': [
+    '/community-pond-encroachment',
+    '/pond-encroachment-evidence',
+    '/pond-restoration-follow-up',
+  ],
   '/mediation-directory': [
     '/mediation-directory',
     '/mediation-suitability',
@@ -463,6 +468,7 @@ const EXPLORE_LINKS = [
   { to: '/product-safety-workspace', labelKey: 'nav.productSafety', fallback: 'Product Safety & Regulator Routing', icon: ShieldAlert },
   { to: '/consumer-facilitation-directory', labelKey: 'nav.consumerFacilitationDirectory', fallback: 'Consumer Facilitation Directory', icon: Scale },
   { to: '/waterbody-safety-directory', labelKey: 'nav.waterbodySafetyDirectory', fallback: 'Waterbody Safety & Access Notices', icon: Droplets },
+  { to: '/community-pond-encroachment', labelKey: 'nav.communityPondEncroachment', fallback: 'Community Pond Encroachment Evidence', icon: Droplets },
   { to: '/utility-meter-evidence', labelKey: 'nav.utilityMeterEvidence', fallback: 'Meter & Estimated Bill Evidence', icon: ReceiptText },
   { to: '/planned-shutdown-monitor', labelKey: 'nav.plannedShutdownMonitor', fallback: 'Planned Shutdown & Restoration Monitor', icon: MonitorCheck },
   { to: '/up-heatwave-relief', labelKey: 'nav.heatwaveRelief', fallback: 'UP Heatwave & Cooling Map', icon: Sun },
