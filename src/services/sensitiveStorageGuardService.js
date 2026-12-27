@@ -913,6 +913,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Stored locally per user/guest scope; supports immediate per-user clear and full purge on consent withdrawal',
     consentRequired: true,
     description: 'Per-user isolated midday meal availability/menu/hygiene observation draft, follow-up chronology, and evidence metadata inventory (zero student names, class/roll numbers, parent phones, national IDs, raw files, passwords, or OTPs)'
+  },
+  'chs_footpath_resolution_v1': {
+    owner: 'Features/FootpathResolutionPlanner',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Stored locally per user/guest scope; supports immediate per-user clear and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Per-user isolated footpath link-by-link sketch, detour accessibility checks, checklist state, and stripped-evidence metadata inventory (zero national IDs, PAN, phones, personal emails, passwords, OTPs, or raw image bytes)'
   }
 };
 

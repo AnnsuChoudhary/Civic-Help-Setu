@@ -868,6 +868,7 @@ export function createApiDispatcher({
       "contributor-recognition-nominations",
       "civic-source-freshness-prediction",
       "counter-journey",
+      "footpath-resolution",
       "handwritten-intake",
       "import-batches",
       "neighbourhood-resource-exchange",

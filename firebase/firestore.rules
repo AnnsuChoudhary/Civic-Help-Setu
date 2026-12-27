@@ -898,6 +898,18 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // Footpath encroachment & accessible walking route resolution planner (#4296 / #4316): server API only.
+    // Private citizen drafts remain strictly browser-local per user scope (zero names, phones, addresses, or raw files).
+    match /footpathResolutionReviews/{recordId} {
+      allow read, write: if false;
+    }
+    match /footpathResolutionCorrections/{receiptCode} {
+      allow read, write: if false;
+    }
+    match /footpathResolutionAudit/{auditId} {
+      allow read, write: if false;
+    }
+
     // ---------- everything else ----------
     match /{document=**} {
       allow read, write: if false;
