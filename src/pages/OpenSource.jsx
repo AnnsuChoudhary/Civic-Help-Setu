@@ -21,6 +21,7 @@ import {
 
 import ContributorWelcomeJourney from '../components/community/ContributorWelcomeJourney';
 import LiveContributorsSection from '../components/community/LiveContributorsSection';
+import CommunityAppreciationWall from '../components/community/CommunityAppreciationWall';
 import ContributorPortfolioShowcase from '../components/community/ContributorPortfolioShowcase';
 import './OpenSource.css';
 
@@ -379,6 +380,7 @@ const OpenSource = () => {
 
         <LiveContributorsSection />
 
+        <CommunityAppreciationWall />
 
         <div className="os-hero-actions" style={{ justifyContent: 'center', marginTop: '1.5rem' }}>
           <Link to="/contributor-certificates" className="os-btn os-btn-primary">
@@ -392,12 +394,9 @@ const OpenSource = () => {
         </div>
 
         <ContributorGraphics />
-      </section>
 
-      {/* VERIFIED CONTRIBUTOR CARDS & PORTFOLIOS (#6558) */}
-      <section className="os-contributors-wrapper">
+        {/* VERIFIED CONTRIBUTOR CARDS & PORTFOLIOS (#6558) */}
         <ContributorPortfolioShowcase />
-
       </section>
 
       {/* LOCAL SETUP */}
