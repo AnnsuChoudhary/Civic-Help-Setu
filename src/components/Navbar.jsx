@@ -197,6 +197,10 @@ const PATH_ALIASES = {
     '/public-weighbridge-calibration',
     '/weighbridge-complaint-guide',
   ],
+  '/packaged-goods-evidence-guide': [
+    '/packaged-goods-evidence-guide',
+    '/legal-metrology-packaged-goods',
+  ],
   '/market-auction-transparency': [
     '/market-auction-transparency',
     '/mandi-auction-transparency',
@@ -428,6 +432,7 @@ const EXPLORE_LINKS = [
   { to: '/cremation-booking-fee-audit', label: 'Cremation Fee & Receipt Audit', icon: ReceiptText },
   { to: '/crematorium-environmental-compliance', labelKey: 'nav.crematoriumEnvironmentalHub', fallback: 'Crematorium Environmental Information', icon: ShieldCheck },
   { to: '/weighbridge-calibration-guide', labelKey: 'nav.weighbridgeCalibration', fallback: 'Weighbridge & Market Measurement', icon: Scale },
+  { to: '/packaged-goods-evidence-guide', labelKey: 'nav.packagedGoodsGuide', fallback: 'Packaged Goods Overcharge & Short-Weight', icon: ReceiptText },
   { to: '/market-auction-transparency', labelKey: 'nav.marketAuctionTransparency', fallback: 'Market Auction & Trader Licence', icon: Store },
   { to: '/inland-port-customs-directory', labelKey: 'nav.inlandPortCustoms', fallback: 'Inland Port Customs Directory', icon: Landmark },
   { to: '/agricultural-procurement-dispute', labelKey: 'nav.agriculturalProcurementDispute', fallback: 'Agricultural Procurement Dispute Builder', icon: Wheat },
@@ -1533,6 +1538,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 activeTarget: '/weighbridge-calibration-guide',
                 label: t('nav.weighbridgeCalibration', 'Weighbridge & Market Measurement'),
                 icon: Scale,
+              })}
+
+              {renderNavLink({
+                to: '/packaged-goods-evidence-guide',
+                activeTarget: '/packaged-goods-evidence-guide',
+                label: t('nav.packagedGoodsGuide', 'Packaged Goods Overcharge & Short-Weight'),
+                icon: ReceiptText,
               })}
 
               {renderNavLink({

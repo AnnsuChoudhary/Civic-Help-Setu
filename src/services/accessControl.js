@@ -118,6 +118,8 @@ export const PERMISSIONS = {
   'consumerFacilitation.audit': { roles: ['admin'], resource: 'chs_consumer_facilitation_v1', description: 'Inspect hash-chained consumer facilitation directory moderation audit logs' },
   'weighbridgeCalibration.review': { roles: ['admin'], resource: 'chs_weighbridge_calibration_v1', description: 'Approve, request correction, reject, ingest, or retire weighbridge calibration sources and submissions' },
   'weighbridgeCalibration.audit': { roles: ['admin'], resource: 'chs_weighbridge_calibration_v1', description: 'Read weighbridge calibration source moderation audit logs' },
+  'packagedGoodsGuide.review': { roles: ['admin'], resource: 'chs_packaged_goods_evidence_v1', description: 'Approve, request correction, reject, supersede, or ingest Legal Metrology packaged goods sources and flags' },
+  'packagedGoodsGuide.audit': { roles: ['admin'], resource: 'chs_packaged_goods_evidence_v1', description: 'Read Legal Metrology packaged goods source moderation audit logs' },
   'busPassNavigator.review': { roles: ['admin'], resource: 'chs_bus_pass_navigator_v1', description: 'Approve, request correction, reject, ingest, or retire bus pass sources and submissions' },
   'busPassNavigator.audit': { roles: ['admin'], resource: 'chs_bus_pass_navigator_v1', description: 'Read bus pass source moderation audit logs' },
   'communityHallDispute.review': { roles: ['admin'], resource: 'chs_community_hall_dispute_v1', description: 'Approve, request correction, reject, ingest, or retire community hall booking and fee sources' },
