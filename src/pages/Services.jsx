@@ -101,6 +101,7 @@ const UTILITY_LINKS = [
   { to: '/inland-waterways', label: 'Inland Waterway Terminals & Cargo Notices' },
   { to: '/drainage-catchment-audit', label: 'Drainage Catchment & Desilting Audit' },
   { to: '/public-childcare-explorer', label: 'Public Childcare & Inspection Explorer' },
+  { to: '/anganwadi-supply-navigator', label: 'Anganwadi Service Delivery & Nutrition Supply Navigator' },
   { to: '/school-midday-meal-oversight', label: 'School Midday Meal Quality & Delivery Oversight Portal' },
   { to: '/cemetery-navigator', label: 'Cemetery Land Record & Grievance Navigator' },
   { to: '/data-quality-lineage', label: 'Data Quality & Version Lineage' },
