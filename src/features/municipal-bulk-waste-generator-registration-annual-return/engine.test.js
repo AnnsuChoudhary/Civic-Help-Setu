@@ -1,16 +1,104 @@
-import {describe,expect,it} from 'vitest';
-import {FEATURE} from './data.js';
-import {buildPreparationSummary,filterTasks,getProgress,normalize,readDraft,sourceFreshness,sourcesToCsv,summarizeSources,validateSource} from './engine.js';
-describe(`${FEATURE.title} workspace helpers`,()=>{
- it('normalizes text for case-insensitive search',()=>expect(normalize('  OFFICIAL Notice ')).toBe('official notice'));
- it('filters by text and group',()=>{const tasks=[{id:'a',label:'Appointment portal',group:'Before'},{id:'b',label:'Fee details',group:'Costs'}];expect(filterTasks(tasks,'portal')).toHaveLength(1);expect(filterTasks(tasks,'','Costs')[0].id).toBe('b');});
- it('calculates total and mandatory progress',()=>expect(getProgress([{id:'a',required:true},{id:'b',required:false}],['a'])).toMatchObject({complete:1,percent:50,requiredComplete:1}));
- it('handles an empty checklist',()=>expect(getProgress([],[]).percent).toBe(0));
- it('requires authority, jurisdiction, title and HTTPS',()=>{expect(validateSource({url:'http://bad'}).valid).toBe(false);expect(validateSource({authority:'Dept',jurisdiction:'State',title:'Notice',url:'https://example.gov.in'}).valid).toBe(true);});
- it('identifies stale, unverified and superseded sources',()=>{expect(sourceFreshness({url:'https://x',verifiedAt:'2020-01-01'})).toBe('stale');expect(sourceFreshness({url:'https://x',status:'superseded'})).toBe('superseded');});
- it('summarizes an empty source register',()=>expect(summarizeSources([])).toEqual({current:0,stale:0,unverified:0,superseded:0}));
- it('recovers from invalid saved JSON',()=>expect(readDraft({getItem:()=>'{bad'},'k')).toEqual({checked:[],sources:[],notes:''}));
- it('protects CSV formula prefixes',()=>expect(sourcesToCsv([{authority:'=cmd'}])).toContain("'=cmd"));
- it('exports a clearly non-official preparation summary',()=>expect(buildPreparationSummary(FEATURE,{checked:[],sources:[],notes:''})).toContain('not an official confirmation'));
- it('includes a substantive feature checklist',()=>expect(FEATURE.tasks.length).toBeGreaterThanOrEqual(18));
+import { describe, expect, it } from 'vitest';
+import { FEATURE } from './data.js';
+import {
+  buildPreparationSummary,
+  filterTasks,
+  getProgress,
+  normalize,
+  readDraft,
+  sourceFreshness,
+  sourcesToCsv,
+  summarizeSources,
+  validateSource,
+} from './engine.js';
+
+describe('feature workspace helpers', () => {
+  it('normalizes text for case-insensitive search', () => {
+    expect(normalize('  OFFICIAL Notice ')).toBe('official notice');
+  });
+
+  it('filters checklist items by text and group', () => {
+    const tasks = [
+      { id: 'a', label: 'Appointment portal', group: 'Before' },
+      { id: 'b', label: 'Fee details', group: 'Costs' },
+    ];
+    expect(filterTasks(tasks, 'portal')).toHaveLength(1);
+    expect(filterTasks(tasks, '', 'Costs')[0].id).toBe('b');
+  });
+
+  it('calculates total and required progress', () => {
+    const tasks = [{ id: 'a', required: true }, { id: 'b', required: false }];
+    expect(getProgress(tasks, ['a'])).toMatchObject({
+      complete: 1,
+      percent: 50,
+      requiredComplete: 1,
+    });
+  });
+
+  it('handles an empty checklist', () => {
+    expect(getProgress([], []).percent).toBe(0);
+  });
+
+  it('requires authority, jurisdiction, title and HTTPS', () => {
+    expect(validateSource({ url: 'http://bad.example' }).valid).toBe(false);
+    expect(validateSource({
+      authority: 'Department',
+      jurisdiction: 'State',
+      title: 'Official notice',
+      url: 'https://example.gov.in',
+    }).valid).toBe(true);
+  });
+
+  it('rejects URLs containing embedded credentials', () => {
+    const result = validateSource({
+      authority: 'Department',
+      jurisdiction: 'State',
+      title: 'Official notice',
+      url: 'https://user:secret@example.gov.in',
+    });
+    expect(result.valid).toBe(false);
+  });
+
+  it('identifies stale, unverified and superseded sources', () => {
+    expect(sourceFreshness({ url: 'https://example.gov.in', verifiedAt: '2020-01-01' })).toBe('stale');
+    expect(sourceFreshness({ url: 'https://example.gov.in', status: 'superseded' })).toBe('superseded');
+    expect(sourceFreshness({ url: 'https://example.gov.in' })).toBe('unverified');
+  });
+
+  it('summarizes an empty source register', () => {
+    expect(summarizeSources([])).toEqual({
+      current: 0,
+      stale: 0,
+      unverified: 0,
+      superseded: 0,
+    });
+  });
+
+  it('recovers from invalid saved JSON', () => {
+    expect(readDraft({ getItem: () => '{bad' }, 'draft')).toEqual({
+      checked: [],
+      sources: [],
+      notes: '',
+    });
+  });
+
+  it('protects CSV formula prefixes and uses real line breaks', () => {
+    const csv = sourcesToCsv([{ authority: '=formula' }, { authority: 'safe' }]);
+    expect(csv).toContain("'=formula");
+    expect(csv.split('\n')).toHaveLength(3);
+  });
+
+  it('exports a clearly non-official preparation summary', () => {
+    const summary = buildPreparationSummary(FEATURE, {
+      checked: [],
+      sources: [],
+      notes: '',
+    });
+    expect(summary).toContain('not an official confirmation');
+    expect(summary).toContain(FEATURE.title);
+  });
+
+  it('includes a substantive feature checklist', () => {
+    expect(FEATURE.tasks.length).toBeGreaterThanOrEqual(18);
+  });
 });
