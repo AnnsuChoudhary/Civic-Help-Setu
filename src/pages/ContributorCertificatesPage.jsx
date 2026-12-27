@@ -111,7 +111,7 @@ export default function ContributorCertificatesPage() {
           <h1>Every commit helps build a better civic experience.</h1>
           <p>
             Live contributor recognition for <a href={REPO_URL} target="_blank" rel="noreferrer">{REPO_OWNER}/{REPO_NAME} <ExternalLink size={13} aria-hidden="true" /></a>.
-            Commit counts, contribution totals, certificates, and badges are based only on GitHub's repository contributor records. Pull requests are not used for scoring or displayed here.
+            Commit counts, contribution totals, certificates, and badges are calculated exclusively from GitHub's repository contributor records.
           </p>
           <div className="ccp-hero-actions">
             <a className="ccp-btn ccp-btn-primary" href={REPO_URL + '/graphs/contributors'} target="_blank" rel="noreferrer"><GitCommitHorizontal size={17} /> View contribution graph</a>
