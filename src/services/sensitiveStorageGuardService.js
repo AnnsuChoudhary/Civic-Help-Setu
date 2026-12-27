@@ -857,6 +857,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Only stored when explicit device-local consent is enabled; supports clear, sanitized export, and full purge on consent withdrawal',
     consentRequired: true,
     description: 'Consent-gated sanitized apprenticeship certificate verification and correction checklist, masked references, provider-change metadata, and acknowledgement chronology (zero national IDs, PAN, bank/IFSC, passwords, OTPs, or certificate QR secrets)'
+  },
+  'chs_streetlight_monitor_v1': {
+    owner: 'Features/StreetlightRepairMonitor',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Stored locally per user/guest scope; supports JSON export, immediate per-user clear, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Per-user isolated ward streetlight failure cell chronology, accessibility concern tags, checklist state, and stripped-evidence metadata inventory (zero names, phones, emails, Aadhaar, passwords, OTPs, or raw unstripped files)'
   }
 };
 
