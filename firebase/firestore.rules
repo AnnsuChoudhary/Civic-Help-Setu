@@ -886,6 +886,18 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // Streetlight failure mapping and repair service-level monitor (#4294): server API only.
+    // Private resident ward drafts remain strictly browser-local per user scope.
+    match /streetlightMonitorReviews/{recordId} {
+      allow read, write: if false;
+    }
+    match /streetlightMonitorCorrections/{receiptCode} {
+      allow read, write: if false;
+    }
+    match /streetlightMonitorAudit/{auditId} {
+      allow read, write: if false;
+    }
+
     // School midday meal quality & delivery oversight portal (#4289 / #4309): server API only.
     // Private citizen drafts remain strictly browser-local per user scope (zero student PII or raw files).
     match /schoolMealOversightReviews/{recordId} {
