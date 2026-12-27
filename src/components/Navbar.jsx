@@ -732,6 +732,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
   const [isOpen, setIsOpen] = useState(
     defaultOpen !== undefined ? defaultOpen : initialOpen
   );
+  const [avatarFailed, setAvatarFailed] = useState(false);
 
   const [showOfflineModal, setShowOfflineModal] = useState(false);
   const [showSosModal, setShowSosModal] = useState(false);
@@ -742,6 +743,10 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
   const menuButtonRef = useRef(null);
 
   const { user, logout } = useAuth();
+
+  useEffect(() => {
+    setAvatarFailed(false);
+  }, [user?.imageUrl]);
   const { theme, toggleTheme } = useTheme();
   const { t } = useLanguage();
   const { isOnline } = useNetwork();
@@ -1202,10 +1207,11 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                   borderBottom: '1px solid var(--border-main)',
                 }}
               >
-                {user.imageUrl ? (
+                {user.imageUrl && !avatarFailed ? (
                   <img
                     src={user.imageUrl}
                     alt=""
+                    onError={() => setAvatarFailed(true)}
                     style={{
                       width: '42px',
                       height: '42px',
