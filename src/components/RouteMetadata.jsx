@@ -50,6 +50,7 @@ const ROUTE_METADATA = [
   { test: /^\/(?:portal-outage-directory|alternate-service-channels)\/?$/, title: 'Official Portal Outage Notice & Alternate Service Channel Directory | Civic Help Setu', description: 'Review source-attributed portal outage notices, jurisdiction boundaries, freshness flags, and authorized alternate service channels with a privacy-safe preparation checklist.' },
   { test: /^\/(?:university-affiliation-monitor|college-recognition-monitor|services\/university-affiliation-monitor)\/?$/, title: 'University Affiliated College Recognition & Course Intake Change Monitor | Civic Help Setu', description: 'Compare provisional affiliation and final recognition, inspect course intake changes, order dates, historical versions, and official regulator portals before admission.' },
   { test: /^\/(?:lpg-delivery-subsidy-guide|lpg-subsidy-troubleshooting)\/?$/, title: 'LPG Delivery Exception & Subsidy Status Troubleshooting Guide | Civic Help Setu', description: 'Separate LPG delivery, booking, e-KYC account validation, and subsidy issues using plain-language checklists, jurisdiction-separated sources, and official channels.' },
+  { test: /^\/unorganised-worker-scheme-resolution\/?$/, title: 'Unorganised Worker Scheme Enrollment & Duplicate Profile Resolution | Civic Help Setu', description: 'Understand published unorganised worker registration steps, compare non-sensitive profile snapshots for duplicate risk, review jurisdiction-separated sources, and print a redacted summary.' },
 ];
 
 const WORKSPACE_ROUTE_LABELS = Object.freeze({
