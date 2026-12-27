@@ -181,6 +181,12 @@ const PATH_ALIASES = {
     '/childcare-facility-explorer',
     '/services/public-childcare-explorer',
   ],
+  '/school-midday-meal-oversight': [
+    '/school-midday-meal-oversight',
+    '/school-meal-oversight',
+    '/services/school-midday-meal-oversight',
+    '/learn/school-meal-oversight',
+  ],
   '/patient-rights-workflow': [
     '/patient-rights-workflow',
     '/medical-record-access-workflow',
@@ -540,6 +546,7 @@ const EXPLORE_LINKS = [
   { to: '/public-veterinary-hospital-vaccination-camp-guide', label: 'Public Veterinary Hospital Service and Livestock Vaccination Camp Enquiry', icon: HeartPulse },
   { to: '/unorganised-worker-profile-update', label: 'Unorganised Worker Profile Update', icon: BookOpen },
   { to: '/unorganised-worker-welfare', labelKey: 'workerWelfareJourney.navLabel', fallback: 'Worker Welfare Pathway Guide', icon: BookOpen },
+  { to: '/unorganised-worker-scheme-resolution', label: 'Worker Scheme Enrollment & Duplicate Resolution', icon: BookOpen },
   { to: '/noise-pollution-workspace', label: 'Noise Pollution & Curfew', icon: Volume2 },
   { to: '/solid-waste-workspace', label: 'Solid Waste & NGT', icon: Recycle },
   { to: '/msw-route-reconciliation', label: 'MSW Collection Route Reconciliation & Missed-Pickup', icon: Recycle },
@@ -549,9 +556,11 @@ const EXPLORE_LINKS = [
   { to: '/clinical-establishment-explorer', label: 'Clinical Establishment & Facility Explorer', icon: HeartPulse },
   { to: '/apprenticeship-compliance-explorer', label: 'Apprenticeship Compliance & Training Quality Explorer', icon: School },
   { to: '/public-childcare-explorer', activeTarget: '/public-childcare-explorer', label: 'Public Childcare & Inspection Explorer', icon: HeartHandshake },
+  { to: '/school-midday-meal-oversight', labelKey: 'nav.schoolMealOversight', fallback: 'School Midday Meal Oversight', icon: School },
   { to: '/patient-rights-workflow', label: 'Patient Rights & Medical Record Access', icon: HeartPulse },
   { to: '/medicine-price-control', label: 'Medicine Price-Control & Essential Drugs', icon: HeartPulse },
   { to: '/construction-worker-benefit-tracker', label: 'Construction Worker Benefit Tracker', icon: BookOpen },
+  { to: '/bocw-benefit-reconciliation', label: 'Construction Worker Renewal & Cess Benefit Navigator', icon: BookOpen },
   { to: '/learn/discharge-continuity-simulator', labelKey: 'nav.dischargeContinuitySimulator', fallback: 'Discharge Continuity Simulator', icon: HeartPulse },
   { to: '/outbreak-info-simulator', labelKey: 'nav.outbreakSimulator', fallback: 'Outbreak Info Simulator', icon: Radio },
   { to: '/electricity-consumer-workspace', label: 'Electricity & Consumer Rights', icon: Zap },
@@ -732,6 +741,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
   const [isOpen, setIsOpen] = useState(
     defaultOpen !== undefined ? defaultOpen : initialOpen
   );
+  const [avatarFailed, setAvatarFailed] = useState(false);
 
   const [showOfflineModal, setShowOfflineModal] = useState(false);
   const [showSosModal, setShowSosModal] = useState(false);
@@ -742,6 +752,10 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
   const menuButtonRef = useRef(null);
 
   const { user, logout } = useAuth();
+
+  useEffect(() => {
+    setAvatarFailed(false);
+  }, [user?.imageUrl]);
   const { theme, toggleTheme } = useTheme();
   const { t } = useLanguage();
   const { isOnline } = useNetwork();
@@ -1202,10 +1216,11 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                   borderBottom: '1px solid var(--border-main)',
                 }}
               >
-                {user.imageUrl ? (
+                {user.imageUrl && !avatarFailed ? (
                   <img
                     src={user.imageUrl}
                     alt=""
+                    onError={() => setAvatarFailed(true)}
                     style={{
                       width: '42px',
                       height: '42px',
@@ -1698,6 +1713,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/school-midday-meal-oversight',
+                activeTarget: '/school-midday-meal-oversight',
+                label: t('nav.schoolMealOversight', 'School Midday Meal Oversight'),
+                icon: School,
+              })}
+
+              {renderNavLink({
                 to: '/community-facilities',
                 label: 'Community Facilities',
                 icon: Home,
@@ -2145,6 +2167,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/construction-worker-benefit-tracker',
                 activeTarget: '/construction-worker-benefit-tracker',
                 label: 'Construction Worker Benefit Tracker',
+                icon: BookOpen,
+              })}
+              {renderNavLink({
+                to: '/bocw-benefit-reconciliation',
+                activeTarget: '/bocw-benefit-reconciliation',
+                label: 'Construction Worker Renewal & Cess Benefit Navigator',
                 icon: BookOpen,
               })}
 
