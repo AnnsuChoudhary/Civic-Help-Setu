@@ -1,7 +1,7 @@
 /**
  * Versioned constants, enumerations, freshness policies, and privacy notices
- * for the Public Distribution System entitlement exception and dealer grievance
- * preparation workspace (#4307, #5444).
+ * for the Public Distribution System (PDS) ePoS Transaction Failure and Ration
+ * Denial Case Builder (#4287, #4307, #5444).
  *
  * Shared between browser components and the serverless API handler (Node ESM safe).
  */
@@ -305,6 +305,69 @@ export const CORRECTION_REASON_LABELS = Object.freeze({
   other_factual_error: 'Other factual error (no personal data)',
 });
 
+export const SUBMISSION_KINDS = Object.freeze([
+  'source_correction',
+  'classification_appeal',
+]);
+
+export const SUBMISSION_KIND_LABELS = Object.freeze({
+  source_correction: 'Source record correction',
+  classification_appeal: 'Automated classification appeal',
+});
+
+export const APPEAL_TARGETS = Object.freeze([
+  'discrepancy_observation',
+  'authority_route_mapping',
+  'consumer_scope_boundary',
+  'freshness_or_status',
+]);
+
+export const APPEAL_TARGET_LABELS = Object.freeze({
+  discrepancy_observation: 'Discrepancy / transaction observation note',
+  authority_route_mapping: 'Mapped authority or escalation route',
+  consumer_scope_boundary: 'NFSA vs consumer forum scope boundary',
+  freshness_or_status: 'Verification status or freshness classification',
+});
+
+export const CORRECTION_RESOLUTIONS = Object.freeze([
+  'resolved',
+  'dismissed',
+  'escalated',
+]);
+
+export const CORRECTION_RESOLUTION_LABELS = Object.freeze({
+  resolved: 'Mark resolved',
+  dismissed: 'Dismiss',
+  escalated: 'Escalate',
+});
+
+export const USER_JOURNEY_STEPS = Object.freeze([
+  {
+    id: 'discover',
+    tabId: 'builder',
+    title: '1. Discover & Document',
+    detail: 'Capture ePoS errors, fallback status, and quantities without entering personal IDs.',
+  },
+  {
+    id: 'authorities',
+    tabId: 'sources',
+    title: '2. Verify Authorities & Sources',
+    detail: 'Check central, state, district, vigilance, and FPS duties with freshness tags.',
+  },
+  {
+    id: 'prepare',
+    tabId: 'evidence',
+    title: '3. Prepare Evidence & History',
+    detail: 'Validate receipts locally (EXIF stripped where supported) and save a scoped draft.',
+  },
+  {
+    id: 'submit',
+    tabId: 'summary',
+    title: '4. Review, Export & Follow Up',
+    detail: 'Edit and review your summary, then submit directly on the official external portal.',
+  },
+]);
+
 export const DEFAULT_CHECKLIST_TEMPLATE = Object.freeze([
   {
     id: 'chk_date_time',
@@ -393,4 +456,6 @@ export const PRIVACY_AND_BOUNDARY_NOTICES = Object.freeze({
     'Interface labels follow your selected language where translated. Official source descriptions, rules, and legal references remain in English and are not machine-translated as authoritative text.',
   eligibilityBoundary:
     'Search matches explain which catalog fields matched your query. A match does NOT imply household eligibility, entitlement amount, or grievance outcome.',
+  communityBoundary:
+    'Community observations and public correction reports are unverified citizen inputs and are strictly separated from official statutory requirements, explanatory tips, and maintainer notes.',
 });

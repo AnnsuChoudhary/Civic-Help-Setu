@@ -4,10 +4,12 @@ import {
   deduplicateSourceRecords,
   evaluateSourceFreshness,
   getStormwaterCatalog,
+  ingestSourceRecords,
   mapWorkflowToAuthorities,
   scanForProhibitedPii,
   searchStormwaterSources,
   validateCorrectionPayload,
+  validateCorrectionResolution,
   validateEvidenceMetadata,
   validateReviewTransition,
   validateSourceRecord,
@@ -38,6 +40,44 @@ describe('stormwaterAccountabilityEngine (#4306)', () => {
     const badUrl = validateSourceRecord(STORMWATER_EDGE_FIXTURES.unsafeUrlRecord, { now: FIXED_NOW });
     expect(badUrl.valid).toBe(false);
     expect(badUrl.errors.some((e) => e.includes('https://'))).toBe(true);
+
+    const badJurisdiction = validateSourceRecord(STORMWATER_EDGE_FIXTURES.invalidJurisdictionRecord, { now: FIXED_NOW });
+    expect(badJurisdiction.valid).toBe(false);
+    expect(badJurisdiction.errors.some((e) => e.includes('jurisdiction.scope'))).toBe(true);
+
+    const badMunicipal = validateSourceRecord(
+      {
+        ...STORMWATER_EDGE_FIXTURES.invalidJurisdictionRecord,
+        jurisdiction: {
+          ...STORMWATER_EDGE_FIXTURES.invalidJurisdictionRecord.jurisdiction,
+          scope: 'municipal',
+        },
+      },
+      { now: FIXED_NOW }
+    );
+    expect(badMunicipal.valid).toBe(false);
+    expect(badMunicipal.errors.some((e) => e.includes('jurisdiction.municipality'))).toBe(true);
+    expect(badMunicipal.errors.some((e) => e.includes('jurisdiction.state'))).toBe(true);
+  });
+
+  it('validates and deduplicates incoming records at ingestion time without mutating existing catalog', () => {
+    const ingest = ingestSourceRecords(
+      [
+        STORMWATER_SOURCE_CATALOG[0], // duplicate against existing catalog
+        STORMWATER_EDGE_FIXTURES.invalidDateRecord, // rejected by validation
+        STORMWATER_EDGE_FIXTURES.duplicateBatch[0], // accepted
+        STORMWATER_EDGE_FIXTURES.duplicateBatch[1], // duplicate within batch
+      ],
+      STORMWATER_SOURCE_CATALOG,
+      { now: FIXED_NOW }
+    );
+    expect(ingest.summary).toEqual({
+      totalInput: 4,
+      acceptedCount: 1,
+      rejectedCount: 1,
+      duplicateCount: 2,
+    });
+    expect(ingest.accepted[0].record.id).toBe('FIX-DUP-007');
   });
 
   it('deduplicates records by stable ID during imports/refreshes', () => {
@@ -91,16 +131,33 @@ describe('stormwaterAccountabilityEngine (#4306)', () => {
     const byId = searchStormwaterSources(catalog, { query: 'SW-DL-MCD-008' });
     expect(byId).toHaveLength(1);
     expect(byId[0].id).toBe('SW-DL-MCD-008');
+    expect(byId[0].rankingExplanation).toMatch(/Weighted rank/i);
+
+    const byAuthority = searchStormwaterSources(catalog, {
+      localAuthority: 'Brihanmumbai Municipal Corporation',
+    });
+    expect(byAuthority).toHaveLength(1);
+    expect(byAuthority[0].id).toBe('SW-MH-BMC-007');
+
+    // Deterministic sorting across title and lastVerified
+    const sortedA = searchStormwaterSources(catalog, { sortBy: 'lastVerified' }).map((r) => r.id);
+    const sortedB = searchStormwaterSources([...catalog].reverse(), { sortBy: 'lastVerified' }).map((r) => r.id);
+    expect(sortedA).toEqual(sortedB);
   });
 
-  it('maps workflow steps to central/state/district/municipal/institutional authorities', () => {
+  it('maps workflow steps cleanly to resident prep plus all five official authority tiers', () => {
     const localSteps = mapWorkflowToAuthorities({
       state: 'Maharashtra',
       incidentType: 'overflow_network_unconfirmed',
       nearHighwayOrRail: false,
     });
+    expect(localSteps[0].authorityLevel).toBe('resident');
+    expect(localSteps[0].isOfficialAuthority).toBe(false);
     expect(localSteps.find((s) => s.step === 3)?.authorityLevel).toBe('municipal');
     expect(localSteps.find((s) => s.step === 3)?.note).toMatch(/wastewater|sewer/i);
+    for (const tier of ['central', 'state', 'district', 'municipal', 'institutional']) {
+      expect(localSteps.some((s) => s.authorityLevel === tier)).toBe(true);
+    }
 
     const highwaySteps = mapWorkflowToAuthorities({
       state: 'Delhi',
@@ -108,6 +165,9 @@ describe('stormwaterAccountabilityEngine (#4306)', () => {
       nearHighwayOrRail: true,
     });
     expect(highwaySteps.find((s) => s.step === 3)?.authorityLevel).toBe('institutional');
+    for (const tier of ['central', 'state', 'district', 'municipal', 'institutional']) {
+      expect(highwaySteps.some((s) => s.authorityLevel === tier)).toBe(true);
+    }
   });
 
   it('detects prohibited PII in drafts and rejects PII-containing correction submissions', () => {
@@ -115,6 +175,30 @@ describe('stormwaterAccountabilityEngine (#4306)', () => {
     const scan = scanForProhibitedPii(`${pii.landmark} ${pii.description}`);
     expect(scan.hasPii).toBe(true);
     expect(scan.findings.length).toBeGreaterThanOrEqual(5);
+
+    const paymentScan = scanForProhibitedPii(STORMWATER_EDGE_FIXTURES.piiPaymentCredentialsText);
+    expect(paymentScan.hasPii).toBe(true);
+    expect(paymentScan.findings.some((f) => f.id === 'upi_id')).toBe(true);
+    expect(paymentScan.findings.some((f) => f.id === 'payment_card')).toBe(true);
+    expect(paymentScan.findings.some((f) => f.id === 'bank_ifsc')).toBe(true);
+
+    const badAppeal = validateCorrectionPayload({
+      submissionKind: 'classification_appeal',
+      appealTarget: 'invalid_target',
+      issueType: 'outdated_authority_or_ward',
+      note: 'Appealing authority tier classification.',
+    });
+    expect(badAppeal.valid).toBe(false);
+
+    const goodAppeal = validateCorrectionPayload({
+      submissionKind: 'classification_appeal',
+      appealTarget: 'authority_mapping',
+      expectedClassification: 'State PWD road drain rather than municipal',
+      issueType: 'outdated_authority_or_ward',
+      note: 'This stretch is a notified state highway corridor maintained by State PWD.',
+    });
+    expect(goodAppeal.valid).toBe(true);
+    expect(goodAppeal.sanitized.recordId).toBe('AUTO-AUTHORITY_MAPPING');
 
     const badCorrection = validateCorrectionPayload({
       recordId: 'SW-MH-BMC-007',
@@ -132,7 +216,7 @@ describe('stormwaterAccountabilityEngine (#4306)', () => {
     expect(goodCorrection.valid).toBe(true);
   });
 
-  it('validates maintainer review transitions and catches revision conflicts', () => {
+  it('validates maintainer review transitions, field diffs, correction resolutions, and catches revision conflicts', () => {
     const target = STORMWATER_SOURCE_CATALOG[0];
     const conflict = validateReviewTransition({
       record: target,
@@ -145,6 +229,19 @@ describe('stormwaterAccountabilityEngine (#4306)', () => {
     expect(conflict.valid).toBe(false);
     expect(conflict.statusCode).toBe(409);
 
+    const updated = validateReviewTransition({
+      record: target,
+      action: 'approve',
+      reason: 'Verified updated portal URL and verified date.',
+      currentRevision: 2,
+      expectedRevision: 2,
+      correctedFields: { url: 'https://ndma.gov.in/en/urban-floods', fees: 'No fee' },
+      now: FIXED_NOW,
+    });
+    expect(updated.valid).toBe(true);
+    expect(updated.changes.some((c) => c.field === 'url')).toBe(true);
+    expect(updated.update.url).toBe('https://ndma.gov.in/en/urban-floods');
+
     const retired = validateReviewTransition({
       record: target,
       action: 'retire',
@@ -156,12 +253,20 @@ describe('stormwaterAccountabilityEngine (#4306)', () => {
     expect(retired.valid).toBe(true);
     expect(retired.update.verificationStatus).toBe('retired');
     expect(retired.update.revision).toBe(3);
+
+    expect(validateCorrectionResolution({ resolution: 'accepted_updated', reason: 'Updated source URL.' }).valid).toBe(true);
+    expect(validateCorrectionResolution({ resolution: 'unknown', reason: 'Bad' }).valid).toBe(false);
   });
 
-  it('validates evidence file metadata and generates neutral non-submission summary', () => {
+  it('validates evidence file metadata and generates neutral non-submission summary with stale warnings', () => {
     expect(validateEvidenceMetadata({ name: 'hack.exe', mimeType: 'application/octet-stream', size: 100 }).valid).toBe(false);
     expect(validateEvidenceMetadata({ name: 'huge.png', mimeType: 'image/png', size: 9 * 1024 * 1024 }).valid).toBe(false);
     expect(validateEvidenceMetadata({ name: 'drain.png', mimeType: 'image/png', size: 2048 }).valid).toBe(true);
+
+    const staleCatalogItem = getStormwaterCatalog({
+      records: [STORMWATER_EDGE_FIXTURES.staleLiveAlertRecord],
+      now: FIXED_NOW,
+    }).records[0];
 
     const summary = buildAccountabilitySummary(
       {
@@ -172,10 +277,11 @@ describe('stormwaterAccountabilityEngine (#4306)', () => {
         description: 'Grate obstructed by leaves and silt after rain.',
       },
       [{ name: 'drain.png', category: 'blocked_drain_photo', metadataStripped: true }],
-      [STORMWATER_SOURCE_CATALOG[0]]
+      [STORMWATER_SOURCE_CATALOG[0], staleCatalogItem]
     );
     expect(summary).toContain('NOT SUBMITTED TO ANY GOVERNMENT AUTHORITY');
     expect(summary).toContain('SW-NAT-NDMA-001');
     expect(summary).toContain('EXIF/GPS stripped locally');
+    expect(summary).toContain('[STALE — DO NOT TREAT AS CURRENT VERIFIED FACT]');
   });
 });

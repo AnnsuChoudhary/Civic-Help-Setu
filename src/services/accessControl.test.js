@@ -78,6 +78,8 @@ import { createWaterbodySafetyGovernanceEngine } from './waterbodySafetyService'
 import { createMediationGovernanceEngine } from './mediationDirectoryService';
 import { createStreetFoodHygieneGovernanceEngine } from './streetFoodHygieneService';
 import { createSchoolBuildingSafetyGovernanceEngine } from './governmentSchoolBuildingSafetyService';
+import { createPondGovernanceEngine } from './communityPondEncroachmentService';
+import { createAnimalBiteReferralGovernanceEngine } from './animalBiteReferralService';
 
 const memoryStorage = () => {
   const data = new Map();
@@ -298,6 +300,26 @@ const CALLS = {
     }),
   'schoolBuildingSafety.audit': () =>
     createSchoolBuildingSafetyGovernanceEngine({ enforceClientPermission: true }).getAuditLog(),
+  'pondEncroachment.flag': () =>
+    createPondGovernanceEngine().flagRecordIssue('rec-nat-jalshakti', {
+      issueType: 'stale',
+      note: 'Portal source due for re-verification.',
+    }),
+  'pondEncroachment.review': () =>
+    createPondGovernanceEngine().reviewRecord('rec-nat-jalshakti', {
+      action: 'mark_stale',
+      reviewerNote: 'Marked stale pending scheduled review.',
+    }),
+  'pondEncroachment.audit': () =>
+    createPondGovernanceEngine().getAuditLog(),
+  'animalBiteReferral.review': () =>
+    createAnimalBiteReferralGovernanceEngine({ enforceClientPermission: true }).reviewRecord({
+      recordId: 'abr-nat-nhm-portal',
+      nextStatus: 'stale',
+      reason: 'Scheduled link freshness re-check requested',
+    }),
+  'animalBiteReferral.audit': () =>
+    createAnimalBiteReferralGovernanceEngine({ enforceClientPermission: true }).getAuditLog(),
 };
 
 // Some permissions are UI/API gates rather than service methods with a dedicated fixture.
@@ -317,6 +339,7 @@ const CITIZEN_ALLOWED_ACTIONS = new Set([
   'flood.report.submit',
   'flood.route.advisory',
   'flood.route.read',
+  'pondEncroachment.flag',
 ]);
 const GATED_OUTSIDE_SERVICE_ACTIONS = new Set([
   'agentMemory.admin',
@@ -330,6 +353,7 @@ const GATED_OUTSIDE_SERVICE_ACTIONS = new Set([
   'flood.report.submit',
   'flood.route.advisory',
   'flood.route.read',
+  'pondEncroachment.flag',
 ]);
 
 const outcome = (fn) => {
