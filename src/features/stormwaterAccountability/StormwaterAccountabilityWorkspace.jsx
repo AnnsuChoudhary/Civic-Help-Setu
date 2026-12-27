@@ -1,3 +1,4 @@
+import FloodplainGuide from '../floodplainGuide/FloodplainGuide';
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -573,6 +574,7 @@ function StormwaterAccountabilityInner({ userId, languageCtx }) {
           </ol>
         )}
       </header>
+      <FloodplainGuide userId={userId} />
 
       <div className="sw-banner" role="note">
         <AlertTriangle size={18} aria-hidden="true" style={{ flexShrink: 0, marginTop: 2 }} />

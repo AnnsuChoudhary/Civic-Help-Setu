@@ -104,3 +104,23 @@ export async function submitPdsEposReviewDecision(token, payload, { signal } = {
   }
   return data;
 }
+
+export async function submitPdsEposCorrectionDecision(token, payload, { signal } = {}) {
+  const res = await fetch(`${PDS_EPOS_API_BASE}/correction-decision`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+    body: JSON.stringify(payload),
+    signal,
+  });
+  const data = await parseJsonSafe(res);
+  if (!res.ok) {
+    const err = new Error(data?.errors?.[0] || data?.error || `Correction decision failed (${res.status})`);
+    err.status = res.status;
+    throw err;
+  }
+  return data;
+}
