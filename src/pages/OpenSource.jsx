@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 
 import LiveContributorsSection from '../components/community/LiveContributorsSection';
+import ContributorRecognitionNomination from '../components/community/ContributorRecognitionNomination';
 import './OpenSource.css';
 
 const OpenSource = () => {
@@ -371,6 +372,8 @@ const OpenSource = () => {
         </div>
 
         <LiveContributorsSection />
+
+        <ContributorRecognitionNomination />
       </section>
 
       {/* LOCAL SETUP */}
