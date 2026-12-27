@@ -136,6 +136,7 @@
     "caregiverBenefits": "Caregiver Benefit Directory",
     "mediationDirectory": "Mediation Directory & Triage",
     "waterbodySafetyDirectory": "Waterbody Safety & Access Notices",
+    "communityPondEncroachment": "Community Pond Encroachment Evidence",
     "cemeteryNavigator": "Cemetery Land Record & Grievance",
     "productSafety": "Product Safety & Regulator Routing",
     "signIn": "Sign In",
@@ -1135,5 +1136,11 @@
     "unavailableTitle": "Official notice source feed is temporarily unavailable.",
     "staleTitle": "Stale-data warning: some sources are past their 90-day review window.",
     "summaryReady": "Draft enquiry template ready for your review. Nothing was sent."
+  },
+  "communityPondEncroachment": {
+    "eyebrow": "Civic Waterbody Evidence & Follow-Up",
+    "title": "Community Pond Encroachment Complaint Evidence & Restoration Follow-Up",
+    "subtitle": "Organize public records, authority-specific checklists, dated factual observations, and a redacted printable follow-up summary.",
+    "disclaimer": "Independent civic-information guide — not a government authority. Does not file complaints, verify live case status, or guarantee outcomes."
   }
 }

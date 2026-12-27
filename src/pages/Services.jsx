@@ -118,6 +118,7 @@ const UTILITY_LINKS = [
   { to: '/planned-shutdown-monitor', label: 'Planned shutdown & restoration monitor' },
   { to: '/benefit-payment-reversal', label: 'Benefit payment reversal & failed credit assistant' },
   { to: '/waterbody-safety-directory', label: 'Waterbody Safety & Access Notices' },
+  { to: '/community-pond-encroachment', label: 'Community Pond Encroachment Evidence & Restoration Follow-Up' },
   { to: '/apprenticeship-compliance-explorer', label: 'Apprenticeship Compliance & Evidence Explorer' },
 ];
 

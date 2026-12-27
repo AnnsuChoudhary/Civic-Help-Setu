@@ -634,6 +634,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated, account-isolated waterbody safety watchlist selections, preparation checklist state, and non-PII notes (zero raw bytes, exact sensitive GPS coordinates, national IDs, PAN, phone, email, or tokens)'
   },
+  'chs_pond_encroachment_v1': {
+    owner: 'Civic/CommunityPondEncroachmentPage',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent and scoped per account reference; supports immediate deletion and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated, account-isolated community pond encroachment checklist progress, masked acknowledgement references, and non-PII dated observations (zero raw bytes, exact GPS coordinates, national IDs, PAN, phone, email, IFSC, or tokens)'
+  },
   'chs_apprenticeship_compliance_explorer_v1': {
     owner: 'Civic/ApprenticeshipComplianceExplorer',
     storageType: 'localStorage',
