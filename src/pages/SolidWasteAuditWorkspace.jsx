@@ -1,3 +1,4 @@
+import CompostGuide from '../features/compostGuide/CompostGuide';
 import { useState } from 'react';
 import {
   Recycle,
@@ -218,6 +219,7 @@ export default function SolidWasteAuditWorkspace() {
         </div>
       </div>
 
+      <CompostGuide />
       {/* Tabs Navigation */}
       <div
         role="tablist"
