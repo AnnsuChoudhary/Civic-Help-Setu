@@ -193,12 +193,12 @@ export default function ContributorCertificateCard({
                 {certificate.score} pts · {certificate.qualifyingMergedPRs} merged PR(s)
               </dd>
             </div>
-            <div>
+{certificate.digest && <div>
               <dt>Integrity Digest</dt>
               <dd className="cc-mono cc-digest" title={certificate.digest}>
-                {String(certificate.digest || '').slice(0, 26)}…
+                {String(certificate.digest).slice(0, 26)}…
               </dd>
-            </div>
+            </div>}
           </dl>
 
           {qrMatrix && (
@@ -216,6 +216,8 @@ export default function ContributorCertificateCard({
             </div>
           )}
         </footer>
+
+        <div className="cc-owner-acknowledgement"><span className="cc-owner-script">Esha Jha</span><strong>Esha Jha</strong><small>Repository Owner · Civic Help Setu</small></div>
 
         <p className="cc-disclaimer">
           {certificate.nonAccreditationNotice || NON_ACCREDITATION_NOTICE}
