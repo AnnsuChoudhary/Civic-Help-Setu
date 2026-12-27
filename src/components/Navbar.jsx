@@ -190,6 +190,7 @@ const PATH_ALIASES = {
     '/anganwadi-supply-navigator',
     '/anganwadi-supply-monitor',
     '/learn/anganwadi-supply-monitor',
+  ],
   '/school-midday-meal-oversight': [
     '/school-midday-meal-oversight',
     '/school-meal-oversight',
