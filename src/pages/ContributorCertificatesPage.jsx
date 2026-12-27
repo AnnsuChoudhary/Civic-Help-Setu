@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Award, BadgeCheck, CircleHelp, ExternalLink, GitCommitHorizontal,
-  Medal, RefreshCw, Search, ShieldCheck, Sparkles, Trophy
+  Award, BadgeCheck, CircleHelp, ExternalLink, Eye, GitCommitHorizontal,
+  Medal, Printer, RefreshCw, Search, ShieldCheck, Sparkles, Trophy, X
 } from 'lucide-react';
 import { fetchAllContributorsPaginated, REPO_OWNER, REPO_NAME } from '../services/githubContributorsService.js';
 import { NON_ACCREDITATION_NOTICE } from '../services/contributorCertificateService.js';
@@ -57,6 +57,7 @@ export default function ContributorCertificatesPage() {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [lastSynced, setLastSynced] = useState(null);
   const [query, setQuery] = useState('');
+  const [selectedCertificate, setSelectedCertificate] = useState(null);
 
   const syncContributions = async () => {
     setIsRefreshing(true);
@@ -179,6 +180,16 @@ export default function ContributorCertificatesPage() {
                         <small>{contributor.tier ? contributor.tier.description : 'Make your first commit contribution to unlock recognition.'}</small>
                       </div>
                       <span className="ccp-certificate-seal">{contributor.tier ? 'VERIFIED COUNT' : 'IN PROGRESS'}</span>
+                      <button
+                        type="button"
+                        className="ccp-view-certificate"
+                        onClick={() => setSelectedCertificate(contributor)}
+                        aria-label={`View ${contributor.login}'s certificate`}
+                        title="View certificate"
+                      >
+                        <Eye size={16} aria-hidden="true" />
+                        <span>View certificate</span>
+                      </button>
                     </div>
                   </article>
                 );
@@ -225,6 +236,38 @@ export default function ContributorCertificatesPage() {
           <small>Repository Owner · Civic Help Setu</small>
         </section>
 
+      {selectedCertificate && (() => {
+        const certificate = selectedCertificate;
+        const CertificateIcon = certificate.tier?.icon || Award;
+        return (
+          <div className="ccp-certificate-modal-backdrop" role="presentation" onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setSelectedCertificate(null);
+          }}>
+            <section className={`ccp-certificate-modal ccp-certificate-${certificate.tier?.tone || 'pending'}`} role="dialog" aria-modal="true" aria-labelledby="ccp-preview-title">
+              <button type="button" className="ccp-certificate-modal-close" onClick={() => setSelectedCertificate(null)} aria-label="Close certificate preview"><X size={20} /></button>
+              <div className="ccp-preview-topline"><span>CIVIC HELP SETU</span><span>CONTRIBUTOR RECOGNITION</span></div>
+              <div className="ccp-preview-emblem"><CertificateIcon size={38} /></div>
+              <p className="ccp-preview-kicker">CERTIFICATE OF APPRECIATION</p>
+              <h2 id="ccp-preview-title">{certificate.tier?.title || 'Contributor Certificate'}</h2>
+              <p className="ccp-preview-presented">This recognition is proudly presented to</p>
+              <strong className="ccp-preview-recipient">@{certificate.login}</strong>
+              <p className="ccp-preview-description">{certificate.tier?.description || 'In recognition of a contribution to Civic Help Setu.'}</p>
+              <div className="ccp-preview-count"><strong>{certificate.commits.toLocaleString()}</strong><span>verified repository commit contributions</span></div>
+              <div className="ccp-preview-signature">
+                <span className="ccp-owner-signature-script">Esha Jha</span>
+                <span className="ccp-owner-signature-rule" />
+                <strong>Esha Jha</strong>
+                <small>Repository Owner · Civic Help Setu</small>
+              </div>
+              <p className="ccp-preview-disclaimer">{NON_ACCREDITATION_NOTICE}</p>
+              <div className="ccp-preview-actions">
+                <button type="button" className="ccp-btn ccp-btn-primary" onClick={() => window.print()}><Printer size={16} /> Print certificate</button>
+                <button type="button" className="ccp-btn ccp-btn-secondary" onClick={() => setSelectedCertificate(null)}>Close preview</button>
+              </div>
+            </section>
+          </div>
+        );
+      })()}
         <footer className="ccp-footer-note"><p>{NON_ACCREDITATION_NOTICE}</p><Link to="/verify-certificate">Certificate verification <ExternalLink size={13} /></Link></footer>
       </div>
     </main>
