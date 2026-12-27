@@ -414,6 +414,7 @@ const RecommendationFeedbackLoopWorkspace = lazy(() => import('./pages/Recommend
 const SearchResultExplanationsWorkspace = lazy(() => import('./pages/SearchResultExplanationsWorkspace'));
 const MunicipalAnimalBirthControlWorkspace = lazy(() => import('./pages/MunicipalAnimalBirthControlWorkspace'));
 const MunicipalAnimalBirthControlTransparencyRegister = lazy(() => import('./pages/MunicipalAnimalBirthControlTransparencyRegister'));
+const AbcCoverageMapPage = lazy(() => import('./pages/AbcCoverageMapPage'));
 const PerformanceBudgetWorkspace = lazy(() => import('./pages/PerformanceBudgetWorkspace'));
 const PrivacySafeAnalyticsWorkspace = lazy(() => import('./pages/PrivacySafeAnalyticsWorkspace'));
 const StudentGovernmentHostelAdmissionGuidePage = lazy(() => import('./pages/StudentGovernmentHostelAdmissionGuidePage'));
@@ -1775,6 +1776,9 @@ function AppRoot() {
                             <Route path="/public-health-facility-board" element={<PublicHealthFacilityBoardPage />} />
                             <Route path="/animal-birth-control-schedule" element={<AnimalBirthControlSchedulePage />} />
                             <Route path="/municipal-animal-birth-control-transparency-register" element={<MunicipalAnimalBirthControlTransparencyRegister />} />
+                            <Route path="/municipal-abc-coverage-map" element={<AbcCoverageMapPage />} />
+                            <Route path="/abc-coverage-map" element={<AbcCoverageMapPage />} />
+                            <Route path="/sterilization-transparency-map" element={<AbcCoverageMapPage />} />
                             <Route path="/clinical-establishment-lookup" element={<ClinicalEstablishmentLookupGuidePage />} />
                             <Route path="/public-tree-permission-guide" element={<PublicTreePermissionGuidePage />} />
                             <Route path="/municipal-desilting-schedule" element={<MunicipalDesiltingSchedulePage />} />
