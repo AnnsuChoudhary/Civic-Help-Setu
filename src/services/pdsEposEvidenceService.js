@@ -322,6 +322,18 @@ export function buildJsonChecklistExport({ caseForm, observation, authorityMap, 
   );
 }
 
+export function revokeEvidencePreviewUrls(items = []) {
+  if (!Array.isArray(items) || typeof URL?.revokeObjectURL !== 'function') return 0;
+  let revoked = 0;
+  for (const item of items) {
+    if (typeof item?.previewUrl === 'string' && item.previewUrl.startsWith('blob:')) {
+      URL.revokeObjectURL(item.previewUrl);
+      revoked += 1;
+    }
+  }
+  return revoked;
+}
+
 export function triggerSafeDownload(content, filename, mimeType = 'text/plain;charset=utf-8') {
   if (typeof document === 'undefined' || typeof URL?.createObjectURL !== 'function') return false;
   const safeName = sanitizePlainText(filename, { max: 120, multiline: false }).replace(/[^A-Za-z0-9._-]/g, '-') || 'pds-case-summary.txt';
