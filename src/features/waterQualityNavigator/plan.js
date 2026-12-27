@@ -1,6 +1,6 @@
 import { inspectStringForPII } from '../../services/piiLeakageGuardService';
 import { WATER_POINT_TYPES, IS_10500_STANDARDS } from '../../data/waterQualityContract';
-import { areas, today, validDate, defaultFreshnessDays, recordChange, citation, validationErrors, actions, reasons } from './catalog';
+import { areas, today, validDate } from './catalog';
 
 const explanations = {
   ph: 'pH describes acidity or alkalinity. It is not a concentration.',
