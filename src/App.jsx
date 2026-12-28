@@ -67,6 +67,7 @@ const RailwayDivyangjanAssistancePage = lazy(() => import('./pages/RailwayDivyan
 const PublicFerryDisruptionBoardPage = lazy(() => import('./pages/PublicFerryDisruptionBoardPage'));
 const PdsInspectionDisclosureViewer = lazy(() => import('./pages/PdsInspectionDisclosureViewer'));
 const SeniorPensionLifeCertificateGuide = lazy(() => import('./pages/SeniorPensionLifeCertificateGuide'));
+const DishaEarlyInterventionDirectory = lazy(() => import('./pages/DishaEarlyInterventionDirectory'));
 const DisabilityStudentHostelGrantDirectory = lazy(() => import('./pages/DisabilityStudentHostelGrantDirectory'));
 const DisabilityLivelihoodAllowanceDirectory = lazy(() => import('./pages/DisabilityLivelihoodAllowanceDirectory'));
 const DisabilityPensionPaymentTracker = lazy(() => import('./pages/DisabilityPensionPaymentTracker'));
@@ -1940,6 +1941,7 @@ function AppRoot() {
                             <Route path="/public-cemetery-burial-record-maintenance-guide" element={<PublicCemeteryRecordsGuide />} />
                             <Route path="/disability-scholarship-finder" element={<DisabilityScholarshipFinder />} />
                             <Route path="/birth-registration-correction" element={<BirthRegistrationCorrectionGuide />} />
+                            <Route path="/disha-early-intervention-directory" element={<DishaEarlyInterventionDirectory />} />
                             <Route path="/disability-student-hostel-grants" element={<DisabilityStudentHostelGrantDirectory />} />
                             <Route path="/disability-livelihood-allowance-directory" element={<DisabilityLivelihoodAllowanceDirectory />} />
                             <Route path="/disability-pension-payment-tracker" element={<DisabilityPensionPaymentTracker />} />
