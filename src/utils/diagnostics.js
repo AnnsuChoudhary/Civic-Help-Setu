@@ -426,6 +426,9 @@ export const ROUTE_PATTERNS = [
   '/apprenticeship-compliance-explorer',
   '/apprenticeship-evidence-explorer',
   '/services/apprenticeship-compliance-explorer',
+  '/traffic-echallan-review',
+  '/echallan-evidence-review',
+  '/services/traffic-echallan-review',
 ];
 
 export const UNKNOWN_ROUTE = '/[other]';
