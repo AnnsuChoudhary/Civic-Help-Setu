@@ -225,14 +225,13 @@ const PATH_ALIASES = {
     '/pension-family-transition',
     '/services/pension-family-transition',
     '/learn/5233-public-government-pension-family-benefit-transition',
-
+  ],
 
   '/traffic-signal-junction-safety': [
     '/traffic-signal-junction-safety',
     '/junction-safety-coordinator',
     '/services/traffic-signal-junction-safety',
     '/learn/traffic-signal-junction-safety',
-
   ],
   '/traffic-echallan-review': [
     '/traffic-echallan-review',
