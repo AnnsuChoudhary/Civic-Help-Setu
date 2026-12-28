@@ -978,7 +978,15 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Stored locally per user/guest scope; supports JSON export, immediate per-user clear, and full purge on consent withdrawal',
     consentRequired: true,
     description: 'Per-user isolated e-challan observation checklist, signage/location/payment comparison notes, editable summary, and stripped-evidence metadata inventory (zero Aadhaar, PAN, phones, emails, passwords, OTPs, bank/UPI credentials, or raw image bytes)'
-
+  },
+  'chs_medicine_stockout_directory_v1': {
+    owner: 'Features/MedicineStockoutDirectory',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Stored locally per user/guest scope; supports JSON export, immediate per-user clear, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Per-user isolated hospital medicine stock-out observation checklist, substitution-boundary notes, editable summary, and stripped-evidence metadata inventory (zero patient names, Aadhaar, ABHA, UHID/MRN, phones, emails, passwords, OTPs, or raw files)'
+  },
   'civicbridge_parking_dispute_draft_v1': {
     owner: 'Features/ParkingDispute',
     storageType: 'localStorage',

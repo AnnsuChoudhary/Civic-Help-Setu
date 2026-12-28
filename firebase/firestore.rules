@@ -944,6 +944,20 @@ service cloud.firestore {
       allow read, write: if false;
     }
     match /challanReviewAudit/{auditId} {
+      allow read, write: if false;
+    }
+
+    // Public Hospital Essential Medicine Stock-Out Reporting and Substitution Guidance Directory (#4302): server API only.
+    // Private patient drafts remain strictly browser-local per user scope (zero names, UHID, ABHA, Aadhaar, or clinical records).
+    match /medicineStockoutReviews/{recordId} {
+      allow read, write: if false;
+    }
+    match /medicineStockoutCorrections/{receiptCode} {
+      allow read, write: if false;
+    }
+    match /medicineStockoutAudit/{auditId} {
+      allow read, write: if false;
+    }
 
     // Government School Building Safety and Essential Facilities Audit (#4290): server API only.
     // Private citizen drafts remain strictly browser-local per user scope (zero raw files or PII).

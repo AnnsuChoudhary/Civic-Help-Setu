@@ -121,6 +121,7 @@
     "schoolMealOversight": "School Midday Meal Oversight",
     "footpathResolution": "Footpath & Walking Route Planner",
     "trafficChallanReview": "Traffic E-Challan Review",
+    "medicineStockoutDirectory": "Hospital Medicine Stock-Out Directory",
     "roadExcavationTracker": "Road Excavation & Restoration",
     "stormwaterAccountability": "Stormwater Accountability",
     "cooperativeHousing": "Cooperative Housing & Registrar",
@@ -1320,6 +1321,24 @@
     "reset": "Reset filters",
     "tabs": {
       "builder": "1. Notice & Authority Map",
+      "sources": "2. Official Sources & Appeals",
+      "evidence": "3. Private Evidence & Checklist",
+      "summary": "4. Editable Summary & Export"
+    }
+  },
+  "medicineStockout": {
+    "backServices": "All Services",
+    "priceControlLink": "Medicine Price-Control Comparison",
+    "grievanceGuideLink": "Hospital Grievance Guide",
+    "patientRightsLink": "Patient Rights & Records",
+    "eyebrow": "Public Hospital Pharmacy & Essential Medicine Access",
+    "badge": "No account required · Non-clinical boundary",
+    "title": "Public Hospital Essential Medicine Stock-Out Reporting & Substitution Guidance Directory",
+    "subtitle": "Document public hospital medicine unavailability, separate hospital pharmacy stock status from prescriber-only clinical substitution decisions, verify multi-state procurement and grievance channels across 5 authority tiers, and prepare privacy-preserving evidence summaries.",
+    "subtitlePlain": "Document missing hospital medicines safely on your device, keep clinical drug-substitution choices strictly with your prescribing doctor, verify Central, State, District, Municipal, and Hospital grievance routes, and prepare a redacted summary without storing patient data.",
+    "reset": "Reset filters",
+    "tabs": {
+      "builder": "1. Stock-Out & Authority Map",
       "sources": "2. Official Sources & Appeals",
       "evidence": "3. Private Evidence & Checklist",
       "summary": "4. Editable Summary & Export"
