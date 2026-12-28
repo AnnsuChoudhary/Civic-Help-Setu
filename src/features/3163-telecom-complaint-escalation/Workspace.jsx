@@ -591,7 +591,7 @@ export default function Workspace() {
             </button>
           </div>
           <p>
-            {selectedCase.tickets.length} ticket{''.padEnd(0, selectedCase.tickets.length !== 1 ? 's')}{''.padEnd(0, selectedCase.tickets.length === 1 ? '' : ' ')}recorded
+            {selectedCase.tickets.length} ticket{selectedCase.tickets.length === 1 ? '' : 's'} recorded
           </p>
           <p className="export-note">
             Export includes docket references, dates, stages, and outcomes. No personal
