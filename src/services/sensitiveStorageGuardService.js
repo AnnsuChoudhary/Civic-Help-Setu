@@ -986,6 +986,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Stored locally per user/guest scope (keyed with :userId or :guest); supports immediate clear and consent-withdrawal purge',
     consentRequired: true,
     description: 'Per-user isolated municipal parking receipt comparison draft, evidence checklist, redacted chronology, and sanitized file metadata inventory (zero Aadhaar, PAN, phones, emails, passwords, OTPs, or raw image bytes)',
+  },
+  'chs_msw_facility_compliance_v1': {
+    owner: 'Features/MswFacilityComplianceExplorer',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored when explicit device-local consent is enabled; supports immediate clear and consent-withdrawal purge',
+    consentRequired: true,
+    description: 'Consent-gated local evidence checklist, private non-official reminders, sanitized file metadata, and draft observations/corrections for MSW Processing Facility Compliance Explorer (zero raw bytes, Aadhaar, PAN, phone, email, or credentials)',
   }
 };
 
