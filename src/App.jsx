@@ -72,6 +72,7 @@ const EcourtsCauseListNavigator = lazy(() => import('./features/nsoc26-3260-ecou
 const MunicipalPropertyDemolitionInventory = lazy(() => import('./features/nsoc26-5230-public-municipal-property-demolition-inventory/components/DemolitionInventoryExplorer'));
 const UtilityBillCorrectionWorkspace = lazy(() => import('./pages/UtilityBillCorrectionWorkspace'));
 const DisabilityPensionVerificationWorkspace = lazy(() => import('./pages/DisabilityPensionVerificationWorkspace'));
+const SahyogiCaregiverSupportDirectory = lazy(() => import('./pages/SahyogiCaregiverSupportDirectory'));
 const StudentDocumentAttestationWorkspace = lazy(() => import('./pages/StudentDocumentAttestationWorkspace'));
 const SeniorCitizenHomeVisitWorkspace = lazy(() => import('./pages/SeniorCitizenHomeVisitWorkspace'));
 const AccessibleBuildingReportWorkspace = lazy(() => import('./pages/AccessibleBuildingReportWorkspace'));
@@ -1885,6 +1886,7 @@ function AppRoot() {
                             <Route path="/nsoc26-guides/:issueId" element={<NSOC26GuideCatalogue />} />
                             <Route path="/utility-bill-correction" element={<UtilityBillCorrectionWorkspace />} />
                             <Route path="/disability-pension-verification" element={<DisabilityPensionVerificationWorkspace />} />
+                            <Route path="/sahyogi-caregiver-support" element={<SahyogiCaregiverSupportDirectory />} />
                             <Route path="/student-document-attestation" element={<StudentDocumentAttestationWorkspace />} />
                             <Route path="/senior-citizen-home-visits" element={<SeniorCitizenHomeVisitWorkspace />} />
                             <Route path="/accessible-building-report" element={<AccessibleBuildingReportWorkspace />} />
