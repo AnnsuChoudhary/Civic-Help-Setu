@@ -97,6 +97,10 @@ const PATH_ALIASES = {
     '/deposit-dispute-ledger',
     '/rent-authority-routes',
   ],
+  '/fisherfolk-closure-relief': [
+    '/fisherfolk-closure-relief',
+    '/marine-accident-support',
+    '/fisher-registration-navigator',
   '/crop-loss-compensation-tracker': [
     '/crop-loss-compensation-tracker',
     '/crop-loss-evidence-tracker',
@@ -563,6 +567,7 @@ const EXPLORE_LINKS = [
   { to: '/water-tanker', label: 'Water Tanker Tracker', icon: Droplets },
   { to: '/cooperative-housing', labelKey: 'nav.cooperativeHousing', fallback: 'Cooperative Housing & Registrar', icon: Building2 },
   { to: '/tenant-deposit-dispute', labelKey: 'nav.tenantDepositDispute', fallback: 'Tenant Deposit Dispute & Legal Aid', icon: Scale },
+  { to: '/fisherfolk-closure-relief', label: 'Fisherfolk Closure Relief & Marine Support', icon: Anchor },
   { to: '/public-housing-allotment', labelKey: 'nav.publicHousingAllotment', fallback: 'Public Housing Draw & Waitlist', icon: Building2 },
   { to: '/mediation-directory', labelKey: 'nav.mediationDirectory', fallback: 'Mediation Directory & Suitability Triage', icon: Scale },
   { to: '/data-quality-lineage', labelKey: 'nav.dataQualityPortal', fallback: 'Public Data Quality & Lineage', icon: Database },

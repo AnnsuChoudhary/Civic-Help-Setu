@@ -99,6 +99,7 @@ const UTILITY_LINKS = [
   { to: '/lpg-delivery-subsidy-guide', label: 'LPG Delivery & Subsidy Troubleshooting' },
   { to: '/public-housing-allotment', label: 'Public Housing Draw & Waitlist Explorer' },
   { to: '/tenant-deposit-dispute', label: 'Tenant Deposit Dispute & Legal Aid Guide' },
+  { to: '/fisherfolk-closure-relief', label: 'Fisherfolk Seasonal Closure Relief & Marine Accident Support Navigator' },
   { to: '/irrigation-canal', label: 'Irrigation Canal Rotation & Water Access Grievance' },
   { to: '/inland-waterways', label: 'Inland Waterway Terminals & Cargo Notices' },
   { to: '/drainage-catchment-audit', label: 'Drainage Catchment & Desilting Audit' },
