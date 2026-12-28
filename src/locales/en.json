@@ -117,6 +117,7 @@
     "pdsEposCaseBuilder": "PDS ePoS & Ration Denial",
     "anganwadiSupplyNavigator": "Anganwadi Service & Nutrition Navigator",
     "schoolMealOversight": "School Midday Meal Oversight",
+    "footpathResolution": "Footpath & Walking Route Planner",
     "roadExcavationTracker": "Road Excavation & Restoration",
     "stormwaterAccountability": "Stormwater Accountability",
     "cooperativeHousing": "Cooperative Housing & Registrar",
@@ -1223,6 +1224,23 @@
     "resetFilters": "Reset filters",
     "tabs": {
       "builder": "1. Observation & Authority Map",
+      "sources": "2. Official Sources & Appeals",
+      "evidence": "3. Private Evidence & Checklist",
+      "summary": "4. Editable Summary & Export"
+    }
+  },
+  "footpathResolution": {
+    "backServices": "All Services",
+    "barrierMapLink": "Interactive Pedestrian Barrier Map",
+    "guideLink": "Static Preparation Guide",
+    "eyebrow": "Pedestrian Access & Municipal Accountability",
+    "badge": "No account required · Local-only evidence",
+    "title": "Footpath Encroachment & Accessible Walking Route Resolution Planner",
+    "subtitle": "Sketch blocked pedestrian links, verify accessible detour conditions, separate Central, State, District, Municipal, and Institutional custodians, and prepare privacy-safe complaint summaries without auto-filing.",
+    "subtitlePlain": "Mark blocked footpath segments and check a step-free detour safely, keep personal details and Aadhaar out of this page, strip photo location tags on your device, and find the right municipal, PWD, state, or campus office.",
+    "resetFilters": "Reset filters",
+    "tabs": {
+      "builder": "1. Route Sketch & Authority Map",
       "sources": "2. Official Sources & Appeals",
       "evidence": "3. Private Evidence & Checklist",
       "summary": "4. Editable Summary & Export"
