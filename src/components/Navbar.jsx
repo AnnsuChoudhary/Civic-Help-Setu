@@ -241,6 +241,10 @@ const PATH_ALIASES = {
     '/vendor-hygiene-training',
     '/street-food-municipal-support',
   ],
+  '/urban-tree-census-register': [
+    '/urban-tree-census-register',
+    '/tree-census-register',
+    '/tree-objection-register',
   '/municipal-abc-coverage-map': [
     '/municipal-abc-coverage-map',
     '/abc-coverage-map',
@@ -656,6 +660,7 @@ const EXPLORE_LINKS = [
   { to: '/pedestrian-barrier-map', labelKey: 'nav.pedestrianBarriers', fallback: 'Pedestrian Barrier Map', icon: Navigation },
   { to: '/footpath-resolution', labelKey: 'nav.footpathResolution', fallback: 'Footpath & Walking Route Planner', icon: Navigation },
   { to: '/tree-health', labelKey: 'nav.treeHealth', fallback: 'Tree Health Inventory', icon: Trees },
+  { to: '/urban-tree-census-register', labelKey: 'nav.urbanTreeCensusRegister', fallback: 'Urban Tree Census & Objection Register', icon: Trees },
   { to: '/learn/climate-adaptation-town-planner', labelKey: 'nav.climateTownPlanner', fallback: 'Climate Adaptation Town Planner', icon: Trees },
   { to: '/streetlights', labelKey: 'nav.streetlights', fallback: 'Streetlight Outages', icon: Lightbulb },
   { to: '/streetlight-repair-monitor', labelKey: 'nav.streetlightMonitor', fallback: 'Streetlight Failure & Repair Monitor', icon: Lightbulb },
@@ -2511,6 +2516,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/tree-health',
                 activeTarget: '/tree-health',
                 label: t('nav.treeHealth', 'Tree Health Inventory'),
+                icon: Trees,
+              })}
+
+              {renderNavLink({
+                to: '/urban-tree-census-register',
+                activeTarget: '/urban-tree-census-register',
+                label: t('nav.urbanTreeCensusRegister', 'Urban Tree Census & Objection Register'),
                 icon: Trees,
               })}
 

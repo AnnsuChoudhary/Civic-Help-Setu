@@ -80,6 +80,7 @@
     "schoolZoneSafety": "School Zone Safety",
     "governmentSchoolBuildingSafety": "School Building Safety Audit",
     "streetFoodHygieneDirectory": "Street Food Hygiene & Support",
+    "urbanTreeCensusRegister": "Urban Tree Census & Objection Register",
     "abcCoverageMap": "ABC Coverage & Sterilization Map",
     "rentalChecklist": "Rental Checklist",
     "neighbourhoodResource": "Neighbourhood Resource Exchange",
@@ -1120,6 +1121,18 @@
       "fee-schedule": "Compare a fee or charge with the dated official schedule for this market.",
       "licence-register": "Check trader licence claims against the official state/market source.",
       "acknowledgement": "Record the date and acknowledgement for any contact you choose to make."
+    }
+  },
+  "urbanTreeCensus": {
+    "eyebrow": "Urban Canopy · Tree Protection & Public Notices",
+    "title": "Urban Tree Census, Pruning Permission & Citizen Objection Register",
+    "subtitle": "Browse source-linked municipal tree census entries, pruning and felling permission desks, public tree notices, and citizen objection channels — kept strictly separate by national, state, district, municipal, and agency authority.",
+    "tabs": {
+      "register": "1. Register & Sources",
+      "journey": "2. Guided Objection Journey",
+      "notes": "3. Private Notes & Drafts",
+      "summary": "4. Glossary & Print Summary",
+      "review": "5. Record Review & Audit"
     }
   },
   "streetFoodHygiene": {

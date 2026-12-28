@@ -120,6 +120,8 @@ export const PERMISSIONS = {
   'weighbridgeCalibration.audit': { roles: ['admin'], resource: 'chs_weighbridge_calibration_v1', description: 'Read weighbridge calibration source moderation audit logs' },
   'streetFoodHygiene.review': { roles: ['admin'], resource: 'chs_street_food_hygiene_v1', description: 'Validate, add, flag conflicting/stale, supersede, or review street food vendor hygiene public records' },
   'streetFoodHygiene.audit': { roles: ['admin'], resource: 'chs_street_food_hygiene_v1', description: 'Read street food vendor hygiene directory hash-chained public record audit logs' },
+  'urbanTreeCensus.review': { roles: ['admin'], resource: 'chs_urban_tree_census_v1', description: 'Validate, add, flag conflicting/stale, supersede, or review urban tree census and objection register records' },
+  'urbanTreeCensus.audit': { roles: ['admin'], resource: 'chs_urban_tree_census_v1', description: 'Read urban tree census and objection register hash-chained public record audit logs' },
 
   'abcCoverageMap.review': { roles: ['admin'], resource: 'chs_abc_coverage_map_v1', description: 'Validate, add, flag conflicting/stale/incomplete/unavailable/superseded, or review ABC transparency public records' },
   'abcCoverageMap.audit': { roles: ['admin'], resource: 'chs_abc_coverage_map_v1', description: 'Read ABC transparency map hash-chained public record audit logs' },

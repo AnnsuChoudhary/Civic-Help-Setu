@@ -530,6 +530,7 @@ const MpBirthCorrectionGuidePage = lazy(() => import('./pages/MpBirthCorrectionG
 const WeighbridgeMeasurementGuidePage = lazy(() => import('./pages/WeighbridgeMeasurementGuidePage'));
 const WeighbridgeCalibrationWorkspace = lazy(() => import('./pages/WeighbridgeCalibrationWorkspace'));
 const StreetFoodHygieneDirectoryPage = lazy(() => import('./pages/StreetFoodHygieneDirectoryPage'));
+const UrbanTreeCensusRegisterPage = lazy(() => import('./pages/UrbanTreeCensusRegisterPage'));
 const AnganwadiSupplyNavigatorPage = lazy(() => import('./pages/AnganwadiSupplyNavigatorPage'));
 const SchoolMealOversightPage = lazy(() => import('./pages/SchoolMealOversightPage'));
 const FootpathResolutionPage = lazy(() => import('./pages/FootpathResolutionPage'));
@@ -1537,6 +1538,9 @@ function AppRoot() {
                             <Route path="/tree-health" element={<TreeHealthInventory />} />
                             <Route path="/tree-inventory" element={<TreeHealthInventory />} />
                             <Route path="/tree-health-reports" element={<TreeHealthReportingWorkspace />} />
+                            <Route path="/urban-tree-census-register" element={<UrbanTreeCensusRegisterPage />} />
+                            <Route path="/tree-census-register" element={<UrbanTreeCensusRegisterPage />} />
+                            <Route path="/tree-objection-register" element={<UrbanTreeCensusRegisterPage />} />
                             <Route path="/streetlights" element={<StreetlightOutageWorkspace />} />
                             <Route path="/streetlight-outages" element={<StreetlightOutageWorkspace />} />
                             <Route path="/government-office-appointment-rescheduling" element={<GovernmentAppointmentReschedulingWorkspace />} />
