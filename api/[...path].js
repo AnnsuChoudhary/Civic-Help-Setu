@@ -78,6 +78,7 @@ import rentalChecklist from "./_lib/handlers/rental-checklist-corrections.js";
 import sendEmail from "./_lib/handlers/send-email.js";
 import shareByEmail from "./_lib/handlers/share-by-email.js";
 import tenderCorrections from "./_lib/handlers/tender-corrections.js";
+import tenderTimeline from "./_lib/handlers/tender-timeline.js";
 import transitConcessions from "./_lib/handlers/transit-concessions.js";
 import busPassNavigator from "./_lib/handlers/bus-pass-navigator.js";
 import fareRevisionExplainer from "./_lib/handlers/fare-revision-explainer.js";
@@ -441,6 +442,7 @@ const baseHandlers = {
   "portal-change-monitor": portalChangeMonitor,
   "notice-order-explainer": noticeOrderExplainer,
   "tender-corrections": tenderCorrections,
+  "tender-timeline": tenderTimeline,
   "verifiable-presentations": verifiablePresentations,
   "voter-roll-assistant": voterRollAssistant,
   "verifiable-evidence-bundles": verifiableEvidenceBundles,
@@ -894,6 +896,7 @@ export function createApiDispatcher({
 
     try {
       if (routeHandler === municipalChecklists) return await municipalChecklists(req, res);
+      if (routeHandler === tenderTimeline) return await tenderTimeline(req, res);
       // Private checklist codes and snapshots must never enter cache or replay storage.
       if (routeHandler === bereavement) return await bereavement(req, res);
       // Cemetery drafts and review submissions contain private preparation data.
