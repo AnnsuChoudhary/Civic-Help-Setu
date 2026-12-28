@@ -476,6 +476,7 @@ const EXPLORE_LINKS = [
   { to: '/guides/senior-citizen-maintenance-tribunal', label: 'Senior Citizen Tribunal Guide', icon: Scale },
   { to: '/utility-bill-correction', activeTarget: '/utility-bill-correction', label: 'Utility Bill Correction', icon: ReceiptText },
   { to: '/disability-pension-verification', activeTarget: '/disability-pension-verification', label: 'Disability Pension Verification', icon: HeartPulse },
+  { to: '/sahyogi-caregiver-support', activeTarget: '/sahyogi-caregiver-support', label: 'Sahyogi Caregiver Training & Support', icon: HeartHandshake },
   { to: '/student-document-attestation', activeTarget: '/student-document-attestation', label: 'Student Document Attestation', icon: Globe2 },
   { to: '/senior-citizen-home-visits', activeTarget: '/senior-citizen-home-visits', label: 'Senior Citizen Home Visits', icon: Home },
   { to: '/accessible-building-report', activeTarget: '/accessible-building-report', label: 'Accessible Building Reports', icon: Building2 },
