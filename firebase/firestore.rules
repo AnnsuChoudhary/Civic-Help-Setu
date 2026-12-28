@@ -934,6 +934,7 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+
     // Traffic Signal Failure & Junction Safety Incident Coordination System (#4300): server API only.
     // Private resident drafts remain strictly browser-local per user scope (zero Aadhaar, vehicle plates, contacts, or raw files).
     match /trafficSignalSafetyReviews/{recordId} {
@@ -943,6 +944,28 @@ service cloud.firestore {
       allow read, write: if false;
     }
     match /trafficSignalSafetyAudit/{auditId} {
+
+
+    // Traffic E-Challan Evidence Review & Grievance Preparation Workspace (#4299 / #4319): server API only.
+    // Private citizen drafts stay browser-local per user scope (zero Aadhaar, contacts, payment credentials, or raw files).
+    match /challanSourceReviews/{recordId} {
+      allow read, write: if false;
+    }
+    match /challanCorrectionReports/{receiptCode} {
+      allow read, write: if false;
+    }
+    match /challanReviewAudit/{auditId} {
+
+    // Government School Building Safety and Essential Facilities Audit (#4290): server API only.
+    // Private citizen drafts remain strictly browser-local per user scope (zero raw files or PII).
+    match /schoolBuildingSafetyReviews/{recordId} {
+      allow read, write: if false;
+    }
+    match /schoolBuildingSafetyCorrections/{receiptCode} {
+      allow read, write: if false;
+    }
+    match /schoolBuildingSafetyAudit/{auditId} {
+
       allow read, write: if false;
     }
 
