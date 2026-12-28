@@ -1322,8 +1322,9 @@
     "subtitlePlain": "Record dead signals, unsafe crossings, or clashing green lights with dates and time windows, check whether 112 or a local road/traffic office applies, strip photo metadata on your device, and keep personal or vehicle details private.",
     "resetFilters": "Reset filters",
     "tabs": {
-      "coordinator": "1. Junction Faults & Authority Map",
-
+      "coordinator": "1. Junction Faults & Authority Map"
+    }
+  },
   "challanReview": {
     "back": "All learning tools",
     "backServices": "All Services",
