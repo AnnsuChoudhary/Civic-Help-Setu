@@ -342,7 +342,7 @@ export default function Workspace() {
         <div className="case-header">
           <h2>Complaint History</h2>
           <p>
-            {selectedCase.tickets.length} ticket{''.padEnd(0, selectedCase.tickets.length !== 1 ? 's')}{''.padEnd(0, selectedCase.tickets.length === 1 ? '' : ' recorded')}
+            {selectedCase.tickets.length} ticket{selectedCase.tickets.length === 1 ? '' : 's'} recorded
           </p>
           <button
             onClick={() => addTicket({ kind: COMPLAINT_KINDS.MOBILE })}  // simplified: always add new ticket
