@@ -67,6 +67,7 @@ const RailwayDivyangjanAssistancePage = lazy(() => import('./pages/RailwayDivyan
 const PublicFerryDisruptionBoardPage = lazy(() => import('./pages/PublicFerryDisruptionBoardPage'));
 const PdsInspectionDisclosureViewer = lazy(() => import('./pages/PdsInspectionDisclosureViewer'));
 const SeniorPensionLifeCertificateGuide = lazy(() => import('./pages/SeniorPensionLifeCertificateGuide'));
+const SpeechHearingCommunicationFacilityFinder = lazy(() => import('./pages/SpeechHearingCommunicationFacilityFinder'));
 const DisabilityScholarshipFinder = lazy(() => import('./pages/DisabilityScholarshipFinder'));
 const NSOC26GuideCatalogue = lazy(() => import('./pages/NSOC26GuideCatalogue'));
 const HeritageSiteNavigator = lazy(() => import('./features/nsoc26-4883-public-heritage-site-access-navigator/components/HeritageSiteNavigator'));
@@ -1932,6 +1933,7 @@ function AppRoot() {
                             <Route path="/public-cemetery-burial-record-maintenance-guide" element={<PublicCemeteryRecordsGuide />} />
                             <Route path="/disability-scholarship-finder" element={<DisabilityScholarshipFinder />} />
                             <Route path="/birth-registration-correction" element={<BirthRegistrationCorrectionGuide />} />
+                            <Route path="/speech-hearing-support-finder" element={<SpeechHearingCommunicationFacilityFinder />} />
                             <Route path="/public-park-maintenance-directory" element={<PublicParkDirectory />} />
                             <Route path="/faq" element={<FAQPage />} />
                             <Route path="*" element={<NotFound />} />
