@@ -597,6 +597,7 @@ export default function Workspace() {
             Export includes docket references, dates, stages, and outcomes. No personal
             data (OTPs, SIM credentials, full CDRs) is included. Keep exported copies private.
           </p>      </div>
+      </div>
     </section>
   );
 }
