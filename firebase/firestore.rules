@@ -934,6 +934,18 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // Street Vendor Certificate, Vending Zone and Survey Record Dispute Planner (#4334): server API only.
+    // Private vendor drafts remain strictly browser-local per user scope (zero Aadhaar, phone, bank details, or raw files).
+    match /vendorDisputeSourceReviews/{recordId} {
+      allow read, write: if false;
+    }
+    match /vendorDisputeCorrections/{receiptCode} {
+      allow read, write: if false;
+    }
+    match /vendorDisputeReviewAudit/{auditId} {
+      allow read, write: if false;
+    }
+
 
     // Traffic E-Challan Evidence Review & Grievance Preparation Workspace (#4299 / #4319): server API only.
     // Private citizen drafts stay browser-local per user scope (zero Aadhaar, contacts, payment credentials, or raw files).

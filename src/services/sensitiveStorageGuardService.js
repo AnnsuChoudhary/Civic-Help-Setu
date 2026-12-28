@@ -706,6 +706,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated, account-isolated checklist progress, jurisdiction filter preferences, and redacted user-entered preparation reminders for Street Food Vendor Hygiene Directory (zero passwords, OTPs, full ID numbers, bank/IFSC details, phone numbers, or emails)'
   },
+  'chs_street_vendor_dispute_planner_v1': {
+    owner: 'Civic/StreetVendorDisputePlanner',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user choice and isolated per signed-in user ID vs guest scope; supports immediate clear and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated, user-isolated local draft state (broad State/ULB selection, survey/zone/notice milestone checks, masked notes, and sanitized evidence metadata; zero raw uploaded files, Aadhaar, PAN, phone, email, bank details, or credentials)'
+  },
   'chs_urban_tree_census_v1': {
     owner: 'Civic/UrbanTreeCensusRegisterPage',
     storageType: 'localStorage',

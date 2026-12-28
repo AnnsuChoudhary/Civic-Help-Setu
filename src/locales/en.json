@@ -103,6 +103,7 @@
     "outbreakSimulator": "Outbreak Info Simulator",
     "schoolAuditQuest": "School Audit Quest",
     "streetVendorSimulator": "Street Vendor Livelihood Simulator",
+    "streetVendorDisputePlanner": "Street Vendor Dispute Planner",
     "forestCommonsGame": "Forest Commons Game",
     "transitRescueGame": "Transit Network Rescue",
     "civicLanguageDecoder": "Civic Language Decoder",
@@ -1321,6 +1322,20 @@
     "tabs": {
       "builder": "1. Notice & Authority Map",
       "sources": "2. Official Sources & Appeals",
+      "evidence": "3. Private Evidence & Checklist",
+      "summary": "4. Editable Summary & Export"
+    }
+  },
+  "streetVendorDispute": {
+    "backServices": "All Services",
+    "eyebrow": "Street Vendors Act, 2014 · TVC & Zone Governance",
+    "badge": "No account required · Local-only evidence",
+    "title": "Street Vendor Certificate, Vending Zone and Survey Record Dispute Planner",
+    "subtitle": "Organise TVC survey records, Certificate of Vending (CoV) renewals, vending-zone demarcation notices, seizure memos, and 5-tier authority routes privately without inferring eligibility or submitting applications.",
+    "subtitlePlain": "Check why your name is missing from the survey list, see how Certificate of Vending differs from a PM SVANidhi loan, strip photo location tags on your phone, and find the right municipal or committee office without filing anything here.",
+    "tabs": {
+      "builder": "1. Records & Authority Map",
+      "sources": "2. Official Sources & Disputes",
       "evidence": "3. Private Evidence & Checklist",
       "summary": "4. Editable Summary & Export"
     }
