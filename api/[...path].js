@@ -223,8 +223,6 @@ import accessibilityInspector from "./_lib/handlers/accessibility-inspector.js";
 
 import publicToilets from "./_lib/handlers/public-toilets.js";
 
-import toiletAuditNetwork from "./_lib/handlers/toilet-audit-network.js";
-
 import publicToiletAuditNetwork from "./_lib/handlers/public-toilet-audit-network.js";
 
 import documentVerification from "./_lib/handlers/document-verification.js";
@@ -423,8 +421,6 @@ const baseHandlers = {
   "document-verification": documentVerification,
   "official-url-validator": officialUrlValidator,
   "public-toilets": publicToilets,
-
-  "public-toilet-audit-network": toiletAuditNetwork,
 
   "public-toilet-audit-network": publicToiletAuditNetwork,
 
@@ -871,6 +867,7 @@ export function createApiDispatcher({
       "contributor-recognition-nominations",
       "civic-source-freshness-prediction",
       "counter-journey",
+      "footpath-resolution",
       "handwritten-intake",
       "import-batches",
       "neighbourhood-resource-exchange",

@@ -1,0 +1,581 @@
+/* District Air Pollution Industrial Complaint & Action-Taken Disclosure Tracker */
+
+.dapt-page {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3.5rem;
+  box-sizing: border-box;
+  color: var(--text-primary, #0f172a);
+}
+
+.dapt-top-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.dapt-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.dapt-alert {
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border-main, #cbd5e1);
+  background: var(--surface-alt, #f8fafc);
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.dapt-alert p {
+  margin: 0.25rem 0 0;
+}
+
+.dapt-alert--disclaimer {
+  border-left: 4px solid #0284c7;
+  background: #f0f9ff;
+  color: #0c4a6e;
+}
+
+.dapt-alert--critical {
+  border-left: 4px solid #b91c1c;
+  background: #fef2f2;
+  color: #7f1d1d;
+}
+
+.dapt-alert--warning {
+  border-left: 4px solid #b45309;
+  background: #fffbeb;
+  color: #78350f;
+}
+
+.dapt-alert--info {
+  border-left: 4px solid #0369a1;
+  background: #f0f9ff;
+  color: #0c4a6e;
+}
+
+.dapt-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.dapt-stat-card {
+  border: 1px solid var(--border-main, #cbd5e1);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  background: var(--surface-card, #ffffff);
+}
+
+.dapt-stat-value {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.dapt-stat-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary, #475569);
+}
+
+.dapt-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border-bottom: 2px solid var(--border-main, #cbd5e1);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.dapt-tab {
+  border: 1px solid var(--border-main, #cbd5e1);
+  border-radius: 8px;
+  padding: 0.55rem 0.9rem;
+  background: var(--surface-card, #ffffff);
+  color: var(--text-primary, #0f172a);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dapt-tab[aria-selected='true'] {
+  background: #0f4c81;
+  border-color: #0f4c81;
+  color: #ffffff;
+}
+
+.dapt-card {
+  border: 1px solid var(--border-main, #cbd5e1);
+  border-radius: 12px;
+  padding: 1.15rem;
+  background: var(--surface-card, #ffffff);
+  box-sizing: border-box;
+}
+
+.dapt-section-title {
+  margin: 0 0 0.45rem;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.dapt-muted {
+  color: var(--text-secondary, #475569);
+  margin: 0 0 1rem;
+  line-height: 1.5;
+}
+
+.dapt-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.dapt-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.dapt-field label {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.dapt-field input,
+.dapt-field select,
+.dapt-field textarea {
+  border: 1px solid var(--border-main, #94a3b8);
+  border-radius: 8px;
+  padding: 0.5rem 0.65rem;
+  font: inherit;
+  background: #ffffff;
+  color: #0f172a;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.dapt-fieldset {
+  border: 1px solid var(--border-main, #cbd5e1);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.dapt-fieldset legend {
+  font-weight: 700;
+  padding: 0 0.35rem;
+}
+
+.dapt-checkbox-wrap {
+  justify-content: flex-end;
+}
+
+.dapt-checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.dapt-checkbox-label input[type='checkbox'] {
+  margin-top: 0.2rem;
+  width: auto;
+}
+
+.dapt-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.dapt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.dapt-btn {
+  border: 1px solid var(--border-main, #94a3b8);
+  border-radius: 8px;
+  padding: 0.5rem 0.9rem;
+  background: var(--surface-card, #ffffff);
+  color: var(--text-primary, #0f172a);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dapt-btn--primary {
+  background: #0f4c81;
+  border-color: #0f4c81;
+  color: #ffffff;
+}
+
+.dapt-btn--ghost {
+  background: transparent;
+}
+
+.dapt-record-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.dapt-record-card {
+  border: 1px solid var(--border-main, #cbd5e1);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  background: var(--surface-card, #ffffff);
+}
+
+.dapt-record-card--stale,
+.dapt-record-card--unavailable,
+.dapt-record-card--conflicting,
+.dapt-record-card--incomplete {
+  border-left: 5px solid #b45309;
+}
+
+.dapt-record-card--verified {
+  border-left: 5px solid #047857;
+}
+
+.dapt-record-card--pending {
+  border-left: 5px solid #0369a1;
+}
+
+.dapt-record-card--superseded {
+  border-left: 5px solid #64748b;
+  opacity: 0.94;
+}
+
+.dapt-record-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 0.55rem;
+}
+
+.dapt-record-head h3 {
+  margin: 0.2rem 0 0;
+  font-size: 1.08rem;
+}
+
+.dapt-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.dapt-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.18rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1px solid #cbd5e1;
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.dapt-badge--verified {
+  background: #ecfdf5;
+  border-color: #059669;
+  color: #065f46;
+}
+
+.dapt-badge--stale,
+.dapt-badge--conflicting,
+.dapt-badge--incomplete {
+  background: #fffbeb;
+  border-color: #d97706;
+  color: #92400e;
+}
+
+.dapt-badge--unavailable {
+  background: #fef2f2;
+  border-color: #dc2626;
+  color: #991b1b;
+}
+
+.dapt-badge--pending {
+  background: #eff6ff;
+  border-color: #2563eb;
+  color: #1e40af;
+}
+
+.dapt-badge--superseded {
+  background: #f1f5f9;
+  border-color: #64748b;
+  color: #334155;
+}
+
+.dapt-pill {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 0.12rem 0.45rem;
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.dapt-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.55rem 0.9rem;
+  margin: 0.65rem 0;
+  padding: 0.65rem;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.dapt-meta-label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #475569;
+  font-weight: 700;
+}
+
+.dapt-meta-value {
+  margin: 0.15rem 0 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.dapt-link {
+  color: #0f4c81;
+  font-weight: 600;
+  text-decoration: underline;
+  word-break: break-word;
+}
+
+.dapt-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.55rem;
+}
+
+.dapt-timeline li {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0.55rem 0.65rem;
+  font-size: 0.84rem;
+  background: #ffffff;
+}
+
+.dapt-timeline li[data-state='completed'] {
+  background: #ecfdf5;
+  border-color: #059669;
+}
+
+.dapt-timeline li[data-state='current'] {
+  background: #eff6ff;
+  border-color: #1d4ed8;
+  font-weight: 600;
+}
+
+.dapt-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.85rem;
+}
+
+.dapt-safety-card {
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 0.9rem;
+  background: #f8fafc;
+}
+
+.dapt-safety-card--critical {
+  border-left: 4px solid #b91c1c;
+  background: #fef2f2;
+}
+
+.dapt-safety-card--high {
+  border-left: 4px solid #b45309;
+  background: #fffbeb;
+}
+
+.dapt-safety-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.dapt-safety-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+}
+
+.dapt-safety-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.dapt-route-summary {
+  margin-top: 1rem;
+  border-top: 1px solid #cbd5e1;
+  padding-top: 1rem;
+}
+
+.dapt-route-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.dapt-detail-note {
+  margin: 0.35rem 0;
+  line-height: 1.5;
+}
+
+.dapt-route-steps {
+  padding-left: 1.25rem;
+  margin: 0.85rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.dapt-route-step-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.dapt-route-step p {
+  margin: 0.25rem 0;
+}
+
+.dapt-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.dapt-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  line-height: 1.45;
+}
+
+.dapt-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.dapt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.dapt-table th,
+.dapt-table td {
+  border: 1px solid #cbd5e1;
+  padding: 0.55rem 0.65rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.dapt-table th {
+  background: #f1f5f9;
+}
+
+.dapt-error {
+  color: #b91c1c;
+  font-size: 0.85rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+.dapt-privacy-hint {
+  color: #065f46;
+  background: #ecfdf5;
+  border: 1px solid #059669;
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.dapt-summary-box {
+  margin-top: 1rem;
+  border: 1px solid #94a3b8;
+  border-radius: 10px;
+  padding: 0.9rem;
+  background: #f8fafc;
+}
+
+.dapt-summary-box pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 0.85rem;
+  margin: 0.5rem 0 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.dapt-page :focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dapt-page * {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .dapt-tabs,
+  .dapt-top-controls,
+  .dapt-actions,
+  .dapt-btn {
+    display: none !important;
+  }
+
+  .dapt-card,
+  .dapt-record-card {
+    break-inside: avoid;
+    border-color: #64748b;
+  }
+}
+
+@media (max-width: 640px) {
+  .dapt-page {
+    padding: 1rem 0.75rem 2.5rem;
+  }
+}

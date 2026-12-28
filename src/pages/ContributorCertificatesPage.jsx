@@ -242,7 +242,6 @@ export default function ContributorCertificatesPage() {
         const certificate = selectedCertificate;
         const issuedOn = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
         const certificateRef = 'CHS-' + new Date().getFullYear() + '-' + certificate.login.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
-        const verifiedBadges = certificate.badges.map((badge) => badge.label);
         return (
           <div className="ccp-certificate-modal-backdrop" role="presentation" onMouseDown={(event) => {
             if (event.target === event.currentTarget) setSelectedCertificate(null);
@@ -259,7 +258,6 @@ export default function ContributorCertificatesPage() {
                   githubProfileUrl: certificate.html_url,
                   cycleId: 'NSOC26',
                   recognitionStatement: 'In recognition of your verified open-source commit contributions to Civic Help Setu. Your work helps improve access to clear, reliable civic information and public services.',
-                  verifiedBadges,
                   certificateId: certificateRef,
                   issueDate: issuedOn,
                   evidenceLabel: 'Verified repository record',

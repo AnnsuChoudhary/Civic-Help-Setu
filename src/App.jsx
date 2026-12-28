@@ -424,6 +424,7 @@ const RecommendationFeedbackLoopWorkspace = lazy(() => import('./pages/Recommend
 const SearchResultExplanationsWorkspace = lazy(() => import('./pages/SearchResultExplanationsWorkspace'));
 const MunicipalAnimalBirthControlWorkspace = lazy(() => import('./pages/MunicipalAnimalBirthControlWorkspace'));
 const MunicipalAnimalBirthControlTransparencyRegister = lazy(() => import('./pages/MunicipalAnimalBirthControlTransparencyRegister'));
+const AbcCoverageMapPage = lazy(() => import('./pages/AbcCoverageMapPage'));
 const PerformanceBudgetWorkspace = lazy(() => import('./pages/PerformanceBudgetWorkspace'));
 const PrivacySafeAnalyticsWorkspace = lazy(() => import('./pages/PrivacySafeAnalyticsWorkspace'));
 const StudentGovernmentHostelAdmissionGuidePage = lazy(() => import('./pages/StudentGovernmentHostelAdmissionGuidePage'));
@@ -531,6 +532,7 @@ const WeighbridgeCalibrationWorkspace = lazy(() => import('./pages/WeighbridgeCa
 const StreetFoodHygieneDirectoryPage = lazy(() => import('./pages/StreetFoodHygieneDirectoryPage'));
 const AnganwadiSupplyNavigatorPage = lazy(() => import('./pages/AnganwadiSupplyNavigatorPage'));
 const SchoolMealOversightPage = lazy(() => import('./pages/SchoolMealOversightPage'));
+const FootpathResolutionPage = lazy(() => import('./pages/FootpathResolutionPage'));
 const RoadExcavationTrackerPage = lazy(() => import('./pages/RoadExcavationTrackerPage'));
 const PdsWeighingScaleTrackerPage = lazy(() => import('./pages/PdsWeighingScaleTrackerPage'));
 const PackagedGoodsEvidenceWorkspace = lazy(() => import('./pages/PackagedGoodsEvidenceWorkspace'));
@@ -1304,6 +1306,7 @@ function AppRoot() {
                             <Route path="/public-toilet-status-board" element={<PublicToiletDirectory />} />
                             <Route path="/public-toilet-audit-network" element={<PublicToiletAuditNetworkPage />} />
                             <Route path="/toilet-audit-network" element={<PublicToiletAuditNetworkPage />} />
+                            <Route path="/services/public-toilet-audit-network" element={<PublicToiletAuditNetworkPage />} />
                             <Route path="/public-toilet-reporter" element={<PublicToiletReporterWorkspace />} />
                             <Route path="/report-public-toilet" element={<PublicToiletReporterWorkspace />} />
                             <Route path="/pedestrian-barrier-map" element={<AccessibleRouteBarrierWorkspace />} />
@@ -1664,6 +1667,9 @@ function AppRoot() {
                             <Route path="/school-midday-meal-oversight" element={<SchoolMealOversightPage />} />
                             <Route path="/school-meal-oversight" element={<SchoolMealOversightPage />} />
                             <Route path="/services/school-midday-meal-oversight" element={<SchoolMealOversightPage />} />
+                            <Route path="/footpath-resolution" element={<FootpathResolutionPage />} />
+                            <Route path="/footpath-encroachment-planner" element={<FootpathResolutionPage />} />
+                            <Route path="/services/footpath-resolution" element={<FootpathResolutionPage />} />
                             <Route path="/school-infrastructure-register" element={<SchoolDefectRegisterWorkspace />} />
                             <Route path="/government-school-building-safety" element={<GovernmentSchoolBuildingSafetyPage />} />
                             <Route path="/school-building-safety-audit" element={<GovernmentSchoolBuildingSafetyPage />} />
@@ -1821,6 +1827,9 @@ function AppRoot() {
                             <Route path="/public-health-facility-board" element={<PublicHealthFacilityBoardPage />} />
                             <Route path="/animal-birth-control-schedule" element={<AnimalBirthControlSchedulePage />} />
                             <Route path="/municipal-animal-birth-control-transparency-register" element={<MunicipalAnimalBirthControlTransparencyRegister />} />
+                            <Route path="/municipal-abc-coverage-map" element={<AbcCoverageMapPage />} />
+                            <Route path="/abc-coverage-map" element={<AbcCoverageMapPage />} />
+                            <Route path="/sterilization-transparency-map" element={<AbcCoverageMapPage />} />
                             <Route path="/clinical-establishment-lookup" element={<ClinicalEstablishmentLookupGuidePage />} />
                             <Route path="/public-tree-permission-guide" element={<PublicTreePermissionGuidePage />} />
                             <Route path="/municipal-desilting-schedule" element={<MunicipalDesiltingSchedulePage />} />

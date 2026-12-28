@@ -1,6 +1,6 @@
 /**
  * Pure domain engine for the Public Toilet Availability, Accessibility
- * and Maintenance Audit Network (#4317).
+ * and Maintenance Audit Network (#4297 / #4317).
  *
  * Shared cleanly between browser UI and Node ESM serverless handlers.
  * No DOM imports, no network calls, no silent guessing.
@@ -8,15 +8,20 @@
 
 import {
   ALLOWED_REVIEW_TRANSITIONS,
+  APPEAL_TARGETS,
   AUDIT_CHECKLIST_ITEMS,
   AUDIT_DIMENSIONS,
   AUDIT_DIMENSION_LABELS,
   AUTHORITY_LEVELS,
   CORRECTION_REASONS,
+  CORRECTION_RESOLUTIONS,
   DEFAULT_FRESHNESS_INTERVALS_DAYS,
   FIELD_DATA_STATUS,
   FRESHNESS_TIERS,
+  JURISDICTION_CODE_PATTERN,
+  JURISDICTION_SCOPES,
   RECORD_TYPES,
+  REQUEST_TYPES,
   REVIEW_ACTIONS,
   SEARCH_CATEGORIES,
   SENSITIVE_PATTERNS,
@@ -59,8 +64,9 @@ const normalizeText = (value) => (
 );
 
 const normalizeFacilityName = (value) => normalizeText(value)
+  .replace(/\([^)]*\)/g, ' ')
   .replace(/[^a-z0-9\s]/g, ' ')
-  .replace(/\b(public|toilet|toilets|complex|restroom|restrooms|washroom|washrooms|convenience|facility)\b/g, ' ')
+  .replace(/\b(public|toilet|toilets|complex|restroom|restrooms|washroom|washrooms|convenience|facility|audit|record)\b/g, ' ')
   .replace(/\s+/g, ' ')
   .trim();
 
@@ -102,9 +108,21 @@ export function detectSensitiveContent(text) {
 }
 
 /**
+ * Checks whether a jurisdictionCode conforms to either known presets or the
+ * extensible IN-<STATE>-<ULB> schema so any Indian State/UT/ULB is supported
+ * without hard-coded lock-in.
+ */
+export function isValidJurisdictionCode(code) {
+  if (typeof code !== 'string') return false;
+  const trimmed = code.trim();
+  if (Object.prototype.hasOwnProperty.call(VALID_JURISDICTION_CODES, trimmed)) return true;
+  return JURISDICTION_CODE_PATTERN.test(trimmed);
+}
+
+/**
  * Evaluates source freshness against configurable volatility-based intervals.
- * Prevents stale, missing-date, or future-dated records from being presented
- * as current verified facts.
+ * Prevents stale, missing-date, future-dated, conflicting, unverified, or
+ * retired records from being presented as current verified facts.
  */
 export function evaluateRecordFreshness(
   record,
@@ -183,7 +201,7 @@ export function evaluateRecordFreshness(
 }
 
 /**
- * Validates required fields, dates, URLs, enumerations, jurisdiction references,
+ * Validates required fields, URLs, dates, enumerations, jurisdiction references,
  * and zero-PII guarantees on an audit catalog record.
  */
 export function validateAuditRecord(record, { now = new Date() } = {}) {
@@ -216,12 +234,14 @@ export function validateAuditRecord(record, { now = new Date() } = {}) {
     errors.push(`Invalid authorityLevel: ${record.authorityLevel}`);
   }
 
-  if (!record.jurisdictionCode || !Object.prototype.hasOwnProperty.call(VALID_JURISDICTION_CODES, record.jurisdictionCode)) {
-    errors.push(`Invalid or unregistered jurisdictionCode: ${record.jurisdictionCode}`);
+  if (!isValidJurisdictionCode(record.jurisdictionCode)) {
+    errors.push(`Invalid or malformed jurisdictionCode: ${record.jurisdictionCode}`);
   }
 
   if (!record.jurisdiction || typeof record.jurisdiction !== 'object' || !record.jurisdiction.state) {
     errors.push('jurisdiction object with a non-empty state is required.');
+  } else if (record.jurisdiction.scope && !JURISDICTION_SCOPES.includes(record.jurisdiction.scope)) {
+    errors.push(`Invalid jurisdiction.scope: ${record.jurisdiction.scope}`);
   }
 
   if (!Object.values(VERIFICATION_STATUS).includes(record.verificationStatus)) {
@@ -290,8 +310,10 @@ export function validateAuditRecord(record, { now = new Date() } = {}) {
     record.plainLanguageTitle,
     record.procedure,
     record.eligibility,
+    record.conflictNote,
     ...(Array.isArray(record.officialRequirements) ? record.officialRequirements : []),
     ...(Array.isArray(record.explanatoryTips) ? record.explanatoryTips : []),
+    ...(Array.isArray(record.maintainerNotes) ? record.maintainerNotes : []),
   ].filter(Boolean).join(' ');
 
   const piiHits = detectSensitiveContent(textToScan);
@@ -307,7 +329,8 @@ export function validateAuditRecord(record, { now = new Date() } = {}) {
 
 /**
  * Strips any internal, staff-private, or reporter-identity fields from a record
- * before serving public views.
+ * before serving public views, and marks stale operational values explicitly so
+ * they cannot be presented as current verified facts.
  */
 export function projectPublicAuditRecord(record, options = {}) {
   if (!record || typeof record !== 'object') return null;
@@ -316,9 +339,24 @@ export function projectPublicAuditRecord(record, options = {}) {
     delete clone[key];
   }
   const freshness = evaluateRecordFreshness(clone, options);
+
+  // Prevent stale values from being presented as current verified facts
+  const isStaleOrBlocked = !freshness.canPresentAsCurrentVerified;
+  if (freshness.isStale && clone.auditDimensions?.opening_status) {
+    clone.auditDimensions = {
+      ...clone.auditDimensions,
+      opening_status: {
+        ...clone.auditDimensions.opening_status,
+        dataStatus: FIELD_DATA_STATUS.UNVERIFIED,
+        staleNotice: `Stale historical value (last verified ${clone.source?.lastVerifiedDate || 'unknown'}). Do not rely on this as current status.`,
+      },
+    };
+  }
+
   return {
     ...clone,
     freshness,
+    staleGuardActive: isStaleOrBlocked,
   };
 }
 
@@ -344,9 +382,16 @@ export function getAuditCatalog({
           lastReviewedAt: overlay.updatedAt || base.lastReviewedAt || null,
           lastReviewReason: overlay.reason || null,
           lastReviewedByRef: overlay.reviewerRef || null,
-          source: overlay.lastVerifiedDate && parseStrictIsoDate(overlay.lastVerifiedDate)
-            ? { ...base.source, lastVerifiedDate: overlay.lastVerifiedDate }
-            : base.source,
+          procedure: overlay.correctedProcedure || base.procedure,
+          fees: overlay.correctedFees || base.fees,
+          deadlines: overlay.correctedDeadlines || base.deadlines,
+          source: {
+            ...base.source,
+            ...(overlay.correctedUrl && safeHttpUrl(overlay.correctedUrl) ? { url: overlay.correctedUrl } : {}),
+            ...(overlay.lastVerifiedDate && parseStrictIsoDate(overlay.lastVerifiedDate)
+              ? { lastVerifiedDate: overlay.lastVerifiedDate }
+              : {}),
+          },
         }
       : {
           ...base,
@@ -361,14 +406,16 @@ export function getAuditCatalog({
 }
 
 /**
- * Validates and imports a batch of audit records while preventing duplicate IDs
- * and near-duplicate facility entries (never silently overwriting existing records).
+ * Validates and imports a batch of audit records while preventing duplicate IDs,
+ * duplicate linkedFacilityId entries, and near-duplicate facility entries.
+ * Newly imported entries always default to `needs_verification` until reviewed.
  */
 export function importAuditRecordBatch(existingRecords = [], incomingRecords = [], { now = new Date() } = {}) {
   const existing = Array.isArray(existingRecords) ? [...existingRecords] : [];
   const incoming = Array.isArray(incomingRecords) ? incomingRecords : [];
 
   const seenIds = new Set(existing.map((r) => r.id));
+  const seenLinkedIds = new Set(existing.map((r) => r.linkedFacilityId).filter(Boolean));
   const accepted = [];
   const rejected = [];
 
@@ -382,6 +429,7 @@ export function importAuditRecordBatch(existingRecords = [], incomingRecords = [
   };
 
   const seenFacilityKeys = new Set(existing.map(facilitySignature).filter(Boolean));
+  const importTime = (now instanceof Date && !Number.isNaN(now.getTime()) ? now : new Date()).toISOString();
 
   for (const candidate of incoming) {
     const validation = validateAuditRecord(candidate, { now });
@@ -392,6 +440,15 @@ export function importAuditRecordBatch(existingRecords = [], incomingRecords = [
 
     if (seenIds.has(candidate.id)) {
       rejected.push({ id: candidate.id, reason: 'duplicate_id', errors: [`Record ID "${candidate.id}" already exists.`] });
+      continue;
+    }
+
+    if (candidate.linkedFacilityId && seenLinkedIds.has(candidate.linkedFacilityId)) {
+      rejected.push({
+        id: candidate.id,
+        reason: 'duplicate_linked_facility',
+        errors: [`Duplicate linkedFacilityId reference: "${candidate.linkedFacilityId}".`],
+      });
       continue;
     }
 
@@ -406,8 +463,13 @@ export function importAuditRecordBatch(existingRecords = [], incomingRecords = [
     }
 
     seenIds.add(candidate.id);
+    if (candidate.linkedFacilityId) seenLinkedIds.add(candidate.linkedFacilityId);
     if (sig) seenFacilityKeys.add(sig);
-    accepted.push(candidate);
+    accepted.push({
+      ...candidate,
+      verificationStatus: VERIFICATION_STATUS.NEEDS_VERIFICATION,
+      importedAt: importTime,
+    });
   }
 
   return {
@@ -434,7 +496,7 @@ export function migrateV1FacilityToV2AuditRecord(v1Facility, { id, jurisdictionC
     Maharashtra: 'IN-MH-BMC',
     Telangana: 'IN-TS-GHMC',
   };
-  const resolvedCode = jurisdictionCode || stateCodeMap[state] || 'IN-CENTRAL';
+  const resolvedCode = jurisdictionCode || stateCodeMap[state] || 'IN-STATE-GENERIC';
   const generatedId = id || `PTA-MIG-V1-${String(v1Facility.id || '001').replace(/[^A-Za-z0-9]/g, '').slice(-3).toUpperCase().padStart(3, '0')}`;
   const lastVerifiedRaw = v1Facility.verificationSource?.lastVerifiedAt
     || v1Facility.verificationSource?.lastAuditDate
@@ -491,7 +553,7 @@ export function migrateV1FacilityToV2AuditRecord(v1Facility, { id, jurisdictionC
 
 /**
  * Plain-language phrase, authority, location, category, and record-ID search
- * with combined filters, deterministic ordering, and explicit match explanations.
+ * with combined filters, deterministic ordering, and explicit ranking explanations.
  *
  * A match indicates informational relevance ONLY — never service availability,
  * statutory compliance, or eligibility.
@@ -565,38 +627,37 @@ export function searchAuditRecords(
 
       if (idText === q) {
         score += 120;
-        matchedFields.add('id (exact)');
+        matchedFields.add('id (exact +120)');
       } else if (idText.includes(q)) {
         score += 80;
-        matchedFields.add('id');
+        matchedFields.add('id (+80)');
       }
 
       if (titleText.includes(q) || plainText.includes(q)) {
         score += 50;
-        matchedFields.add('title');
+        matchedFields.add('title (+50)');
       }
       if (authorityText.includes(q)) {
         score += 40;
-        matchedFields.add('authority / helpline');
+        matchedFields.add('authority / helpline (+40)');
       }
       if (locationText.includes(q)) {
         score += 35;
-        matchedFields.add('location');
+        matchedFields.add('location (+35)');
       }
       if (keywordText.includes(q)) {
         score += 30;
-        matchedFields.add('plain-language keywords');
+        matchedFields.add('plain-language keywords (+30)');
       }
       if (categoryText.includes(q)) {
         score += 20;
-        matchedFields.add('category');
+        matchedFields.add('category (+20)');
       }
       if (bodyText.includes(q)) {
         score += 10;
-        matchedFields.add('audit details / procedure');
+        matchedFields.add('audit details / procedure (+10)');
       }
 
-      // Multi-token partial phrase matching
       if (tokens.length > 0) {
         let tokenHits = 0;
         for (const token of tokens) {
@@ -611,7 +672,6 @@ export function searchAuditRecords(
           if (hit) tokenHits += 1;
         }
         if (score === 0 || tokenHits < tokens.length) {
-          // Require all meaningful query tokens to match somewhere unless full phrase hit already
           if (matchedFields.size === 0 || (tokens.length > 1 && tokenHits === 0)) continue;
           if (tokenHits < tokens.length && !titleText.includes(q) && !bodyText.includes(q) && !keywordText.includes(q)) {
             continue;
@@ -621,16 +681,20 @@ export function searchAuditRecords(
         continue;
       }
     } else {
-      matchedFields.add('all active records (browse)');
+      matchedFields.add('all active filters (browse)');
     }
 
-    // Verified fresh records get a subtle deterministic ranking bonus only during relevance sort
     const freshnessBonus = record.freshness?.canPresentAsCurrentVerified ? 5 : 0;
+    const totalScore = score + (q ? freshnessBonus : 0);
+    const rankingExplanation = q
+      ? `Ordered deterministically by weighted match score (${totalScore}: exact ID > title > authority > location > keywords > category > procedure${freshnessBonus ? ' + verified freshness bonus' : ''}), with stable record ID tie-break.`
+      : `Ordered deterministically by ${sortBy} with stable record ID tie-break.`;
 
     results.push({
       record,
-      matchScore: score + (q ? freshnessBonus : 0),
+      matchScore: totalScore,
       matchedFields: Array.from(matchedFields),
+      rankingExplanation,
       matchDisclaimer: 'Match reflects informational relevance only — it does not confirm live availability, statutory compliance, or eligibility.',
     });
   }
@@ -649,7 +713,6 @@ export function searchAuditRecords(
     if (sortBy === SORT_OPTIONS.ID_ASC) {
       return a.record.id.localeCompare(b.record.id);
     }
-    // Default: relevance descending, then ID ascending (predictable tie-break)
     if (b.matchScore !== a.matchScore) return b.matchScore - a.matchScore;
     return a.record.id.localeCompare(b.record.id);
   });
@@ -670,18 +733,20 @@ export function mapWorkflowToAuthorities(selectedDimension = null) {
         (selectedDimension === AUDIT_DIMENSIONS.ACCESSIBILITY && step.id === 'accessibility_non_compliance_escalation')
         || (selectedDimension === AUDIT_DIMENSIONS.MAINTENANCE_RESPONSE && step.id === 'file_local_maintenance_grievance')
         || (selectedDimension === AUDIT_DIMENSIONS.OPENING_STATUS && step.id === 'locate_and_check_status')
+        || (selectedDimension === AUDIT_DIMENSIONS.SAFETY && step.id === 'district_public_grievance_review')
       )
     ),
   }));
 }
 
 /**
- * Validates a zero-PII public correction request payload (client & server shared).
+ * Validates a zero-PII public correction request OR automated-classification
+ * appeal payload (client & server shared).
  */
 export function validateCorrectionPayload(payload, catalogRecords = TOILET_AUDIT_CATALOG_RECORDS) {
   const errors = [];
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
-    return { valid: false, errors: ['Correction payload must be a JSON object.'] };
+    return { valid: false, errors: ['Correction or appeal payload must be a JSON object.'] };
   }
 
   if (payload.website_trap || payload.bot_honey) {
@@ -693,17 +758,33 @@ export function validateCorrectionPayload(payload, catalogRecords = TOILET_AUDIT
     'reporterUserId', 'reporterIp', 'userLocationHistory', 'password', 'otp',
   ];
   if (forbiddenKeys.some((key) => payload[key] !== undefined)) {
-    errors.push('Correction requests must not include personal identity, location history, or credentials.');
+    errors.push('Correction and appeal requests must not include personal identity, location history, or credentials.');
   }
 
-  const recordId = sanitizePlainText(payload.recordId || '', { max: 40, multiline: false });
-  if (!recordId || !catalogRecords.some((r) => r.id === recordId)) {
+  const requestType = payload.requestType
+    ? sanitizePlainText(payload.requestType, { max: 40, multiline: false })
+    : REQUEST_TYPES.CORRECTION;
+  if (!Object.values(REQUEST_TYPES).includes(requestType)) {
+    errors.push('Invalid requestType; must be correction or classification_appeal.');
+  }
+
+  const appealTarget = payload.appealTarget
+    ? sanitizePlainText(payload.appealTarget, { max: 40, multiline: false })
+    : 'catalog_record';
+  if (!APPEAL_TARGETS.includes(appealTarget)) {
+    errors.push('Invalid appealTarget.');
+  }
+
+  const rawRecordId = sanitizePlainText(payload.recordId || '', { max: 40, multiline: false });
+  const isGlobalAppeal = requestType === REQUEST_TYPES.CLASSIFICATION_APPEAL && !rawRecordId;
+  const recordId = isGlobalAppeal ? 'AUTOMATED-CLASSIFICATION' : rawRecordId;
+  if (!isGlobalAppeal && (!recordId || !catalogRecords.some((r) => r.id === recordId))) {
     errors.push('Select a valid catalog record ID.');
   }
 
   const reasonCode = sanitizePlainText(payload.reasonCode || '', { max: 60, multiline: false });
   if (!CORRECTION_REASONS.includes(reasonCode)) {
-    errors.push('Select a valid correction reason.');
+    errors.push('Select a valid correction or appeal reason.');
   }
 
   const summary = sanitizePlainText(payload.summary || '', { max: 500, multiline: true });
@@ -728,6 +809,8 @@ export function validateCorrectionPayload(payload, catalogRecords = TOILET_AUDIT
     valid: errors.length === 0,
     errors,
     sanitized: {
+      requestType,
+      appealTarget,
       recordId,
       reasonCode,
       summary,
@@ -737,14 +820,20 @@ export function validateCorrectionPayload(payload, catalogRecords = TOILET_AUDIT
 }
 
 /**
- * Validates maintainer review workflow transitions (optimistic concurrency +
- * mandatory attribution reason + zero PII).
+ * Validates maintainer review workflow transitions (optimistic concurrency,
+ * optional field corrections, mandatory attribution reason, injected clock, zero PII).
  */
 export function validateReviewTransition({
   currentStatus = VERIFICATION_STATUS.UNVERIFIED,
   action,
   reason,
   lastVerifiedDate = null,
+  correctedUrl = null,
+  correctedProcedure = null,
+  correctedFees = null,
+  correctedDeadlines = null,
+  linkedReceiptCode = null,
+  now = new Date(),
 }) {
   const errors = [];
   if (!Object.values(REVIEW_ACTIONS).includes(action)) {
@@ -768,23 +857,59 @@ export function validateReviewTransition({
 
   let cleanDate = null;
   if (lastVerifiedDate !== null && lastVerifiedDate !== undefined && String(lastVerifiedDate).trim() !== '') {
-    const parsed = parseStrictIsoDate(String(lastVerifiedDate).trim());
+    const candidate = String(lastVerifiedDate).trim();
+    const parsed = parseStrictIsoDate(candidate);
     if (!parsed) {
       errors.push('lastVerifiedDate must be a valid YYYY-MM-DD calendar date.');
     } else {
-      const today = new Date();
-      const todayUtc = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate());
+      const refNow = now instanceof Date && !Number.isNaN(now.getTime()) ? now : new Date();
+      const todayUtc = Date.UTC(refNow.getUTCFullYear(), refNow.getUTCMonth(), refNow.getUTCDate());
       if (parsed.getTime() > todayUtc) {
         errors.push('lastVerifiedDate cannot be in the future.');
       } else {
-        cleanDate = String(lastVerifiedDate).trim();
+        cleanDate = candidate;
       }
     }
   }
 
+  let cleanCorrectedUrl = null;
+  if (correctedUrl !== null && correctedUrl !== undefined && String(correctedUrl).trim() !== '') {
+    cleanCorrectedUrl = safeHttpUrl(String(correctedUrl).trim());
+    if (!cleanCorrectedUrl) {
+      errors.push('correctedUrl must be a valid http(s) URL.');
+    }
+  }
+
+  const cleanCorrectedProcedure = correctedProcedure
+    ? sanitizePlainText(correctedProcedure, { max: 500, multiline: true })
+    : null;
+  if (cleanCorrectedProcedure && detectSensitiveContent(cleanCorrectedProcedure).length > 0) {
+    errors.push('correctedProcedure must not contain personal data.');
+  }
+
+  const cleanCorrectedFees = correctedFees
+    ? sanitizePlainText(correctedFees, { max: 200, multiline: false })
+    : null;
+  if (cleanCorrectedFees && detectSensitiveContent(cleanCorrectedFees).length > 0) {
+    errors.push('correctedFees must not contain personal data.');
+  }
+
+  const cleanCorrectedDeadlines = correctedDeadlines
+    ? sanitizePlainText(correctedDeadlines, { max: 200, multiline: false })
+    : null;
+  if (cleanCorrectedDeadlines && detectSensitiveContent(cleanCorrectedDeadlines).length > 0) {
+    errors.push('correctedDeadlines must not contain personal data.');
+  }
+
+  const cleanReceipt = linkedReceiptCode
+    ? sanitizePlainText(linkedReceiptCode, { max: 40, multiline: false })
+    : null;
+
   const nextStatusMap = {
     [REVIEW_ACTIONS.APPROVE]: VERIFICATION_STATUS.VERIFIED,
+    [REVIEW_ACTIONS.CORRECT]: VERIFICATION_STATUS.VERIFIED,
     [REVIEW_ACTIONS.MARK_NEEDS_CORRECTION]: VERIFICATION_STATUS.NEEDS_VERIFICATION,
+    [REVIEW_ACTIONS.MARK_CONFLICTING]: VERIFICATION_STATUS.CONFLICTING,
     [REVIEW_ACTIONS.RETIRE]: VERIFICATION_STATUS.RETIRED,
     [REVIEW_ACTIONS.REOPEN]: VERIFICATION_STATUS.NEEDS_VERIFICATION,
   };
@@ -795,7 +920,67 @@ export function validateReviewTransition({
     nextStatus: nextStatusMap[action] || currentStatus,
     sanitizedReason: cleanReason,
     sanitizedLastVerifiedDate: cleanDate,
+    sanitizedCorrectedUrl: cleanCorrectedUrl,
+    sanitizedCorrectedProcedure: cleanCorrectedProcedure,
+    sanitizedCorrectedFees: cleanCorrectedFees,
+    sanitizedCorrectedDeadlines: cleanCorrectedDeadlines,
+    sanitizedLinkedReceipt: cleanReceipt,
   };
+}
+
+/**
+ * Validates a maintainer's resolution decision on a queued correction or appeal.
+ */
+export function validateCorrectionResolution(payload) {
+  const errors = [];
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+    return { valid: false, errors: ['Resolution payload must be a JSON object.'] };
+  }
+  const receiptCode = sanitizePlainText(payload.receiptCode || '', { max: 40, multiline: false });
+  if (!/^PTA-COR-[A-F0-9]{4}-[A-F0-9]{4}-[A-F0-9]{4}$/.test(receiptCode)) {
+    errors.push('Invalid correction/appeal receiptCode format.');
+  }
+  const resolution = sanitizePlainText(payload.resolution || '', { max: 24, multiline: false });
+  if (!CORRECTION_RESOLUTIONS.includes(resolution)) {
+    errors.push('Invalid correction resolution.');
+  }
+  const reason = sanitizePlainText(payload.reason || '', { max: 400, multiline: true });
+  if (reason.length < 5) {
+    errors.push('Resolution reason (at least 5 characters) is required.');
+  } else if (detectSensitiveContent(reason).length > 0) {
+    errors.push('Resolution reason must not contain personal information.');
+  }
+  return {
+    valid: errors.length === 0,
+    errors,
+    sanitized: { receiptCode, resolution, reason },
+  };
+}
+
+/**
+ * Computes structured field-level changes (`from -> to`) so audit logs record
+ * who changed a record, what changed, when it changed, and why.
+ */
+export function computeRecordDiff(beforeDoc = {}, afterDoc = {}) {
+  const trackedFields = [
+    'status',
+    'revision',
+    'lastVerifiedDate',
+    'correctedUrl',
+    'correctedProcedure',
+    'correctedFees',
+    'correctedDeadlines',
+    'linkedReceiptCode',
+  ];
+  const changes = [];
+  for (const field of trackedFields) {
+    const prev = beforeDoc?.[field] ?? null;
+    const next = afterDoc?.[field] ?? null;
+    if (prev !== next) {
+      changes.push({ field, from: prev, to: next });
+    }
+  }
+  return changes;
 }
 
 /**
@@ -859,7 +1044,7 @@ export function buildEditableAuditSummary({
     ...(checklistLabels.length > 0 ? checklistLabels : ['- No checklist items marked yet.']),
     '',
     'REPORTED OBSERVATION (NEUTRAL / UNVERIFIED — NOT AN OFFICIAL INSPECTION)',
-    sanitizedNotes || 'No observation text entered. Describe only observable facility conditions without names, faces, phone numbers, or allegations.',
+    cleanOrFallbackNotes(sanitizedNotes),
     '',
     'PRIVATE EVIDENCE INVENTORY (STORED LOCALLY IN BROWSER ONLY)',
     ...evidenceLines,
@@ -867,4 +1052,8 @@ export function buildEditableAuditSummary({
     'NEXT STEP',
     'Review and remove any personal details before copying, printing, or pasting into the official municipal portal, Swachhata-MoHUA (1969), or CPGRAMS (https://pgportal.gov.in/).',
   ].join('\n');
+}
+
+function cleanOrFallbackNotes(sanitizedNotes) {
+  return sanitizedNotes || 'No observation text entered. Describe only observable facility conditions without names, faces, phone numbers, or allegations.';
 }

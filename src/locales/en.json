@@ -80,6 +80,7 @@
     "schoolZoneSafety": "School Zone Safety",
     "governmentSchoolBuildingSafety": "School Building Safety Audit",
     "streetFoodHygieneDirectory": "Street Food Hygiene & Support",
+    "abcCoverageMap": "ABC Coverage & Sterilization Map",
     "rentalChecklist": "Rental Checklist",
     "neighbourhoodResource": "Neighbourhood Resource Exchange",
     "toiletAuditNetwork": "Toilet Audit Network",
@@ -117,6 +118,7 @@
     "pdsEposCaseBuilder": "PDS ePoS & Ration Denial",
     "anganwadiSupplyNavigator": "Anganwadi Service & Nutrition Navigator",
     "schoolMealOversight": "School Midday Meal Oversight",
+    "footpathResolution": "Footpath & Walking Route Planner",
     "roadExcavationTracker": "Road Excavation & Restoration",
     "stormwaterAccountability": "Stormwater Accountability",
     "cooperativeHousing": "Cooperative Housing & Registrar",
@@ -856,14 +858,16 @@
     }
   },
   "toiletAuditNetwork": {
-    "eyebrow": "Civic Sanitation Audit Network · #4317",
+    "eyebrow": "Civic Sanitation Audit Network · #4297",
     "badge": "Source-Verified · Zero-PII · Not a Submission Portal",
     "title": "Public Toilet Availability, Accessibility & Maintenance Audit Network",
-    "subtitle": "Search authoritative public toilet standards, multi-state facility audit records, and official authority pathways; prepare neutral checklists and private local evidence; and queue source corrections for maintainer review.",
+    "subtitle": "Search authoritative public toilet standards, multi-state facility audit records, and official authority pathways; prepare neutral checklists and private local evidence; and queue source corrections or appeals for maintainer review.",
+    "subtitlePlain": "Check public toilet rules, wheelchair access, water, cleanliness, safety, and where to report problems. No account needed and private files stay on your device.",
+    "resetFilters": "Reset all filters",
     "tabs": {
       "directory": "1. Directory & Source Audit",
       "checklist": "2. Checklist & Private Evidence",
-      "summary": "3. Summary, Export & Corrections",
+      "summary": "3. Summary, Export & Appeals",
       "review": "4. Maintainer Review Queue"
     }
   },
@@ -1162,6 +1166,7 @@
     "staleTitle": "Stale-data warning: some sources are past their 90-day review window.",
     "summaryReady": "Draft enquiry template ready for your review. Nothing was sent."
   },
+
   "schoolBuildingSafety": {
     "eyebrow": "Public School Infrastructure & Safety Audit",
     "title": "Government School Building Safety and Essential Facilities Audit",
@@ -1172,6 +1177,20 @@
       "followup": "3. Repair Follow-Up",
       "export": "4. Summary & Export",
       "review": "5. Corrections & Audit"
+
+
+  "abcCoverageMap": {
+    "eyebrow": "Urban Welfare · Animal Birth Control Transparency",
+    "title": "Municipal Animal Birth Control Programme Coverage & Sterilization Transparency Map",
+    "subtitle": "Inspect verified national frameworks, illustrative zone-level coverage transparency slots, published contractor/AWO disclosure checks, and jurisdiction-separated complaint channels.",
+    "tabs": {
+      "map": "1. Map & Locations",
+      "contractors": "2. Contractors & Coverage",
+      "journey": "3. Guided Workflow",
+      "notes": "4. Private Notes",
+      "summary": "5. Glossary & Print",
+      "review": "6. Review & Audit"
+
     }
   },
   "streetlightMonitor": {
@@ -1224,6 +1243,23 @@
       "summary": "4. Editable Summary & Export"
     }
   },
+  "footpathResolution": {
+    "backServices": "All Services",
+    "barrierMapLink": "Interactive Pedestrian Barrier Map",
+    "guideLink": "Static Preparation Guide",
+    "eyebrow": "Pedestrian Access & Municipal Accountability",
+    "badge": "No account required · Local-only evidence",
+    "title": "Footpath Encroachment & Accessible Walking Route Resolution Planner",
+    "subtitle": "Sketch blocked pedestrian links, verify accessible detour conditions, separate Central, State, District, Municipal, and Institutional custodians, and prepare privacy-safe complaint summaries without auto-filing.",
+    "subtitlePlain": "Mark blocked footpath segments and check a step-free detour safely, keep personal details and Aadhaar out of this page, strip photo location tags on your device, and find the right municipal, PWD, state, or campus office.",
+    "resetFilters": "Reset filters",
+    "tabs": {
+      "builder": "1. Route Sketch & Authority Map",
+      "sources": "2. Official Sources & Appeals",
+      "evidence": "3. Private Evidence & Checklist",
+      "summary": "4. Editable Summary & Export"
+    }
+  },
   "roadExcavation": {
     "backServices": "All Services",
     "eyebrow": "Public Works & Road Restoration Compliance",
@@ -1237,6 +1273,7 @@
       "sources": "2. Official Sources & Appeals",
       "evidence": "3. Private Evidence & Checklist",
       "summary": "4. Editable Summary & Export"
+
     }
   }
 }

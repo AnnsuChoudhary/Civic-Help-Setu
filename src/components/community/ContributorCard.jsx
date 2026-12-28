@@ -13,6 +13,8 @@ import {
   GitPullRequest,
   Image as ImageIcon,
   Lock,
+  Medal,
+  Trophy,
   MessageSquare,
   ShieldCheck,
   Sparkles,
@@ -40,6 +42,14 @@ const BADGE_ICON_MAP = {
   ShieldCheck,
   Lock,
 };
+
+const COMMIT_MILESTONES = [
+  { count: 1, label: 'First Commit', detail: 'First repository commit', Icon: GitCommit },
+  { count: 3, label: 'Rising Contributor', detail: '3 commit contributions', Icon: Sparkles },
+  { count: 5, label: 'Civic Builder', detail: '5 commit contributions', Icon: Medal },
+  { count: 10, label: 'Project Champion', detail: '10 commit contributions', Icon: Trophy },
+  { count: 20, label: 'Community Steward', detail: '20 commit contributions', Icon: ShieldCheck },
+];
 
 function getAvatarTone(login = '') {
   let hash = 0;
@@ -454,6 +464,30 @@ export default function ContributorCard({
         isProfile && (
           <p className="cc-empty-inline">No verified badges earned yet.</p>
         )
+      )}
+
+      {isProfile && typeof profile.metrics?.commits === 'number' && (
+        <section className="cc-commit-milestones" aria-label="Verified commit milestone badges">
+          <h2 className="cc-section-label"><Award size={14} aria-hidden="true" /> Commit milestones</h2>
+          <ul className="cc-commit-milestone-list">
+            {COMMIT_MILESTONES.filter((milestone) => profile.metrics.commits >= milestone.count).map((milestone) => {
+              const Icon = milestone.Icon;
+              return (
+                <li className="cc-commit-milestone" key={milestone.count}>
+                  <span className="cc-commit-milestone-icon"><Icon size={18} aria-hidden="true" /></span>
+                  <span className="cc-commit-milestone-copy">
+                    <strong>{milestone.label}</strong>
+                    <small>{milestone.detail}</small>
+                  </span>
+                  <span className="cc-commit-milestone-earned" aria-label="Earned">Earned</span>
+                </li>
+              );
+            })}
+            {profile.metrics.commits < 1 && (
+              <li className="cc-commit-milestone-empty">Make your first repository commit to unlock your first milestone badge.</li>
+            )}
+          </ul>
+        </section>
       )}
 
       {/* Metrics grid */}

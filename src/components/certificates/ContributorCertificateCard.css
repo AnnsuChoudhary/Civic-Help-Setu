@@ -370,10 +370,3 @@
     color: #0f172a;
   }
 }
-
-
-/* Repository-owner acknowledgement, kept within the established certificate design */
-.cc-owner-acknowledgement { display:grid;justify-items:center;gap:.12rem;margin:1rem auto .2rem;padding-top:.8rem;border-top:1px solid var(--cc-line);max-width:260px;text-align:center }
-.cc-owner-script { color:#1e3a8a;font-family:"Brush Script MT","Segoe Script",cursive;font-size:1.9rem;font-style:italic;line-height:1.1 }
-.cc-owner-acknowledgement strong { color:var(--cc-ink);font-size:.8rem }
-.cc-owner-acknowledgement small { color:var(--cc-muted);font-size:.7rem }
