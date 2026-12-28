@@ -1457,6 +1457,7 @@ function AppRoot() {
                             <Route path="/fee-directory" element={<FeeReceiptDirectoryWorkspace />} />
                             <Route path="/parking-fee-dispute" element={<ParkingFeeDisputePage />} />
                             <Route path="/parking-receipt-verification" element={<ParkingFeeDisputePage />} />
+                            <Route path="/services/parking-fee-dispute" element={<ParkingFeeDisputePage />} />
                             <Route path="/escalation-guide" element={<DepartmentEscalationGuideWorkspace />} />
                             <Route path="/department-escalation-guide" element={<DepartmentEscalationGuideWorkspace />} />
                             <Route path="/complaint-slip" element={<ComplaintAcknowledgementSlipWorkspace />} />
