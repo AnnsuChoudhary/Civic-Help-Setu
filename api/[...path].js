@@ -117,6 +117,7 @@ import studentJourney from "./_lib/handlers/student-journey.js";
 import workflowCompletionAnalytics from "./_lib/handlers/workflow-completion-analytics.js";
 import wasteCollectionReliability from "./_lib/handlers/waste-collection-reliability.js";
 import mswRouteReconciliation from "./_lib/handlers/msw-route-reconciliation.js";
+import mswFacilityCompliance from "./_lib/handlers/msw-facility-compliance.js";
 import waterMeterDispute from "./_lib/handlers/water-meter-dispute.js";
 import civicSurveys from "./_lib/handlers/civic-surveys.js";
 import firewallScan from "./_lib/handlers/firewall-scan.js";
@@ -504,6 +505,7 @@ const baseHandlers = {
   "student-journey": studentJourney,
   "waste-collection-reliability": wasteCollectionReliability,
   "msw-route-reconciliation": mswRouteReconciliation,
+  "msw-facility-compliance": mswFacilityCompliance,
   "water-meter-dispute": waterMeterDispute,
   "cooperative-housing": cooperativeHousing,
   "irrigation-canal": irrigationCanal,
@@ -852,6 +854,7 @@ export function createApiDispatcher({
       "bus-stop-amenity-defects",
       "building-accessibility-audits",
       "waste-collection-reliability",
+      "msw-facility-compliance",
       "water-meter-dispute",
       "waterbody-safety-directory",
       "cooperative-housing",

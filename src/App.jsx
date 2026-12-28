@@ -596,6 +596,7 @@ const BusDepotFitnessPortal = lazy(() => import('./pages/BusDepotFitnessPortal')
 const BuildingAccessibilityAuditWorkspace = lazy(() => import('./pages/BuildingAccessibilityAuditWorkspace'));
 const WasteCollectionReliabilityWorkspace = lazy(() => import('./pages/WasteCollectionReliabilityWorkspace'));
 const MswRouteReconciliationWorkspace = lazy(() => import('./pages/MswRouteReconciliationWorkspace'));
+const MswFacilityComplianceExplorerPage = lazy(() => import('./pages/MswFacilityComplianceExplorerPage'));
 const IllegalDumpingHotspotWorkspace = lazy(() => import('./pages/IllegalDumpingHotspotWorkspace'));
 const WaterMeterDisputeWorkspace = lazy(() => import('./pages/WaterMeterDisputeWorkspace'));
 const PortalAccessibilityFeedbackWorkspace = lazy(() => import('./pages/PortalAccessibilityFeedbackWorkspace'));
@@ -1230,6 +1231,9 @@ function AppRoot() {
                             <Route path="/missed-pickup-tracker" element={<WasteCollectionReliabilityWorkspace />} />
                             <Route path="/msw-route-reconciliation" element={<MswRouteReconciliationWorkspace />} />
                             <Route path="/msw-missed-pickup-reconciliation" element={<MswRouteReconciliationWorkspace />} />
+                            <Route path="/msw-facility-compliance" element={<MswFacilityComplianceExplorerPage />} />
+                            <Route path="/msw-facility-compliance-explorer" element={<MswFacilityComplianceExplorerPage />} />
+                            <Route path="/services/msw-facility-compliance-explorer" element={<MswFacilityComplianceExplorerPage />} />
                             <Route path="/illegal-dumping" element={<IllegalDumpingHotspotWorkspace />} />
                             <Route path="/illegal-dumping-hotspots" element={<IllegalDumpingHotspotWorkspace />} />
                             <Route path="/water-meter-dispute" element={<WaterMeterDisputeWorkspace />} />

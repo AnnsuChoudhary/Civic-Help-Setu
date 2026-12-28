@@ -144,6 +144,7 @@ const UTILITY_LINKS = [
   { to: '/government-college-anti-ragging-navigator', label: 'Public Government College Anti-Ragging Complaint Process and Support Referral Navigator' },
   { to: '/community-pond-encroachment', label: 'Community Pond Encroachment Evidence & Restoration Follow-Up' },
   { to: '/apprenticeship-compliance-explorer', label: 'Apprenticeship Compliance & Evidence Explorer' },
+  { to: '/msw-facility-compliance', label: 'MSW Processing Facility Compliance Disclosure Explorer' },
   { to: '/streetlight-repair-monitor', label: 'Streetlight Failure Mapping & Repair Service-Level Monitor' },
 ];
 

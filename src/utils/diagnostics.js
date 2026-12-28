@@ -452,6 +452,9 @@ export const ROUTE_PATTERNS = [
   '/government-school-building-safety',
   '/school-building-safety-audit',
   '/services/government-school-building-safety',
+  '/msw-facility-compliance',
+  '/msw-facility-compliance-explorer',
+  '/services/msw-facility-compliance-explorer',
 
   '/government-college-anti-ragging-navigator',
   '/college-anti-ragging-navigator',

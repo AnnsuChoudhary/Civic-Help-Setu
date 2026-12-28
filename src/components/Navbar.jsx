@@ -186,6 +186,12 @@ const PATH_ALIASES = {
     '/apprenticeship-evidence-explorer',
     '/services/apprenticeship-compliance-explorer',
   ],
+  '/msw-facility-compliance': [
+    '/msw-facility-compliance',
+    '/msw-facility-compliance-explorer',
+    '/services/msw-facility-compliance-explorer',
+    '/learn/msw-facility-compliance-explorer',
+  ],
   '/public-childcare-explorer': [
     '/public-childcare-explorer',
     '/childcare-facility-explorer',
@@ -644,6 +650,7 @@ const EXPLORE_LINKS = [
   { to: '/noise-pollution-workspace', label: 'Noise Pollution & Curfew', icon: Volume2 },
   { to: '/solid-waste-workspace', label: 'Solid Waste & NGT', icon: Recycle },
   { to: '/msw-route-reconciliation', label: 'MSW Collection Route Reconciliation & Missed-Pickup', icon: Recycle },
+  { to: '/msw-facility-compliance', label: 'MSW Facility Compliance Disclosure Explorer', icon: Recycle },
   { to: '/route-planning', label: 'Route Planning & Audit', icon: Route },
   { to: '/bus-contract-performance', labelKey: 'nav.busContractPortal', fallback: 'Bus Contract & Missed Trips', icon: Route },
   { to: '/clinical-establishment-workspace', label: 'Clinical Establishment & Patient Rights', icon: HeartPulse },
