@@ -210,11 +210,18 @@ const PATH_ALIASES = {
     '/learn/footpath-resolution',
   ],
 
+  '/pension-family-transition': [
+    '/pension-family-transition',
+    '/services/pension-family-transition',
+    '/learn/5233-public-government-pension-family-benefit-transition',
+
+
   '/traffic-signal-junction-safety': [
     '/traffic-signal-junction-safety',
     '/junction-safety-coordinator',
     '/services/traffic-signal-junction-safety',
     '/learn/traffic-signal-junction-safety',
+
   ],
   '/traffic-echallan-review': [
     '/traffic-echallan-review',
@@ -489,6 +496,7 @@ const EXPLORE_LINKS = [
   { to: '/guides/senior-citizen-maintenance-tribunal', label: 'Senior Citizen Tribunal Guide', icon: Scale },
   { to: '/utility-bill-correction', activeTarget: '/utility-bill-correction', label: 'Utility Bill Correction', icon: ReceiptText },
   { to: '/disability-pension-verification', activeTarget: '/disability-pension-verification', label: 'Disability Pension Verification', icon: HeartPulse },
+  { to: '/pension-family-transition', labelKey: 'nav.pensionFamilyTransition', fallback: 'Pension Family Benefit Transition', icon: HeartHandshake },
   { to: '/student-document-attestation', activeTarget: '/student-document-attestation', label: 'Student Document Attestation', icon: Globe2 },
   { to: '/senior-citizen-home-visits', activeTarget: '/senior-citizen-home-visits', label: 'Senior Citizen Home Visits', icon: Home },
   { to: '/accessible-building-report', activeTarget: '/accessible-building-report', label: 'Accessible Building Reports', icon: Building2 },
@@ -2548,10 +2556,17 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+
+                to: '/pension-family-transition',
+                activeTarget: '/pension-family-transition',
+                label: t('nav.pensionFamilyTransition', 'Pension Family Benefit Transition'),
+                icon: HeartHandshake,
+
                 to: '/traffic-signal-junction-safety',
                 activeTarget: '/traffic-signal-junction-safety',
                 label: t('nav.trafficSignalSafety', 'Signal Failure & Junction Safety'),
                 icon: AlertTriangle,
+
               })}
 
               {renderNavLink({

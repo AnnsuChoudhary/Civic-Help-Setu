@@ -107,7 +107,10 @@ const UTILITY_LINKS = [
   { to: '/school-midday-meal-oversight', label: 'School Midday Meal Quality & Delivery Oversight Portal' },
   { to: '/footpath-resolution', label: 'Footpath Encroachment & Accessible Walking Route Resolution Planner' },
 
+  { to: '/pension-family-transition', label: 'Public Government Pension Family Benefit Transition & Document Readiness Planner' },
+
   { to: '/traffic-signal-junction-safety', label: 'Traffic Signal Failure & Junction Safety Incident Coordination System' },
+
 
   { to: '/traffic-echallan-review', label: 'Traffic E-Challan Evidence Review & Grievance Preparation Workspace' },
 
