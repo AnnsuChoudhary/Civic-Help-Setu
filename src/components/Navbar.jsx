@@ -220,6 +220,11 @@ const PATH_ALIASES = {
     '/toilet-audit-network',
     '/services/public-toilet-audit-network',
   ],
+  '/parking-fee-dispute': [
+    '/parking-fee-dispute',
+    '/parking-receipt-verification',
+    '/services/parking-fee-dispute',
+  ],
   '/patient-rights-workflow': [
     '/patient-rights-workflow',
     '/medical-record-access-workflow',

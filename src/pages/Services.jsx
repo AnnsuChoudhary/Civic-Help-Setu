@@ -93,6 +93,7 @@ const UTILITY_LINKS = [
   { to: '/public-works-tracker', label: 'Public Works Milestone Tracker' },
   { to: '/road-excavation-tracker', label: 'Road Excavation Permit and Post-Work Restoration Compliance Tracker' },
   { to: '/public-toilet-audit-network', label: 'Public Toilet Availability, Accessibility & Maintenance Audit Network' },
+  { to: '/parking-fee-dispute', label: 'Municipal Parking Fee Dispute & Digital Receipt Verification Assistant' },
   { to: '/scholarship-reconciliation', label: 'Scholarship reconciliation & verification' },
   { to: '/cooperative-housing', label: 'Cooperative Housing, Audit Guide & Registrar Prep' },
   { to: '/lpg-delivery-subsidy-guide', label: 'LPG Delivery & Subsidy Troubleshooting' },

@@ -83,6 +83,9 @@ export const ROUTE_PATTERNS = [
   '/fee-evidence',
   '/fee-evidence-assistant',
   '/service-centre-fees',
+  '/parking-fee-dispute',
+  '/parking-receipt-verification',
+  '/services/parking-fee-dispute',
 
   '/open-contracting',
   '/procurement-analytics',
