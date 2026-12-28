@@ -1,4 +1,3 @@
-
 name: Auto Assign First Contributor While Owner Is Away
 
 on:
@@ -26,7 +25,7 @@ jobs:
             const username = comment.user.login;
             const body = comment.body || "";
 
-            // Temporary workflow: 29 December 2026, India time.
+            // Temporary workflow: 29–30 December 2026, India time.
             const today = new Intl.DateTimeFormat("en-CA", {
               timeZone: "Asia/Kolkata",
               year: "numeric",
@@ -41,8 +40,8 @@ jobs:
               day: "2-digit"
             }).format(new Date(comment.created_at));
 
-            if (today !== "2026-12-29" || commentDate !== today) {
-              core.info("Temporary assignment period has ended.");
+            if (today < "2026-12-29" || today > "2026-12-30" || commentDate !== today) {
+              core.info("Outside the temporary assignment period (29–30 December 2026).");
               return;
             }
 
@@ -84,19 +83,15 @@ jobs:
               assignees: [username]
             });
 
-            // Explain the automatic assignment.
+            // Explain the automatic assignment and owner absence.
             await github.rest.issues.createComment({
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: issue.number,
               body:
-                `@${username} has been automatically assigned to this issue/PR ` +
-                `because your comment expressed an intention to claim or take ` +
-                `up the work.\n\n` +
-                `The repository owner is out of station today ` +
-                `(29 December 2026), so this temporary workflow is handling ` +
-                `assignments to keep contributions moving.\n\n` +
-                `Thank you for contributing!`
+                `@\${username} has been automatically assigned to this issue/PR because your comment expressed an intention to claim or take up the work.\n\n` +
+                `The repository owner is out of station for a few days and will be unavailable to handle assignments personally. This temporary workflow is managing first-come-first-served assignments from 29 to 30 December 2026 so that contributions can continue without interruption.\n\n` +
+                `Please follow the issue/PR instructions and keep your progress updated. Thank you for contributing!`
             });
 
-            core.info(`Assigned to contributor: ${username}`);
+            core.info(`Assigned to contributor: \${username}`);
