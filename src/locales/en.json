@@ -79,6 +79,7 @@
     "roadSafety": "Road Safety Blackspots",
     "schoolZoneSafety": "School Zone Safety",
     "streetFoodHygieneDirectory": "Street Food Hygiene & Support",
+    "abcCoverageMap": "ABC Coverage & Sterilization Map",
     "rentalChecklist": "Rental Checklist",
     "neighbourhoodResource": "Neighbourhood Resource Exchange",
     "toiletAuditNetwork": "Toilet Audit Network",
@@ -1163,6 +1164,20 @@
     "staleTitle": "Stale-data warning: some sources are past their 90-day review window.",
     "summaryReady": "Draft enquiry template ready for your review. Nothing was sent."
   },
+
+  "abcCoverageMap": {
+    "eyebrow": "Urban Welfare · Animal Birth Control Transparency",
+    "title": "Municipal Animal Birth Control Programme Coverage & Sterilization Transparency Map",
+    "subtitle": "Inspect verified national frameworks, illustrative zone-level coverage transparency slots, published contractor/AWO disclosure checks, and jurisdiction-separated complaint channels.",
+    "tabs": {
+      "map": "1. Map & Locations",
+      "contractors": "2. Contractors & Coverage",
+      "journey": "3. Guided Workflow",
+      "notes": "4. Private Notes",
+      "summary": "5. Glossary & Print",
+      "review": "6. Review & Audit"
+    }
+  },
   "streetlightMonitor": {
     "back": "All learning tools",
     "eyebrow": "Municipal Lighting & Service-Level Accountability",
@@ -1226,6 +1241,7 @@
       "sources": "2. Official Sources & Appeals",
       "evidence": "3. Private Evidence & Checklist",
       "summary": "4. Editable Summary & Export"
+
     }
   }
 }

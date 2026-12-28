@@ -77,8 +77,12 @@ import { createPlannedShutdownGovernanceEngine } from './plannedShutdownMonitorS
 import { createWaterbodySafetyGovernanceEngine } from './waterbodySafetyService';
 import { createMediationGovernanceEngine } from './mediationDirectoryService';
 import { createStreetFoodHygieneGovernanceEngine } from './streetFoodHygieneService';
+
+import { createAbcCoverageGovernanceEngine } from './abcCoverageMapService';
+
 import { createPondGovernanceEngine } from './communityPondEncroachmentService';
 import { createAnimalBiteReferralGovernanceEngine } from './animalBiteReferralService';
+
 
 const memoryStorage = () => {
   const data = new Map();
@@ -291,6 +295,16 @@ const CALLS = {
     }),
   'streetFoodHygiene.audit': () =>
     createStreetFoodHygieneGovernanceEngine({ enforceClientPermission: true }).getAuditLog(),
+
+  'abcCoverageMap.review': () =>
+    createAbcCoverageGovernanceEngine({ enforceClientPermission: true }).reviewRecord({
+      recordId: 'abc-nat-rules-2023',
+      nextStatus: 'stale',
+      reason: 'Scheduled link freshness re-check requested',
+    }),
+  'abcCoverageMap.audit': () =>
+    createAbcCoverageGovernanceEngine({ enforceClientPermission: true }).getAuditLog(),
+
   'pondEncroachment.flag': () =>
     createPondGovernanceEngine().flagRecordIssue('rec-nat-jalshakti', {
       issueType: 'stale',
@@ -311,6 +325,7 @@ const CALLS = {
     }),
   'animalBiteReferral.audit': () =>
     createAnimalBiteReferralGovernanceEngine({ enforceClientPermission: true }).getAuditLog(),
+
 };
 
 // Some permissions are UI/API gates rather than service methods with a dedicated fixture.

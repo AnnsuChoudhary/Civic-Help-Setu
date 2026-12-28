@@ -235,6 +235,11 @@ const PATH_ALIASES = {
     '/vendor-hygiene-training',
     '/street-food-municipal-support',
   ],
+  '/municipal-abc-coverage-map': [
+    '/municipal-abc-coverage-map',
+    '/abc-coverage-map',
+    '/sterilization-transparency-map',
+  ],
   '/pds-weighing-scale-tracker': [
     '/pds-weighing-scale-tracker',
     '/ration-scale-verification',
@@ -662,6 +667,7 @@ const EXPLORE_LINKS = [
   { to: '/internship-agreement-bond', label: 'Internship Agreement and Unfair Bond Clause Explainer', icon: GraduationCap },
   { to: '/municipal-animal-birth-control-directory', label: 'Municipal Animal Birth Control Directory', icon: BookOpen },
   { to: '/municipal-animal-birth-control-transparency-register', label: 'Transparency Register', icon: BookOpen },
+  { to: '/municipal-abc-coverage-map', labelKey: 'nav.abcCoverageMap', fallback: 'ABC Coverage & Sterilization Map', icon: MapPin },
   { to: '/public-playground-equipment-safety-report', label: 'Public Playground Equipment Safety Report', icon: BookOpen },
   { to: '/public-street-tree-hazard-reporting', label: 'Public Street Tree Hazard Reporting', icon: BookOpen },
   { to: '/hostel-deposit-mess-billing', label: 'Student Hostel Deposit Refund and Mess Billing Complaint Guide' },
@@ -2620,6 +2626,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({ to: '/construction-dust-complaint-guide', label: 'Construction Dust Complaint Evidence Guide', activeTarget: '/construction-dust-complaint-guide' })}
               {renderNavLink({ to: '/public-health-facility-board', label: 'Public Health Facility Service & Referral Board', activeTarget: '/public-health-facility-board' })}
               {renderNavLink({ to: '/animal-birth-control-schedule', label: 'Animal Birth Control Schedule & Coverage', activeTarget: '/animal-birth-control-schedule' })}
+              {renderNavLink({ to: '/municipal-abc-coverage-map', label: t('nav.abcCoverageMap', 'ABC Coverage & Sterilization Map'), activeTarget: '/municipal-abc-coverage-map' })}
               {renderNavLink({ to: '/clinical-establishment-lookup', label: 'Clinical Establishment Registration Lookup Guide', activeTarget: '/clinical-establishment-lookup' })}
               {renderNavLink({ to: '/public-tree-permission-guide', label: 'Public Tree Pruning & Felling Permission Guide', activeTarget: '/public-tree-permission-guide' })}
               {renderNavLink({ to: '/municipal-desilting-schedule', label: 'Municipal Drain Desilting Schedule', activeTarget: '/municipal-desilting-schedule' })}
