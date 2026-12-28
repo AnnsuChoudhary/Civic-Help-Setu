@@ -67,6 +67,7 @@ const RailwayDivyangjanAssistancePage = lazy(() => import('./pages/RailwayDivyan
 const PublicFerryDisruptionBoardPage = lazy(() => import('./pages/PublicFerryDisruptionBoardPage'));
 const PdsInspectionDisclosureViewer = lazy(() => import('./pages/PdsInspectionDisclosureViewer'));
 const SeniorPensionLifeCertificateGuide = lazy(() => import('./pages/SeniorPensionLifeCertificateGuide'));
+const DisabilityMarriageAssistanceGuide = lazy(() => import('./pages/DisabilityMarriageAssistanceGuide'));
 const AccessibleSchoolTransportAllowanceNavigator = lazy(() => import('./pages/AccessibleSchoolTransportAllowanceNavigator'));
 const SpeechHearingCommunicationFacilityFinder = lazy(() => import('./pages/SpeechHearingCommunicationFacilityFinder'));
 const LanguagePreferenceSettings = lazy(() => import('./pages/LanguagePreferenceSettings'));
@@ -1936,6 +1937,7 @@ function AppRoot() {
                             <Route path="/public-cemetery-burial-record-maintenance-guide" element={<PublicCemeteryRecordsGuide />} />
                             <Route path="/disability-scholarship-finder" element={<DisabilityScholarshipFinder />} />
                             <Route path="/birth-registration-correction" element={<BirthRegistrationCorrectionGuide />} />
+                            <Route path="/disability-marriage-assistance-guide" element={<DisabilityMarriageAssistanceGuide />} />
                             <Route path="/accessible-school-transport-allowance" element={<AccessibleSchoolTransportAllowanceNavigator />} />
                             <Route path="/speech-hearing-support-finder" element={<SpeechHearingCommunicationFacilityFinder />} />
                             <Route path="/language-preferences" element={<LanguagePreferenceSettings />} />
