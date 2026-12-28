@@ -209,6 +209,11 @@ const PATH_ALIASES = {
     '/services/footpath-resolution',
     '/learn/footpath-resolution',
   ],
+  '/footpath-continuity-map': [
+    '/footpath-continuity-map',
+    '/services/footpath-continuity-map',
+    '/learn/5232-public-city-footpath-continuity-crossing-gap-map',
+  ],
   '/traffic-echallan-review': [
     '/traffic-echallan-review',
     '/echallan-evidence-review',
@@ -672,6 +677,7 @@ const EXPLORE_LINKS = [
   { to: '/government-school-building-safety', labelKey: 'nav.governmentSchoolBuildingSafety', fallback: 'School Building Safety Audit', icon: School },
   { to: '/pedestrian-barrier-map', labelKey: 'nav.pedestrianBarriers', fallback: 'Pedestrian Barrier Map', icon: Navigation },
   { to: '/footpath-resolution', labelKey: 'nav.footpathResolution', fallback: 'Footpath & Walking Route Planner', icon: Navigation },
+  { to: '/footpath-continuity-map', labelKey: 'nav.footpathContinuityMap', fallback: 'Footpath Continuity & Crossing Gap Map', icon: Navigation },
   { to: '/tree-health', labelKey: 'nav.treeHealth', fallback: 'Tree Health Inventory', icon: Trees },
   { to: '/urban-tree-census-register', labelKey: 'nav.urbanTreeCensusRegister', fallback: 'Urban Tree Census & Objection Register', icon: Trees },
   { to: '/learn/climate-adaptation-town-planner', labelKey: 'nav.climateTownPlanner', fallback: 'Climate Adaptation Town Planner', icon: Trees },
@@ -2529,6 +2535,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/footpath-resolution',
                 activeTarget: '/footpath-resolution',
                 label: t('nav.footpathResolution', 'Footpath & Walking Route Planner'),
+                icon: Navigation,
+              })}
+
+              {renderNavLink({
+                to: '/footpath-continuity-map',
+                activeTarget: '/footpath-continuity-map',
+                label: t('nav.footpathContinuityMap', 'Footpath Continuity & Crossing Gap Map'),
                 icon: Navigation,
               })}
 

@@ -958,6 +958,18 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // Public City Footpath Continuity and Accessible Crossing Gap Mapping Tool (#5232): server API only.
+    // Private local drafts, user reminders, and stripped evidence metadata stay browser-local per user scope.
+    match /footpathContinuityRecords/{recordId} {
+      allow read, write: if false;
+    }
+    match /footpathContinuityObservations/{receiptCode} {
+      allow read, write: if false;
+    }
+    match /footpathContinuityAudit/{auditId} {
+      allow read, write: if false;
+    }
+
     // ---------- everything else ----------
     match /{document=**} {
       allow read, write: if false;

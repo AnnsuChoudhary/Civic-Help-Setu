@@ -946,6 +946,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Per-user isolated footpath link-by-link sketch, detour accessibility checks, checklist state, and stripped-evidence metadata inventory (zero national IDs, PAN, phones, personal emails, passwords, OTPs, or raw image bytes)'
   },
+  'chs_footpath_continuity_map_v1': {
+    owner: 'Features/FootpathContinuityMap',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Stored locally per user/guest scope; supports immediate per-user clear and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Per-user isolated footpath continuity checklist, user-entered re-check reminders, and stripped local evidence metadata inventory (zero Aadhaar, PAN, phones, personal emails, passwords, OTPs, exact reporter coordinates, or raw image bytes)'
+  },
   'chs_streetlight_monitor_v1': {
     owner: 'Features/StreetlightRepairMonitor',
     storageType: 'localStorage',

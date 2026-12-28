@@ -161,6 +161,7 @@ import agentToolRegistry from "./_lib/handlers/agent-tool-registry.js";
 import boardClaims from "./_lib/handlers/construction-worker-claims.js";
 import agentMemoryScope from "./_lib/handlers/agent-memory-scope.js";
 import footpathResolution from "./_lib/handlers/footpath-resolution.js";
+import footpathContinuityMap from "./_lib/handlers/footpath-continuity-map.js";
 import challanReview from "./_lib/handlers/traffic-echallan-review.js";
 import roadSafetyAuditReview from "./_lib/handlers/road-safety-audit-review.js";
 
@@ -328,6 +329,7 @@ const baseHandlers = {
   "construction-worker-claims": boardClaims,
   "agent-memory-scope": agentMemoryScope,
   "footpath-resolution": footpathResolution,
+  "footpath-continuity-map": footpathContinuityMap,
   "traffic-echallan-review": challanReview,
 
   "road-safety-audit-review": roadSafetyAuditReview,
@@ -868,6 +870,7 @@ export function createApiDispatcher({
       "civic-source-freshness-prediction",
       "counter-journey",
       "footpath-resolution",
+      "footpath-continuity-map",
       "traffic-echallan-review",
       "handwritten-intake",
       "import-batches",
