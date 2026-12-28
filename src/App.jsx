@@ -676,6 +676,7 @@ const ToiletInspectionWorkspace = lazy(() => import('./pages/ToiletInspectionWor
 const HandwrittenIntakeWorkspace = lazy(() => import('./pages/HandwrittenIntakeWorkspace'));
 const LandMutationCasePlannerPage = lazy(() => import('./pages/LandMutationCasePlannerPage'));
 const TenantDepositDisputePage = lazy(() => import('./pages/TenantDepositDisputePage'));
+const CropLossCompensationTrackerPage = lazy(() => import('./pages/CropLossCompensationTrackerPage'));
 const MigrantWelfarePortabilityPage = lazy(() => import('./pages/MigrantWelfarePortabilityPage'));
 const GigWorkerJourneyPage = lazy(() => import('./pages/GigWorkerJourneyPage'));
 const BocwBenefitReconciliationPage = lazy(() => import('./pages/BocwBenefitReconciliationPage'));
@@ -1769,6 +1770,10 @@ function AppRoot() {
                             <Route path="/tenant-deposit-dispute" element={<TenantDepositDisputePage />} />
                             <Route path="/deposit-dispute-ledger" element={<TenantDepositDisputePage />} />
                             <Route path="/rent-authority-routes" element={<TenantDepositDisputePage />} />
+
+                            <Route path="/crop-loss-compensation-tracker" element={<CropLossCompensationTrackerPage />} />
+                            <Route path="/crop-loss-evidence-tracker" element={<CropLossCompensationTrackerPage />} />
+                            <Route path="/multi-agency-crop-claim-tracker" element={<CropLossCompensationTrackerPage />} />
 
                             <Route path="/migrant-welfare-portability" element={<MigrantWelfarePortabilityPage />} />
                             <Route path="/interstate-welfare-handover" element={<MigrantWelfarePortabilityPage initialTab="graph" />} />
