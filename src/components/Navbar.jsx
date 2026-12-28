@@ -506,6 +506,7 @@ const EXPLORE_LINKS = [
   { to: '/guides/senior-citizen-maintenance-tribunal', label: 'Senior Citizen Tribunal Guide', icon: Scale },
   { to: '/utility-bill-correction', activeTarget: '/utility-bill-correction', label: 'Utility Bill Correction', icon: ReceiptText },
   { to: '/disability-pension-verification', activeTarget: '/disability-pension-verification', label: 'Disability Pension Verification', icon: HeartPulse },
+  { to: '/disability-pension-payment-tracker', activeTarget: '/disability-pension-payment-tracker', label: 'Disability Pension Payment Tracker', icon: HeartPulse },
   { to: '/disability-marriage-assistance-guide', activeTarget: '/disability-marriage-assistance-guide', label: 'Disability Marriage Assistance Guide', icon: HeartHandshake },
   { to: '/accessible-school-transport-allowance', activeTarget: '/accessible-school-transport-allowance', label: 'Accessible School Transport & Escort Support', icon: BusFront },
   { to: '/speech-hearing-support-finder', activeTarget: '/speech-hearing-support-finder', label: 'Speech, Hearing & Communication Support', icon: Accessibility },
