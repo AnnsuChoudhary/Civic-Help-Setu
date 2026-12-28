@@ -507,6 +507,8 @@ const EXPLORE_LINKS = [
   { to: '/utility-bill-correction', activeTarget: '/utility-bill-correction', label: 'Utility Bill Correction', icon: ReceiptText },
   { to: '/disability-pension-verification', activeTarget: '/disability-pension-verification', label: 'Disability Pension Verification', icon: HeartPulse },
   { to: '/accessible-school-transport-allowance', activeTarget: '/accessible-school-transport-allowance', label: 'Accessible School Transport & Escort Support', icon: BusFront },
+  { to: '/speech-hearing-support-finder', activeTarget: '/speech-hearing-support-finder', label: 'Speech, Hearing & Communication Support', icon: Accessibility },
+  { to: '/disability-research-fellowship-guide', activeTarget: '/disability-research-fellowship-guide', label: 'Disability Research Fellowship Guide', icon: GraduationCap },
   { to: '/disability-scholarship-finder', activeTarget: '/disability-scholarship-finder', label: 'Disability Scholarship Finder', icon: GraduationCap },
   { to: '/handwritten-intake', activeTarget: '/handwritten-intake', label: 'Handwritten Counter Intake', icon: FileText },
   { to: '/vikaas-day-care-finder', activeTarget: '/vikaas-day-care-finder', label: 'Vikaas Day-care Centre Finder', icon: HeartHandshake },
@@ -846,6 +848,7 @@ const EXPLORE_LINKS = [
   { to: '/pds-inspection-disclosure', label: 'Public Distribution Shop Inspection & Stock Disclosure', icon: FileText },
   { to: '/international-support', label: 'International Support Navigator', icon: Globe2 },
   { to: '/nsoc26-guides', label: 'Guide', icon: BookOpen },
+  { to: '/language-preferences', labelKey: 'nav.languagePreferences', fallback: 'Language Preferences', icon: Languages },
   { to: '/public-park-maintenance-directory', label: 'Public Park Directory', icon: Trees },
 ];
 
