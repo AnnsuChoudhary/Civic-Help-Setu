@@ -250,6 +250,7 @@ const PATH_ALIASES = {
     '/urban-tree-census-register',
     '/tree-census-register',
     '/tree-objection-register',
+  ],
   '/municipal-abc-coverage-map': [
     '/municipal-abc-coverage-map',
     '/abc-coverage-map',
