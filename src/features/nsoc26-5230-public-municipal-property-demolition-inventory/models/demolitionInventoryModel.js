@@ -144,6 +144,15 @@ const RECORD_STATUS_LABELS = {
 };
 
 /**
+ * Get the display label for a record type.
+ * @param {string} value
+ * @returns {string}
+ */
+function getRecordTypeLabel(value) {
+  return RECORD_TYPE_LABELS[value]?.label || RECORD_TYPE_LABELS[RECORD_TYPE.DEMOLITION_NOTICE].label;
+}
+
+/**
  * Builds an Official Source Provenance model.
  * Every material claim must link to an official source with:
  * - Issuing authority
