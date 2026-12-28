@@ -970,7 +970,6 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Per-user isolated public toilet 6-dimension audit checklist, neutral observation notes, editable summary, and sanitized local evidence metadata inventory (zero Aadhaar, PAN, phones, emails, passwords, OTPs, or raw image bytes)'
   },
-
   'chs_traffic_signal_junction_safety_v1': {
     owner: 'Features/TrafficSignalJunctionSafety',
     storageType: 'localStorage',
@@ -978,8 +977,7 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Stored locally per user/guest scope; supports immediate per-user clear and full purge on consent withdrawal',
     consentRequired: true,
     description: 'Per-user isolated time-bounded signal failure & junction arm observations, safety checks, checklist state, and stripped-evidence metadata inventory (zero Aadhaar, PAN, vehicle registration plates, phones, personal emails, passwords, OTPs, or raw image bytes)'
-
-
+  },
   'chs_traffic_challan_review_v1': {
     owner: 'Features/TrafficChallanReviewWorkspace',
     storageType: 'localStorage',
@@ -987,7 +985,7 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Stored locally per user/guest scope; supports JSON export, immediate per-user clear, and full purge on consent withdrawal',
     consentRequired: true,
     description: 'Per-user isolated e-challan observation checklist, signage/location/payment comparison notes, editable summary, and stripped-evidence metadata inventory (zero Aadhaar, PAN, phones, emails, passwords, OTPs, bank/UPI credentials, or raw image bytes)'
-
+  },
   'civicbridge_parking_dispute_draft_v1': {
     owner: 'Features/ParkingDispute',
     storageType: 'localStorage',
@@ -995,8 +993,6 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Stored locally per user/guest scope (keyed with :userId or :guest); supports immediate clear and consent-withdrawal purge',
     consentRequired: true,
     description: 'Per-user isolated municipal parking receipt comparison draft, evidence checklist, redacted chronology, and sanitized file metadata inventory (zero Aadhaar, PAN, phones, emails, passwords, OTPs, or raw image bytes)'
-
-
   }
 };
 
