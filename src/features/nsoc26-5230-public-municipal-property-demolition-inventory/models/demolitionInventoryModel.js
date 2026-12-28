@@ -148,9 +148,10 @@ const RECORD_STATUS_LABELS = {
  * @param {string} value
  * @returns {string}
  */
-function getRecordTypeLabel(value) {
-  return RECORD_TYPE_LABELS[value]?.label || RECORD_TYPE_LABELS[RECORD_TYPE.DEMOLITION_NOTICE].label;
-}
+const getRecordTypeLabel = (value) => {
+  const entry = RECORD_TYPE_LABELS[value] || RECORD_TYPE_LABELS[RECORD_TYPE.DEMOLITION_NOTICE];
+  return entry.label;
+};
 
 /**
  * Builds an Official Source Provenance model.
