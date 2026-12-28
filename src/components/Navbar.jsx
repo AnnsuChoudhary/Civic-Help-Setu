@@ -209,6 +209,12 @@ const PATH_ALIASES = {
     '/services/footpath-resolution',
     '/learn/footpath-resolution',
   ],
+  '/traffic-signal-junction-safety': [
+    '/traffic-signal-junction-safety',
+    '/junction-safety-coordinator',
+    '/services/traffic-signal-junction-safety',
+    '/learn/traffic-signal-junction-safety',
+  ],
   '/road-excavation-tracker': [
     '/road-excavation-tracker',
     '/road-excavation-compliance',
@@ -649,6 +655,7 @@ const EXPLORE_LINKS = [
   { to: '/school-zone-safety', labelKey: 'nav.schoolZoneSafety', fallback: 'School Zone Safety', icon: School },
   { to: '/pedestrian-barrier-map', labelKey: 'nav.pedestrianBarriers', fallback: 'Pedestrian Barrier Map', icon: Navigation },
   { to: '/footpath-resolution', labelKey: 'nav.footpathResolution', fallback: 'Footpath & Walking Route Planner', icon: Navigation },
+  { to: '/traffic-signal-junction-safety', labelKey: 'nav.trafficSignalSafety', fallback: 'Signal Failure & Junction Safety', icon: AlertTriangle },
   { to: '/tree-health', labelKey: 'nav.treeHealth', fallback: 'Tree Health Inventory', icon: Trees },
   { to: '/learn/climate-adaptation-town-planner', labelKey: 'nav.climateTownPlanner', fallback: 'Climate Adaptation Town Planner', icon: Trees },
   { to: '/streetlights', labelKey: 'nav.streetlights', fallback: 'Streetlight Outages', icon: Lightbulb },
@@ -2492,6 +2499,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 activeTarget: '/footpath-resolution',
                 label: t('nav.footpathResolution', 'Footpath & Walking Route Planner'),
                 icon: Navigation,
+              })}
+
+              {renderNavLink({
+                to: '/traffic-signal-junction-safety',
+                activeTarget: '/traffic-signal-junction-safety',
+                label: t('nav.trafficSignalSafety', 'Signal Failure & Junction Safety'),
+                icon: AlertTriangle,
               })}
 
               {renderNavLink({

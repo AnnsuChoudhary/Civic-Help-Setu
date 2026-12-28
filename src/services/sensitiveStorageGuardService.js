@@ -954,6 +954,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Stored locally per user/guest scope; supports immediate per-user clear and full purge on consent withdrawal',
     consentRequired: true,
     description: 'Per-user isolated public toilet 6-dimension audit checklist, neutral observation notes, editable summary, and sanitized local evidence metadata inventory (zero Aadhaar, PAN, phones, emails, passwords, OTPs, or raw image bytes)'
+  },
+  'chs_traffic_signal_junction_safety_v1': {
+    owner: 'Features/TrafficSignalJunctionSafety',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Stored locally per user/guest scope; supports immediate per-user clear and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Per-user isolated time-bounded signal failure & junction arm observations, safety checks, checklist state, and stripped-evidence metadata inventory (zero Aadhaar, PAN, vehicle registration plates, phones, personal emails, passwords, OTPs, or raw image bytes)'
   }
 };
 

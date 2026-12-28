@@ -533,6 +533,7 @@ const StreetFoodHygieneDirectoryPage = lazy(() => import('./pages/StreetFoodHygi
 const AnganwadiSupplyNavigatorPage = lazy(() => import('./pages/AnganwadiSupplyNavigatorPage'));
 const SchoolMealOversightPage = lazy(() => import('./pages/SchoolMealOversightPage'));
 const FootpathResolutionPage = lazy(() => import('./pages/FootpathResolutionPage'));
+const TrafficSignalJunctionSafetyPage = lazy(() => import('./pages/TrafficSignalJunctionSafetyPage'));
 const RoadExcavationTrackerPage = lazy(() => import('./pages/RoadExcavationTrackerPage'));
 const PdsWeighingScaleTrackerPage = lazy(() => import('./pages/PdsWeighingScaleTrackerPage'));
 const PackagedGoodsEvidenceWorkspace = lazy(() => import('./pages/PackagedGoodsEvidenceWorkspace'));
@@ -1669,6 +1670,9 @@ function AppRoot() {
                             <Route path="/footpath-resolution" element={<FootpathResolutionPage />} />
                             <Route path="/footpath-encroachment-planner" element={<FootpathResolutionPage />} />
                             <Route path="/services/footpath-resolution" element={<FootpathResolutionPage />} />
+                            <Route path="/traffic-signal-junction-safety" element={<TrafficSignalJunctionSafetyPage />} />
+                            <Route path="/junction-safety-coordinator" element={<TrafficSignalJunctionSafetyPage />} />
+                            <Route path="/services/traffic-signal-junction-safety" element={<TrafficSignalJunctionSafetyPage />} />
                             <Route path="/school-infrastructure-register" element={<SchoolDefectRegisterWorkspace />} />
                             <Route path="/school-infrastructure-audit-quest" element={<SchoolAuditQuestPage />} />
                             <Route path="/school-audit-quest" element={<SchoolAuditQuestPage />} />
