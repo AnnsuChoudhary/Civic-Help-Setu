@@ -1,4 +1,4 @@
-name: Auto Assign First Contributor While Owner Is Away
+name: Auto Assign First Contributor While Maintainer Is Away
 
 on:
   issue_comment:
@@ -83,17 +83,23 @@ jobs:
               assignees: [username]
             });
 
-            // Explain the automatic assignment and owner absence.
+            // Explain the temporary arrangement and apologize for inconvenience.
             await github.rest.issues.createComment({
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: issue.number,
               body:
-                `@${username} has been automatically assigned to this issue/PR because your comment expressed an intention to claim or take up the work.
+                `Hello @${username},
 
-            The repository owner is out of station for a few days and will be unavailable to handle assignments personally. This temporary workflow is managing first-come-first-served assignments from 28 to 30 December 2026 so that contributions can continue without interruption.
+            You have been automatically assigned to this issue/PR because you were the first eligible contributor to express interest by commenting with "assign" or "claim".
 
-            Please follow the issue/PR instructions and keep your progress updated. Thank you for contributing!`
+            **A note from the maintainer:** The maintainer is currently out of station for a few days and will have limited availability to monitor the repository and process assignments personally. To avoid holding up contributors or leaving work waiting unnecessarily, a temporary GitHub Actions workflow has been enabled to handle first-come-first-served assignments from **28 to 30 December 2026 (India time)**.
+
+            During this temporary period, eligible contributors who express interest will be assigned automatically, provided the issue/PR has not already been assigned. This automation is intended to keep contributions moving while the maintainer is away. It does not replace the usual project guidelines, code review, or merge process; those will continue to follow the repository's normal standards.
+
+            The maintainer sincerely apologises for any inconvenience this temporary arrangement may cause and appreciates your patience, understanding, and continued contributions to Civic-Help-Setu.
+
+            **Thank you for being part of the project!**`
             });
 
             core.info(`Assigned to contributor: ${username}`);
