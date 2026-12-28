@@ -101,6 +101,7 @@ const PATH_ALIASES = {
     '/fisherfolk-closure-relief',
     '/marine-accident-support',
     '/fisher-registration-navigator',
+  ],
   '/crop-loss-compensation-tracker': [
     '/crop-loss-compensation-tracker',
     '/crop-loss-evidence-tracker',
