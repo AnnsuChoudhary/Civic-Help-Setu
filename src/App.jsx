@@ -68,6 +68,14 @@ const PublicFerryDisruptionBoardPage = lazy(() => import('./pages/PublicFerryDis
 const PdsInspectionDisclosureViewer = lazy(() => import('./pages/PdsInspectionDisclosureViewer'));
 const SeniorPensionLifeCertificateGuide = lazy(() => import('./pages/SeniorPensionLifeCertificateGuide'));
 const DishaEarlyInterventionDirectory = lazy(() => import('./pages/DishaEarlyInterventionDirectory'));
+const DisabilityStudentHostelGrantDirectory = lazy(() => import('./pages/DisabilityStudentHostelGrantDirectory'));
+const DisabilityLivelihoodAllowanceDirectory = lazy(() => import('./pages/DisabilityLivelihoodAllowanceDirectory'));
+const DisabilityPensionPaymentTracker = lazy(() => import('./pages/DisabilityPensionPaymentTracker'));
+const DisabilityMarriageAssistanceGuide = lazy(() => import('./pages/DisabilityMarriageAssistanceGuide'));
+const AccessibleSchoolTransportAllowanceNavigator = lazy(() => import('./pages/AccessibleSchoolTransportAllowanceNavigator'));
+const SpeechHearingCommunicationFacilityFinder = lazy(() => import('./pages/SpeechHearingCommunicationFacilityFinder'));
+const LanguagePreferenceSettings = lazy(() => import('./pages/LanguagePreferenceSettings'));
+const DisabilityResearchFellowshipGuide = lazy(() => import('./pages/DisabilityResearchFellowshipGuide'));
 const DisabilityScholarshipFinder = lazy(() => import('./pages/DisabilityScholarshipFinder'));
 const NSOC26GuideCatalogue = lazy(() => import('./pages/NSOC26GuideCatalogue'));
 const HeritageSiteNavigator = lazy(() => import('./features/nsoc26-4883-public-heritage-site-access-navigator/components/HeritageSiteNavigator'));
@@ -1934,6 +1942,14 @@ function AppRoot() {
                             <Route path="/disability-scholarship-finder" element={<DisabilityScholarshipFinder />} />
                             <Route path="/birth-registration-correction" element={<BirthRegistrationCorrectionGuide />} />
                             <Route path="/disha-early-intervention-directory" element={<DishaEarlyInterventionDirectory />} />
+                            <Route path="/disability-student-hostel-grants" element={<DisabilityStudentHostelGrantDirectory />} />
+                            <Route path="/disability-livelihood-allowance-directory" element={<DisabilityLivelihoodAllowanceDirectory />} />
+                            <Route path="/disability-pension-payment-tracker" element={<DisabilityPensionPaymentTracker />} />
+                            <Route path="/disability-marriage-assistance-guide" element={<DisabilityMarriageAssistanceGuide />} />
+                            <Route path="/accessible-school-transport-allowance" element={<AccessibleSchoolTransportAllowanceNavigator />} />
+                            <Route path="/speech-hearing-support-finder" element={<SpeechHearingCommunicationFacilityFinder />} />
+                            <Route path="/language-preferences" element={<LanguagePreferenceSettings />} />
+                            <Route path="/disability-research-fellowship-guide" element={<DisabilityResearchFellowshipGuide />} />
                             <Route path="/public-park-maintenance-directory" element={<PublicParkDirectory />} />
                             <Route path="/faq" element={<FAQPage />} />
                             <Route path="*" element={<NotFound />} />
