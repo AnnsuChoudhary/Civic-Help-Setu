@@ -26,7 +26,7 @@ jobs:
             const username = comment.user.login;
             const body = comment.body || "";
 
-            // Temporary workflow: 26 December 2026, India time.
+            // Temporary workflow: 29 December 2026, India time.
             const today = new Intl.DateTimeFormat("en-CA", {
               timeZone: "Asia/Kolkata",
               year: "numeric",
@@ -41,7 +41,7 @@ jobs:
               day: "2-digit"
             }).format(new Date(comment.created_at));
 
-            if (today !== "2026-12-26" || commentDate !== today) {
+            if (today !== "2026-12-29" || commentDate !== today) {
               core.info("Temporary assignment period has ended.");
               return;
             }
@@ -94,7 +94,7 @@ jobs:
                 `because your comment expressed an intention to claim or take ` +
                 `up the work.\n\n` +
                 `The repository owner is out of station today ` +
-                `(26 December 2026), so this temporary workflow is handling ` +
+                `(29 December 2026), so this temporary workflow is handling ` +
                 `assignments to keep contributions moving.\n\n` +
                 `Thank you for contributing!`
             });
