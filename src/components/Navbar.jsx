@@ -501,6 +501,7 @@ const EXPLORE_LINKS = [
   { to: '/nearby', labelKey: 'nav.nearby', fallback: 'Nearby Centers', icon: MapPin },
   { to: '/birth-record-parent-detail-correction', label: 'Birth Record Parent Detail Correction', icon: BookOpen },
   { to: '/office-token-monitor', labelKey: 'nav.officeTokenMonitor', fallback: 'Office Token & Disruption Monitor', icon: MonitorCheck },
+  { to: '/learn/public-bus-stop-accessibility-audit', label: 'Public Bus Stop Accessibility Audit', icon: Accessibility },
   { to: '/crematorium-directory', label: 'Crematorium Directory', icon: Users },
   { to: '/public-cemetery-burial-record-maintenance-guide', label: 'Public Cemetery Burial Records & Maintenance', icon: FileText },
   { to: '/cemetery-navigator', labelKey: 'nav.cemeteryNavigator', fallback: 'Cemetery Land Record & Grievance', icon: Landmark },
