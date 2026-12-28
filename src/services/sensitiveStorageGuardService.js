@@ -728,7 +728,7 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
     retention: 'Only stored with explicit user consent; cleared on reset or consent withdrawal',
     consentRequired: true,
-    description: 'Consent-gated, redacted local draft, checklist progress, user-entered incident chronology, and review overlay for Animal Bite First-Response and Care Locator (no passwords, OTPs, national IDs/PAN, phone numbers, emails, or bank details)'
+    description: 'Consent-gated, redacted local draft, checklist progress, user-entered incident chronology, and review overlay for Animal Bite First-Response and Care Locator (no passwords, OTPs, national IDs/PAN, phone numbers, emails, or bank details)',
   },
   'chs_utility_meter_evidence_v1': {
     owner: 'Civic/UtilityMeterEvidenceWorkspace',
