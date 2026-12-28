@@ -453,7 +453,7 @@ const DemolitionInventoryExplorer = () => {
 
       {/* Result count */}
       <div className="result-count">
-        {resultCount} record{s: resultCount !== 1} found
+        {resultCount} {resultCount === 1 ? 'record' : 'records'} found
       </div>
     </div>
   );
