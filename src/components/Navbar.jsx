@@ -215,13 +215,12 @@ const PATH_ALIASES = {
     '/junction-safety-coordinator',
     '/services/traffic-signal-junction-safety',
     '/learn/traffic-signal-junction-safety',
-
+  ],
   '/traffic-echallan-review': [
     '/traffic-echallan-review',
     '/echallan-evidence-review',
     '/services/traffic-echallan-review',
     '/learn/traffic-echallan-review',
-
   ],
   '/road-excavation-tracker': [
     '/road-excavation-tracker',
