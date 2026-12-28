@@ -93,6 +93,7 @@ const UTILITY_LINKS = [
   { to: '/public-works-tracker', label: 'Public Works Milestone Tracker' },
   { to: '/road-excavation-tracker', label: 'Road Excavation Permit and Post-Work Restoration Compliance Tracker' },
   { to: '/public-toilet-audit-network', label: 'Public Toilet Availability, Accessibility & Maintenance Audit Network' },
+  { to: '/parking-fee-dispute', label: 'Municipal Parking Fee Dispute & Digital Receipt Verification Assistant' },
   { to: '/scholarship-reconciliation', label: 'Scholarship reconciliation & verification' },
   { to: '/cooperative-housing', label: 'Cooperative Housing, Audit Guide & Registrar Prep' },
   { to: '/lpg-delivery-subsidy-guide', label: 'LPG Delivery & Subsidy Troubleshooting' },
@@ -114,6 +115,7 @@ const UTILITY_LINKS = [
   { to: '/crematorium-environmental-compliance', label: 'Crematorium Environmental Information' },
   { to: '/weighbridge-calibration-guide', label: 'Weighbridge calibration & measurement guide' },
   { to: '/street-vendor-hygiene-directory', label: 'Street food vendor hygiene training & municipal support directory' },
+  { to: '/urban-tree-census-register', label: 'Urban tree census, pruning permission & citizen objection register' },
 
   { to: '/municipal-abc-coverage-map', label: 'Municipal ABC programme coverage & sterilization transparency map' },
 
@@ -130,6 +132,7 @@ const UTILITY_LINKS = [
   { to: '/planned-shutdown-monitor', label: 'Planned shutdown & restoration monitor' },
   { to: '/benefit-payment-reversal', label: 'Benefit payment reversal & failed credit assistant' },
   { to: '/waterbody-safety-directory', label: 'Waterbody Safety & Access Notices' },
+  { to: '/government-school-building-safety', label: 'Government School Building Safety & Essential Facilities Audit' },
   { to: '/community-pond-encroachment', label: 'Community Pond Encroachment Evidence & Restoration Follow-Up' },
   { to: '/apprenticeship-compliance-explorer', label: 'Apprenticeship Compliance & Evidence Explorer' },
   { to: '/streetlight-repair-monitor', label: 'Streetlight Failure Mapping & Repair Service-Level Monitor' },
