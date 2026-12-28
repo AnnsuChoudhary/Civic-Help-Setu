@@ -562,6 +562,7 @@ const ExplainableServiceRankerWorkspace = lazy(() => import('./pages/Explainable
 const AbuseDashboardPage = lazy(() => import('./components/abuse-control-plane/AbuseDashboard'));
 const CostCarbonGovernorWorkspacePage = lazy(() => import('./pages/CostCarbonGovernorWorkspace'));
 const TrafficChallanWorkspace = lazy(() => import('./pages/TrafficChallanWorkspace'));
+const TrafficChallanReviewPage = lazy(() => import('./pages/TrafficChallanReviewPage'));
 const FoodSafetyWorkspace = lazy(() => import('./pages/FoodSafetyWorkspace'));
 const WorkflowCompletionAnalyticsWorkspace = lazy(() => import('./pages/WorkflowCompletionAnalyticsWorkspace'));
 const ContactVerificationCampaignWorkspace = lazy(() => import('./pages/ContactVerificationCampaignWorkspace'));
@@ -1567,6 +1568,9 @@ function AppRoot() {
                             <Route path="/traffic-echallan-workspace" element={<TrafficChallanWorkspace />} />
                             <Route path="/echallan-dispute" element={<TrafficChallanWorkspace />} />
                             <Route path="/traffic-fine-contest" element={<TrafficChallanWorkspace />} />
+                            <Route path="/traffic-echallan-review" element={<TrafficChallanReviewPage />} />
+                            <Route path="/echallan-evidence-review" element={<TrafficChallanReviewPage />} />
+                            <Route path="/services/traffic-echallan-review" element={<TrafficChallanReviewPage />} />
                             <Route path="/food-safety-workspace" element={<FoodSafetyWorkspace />} />
                             <Route path="/fssai-redressal" element={<FoodSafetyWorkspace />} />
                             <Route path="/food-adulteration-audit" element={<FoodSafetyWorkspace />} />

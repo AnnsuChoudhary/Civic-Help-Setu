@@ -432,9 +432,15 @@ export const ROUTE_PATTERNS = [
   '/apprenticeship-compliance-explorer',
   '/apprenticeship-evidence-explorer',
   '/services/apprenticeship-compliance-explorer',
+
+  '/traffic-echallan-review',
+  '/echallan-evidence-review',
+  '/services/traffic-echallan-review',
+
   '/government-school-building-safety',
   '/school-building-safety-audit',
   '/services/government-school-building-safety',
+
 ];
 
 export const UNKNOWN_ROUTE = '/[other]';

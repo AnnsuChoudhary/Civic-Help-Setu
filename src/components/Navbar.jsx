@@ -209,6 +209,12 @@ const PATH_ALIASES = {
     '/services/footpath-resolution',
     '/learn/footpath-resolution',
   ],
+  '/traffic-echallan-review': [
+    '/traffic-echallan-review',
+    '/echallan-evidence-review',
+    '/services/traffic-echallan-review',
+    '/learn/traffic-echallan-review',
+  ],
   '/road-excavation-tracker': [
     '/road-excavation-tracker',
     '/road-excavation-compliance',
@@ -564,6 +570,7 @@ const EXPLORE_LINKS = [
   { to: '/fee-evidence', label: 'Fee Evidence Assistant', icon: ReceiptText },
   { to: '/service-centre-receipt-recovery', label: 'Service Centre Receipt Recovery', icon: ReceiptText },
   { to: '/parking-fee-dispute', labelKey: 'nav.parkingFeeDispute', fallback: 'Parking Fee & Receipt Check', icon: ReceiptText },
+  { to: '/traffic-echallan-review', labelKey: 'nav.trafficChallanReview', fallback: 'Traffic E-Challan Review', icon: FileSearch },
   { to: '/rental-checklist', label: 'Rental Checklist', icon: KeyRound },
   { to: '/address-change-planner', labelKey: 'nav.addressChange', fallback: 'Address Change Planner', icon: Navigation },
   { to: '/safe-migration-game', labelKey: 'nav.safeMigrationGame', fallback: 'Safe Migration Planning Game', icon: Compass },
@@ -1977,6 +1984,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 activeTarget: '/parking-fee-dispute',
                 label: t('nav.parkingFeeDispute', 'Parking Fee & Receipt Check'),
                 icon: ReceiptText,
+              })}
+
+              {renderNavLink({
+                to: '/traffic-echallan-review',
+                activeTarget: '/traffic-echallan-review',
+                label: t('nav.trafficChallanReview', 'Traffic E-Challan Review'),
+                icon: FileSearch,
               })}
 
               {renderNavLink({

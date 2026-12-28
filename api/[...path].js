@@ -868,6 +868,7 @@ export function createApiDispatcher({
       "civic-source-freshness-prediction",
       "counter-journey",
       "footpath-resolution",
+      "traffic-echallan-review",
       "handwritten-intake",
       "import-batches",
       "neighbourhood-resource-exchange",
