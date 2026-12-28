@@ -78,8 +78,11 @@ import { createWaterbodySafetyGovernanceEngine } from './waterbodySafetyService'
 import { createMediationGovernanceEngine } from './mediationDirectoryService';
 import { createStreetFoodHygieneGovernanceEngine } from './streetFoodHygieneService';
 import { createUrbanTreeCensusGovernanceEngine } from './urbanTreeCensusService';
+import { createSchoolBuildingSafetyGovernanceEngine } from './governmentSchoolBuildingSafetyService';
+import { createAbcCoverageGovernanceEngine } from './abcCoverageMapService';
 import { createPondGovernanceEngine } from './communityPondEncroachmentService';
 import { createAnimalBiteReferralGovernanceEngine } from './animalBiteReferralService';
+
 
 const memoryStorage = () => {
   const data = new Map();
@@ -300,6 +303,22 @@ const CALLS = {
     }),
   'urbanTreeCensus.audit': () =>
     createUrbanTreeCensusGovernanceEngine({ enforceClientPermission: true }).getAuditLog(),
+  'schoolBuildingSafety.review': () =>
+    createSchoolBuildingSafetyGovernanceEngine({ enforceClientPermission: true }).reviewRecord({
+      recordId: 'SRC-RTE-ACT-2009',
+      action: 'approve',
+      reason: 'Re-verified statutory norms link against Ministry of Education portal',
+    }),
+  'schoolBuildingSafety.audit': () =>
+    createSchoolBuildingSafetyGovernanceEngine({ enforceClientPermission: true }).getAuditLog(),
+  'abcCoverageMap.review': () =>
+    createAbcCoverageGovernanceEngine({ enforceClientPermission: true }).reviewRecord({
+      recordId: 'abc-nat-rules-2023',
+      nextStatus: 'stale',
+      reason: 'Scheduled link freshness re-check requested',
+    }),
+  'abcCoverageMap.audit': () =>
+    createAbcCoverageGovernanceEngine({ enforceClientPermission: true }).getAuditLog(),
   'pondEncroachment.flag': () =>
     createPondGovernanceEngine().flagRecordIssue('rec-nat-jalshakti', {
       issueType: 'stale',
@@ -320,6 +339,7 @@ const CALLS = {
     }),
   'animalBiteReferral.audit': () =>
     createAnimalBiteReferralGovernanceEngine({ enforceClientPermission: true }).getAuditLog(),
+
 };
 
 // Some permissions are UI/API gates rather than service methods with a dedicated fixture.

@@ -203,11 +203,22 @@ const PATH_ALIASES = {
     '/services/school-midday-meal-oversight',
     '/learn/school-meal-oversight',
   ],
+  '/footpath-resolution': [
+    '/footpath-resolution',
+    '/footpath-encroachment-planner',
+    '/services/footpath-resolution',
+    '/learn/footpath-resolution',
+  ],
   '/road-excavation-tracker': [
     '/road-excavation-tracker',
     '/road-excavation-compliance',
     '/services/road-excavation-tracker',
     '/learn/road-excavation-tracker',
+  ],
+  '/public-toilet-audit-network': [
+    '/public-toilet-audit-network',
+    '/toilet-audit-network',
+    '/services/public-toilet-audit-network',
   ],
   '/patient-rights-workflow': [
     '/patient-rights-workflow',
@@ -234,11 +245,20 @@ const PATH_ALIASES = {
     '/urban-tree-census-register',
     '/tree-census-register',
     '/tree-objection-register',
+  '/municipal-abc-coverage-map': [
+    '/municipal-abc-coverage-map',
+    '/abc-coverage-map',
+    '/sterilization-transparency-map',
   ],
   '/pds-weighing-scale-tracker': [
     '/pds-weighing-scale-tracker',
     '/ration-scale-verification',
     '/fps-scale-complaint-tracker',
+  ],
+  '/government-school-building-safety': [
+    '/government-school-building-safety',
+    '/school-building-safety-audit',
+    '/services/government-school-building-safety',
   ],
   '/packaged-goods-evidence-guide': [
     '/packaged-goods-evidence-guide',
@@ -636,7 +656,9 @@ const EXPLORE_LINKS = [
   { to: '/water-interruption-tanker-request-directory', label: 'Water Interruption Tanker Request Directory', icon: BookOpen },
   { to: '/flood-board', labelKey: 'nav.floodBoard', fallback: 'UP Flood & Drain Response', icon: Droplets },
   { to: '/school-zone-safety', labelKey: 'nav.schoolZoneSafety', fallback: 'School Zone Safety', icon: School },
+  { to: '/government-school-building-safety', labelKey: 'nav.governmentSchoolBuildingSafety', fallback: 'School Building Safety Audit', icon: School },
   { to: '/pedestrian-barrier-map', labelKey: 'nav.pedestrianBarriers', fallback: 'Pedestrian Barrier Map', icon: Navigation },
+  { to: '/footpath-resolution', labelKey: 'nav.footpathResolution', fallback: 'Footpath & Walking Route Planner', icon: Navigation },
   { to: '/tree-health', labelKey: 'nav.treeHealth', fallback: 'Tree Health Inventory', icon: Trees },
   { to: '/urban-tree-census-register', labelKey: 'nav.urbanTreeCensusRegister', fallback: 'Urban Tree Census & Objection Register', icon: Trees },
   { to: '/learn/climate-adaptation-town-planner', labelKey: 'nav.climateTownPlanner', fallback: 'Climate Adaptation Town Planner', icon: Trees },
@@ -663,6 +685,7 @@ const EXPLORE_LINKS = [
   { to: '/internship-agreement-bond', label: 'Internship Agreement and Unfair Bond Clause Explainer', icon: GraduationCap },
   { to: '/municipal-animal-birth-control-directory', label: 'Municipal Animal Birth Control Directory', icon: BookOpen },
   { to: '/municipal-animal-birth-control-transparency-register', label: 'Transparency Register', icon: BookOpen },
+  { to: '/municipal-abc-coverage-map', labelKey: 'nav.abcCoverageMap', fallback: 'ABC Coverage & Sterilization Map', icon: MapPin },
   { to: '/public-playground-equipment-safety-report', label: 'Public Playground Equipment Safety Report', icon: BookOpen },
   { to: '/public-street-tree-hazard-reporting', label: 'Public Street Tree Hazard Reporting', icon: BookOpen },
   { to: '/hostel-deposit-mess-billing', label: 'Student Hostel Deposit Refund and Mess Billing Complaint Guide' },
@@ -1752,6 +1775,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/government-school-building-safety',
+                activeTarget: '/government-school-building-safety',
+                label: t('nav.governmentSchoolBuildingSafety', 'School Building Safety Audit'),
+                icon: School,
+              })}
+
+              {renderNavLink({
                 to: '/school-midday-meal-oversight',
                 activeTarget: '/school-midday-meal-oversight',
                 label: t('nav.schoolMealOversight', 'School Midday Meal Oversight'),
@@ -2476,6 +2506,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/footpath-resolution',
+                activeTarget: '/footpath-resolution',
+                label: t('nav.footpathResolution', 'Footpath & Walking Route Planner'),
+                icon: Navigation,
+              })}
+
+              {renderNavLink({
                 to: '/tree-health',
                 activeTarget: '/tree-health',
                 label: t('nav.treeHealth', 'Tree Health Inventory'),
@@ -2628,6 +2665,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({ to: '/construction-dust-complaint-guide', label: 'Construction Dust Complaint Evidence Guide', activeTarget: '/construction-dust-complaint-guide' })}
               {renderNavLink({ to: '/public-health-facility-board', label: 'Public Health Facility Service & Referral Board', activeTarget: '/public-health-facility-board' })}
               {renderNavLink({ to: '/animal-birth-control-schedule', label: 'Animal Birth Control Schedule & Coverage', activeTarget: '/animal-birth-control-schedule' })}
+              {renderNavLink({ to: '/municipal-abc-coverage-map', label: t('nav.abcCoverageMap', 'ABC Coverage & Sterilization Map'), activeTarget: '/municipal-abc-coverage-map' })}
               {renderNavLink({ to: '/clinical-establishment-lookup', label: 'Clinical Establishment Registration Lookup Guide', activeTarget: '/clinical-establishment-lookup' })}
               {renderNavLink({ to: '/public-tree-permission-guide', label: 'Public Tree Pruning & Felling Permission Guide', activeTarget: '/public-tree-permission-guide' })}
               {renderNavLink({ to: '/municipal-desilting-schedule', label: 'Municipal Drain Desilting Schedule', activeTarget: '/municipal-desilting-schedule' })}

@@ -714,6 +714,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated, account-isolated checklist progress, jurisdiction filters, low-bandwidth preference, and redacted user-entered notes for Urban Tree Census, Pruning Permission & Citizen Objection Register (zero passwords, OTPs, full ID numbers, bank/IFSC details, phone numbers, or emails)'
   },
+  'chs_abc_coverage_map_v1': {
+    owner: 'Civic/AbcCoverageMapPage',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Only stored with explicit user consent and isolated per account scope; supports immediate clear and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated, account-isolated checklist progress, zone/jurisdiction filter preferences, and redacted user-entered notes for Municipal ABC Coverage Map (zero passwords, OTPs, full ID numbers, bank/IFSC details, phone numbers, emails, or exact GPS coordinates)'
+  },
   'chs_animal_bite_referral_v1': {
     owner: 'Civic/AnimalBiteCareLocatorWorkspace',
     storageType: 'localStorage',
@@ -898,6 +906,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated sanitized apprenticeship certificate verification and correction checklist, masked references, provider-change metadata, and acknowledgement chronology (zero national IDs, PAN, bank/IFSC, passwords, OTPs, or certificate QR secrets)'
   },
+  'chs_gov_school_building_safety_v1': {
+    owner: 'Features/GovernmentSchoolBuildingSafetyAudit',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Consent-gated per-user scoped browser storage; supports JSON export, immediate clear, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated 7-dimension school safety checklist progress, coarse location alias, sanitized evidence metadata inventory, follow-up chronology, and classification appeals (zero student faces, names, Aadhaar, passwords, payment details, or raw file bytes)'
+  },
   'chs_anganwadi_supply_v1': {
     owner: 'Features/AnganwadiSupplyNavigator',
     storageType: 'localStorage',
@@ -922,6 +938,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Per-user isolated midday meal availability/menu/hygiene observation draft, follow-up chronology, and evidence metadata inventory (zero student names, class/roll numbers, parent phones, national IDs, raw files, passwords, or OTPs)'
   },
+  'chs_footpath_resolution_v1': {
+    owner: 'Features/FootpathResolutionPlanner',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Stored locally per user/guest scope; supports immediate per-user clear and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Per-user isolated footpath link-by-link sketch, detour accessibility checks, checklist state, and stripped-evidence metadata inventory (zero national IDs, PAN, phones, personal emails, passwords, OTPs, or raw image bytes)'
+  },
   'chs_streetlight_monitor_v1': {
     owner: 'Features/StreetlightRepairMonitor',
     storageType: 'localStorage',
@@ -937,6 +961,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Stored locally per user/guest scope; supports immediate per-user clear and full purge on consent withdrawal',
     consentRequired: true,
     description: 'Per-user isolated road excavation permit comparison draft, checklist ticks, and evidence metadata inventory (zero national IDs, phone numbers, emails, passwords, OTPs, or raw image bytes)'
+  },
+  'chs_toilet_audit_network_v1': {
+    owner: 'Features/ToiletAuditNetwork',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Stored locally per user/guest scope; supports immediate per-user clear and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Per-user isolated public toilet 6-dimension audit checklist, neutral observation notes, editable summary, and sanitized local evidence metadata inventory (zero Aadhaar, PAN, phones, emails, passwords, OTPs, or raw image bytes)'
   }
 };
 

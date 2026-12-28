@@ -122,8 +122,13 @@ export const PERMISSIONS = {
   'streetFoodHygiene.audit': { roles: ['admin'], resource: 'chs_street_food_hygiene_v1', description: 'Read street food vendor hygiene directory hash-chained public record audit logs' },
   'urbanTreeCensus.review': { roles: ['admin'], resource: 'chs_urban_tree_census_v1', description: 'Validate, add, flag conflicting/stale, supersede, or review urban tree census and objection register records' },
   'urbanTreeCensus.audit': { roles: ['admin'], resource: 'chs_urban_tree_census_v1', description: 'Read urban tree census and objection register hash-chained public record audit logs' },
+
+  'abcCoverageMap.review': { roles: ['admin'], resource: 'chs_abc_coverage_map_v1', description: 'Validate, add, flag conflicting/stale/incomplete/unavailable/superseded, or review ABC transparency public records' },
+  'abcCoverageMap.audit': { roles: ['admin'], resource: 'chs_abc_coverage_map_v1', description: 'Read ABC transparency map hash-chained public record audit logs' },
+
   'animalBiteReferral.review': { roles: ['admin'], resource: 'chs_animal_bite_referral_v1', description: 'Validate, add, flag, supersede, or review stray animal bite referral public source records' },
   'animalBiteReferral.audit': { roles: ['admin'], resource: 'chs_animal_bite_referral_v1', description: 'Read auditable change history for stray animal bite referral public source records' },
+
   'pdsWeighingScale.review': { roles: ['admin'], resource: 'chs_pds_weighing_scale_v1', description: 'Approve, flag conflicting/stale, supersede, or review PDS weighing scale public source records' },
   'pdsWeighingScale.audit': { roles: ['admin'], resource: 'chs_pds_weighing_scale_v1', description: 'Read PDS weighing scale public record change history audit log' },
   'packagedGoodsGuide.review': { roles: ['admin'], resource: 'chs_packaged_goods_evidence_v1', description: 'Approve, request correction, reject, supersede, or ingest Legal Metrology packaged goods sources and flags' },
@@ -148,6 +153,8 @@ export const PERMISSIONS = {
   'pondEncroachment.audit': { roles: ['admin'], resource: 'chs_pond_encroachment_v1', description: 'Inspect community pond encroachment record review audit logs' },
   'mediationDirectory.review': { roles: ['admin'], resource: 'chs_mediation_directory_v1', description: 'Approve, request correction, reject, or retire mediation directory centres, sources, and correction reports' },
   'mediationDirectory.audit': { roles: ['admin'], resource: 'chs_mediation_directory_v1', description: 'Inspect mediation directory moderation and correction audit logs' },
+  'schoolBuildingSafety.review': { roles: ['admin'], resource: 'chs_gov_school_building_safety_v1', description: 'Approve, correct, flag stale/conflicting, or retire government school building safety source records and resolve user corrections' },
+  'schoolBuildingSafety.audit': { roles: ['admin'], resource: 'chs_gov_school_building_safety_v1', description: 'Inspect government school building safety source governance audit trail' },
   'bwgCompliance.review': { roles: ['admin'], resource: 'chs_bwg_compliance_tracker_v1', description: 'Draft, amend, verify, or flag public BWG compliance and notice guidance records' },
   'bwgCompliance.audit': { roles: ['admin'], resource: 'chs_bwg_compliance_tracker_v1', description: 'Inspect auditable change history for public BWG compliance records' },
 };

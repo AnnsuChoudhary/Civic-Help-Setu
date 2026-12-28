@@ -167,13 +167,7 @@ export default function ContributorCertificateCard({
 
           <p className="cc-statement">{certificate.recognitionStatement}</p>
 
-          {Array.isArray(certificate.verifiedBadges) && certificate.verifiedBadges.length > 0 && (
-            <ul className="cc-badges-list" aria-label="Verified badges earned">
-              {certificate.verifiedBadges.map((badge) => (
-                <li key={badge} className="cc-badge-pill">{badge}</li>
-              ))}
-            </ul>
-          )}
+
         </div>
 
         {/* Footer metadata & QR */}

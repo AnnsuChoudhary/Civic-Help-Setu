@@ -92,6 +92,7 @@ const UTILITY_LINKS = [
   { to: '/disability-tax-deduction', label: 'Disability Tax Deduction Assistant' },
   { to: '/public-works-tracker', label: 'Public Works Milestone Tracker' },
   { to: '/road-excavation-tracker', label: 'Road Excavation Permit and Post-Work Restoration Compliance Tracker' },
+  { to: '/public-toilet-audit-network', label: 'Public Toilet Availability, Accessibility & Maintenance Audit Network' },
   { to: '/scholarship-reconciliation', label: 'Scholarship reconciliation & verification' },
   { to: '/cooperative-housing', label: 'Cooperative Housing, Audit Guide & Registrar Prep' },
   { to: '/lpg-delivery-subsidy-guide', label: 'LPG Delivery & Subsidy Troubleshooting' },
@@ -103,6 +104,7 @@ const UTILITY_LINKS = [
   { to: '/public-childcare-explorer', label: 'Public Childcare & Inspection Explorer' },
   { to: '/anganwadi-supply-navigator', label: 'Anganwadi Service Delivery & Nutrition Supply Navigator' },
   { to: '/school-midday-meal-oversight', label: 'School Midday Meal Quality & Delivery Oversight Portal' },
+  { to: '/footpath-resolution', label: 'Footpath Encroachment & Accessible Walking Route Resolution Planner' },
   { to: '/cemetery-navigator', label: 'Cemetery Land Record & Grievance Navigator' },
   { to: '/data-quality-lineage', label: 'Data Quality & Version Lineage' },
   { to: '/product-safety-workspace', label: 'Product Safety & Regulator Routing' },
@@ -112,7 +114,11 @@ const UTILITY_LINKS = [
   { to: '/weighbridge-calibration-guide', label: 'Weighbridge calibration & measurement guide' },
   { to: '/street-vendor-hygiene-directory', label: 'Street food vendor hygiene training & municipal support directory' },
   { to: '/urban-tree-census-register', label: 'Urban tree census, pruning permission & citizen objection register' },
+
+  { to: '/municipal-abc-coverage-map', label: 'Municipal ABC programme coverage & sterilization transparency map' },
+
   { to: '/animal-bite-official-care-locator', label: 'Stray animal bite incident referral & municipal coordination' },
+
   { to: '/pds-weighing-scale-tracker', label: 'PDS weighing scale verification & complaint tracker' },
   { to: '/pds-epos-case-builder', label: 'PDS ePoS transaction failure & ration denial case builder' },
   { to: '/packaged-goods-evidence-guide', label: 'Packaged goods overcharge & short-weight guide' },
@@ -124,6 +130,7 @@ const UTILITY_LINKS = [
   { to: '/planned-shutdown-monitor', label: 'Planned shutdown & restoration monitor' },
   { to: '/benefit-payment-reversal', label: 'Benefit payment reversal & failed credit assistant' },
   { to: '/waterbody-safety-directory', label: 'Waterbody Safety & Access Notices' },
+  { to: '/government-school-building-safety', label: 'Government School Building Safety & Essential Facilities Audit' },
   { to: '/community-pond-encroachment', label: 'Community Pond Encroachment Evidence & Restoration Follow-Up' },
   { to: '/apprenticeship-compliance-explorer', label: 'Apprenticeship Compliance & Evidence Explorer' },
   { to: '/streetlight-repair-monitor', label: 'Streetlight Failure Mapping & Repair Service-Level Monitor' },

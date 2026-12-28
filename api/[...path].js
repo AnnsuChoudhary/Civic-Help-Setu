@@ -192,6 +192,7 @@ import floodDepthReports from "./_lib/handlers/flood-depth-reports.js";
 import schoolZoneAudits from "./_lib/handlers/school-zone-audits.js";
 import civicDraftSync from "./_lib/handlers/civic-draft-sync.js";
 import schoolDefectRegister from "./_lib/handlers/school-defect-register.js";
+import governmentSchoolBuildingSafety from "./_lib/handlers/government-school-building-safety.js";
 import roadSignInspections from "./_lib/handlers/road-sign-inspections.js";
 import publicAssetDamage from "./_lib/handlers/public-asset-damage.js";
 import illegalDumpingHotspots from "./_lib/handlers/illegal-dumping-hotspots.js";
@@ -221,8 +222,6 @@ import {
 import accessibilityInspector from "./_lib/handlers/accessibility-inspector.js";
 
 import publicToilets from "./_lib/handlers/public-toilets.js";
-
-import toiletAuditNetwork from "./_lib/handlers/toilet-audit-network.js";
 
 import publicToiletAuditNetwork from "./_lib/handlers/public-toilet-audit-network.js";
 
@@ -423,8 +422,6 @@ const baseHandlers = {
   "official-url-validator": officialUrlValidator,
   "public-toilets": publicToilets,
 
-  "public-toilet-audit-network": toiletAuditNetwork,
-
   "public-toilet-audit-network": publicToiletAuditNetwork,
 
   "duplicate-grievances": duplicateGrievances,
@@ -506,6 +503,7 @@ const baseHandlers = {
   "school-zone-audits": schoolZoneAudits,
   "civic-draft-sync": civicDraftSync,
   "school-defect-register": schoolDefectRegister,
+  "government-school-building-safety": governmentSchoolBuildingSafety,
   "road-sign-inspections": roadSignInspections,
   "public-asset-damage": publicAssetDamage,
   "illegal-dumping-hotspots": illegalDumpingHotspots,
@@ -814,6 +812,7 @@ export function createApiDispatcher({
       "public-childcare-reports",
       "apprenticeship-compliance-reports",
       "school-defect-register",
+      "government-school-building-safety",
       "duplicate-grievances",
       "road-sign-inspections",
       "public-asset-damage",
@@ -868,6 +867,7 @@ export function createApiDispatcher({
       "contributor-recognition-nominations",
       "civic-source-freshness-prediction",
       "counter-journey",
+      "footpath-resolution",
       "handwritten-intake",
       "import-batches",
       "neighbourhood-resource-exchange",

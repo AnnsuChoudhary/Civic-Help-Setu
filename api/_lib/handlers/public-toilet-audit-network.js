@@ -1,24 +1,25 @@
 /**
  * Serverless API handler for Public Toilet Availability, Accessibility and
- * Maintenance Audit Network (#4317).
+ * Maintenance Audit Network (#4297 / #4317).
  *
  * Mounted at /api/public-toilet-audit-network via api/[...path].js:
- *   GET  /api/public-toilet-audit-network              Public catalog + live review overlay status (no PII)
- *   POST /api/public-toilet-audit-network/corrections  Rate-limited, zero-PII correction request queue
- *   GET  /api/public-toilet-audit-network/reviews      Maintainer-only (Clerk admin) review queue & corrections
- *   GET  /api/public-toilet-audit-network/audit        Maintainer-only append-only review audit trail
- *   POST /api/public-toilet-audit-network/review       Maintainer-only approve / correct / retire / reopen
+ *   GET  /api/public-toilet-audit-network                     Public catalog + live review overlay (zero PII)
+ *   POST /api/public-toilet-audit-network/corrections         Rate-limited, zero-PII correction & appeal queue
+ *   GET  /api/public-toilet-audit-network/reviews             Maintainer-only, jurisdiction-scoped queue
+ *   GET  /api/public-toilet-audit-network/audit               Maintainer-only, jurisdiction-scoped diff audit trail
+ *   POST /api/public-toilet-audit-network/review              Maintainer-only atomic review / correction transition
+ *   POST /api/public-toilet-audit-network/correction-decision Maintainer-only resolution of queued correction/appeal
  *
  * Security invariants:
  *  - Role comes strictly from verified Clerk JWT + server-fetched publicMetadata (`admin` / `citizen`).
  *  - Never infers privilege from email or display name.
- *  - Jurisdiction scoping enforced server-side when metadata restricts jurisdiction.
- *  - Public endpoints return sanitized records only — never citizen summaries, IPs, or staff contacts.
- *  - Optimistic concurrency (`expectedRevision`) prevents silent overwrite of concurrent reviews (409).
- *  - Rate limiting and single-flight dedup guard public submission endpoints.
+ *  - Jurisdiction scoping enforced server-side on ALL maintainer routes (/reviews, /audit, /review, /correction-decision).
+ *  - Public endpoints return sanitized records only — never citizen drafts, IPs, or staff contacts.
+ *  - Optimistic concurrency (`expectedRevision`) prevents silent overwrites (HTTP 409).
+ *  - Rate limiting (trusted edge headers only) & single-flight dedup guard public submissions.
  */
 
-import { createHash } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import { defaultVerifyApprovalActor } from './agent-approval-inbox.js';
 import { getFirestoreAdmin } from '../firebaseAdmin.js';
 import { createRateLimiter, createSingleFlight, clientKey } from '../abuseGuard.js';
@@ -29,8 +30,10 @@ import {
 } from '../../../src/constants/toiletAuditNetwork.js';
 import { TOILET_AUDIT_CATALOG_RECORDS } from '../../../src/data/toiletAuditNetworkCatalog.js';
 import {
+  computeRecordDiff,
   getAuditCatalog,
   validateCorrectionPayload,
+  validateCorrectionResolution,
   validateReviewTransition,
 } from '../../../src/services/toiletAuditNetworkEngine.js';
 
@@ -50,7 +53,10 @@ function parseBody(raw) {
   if (typeof raw === 'string') {
     if (raw.length > 16 * 1024) return { tooLarge: true };
     try {
-      return { value: JSON.parse(raw) };
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+        ? { value: parsed }
+        : { invalidJson: true };
     } catch {
       return { invalidJson: true };
     }
@@ -61,8 +67,7 @@ function parseBody(raw) {
 }
 
 function getAction(req) {
-  const rawUrl = String(req.url || '/');
-  const pathname = rawUrl.split('?')[0];
+  const pathname = String(req.url || '/').split('?')[0];
   return pathname
     .replace(/^\/api\/(?:v\d+\/)?public-toilet-audit-network\/?/, '')
     .replace(/^\/+|\/+$/g, '');
@@ -84,15 +89,13 @@ function isJurisdictionPermitted(actorJurisdiction, record) {
   return candidates.includes(scope);
 }
 
-function makeReceiptCode(recordId, timestamp) {
-  const seed = `${recordId}|${timestamp}|TOILET_AUDIT_CORRECTION`;
-  let hash = 0x811c9dc5;
-  for (let i = 0; i < seed.length; i += 1) {
-    hash ^= seed.charCodeAt(i);
-    hash = Math.imul(hash, 0x01000193);
-  }
-  const u = hash >>> 0;
-  return `PTA-COR-${(u & 0xffff).toString(16).toUpperCase().padStart(4, '0')}-${((u >>> 16) & 0xffff).toString(16).toUpperCase().padStart(4, '0')}`;
+function makeReceiptCode(recordId, timestamp, summary = '') {
+  const entropy = randomBytes(8).toString('hex');
+  const digest = createHash('sha256')
+    .update(`${recordId}|${timestamp}|${summary}|${entropy}|TOILET_AUDIT_CORRECTION`)
+    .digest('hex')
+    .toUpperCase();
+  return `PTA-COR-${digest.slice(0, 4)}-${digest.slice(4, 8)}-${digest.slice(8, 12)}`;
 }
 
 export function createPublicToiletAuditNetworkHandler({
@@ -134,6 +137,10 @@ export function createPublicToiletAuditNetworkHandler({
                   lastVerifiedDate: data.lastVerifiedDate,
                   reason: data.reason,
                   reviewerRef: data.reviewerRef,
+                  correctedUrl: data.correctedUrl || null,
+                  correctedProcedure: data.correctedProcedure || null,
+                  correctedFees: data.correctedFees || null,
+                  correctedDeadlines: data.correctedDeadlines || null,
                 };
               }
             });
@@ -161,17 +168,19 @@ export function createPublicToiletAuditNetworkHandler({
         });
       }
 
-      // 2. Public POST /api/public-toilet-audit-network/corrections
+      // 2. Public POST /api/public-toilet-audit-network/corrections (corrections & classification appeals)
       if (method === 'POST' && action === 'corrections') {
-        const key = clientKey(req.headers || {}) || 'unknown';
-        const rate = rateLimiter.take(key);
-        if (!rate.allowed) {
-          res.setHeader('Retry-After', String(rate.retryAfterSeconds));
-          return reply(429, {
-            ok: false,
-            error: 'Too many correction requests from this network. Please wait before trying again.',
-            retryAfterSeconds: rate.retryAfterSeconds,
-          });
+        const key = clientKey(req.headers || {});
+        if (key) {
+          const rate = rateLimiter.take(key);
+          if (!rate.allowed) {
+            res.setHeader('Retry-After', String(rate.retryAfterSeconds));
+            return reply(429, {
+              ok: false,
+              error: 'Too many correction or appeal requests from this network. Please wait before retrying.',
+              retryAfterSeconds: rate.retryAfterSeconds,
+            });
+          }
         }
 
         const parsed = parseBody(req.body);
@@ -191,12 +200,18 @@ export function createPublicToiletAuditNetworkHandler({
           });
         }
 
-        const dedupKey = `corr:${validation.sanitized.recordId}:${validation.sanitized.reasonCode}:${createHash('sha256').update(validation.sanitized.summary).digest('hex').slice(0, 16)}`;
+        const dedupKey = `corr:${validation.sanitized.requestType}:${validation.sanitized.recordId}:${validation.sanitized.reasonCode}:${createHash('sha256').update(validation.sanitized.summary).digest('hex').slice(0, 16)}`;
         const result = await singleFlight.run(dedupKey, async () => {
           const timestamp = now().toISOString();
-          const receiptCode = makeReceiptCode(validation.sanitized.recordId, timestamp);
+          const receiptCode = makeReceiptCode(
+            validation.sanitized.recordId,
+            timestamp,
+            validation.sanitized.summary,
+          );
           const entry = {
             receiptCode,
+            requestType: validation.sanitized.requestType,
+            appealTarget: validation.sanitized.appealTarget,
             recordId: validation.sanitized.recordId,
             reasonCode: validation.sanitized.reasonCode,
             summary: validation.sanitized.summary,
@@ -212,16 +227,18 @@ export function createPublicToiletAuditNetworkHandler({
         return reply(201, {
           ok: true,
           receiptCode: result.receiptCode,
+          requestType: result.requestType,
+          appealTarget: result.appealTarget,
           status: result.status,
           submittedAt: result.submittedAt,
-          message: 'Correction queued for Civic Help Setu maintainer review. This does NOT submit a complaint to any government authority.',
+          message: 'Request queued for Civic Help Setu maintainer review. This does NOT submit a complaint to any government authority.',
         });
       }
 
-      // 3. Maintainer-only endpoints: enforce Clerk JWT + server-side `admin` role
+      // 3. Maintainer-only endpoints: enforce Clerk JWT + server-side `admin` role + jurisdiction scope
       if (
         (method === 'GET' && (action === 'reviews' || action === 'audit'))
-        || (method === 'POST' && action === 'review')
+        || (method === 'POST' && (action === 'review' || action === 'correction-decision'))
       ) {
         const actor = await verifyActor(req);
         if (!actor || !actor.ok) {
@@ -242,6 +259,11 @@ export function createPublicToiletAuditNetworkHandler({
           return reply(503, { ok: false, error: 'Review database is unavailable.' });
         }
 
+        const isGlobalAdmin = !actor.jurisdiction || actor.jurisdiction === '*';
+        const permittedCatalog = catalogRecords
+          .filter((rec) => isJurisdictionPermitted(actor.jurisdiction, rec));
+        const permittedIds = new Set(permittedCatalog.map((r) => r.id));
+
         if (method === 'GET' && action === 'reviews') {
           const [reviewsSnap, correctionsSnap] = await Promise.all([
             db.collection(REVIEWS_COLLECTION).get(),
@@ -249,41 +271,48 @@ export function createPublicToiletAuditNetworkHandler({
           ]);
           const reviewOverlay = {};
           reviewsSnap.forEach((doc) => {
-            reviewOverlay[doc.id] = doc.data();
+            if (permittedIds.has(doc.id)) reviewOverlay[doc.id] = doc.data();
           });
 
-          const permittedCatalog = catalogRecords
-            .filter((rec) => isJurisdictionPermitted(actor.jurisdiction, rec));
           const records = getAuditCatalog({
             records: permittedCatalog,
             reviewOverlay,
             now: now(),
           });
-          const permittedIds = new Set(permittedCatalog.map((r) => r.id));
 
-          const corrections = [];
+          const pendingCorrections = [];
           correctionsSnap.forEach((doc) => {
             const data = doc.data();
-            if (permittedIds.has(data.recordId)) corrections.push(data);
+            if (!data || data.status !== 'pending_review') return;
+            const permittedTarget = permittedIds.has(data.recordId)
+              || (isGlobalAdmin && data.recordId === 'AUTOMATED-CLASSIFICATION');
+            if (permittedTarget) pendingCorrections.push(data);
           });
-          corrections.sort((a, b) => String(b.submittedAt || '').localeCompare(String(a.submittedAt || '')));
+          pendingCorrections.sort((a, b) => String(b.submittedAt || '').localeCompare(String(a.submittedAt || '')));
 
           return reply(200, {
             ok: true,
             reviewerRef: pseudonymousReviewerRef(actor.actorId),
             jurisdiction: actor.jurisdiction || '*',
             records,
-            pendingCorrections: corrections.filter((c) => c.status === 'pending_review'),
+            pendingCorrections,
           });
         }
 
         if (method === 'GET' && action === 'audit') {
           const snap = await db.collection(AUDIT_COLLECTION).get();
           const entries = [];
-          snap.forEach((doc) => entries.push(doc.data()));
+          snap.forEach((doc) => {
+            const data = doc.data();
+            if (!data) return;
+            const permittedEntry = permittedIds.has(data.recordId)
+              || (isGlobalAdmin && data.recordId === 'AUTOMATED-CLASSIFICATION');
+            if (permittedEntry) entries.push(data);
+          });
           entries.sort((a, b) => String(b.timestamp || '').localeCompare(String(a.timestamp || '')));
           return reply(200, {
             ok: true,
+            jurisdiction: actor.jurisdiction || '*',
             entries: entries.slice(0, 100),
           });
         }
@@ -308,7 +337,8 @@ export function createPublicToiletAuditNetworkHandler({
           }
 
           const reviewRef = db.collection(REVIEWS_COLLECTION).doc(recordId);
-          const timestamp = now().toISOString();
+          const currentTime = now();
+          const timestamp = currentTime.toISOString();
           const reviewerRef = pseudonymousReviewerRef(actor.actorId);
 
           const outcome = await db.runTransaction(async (tx) => {
@@ -326,12 +356,39 @@ export function createPublicToiletAuditNetworkHandler({
               action: body.action,
               reason: body.reason,
               lastVerifiedDate: body.lastVerifiedDate ?? null,
+              correctedUrl: body.correctedUrl ?? null,
+              correctedProcedure: body.correctedProcedure ?? null,
+              correctedFees: body.correctedFees ?? null,
+              correctedDeadlines: body.correctedDeadlines ?? null,
+              linkedReceiptCode: body.linkedReceiptCode ?? null,
+              now: currentTime,
             });
             if (!transition.valid) {
               return { invalid: true, errors: transition.errors };
             }
 
+            let linkedCorrectionDoc = null;
+            let linkedCorrectionRef = null;
+            if (transition.sanitizedLinkedReceipt) {
+              linkedCorrectionRef = db.collection(CORRECTIONS_COLLECTION).doc(transition.sanitizedLinkedReceipt);
+              const corrSnap = await tx.get(linkedCorrectionRef);
+              if (corrSnap.exists) {
+                linkedCorrectionDoc = corrSnap.data();
+              }
+            }
+
             const nextRevision = currentRevision + 1;
+            const beforeState = {
+              status: currentStatus,
+              revision: currentRevision,
+              lastVerifiedDate: current?.lastVerifiedDate || catalogRecord.source?.lastVerifiedDate || null,
+              correctedUrl: current?.correctedUrl || null,
+              correctedProcedure: current?.correctedProcedure || null,
+              correctedFees: current?.correctedFees || null,
+              correctedDeadlines: current?.correctedDeadlines || null,
+              linkedReceiptCode: current?.linkedReceiptCode || null,
+            };
+
             const nextReviewDoc = {
               recordId,
               status: transition.nextStatus,
@@ -344,9 +401,15 @@ export function createPublicToiletAuditNetworkHandler({
                 || current?.lastVerifiedDate
                 || catalogRecord.source?.lastVerifiedDate
                 || null,
+              correctedUrl: transition.sanitizedCorrectedUrl ?? current?.correctedUrl ?? null,
+              correctedProcedure: transition.sanitizedCorrectedProcedure ?? current?.correctedProcedure ?? null,
+              correctedFees: transition.sanitizedCorrectedFees ?? current?.correctedFees ?? null,
+              correctedDeadlines: transition.sanitizedCorrectedDeadlines ?? current?.correctedDeadlines ?? null,
+              linkedReceiptCode: transition.sanitizedLinkedReceipt ?? current?.linkedReceiptCode ?? null,
             };
 
-            const auditId = `aud-${recordId}-${nextRevision}-${Date.now()}`;
+            const changes = computeRecordDiff(beforeState, nextReviewDoc);
+            const auditId = `aud-${recordId}-${nextRevision}-${currentTime.getTime()}`;
             const auditEntry = {
               auditId,
               recordId,
@@ -355,6 +418,7 @@ export function createPublicToiletAuditNetworkHandler({
               nextStatus: transition.nextStatus,
               previousRevision: currentRevision,
               nextRevision,
+              changes,
               reason: transition.sanitizedReason,
               reviewerRef,
               reviewerRole: actor.role,
@@ -364,6 +428,16 @@ export function createPublicToiletAuditNetworkHandler({
 
             tx.set(reviewRef, nextReviewDoc);
             tx.set(db.collection(AUDIT_COLLECTION).doc(auditId), auditEntry);
+
+            if (linkedCorrectionRef && linkedCorrectionDoc) {
+              tx.set(linkedCorrectionRef, {
+                ...linkedCorrectionDoc,
+                status: 'resolved',
+                resolvedAt: timestamp,
+                resolvedByRef: reviewerRef,
+                resolutionReason: transition.sanitizedReason,
+              });
+            }
 
             return { ok: true, review: nextReviewDoc, auditEntry };
           });
@@ -381,9 +455,88 @@ export function createPublicToiletAuditNetworkHandler({
 
           return reply(200, outcome);
         }
+
+        if (method === 'POST' && action === 'correction-decision') {
+          const parsed = parseBody(req.body);
+          if (parsed.tooLarge) return reply(413, { ok: false, error: 'Request payload too large.' });
+          if (parsed.invalidJson) return reply(400, { ok: false, error: 'Invalid JSON request body.' });
+
+          const validation = validateCorrectionResolution(parsed.value);
+          if (!validation.valid) {
+            return reply(400, { ok: false, error: 'Validation failed.', errors: validation.errors });
+          }
+
+          const { receiptCode, resolution, reason } = validation.sanitized;
+          const corrRef = db.collection(CORRECTIONS_COLLECTION).doc(receiptCode);
+          const currentTime = now();
+          const timestamp = currentTime.toISOString();
+          const reviewerRef = pseudonymousReviewerRef(actor.actorId);
+
+          const outcome = await db.runTransaction(async (tx) => {
+            const snap = await tx.get(corrRef);
+            if (!snap.exists) {
+              return { notFound: true };
+            }
+            const current = snap.data();
+            const targetRecord = catalogRecords.find((r) => r.id === current.recordId);
+            if (current.recordId === 'AUTOMATED-CLASSIFICATION') {
+              if (!isGlobalAdmin) return { forbidden: true };
+            } else if (!targetRecord || !isJurisdictionPermitted(actor.jurisdiction, targetRecord)) {
+              return { forbidden: true };
+            }
+
+            const updated = {
+              ...current,
+              status: resolution,
+              resolvedAt: timestamp,
+              resolvedByRef: reviewerRef,
+              resolutionReason: reason,
+            };
+
+            const auditId = `aud-corr-${receiptCode}-${currentTime.getTime()}`;
+            const auditEntry = {
+              auditId,
+              recordId: current.recordId,
+              action: `correction_${resolution}`,
+              previousStatus: current.status || 'pending_review',
+              nextStatus: resolution,
+              previousRevision: 1,
+              nextRevision: 1,
+              changes: [
+                { field: 'correctionStatus', from: current.status || 'pending_review', to: resolution },
+                { field: 'receiptCode', from: null, to: receiptCode },
+              ],
+              reason,
+              reviewerRef,
+              reviewerRole: actor.role,
+              jurisdiction: targetRecord?.jurisdictionCode || 'IN-CENTRAL',
+              timestamp,
+            };
+
+            tx.set(corrRef, updated);
+            tx.set(db.collection(AUDIT_COLLECTION).doc(auditId), auditEntry);
+            return { ok: true, correction: updated, auditEntry };
+          });
+
+          if (outcome.notFound) {
+            return reply(404, { ok: false, error: 'Correction or appeal receipt not found.' });
+          }
+          if (outcome.forbidden) {
+            return reply(403, { ok: false, error: 'Maintainer jurisdiction does not cover this correction/appeal.' });
+          }
+
+          return reply(200, outcome);
+        }
       }
 
-      if (action === '' || action === 'corrections' || action === 'reviews' || action === 'audit' || action === 'review') {
+      if (
+        action === ''
+        || action === 'corrections'
+        || action === 'reviews'
+        || action === 'audit'
+        || action === 'review'
+        || action === 'correction-decision'
+      ) {
         res.setHeader('Allow', 'GET, POST');
         return reply(405, { ok: false, error: 'Method not allowed.' });
       }
