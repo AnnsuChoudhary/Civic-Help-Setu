@@ -78,6 +78,7 @@
     "volunteer": "Volunteer Coordination",
     "roadSafety": "Road Safety Blackspots",
     "schoolZoneSafety": "School Zone Safety",
+    "governmentSchoolBuildingSafety": "School Building Safety Audit",
     "streetFoodHygieneDirectory": "Street Food Hygiene & Support",
     "abcCoverageMap": "ABC Coverage & Sterilization Map",
     "rentalChecklist": "Rental Checklist",
@@ -1166,6 +1167,18 @@
     "summaryReady": "Draft enquiry template ready for your review. Nothing was sent."
   },
 
+  "schoolBuildingSafety": {
+    "eyebrow": "Public School Infrastructure & Safety Audit",
+    "title": "Government School Building Safety and Essential Facilities Audit",
+    "subtitle": "Evidence-led checklist for classrooms, sanitation, drinking water, electrical safety, fire exits, ramps, and repair follow-up with separated Central, State, District, Municipal, and School responsibilities.",
+    "tabs": {
+      "directory": "1. Standards & Authorities",
+      "checklist": "2. 7-Dimension Checklist",
+      "followup": "3. Repair Follow-Up",
+      "export": "4. Summary & Export",
+      "review": "5. Corrections & Audit"
+
+
   "abcCoverageMap": {
     "eyebrow": "Urban Welfare · Animal Birth Control Transparency",
     "title": "Municipal Animal Birth Control Programme Coverage & Sterilization Transparency Map",
@@ -1177,6 +1190,7 @@
       "notes": "4. Private Notes",
       "summary": "5. Glossary & Print",
       "review": "6. Review & Audit"
+
     }
   },
   "streetlightMonitor": {

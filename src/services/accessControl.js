@@ -151,6 +151,8 @@ export const PERMISSIONS = {
   'pondEncroachment.audit': { roles: ['admin'], resource: 'chs_pond_encroachment_v1', description: 'Inspect community pond encroachment record review audit logs' },
   'mediationDirectory.review': { roles: ['admin'], resource: 'chs_mediation_directory_v1', description: 'Approve, request correction, reject, or retire mediation directory centres, sources, and correction reports' },
   'mediationDirectory.audit': { roles: ['admin'], resource: 'chs_mediation_directory_v1', description: 'Inspect mediation directory moderation and correction audit logs' },
+  'schoolBuildingSafety.review': { roles: ['admin'], resource: 'chs_gov_school_building_safety_v1', description: 'Approve, correct, flag stale/conflicting, or retire government school building safety source records and resolve user corrections' },
+  'schoolBuildingSafety.audit': { roles: ['admin'], resource: 'chs_gov_school_building_safety_v1', description: 'Inspect government school building safety source governance audit trail' },
   'bwgCompliance.review': { roles: ['admin'], resource: 'chs_bwg_compliance_tracker_v1', description: 'Draft, amend, verify, or flag public BWG compliance and notice guidance records' },
   'bwgCompliance.audit': { roles: ['admin'], resource: 'chs_bwg_compliance_tracker_v1', description: 'Inspect auditable change history for public BWG compliance records' },
 };

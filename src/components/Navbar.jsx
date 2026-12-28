@@ -251,6 +251,11 @@ const PATH_ALIASES = {
     '/ration-scale-verification',
     '/fps-scale-complaint-tracker',
   ],
+  '/government-school-building-safety': [
+    '/government-school-building-safety',
+    '/school-building-safety-audit',
+    '/services/government-school-building-safety',
+  ],
   '/packaged-goods-evidence-guide': [
     '/packaged-goods-evidence-guide',
     '/legal-metrology-packaged-goods',
@@ -647,6 +652,7 @@ const EXPLORE_LINKS = [
   { to: '/water-interruption-tanker-request-directory', label: 'Water Interruption Tanker Request Directory', icon: BookOpen },
   { to: '/flood-board', labelKey: 'nav.floodBoard', fallback: 'UP Flood & Drain Response', icon: Droplets },
   { to: '/school-zone-safety', labelKey: 'nav.schoolZoneSafety', fallback: 'School Zone Safety', icon: School },
+  { to: '/government-school-building-safety', labelKey: 'nav.governmentSchoolBuildingSafety', fallback: 'School Building Safety Audit', icon: School },
   { to: '/pedestrian-barrier-map', labelKey: 'nav.pedestrianBarriers', fallback: 'Pedestrian Barrier Map', icon: Navigation },
   { to: '/footpath-resolution', labelKey: 'nav.footpathResolution', fallback: 'Footpath & Walking Route Planner', icon: Navigation },
   { to: '/tree-health', labelKey: 'nav.treeHealth', fallback: 'Tree Health Inventory', icon: Trees },
@@ -1761,6 +1767,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 activeTarget: '/school-disability-accommodation-planner',
                 label: 'School Disability Accommodation Planner',
                 icon: BookOpen,
+              })}
+
+              {renderNavLink({
+                to: '/government-school-building-safety',
+                activeTarget: '/government-school-building-safety',
+                label: t('nav.governmentSchoolBuildingSafety', 'School Building Safety Audit'),
+                icon: School,
               })}
 
               {renderNavLink({

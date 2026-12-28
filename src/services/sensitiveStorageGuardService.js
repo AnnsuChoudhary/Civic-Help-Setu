@@ -899,6 +899,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Consent-gated sanitized apprenticeship certificate verification and correction checklist, masked references, provider-change metadata, and acknowledgement chronology (zero national IDs, PAN, bank/IFSC, passwords, OTPs, or certificate QR secrets)'
   },
+  'chs_gov_school_building_safety_v1': {
+    owner: 'Features/GovernmentSchoolBuildingSafetyAudit',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Consent-gated per-user scoped browser storage; supports JSON export, immediate clear, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated 7-dimension school safety checklist progress, coarse location alias, sanitized evidence metadata inventory, follow-up chronology, and classification appeals (zero student faces, names, Aadhaar, passwords, payment details, or raw file bytes)'
+  },
   'chs_anganwadi_supply_v1': {
     owner: 'Features/AnganwadiSupplyNavigator',
     storageType: 'localStorage',
