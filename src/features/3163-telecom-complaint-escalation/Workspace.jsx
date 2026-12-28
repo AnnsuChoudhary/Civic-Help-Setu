@@ -360,7 +360,7 @@ export default function Workspace() {
 
                 <div className="ticket-grid">
                   {/* Docket reference */}
-                  <div className.ticket-field>
+                  <div className="ticket-field">
                     <label>Docket Ref</label>
                     <InputText
                       label=""
@@ -582,7 +582,7 @@ export default function Workspace() {
         {/* Chronology export */}
         <div className="export-panel">
           <h3>Complaint Chronology Export</h3>
-          <div className.export-options>
+          <div className="export-options">
             <button onClick={handleExport} className="export-button">
               Text (.txt)
             </button>
@@ -598,4 +598,5 @@ export default function Workspace() {
             data (OTPs, SIM credentials, full CDRs) is included. Keep exported copies private.
           </p>      </div>
     </section>
-  }
+  );
+}
