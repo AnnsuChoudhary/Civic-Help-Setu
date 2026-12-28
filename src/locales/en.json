@@ -28,7 +28,12 @@
     "sourcesIntro": "Central sources were checked on the date shown. Publication or effective dates are not stated here unless the issuing source provides them. State/UT routes remain unverified in this guide.",
     "verifiedOn": "Last verified",
     "freshness": "Freshness",
-    "freshnessStatus": { "current": "Current review", "stale": "Stale review", "unverified": "Unverified", "unknown": "Unknown" },
+    "freshnessStatus": {
+      "current": "Current review",
+      "stale": "Stale review",
+      "unverified": "Unverified",
+      "unknown": "Unknown"
+    },
     "publicationDate": "Publication / effective date",
     "notStated": "Not stated on the source page reviewed",
     "version": "Guide version",
@@ -121,15 +126,9 @@
     "anganwadiSupplyNavigator": "Anganwadi Service & Nutrition Navigator",
     "schoolMealOversight": "School Midday Meal Oversight",
     "footpathResolution": "Footpath & Walking Route Planner",
-
     "pensionFamilyTransition": "Pension Family Benefit Transition",
-
-
     "trafficSignalSafety": "Signal Failure & Junction Safety",
-
-
     "trafficChallanReview": "Traffic E-Challan Review",
-
     "roadExcavationTracker": "Road Excavation & Restoration",
     "stormwaterAccountability": "Stormwater Accountability",
     "cooperativeHousing": "Cooperative Housing & Registrar",
@@ -159,7 +158,8 @@
     "productSafety": "Product Safety & Regulator Routing",
     "signIn": "Sign In",
     "signOut": "Sign Out",
-    "toggleTheme": "Toggle Theme"
+    "toggleTheme": "Toggle Theme",
+    "languagePreferences": "Language Preferences"
   },
   "notFound": {
     "title": "Page not found",
@@ -826,9 +826,25 @@
     "correctionHeading": "Source corrections and human review",
     "correctionCopy": "Facility-directory corrections remain unverified until a maintainer checks them against a dated official publication. Use the existing facility directory correction workflow; this hub does not publish reports automatically.",
     "correctionLink": "Open the existing facility directory correction workflow",
-    "freshness": { "current": "Current review", "stale": "Stale", "unknown": "Unknown", "future-dated": "Date needs review" },
-    "categories": { "smoke": "Smoke or odour", "ashWaste": "Ash or waste handling", "drainage": "Drainage or water concern", "maintenance": "Facility maintenance", "other": "Other concern" },
-    "evidence": { "dated-observation": "Dated observation notes", "public-notice": "Relevant official notice or inspection record", "facility-reference": "Public facility name or directory reference", "earlier-reference": "Earlier complaint acknowledgement, if available" }
+    "freshness": {
+      "current": "Current review",
+      "stale": "Stale",
+      "unknown": "Unknown",
+      "future-dated": "Date needs review"
+    },
+    "categories": {
+      "smoke": "Smoke or odour",
+      "ashWaste": "Ash or waste handling",
+      "drainage": "Drainage or water concern",
+      "maintenance": "Facility maintenance",
+      "other": "Other concern"
+    },
+    "evidence": {
+      "dated-observation": "Dated observation notes",
+      "public-notice": "Relevant official notice or inspection record",
+      "facility-reference": "Public facility name or directory reference",
+      "earlier-reference": "Earlier complaint acknowledgement, if available"
+    }
   },
   "dataQualityPortal": {
     "eyebrow": "Open Civic Data Provenance & Quality",
@@ -1138,8 +1154,17 @@
     "reviewHeading": "Human review and corrections",
     "reviewBody": "Official source records are versioned and changed only after maintainer review against a dated primary source. Public observations are not imported into these records. To suggest a correction, keep the source URL, issuing authority, publication/effective date, and exact changed field; do not include trader/customer personal data.",
     "reviewLimits": "This version provides a user-controlled preparation summary and links to official channels; it has no public reporting backend or automatic source ingestion. No submission or approval is implied.",
-    "freshness": { "unknown": "Verification date unknown", "future-dated": "Verification date needs review", "stale": "Source review overdue" },
-    "topics": { "arrivalsPrices": "Published arrivals and prices", "auctionProcess": "Auction procedure", "marketFees": "Market fees and charges", "traderLicensing": "Trader licensing" },
+    "freshness": {
+      "unknown": "Verification date unknown",
+      "future-dated": "Verification date needs review",
+      "stale": "Source review overdue"
+    },
+    "topics": {
+      "arrivalsPrices": "Published arrivals and prices",
+      "auctionProcess": "Auction procedure",
+      "marketFees": "Market fees and charges",
+      "traderLicensing": "Trader licensing"
+    },
     "checklist": {
       "market-notice": "Locate the current market notice and issuing authority.",
       "auction-record": "Keep a copy or reference for the published auction/lot record.",
@@ -1148,7 +1173,6 @@
       "acknowledgement": "Record the date and acknowledgement for any contact you choose to make."
     }
   },
-
   "apmcMarketYardDirectory": {
     "eyebrow": "APMC market-yard directory",
     "badge": "Official sources · State rules kept distinct",
@@ -1212,7 +1236,11 @@
     "reviewHeading": "Human review and corrections",
     "reviewBody": "Official source records are versioned and changed only after maintainer review against a dated primary source. Public observations are not imported into these records. To suggest a correction, keep the source URL, issuing authority, publication/effective date, and exact changed field; do not include trader/customer personal data.",
     "reviewLimits": "This version provides a user-controlled preparation summary and links to official channels; it has no public reporting backend or automatic source ingestion. No submission or approval is implied.",
-    "freshness": { "unknown": "Verification date unknown", "future-dated": "Verification date needs review", "stale": "Source review overdue" },
+    "freshness": {
+      "unknown": "Verification date unknown",
+      "future-dated": "Verification date needs review",
+      "stale": "Source review overdue"
+    },
     "topics": {
       "fee-heads": "Fee Heads & Rates",
       "trader-licence": "Trader Licensing",
@@ -1289,7 +1317,6 @@
     "staleTitle": "Stale-data warning: some sources are past their 90-day review window.",
     "summaryReady": "Draft enquiry template ready for your review. Nothing was sent."
   },
-
   "schoolBuildingSafety": {
     "eyebrow": "Public School Infrastructure & Safety Audit",
     "title": "Government School Building Safety and Essential Facilities Audit",
@@ -1313,7 +1340,6 @@
       "notes": "4. Private Notes",
       "summary": "5. Glossary & Print",
       "review": "6. Review & Audit"
-
     }
   },
   "streetlightMonitor": {
@@ -1408,10 +1434,8 @@
       "sources": "2. Official Sources & Appeals",
       "evidence": "3. Private Evidence & Checklist",
       "summary": "4. Editable Summary & Export"
-
     }
   },
-
   "trafficSignalSafety": {
     "backServices": "All Services",
     "outageQueueLink": "Municipal Signal Outage Queue",
@@ -1442,7 +1466,6 @@
     "reset": "Reset filters",
     "tabs": {
       "builder": "1. Notice & Authority Map",
-
       "sources": "2. Official Sources & Appeals",
       "evidence": "3. Private Evidence & Checklist",
       "summary": "4. Editable Summary & Export"
@@ -1452,5 +1475,29 @@
     "eyebrow": "Higher Education Safety · Confidential Information Navigator",
     "title": "Public Government College Anti-Ragging Complaint Process and Support Referral Navigator",
     "subtitle": "Find verified official anti-ragging reporting channels, emergency safety guidance, supported confidentiality rules, counselling and legal-aid referrals, and a device-local preparation checklist."
+  },
+  "languagePreferences": {
+    "eyebrow": "Accessibility and language",
+    "title": "Language preferences",
+    "description": "Choose the interface language used across Civic Help Setu. Your choice is saved in this browser when storage is available.",
+    "current": "Current preference",
+    "choose": "Choose interface language",
+    "saved": "Your language preference is saved in this browser and will be restored on your next visit.",
+    "default": "No saved preference was found. English is the default until you choose another language.",
+    "unavailable": "Browser storage is unavailable. Your selection still applies for this session but may not persist after closing the browser.",
+    "reset": "Reset to English",
+    "coverageEyebrow": "Translation transparency",
+    "coverageTitle": "Interface translation coverage",
+    "of": "of",
+    "labels": "interface labels translated",
+    "complete": "All interface labels are available in this language.",
+    "partial": "Some interface labels use the English source-language fallback until reviewed translations are added.",
+    "contentEyebrow": "Service content and official sources",
+    "contentTitle": "Language of service information",
+    "serviceFallback": "Some service guides, source documents, fees and official instructions may remain in English. Always check the original issuing authority text.",
+    "sourceContent": "English is the source language for service records in this release.",
+    "supported": "Supported interface languages",
+    "privacy": "Your language choice is a local interface preference. It does not change official records, application data or the language of source documents.",
+    "fallbackNote": "Only interface labels are translated. Service guides and official text stay in English."
   }
 }
