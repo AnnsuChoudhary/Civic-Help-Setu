@@ -1,5 +1,5 @@
 /**
- * Browser API client for /api/public-toilet-audit-network (#4317).
+ * Browser API client for /api/public-toilet-audit-network (#4297 / #4317).
  *
  * Explicitly classifies network errors, 5xx server errors, partial-data overlay
  * states, and auth/concurrency failures so the UI renders accurate states.
@@ -23,17 +23,36 @@ export async function fetchAuditCatalogOverlay({ fetchImpl = globalThis.fetch } 
     const res = await fetchImpl(BASE_PATH, { method: 'GET', headers: { Accept: 'application/json' } });
     const data = await safeJson(res);
     if (res.status >= 500) {
-      return { state: 'server_error', status: res.status, message: data?.error || 'Server error while checking live audit review status.', data: null };
+      return {
+        state: 'server_error',
+        status: res.status,
+        message: data?.error || 'Server error while checking live audit review status.',
+        data: null,
+      };
     }
     if (!res.ok) {
-      return { state: 'http_error', status: res.status, message: data?.error || 'Could not load live audit review status.', data: null };
+      return {
+        state: 'http_error',
+        status: res.status,
+        message: data?.error || 'Could not load live audit review status.',
+        data: null,
+      };
     }
     if (data?.liveReviewStatus && data.liveReviewStatus !== 'connected') {
-      return { state: 'partial', status: res.status, message: 'Live maintainer review overlay is currently unavailable; showing bundled catalog records.', data };
+      return {
+        state: 'partial',
+        status: res.status,
+        message: 'Live maintainer review overlay is currently unavailable; showing bundled catalog records.',
+        data,
+      };
     }
     return { state: 'ok', status: res.status, message: '', data };
   } catch {
-    return { state: 'network_error', message: 'Network unreachable; showing bundled offline-safe catalog records.', data: null };
+    return {
+      state: 'network_error',
+      message: 'Network unreachable; showing bundled offline-safe catalog records.',
+      data: null,
+    };
   }
 }
 
@@ -49,7 +68,12 @@ export async function submitAuditCorrectionRequest(payload, { fetchImpl = global
     });
     const data = await safeJson(res);
     if (res.status >= 500) {
-      return { ok: false, state: 'server_error', status: res.status, error: data?.error || 'Server error saving correction request. Please retry later.' };
+      return {
+        ok: false,
+        state: 'server_error',
+        status: res.status,
+        error: data?.error || 'Server error saving correction request. Please retry later.',
+      };
     }
     if (!res.ok) {
       return {
@@ -61,7 +85,11 @@ export async function submitAuditCorrectionRequest(payload, { fetchImpl = global
     }
     return { ok: true, state: 'ok', data };
   } catch {
-    return { ok: false, state: 'network_error', error: 'Network error: correction request could not be sent.' };
+    return {
+      ok: false,
+      state: 'network_error',
+      error: 'Network error: correction or appeal request could not be sent.',
+    };
   }
 }
 
@@ -118,5 +146,27 @@ export async function submitMaintainerReviewAction(token, payload, { fetchImpl =
     return { ok: true, status: res.status, data };
   } catch {
     return { ok: false, state: 'network_error', error: 'Network error saving review decision.' };
+  }
+}
+
+export async function submitMaintainerCorrectionDecision(token, payload, { fetchImpl = globalThis.fetch } = {}) {
+  if (!token) return { ok: false, status: 401, error: 'Authentication token required.' };
+  try {
+    const res = await fetchImpl(`${BASE_PATH}/correction-decision`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify(payload),
+    });
+    const data = await safeJson(res);
+    if (!res.ok) {
+      return {
+        ok: false,
+        status: res.status,
+        error: Array.isArray(data?.errors) ? data.errors.join(' ') : (data?.error || 'Correction resolution rejected.'),
+      };
+    }
+    return { ok: true, status: res.status, data };
+  } catch {
+    return { ok: false, state: 'network_error', error: 'Network error saving correction resolution.' };
   }
 }

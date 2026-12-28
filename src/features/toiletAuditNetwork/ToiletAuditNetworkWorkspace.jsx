@@ -15,6 +15,7 @@ import {
   Search,
   ShieldAlert,
   ShieldCheck,
+  SlidersHorizontal,
   Trash2,
   Upload,
 } from 'lucide-react';
@@ -23,18 +24,27 @@ import UntranslatedBadge from '../../components/common/UntranslatedBadge';
 import { useOptionalAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
 import {
+  APPEAL_TARGET_LABELS,
   AUDIT_CHECKLIST_ITEMS,
   AUDIT_DIMENSIONS,
   AUDIT_DIMENSION_LABELS,
   AUTHORITY_LEVEL_LABELS,
+  CORRECTION_REASONS,
   CORRECTION_REASON_LABELS,
+  DEFAULT_FRESHNESS_INTERVALS_DAYS,
   FIELD_DATA_STATUS_LABELS,
+  FRESHNESS_TIERS,
+  FRESHNESS_TIER_LABELS,
+  MAX_AUDIT_EVIDENCE_COUNT,
   RECORD_TYPE_LABELS,
+  REQUEST_TYPES,
+  REQUEST_TYPE_LABELS,
   SEARCH_CATEGORY_LABELS,
   SORT_OPTIONS,
   SORT_OPTION_LABELS,
   TOILET_AUDIT_CATALOG_VERSION,
   TOILET_AUDIT_SCHEMA_VERSION,
+  USER_JOURNEY_STEPS,
   VERIFICATION_STATUS,
   VERIFICATION_STATUS_LABELS,
 } from '../../constants/toiletAuditNetwork';
@@ -42,7 +52,7 @@ import { TOILET_AUDIT_CATALOG_RECORDS } from '../../data/toiletAuditNetworkCatal
 import {
   buildEditableAuditSummary,
   detectSensitiveContent,
-  getAuditCatalog,
+  evaluateRecordFreshness,
   mapWorkflowToAuthorities,
   searchAuditRecords,
   validateCorrectionPayload,
@@ -66,7 +76,7 @@ import './toiletAuditNetwork.css';
 const TABS = [
   { id: 'directory', labelKey: 'toiletAuditNetwork.tabs.directory', fallback: '1. Directory & Source Audit' },
   { id: 'checklist', labelKey: 'toiletAuditNetwork.tabs.checklist', fallback: '2. Checklist & Private Evidence' },
-  { id: 'summary', labelKey: 'toiletAuditNetwork.tabs.summary', fallback: '3. Summary, Export & Corrections' },
+  { id: 'summary', labelKey: 'toiletAuditNetwork.tabs.summary', fallback: '3. Summary, Export & Appeals' },
   { id: 'review', labelKey: 'toiletAuditNetwork.tabs.review', fallback: '4. Maintainer Review Queue' },
 ];
 
@@ -80,8 +90,6 @@ const INITIAL_FILTERS = {
   freshnessFilter: 'all',
   sortBy: SORT_OPTIONS.RELEVANCE,
 };
-
-const STATES = ['India (Central)', 'Karnataka', 'Delhi', 'Maharashtra', 'Telangana'];
 
 function ExternalOfficialLink({ href, label }) {
   const safe = safeHttpUrl(href);
@@ -120,9 +128,13 @@ export default function ToiletAuditNetworkWorkspace({
   initialOverlayFetch = fetchAuditCatalogOverlay,
   initialCorrectionSubmit = submitAuditCorrectionRequest,
   evidenceValidator = validateAndSanitizeAuditEvidence,
-}) {
+  referenceNow,
+} = {}) {
   const auth = useOptionalAuth();
-  const { t } = useLanguage?.() || { t: (_key, fallback) => fallback };
+  const { t, isPlainLanguage } = useLanguage?.() || {
+    t: (_key, fallback) => fallback,
+    isPlainLanguage: false,
+  };
   const userId = auth?.user?.id || null;
 
   const [activeTab, setActiveTab] = useState('directory');
@@ -131,10 +143,16 @@ export default function ToiletAuditNetworkWorkspace({
   // Catalog + live overlay state (loading / ok / partial / network_error / server_error)
   const [overlayState, setOverlayState] = useState('loading');
   const [overlayMessage, setOverlayMessage] = useState('');
-  const [overlayRecords, setOverlayRecords] = useState(() => getAuditCatalog({ records: TOILET_AUDIT_CATALOG_RECORDS }));
+  const [rawRecords, setRawRecords] = useState(() => TOILET_AUDIT_CATALOG_RECORDS);
   const [liveStatusLabel, setLiveStatusLabel] = useState('checking');
 
-  // Search & filters
+  // Configurable volatility-based freshness intervals (days)
+  const [freshnessIntervals, setFreshnessIntervals] = useState(() => ({
+    ...DEFAULT_FRESHNESS_INTERVALS_DAYS,
+  }));
+  const [showFreshnessConfig, setShowFreshnessConfig] = useState(false);
+
+  // Search & combined filters
   const [filters, setFilters] = useState(INITIAL_FILTERS);
 
   // Checklist & private evidence state (no account required)
@@ -148,14 +166,26 @@ export default function ToiletAuditNetworkWorkspace({
   const [evidenceProcessing, setEvidenceProcessing] = useState(false);
   const [draftMessage, setDraftMessage] = useState('');
 
-  // Summary, review gate & export
-  const [editableSummary, setEditableSummary] = useState('');
+  // Editable summary, mandatory review confirmation gate & export
+  const [editableSummary, setEditableSummary] = useState(() => buildEditableAuditSummary({
+    record: {
+      ...TOILET_AUDIT_CATALOG_RECORDS[0],
+      freshness: evaluateRecordFreshness(TOILET_AUDIT_CATALOG_RECORDS[0], {
+        ...(referenceNow ? { now: referenceNow } : {}),
+      }),
+    },
+    issueCategory: AUDIT_DIMENSIONS.CLEANLINESS,
+    observationDate: '',
+    ...(referenceNow ? { now: referenceNow } : {}),
+  }));
   const [summaryReviewed, setSummaryReviewed] = useState(false);
   const [exportStatus, setExportStatus] = useState('');
 
-  // Public correction request form
+  // Public zero-PII correction & classification appeal form
+  const [requestType, setRequestType] = useState(REQUEST_TYPES.CORRECTION);
+  const [appealTarget, setAppealTarget] = useState('catalog_record');
   const [correctionRecordId, setCorrectionRecordId] = useState(TOILET_AUDIT_CATALOG_RECORDS[0]?.id || '');
-  const [correctionReason, setCorrectionReason] = useState('stale_source_url');
+  const [correctionReason, setCorrectionReason] = useState(CORRECTION_REASONS[0]);
   const [correctionSummary, setCorrectionSummary] = useState('');
   const [correctionUrl, setCorrectionUrl] = useState('');
   const [correctionHoneypot, setCorrectionHoneypot] = useState('');
@@ -163,16 +193,16 @@ export default function ToiletAuditNetworkWorkspace({
   const [correctionReceipt, setCorrectionReceipt] = useState(null);
   const [correctionSubmitting, setCorrectionSubmitting] = useState(false);
 
-  const loadOverlay = useCallback(async () => {
-    setOverlayState('loading');
-    setOverlayMessage('');
-    const result = await initialOverlayFetch();
-    if (result.state === 'ok' && Array.isArray(result.data?.records)) {
-      setOverlayRecords(result.data.records);
+  const applyOverlayResult = useCallback((result) => {
+    if (result.state === 'ok' && Array.isArray(result.data?.records) && result.data.records.length > 0) {
+      setRawRecords(result.data.records);
       setLiveStatusLabel('connected');
       setOverlayState('ok');
-    } else if (result.state === 'partial' && Array.isArray(result.data?.records)) {
-      setOverlayRecords(result.data.records);
+      setOverlayMessage('');
+    } else if (result.state === 'partial') {
+      if (Array.isArray(result.data?.records) && result.data.records.length > 0) {
+        setRawRecords(result.data.records);
+      }
       setLiveStatusLabel('partial');
       setOverlayMessage(result.message || 'Live review overlay unavailable; displaying bundled catalog records.');
       setOverlayState('partial');
@@ -185,55 +215,76 @@ export default function ToiletAuditNetworkWorkspace({
       setOverlayMessage(result.message || 'Network unavailable. Showing offline-safe bundled catalog records.');
       setOverlayState('network_error');
     }
-  }, [initialOverlayFetch]);
+  }, []);
+
+  const loadOverlay = useCallback(async () => {
+    setOverlayState('loading');
+    setOverlayMessage('');
+    const result = await initialOverlayFetch();
+    applyOverlayResult(result);
+  }, [initialOverlayFetch, applyOverlayResult]);
 
   useEffect(() => {
-    loadOverlay();
-  }, [loadOverlay]);
+    let active = true;
+    (async () => {
+      const result = await initialOverlayFetch();
+      if (active) applyOverlayResult(result);
+    })();
+    return () => { active = false; };
+  }, [initialOverlayFetch, applyOverlayResult]);
+
+  // Re-evaluate freshness dynamically whenever configured intervals change
+  const overlayRecords = useMemo(() => (
+    rawRecords.map((rec) => ({
+      ...rec,
+      freshness: evaluateRecordFreshness(rec, {
+        ...(referenceNow ? { now: referenceNow } : {}),
+        intervalsDays: freshnessIntervals,
+      }),
+    }))
+  ), [rawRecords, freshnessIntervals, referenceNow]);
+
+  const availableStates = useMemo(() => (
+    Array.from(new Set(overlayRecords.map((r) => r.jurisdiction?.state).filter(Boolean))).sort()
+  ), [overlayRecords]);
 
   const selectedRecord = useMemo(
     () => overlayRecords.find((r) => r.id === selectedRecordId) || null,
     [overlayRecords, selectedRecordId],
   );
 
-  // Sync generated editable summary whenever user hasn't locked it (or regenerate button clicked)
-  const regenerateSummary = useCallback(() => {
+  const regenerateSummary = useCallback((overrideRecord = null) => {
+    const rec = overrideRecord || selectedRecord;
     const generated = buildEditableAuditSummary({
-      record: selectedRecord,
+      record: rec,
       issueCategory,
       observationDate,
       checkedItems,
       observationNotes,
       evidenceInventory,
+      ...(referenceNow ? { now: referenceNow } : {}),
     });
     setEditableSummary(generated);
     setSummaryReviewed(false);
-    setExportStatus('');
-  }, [selectedRecord, issueCategory, observationDate, checkedItems, observationNotes, evidenceInventory]);
-
-  useEffect(() => {
-    if (!editableSummary) {
-      setEditableSummary(
-        buildEditableAuditSummary({
-          record: selectedRecord,
-          issueCategory,
-          observationDate,
-          checkedItems,
-          observationNotes,
-          evidenceInventory,
-        }),
-      );
-    }
-  }, [editableSummary, selectedRecord, issueCategory, observationDate, checkedItems, observationNotes, evidenceInventory]);
+    setExportStatus('Summary regenerated from current checklist. Review before copying or exporting.');
+  }, [selectedRecord, issueCategory, observationDate, checkedItems, observationNotes, evidenceInventory, referenceNow]);
 
   const searchResults = useMemo(
-    () => searchAuditRecords(overlayRecords, filters),
-    [overlayRecords, filters],
+    () => searchAuditRecords(overlayRecords, {
+      ...filters,
+      ...(referenceNow ? { now: referenceNow } : {}),
+      intervalsDays: freshnessIntervals,
+    }),
+    [overlayRecords, filters, referenceNow, freshnessIntervals],
   );
 
   const workflowSteps = useMemo(
-    () => mapWorkflowToAuthorities(issueCategory),
-    [issueCategory],
+    () => mapWorkflowToAuthorities(
+      Object.values(AUDIT_DIMENSIONS).includes(filters.category)
+        ? filters.category
+        : issueCategory,
+    ),
+    [filters.category, issueCategory],
   );
 
   const notePiiHits = useMemo(
@@ -258,7 +309,10 @@ export default function ToiletAuditNetworkWorkspace({
       chips.push({ key: 'verificationStatus', label: `Status: ${VERIFICATION_STATUS_LABELS[filters.verificationStatus] || filters.verificationStatus}` });
     }
     if (filters.freshnessFilter !== 'all') {
-      chips.push({ key: 'freshnessFilter', label: `Freshness: ${filters.freshnessFilter === 'current_verified' ? 'Current verified only' : 'Stale only'}` });
+      chips.push({
+        key: 'freshnessFilter',
+        label: `Freshness: ${filters.freshnessFilter === 'current_verified' ? 'Current verified only' : 'Stale only'}`,
+      });
     }
     return chips;
   }, [filters]);
@@ -272,6 +326,11 @@ export default function ToiletAuditNetworkWorkspace({
 
   const resetAllFilters = () => setFilters(INITIAL_FILTERS);
 
+  const switchToTab = (tabId) => {
+    setActiveTab(tabId);
+    tabRefs.current[tabId]?.focus();
+  };
+
   const handleTabKeyDown = (event, index) => {
     let nextIndex;
     if (event.key === 'ArrowRight') nextIndex = (index + 1) % TABS.length;
@@ -281,16 +340,14 @@ export default function ToiletAuditNetworkWorkspace({
     else return;
     event.preventDefault();
     const targetTab = TABS[nextIndex];
-    setActiveTab(targetTab.id);
-    tabRefs.current[targetTab.id]?.focus();
+    switchToTab(targetTab.id);
   };
 
-  const handleSelectRecordForAudit = (recordId) => {
-    setSelectedRecordId(recordId);
-    setCorrectionRecordId(recordId);
-    setEditableSummary('');
-    setSummaryReviewed(false);
-    setActiveTab('checklist');
+  const handleSelectRecordForAudit = (record) => {
+    setSelectedRecordId(record.id);
+    setCorrectionRecordId(record.id);
+    regenerateSummary(record);
+    switchToTab('checklist');
   };
 
   const toggleChecklistItem = (id) => {
@@ -303,8 +360,8 @@ export default function ToiletAuditNetworkWorkspace({
     const file = event.target.files?.[0];
     event.target.value = '';
     if (!file) return;
-    if (evidenceInventory.length >= 5) {
-      setEvidenceError('Maximum of 5 local evidence references reached. Remove an item first.');
+    if (evidenceInventory.length >= MAX_AUDIT_EVIDENCE_COUNT) {
+      setEvidenceError(`Maximum of ${MAX_AUDIT_EVIDENCE_COUNT} local evidence references reached. Remove an item first.`);
       return;
     }
 
@@ -356,19 +413,23 @@ export default function ToiletAuditNetworkWorkspace({
       setDraftMessage('No saved draft found for the current user scope.');
       return;
     }
-    setSelectedRecordId(res.draft.selectedRecordId || TOILET_AUDIT_CATALOG_RECORDS[0]?.id || '');
+    setSelectedRecordId(res.draft.selectedRecordId || overlayRecords[0]?.id || '');
     setIssueCategory(res.draft.issueCategory || AUDIT_DIMENSIONS.CLEANLINESS);
     setObservationDate(res.draft.observationDate || '');
     setCheckedItems(Array.isArray(res.draft.checkedItems) ? res.draft.checkedItems : []);
     setObservationNotes(res.draft.observationNotes || '');
-    setEditableSummary(res.draft.editableSummary || '');
+    if (res.draft.editableSummary) setEditableSummary(res.draft.editableSummary);
     setEvidenceInventory(Array.isArray(res.draft.evidenceInventory) ? res.draft.evidenceInventory : []);
     setSummaryReviewed(false);
-    setDraftMessage(`Loaded saved draft from ${String(res.draft.savedAt || '').slice(0, 16).replace('T', ' ')}.`);
+    setDraftMessage(`Loaded saved draft from ${String(res.draft.savedAt || '').slice(0, 16).replace('T', ' ')}. Review before exporting.`);
   };
 
   const handleClearDraft = () => {
     clearScopedAuditDraft(userId);
+    setCheckedItems([]);
+    setObservationNotes('');
+    setEvidenceInventory([]);
+    setSummaryReviewed(false);
     setDraftMessage('Saved browser draft cleared for the current user scope.');
   };
 
@@ -393,9 +454,9 @@ export default function ToiletAuditNetworkWorkspace({
     const bundle = {
       schemaVersion: TOILET_AUDIT_SCHEMA_VERSION,
       catalogVersion: TOILET_AUDIT_CATALOG_VERSION,
-      submissionClaim: false,
+      submittedToGovernment: false,
       notice: 'Editable preparation checklist only. Not submitted to any government authority.',
-      generatedAt: new Date().toISOString(),
+      generatedAt: (referenceNow || new Date()).toISOString(),
       sourceRecord: selectedRecord
         ? {
             id: selectedRecord.id,
@@ -435,7 +496,11 @@ export default function ToiletAuditNetworkWorkspace({
     setCorrectionReceipt(null);
 
     const payload = {
-      recordId: correctionRecordId,
+      requestType,
+      appealTarget,
+      recordId: requestType === REQUEST_TYPES.CLASSIFICATION_APPEAL && correctionRecordId === 'AUTOMATED-CLASSIFICATION'
+        ? ''
+        : correctionRecordId,
       reasonCode: correctionReason,
       summary: correctionSummary,
       referenceUrl: correctionUrl,
@@ -452,7 +517,7 @@ export default function ToiletAuditNetworkWorkspace({
     try {
       const res = await initialCorrectionSubmit(payload);
       if (!res.ok) {
-        setCorrectionErrors([res.error || 'Correction request could not be queued.']);
+        setCorrectionErrors([res.error || 'Correction or appeal request could not be queued.']);
         return;
       }
       setCorrectionReceipt(res.data);
@@ -463,32 +528,40 @@ export default function ToiletAuditNetworkWorkspace({
     }
   };
 
-  const groupedChecklist = useMemo(() => {
-    return Object.values(AUDIT_DIMENSIONS).map((dim) => ({
+  const groupedChecklist = useMemo(() => (
+    Object.values(AUDIT_DIMENSIONS).map((dim) => ({
       dimension: dim,
       label: AUDIT_DIMENSION_LABELS[dim],
       items: AUDIT_CHECKLIST_ITEMS.filter((item) => item.dimension === dim),
-    }));
-  }, []);
+    }))
+  ), []);
+
+  const isUnavailableSearch = searchResults.length === 0 && (
+    filters.query.trim().length > 0 || filters.state !== 'all'
+  );
 
   return (
     <div className="tan-workspace">
       <StandardPageHeader
-        eyebrow={t('toiletAuditNetwork.eyebrow', 'Civic Sanitation Audit Network · #4317')}
+        eyebrow={t('toiletAuditNetwork.eyebrow', 'Civic Sanitation Audit Network · #4297')}
         eyebrowIcon={<ShieldCheck size={16} />}
         title={t('toiletAuditNetwork.title', 'Public Toilet Availability, Accessibility & Maintenance Audit Network')}
-        subtitle={t(
-          'toiletAuditNetwork.subtitle',
-          'Search authoritative public toilet standards, multi-state facility audit records, and official authority pathways; prepare neutral checklists and private local evidence; and queue source corrections for maintainer review.',
-        )}
+        subtitle={isPlainLanguage
+          ? t(
+              'toiletAuditNetwork.subtitlePlain',
+              'Check public toilet rules, wheelchair access, water, cleanliness, safety, and where to report problems. No account needed and private files stay on your device.',
+            )
+          : t(
+              'toiletAuditNetwork.subtitle',
+              'Search authoritative public toilet standards, multi-state facility audit records, and official authority pathways; prepare neutral checklists and private local evidence; and queue source corrections or appeals for maintainer review.',
+            )}
         badgeText={t('toiletAuditNetwork.badge', 'Source-Verified · Zero-PII · Not a Submission Portal')}
         badgeType="accent"
       />
 
       <UntranslatedBadge />
 
-      {/* Integrated navigation back to existing Civic Help Setu toilet capabilities */}
-      <nav className="tan-crosslinks" aria-label="Related public toilet tools">
+      <nav className="tan-crosslinks tan-no-print" aria-label="Related public toilet tools">
         <a href="/public-toilets" className="tan-crosslink">Status Board &amp; Map</a>
         <a href="/public-toilet-reporter" className="tan-crosslink">Quick Anonymous Reporter</a>
         <a href="/toilet-inspections" className="tan-crosslink">Staff Inspection Workflow</a>
@@ -499,18 +572,19 @@ export default function ToiletAuditNetworkWorkspace({
       <div className="tan-notice tan-notice--info" role="note">
         <Info size={18} aria-hidden="true" style={{ flexShrink: 0, marginTop: '2px' }} />
         <div>
-          <strong>Informational &amp; preparation workspace only.</strong> Civic Help Setu does{' '}
-          <strong>not</strong> submit complaints or applications to any municipality or ministry, and
-          never guarantees live toilet opening status. Official requirements and links remain in
-          English; interface labels follow app language settings without machine-translating legal text.
+          <strong>Informational &amp; preparation workspace only.</strong> Civic Help Setu{' '}
+          <strong>does not confirm live toilet opening status</strong> and{' '}
+          <strong>does not submit complaints or applications</strong> to any municipality or ministry.
+          Official rules and links remain in published English so legal text is never silently
+          machine-translated.
         </div>
       </div>
 
-      {/* Live Overlay States */}
+      {/* Live Overlay States (loading, partial, network_error, server_error) */}
       {overlayState === 'loading' && (
         <div role="status" aria-live="polite" className="tan-notice tan-notice--info">
           <RefreshCw size={16} aria-hidden="true" style={{ flexShrink: 0 }} />
-          <span>Checking live maintainer review overlay (bundled catalog ready below)...</span>
+          <span>Checking live maintainer review overlay (bundled offline-safe catalog ready below)...</span>
         </div>
       )}
       {overlayState === 'partial' && (
@@ -563,6 +637,28 @@ export default function ToiletAuditNetworkWorkspace({
         aria-labelledby="tan-tab-directory"
         hidden={activeTab !== 'directory'}
       >
+        <section className="tan-panel" aria-labelledby="tan-journey-heading">
+          <h2 id="tan-journey-heading" className="tan-panel-title">
+            <ClipboardCheck size={18} aria-hidden="true" /> End-to-End Audit Journey (Discovery to Follow-Up)
+          </h2>
+          <div className="tan-steps-grid">
+            {USER_JOURNEY_STEPS.map((stage) => (
+              <article key={stage.step} className="tan-step-card">
+                <span className="tan-badge">Stage {stage.step}</span>
+                <strong>{stage.title}</strong>
+                <p className="tan-muted" style={{ margin: '0.2rem 0' }}>{stage.summary}</p>
+                <button
+                  type="button"
+                  className="tan-btn tan-no-print"
+                  onClick={() => switchToTab(stage.tabId)}
+                >
+                  Open Stage {stage.step}
+                </button>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section className="tan-panel" aria-labelledby="tan-authorities-heading">
           <h2 id="tan-authorities-heading" className="tan-panel-title">
             <ShieldCheck size={18} aria-hidden="true" /> Authority Mapping Across Workflow Steps
@@ -590,14 +686,63 @@ export default function ToiletAuditNetworkWorkspace({
         </section>
 
         <section className="tan-panel" aria-labelledby="tan-search-heading">
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
+          <div className="tan-panel-header">
             <h2 id="tan-search-heading" className="tan-panel-title" style={{ margin: 0 }}>
               <Filter size={18} aria-hidden="true" /> Search &amp; Combined Filters
             </h2>
-            <button type="button" className="tan-btn" onClick={resetAllFilters}>
-              <RotateCcw size={14} aria-hidden="true" /> Reset all filters
-            </button>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+              <button
+                type="button"
+                className="tan-btn"
+                aria-expanded={showFreshnessConfig}
+                onClick={() => setShowFreshnessConfig((v) => !v)}
+              >
+                <SlidersHorizontal size={14} aria-hidden="true" /> Freshness Policy
+              </button>
+              <button type="button" className="tan-btn" onClick={resetAllFilters}>
+                <RotateCcw size={14} aria-hidden="true" /> {t('toiletAuditNetwork.resetFilters', 'Reset all filters')}
+              </button>
+            </div>
           </div>
+
+          {showFreshnessConfig && (
+            <div className="tan-sep-box" style={{ marginBottom: '0.85rem' }}>
+              <h4>Configurable Freshness Intervals (Days by Information Volatility)</h4>
+              <p className="tan-muted" style={{ marginBottom: '0.5rem' }}>
+                Adjust review windows to preview stale flagging; conflicting, unverified, retired,
+                and future-dated records remain blocked from current verified results regardless.
+              </p>
+              <div className="tan-filter-grid">
+                {Object.values(FRESHNESS_TIERS).map((tier) => (
+                  <div key={tier} className="tan-field">
+                    <label htmlFor={`tan-fresh-days-${tier}`}>{FRESHNESS_TIER_LABELS[tier]}</label>
+                    <input
+                      id={`tan-fresh-days-${tier}`}
+                      type="number"
+                      min={1}
+                      max={365}
+                      className="tan-input"
+                      value={freshnessIntervals[tier]}
+                      onChange={(e) => {
+                        const val = Math.max(1, Math.min(365, Number(e.target.value) || 1));
+                        setFreshnessIntervals((prev) => ({ ...prev, [tier]: val }));
+                      }}
+                    />
+                  </div>
+                ))}
+              </div>
+              <div className="tan-actions-row">
+                <button
+                  type="button"
+                  className="tan-btn"
+                  onClick={() => setFreshnessIntervals({ ...DEFAULT_FRESHNESS_INTERVALS_DAYS })}
+                >
+                  Restore default intervals (7 / 30 / 90 / 180d)
+                </button>
+              </div>
+            </div>
+          )}
+
           <p className="tan-muted">
             Search by plain-language phrase (e.g. &quot;broken lock&quot;, &quot;wheelchair ramp&quot;,
             &quot;no water&quot;), authority (BBMP, NDMC, BMC, MoHUA), location, category, or record ID
@@ -611,7 +756,7 @@ export default function ToiletAuditNetworkWorkspace({
                 <Search
                   size={16}
                   aria-hidden="true"
-                  style={{ position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }}
+                  style={{ position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-secondary)' }}
                 />
                 <input
                   id="tan-search-input"
@@ -649,7 +794,7 @@ export default function ToiletAuditNetworkWorkspace({
                 onChange={(e) => setFilters((prev) => ({ ...prev, state: e.target.value }))}
               >
                 <option value="all">All jurisdictions</option>
-                {STATES.map((st) => (
+                {availableStates.map((st) => (
                   <option key={st} value={st}>{st}</option>
                 ))}
               </select>
@@ -748,7 +893,7 @@ export default function ToiletAuditNetworkWorkspace({
           )}
 
           <p aria-live="polite" style={{ marginTop: '0.85rem', marginBottom: 0, fontSize: '0.88rem', fontWeight: 600 }}>
-            Showing {searchResults.length} of {overlayRecords.length} catalog records.
+            Showing {searchResults.length} of {overlayRecords.length} catalog records (ordered by {SORT_OPTION_LABELS[filters.sortBy]}).
           </p>
         </section>
 
@@ -760,12 +905,16 @@ export default function ToiletAuditNetworkWorkspace({
         ) : searchResults.length === 0 ? (
           <section className="tan-panel" style={{ textAlign: 'center' }}>
             <AlertTriangle size={28} aria-hidden="true" />
-            <h3 style={{ margin: '0.5rem 0' }}>No matching records or unavailable authority</h3>
+            <h3 style={{ margin: '0.5rem 0' }}>
+              {isUnavailableSearch
+                ? 'Authority or locality unavailable in current catalog'
+                : 'No matching records under combined filters'}
+            </h3>
             <p className="tan-muted" style={{ maxWidth: '560px', margin: '0 auto 1rem' }}>
-              Your search or selected filters did not match any verified entry in the bundled catalog.
-              Other municipalities are not guessed — check{' '}
-              <ExternalOfficialLink href="https://sbmurban.org/" label="SBM-Urban" /> or{' '}
-              <ExternalOfficialLink href="https://services.india.gov.in/" label="Government Services Portal" />.
+              We do not guess hours, fees, or contact URLs for unlisted municipalities. Check{' '}
+              <ExternalOfficialLink href="https://sbmurban.org/" label="SBM-Urban (Helpline 1969)" /> or{' '}
+              <ExternalOfficialLink href="https://services.india.gov.in/" label="Government Services Portal" />,
+              or reset filters to continue browsing covered jurisdictions without losing your checklist draft.
             </p>
             <button type="button" className="tan-btn tan-btn--primary" onClick={resetAllFilters}>
               Reset all filters
@@ -773,7 +922,7 @@ export default function ToiletAuditNetworkWorkspace({
           </section>
         ) : (
           <div className="tan-records-list">
-            {searchResults.map(({ record, matchScore, matchedFields, matchDisclaimer }) => {
+            {searchResults.map(({ record, matchedFields, rankingExplanation, matchDisclaimer }) => {
               const isStale = Boolean(record.freshness?.isStale);
               const isConflicting = record.verificationStatus === VERIFICATION_STATUS.CONFLICTING;
               const badgeTone = record.freshness?.canPresentAsCurrentVerified
@@ -790,6 +939,7 @@ export default function ToiletAuditNetworkWorkspace({
                 >
                   <div className="tan-badge-row">
                     <span className="tan-badge"><code>{record.id}</code></span>
+                    <span className="tan-badge">v{record.schemaVersion} · rev {record.revision || record.recordVersion || 1}</span>
                     <span className="tan-badge">{AUTHORITY_LEVEL_LABELS[record.authorityLevel]}</span>
                     <span className="tan-badge">{RECORD_TYPE_LABELS[record.recordType]}</span>
                     <span className={`tan-badge ${badgeTone}`}>
@@ -806,8 +956,10 @@ export default function ToiletAuditNetworkWorkspace({
                     </span>
                   </div>
 
-                  <h3 style={{ margin: '0.2rem 0', fontSize: '1.1rem' }}>{record.title}</h3>
-                  {record.plainLanguageTitle && (
+                  <h3 style={{ margin: '0.2rem 0', fontSize: '1.1rem' }}>
+                    {isPlainLanguage && record.plainLanguageTitle ? record.plainLanguageTitle : record.title}
+                  </h3>
+                  {record.plainLanguageTitle && !isPlainLanguage && (
                     <p style={{ margin: '0.15rem 0 0.5rem', fontWeight: 500, color: 'var(--text-secondary)' }}>
                       Plain language: {record.plainLanguageTitle}
                     </p>
@@ -823,13 +975,12 @@ export default function ToiletAuditNetworkWorkspace({
                     </div>
                   )}
 
-                  {/* Match explanation (never implies eligibility or live compliance) */}
                   <div className="tan-muted" style={{ marginBottom: '0.65rem', fontSize: '0.82rem' }}>
-                    <strong>Matched on:</strong> {matchedFields.join(', ')} (score {matchScore}).{' '}
+                    <strong>Why this matched:</strong> {matchedFields.join(', ')}.{' '}
+                    <span>{rankingExplanation}</span>{' '}
                     <span>{matchDisclaimer}</span>
                   </div>
 
-                  {/* Provenance block */}
                   <div className="tan-sep-box" style={{ marginBottom: '0.75rem' }}>
                     <h4>Source Provenance</h4>
                     <div><strong>Title:</strong> {record.source?.title}</div>
@@ -850,7 +1001,6 @@ export default function ToiletAuditNetworkWorkspace({
                     </div>
                   </div>
 
-                  {/* 6-Dimension Audit Breakdown (for facility_audit records) */}
                   {record.auditDimensions && (
                     <div className="tan-dimensions-grid" aria-label="Six audit dimensions">
                       {Object.values(AUDIT_DIMENSIONS).map((dim) => {
@@ -859,7 +1009,12 @@ export default function ToiletAuditNetworkWorkspace({
                         return (
                           <div key={dim} className="tan-dim-item">
                             <strong>{AUDIT_DIMENSION_LABELS[dim]}</strong>
-                            <div style={{ margin: '0.2rem 0' }}>{info.summary}</div>
+                            <div style={{ margin: '0.2rem 0' }}>
+                              {info.staleNotice ? (
+                                <span style={{ color: '#b45309', fontWeight: 600 }}>{info.staleNotice} </span>
+                              ) : null}
+                              {info.summary}
+                            </div>
                             <span className="tan-muted" style={{ fontSize: '0.75rem' }}>
                               Data status: <strong>{FIELD_DATA_STATUS_LABELS[info.dataStatus] || info.dataStatus}</strong>
                             </span>
@@ -869,13 +1024,14 @@ export default function ToiletAuditNetworkWorkspace({
                     </div>
                   )}
 
-                  {/* Strictly separated content blocks */}
                   <div className="tan-separation-grid">
                     <div className="tan-sep-box">
                       <h4>Official Requirements</h4>
                       <p style={{ margin: '0 0 0.3rem' }}><strong>Procedure:</strong> {record.procedure || 'Missing — check official source.'}</p>
                       <p style={{ margin: '0 0 0.3rem' }}><strong>Eligibility:</strong> {record.eligibility || 'Missing — check official source.'}</p>
-                      <p style={{ margin: '0 0 0.3rem' }}><strong>Fees:</strong> {record.fees || 'Not published / missing.'}</p>
+                      <p style={{ margin: '0 0 0.3rem' }}>
+                        <strong>Fees:</strong> {isStale ? `Unverified historical note (${record.fees || 'not published'})` : (record.fees || 'Not published / missing.')}
+                      </p>
                       <p style={{ margin: '0 0 0.4rem' }}><strong>Deadlines:</strong> {record.deadlines || 'Not specified — confirm on official portal.'}</p>
                       {Array.isArray(record.officialRequirements) && record.officialRequirements.length > 0 && (
                         <ul>
@@ -927,7 +1083,7 @@ export default function ToiletAuditNetworkWorkspace({
                     <button
                       type="button"
                       className="tan-btn tan-btn--primary"
-                      onClick={() => handleSelectRecordForAudit(record.id)}
+                      onClick={() => handleSelectRecordForAudit(record)}
                     >
                       <ClipboardCheck size={15} aria-hidden="true" /> Audit in Checklist
                     </button>
@@ -943,11 +1099,12 @@ export default function ToiletAuditNetworkWorkspace({
                       type="button"
                       className="tan-btn"
                       onClick={() => {
+                        setRequestType(REQUEST_TYPES.CORRECTION);
                         setCorrectionRecordId(record.id);
-                        setActiveTab('summary');
+                        switchToTab('summary');
                       }}
                     >
-                      Report wrong detail
+                      Report wrong detail / Appeal
                     </button>
                   </div>
                 </article>
@@ -970,8 +1127,8 @@ export default function ToiletAuditNetworkWorkspace({
           </h2>
           <p className="tan-muted">
             Do not enter names, phone numbers, residential addresses, Aadhaar, PAN, OTPs, passwords,
-            or payment credentials. Drafts saved below stay isolated in your browser under{' '}
-            <code>{userId ? 'signed-in user scope' : 'guest scope'}</code>.
+            or payment credentials. Drafts save strictly inside your browser scope (
+            <code>{userId ? 'signed-in user scope' : 'guest scope'}</code>).
           </p>
 
           <div className="tan-filter-grid">
@@ -983,13 +1140,14 @@ export default function ToiletAuditNetworkWorkspace({
                 value={selectedRecordId}
                 onChange={(e) => {
                   setSelectedRecordId(e.target.value);
-                  setEditableSummary('');
                   setSummaryReviewed(false);
                 }}
               >
                 <option value="">General observation (no catalog record)</option>
                 {overlayRecords.map((rec) => (
-                  <option key={rec.id} value={rec.id}>{rec.id} — {rec.title}</option>
+                  <option key={rec.id} value={rec.id}>
+                    {rec.id} — {isPlainLanguage && rec.plainLanguageTitle ? rec.plainLanguageTitle : rec.title}
+                  </option>
                 ))}
               </select>
             </div>
@@ -1075,7 +1233,6 @@ export default function ToiletAuditNetworkWorkspace({
             </div>
           )}
 
-          {/* Private local-only evidence section */}
           <div className="tan-sep-box" style={{ marginTop: '1rem' }}>
             <h3 style={{ margin: '0 0 0.4rem', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
               <Upload size={16} aria-hidden="true" /> Optional Private Evidence (Local Browser Only)
@@ -1096,7 +1253,7 @@ export default function ToiletAuditNetworkWorkspace({
             </p>
 
             <div className="tan-field">
-              <label htmlFor="tan-evidence-input">Attach JPEG, PNG, WebP, or PDF (max 5 MB, up to 5 items)</label>
+              <label htmlFor="tan-evidence-input">Attach JPEG, PNG, WebP, or PDF (max 5 MB, up to {MAX_AUDIT_EVIDENCE_COUNT} items)</label>
               <input
                 id="tan-evidence-input"
                 type="file"
@@ -1154,7 +1311,7 @@ export default function ToiletAuditNetworkWorkspace({
             )}
           </div>
 
-          <div className="tan-actions-row">
+          <div className="tan-actions-row tan-no-print">
             <button type="button" className="tan-btn tan-btn--primary" onClick={handleSaveDraft}>
               Save draft (local browser)
             </button>
@@ -1169,7 +1326,7 @@ export default function ToiletAuditNetworkWorkspace({
               className="tan-btn"
               onClick={() => {
                 regenerateSummary();
-                setActiveTab('summary');
+                switchToTab('summary');
               }}
             >
               Build Editable Summary →
@@ -1183,7 +1340,7 @@ export default function ToiletAuditNetworkWorkspace({
         </section>
       </div>
 
-      {/* TAB 3: EDITABLE SUMMARY, EXPORT & CORRECTIONS */}
+      {/* TAB 3: EDITABLE SUMMARY, EXPORT, CORRECTIONS & APPEALS */}
       <div
         id="tan-panel-summary"
         role="tabpanel"
@@ -1191,11 +1348,11 @@ export default function ToiletAuditNetworkWorkspace({
         hidden={activeTab !== 'summary'}
       >
         <section className="tan-panel" aria-labelledby="tan-summary-heading">
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
+          <div className="tan-panel-header">
             <h2 id="tan-summary-heading" className="tan-panel-title" style={{ margin: 0 }}>
               <FileText size={18} aria-hidden="true" /> Editable Summary &amp; Export
             </h2>
-            <button type="button" className="tan-btn tan-no-print" onClick={regenerateSummary}>
+            <button type="button" className="tan-btn tan-no-print" onClick={() => regenerateSummary()}>
               <RefreshCw size={14} aria-hidden="true" /> Regenerate from checklist
             </button>
           </div>
@@ -1273,15 +1430,15 @@ export default function ToiletAuditNetworkWorkspace({
           )}
         </section>
 
-        {/* Zero-PII correction request form */}
+        {/* Zero-PII correction & classification appeal form */}
         <section className="tan-panel tan-no-print" aria-labelledby="tan-correction-heading">
           <h2 id="tan-correction-heading" className="tan-panel-title">
-            <AlertTriangle size={18} aria-hidden="true" /> Request a Record Correction (Zero-PII)
+            <AlertTriangle size={18} aria-hidden="true" /> Request a Record Correction or Classification Appeal (Zero-PII)
           </h2>
           <p className="tan-muted">
-            Flag outdated URLs, changed hours, accessibility errors, or conflicting official notices.
-            Corrections queue for Civic Help Setu maintainer review — they do <strong>not</strong>{' '}
-            auto-edit live records or lodge a municipal complaint.
+            Flag outdated URLs, wrong hours, conflicting notices, or appeal an automated freshness,
+            ranking, or authority classification. Requests queue for Civic Help Setu maintainer
+            review — they do <strong>not</strong> lodge a municipal complaint.
           </p>
 
           {correctionErrors.length > 0 && (
@@ -1316,20 +1473,49 @@ export default function ToiletAuditNetworkWorkspace({
             />
             <div className="tan-filter-grid">
               <div className="tan-field">
-                <label htmlFor="tan-corr-record">Catalog record to flag</label>
+                <label htmlFor="tan-corr-type">Request type</label>
+                <select
+                  id="tan-corr-type"
+                  className="tan-select"
+                  value={requestType}
+                  onChange={(e) => setRequestType(e.target.value)}
+                >
+                  {Object.entries(REQUEST_TYPE_LABELS).map(([val, label]) => (
+                    <option key={val} value={val}>{label}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="tan-field">
+                <label htmlFor="tan-corr-target">Target area</label>
+                <select
+                  id="tan-corr-target"
+                  className="tan-select"
+                  value={appealTarget}
+                  onChange={(e) => setAppealTarget(e.target.value)}
+                >
+                  {Object.entries(APPEAL_TARGET_LABELS).map(([val, label]) => (
+                    <option key={val} value={val}>{label}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="tan-field">
+                <label htmlFor="tan-corr-record">Catalog record to flag or appeal</label>
                 <select
                   id="tan-corr-record"
                   className="tan-select"
                   value={correctionRecordId}
                   onChange={(e) => setCorrectionRecordId(e.target.value)}
                 >
+                  {requestType === REQUEST_TYPES.CLASSIFICATION_APPEAL && (
+                    <option value="AUTOMATED-CLASSIFICATION">General automated ranking / classification appeal</option>
+                  )}
                   {overlayRecords.map((rec) => (
                     <option key={rec.id} value={rec.id}>{rec.id} — {rec.title}</option>
                   ))}
                 </select>
               </div>
               <div className="tan-field">
-                <label htmlFor="tan-corr-reason">Correction reason</label>
+                <label htmlFor="tan-corr-reason">Correction or appeal reason</label>
                 <select
                   id="tan-corr-reason"
                   className="tan-select"
@@ -1356,20 +1542,20 @@ export default function ToiletAuditNetworkWorkspace({
             </div>
 
             <div className="tan-field" style={{ marginTop: '0.75rem' }}>
-              <label htmlFor="tan-corr-summary">Factual correction summary (no personal info)</label>
+              <label htmlFor="tan-corr-summary">Factual correction or appeal summary (no personal info)</label>
               <textarea
                 id="tan-corr-summary"
                 className="tan-textarea"
                 maxLength={500}
                 value={correctionSummary}
                 onChange={(e) => setCorrectionSummary(e.target.value)}
-                placeholder="Describe what changed or conflicts with an official public source. Never enter phone numbers, emails, Aadhaar, or names."
+                placeholder="Describe what changed, conflicts with an official source, or why an automated classification is inaccurate. Never enter phone numbers, emails, Aadhaar, or names."
               />
             </div>
 
             <div className="tan-actions-row">
               <button type="submit" className="tan-btn tan-btn--primary" disabled={correctionSubmitting}>
-                {correctionSubmitting ? 'Queuing correction...' : 'Queue correction for review'}
+                {correctionSubmitting ? 'Queuing request...' : 'Queue correction / appeal for review'}
               </button>
             </div>
           </form>
@@ -1383,7 +1569,7 @@ export default function ToiletAuditNetworkWorkspace({
         aria-labelledby="tan-tab-review"
         hidden={activeTab !== 'review'}
       >
-        <ToiletAuditReviewQueue auth={auth} />
+        <ToiletAuditReviewQueue auth={auth} onCatalogUpdated={loadOverlay} />
       </div>
     </div>
   );

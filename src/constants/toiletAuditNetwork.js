@@ -1,16 +1,16 @@
 /**
  * Constants and policy configuration for the Public Toilet Availability,
- * Accessibility and Maintenance Audit Network (#4317).
+ * Accessibility and Maintenance Audit Network (#4297 / #4317).
  *
  * Shared between browser UI and Node ESM serverless handlers (no DOM imports).
  */
 
 export const TOILET_AUDIT_SCHEMA_VERSION = '2.0.0';
-export const TOILET_AUDIT_CATALOG_VERSION = '2026.12.24';
+export const TOILET_AUDIT_CATALOG_VERSION = '2026.12.27';
 export const TOILET_AUDIT_DRAFT_SCHEMA_VERSION = 1;
 
-export const TOILET_AUDIT_DRAFT_STORAGE_PREFIX = 'civicbridge_toilet_audit_draft_v1';
-export const TOILET_AUDIT_CORRECTION_QUEUE_KEY = 'civicbridge_toilet_audit_pending_corrections_v1';
+export const TOILET_AUDIT_DRAFT_STORAGE_KEY = 'chs_toilet_audit_network_v1';
+export const TOILET_AUDIT_DRAFT_STORAGE_PREFIX = TOILET_AUDIT_DRAFT_STORAGE_KEY;
 
 export const RECORD_TYPES = Object.freeze({
   FACILITY_AUDIT: 'facility_audit',
@@ -40,8 +40,16 @@ export const AUTHORITY_LEVEL_LABELS = Object.freeze({
   [AUTHORITY_LEVELS.INSTITUTIONAL]: 'Institutional / Transit Operator',
 });
 
+export const JURISDICTION_SCOPES = Object.freeze([
+  'national',
+  'state',
+  'district',
+  'municipal',
+  'institutional',
+]);
+
 /**
- * Six core audit dimensions named in Issue #4317.
+ * Six core audit dimensions named in Issue #4297.
  */
 export const AUDIT_DIMENSIONS = Object.freeze({
   OPENING_STATUS: 'opening_status',
@@ -133,38 +141,56 @@ export const DEFAULT_FRESHNESS_INTERVALS_DAYS = Object.freeze({
   [FRESHNESS_TIERS.ACCESSIBILITY_STANDARD]: 180,
 });
 
+export const FRESHNESS_TIER_LABELS = Object.freeze({
+  [FRESHNESS_TIERS.LIVE_STATUS]: 'Live status & closures (7 days)',
+  [FRESHNESS_TIERS.MAINTENANCE_RESPONSE]: 'Maintenance response details (30 days)',
+  [FRESHNESS_TIERS.MUNICIPAL_DIRECTORY]: 'Municipal directory record (90 days)',
+  [FRESHNESS_TIERS.ACCESSIBILITY_STANDARD]: 'Statutory / national standard (180 days)',
+});
+
 export const REVIEW_ACTIONS = Object.freeze({
   APPROVE: 'approve',
+  CORRECT: 'correct',
   MARK_NEEDS_CORRECTION: 'mark_needs_correction',
+  MARK_CONFLICTING: 'mark_conflicting',
   RETIRE: 'retire',
   REOPEN: 'reopen',
 });
 
 export const REVIEW_ACTION_LABELS = Object.freeze({
   [REVIEW_ACTIONS.APPROVE]: 'Approve source record',
-  [REVIEW_ACTIONS.MARK_NEEDS_CORRECTION]: 'Flag needs correction',
+  [REVIEW_ACTIONS.CORRECT]: 'Apply corrected source details & approve',
+  [REVIEW_ACTIONS.MARK_NEEDS_CORRECTION]: 'Flag needs verification / correction',
+  [REVIEW_ACTIONS.MARK_CONFLICTING]: 'Flag conflicting official details',
   [REVIEW_ACTIONS.RETIRE]: 'Retire record',
-  [REVIEW_ACTIONS.REOPEN]: 'Reopen for verification',
+  [REVIEW_ACTIONS.REOPEN]: 'Reopen retired record for review',
 });
 
 export const ALLOWED_REVIEW_TRANSITIONS = Object.freeze({
   [VERIFICATION_STATUS.UNVERIFIED]: [
     REVIEW_ACTIONS.APPROVE,
+    REVIEW_ACTIONS.CORRECT,
     REVIEW_ACTIONS.MARK_NEEDS_CORRECTION,
+    REVIEW_ACTIONS.MARK_CONFLICTING,
     REVIEW_ACTIONS.RETIRE,
   ],
   [VERIFICATION_STATUS.NEEDS_VERIFICATION]: [
     REVIEW_ACTIONS.APPROVE,
+    REVIEW_ACTIONS.CORRECT,
     REVIEW_ACTIONS.MARK_NEEDS_CORRECTION,
+    REVIEW_ACTIONS.MARK_CONFLICTING,
     REVIEW_ACTIONS.RETIRE,
   ],
   [VERIFICATION_STATUS.CONFLICTING]: [
     REVIEW_ACTIONS.APPROVE,
+    REVIEW_ACTIONS.CORRECT,
     REVIEW_ACTIONS.MARK_NEEDS_CORRECTION,
     REVIEW_ACTIONS.RETIRE,
   ],
   [VERIFICATION_STATUS.VERIFIED]: [
+    REVIEW_ACTIONS.CORRECT,
     REVIEW_ACTIONS.MARK_NEEDS_CORRECTION,
+    REVIEW_ACTIONS.MARK_CONFLICTING,
     REVIEW_ACTIONS.RETIRE,
   ],
   [VERIFICATION_STATUS.RETIRED]: [
@@ -172,11 +198,53 @@ export const ALLOWED_REVIEW_TRANSITIONS = Object.freeze({
   ],
 });
 
+export const CORRECTION_RESOLUTIONS = Object.freeze([
+  'resolved',
+  'dismissed',
+  'escalated',
+]);
+
+export const CORRECTION_RESOLUTION_LABELS = Object.freeze({
+  resolved: 'Resolved — record updated or verified',
+  dismissed: 'Dismissed — source confirmed accurate or insufficient basis',
+  escalated: 'Escalated — pending multi-authority verification',
+});
+
+export const REQUEST_TYPES = Object.freeze({
+  CORRECTION: 'correction',
+  CLASSIFICATION_APPEAL: 'classification_appeal',
+});
+
+export const REQUEST_TYPE_LABELS = Object.freeze({
+  [REQUEST_TYPES.CORRECTION]: 'Record factual correction',
+  [REQUEST_TYPES.CLASSIFICATION_APPEAL]: 'Appeal automated classification / ranking / freshness',
+});
+
+export const APPEAL_TARGETS = Object.freeze([
+  'catalog_record',
+  'freshness_classification',
+  'search_ranking',
+  'authority_mapping',
+  'record_status',
+]);
+
+export const APPEAL_TARGET_LABELS = Object.freeze({
+  catalog_record: 'Facility or authority catalog record',
+  freshness_classification: 'Freshness / stale status classification',
+  search_ranking: 'Search ranking / match explanation',
+  authority_mapping: 'Responsible authority tier mapping',
+  record_status: 'Verification or conflict status flag',
+});
+
 /**
- * Validated Indian jurisdiction references used for multi-state catalog checks.
+ * Structured pattern & reference presets for multi-state Indian jurisdictions
+ * without hard-coded city/state lock-in.
  */
+export const JURISDICTION_CODE_PATTERN = /^IN-(?:CENTRAL|STATE-GENERIC|[A-Z]{2}(?:-[A-Z0-9]{2,12})?)$/;
+
 export const VALID_JURISDICTION_CODES = Object.freeze({
   'IN-CENTRAL': { level: AUTHORITY_LEVELS.CENTRAL, state: 'India (Central)', label: 'Central / National' },
+  'IN-STATE-GENERIC': { level: AUTHORITY_LEVELS.STATE, state: 'All States / UTs', label: 'State / UT Generic Reference' },
   'IN-KA': { level: AUTHORITY_LEVELS.STATE, state: 'Karnataka', label: 'Karnataka' },
   'IN-KA-BBMP': { level: AUTHORITY_LEVELS.MUNICIPAL, state: 'Karnataka', district: 'Bengaluru Urban', label: 'Bengaluru — BBMP' },
   'IN-KA-BMRCL': { level: AUTHORITY_LEVELS.INSTITUTIONAL, state: 'Karnataka', district: 'Bengaluru Urban', label: 'Bengaluru — BMRCL Metro' },
@@ -189,6 +257,36 @@ export const VALID_JURISDICTION_CODES = Object.freeze({
   'IN-TS': { level: AUTHORITY_LEVELS.STATE, state: 'Telangana', label: 'Telangana' },
   'IN-TS-GHMC': { level: AUTHORITY_LEVELS.MUNICIPAL, state: 'Telangana', district: 'Hyderabad', label: 'Hyderabad — GHMC' },
 });
+
+/**
+ * End-to-end user journey stages from discovery through follow-up.
+ */
+export const USER_JOURNEY_STEPS = Object.freeze([
+  {
+    step: 1,
+    tabId: 'directory',
+    title: 'Discover & Verify Provenance',
+    summary: 'Search standards, facility audits, and official grievance channels; check freshness intervals, conflicts, and separated official vs unverified details.',
+  },
+  {
+    step: 2,
+    tabId: 'checklist',
+    title: 'Prepare Neutral Checklist & Private Evidence',
+    summary: 'Record observable conditions across all 6 dimensions without PII, validate/strip image metadata locally, and save browser-scoped drafts without logging in.',
+  },
+  {
+    step: 3,
+    tabId: 'summary',
+    title: 'Review, Export & Leave for Official Portal',
+    summary: 'Edit and confirm the structured summary with preserved citations, copy/print/download it, and follow the external official authority link yourself.',
+  },
+  {
+    step: 4,
+    tabId: 'summary',
+    title: 'Follow Up, Correct or Appeal',
+    summary: 'Track your follow-up reference privately outside public views, and queue zero-PII record corrections or automated-classification appeals for maintainer review.',
+  },
+]);
 
 /**
  * End-to-end audit workflow mapped explicitly to Central, State, District,
@@ -220,7 +318,7 @@ export const WORKFLOW_AUTHORITY_STEPS = Object.freeze([
     id: 'file_local_maintenance_grievance',
     title: 'Submit maintenance or hygiene complaint to the local authority',
     authorityLevel: AUTHORITY_LEVELS.MUNICIPAL,
-    responsibleBody: 'Responsible ULB Sanitation Wing (e.g. BBMP 1533, NDMC 1533, MCD 311, BMC 1916, GHMC, PMC)',
+    responsibleBody: 'Responsible ULB Sanitation Wing (e.g. BBMP 1533, NDMC 1533, MCD 155305, BMC 1916, GHMC, PMC)',
     actionSummary: 'Leave Civic Help Setu and submit through the official municipal helpline, portal, or Swachhata-MoHUA (1969). Save only the acknowledgement reference privately.',
     officialDestinationLabel: 'Swachh Bharat Mission (Urban)',
     officialUrl: 'https://sbmurban.org/',
@@ -366,6 +464,9 @@ export const CORRECTION_REASONS = Object.freeze([
   'duplicate_record',
   'facility_decommissioned',
   'missing_or_incorrect_date',
+  'automated_classification_wrong',
+  'stale_classification_dispute',
+  'authority_mapping_wrong',
 ]);
 
 export const CORRECTION_REASON_LABELS = Object.freeze({
@@ -377,6 +478,9 @@ export const CORRECTION_REASON_LABELS = Object.freeze({
   duplicate_record: 'Duplicate facility or authority listing',
   facility_decommissioned: 'Facility permanently closed or removed',
   missing_or_incorrect_date: 'Missing or incorrect publication / verification date',
+  automated_classification_wrong: 'Appeal: automated search ranking or category classification is wrong',
+  stale_classification_dispute: 'Appeal: freshness or stale-source classification needs review',
+  authority_mapping_wrong: 'Appeal: mapped Central/State/District/Municipal/Institutional tier is wrong',
 });
 
 export const SORT_OPTIONS = Object.freeze({
