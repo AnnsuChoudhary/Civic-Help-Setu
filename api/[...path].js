@@ -84,6 +84,7 @@ import transitConcessions from "./_lib/handlers/transit-concessions.js";
 import busPassNavigator from "./_lib/handlers/bus-pass-navigator.js";
 import fareRevisionExplainer from "./_lib/handlers/fare-revision-explainer.js";
 import veterinaryReports from "./_lib/handlers/veterinary-reports.js";
+import hospitalReferralPolicies from "./_lib/handlers/hospital-referral-policies.js";
 import inclusiveEducationLocator from "./_lib/handlers/inclusive-education-locator.js";
 import unclaimedPropertyGuide from "./_lib/handlers/unclaimed-property-guide.js";
 import tradeLicenceNocPlanner from "./_lib/handlers/trade-licence-noc-planner.js";
@@ -468,6 +469,7 @@ const baseHandlers = {
   "bus-pass-navigator": busPassNavigator,
   "fare-revision-explainer": fareRevisionExplainer,
   "veterinary-reports": veterinaryReports,
+  "hospital-referral-policies": hospitalReferralPolicies,
   "inclusive-education-locator": inclusiveEducationLocator,
   "unclaimed-property-guide": unclaimedPropertyGuide,
   "school-transfer-equivalence": schoolTransferEquivalence,
@@ -939,6 +941,7 @@ export function createApiDispatcher({
       if (routeHandler === cemeteryNavigator) return await cemeteryNavigator(req, res);
       // Private veterinary moderation must never enter shared cache or replay storage.
       if (routeHandler === veterinaryReports) return await veterinaryReports(req, res);
+      if (routeHandler === hospitalReferralPolicies) return await hospitalReferralPolicies(req, res);
       // Recognition review queues, notifications, and audit logs must never enter shared cache.
       if (routeHandler === contributorRecognitionNominations) {
         return await contributorRecognitionNominations(req, res);
