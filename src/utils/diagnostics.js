@@ -436,6 +436,9 @@ export const ROUTE_PATTERNS = [
   '/traffic-echallan-review',
   '/echallan-evidence-review',
   '/services/traffic-echallan-review',
+  '/complaint-evidence-vault',
+  '/evidence-vault',
+  '/services/complaint-evidence-vault',
 
   '/government-school-building-safety',
   '/school-building-safety-audit',

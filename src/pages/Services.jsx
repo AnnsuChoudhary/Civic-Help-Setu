@@ -107,6 +107,7 @@ const UTILITY_LINKS = [
   { to: '/school-midday-meal-oversight', label: 'School Midday Meal Quality & Delivery Oversight Portal' },
   { to: '/footpath-resolution', label: 'Footpath Encroachment & Accessible Walking Route Resolution Planner' },
   { to: '/traffic-echallan-review', label: 'Traffic E-Challan Evidence Review & Grievance Preparation Workspace' },
+  { to: '/complaint-evidence-vault', label: 'Civic Complaint Evidence Vault (Privacy & Retention Controls)' },
   { to: '/cemetery-navigator', label: 'Cemetery Land Record & Grievance Navigator' },
   { to: '/data-quality-lineage', label: 'Data Quality & Version Lineage' },
   { to: '/product-safety-workspace', label: 'Product Safety & Regulator Routing' },
