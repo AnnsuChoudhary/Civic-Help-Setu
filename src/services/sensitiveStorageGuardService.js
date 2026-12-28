@@ -866,6 +866,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Private local tenant deposit dispute evidence ledger metadata, masked application references, notice/response/appeal chronology, checklist progress, and device-only private notes (zero OTPs, passwords, national IDs, PAN, phone, email, bank account/IFSC, or document scans)'
   },
+  'chs_fisherfolk_support_navigator_v1': {
+    owner: 'Civic/FisherfolkSupportNavigator',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Consent-gated local device storage; supports deletion and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Private local fisherfolk seasonal closure, registration, marine accident, vessel loss, and relief evidence metadata, masked application references, notice/response/appeal chronology, checklist progress, and device-only private notes (zero OTPs, passwords, national IDs, PAN, phone, email, vessel registration IDs, exact GPS coordinates, bank account/IFSC, or document scans)'
+  },
   'chs_medicine_price_control_progress_v1': {
     owner: 'Civic/MedicinePriceControlComparison',
     storageType: 'localStorage',
