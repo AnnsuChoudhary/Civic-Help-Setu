@@ -146,7 +146,7 @@ export const DECISION_LABELS = Object.freeze({
   compatible: 'Potential compatibility',
   conditional: 'Conditional — authority clarification needed',
   unclear: 'Unclear — human review required',
-  not-addressed: 'No rule found in selected catalogue',
+  'not-addressed': 'No rule found in selected catalogue',
 });
 
 export function normalizeSchemeName(value) {
