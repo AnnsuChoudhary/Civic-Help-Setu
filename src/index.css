@@ -2911,6 +2911,10 @@ summary:focus-visible,
   }
 }
 
+/* Service detail metadata labels are distinct from their values and remain legible. */
+main :where(dt,[class*="metadata-label"],[class*="meta-label"]) { color: var(--text-secondary, #b4b4bd); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.035em; line-height: 1.35; }
+main :where(dd,[class*="metadata-value"],[class*="meta-value"]) { color: var(--text-primary, #fff); line-height: 1.55; overflow-wrap: anywhere; }
+
 /* Offline emergency card print output (#5118). */
 @media print {
   .offline-card-print-toolbar button,
