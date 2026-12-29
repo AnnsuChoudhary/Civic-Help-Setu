@@ -30,5 +30,8 @@ describe('OfficialSourceFreshnessBadge (#1523)', () => {
     expect(html).toContain('Fresh / Recently Verified');
     expect(html).toContain('Delhi eSarthi Portal');
     expect(html).toContain('href="https://delhi.gov.in/ration"');
+    expect(html).toContain('Updated');
+    expect(html).toContain('<time');
+    expect(html).toContain('datetime=');
   });
 });

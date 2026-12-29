@@ -19,6 +19,9 @@ describe('SeniorCitizenTribunalWorkspace page (#858)', () => {
     expect(html).toContain('90-Day SLA &amp; Escalations');
     expect(html).toContain('Evidence Checklist');
     expect(html).toContain('Saved Petitions');
+    expect(html).toContain('role="tabpanel"');
+    expect(html).toContain('Petition drafting');
+    expect(html).toContain('Evidence checklist');
   });
 
   it('renders default Petition Drafter view with form controls and statutory relief selector', () => {
