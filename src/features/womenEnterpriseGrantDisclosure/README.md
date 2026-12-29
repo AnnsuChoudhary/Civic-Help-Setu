@@ -1,0 +1,21 @@
+# Women entrepreneurship grant disclosure guide
+
+The Services link opens a public, informational guide. Residents compare source summaries, prepare a private checklist and record their own milestones. They can suggest a public source for site review. No application, selection, payment or government complaint is submitted by this feature. A milestone is a user entry, never a verified government status.
+
+## Source ownership and coverage
+
+The editorial team maintains `catalog.js`. Sources include the [Kerala Startup Mission grant page](https://startupmission.kerala.gov.in/schemes/productisation-grant-women-transgender), the [2023 Kerala government order](https://startupmission.kerala.gov.in/storage/reports/cbc6e84d-e071-4ac5-a5a1-e19bb5e86dc9.pdf), [Kerala ESS](https://industry.kerala.gov.in/index.php/schemes-mainmenu/entrepreneur-support-scheme-schemes), the [Ernakulam DIC directory](https://www.industry.kerala.gov.in/index.php/contact-us-ekm) and the [Maharashtra 2025 policy](https://msins.in/assets/Maharashtra-Startup-Entrepreneurship-_-Innovation-Policy-2025-C5OBUYrd.pdf). These sources have different scopes. The government order and policy are historical references, not open calls. No municipal grant or live award register is currently verified. The state and district filters never treat a district office as a statewide office.
+
+Review links and newer orders at least every 90 days and when flagged. Check the official call for current eligibility, dates, requirements and release conditions. Unknown publication and effective dates stay null. Original verification timestamps have day precision, normalized to UTC midnight. Record the actual review day only after checking the linked source. The guide does not publish personal recipients or estimate payments.
+
+## Schema and maintenance
+
+Authorities define state and optional district and municipality. A record has a stable ID, authority key, kind, status, version, previous snapshots, source, three sourced summaries, optional related record and checklist keys. Source records carry title, URL, publication and effective dates where known, checked date and normalized verification timestamp. Preserve previous source snapshots when incrementing a version. Validate links and jurisdiction relationships with `ingest`. Mark withdrawn, superseded, conflicting or incomplete sources explicitly. Update the authority allowlist when adding a verified jurisdiction. Never copy an assumption into a missing field.
+
+The existing source-review store uses `womenEnterpriseGrantSourceReviews` and append-only event documents. Public flags contain only record ID, version and reason. An administrator must explicitly verify a source before publishing a review. Scoped administrators can inspect history. Proposed links use `womenEnterpriseGrantProposals`, deduplicated by canonical URL. Review acceptance queues editorial work and does not publish a record. Decisions are audited in the proposal's events subcollection. A maintainer must independently verify and add accepted sources to the catalog. Restrict Clerk public metadata role and jurisdiction to trusted administrators. Set `CLERK_SECRET_KEY` and `FIREBASE_SERVICE_ACCOUNT` in the deployment. A reviewer needs an explicit state, district or `*` jurisdiction. Configure Firestore indexes and retention according to deployment policy. Rate limits are per instance and should be supplemented at the edge.
+
+Private plans contain only a record key, checklist codes and user-entered milestone dates. Saving to session storage is optional. Clear the draft on shared devices, including browser session restoration. Export requires confirmation and contains source references. No identity, financial details or document uploads are accepted.
+
+## QA and rollback
+
+Run `npx vitest run src/features/womenEnterpriseGrantDisclosure api/_lib/handlers/women-enterprise-grant-disclosure.test.js` and `npm run build`. Check keyboard focus, screen-reader status announcements, 200% zoom, narrow screens, print output, offline and failed requests. Check stale and conflicting records, cross-state reviewer denial, duplicate proposals and draft recovery. To roll back, remove the Services link, Learn route and API registration together. Preserve restricted audit records under the deployment's retention policy.
