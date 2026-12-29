@@ -182,6 +182,7 @@ import procurementMilestoneSubmissions from "./_lib/handlers/procurement-milesto
 import pensionFamilyTransition from "./_lib/handlers/pension-family-transition.js";
 
 import trafficSignalSafety from "./_lib/handlers/traffic-signal-junction-safety.js";
+import landMutationAudit from "./_lib/handlers/land-mutation-audit.js";
 
 
 import challanReview from "./_lib/handlers/traffic-echallan-review.js";
@@ -368,6 +369,7 @@ const baseHandlers = {
   "pension-family-transition": pensionFamilyTransition,
 
   "traffic-signal-junction-safety": trafficSignalSafety,
+  "land-mutation-audit": landMutationAudit,
 
 
   "traffic-echallan-review": challanReview,
@@ -938,6 +940,7 @@ export function createApiDispatcher({
 
 
       "traffic-signal-junction-safety",
+      "land-mutation-audit",
 
 
       "traffic-echallan-review",
