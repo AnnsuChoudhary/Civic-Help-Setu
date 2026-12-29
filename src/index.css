@@ -2968,6 +2968,13 @@ summary:focus-visible,
 }
 
 
+/* Muted helper text keeps readable contrast on dark surfaces. */
+[data-theme="dark"] main :where(.helper-text,.form-help,.field-hint,[class*="helper"],[class*="hint"]) { color: var(--text-secondary, #c4c4cc); }
+.dark main :where(.helper-text,.form-help,.field-hint,[class*="helper"],[class*="hint"]) { color: var(--text-secondary, #c4c4cc); }
+@media (prefers-contrast: more) {
+  [data-theme="dark"] main :where(.helper-text,.form-help,.field-hint,[class*="helper"],[class*="hint"]) { color: #f1f1f1; }
+}
+
 /* Consistent section rhythm for long-form workspaces and nested guidance pages. */
 main .section > .container > section + section,
 main .section > .container > article + section,
