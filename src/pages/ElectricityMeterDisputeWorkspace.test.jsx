@@ -11,9 +11,9 @@ describe('Electricity Meter Reading Dispute Preparation Guide',()=>{
 });
 describe('electricity complaint reference guidance', () => {
   it('explains where the full complaint reference should be used', () => {
-    const html = renderToStaticMarkup(<ElectricityMeterDisputeWorkspace />);
-    expect(html).toContain('Keep the full complaint reference private');
-    expect(html).toContain('official tracking portal');
-    expect(html).toContain('do not paste it into this local notes field');
+    renderPage();
+    expect(screen.getByText(/Keep the full complaint reference private/i)).toBeTruthy();
+    expect(screen.getByText(/official tracking portal/i)).toBeTruthy();
+    expect(screen.getByText(/do not paste it into this local notes field/i)).toBeTruthy();
   });
 });
