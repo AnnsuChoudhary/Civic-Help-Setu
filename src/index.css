@@ -2966,7 +2966,13 @@ summary:focus-visible,
     page-break-inside: avoid;
   }
 
-  .offline-card-public-view a[href]::after {
+  /* Numbered steps align their markers consistently when text wraps to multiple lines. */
+main ol { list-style-position: outside; }
+main ol > li { padding-inline-start: 0.3rem; vertical-align: top; }
+main ol > li::marker { font-variant-numeric: tabular-nums; font-weight: 700; }
+main ol > li > :first-child { margin-top: 0; }
+
+.offline-card-public-view a[href]::after {
     content: " (" attr(href) ")";
     font-size: 8pt;
     overflow-wrap: anywhere;
