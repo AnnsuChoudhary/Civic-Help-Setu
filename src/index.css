@@ -2390,6 +2390,11 @@ p, span, h1, h2, h3, h4, h5, h6, li, dt, dd, td, th {
 }
 
 /* Public Toilet Cleanliness & Essential-Amenities Reporter (#3586) */
+/* Informational callouts share consistent internal spacing and safe text wrapping. */
+main :where([role="note"],[role="alert"],[class*="warning-callout"],[class*="info-callout"],[class*="notice-callout"]) { box-sizing: border-box; padding: clamp(0.8rem, 2.2vw, 1.1rem); border-radius: 0.7rem; min-width: 0; overflow-wrap: anywhere; }
+main :where([role="note"],[role="alert"],[class*="warning-callout"],[class*="info-callout"],[class*="notice-callout"]) > :first-child { margin-top: 0; }
+main :where([role="note"],[role="alert"],[class*="warning-callout"],[class*="info-callout"],[class*="notice-callout"]) > :last-child { margin-bottom: 0; }
+
 .toilet-reporter-page {
   padding: 2rem 1rem;
   overflow-x: hidden;
