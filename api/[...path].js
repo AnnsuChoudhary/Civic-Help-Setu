@@ -32,6 +32,7 @@ import roadHazards from "./_lib/road-hazards.js";
 import bottleneckFeedback from "./_lib/handlers/bottleneck-feedback.js";
 import accessibilityAccommodation from "./_lib/handlers/accessibility-accommodation.js";
 import deviceSourceReview from "./_lib/handlers/device-source-review.js";
+import environmentalRestorationBond from "./_lib/handlers/environmental-restoration-bond.js";
 import civilSourceReview from "./_lib/handlers/civil-source-review.js";
 import acquisitionReview from "./_lib/handlers/land-acquisition.js";
 import birthDeathCorrection from "./_lib/handlers/birth-death-correction.js";
@@ -480,6 +481,7 @@ const baseHandlers = {
   "service-availability-status": serviceAvailabilityStatus,
   "office-queue-observatory": officeQueueObservatory,
   "device-source-review": deviceSourceReview,
+  "environmental-restoration-bond": environmentalRestorationBond,
   "civil-source-review": civilSourceReview,
   "land-acquisition": acquisitionReview,
   "birth-death-correction": birthDeathCorrection,
@@ -1062,6 +1064,7 @@ export function createApiDispatcher({
 
       if (routeHandler === mentorship) return await mentorship(req, res);
       if (routeHandler === deviceSourceReview) return await deviceSourceReview(req, res);
+      if (routeHandler === environmentalRestorationBond) return await environmentalRestorationBond(req, res);
       if (routeHandler === roadBlackspotBudgetReview) return await roadBlackspotBudgetReview(req, res);
 
       await initializeCacheSystem();
