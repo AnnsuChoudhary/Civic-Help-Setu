@@ -1,4 +1,4 @@
-{
+export default {
   "id": "income-certificate-renewal-validity-explainer",
   "title": "[NSOC26][level2][feature] Income certificate renewal and validity explainer",
   "summary": "A citizen guide to income certificate renewal and validity, understanding local validity rules, preparing evidence and checking the official application outcome.",
