@@ -2638,6 +2638,11 @@ p, span, h1, h2, h3, h4, h5, h6, li, dt, dd, td, th {
   gap: 0.75rem;
   margin-top: 0.5rem;
 }
+/* Related guidance links form a responsive, readable group at the end of a page. */
+main [class*="related-guidance"], main [class*="related-links"] { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.65rem; min-width: 0; }
+main [class*="related-guidance"] a, main [class*="related-links"] a { display: inline-flex; align-items: center; gap: 0.4rem; max-width: 100%; padding: 0.55rem 0.8rem; border: 1px solid var(--border-main, #34343b); border-radius: 0.55rem; overflow-wrap: anywhere; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+main [class*="related-guidance"] a:hover, main [class*="related-links"] a:hover { border-color: var(--accent, #60a5fa); }
+
 .toilet-reporter-badges {
   display: flex;
   flex-wrap: wrap;
