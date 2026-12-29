@@ -1,0 +1,61 @@
+.drd-workspace {
+  max-width: 74rem;
+  margin-inline: auto;
+  padding: clamp(.85rem, 3vw, 2rem);
+  background: #fff;
+  color: #172e3b;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.drd-workspace * { box-sizing: border-box; }
+.drd-workspace h1, .drd-workspace h2, .drd-workspace h3 { color: #183f52; line-height: 1.25; }
+.drd-workspace section, .drd-card {
+  border: 1px solid #b4c5cd;
+  border-radius: .6rem;
+  padding: clamp(.75rem, 2vw, 1.2rem);
+  margin-block: 1rem;
+}
+.drd-workspace a { color: #075782; text-decoration: underline; }
+.drd-workspace :focus-visible { outline: 3px solid #075782; outline-offset: 3px; }
+.drd-workspace label { display: flex; flex-direction: column; gap: .3rem; font-weight: 600; min-width: 0; }
+.drd-workspace input, .drd-workspace select {
+  max-width: 100%;
+  min-width: 0;
+  width: 100%;
+  padding: .55rem;
+  border: 1px solid #607986;
+  border-radius: .3rem;
+  color: #172e3b;
+  background: #fff;
+  font: inherit;
+}
+.drd-workspace button {
+  color: #fff;
+  background: #174c64;
+  border: 1px solid #174c64;
+  border-radius: .35rem;
+  padding: .55rem .85rem;
+  min-height: 2.65rem;
+  font: inherit;
+  cursor: pointer;
+  max-width: 100%;
+}
+.drd-workspace button:disabled { opacity: .65; cursor: not-allowed; }
+.drd-workspace summary { cursor: pointer; padding-block: .4rem; }
+.drd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .8rem; align-items: end; }
+.drd-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: .8rem; }
+.drd-workspace .drd-check { flex-direction: row; align-items: center; margin-block: .75rem; }
+.drd-workspace .drd-check input { width: auto; flex: 0 0 auto; }
+.drd-warning { background: #fff3d1; border-left: .3rem solid #946300; padding: .75rem; color: #513400; }
+.drd-workspace fieldset { border: 1px solid #b4c5cd; border-radius: .4rem; margin-block: .8rem; min-width: 0; }
+.drd-workspace meter { width: min(100%, 22rem); }
+.drd-workspace pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+@media (max-width: 36rem) {
+  .drd-workspace button { width: 100%; }
+}
+@media print {
+  body:has(#drd-print) * { visibility: hidden !important; }
+  body:has(#drd-print) #drd-print, body:has(#drd-print) #drd-print * { visibility: visible !important; }
+  body:has(#drd-print) #drd-print { position: absolute; inset: 0 auto auto 0; width: 100%; }
+  body:has(#drd-print) #drd-print button { display: none !important; }
+}
