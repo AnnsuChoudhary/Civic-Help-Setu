@@ -56,6 +56,7 @@ const CHIP_LINK_STYLE = {
 };
 
 const UTILITY_LINKS = [
+  { to: '/learn/disability-pension-review-hearing', label: 'Disability pension review and hearing planner' },
   { to: '/learn/state-forest-rights-claim-journey', label: 'Forest rights claim and appeal navigator' },
   { to: '/learn/municipal-air-quality-action-plan', label: 'Municipal air quality action plan and ward review' },
   { to: '/learn/rural-water-functionality-repair', label: 'Rural water functionality and repair guide' },
