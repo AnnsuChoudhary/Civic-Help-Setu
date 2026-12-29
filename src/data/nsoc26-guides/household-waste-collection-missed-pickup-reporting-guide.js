@@ -1,4 +1,4 @@
-{
+export default {
   "id": "household-waste-collection-missed-pickup-reporting-guide",
   "title": "[NSOC26][level2][feature] Household waste collection missed-pickup reporting guide",
   "summary": "A practical guide to household waste collection missed-pickup reporting, with safe reporting steps, service-schedule checks, evidence prompts and follow-up routes.",
