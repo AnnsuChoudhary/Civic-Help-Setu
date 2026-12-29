@@ -2,12 +2,14 @@ import {
   evaluateReraEvidenceReadiness,
 } from '../../services/reraDisputeService.js';
 import { FileCheck2, AlertCircle } from 'lucide-react';
+import './ReraEvidenceChecklist.css';
 
 export default function ReraEvidenceChecklist({ checklistState = {}, onToggleItem }) {
   const readiness = evaluateReraEvidenceReadiness(checklistState);
 
   return (
     <div
+      className="rera-evidence-checklist"
       style={{
         background: 'var(--bg-card, #1e293b)',
         border: '1px solid var(--border-light, #334155)',
@@ -99,10 +101,11 @@ export default function ReraEvidenceChecklist({ checklistState = {}, onToggleIte
       )}
 
       {/* Checklist Grid */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+      <div className="rera-evidence-checklist__list" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
         {readiness.items.map((item) => (
           <label
             key={item.id}
+            className="rera-evidence-checklist__item"
             htmlFor={`chk-${item.id}`}
             style={{
               display: 'flex',
@@ -129,9 +132,9 @@ export default function ReraEvidenceChecklist({ checklistState = {}, onToggleIte
                 cursor: 'pointer',
               }}
             />
-            <div style={{ flex: 1 }}>
+            <div className="rera-evidence-checklist__content" style={{ flex: 1, minWidth: 0 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                <span style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-primary, #f8fafc)' }}>
+                <span className="rera-evidence-checklist__label" style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-primary, #f8fafc)' }}>
                   {item.label}
                 </span>
                 {item.mandatory && (
@@ -149,7 +152,7 @@ export default function ReraEvidenceChecklist({ checklistState = {}, onToggleIte
                   </span>
                 )}
               </div>
-              <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.78rem', color: 'var(--text-secondary, #94a3b8)' }}>
+              <p className="rera-evidence-checklist__description" style={{ margin: '0.2rem 0 0 0', fontSize: '0.78rem', color: 'var(--text-secondary, #94a3b8)' }}>
                 {item.description}
               </p>
             </div>
