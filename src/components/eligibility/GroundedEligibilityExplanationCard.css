@@ -10,3 +10,9 @@
   .eligibility-result-card__header { display: grid !important; grid-template-columns: minmax(0, 1fr); }
   .eligibility-result-card__status { justify-self: start; }
 }
+
+.eligibility-result-card__explanation{display:grid;gap:.35rem;min-width:0;padding:.85rem 1rem;border:1px solid var(--border-main);border-radius:.75rem;background:var(--bg-main,#fff)}
+.eligibility-result-card__explanation h5{margin:0;color:var(--text-primary);font-size:.82rem;font-weight:750;letter-spacing:.01em}
+.eligibility-result-card__explanation p{margin:0;color:var(--text-secondary);font-size:.9rem;line-height:1.65;overflow-wrap:anywhere}
+.eligibility-result-card__next-steps{border-inline-start:3px solid var(--accent-main)!important}
+@media(max-width:560px){.eligibility-result-card__explanation{padding:.75rem}}

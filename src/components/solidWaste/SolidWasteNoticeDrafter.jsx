@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import './SolidWasteNoticeDrafter.css';
 import {
   Copy,
   Check,
@@ -166,6 +167,7 @@ export default function SolidWasteNoticeDrafter({
             <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">
               Complainant / Citizen Name
             </label>
+            <p className="swm-field-help">Use the name of the person or residents' group making the representation. Add contact details only when the official channel requires them.</p>
             <input
               type="text"
               value={complainantName}
@@ -178,6 +180,7 @@ export default function SolidWasteNoticeDrafter({
             <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">
               Dump Site Location / Survey No. / Landmark
             </label>
+            <p className="swm-field-help">Describe the public dump site using a landmark or survey reference. Do not enter a private home address.</p>
             <input
               type="text"
               value={locationAddress}
@@ -192,6 +195,7 @@ export default function SolidWasteNoticeDrafter({
             <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">
               Municipal Ward Name / No.
             </label>
+            <p className="swm-field-help">Use the ward name or number shown by the responsible urban local body.</p>
             <input
               type="text"
               value={wardNumber}
@@ -204,6 +208,7 @@ export default function SolidWasteNoticeDrafter({
             <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">
               City / Urban Local Body
             </label>
+            <p className="swm-field-help">Enter the city or urban local body responsible for the site.</p>
             <input
               type="text"
               value={city}
@@ -216,6 +221,7 @@ export default function SolidWasteNoticeDrafter({
             <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">
               State
             </label>
+            <p className="swm-field-help">Enter the State/UT where the site is located; check the authority's jurisdiction before filing.</p>
             <input
               type="text"
               value={state}
@@ -231,6 +237,7 @@ export default function SolidWasteNoticeDrafter({
               <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">
                 NGT Zonal Bench
               </label>
+              <p className="swm-field-help">Choose the bench only after checking its published territorial jurisdiction.</p>
               <select
                 value={bench}
                 onChange={(e) => setBench(e.target.value)}
@@ -248,6 +255,7 @@ export default function SolidWasteNoticeDrafter({
               <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">
                 Respondent Municipal Authority
               </label>
+              <p className="swm-field-help">Use the exact public name of the municipal authority responsible for the site.</p>
               <input
                 type="text"
                 value={respondentMunicipal}
@@ -260,6 +268,7 @@ export default function SolidWasteNoticeDrafter({
               <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">
                 Respondent State Pollution Control Board
               </label>
+              <p className="swm-field-help">Confirm the State Pollution Control Board or Committee's official name and regional office.</p>
               <input
                 type="text"
                 value={respondentSpcb}

@@ -120,6 +120,8 @@ export default function RabiesPepCalculatorCard({ onCalculationChange }) {
                 key={cat.id}
                 type="button"
                 onClick={() => setSelectedCategory(cat.id)}
+                aria-pressed={isSelected}
+                data-selected={isSelected ? 'true' : 'false'}
                 style={{
                   textAlign: 'left',
                   padding: '1rem',
@@ -146,6 +148,15 @@ export default function RabiesPepCalculatorCard({ onCalculationChange }) {
                   >
                     {cat.riskLevel}
                   </span>
+                  {isSelected && (
+                    <span
+                      className="pep-category-selected"
+                      aria-hidden="true"
+                      style={{ fontSize: '0.7rem', fontWeight: 800, padding: '0.15rem 0.45rem', borderRadius: '999px', border: '1px solid #3b82f6', color: '#3b82f6' }}
+                    >
+                      Selected
+                    </span>
+                  )}
                 </div>
                 <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
                   {cat.description}
