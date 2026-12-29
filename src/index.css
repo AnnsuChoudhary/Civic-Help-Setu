@@ -2968,6 +2968,10 @@ summary:focus-visible,
 }
 
 
+/* Plain-language explanations read as supportive summaries, not warnings. */
+main [class*="plain-language"], main [class*="plainLanguage"], main [data-plain-language] { display: block; min-width: 0; padding: 1rem 1.1rem; border: 1px solid color-mix(in srgb, var(--accent, #60a5fa) 28%, var(--border-main, #34343b)); border-radius: 0.75rem; background: color-mix(in srgb, var(--accent, #60a5fa) 7%, var(--bg-card, #121212)); line-height: 1.6; overflow-wrap: anywhere; }
+main [class*="plain-language"] :where(h3,h4,strong):first-child { display: block; margin-bottom: 0.4rem; }
+
 /* Consistent section rhythm for long-form workspaces and nested guidance pages. */
 main .section > .container > section + section,
 main .section > .container > article + section,
