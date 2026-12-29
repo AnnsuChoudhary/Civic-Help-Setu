@@ -2987,3 +2987,18 @@ main .section :where(.workspace-section, .guidance-section, .content-section) > 
   main .section > .container > section + section { margin-top: 1.25rem; }
   main .section :where(.workspace-section, .guidance-section, .content-section) { padding-block: 1rem; }
 }
+
+
+/* Long official portal URLs must remain inside their content panel. */
+main a[href^="http"] {
+  display: inline;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+main :where(p, li, dd, dt, span, strong) {
+  min-width: 0;
+}
