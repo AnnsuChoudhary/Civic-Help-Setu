@@ -2877,6 +2877,12 @@ main :where([role="note"],[role="alert"],[class*="warning-callout"],[class*="inf
 }
 
 
+/* Wide embedded material stays within the viewport and can scroll locally when needed. */
+main :where(iframe,embed,object,video,canvas,pre,table) { max-width: 100%; }
+main :where(iframe,embed,object,video,canvas) { min-width: 0; }
+main pre, main .table-responsive, main [role="region"][aria-label*="table"] { overflow-x: auto; overscroll-behavior-inline: contain; }
+main :where(img,svg,canvas) { height: auto; }
+
 /* Consistent keyboard focus for links, controls, and custom tab stops (#4171). */
 a:focus-visible {
   text-decoration: underline !important;
@@ -2896,6 +2902,13 @@ summary:focus-visible,
 }
 
 /* Keep focused controls legible without relying on hover or color changes. */
+/* Printed service contacts retain readable labels and useful contact details. */
+@media print {
+  main [class*="helpline"], main [class*="official-contact"], main [class*="contact-section"] { break-inside: avoid; color: #111 !important; background: transparent !important; border: 1px solid #777 !important; box-shadow: none !important; }
+  main [class*="helpline"] a, main [class*="official-contact"] a, main [class*="contact-section"] a { color: #111 !important; text-decoration: underline !important; overflow-wrap: anywhere; }
+  main [class*="helpline"] :where(h2,h3,h4), main [class*="official-contact"] :where(h2,h3,h4) { color: #111 !important; }
+}
+
 .input-field:focus-visible {
   outline: 3px solid var(--focus-ring, #7dd3fc);
   outline-offset: 3px;
@@ -2965,13 +2978,24 @@ summary:focus-visible,
     page-break-inside: avoid;
   }
 
-  .offline-card-public-view a[href]::after {
+  /* Numbered steps align their markers consistently when text wraps to multiple lines. */
+main ol { list-style-position: outside; }
+main ol > li { padding-inline-start: 0.3rem; vertical-align: top; }
+main ol > li::marker { font-variant-numeric: tabular-nums; font-weight: 700; }
+main ol > li > :first-child { margin-top: 0; }
+
+.offline-card-public-view a[href]::after {
     content: " (" attr(href) ")";
     font-size: 8pt;
     overflow-wrap: anywhere;
   }
 }
 
+
+/* Accessibility settings labels remain fully visible at compact widths and zoom. */
+main [class*="accessibility"] label, main [class*="accessibility"] [class*="label"] { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; line-height: 1.45; }
+main [class*="accessibility"] :where(button,input,select) { min-width: 0; max-width: 100%; }
+main [class*="accessibility"] label :where(span,strong) { min-width: 0; overflow-wrap: anywhere; }
 
 /* Consistent section rhythm for long-form workspaces and nested guidance pages. */
 main .section > .container > section + section,
