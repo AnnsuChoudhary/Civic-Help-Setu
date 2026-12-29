@@ -2838,6 +2838,11 @@ p, span, h1, h2, h3, h4, h5, h6, li, dt, dd, td, th {
   }
 }
 
+/* Decorative SVGs never intercept interaction or expand inline text metrics. */
+main svg[aria-hidden="true"], main img[aria-hidden="true"] { pointer-events: none; flex: 0 0 auto; }
+main :where(button,a) > svg[aria-hidden="true"] { vertical-align: middle; }
+main [aria-hidden="true"] { speak: never; }
+
 /* Honour the operating-system preference across routes and third-party widgets.
    Keep state changes visible; remove only non-essential movement and animation. */
 @media (prefers-reduced-motion: reduce) {
