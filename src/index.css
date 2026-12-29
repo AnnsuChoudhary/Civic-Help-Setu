@@ -2440,6 +2440,10 @@ p, span, h1, h2, h3, h4, h5, h6, li, dt, dd, td, th {
   display: grid;
   gap: 1.25rem;
 }
+/* Eligibility notes distinguish their heading from supporting conditions. */
+main [class*="eligibility"][class*="note"], main [class*="eligibility-note"] { min-width: 0; padding: 0.9rem 1rem; border-inline-start: 3px solid var(--accent, #60a5fa); border-radius: 0.55rem; background: color-mix(in srgb, var(--accent, #60a5fa) 7%, transparent); line-height: 1.55; }
+main [class*="eligibility"][class*="note"] :where(h3,h4,strong):first-child { display: block; margin-bottom: 0.35rem; }
+
 .toilet-reporter-card {
   padding: 1.25rem;
   border-radius: 1rem;
