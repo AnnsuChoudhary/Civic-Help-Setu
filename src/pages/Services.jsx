@@ -56,6 +56,7 @@ const CHIP_LINK_STYLE = {
 };
 
 const UTILITY_LINKS = [
+  { to: '/learn/municipal-air-quality-action-plan', label: 'Municipal air quality action plan and ward review' },
   { to: '/learn/rural-water-functionality-repair', label: 'Rural water functionality and repair guide' },
   { to: '/learn/women-enterprise-grant-disclosure', label: 'Women entrepreneurship grant disclosure guide' },
   { to: '/learn/municipal-construction-debris-tracker', label: 'Construction debris permits, pickup and reporting', variant: 'button' },

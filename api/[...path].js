@@ -181,6 +181,7 @@ import footpathResolution from "./_lib/handlers/footpath-resolution.js";
 import hospitalQueueNavigator from "./_lib/handlers/hospital-queue-navigator.js";
 
 import ruralRoadSourceReviews from "./_lib/handlers/rural-road-source-reviews.js";
+import municipalAirActionReviews from "./_lib/handlers/municipal-air-action-reviews.js";
 import ruralRoadObservations from "./_lib/handlers/rural-road-observations.js";
 import ruralWaterObservations from "./_lib/handlers/rural-water-observations.js";
 import ruralWaterFunctionalityReviews from "./_lib/handlers/rural-water-functionality-reviews.js";
@@ -375,6 +376,7 @@ const baseHandlers = {
   "hospital-queue-navigator": hospitalQueueNavigator,
 
   "rural-road-source-reviews": ruralRoadSourceReviews,
+  "municipal-air-action-reviews": municipalAirActionReviews,
   "rural-road-observations": ruralRoadObservations,
   "rural-water-observations": ruralWaterObservations,
   "rural-water-functionality-reviews": ruralWaterFunctionalityReviews,
@@ -1005,6 +1007,7 @@ export function createApiDispatcher({
       if (routeHandler === contractorSafetyRegister) return await contractorSafetyRegister(req, res);
       if (routeHandler === cropLossSourceReviews) return await cropLossSourceReviews(req, res);
       if (routeHandler === ruralRoadSourceReviews) return await ruralRoadSourceReviews(req, res);
+      if (routeHandler === municipalAirActionReviews) return await municipalAirActionReviews(req, res);
       if (routeHandler === ruralRoadObservations) return await ruralRoadObservations(req, res);
       if (routeHandler === ruralWaterObservations) return await ruralWaterObservations(req, res);
       if (routeHandler === ruralWaterFunctionalityReviews) return await ruralWaterFunctionalityReviews(req, res);
