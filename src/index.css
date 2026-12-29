@@ -2955,6 +2955,28 @@ summary:focus-visible,
   }
 }
 
+/* Service update notices: distinguish status, timing and explanatory copy. */
+[role="status"],
+[role="alert"],
+[aria-live="polite"]:not([hidden]) {
+  border-radius: 0.75rem;
+  padding: 0.9rem 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+main [role="status"] {
+  border-inline-start: 4px solid var(--accent, #3b82f6);
+  background: color-mix(in srgb, var(--accent, #3b82f6) 9%, var(--bg-card, #121212));
+}
+main [role="alert"] {
+  border-inline-start: 4px solid var(--warning, #d97706);
+  background: color-mix(in srgb, #d97706 10%, var(--bg-card, #121212));
+}
+main [role="status"] > :first-child,
+main [role="alert"] > :first-child { margin-top: 0; }
+main [role="status"] > :last-child,
+main [role="alert"] > :last-child { margin-bottom: 0; }
+
 /* Offline emergency card print output (#5118). */
 @media print {
   .offline-card-print-toolbar button,
