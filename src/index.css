@@ -2024,6 +2024,13 @@ p, span, h1, h2, h3, h4, h5, h6, li, dt, dd, td, th {
   gap: 0.25rem;
 }
 
+/* Compact metadata rows must wrap labels and values without overlap. */
+main dl, main [class*="metadata-row"], main [class*="meta-row"] { min-width: 0; }
+main dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 0.65rem 1rem; }
+main dt, main dd { min-width: 0; overflow-wrap: anywhere; }
+main dt { line-height: 1.35; }
+main dd { margin-inline-start: 0; line-height: 1.5; }
+
 .wq-field-label {
   font-size: 0.75rem;
   font-weight: 600;
