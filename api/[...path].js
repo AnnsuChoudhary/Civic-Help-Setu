@@ -182,6 +182,8 @@ import hospitalQueueNavigator from "./_lib/handlers/hospital-queue-navigator.js"
 
 import ruralRoadSourceReviews from "./_lib/handlers/rural-road-source-reviews.js";
 import ruralRoadObservations from "./_lib/handlers/rural-road-observations.js";
+import ruralWaterObservations from "./_lib/handlers/rural-water-observations.js";
+import ruralWaterFunctionalityReviews from "./_lib/handlers/rural-water-functionality-reviews.js";
 import procurementMilestoneSources from "./_lib/handlers/procurement-milestone-sources.js";
 import procurementMilestoneSubmissions from "./_lib/handlers/procurement-milestone-submissions.js";
 
@@ -374,6 +376,8 @@ const baseHandlers = {
 
   "rural-road-source-reviews": ruralRoadSourceReviews,
   "rural-road-observations": ruralRoadObservations,
+  "rural-water-observations": ruralWaterObservations,
+  "rural-water-functionality-reviews": ruralWaterFunctionalityReviews,
   "procurement-milestone-sources": procurementMilestoneSources,
   "procurement-milestone-submissions": procurementMilestoneSubmissions,
 
@@ -1002,6 +1006,8 @@ export function createApiDispatcher({
       if (routeHandler === cropLossSourceReviews) return await cropLossSourceReviews(req, res);
       if (routeHandler === ruralRoadSourceReviews) return await ruralRoadSourceReviews(req, res);
       if (routeHandler === ruralRoadObservations) return await ruralRoadObservations(req, res);
+      if (routeHandler === ruralWaterObservations) return await ruralWaterObservations(req, res);
+      if (routeHandler === ruralWaterFunctionalityReviews) return await ruralWaterFunctionalityReviews(req, res);
       if (routeHandler === procurementMilestoneSources) return await procurementMilestoneSources(req, res);
       if (routeHandler === procurementMilestoneSubmissions) return await procurementMilestoneSubmissions(req, res);
       if (routeHandler === municipalChecklists) return await municipalChecklists(req, res);
