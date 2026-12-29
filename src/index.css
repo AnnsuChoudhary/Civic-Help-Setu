@@ -2824,6 +2824,11 @@ p, span, h1, h2, h3, h4, h5, h6, li, dt, dd, td, th {
 
 
 /* Explicit text supplements the active navigation colour and marker. */
+/* External official references are identifiable without relying on colour alone. */
+main a[href^="https://"]:not([href*="civic-help-setu"]):not([class*="button"]) { text-decoration-thickness: 1px; text-underline-offset: 0.18em; overflow-wrap: anywhere; }
+main a[href^="https://"]:not([href*="civic-help-setu"]):focus-visible { outline: 2px solid var(--accent, #60a5fa); outline-offset: 3px; border-radius: 0.2rem; }
+main a[href^="https://"]:not([href*="civic-help-setu"]):hover { text-decoration-thickness: 2px; }
+
 .nav-current-state__label {
   letter-spacing: 0.02em;
   text-transform: uppercase;
