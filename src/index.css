@@ -2720,6 +2720,10 @@ p, span, h1, h2, h3, h4, h5, h6, li, dt, dd, td, th {
   display: grid;
   gap: 0.35rem;
 }
+/* Service detail metadata labels are distinct from their values and remain legible. */
+main :where(dt,[class*="metadata-label"],[class*="meta-label"]) { color: var(--text-secondary, #b4b4bd); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.035em; line-height: 1.35; }
+main :where(dd,[class*="metadata-value"],[class*="meta-value"]) { color: var(--text-primary, #fff); line-height: 1.55; overflow-wrap: anywhere; }
+
 .toilet-reporter-ref-label {
   font-size: 0.75rem;
   text-transform: uppercase;
