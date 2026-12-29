@@ -3020,3 +3020,42 @@ main .section :where(.workspace-section, .guidance-section, .content-section) > 
   main .section > .container > section + section { margin-top: 1.25rem; }
   main .section :where(.workspace-section, .guidance-section, .content-section) { padding-block: 1rem; }
 }
+
+
+/* Keep phone and email contact actions aligned when their values wrap. */
+.contact-dir__value {
+  align-items: flex-start;
+  min-width: 0;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.contact-dir__value > svg {
+  flex: 0 0 1rem;
+  margin-top: 0.18rem;
+}
+.contact-dir__method {
+  flex: 0 0 auto;
+  font-weight: 650;
+}
+.contact-dir__value a {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+.contact-dir__value a:focus-visible,
+.contact-dir__meta a:focus-visible {
+  outline: 3px solid var(--focus-ring, var(--accent-main));
+  outline-offset: 3px;
+  border-radius: 0.2rem;
+}
+@media (max-width: 480px) {
+  .contact-dir__value {
+    gap: 0.35rem;
+    font-size: 0.9rem;
+  }
+  .contact-dir__method {
+    flex-basis: auto;
+  }
+}
