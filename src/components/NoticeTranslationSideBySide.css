@@ -1,0 +1,22 @@
+/* Keep long bilingual notice text inside its comparison column at every zoom level. */
+.notice-translation-column {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.notice-translation-copy {
+  min-width: 0;
+  max-width: 100%;
+  margin-inline: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  hyphens: auto;
+  line-height: 1.65;
+}
+@media (max-width: 640px) {
+  .notice-translation-copy {
+    font-size: 0.9rem !important;
+    line-height: 1.7 !important;
+  }
+}

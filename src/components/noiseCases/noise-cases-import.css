@@ -1,0 +1,9 @@
+.noise-cases__import-help {
+  display: block;
+  max-width: 68ch;
+  margin: 0.35rem 0 0.5rem;
+  color: var(--text-secondary, #64748b);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
