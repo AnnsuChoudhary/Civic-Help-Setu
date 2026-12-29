@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import './SeniorCitizenTribunalWorkspace.sections.css';
 import {
   Scale,
   Calculator,
@@ -314,37 +315,78 @@ const SeniorCitizenTribunalWorkspace = () => {
 
       {/* Tab Panels */}
       {activeTab === 'drafter' && (
+        <section className="tribunal-section-panel" role="tabpanel" aria-label="Petition drafting section" tabIndex={0}>
+          <header className="tribunal-section-panel__heading">
+            <p>CASE PREPARATION · DRAFTER</p>
+            <h2>Petition drafting</h2>
+            <span>Prepare a factual petition draft and review the relief and supporting details before using the official filing route.</span>
+          </header>
         <TribunalPetitionBuilder
           initialData={builderInitialData}
           onSaved={loadSaved}
         />
+        </section>
       )}
 
       {activeTab === 'calculator' && (
+        <section className="tribunal-section-panel" role="tabpanel" aria-label="Maintenance calculation section" tabIndex={0}>
+          <header className="tribunal-section-panel__heading">
+            <p>CASE PREPARATION · CALCULATOR</p>
+            <h2>Maintenance calculation</h2>
+            <span>Review the illustrative inputs and confirm the applicable rules with an authorised adviser.</span>
+          </header>
         <MaintenanceApportionmentCalculator
           onApplyCalculation={handleApplyCalculationToDraft}
         />
+        </section>
       )}
 
       {activeTab === 'sec23' && (
+        <section className="tribunal-section-panel" role="tabpanel" aria-label="Property transfer review section" tabIndex={0}>
+          <header className="tribunal-section-panel__heading">
+            <p>CASE PREPARATION · PROPERTY REVIEW</p>
+            <h2>Property transfer review</h2>
+            <span>Review the Section 23 issue prompts and verify the legal requirements for the relevant facts and jurisdiction.</span>
+          </header>
         <Section23PropertyRevocationCard
           onApplyFindings={handleApplySection23ToDraft}
         />
+        </section>
       )}
 
       {activeTab === 'sla' && (
+        <section className="tribunal-section-panel" role="tabpanel" aria-label="Timeline and escalation section" tabIndex={0}>
+          <header className="tribunal-section-panel__heading">
+            <p>CASE PREPARATION · TIMELINE</p>
+            <h2>Timeline and escalation</h2>
+            <span>Check statutory timeline information and the official registry or appeal route for the case.</span>
+          </header>
         <TribunalSlaTimeline
           onDraftAppellateAppeal={handleDraftAppellateAppeal}
         />
+        </section>
       )}
 
       {activeTab === 'evidence' && (
+        <section className="tribunal-section-panel" role="tabpanel" aria-label="Evidence checklist section" tabIndex={0}>
+          <header className="tribunal-section-panel__heading">
+            <p>CASE PREPARATION · EVIDENCE</p>
+            <h2>Evidence checklist</h2>
+            <span>Organise supporting records privately; confirm the current filing checklist with the tribunal registry.</span>
+          </header>
         <EvidenceChecklistDrawer
           caseType={builderInitialData?.caseType || 'MAINTENANCE_AND_EXPENSES'}
         />
+        </section>
       )}
 
       {activeTab === 'locker' && (
+        <section className="tribunal-section-panel" role="tabpanel" aria-label="Saved petitions section" tabIndex={0}>
+          <header className="tribunal-section-panel__heading">
+            <p>CASE PREPARATION · LOCKER</p>
+            <h2>Saved petitions</h2>
+            <span>Review locally saved drafts and verify their integrity before exporting or deleting them.</span>
+          </header>
         <div
           className="card"
           style={{
@@ -469,6 +511,7 @@ const SeniorCitizenTribunalWorkspace = () => {
             </div>
           )}
         </div>
+        </section>
       )}
     </div>
   );

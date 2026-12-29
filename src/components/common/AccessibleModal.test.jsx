@@ -16,6 +16,7 @@ describe('AccessibleModal layout', () => {
     expect(html).toContain('Review application evidence');
     expect(html).toContain('Close modal dialog');
     expect(html).toContain('overflow-wrap:anywhere');
+    expect(html).toContain('100dvh');
     expect(html).toContain('Modal content');
   });
 

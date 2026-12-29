@@ -1,3 +1,4 @@
+import './ServiceDetails.actions.css';
 import PassportRevisit from '../features/passportRevisit/PassportRevisit';
 import ServiceShortlistControls from '../components/services/ServiceShortlistControls';
 import GuideBackToTop from '../components/services/GuideBackToTop';
@@ -446,6 +447,7 @@ const ServiceDetails = ({ previewService = null }) => {
             </div>
 
             <div
+              className="service-detail-actions"
               style={{
                 display: 'flex',
                 flexDirection: 'column',
@@ -468,6 +470,7 @@ const ServiceDetails = ({ previewService = null }) => {
               </button>
 
               <div
+                className="service-detail-action-grid"
                 style={{
                   display: 'grid',
                   gridTemplateColumns: '1fr 1fr',
