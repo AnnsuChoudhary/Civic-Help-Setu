@@ -57,6 +57,16 @@ const CHIP_LINK_STYLE = {
 
 const UTILITY_LINKS = [
   { to: '/learn/disability-pension-review-hearing', label: 'Disability pension review and hearing planner' },
+  { to: '/learn/state-forest-rights-claim-journey', label: 'Forest rights claim and appeal navigator' },
+  { to: '/learn/municipal-air-quality-action-plan', label: 'Municipal air quality action plan and ward review' },
+  { to: '/learn/rural-water-functionality-repair', label: 'Rural water functionality and repair guide' },
+  { to: '/learn/women-enterprise-grant-disclosure', label: 'Women entrepreneurship grant disclosure guide' },
+  { to: '/learn/municipal-construction-debris-tracker', label: 'Construction debris permits, pickup and reporting', variant: 'button' },
+  { to: '/learn/shelter-admission-continuity', label: 'Shelter admission and missing documents', variant: 'button' },
+  { to: '/learn/bus-accessibility-uptime', label: 'Bus accessibility and assistance observations', variant: 'button' },
+  { to: '/learn/hospital-medicine-stockout', label: 'Hospital medicine stock and procurement', variant: 'button' },
+  { to: '/learn/district-renewable-disclosure', label: 'District renewable energy asset disclosures', variant: 'button' },
+  { to: '/learn/road-blackspot-budget-outcome', label: 'Road blackspot budget and outcome monitor' },
   { to: '/accessible-shelters', label: 'Accessible emergency shelters', variant: 'button' },
   { to: '/policy-comments', label: 'Public consultation comments', variant: 'button' },
   { to: '/device-support', label: 'Assistive device repair and support', variant: 'button' },
@@ -90,8 +100,10 @@ const UTILITY_LINKS = [
   { to: '/niramaya-guide', label: 'Niramaya Health Insurance Guide' },
   { to: '/pwd-disaster-support', label: 'PwD Disaster & Assistive-Device Support' },
   { to: '/public-health-insurance-guide', label: 'Disability Public Health & Insurance Guide' },
+  { to: '/hospital-queue-navigator', label: 'Government Hospital Queue Transparency & Appointment Access Navigator' },
   { to: '/disability-tax-deduction', label: 'Disability Tax Deduction Assistant' },
   { to: '/public-works-tracker', label: 'Public Works Milestone Tracker' },
+  { to: '/learn/contractor-safety-register', label: 'Public works contractor safety incident and corrective action register' },
   { to: '/road-excavation-tracker', label: 'Road Excavation Permit and Post-Work Restoration Compliance Tracker' },
   { to: '/public-toilet-audit-network', label: 'Public Toilet Availability, Accessibility & Maintenance Audit Network' },
   { to: '/parking-fee-dispute', label: 'Municipal Parking Fee Dispute & Digital Receipt Verification Assistant' },
@@ -116,7 +128,11 @@ const UTILITY_LINKS = [
 
 
   { to: '/traffic-echallan-review', label: 'Traffic E-Challan Evidence Review & Grievance Preparation Workspace' },
+
+  { to: '/medicine-stockout-directory', label: 'Public Hospital Essential Medicine Stock-Out Reporting & Substitution Guidance Directory' },
+
   { to: '/market-fire-safety-tracker', label: 'Local Market Fire Safety Inspection & Corrective Action Transparency Tracker' },
+
 
   { to: '/cemetery-navigator', label: 'Cemetery Land Record & Grievance Navigator' },
   { to: '/data-quality-lineage', label: 'Data Quality & Version Lineage' },
@@ -140,6 +156,7 @@ const UTILITY_LINKS = [
   { to: '/inland-port-customs-directory', label: 'Inland port customs facilitation directory & notice tracker' },
   { to: '/agricultural-procurement-dispute', label: 'Agricultural procurement dispute preparation' },
   { to: '/crop-loss-compensation-tracker', label: 'Agricultural Crop-Loss Compensation Evidence & Multi-Agency Claim Tracker' },
+  { to: '/learn/crop-loss-evidence-reconciliation', label: 'District crop-loss assessment & claim evidence reconciliation' },
   { to: '/utility-meter-evidence', label: 'Meter reading & bill correction evidence' },
   { to: '/planned-shutdown-monitor', label: 'Planned shutdown & restoration monitor' },
   { to: '/benefit-payment-reversal', label: 'Benefit payment reversal & failed credit assistant' },

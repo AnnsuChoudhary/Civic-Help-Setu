@@ -1,0 +1,58 @@
+.hms-workspace {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  color: #182b38;
+  background: #fff;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.hms-workspace * { box-sizing: border-box; }
+.hms-workspace section { margin-block: 1.5rem; padding: 1rem; border: 1px solid #b8c8d0; border-radius: .65rem; }
+.hms-workspace h1, .hms-workspace h2, .hms-workspace h3 { line-height: 1.25; color: #163b50; }
+.hms-workspace a { color: #075985; text-decoration: underline; }
+.hms-workspace :focus-visible { outline: 3px solid #075985; outline-offset: 3px; }
+.hms-workspace label { display: flex; flex-direction: column; gap: .3rem; font-weight: 600; min-width: 0; }
+.hms-workspace input, .hms-workspace select {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  padding: .55rem;
+  border: 1px solid #617987;
+  border-radius: .3rem;
+  color: #182b38;
+  background: #fff;
+  font: inherit;
+}
+.hms-workspace button, .hms-workspace summary { cursor: pointer; font: inherit; }
+.hms-workspace button {
+  border: 1px solid #174c64;
+  border-radius: .35rem;
+  background: #174c64;
+  color: #fff;
+  padding: .55rem .85rem;
+  min-height: 2.65rem;
+  max-width: 100%;
+}
+.hms-workspace button:disabled { opacity: .65; cursor: wait; }
+.hms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .85rem; align-items: end; }
+.hms-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: .8rem; }
+.hms-workspace .hms-check { flex-direction: row; align-items: center; margin-block: 1rem; }
+.hms-workspace .hms-check input { width: auto; flex: 0 0 auto; }
+.hms-warning { background: #fff3d1; color: #513400; border-left: .3rem solid #946300; padding: .8rem; }
+.hms-muted { color: #435968; }
+.hms-records { list-style: none; padding: 0; display: grid; gap: .8rem; }
+.hms-records li, .hms-detail { border: 1px solid #bdccd3; padding: 1rem; border-radius: .5rem; }
+.hms-workspace fieldset { border: 1px solid #b8c8d0; border-radius: .35rem; padding: .8rem; margin-block: .8rem; min-width: 0; }
+.hms-workspace pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+.hms-workspace .hms-clear { margin-top: 1rem; background: #fff; color: #174c64; }
+@media (max-width: 36rem) {
+  .hms-workspace section { padding: .7rem; }
+  .hms-workspace button { width: 100%; }
+}
+@media print {
+  body:has(#hms-print) * { visibility: hidden !important; }
+  body:has(#hms-print) #hms-print, body:has(#hms-print) #hms-print * { visibility: visible !important; }
+  body:has(#hms-print) #hms-print { position: absolute; inset: 0 auto auto 0; width: 100%; }
+  body:has(#hms-print) #hms-print button { display: none !important; }
+}
