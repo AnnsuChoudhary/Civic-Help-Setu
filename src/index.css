@@ -2187,6 +2187,11 @@ p, span, h1, h2, h3, h4, h5, h6, li, dt, dd, td, th {
   background: var(--glass-bg);
 }
 
+/* Application fees: separate the amount, frequency and explanatory notes. */
+main [data-fee], main [class*="application-fee"], main [class*="fee-amount"] { min-width: 0; }
+main [data-fee] strong, main [class*="application-fee"] strong, main [class*="fee-amount"] { font-variant-numeric: tabular-nums; font-weight: 750; letter-spacing: -0.015em; }
+main [class*="fee"] small, main [class*="fee"] .helper-text { display: block; margin-top: 0.35rem; line-height: 1.5; color: var(--text-secondary); }
+
 .wq-modal-backdrop {
   position: fixed;
   inset: 0;
