@@ -2099,6 +2099,11 @@ a[download]:focus-visible {
   box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 }
 
+/* Inline definitions: signal explanatory terms without disrupting reading flow. */
+main abbr[title], main dfn { text-decoration: underline dotted currentColor; text-underline-offset: 0.2em; cursor: help; text-decoration-thickness: 1px; }
+main abbr[title]:focus-visible, main dfn:focus-visible { outline: 2px solid var(--accent, #60a5fa); outline-offset: 3px; border-radius: 0.2rem; }
+main abbr[title]:hover, main dfn:hover { text-decoration-style: solid; }
+
 .wq-cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
