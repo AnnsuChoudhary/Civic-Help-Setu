@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { BookOpen, Search, Library, Accessibility, ClipboardCheck, AlertCircle, ExternalLink } from 'lucide-react';
+import { BookOpen, Search, Library, Accessibility, ClipboardCheck, AlertCircle } from 'lucide-react';
 import './public-library-service-guide.css';
 
 const FORMATS = [
