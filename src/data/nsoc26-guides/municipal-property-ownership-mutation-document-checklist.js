@@ -1,4 +1,4 @@
-{
+export default {
   "id": "municipal-property-ownership-mutation-document-checklist",
   "title": "[NSOC26][level2][feature] Municipal property ownership mutation document checklist",
   "summary": "A practical guide to municipal property ownership mutation, with authority checks, document preparation, account-status guidance and safe follow-up.",
