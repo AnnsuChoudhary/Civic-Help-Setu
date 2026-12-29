@@ -91,23 +91,6 @@ export default function ReraPetitionDrafter({
           </div>
         </div>
 
-        <a
-          className="rera-authority-portal-link"
-          href={jurisdiction.portalUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '0.4rem',
-            fontSize: '0.85rem',
-            color: '#3b82f6',
-            textDecoration: 'none',
-          }}
-        >
-          <span>Open {jurisdiction.authorityName.split('(')[1]?.replace(')', '') || 'RERA Portal'}</span>
-          <ExternalLink size={14} />
-        </a>
       </div>
 
       <section className="rera-authority-details" aria-label="Official RERA authority details">
