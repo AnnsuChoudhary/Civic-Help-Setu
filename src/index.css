@@ -2154,6 +2154,11 @@ p, span, h1, h2, h3, h4, h5, h6, li, dt, dd, td, th {
   flex-wrap: wrap;
 }
 
+/* Notice content remains readable inside narrow cards and translated layouts. */
+main article, main [class*="notice-card"], main [class*="notice"] { min-width: 0; }
+main article :where(h1,h2,h3,h4,p,li,a,span,strong,small) { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 640px) { main [class*="notice-card"], main [class*="notice"] { max-width: 100%; padding-inline: clamp(0.75rem, 3vw, 1rem); } }
+
 .wq-table-wrapper {
   background: var(--bg-card);
   border: 1px solid var(--border-light);
