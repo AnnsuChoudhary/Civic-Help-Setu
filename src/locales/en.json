@@ -1,4 +1,14 @@
 {
+  "schoolVacancies": {
+    "title": "Government School Teacher Vacancy and Subject Coverage Transparency Dashboard",
+    "eyebrow": "Education · Public disclosures",
+    "explore": "Explore disclosures",
+    "compare": "Compare selected records",
+    "sources": "Sources and coverage limits",
+    "summary": "Prepare an evidence summary",
+    "private": "Private drafts and correction requests",
+    "reset": "Reset filters"
+  },
   "workerWelfareJourney": {
     "navLabel": "Worker Welfare Pathway Guide",
     "eyebrow": "Worker registration and welfare",
