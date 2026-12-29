@@ -2381,6 +2381,10 @@ main [class*="fee"] small, main [class*="fee"] .helper-text { display: block; ma
   border-color: var(--accent-main, #38bdf8);
 }
 
+/* Source badges share a predictable baseline in mixed metadata rows. */
+main [class*="source-badge"], main [class*="source"][class*="badge"], main [class*="badge"][class*="source"] { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; min-height: 1.65rem; line-height: 1.2; max-width: 100%; }
+main [class*="source-badge"] :where(svg,img), main [class*="source"][class*="badge"] :where(svg,img) { flex: 0 0 auto; }
+
 .wq-help-text {
   font-size: 0.7rem;
   color: var(--text-tertiary);
