@@ -649,7 +649,7 @@ export default function SchoolFeeReceiptDisputeWorkspace({
         </div>
 
         {isOffline && (
-          <div className="sfdr-banner sfdr-banner--danger" role="alert">
+          <div className="sfdr-banner sfdr-banner--danger" role="note">
             <strong>Offline mode</strong>
             <p>{t.offlineBanner}</p>
             <div className="sfdr-actions sfdr-no-print">
@@ -771,6 +771,7 @@ export default function SchoolFeeReceiptDisputeWorkspace({
             aria-labelledby="sfdr-tab-overview"
             className="sfdr-panel"
           >
+            <p><Link to="/learn/school-fee-regulation-evidence-navigator">Open the source-backed School Fee Regulation Evidence Navigator</Link></p>
             <h2>Competent Authority Profile — {authorityProfile?.stateName || jurisdiction}</h2>
             <p className="sfdr-muted">
               Each state/UT follows its own law and committee structure. Rules from different jurisdictions are never merged into one checklist.
