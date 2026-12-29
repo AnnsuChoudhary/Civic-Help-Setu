@@ -2434,6 +2434,12 @@ main button > :where(span,strong), main a[role="button"] > :where(span,strong) {
 }
 .civic-glossary-submit { min-height: 2.75rem; }
 .civic-glossary-help { grid-column: 1 / -1; color: var(--text-secondary); font-size: 0.9rem; }
+/* Ordered guidance steps use a stable reading rhythm and readable marker alignment. */
+main ol { padding-inline-start: 1.55rem; }
+main ol > li { padding-inline-start: 0.25rem; line-height: 1.65; }
+main ol > li + li { margin-top: 0.65rem; }
+main ol > li::marker { font-weight: 700; color: var(--accent, #60a5fa); }
+
 .civic-glossary-entry { padding: 1rem; margin-bottom: 1rem; }
 .civic-glossary-entry h2 { margin-top: 0; }
 .civic-glossary-source { overflow-wrap: anywhere; }
