@@ -128,6 +128,7 @@ import firewallScan from "./_lib/handlers/firewall-scan.js";
 import noticeOrderExplainer from "./_lib/handlers/notice-order-explainer.js";
 import caregiverDocumentChecklist from "./_lib/handlers/caregiver-document-checklist.js";
 import municipalChecklists from "./_lib/handlers/municipal-checklists.js";
+import shelterAdmissionContinuity from "./_lib/handlers/shelter-admission-continuity.js";
 import buildingCertificates from "./_lib/handlers/building-certificates.js";
 import seniorProxyAssistance from "./_lib/handlers/senior-proxy-assistance.js";
 import mgnregaEvidenceBuilder from "./_lib/handlers/mgnrega-evidence-builder.js";
@@ -422,6 +423,7 @@ const baseHandlers = {
   "privacy-exports": privacyExports,
   "caregiver-document-checklist": caregiverDocumentChecklist,
   "municipal-checklists": municipalChecklists,
+  "shelter-admission-continuity": shelterAdmissionContinuity,
   "building-certificates": buildingCertificates,
   "pm-kisan-exception-guide": pmKisanExceptionGuide,
   "scheme-renewal-calendar": schemeRenewalCalendar,
@@ -945,6 +947,7 @@ export function createApiDispatcher({
       if (routeHandler === ruralRoadSourceReviews) return await ruralRoadSourceReviews(req, res);
       if (routeHandler === ruralRoadObservations) return await ruralRoadObservations(req, res);
       if (routeHandler === municipalChecklists) return await municipalChecklists(req, res);
+      if (routeHandler === shelterAdmissionContinuity) return await shelterAdmissionContinuity(req, res);
 
       if (routeHandler === tenderTimeline) return await tenderTimeline(req, res);
 
