@@ -2398,6 +2398,10 @@ main [class*="emergency"][class*="contact"] :where(h2,h3,h4) { display: flex; al
 main [class*="emergency"][class*="contact"] + [class*="emergency"][class*="contact"] { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-main, #34343b); }
 
 .civic-glossary-container { max-width: 820px; }
+/* Long action labels wrap instead of widening cards or clipping controls. */
+main :where(button,a[role="button"],input[type="button"],input[type="submit"]) { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+main button > :where(span,strong), main a[role="button"] > :where(span,strong) { min-width: 0; overflow-wrap: anywhere; }
+
 .civic-glossary-search {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(10rem, 0.6fr) auto;
