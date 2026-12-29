@@ -109,3 +109,12 @@ it('shows official links, offline feedback, a removable entry and language contr
   fireEvent.click(screen.getByText('हिन्दी'));
   expect(screen.getByLabelText('जिला')).toBeTruthy();
 });
+
+describe('noise case-log import guidance', () => {
+  it('explains that the file picker restores a local JSON backup, not evidence media', () => {
+    const html = renderToStaticMarkup(<NoiseCases />);
+    expect(html).toContain('previously exported JSON case-log backup');
+    expect(html).toContain('does not accept audio, video or photo evidence');
+    expect(html).toContain('aria-describedby="noise-cases-import-help"');
+  });
+});
