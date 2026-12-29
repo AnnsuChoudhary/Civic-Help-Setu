@@ -17,7 +17,7 @@ jobs:
 
     steps:
       - name: Automatically assign first interested contributor
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const issue = context.payload.issue;
@@ -95,7 +95,7 @@ jobs:
 
             **A note from the maintainer:** The maintainer is currently out of station for a few days and will have limited availability to monitor the repository and process assignments personally. To avoid holding up contributors or leaving work waiting unnecessarily, a temporary GitHub Actions workflow has been enabled to handle first-come-first-served assignments from **28 to 30 December 2026 (India time)**.
 
-            During this temporary period, eligible contributors who express interest will be assigned automatically, provided the issue/PR has not already been assigned. This automation is intended to keep contributions moving while the maintainer is away. It does not replace the usual project guidelines, code review, or merge process; those will continue to follow the repository's normal standards.
+            During this temporary period, eligible contributors who express interest will be assigned automatically, provided the issue/PR has not already been assigned. This automation is intended to keep contributor assignments moving while the maintainer is away. **PR/issue reviews, difficulty labels, and merging will be handled by the maintainer when they return.** Until then, pending reviews, labels, and merges may need to wait. Assignment does not guarantee approval or merging, and the usual project guidelines and quality standards will continue to apply.
 
             The maintainer sincerely apologises for any inconvenience this temporary arrangement may cause and appreciates your patience, understanding, and continued contributions to Civic-Help-Setu.
 
