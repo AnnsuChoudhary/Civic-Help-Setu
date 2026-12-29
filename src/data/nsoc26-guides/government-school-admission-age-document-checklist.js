@@ -1,4 +1,4 @@
-{
+export default {
   "id": "government-school-admission-age-document-checklist",
   "title": "[NSOC26][level2][feature] Government school admission age and document checklist",
   "summary": "A parent and student guide to government school admission age and documents, with academic-year rule checks, school record preparation and safe follow-up.",
