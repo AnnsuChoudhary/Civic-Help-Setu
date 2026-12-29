@@ -1018,6 +1018,14 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Per-user isolated municipal parking receipt comparison draft, evidence checklist, redacted chronology, and sanitized file metadata inventory (zero Aadhaar, PAN, phones, emails, passwords, OTPs, or raw image bytes)'
   },
+  'chs_market_fire_safety_v1': {
+    owner: 'Features/MarketFireSafetyTracker',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Consent-gated local draft scoped per user/guest ID; supports immediate clear and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Per-user isolated market fire-safety hazard observation draft, corrective-action timeline, checklist ticks, and stripped-evidence metadata inventory (zero Aadhaar, PAN, phones, emails, passwords, OTPs, or raw image bytes)',
+  },
   'chs_msw_facility_compliance_v1': {
     owner: 'Features/MswFacilityComplianceExplorer',
     storageType: 'localStorage',

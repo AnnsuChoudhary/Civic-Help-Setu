@@ -121,6 +121,7 @@
     "migrantWelfarePortability": "Migrant Welfare Portability",
     "gharaundaGuide": "Gharaunda Adult Group-Home Guide",
     "labourRightsScenario": "Labour Rights Scenario Engine",
+    "marketFireSafetyTracker": "Market Fire Safety Tracker",
     "parkingFeeDispute": "Parking Fee & Receipt Check",
     "pdsEposCaseBuilder": "PDS ePoS & Ration Denial",
     "anganwadiSupplyNavigator": "Anganwadi Service & Nutrition Navigator",
@@ -1475,6 +1476,22 @@
     "eyebrow": "Higher Education Safety · Confidential Information Navigator",
     "title": "Public Government College Anti-Ragging Complaint Process and Support Referral Navigator",
     "subtitle": "Find verified official anti-ragging reporting channels, emergency safety guidance, supported confidentiality rules, counselling and legal-aid referrals, and a device-local preparation checklist."
+  },
+  "marketFireSafety": {
+    "backServices": "All Services",
+    "fireNocGuideLink": "Building Fire NOC Guide",
+    "eyebrow": "Market Life-Safety & Corrective Action Transparency",
+    "badge": "No account required · Local-only evidence",
+    "title": "Local Market Fire Safety Inspection & Corrective Action Transparency Tracker",
+    "subtitle": "Surface verified fire and electrical inspection disclosures across local markets, distinguish statutory requirements from unverified community observations, document blocked exits, unsafe wiring, and extinguisher access privately, and track corrective-action follow-up.",
+    "subtitlePlain": "Check fire inspection rules, spot missing or old records, report blocked market exits, unsafe wiring, or blocked fire extinguishers in your private log, and find the right municipal, fire, or electricity office without filing anything automatically.",
+    "resetFilters": "Reset filters",
+    "tabs": {
+      "report": "1. Hazard Report & Authority Map",
+      "disclosures": "2. Inspection Disclosures & Appeals",
+      "evidence": "3. Private Evidence & Checklist",
+      "summary": "4. Editable Summary & Export"
+    }
   },
   "languagePreferences": {
     "eyebrow": "Accessibility and language",
