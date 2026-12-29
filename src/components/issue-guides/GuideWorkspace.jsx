@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import './GuideWorkspace.guidance.css';
 
 const STATES = [
   'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh',
