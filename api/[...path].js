@@ -110,6 +110,7 @@ import clinicalEstablishmentReports from "./_lib/handlers/clinical-establishment
 import apprenticeshipComplianceReports from "./_lib/handlers/apprenticeship-compliance-reports.js";
 import publicChildcareReports from "./_lib/handlers/public-childcare-reports.js";
 import patientRightsReports from "./_lib/handlers/patient-rights-reports.js";
+import universityGrievanceTimeline from "./_lib/handlers/university-grievance-timeline.js";
 import studentGrievanceReports from "./_lib/handlers/student-grievance-reports.js";
 import shelterReadiness from "./_lib/handlers/shelter-readiness.js";
 import medicinePriceReports from "./_lib/handlers/medicine-price-reports.js";
@@ -513,6 +514,7 @@ const baseHandlers = {
   "public-childcare-reports": publicChildcareReports,
   "patient-rights-reports": patientRightsReports,
   "student-grievance-reports": studentGrievanceReports,
+  "university-grievance-timeline": universityGrievanceTimeline,
   "shelter-readiness": shelterReadiness,
   "medicine-price-reports": medicinePriceReports,
 
@@ -1002,6 +1004,9 @@ export function createApiDispatcher({
       }
       const wrappedHandler = (r, s) => {
         const request = delegatedRoute ? delegatedRequest : r;
+        // This workspace handles private data and performs authenticated, transactional
+        // deduplication itself. Never replay responses through the shared idempotency store.
+        if (effectiveRoute === "university-grievance-timeline") return routeHandler(request, s);
         return idempotencyLayer.execute(
           request,
           s,
