@@ -81,6 +81,7 @@ import shareByEmail from "./_lib/handlers/share-by-email.js";
 import tenderCorrections from "./_lib/handlers/tender-corrections.js";
 import tenderTimeline from "./_lib/handlers/tender-timeline.js";
 import transitConcessions from "./_lib/handlers/transit-concessions.js";
+import transitInterchangeSourceReviews from "./_lib/handlers/transit-interchange-source-reviews.js";
 import busPassNavigator from "./_lib/handlers/bus-pass-navigator.js";
 import fareRevisionExplainer from "./_lib/handlers/fare-revision-explainer.js";
 import veterinaryReports from "./_lib/handlers/veterinary-reports.js";
@@ -167,13 +168,19 @@ import agentToolRegistry from "./_lib/handlers/agent-tool-registry.js";
 import boardClaims from "./_lib/handlers/construction-worker-claims.js";
 import agentMemoryScope from "./_lib/handlers/agent-memory-scope.js";
 import footpathResolution from "./_lib/handlers/footpath-resolution.js";
+
 import footpathContinuityMap from "./_lib/handlers/footpath-continuity-map.js";
+
+import ruralRoadSourceReviews from "./_lib/handlers/rural-road-source-reviews.js";
+import ruralRoadObservations from "./_lib/handlers/rural-road-observations.js";
+
 
 import pensionFamilyTransition from "./_lib/handlers/pension-family-transition.js";
 
 import trafficSignalSafety from "./_lib/handlers/traffic-signal-junction-safety.js";
 
 import challanReview from "./_lib/handlers/traffic-echallan-review.js";
+import marketFireSafety from "./_lib/handlers/market-fire-safety.js";
 import roadSafetyAuditReview from "./_lib/handlers/road-safety-audit-review.js";
 
 import apprenticeshipDisputeReview from "./_lib/handlers/apprenticeship-dispute-review.js";
@@ -181,6 +188,7 @@ import foodInspectionTracker from "./_lib/handlers/food-safety-inspection-tracke
 
 import waterQualityNavigator from "./_lib/handlers/drinking-water-quality-navigator.js";
 import schoolMealOversight from "./_lib/handlers/school-meal-oversight.js";
+import schoolMealInspectionRegister from "./_lib/handlers/school-meal-inspection-register.js";
 import sewerOverflow from "./_lib/handlers/sewer-overflow-reporting.js";
 import streetlightMonitor from "./_lib/handlers/streetlight-repair-monitor.js";
 import roadExcavation from "./_lib/handlers/road-excavation-tracker.js";
@@ -245,6 +253,7 @@ import formOcrReview from "./_lib/handlers/form-ocr-review.js";
 import pedestrianBarriers from "./_lib/handlers/pedestrian-barriers.js";
 import accessibilityBarrierSla from "./_lib/handlers/accessibility-barrier-sla.js";
 import waterQualityRegister from "./_lib/handlers/water-quality-register.js";
+import waterQualityReportSources from "./_lib/handlers/water-quality-report-sources.js";
 import groundwaterReviews from "./_lib/handlers/groundwater-reviews.js";
 import wetlandReviews from "./_lib/handlers/wetland-reviews.js";
 import vectorControl from "./_lib/handlers/municipal-vector-control.js";
@@ -341,13 +350,19 @@ const baseHandlers = {
   "construction-worker-claims": boardClaims,
   "agent-memory-scope": agentMemoryScope,
   "footpath-resolution": footpathResolution,
+
   "footpath-continuity-map": footpathContinuityMap,
+
+  "rural-road-source-reviews": ruralRoadSourceReviews,
+  "rural-road-observations": ruralRoadObservations,
+
 
   "pension-family-transition": pensionFamilyTransition,
 
   "traffic-signal-junction-safety": trafficSignalSafety,
 
   "traffic-echallan-review": challanReview,
+  "market-fire-safety": marketFireSafety,
 
   "road-safety-audit-review": roadSafetyAuditReview,
   "apprenticeship-dispute-review": apprenticeshipDisputeReview,
@@ -355,6 +370,7 @@ const baseHandlers = {
 
   "drinking-water-quality-navigator": waterQualityNavigator,
   "school-meal-oversight": schoolMealOversight,
+  "school-meal-inspection-register": schoolMealInspectionRegister,
   "sewer-overflow-reporting": sewerOverflow,
   "streetlight-repair-monitor": streetlightMonitor,
   "road-excavation-tracker": roadExcavation,
@@ -468,6 +484,7 @@ const baseHandlers = {
   "verifiable-evidence-bundles": verifiableEvidenceBundles,
   "ward-analytics": wardAnalytics,
   "transit-concessions": transitConcessions,
+  "transit-interchange-source-reviews": transitInterchangeSourceReviews,
   "bus-pass-navigator": busPassNavigator,
   "fare-revision-explainer": fareRevisionExplainer,
   "veterinary-reports": veterinaryReports,
@@ -482,6 +499,7 @@ const baseHandlers = {
   "building-accessibility-audits": buildingAccessibilityAudits,
   "ward-budget-proposals": wardBudgetProposals,
   "water-quality-register": waterQualityRegister,
+  "water-quality-report-sources": waterQualityReportSources,
   "municipal-vector-control": vectorControl,
   "waterbody-restoration": waterbodyRestoration,
   "waterbody-safety-directory": waterbodySafetyDirectory,
@@ -814,6 +832,7 @@ export function createApiDispatcher({
       "ai-hallucination-reports",
       "agent-memory-scope",
       "anganwadi-supply-monitor",
+      "school-meal-inspection-register",
       "agent-approval-inbox",
       "grievance-department-routing",
       "complaint-triage",
@@ -904,6 +923,7 @@ export function createApiDispatcher({
 
 
       "traffic-echallan-review",
+      "market-fire-safety",
 
       "government-college-anti-ragging-navigator",
 
@@ -931,6 +951,8 @@ export function createApiDispatcher({
     }
 
     try {
+      if (routeHandler === ruralRoadSourceReviews) return await ruralRoadSourceReviews(req, res);
+      if (routeHandler === ruralRoadObservations) return await ruralRoadObservations(req, res);
       if (routeHandler === municipalChecklists) return await municipalChecklists(req, res);
 
       if (routeHandler === tenderTimeline) return await tenderTimeline(req, res);
@@ -945,6 +967,7 @@ export function createApiDispatcher({
       // Private veterinary moderation must never enter shared cache or replay storage.
       if (routeHandler === veterinaryReports) return await veterinaryReports(req, res);
       if (routeHandler === hospitalReferralPolicies) return await hospitalReferralPolicies(req, res);
+      if (routeHandler === transitInterchangeSourceReviews) return await transitInterchangeSourceReviews(req, res);
       // Recognition review queues, notifications, and audit logs must never enter shared cache.
       if (routeHandler === contributorRecognitionNominations) {
         return await contributorRecognitionNominations(req, res);
