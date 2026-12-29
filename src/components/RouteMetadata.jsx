@@ -22,6 +22,9 @@ const ROUTE_METADATA = [
 
 
   { test: /^\/(?:traffic-echallan-review|echallan-evidence-review|services\/traffic-echallan-review|learn\/traffic-echallan-review)\/?$/, title: 'Traffic E-Challan Evidence Review & Grievance Preparation Workspace | Civic Help Setu', description: 'Organise e-challan details, vehicle-owner evidence, signage and payment records, verify Central, State, District, Municipal, and Institutional sources, and prepare reviewed contest checklists privately.' },
+
+  { test: /^\/(?:medicine-stockout-directory|hospital-medicine-stockout|services\/medicine-stockout-directory|learn\/medicine-stockout-directory)\/?$/, title: 'Public Hospital Essential Medicine Stock-Out Reporting & Substitution Guidance Directory | Civic Help Setu', description: 'Document public hospital medicine unavailability, distinguish hospital stock info from prescriber-only clinical substitution advice, verify 5-tier procurement and grievance portals, and prepare private evidence summaries.' },
+
   { test: /^\/(?:market-fire-safety-tracker|local-market-fire-safety|services\/market-fire-safety-tracker)\/?$/, title: 'Local Market Fire Safety Inspection & Corrective Action Transparency Tracker | Civic Help Setu', description: 'Review verified fire and electrical inspection disclosures across local markets, separate statutory rules from unverified observations, log blocked exits, unsafe wiring, and extinguisher access privately, and track corrective-action follow-up.' },
 
 

@@ -186,7 +186,11 @@ import landMutationAudit from "./_lib/handlers/land-mutation-audit.js";
 
 
 import challanReview from "./_lib/handlers/traffic-echallan-review.js";
+
+import medicineStockoutDirectory from "./_lib/handlers/medicine-stockout-directory.js";
+
 import marketFireSafety from "./_lib/handlers/market-fire-safety.js";
+
 import roadSafetyAuditReview from "./_lib/handlers/road-safety-audit-review.js";
 import roadBlackspotBudgetReview from "./_lib/handlers/road-blackspot-budget-review.js";
 
@@ -373,7 +377,11 @@ const baseHandlers = {
 
 
   "traffic-echallan-review": challanReview,
+
+  "medicine-stockout-directory": medicineStockoutDirectory,
+
   "market-fire-safety": marketFireSafety,
+
 
   "road-safety-audit-review": roadSafetyAuditReview,
   "road-blackspot-budget-review": roadBlackspotBudgetReview,
@@ -944,6 +952,9 @@ export function createApiDispatcher({
 
 
       "traffic-echallan-review",
+
+      "medicine-stockout-directory",
+
       "market-fire-safety",
 
       "government-college-anti-ragging-navigator",

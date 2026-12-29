@@ -293,6 +293,12 @@ const PATH_ALIASES = {
     '/essential-drug-price-comparison',
     '/services/medicine-price-control',
   ],
+  '/medicine-stockout-directory': [
+    '/medicine-stockout-directory',
+    '/hospital-medicine-stockout',
+    '/services/medicine-stockout-directory',
+    '/learn/medicine-stockout-directory',
+  ],
   '/product-recalls': ['/product-recalls', '/services/product-recalls'],
   '/weighbridge-calibration-guide': [
     '/weighbridge-calibration-guide',
@@ -694,6 +700,7 @@ const EXPLORE_LINKS = [
   { to: '/patient-rights-workflow', label: 'Patient Rights & Medical Record Access', icon: HeartPulse },
   { to: '/hospital-queue-navigator', labelKey: 'nav.hospitalQueueNavigator', fallback: 'Hospital Queue & Appointment Navigator', icon: HeartPulse },
   { to: '/medicine-price-control', label: 'Medicine Price-Control & Essential Drugs', icon: HeartPulse },
+  { to: '/medicine-stockout-directory', labelKey: 'nav.medicineStockoutDirectory', fallback: 'Hospital Medicine Stock-Out Directory', icon: HeartPulse },
   { to: '/construction-worker-benefit-tracker', label: 'Construction Worker Benefit Tracker', icon: BookOpen },
   { to: '/bocw-benefit-reconciliation', label: 'Construction Worker Renewal & Cess Benefit Navigator', icon: BookOpen },
   { to: '/learn/discharge-continuity-simulator', labelKey: 'nav.dischargeContinuitySimulator', fallback: 'Discharge Continuity Simulator', icon: HeartPulse },
@@ -2348,6 +2355,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 to: '/medicine-price-control',
                 activeTarget: '/medicine-price-control',
                 label: 'Medicine Price-Control & Essential Drugs',
+                icon: HeartPulse,
+              })}
+              {renderNavLink({
+                to: '/medicine-stockout-directory',
+                activeTarget: '/medicine-stockout-directory',
+                label: t('nav.medicineStockoutDirectory', 'Hospital Medicine Stock-Out Directory'),
                 icon: HeartPulse,
               })}
               {renderNavLink({

@@ -460,6 +460,9 @@ export const ROUTE_PATTERNS = [
   '/traffic-echallan-review',
   '/echallan-evidence-review',
   '/services/traffic-echallan-review',
+  '/medicine-stockout-directory',
+  '/hospital-medicine-stockout',
+  '/services/medicine-stockout-directory',
 
   '/government-school-building-safety',
   '/school-building-safety-audit',
