@@ -2712,6 +2712,11 @@ p, span, h1, h2, h3, h4, h5, h6, li, dt, dd, td, th {
   align-items: center;
   gap: 0.75rem;
 }
+/* Downloadable resource rows have consistent separation and touch-friendly spacing. */
+main [class*="download-row"], main [class*="resource-row"], main [data-download-resource] { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem 0.9rem; min-width: 0; padding-block: 0.75rem; }
+main [class*="download-row"] + [class*="download-row"], main [class*="resource-row"] + [class*="resource-row"] { border-top: 1px solid var(--border-main, #34343b); }
+main [class*="download-row"] :where(a,button), main [class*="resource-row"] :where(a,button) { max-width: 100%; }
+
 .toilet-reporter-ref-box {
   padding: 1rem;
   border-radius: 0.75rem;
