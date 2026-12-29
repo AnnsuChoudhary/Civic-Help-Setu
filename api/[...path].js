@@ -88,6 +88,7 @@ import busPassNavigator from "./_lib/handlers/bus-pass-navigator.js";
 import fareRevisionExplainer from "./_lib/handlers/fare-revision-explainer.js";
 import veterinaryReports from "./_lib/handlers/veterinary-reports.js";
 import hospitalReferralPolicies from "./_lib/handlers/hospital-referral-policies.js";
+import schoolTransportSourceReviews from "./_lib/handlers/school-transport-source-reviews.js";
 import hospitalMedicineStockout from "./_lib/handlers/hospital-medicine-stockout.js";
 import districtRenewableDisclosures from "./_lib/handlers/district-renewable-disclosures.js";
 import landLeaseSourceReviews from "./_lib/handlers/land-lease-source-reviews.js";
@@ -534,6 +535,7 @@ const baseHandlers = {
   "fare-revision-explainer": fareRevisionExplainer,
   "veterinary-reports": veterinaryReports,
   "hospital-referral-policies": hospitalReferralPolicies,
+  "school-transport-source-reviews": schoolTransportSourceReviews,
   "hospital-medicine-stockout": hospitalMedicineStockout,
   "district-renewable-disclosures": districtRenewableDisclosures,
   "land-lease-source-reviews": landLeaseSourceReviews,
@@ -1039,6 +1041,8 @@ export function createApiDispatcher({
       // Private veterinary moderation must never enter shared cache or replay storage.
       if (routeHandler === veterinaryReports) return await veterinaryReports(req, res);
       if (routeHandler === hospitalReferralPolicies) return await hospitalReferralPolicies(req, res);
+
+      if (routeHandler === schoolTransportSourceReviews) return await schoolTransportSourceReviews(req, res);
       if (routeHandler === hospitalMedicineStockout) return await hospitalMedicineStockout(req, res);
       if (routeHandler === districtRenewableDisclosures) return await districtRenewableDisclosures(req, res);
 
