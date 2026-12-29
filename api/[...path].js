@@ -88,6 +88,7 @@ import busPassNavigator from "./_lib/handlers/bus-pass-navigator.js";
 import fareRevisionExplainer from "./_lib/handlers/fare-revision-explainer.js";
 import veterinaryReports from "./_lib/handlers/veterinary-reports.js";
 import hospitalReferralPolicies from "./_lib/handlers/hospital-referral-policies.js";
+import energyRetrofitSourceReviews from "./_lib/handlers/energy-retrofit-source-reviews.js";
 import schoolTransportSourceReviews from "./_lib/handlers/school-transport-source-reviews.js";
 import hospitalMedicineStockout from "./_lib/handlers/hospital-medicine-stockout.js";
 import districtRenewableDisclosures from "./_lib/handlers/district-renewable-disclosures.js";
@@ -535,6 +536,7 @@ const baseHandlers = {
   "fare-revision-explainer": fareRevisionExplainer,
   "veterinary-reports": veterinaryReports,
   "hospital-referral-policies": hospitalReferralPolicies,
+  "energy-retrofit-source-reviews": energyRetrofitSourceReviews,
   "school-transport-source-reviews": schoolTransportSourceReviews,
   "hospital-medicine-stockout": hospitalMedicineStockout,
   "district-renewable-disclosures": districtRenewableDisclosures,
@@ -1042,6 +1044,7 @@ export function createApiDispatcher({
       if (routeHandler === veterinaryReports) return await veterinaryReports(req, res);
       if (routeHandler === hospitalReferralPolicies) return await hospitalReferralPolicies(req, res);
 
+      if (routeHandler === energyRetrofitSourceReviews) return await energyRetrofitSourceReviews(req, res);
       if (routeHandler === schoolTransportSourceReviews) return await schoolTransportSourceReviews(req, res);
       if (routeHandler === hospitalMedicineStockout) return await hospitalMedicineStockout(req, res);
       if (routeHandler === districtRenewableDisclosures) return await districtRenewableDisclosures(req, res);
