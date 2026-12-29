@@ -28,7 +28,7 @@
     "services:validate": "node scripts/validateServiceData.mjs"
   },
   "dependencies": {
-    "@clerk/backend": "^3.33.1",
+    "@clerk/backend": "^3.41.0",
     "@clerk/clerk-react": "^5.61.10",
     "@clerk/react": "^6.22.4",
     "@clerk/themes": "^2.4.57",
