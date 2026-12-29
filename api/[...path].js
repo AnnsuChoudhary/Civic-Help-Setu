@@ -170,6 +170,8 @@ import agentMemoryScope from "./_lib/handlers/agent-memory-scope.js";
 import footpathResolution from "./_lib/handlers/footpath-resolution.js";
 import ruralRoadSourceReviews from "./_lib/handlers/rural-road-source-reviews.js";
 import ruralRoadObservations from "./_lib/handlers/rural-road-observations.js";
+import ruralWaterObservations from "./_lib/handlers/rural-water-observations.js";
+import ruralWaterFunctionalityReviews from "./_lib/handlers/rural-water-functionality-reviews.js";
 
 import pensionFamilyTransition from "./_lib/handlers/pension-family-transition.js";
 
@@ -348,6 +350,8 @@ const baseHandlers = {
   "footpath-resolution": footpathResolution,
   "rural-road-source-reviews": ruralRoadSourceReviews,
   "rural-road-observations": ruralRoadObservations,
+  "rural-water-observations": ruralWaterObservations,
+  "rural-water-functionality-reviews": ruralWaterFunctionalityReviews,
 
   "pension-family-transition": pensionFamilyTransition,
 
@@ -944,6 +948,8 @@ export function createApiDispatcher({
     try {
       if (routeHandler === ruralRoadSourceReviews) return await ruralRoadSourceReviews(req, res);
       if (routeHandler === ruralRoadObservations) return await ruralRoadObservations(req, res);
+      if (routeHandler === ruralWaterObservations) return await ruralWaterObservations(req, res);
+      if (routeHandler === ruralWaterFunctionalityReviews) return await ruralWaterFunctionalityReviews(req, res);
       if (routeHandler === municipalChecklists) return await municipalChecklists(req, res);
 
       if (routeHandler === tenderTimeline) return await tenderTimeline(req, res);
