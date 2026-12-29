@@ -54,9 +54,15 @@ export const ROUTE_PATTERNS = [
   '/services/ward-budget-proposal',
   '/ward-budget',
   '/ward-budget/:id',
+
+  '/street-vendor-dispute-planner',
+  '/vendor-survey-dispute',
+  '/services/street-vendor-dispute-planner',
+
   '/market-fire-safety-tracker',
   '/local-market-fire-safety',
   '/services/market-fire-safety-tracker',
+
   '/services/:id',
   '/acronyms',
   '/eligibility',

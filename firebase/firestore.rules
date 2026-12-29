@@ -934,6 +934,17 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+
+    // Street Vendor Certificate, Vending Zone and Survey Record Dispute Planner (#4334): server API only.
+    // Private vendor drafts remain strictly browser-local per user scope (zero Aadhaar, phone, bank details, or raw files).
+    match /vendorDisputeSourceReviews/{recordId} {
+      allow read, write: if false;
+    }
+    match /vendorDisputeCorrections/{receiptCode} {
+      allow read, write: if false;
+    }
+    match /vendorDisputeReviewAudit/{auditId} {
+
     // Local Market Fire Safety Inspection & Corrective Action Transparency Tracker (#4335): server API only.
     // Private community drafts and redacted evidence metadata stay browser-local per user scope.
     match /marketFireSafetyReviews/{recordId} {
@@ -943,6 +954,7 @@ service cloud.firestore {
       allow read, write: if false;
     }
     match /marketFireSafetyAudit/{auditId} {
+
       allow read, write: if false;
     }
 

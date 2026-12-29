@@ -310,6 +310,11 @@ const PATH_ALIASES = {
     '/vendor-hygiene-training',
     '/street-food-municipal-support',
   ],
+  '/street-vendor-dispute-planner': [
+    '/street-vendor-dispute-planner',
+    '/vendor-survey-dispute',
+    '/services/street-vendor-dispute-planner',
+  ],
   '/urban-tree-census-register': [
     '/urban-tree-census-register',
     '/tree-census-register',
@@ -721,6 +726,7 @@ const EXPLORE_LINKS = [
   { to: '/disability-benefit-simulator', labelKey: 'nav.disabilitySimulator', fallback: 'Disability Benefit Simulator', icon: HeartHandshake },
   { to: '/dark-patterns-workspace', label: 'Dark Patterns & Consumer Redressal', icon: Scale },
   { to: '/street-vendor-workspace', label: 'Street Vendor Rights & TVC', icon: Store },
+  { to: '/street-vendor-dispute-planner', labelKey: 'nav.streetVendorDisputePlanner', fallback: 'Street Vendor Dispute Planner', icon: Store },
   { to: '/municipal-hawker-stall-allocation-notice-guide', label: 'Municipal Hawker Market Stall Allocation Notice Verification', icon: Store },
   { to: '/rte-quota-workspace', label: 'RTE Quota & Child Rights', icon: GraduationCap },
   { to: '/evidence-dossier', label: 'Evidence Dossier & Integrity', icon: FolderLock },
@@ -2458,6 +2464,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({
                 to: '/street-vendor-workspace',
                 label: 'Street Vendor Rights & TVC',
+                icon: Store,
+              })}
+              {renderNavLink({
+                to: '/street-vendor-dispute-planner',
+                activeTarget: '/street-vendor-dispute-planner',
+                label: t('nav.streetVendorDisputePlanner', 'Street Vendor Dispute Planner'),
                 icon: Store,
               })}
 

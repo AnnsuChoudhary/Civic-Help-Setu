@@ -508,6 +508,7 @@ const ElectricityConsumerWorkspace = lazy(() => import('./pages/ElectricityConsu
 const CatalogueVisualQaWorkspace = lazy(() => import('./pages/CatalogueVisualQaWorkspace'));
 const GovernmentAppointmentReschedulingWorkspace = lazy(() => import('./pages/GovernmentAppointmentReschedulingWorkspace'));
 const StreetVendorWorkspace = lazy(() => import('./pages/StreetVendorWorkspace'));
+const StreetVendorDisputePlannerPage = lazy(() => import('./pages/StreetVendorDisputePlannerPage'));
 const HawkerStallAllocationGuide = lazy(() => import('./pages/HawkerStallAllocationGuide'));
 const StreetVendorSimulatorPage = lazy(() => import('./pages/StreetVendorSimulatorPage'));
 const DarkPatternsWorkspace = lazy(() => import('./pages/DarkPatternsWorkspace'));
@@ -1448,6 +1449,9 @@ function AppRoot() {
                             <Route path="/drip-pricing-audit" element={<DarkPatternsWorkspace />} />
                             <Route path="/ccpa-redressal" element={<DarkPatternsWorkspace />} />
                             <Route path="/street-vendor-workspace" element={<StreetVendorWorkspace />} />
+                            <Route path="/street-vendor-dispute-planner" element={<StreetVendorDisputePlannerPage />} />
+                            <Route path="/vendor-survey-dispute" element={<StreetVendorDisputePlannerPage />} />
+                            <Route path="/services/street-vendor-dispute-planner" element={<StreetVendorDisputePlannerPage />} />
                             <Route path="/street-vendor-hygiene-directory" element={<StreetFoodHygieneDirectoryPage />} />
                             <Route path="/vendor-hygiene-training" element={<StreetFoodHygieneDirectoryPage />} />
                             <Route path="/street-food-municipal-support" element={<StreetFoodHygieneDirectoryPage />} />
