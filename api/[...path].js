@@ -183,6 +183,7 @@ import apprenticeshipDisputeReview from "./_lib/handlers/apprenticeship-dispute-
 import foodInspectionTracker from "./_lib/handlers/food-safety-inspection-tracker.js";
 
 import waterQualityNavigator from "./_lib/handlers/drinking-water-quality-navigator.js";
+import diagnosticPriceComparison from "./_lib/handlers/diagnostic-price-comparison.js";
 import schoolMealOversight from "./_lib/handlers/school-meal-oversight.js";
 import schoolMealInspectionRegister from "./_lib/handlers/school-meal-inspection-register.js";
 import sewerOverflow from "./_lib/handlers/sewer-overflow-reporting.js";
@@ -361,6 +362,7 @@ const baseHandlers = {
   "food-safety-inspection-tracker": foodInspectionTracker,
 
   "drinking-water-quality-navigator": waterQualityNavigator,
+  "diagnostic-price-comparison": diagnosticPriceComparison,
   "school-meal-oversight": schoolMealOversight,
   "school-meal-inspection-register": schoolMealInspectionRegister,
   "sewer-overflow-reporting": sewerOverflow,
@@ -942,6 +944,8 @@ export function createApiDispatcher({
     }
 
     try {
+      // Private evidence and review data must bypass shared caches and replay storage.
+      if (routeHandler === diagnosticPriceComparison) return await diagnosticPriceComparison(req, res);
       if (routeHandler === ruralRoadSourceReviews) return await ruralRoadSourceReviews(req, res);
       if (routeHandler === ruralRoadObservations) return await ruralRoadObservations(req, res);
       if (routeHandler === municipalChecklists) return await municipalChecklists(req, res);
