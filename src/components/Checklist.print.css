@@ -1,0 +1,100 @@
+/* Print only the checklist content and retain a readable, ink-friendly layout. */
+@media print {
+  .cl-root {
+    color: #111 !important;
+    background: #fff !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 10.5pt !important;
+    line-height: 1.45 !important;
+    break-inside: auto;
+  }
+  .cl-root .cl-toolbar,
+  .cl-root .cl-status,
+  .cl-root .cl-storage-note,
+  .cl-root .cl-resume-banner,
+  .cl-root .cl-alert,
+  .cl-root .cl-actions,
+  .cl-root button,
+  .cl-root [role="button"],
+  .navbar,
+  .nav-bar,
+  .sidebar,
+  nav,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  .cl-root .cl-header-meta {
+    display: block !important;
+    margin: 0 0 0.5rem !important;
+    padding: 0 0 0.4rem !important;
+    border-bottom: 1px solid #777 !important;
+  }
+  .cl-root .cl-progress,
+  .cl-root .cl-remaining,
+  .cl-root .cl-text,
+  .cl-root .cl-state {
+    color: #111 !important;
+  }
+  .cl-root .cl-list {
+    display: grid !important;
+    gap: 0.35rem !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+  }
+  .cl-root .cl-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border: 1px solid #999 !important;
+    border-inline-start: 3px solid #444 !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    color: #111 !important;
+  }
+  .cl-root .cl-label {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 0.5rem !important;
+    padding: 0.45rem 0.55rem !important;
+  }
+  .cl-root input[type="checkbox"] {
+    appearance: auto !important;
+    -webkit-appearance: checkbox !important;
+    width: 0.9rem !important;
+    height: 0.9rem !important;
+    margin: 0.15rem 0 0 !important;
+    print-color-adjust: exact;
+  }
+  .cl-root .cl-box { display: none !important; }
+  .cl-root .cl-text {
+    flex: 1 1 auto !important;
+    font-size: 10pt !important;
+    line-height: 1.4 !important;
+    overflow-wrap: anywhere !important;
+  }
+  .cl-root .cl-state {
+    border: 1px solid #777 !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    font-size: 8pt !important;
+  }
+  .cl-root .req-note,
+  .cl-root .req-explain {
+    color: #333 !important;
+  }
+  .cl-root a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 8pt;
+    overflow-wrap: anywhere;
+  }
+  .cl-root * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
