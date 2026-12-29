@@ -146,3 +146,15 @@
     display: none;
   }
 }
+
+@media print {
+  .vector-support .container:has(.vector-plan[data-reviewed='true']) > :not(.vector-log),
+  .vector-support .vector-log:has(.vector-plan[data-reviewed='true']) > :not(.vector-plan),
+  .vector-support .vector-plan[data-reviewed='true'] > :not(pre) {
+    display: none;
+  }
+  .vector-support .vector-plan[data-reviewed='true'] {
+    border: 0;
+    padding: 0;
+  }
+}

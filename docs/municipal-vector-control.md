@@ -31,3 +31,21 @@ Entries stay in page memory. A downloaded version 1 JSON file holds one site, ar
 ## Verification snapshot
 
 On base b9facdaf5 the targeted 10 suites passed 72 tests. Chrome with a simulated review endpoint showed no tracker overflow at the three widths above and no scoped axe violations in the reviewed state. The original base and feature build both fail parsing SkipToContent.jsx and NearbyOffices.jsx. A diagnostic build with those two files worked around only in a temporary copy produced 8.58 kB gzip Navigator JS and 0.89 kB gzip CSS. This excludes shared dependencies. Repeat against the repaired base and a staging Clerk and Firestore deployment before release.
+
+## Issue #4304 extension
+
+The existing Learn route, category-guide link, six source records, local PNG preview and municipal review handler already covered reporting and repeat-site tracking. At commit f56b19148 the event list could not distinguish a fogging request, a checklist could not be saved ahead of a first observation, and resetting resource filters removed the selected site from view. This extension uses those existing entry points and data owners.
+
+- A resident can record **Fogging requested** alongside inspection and source-reduction requests. It opens the city's follow-up reference. Only an observation contributes to the repeat-day count. A request carries no inference about treatment, municipal action or the condition of the site.
+- The checklist can be reviewed and downloaded with the site's citations before the first event. A resident can dispute the suggested follow-up privately, correct events and edit the summary text. A separate public project-issue link allows a maintainer to review a classification using an invented example. Following the link sends no draft fields.
+- The catalogue config defines each municipality's display name, authority and allowed hosts. TN and MH are compatibility keys for Chennai and Mumbai only. Give additional cities distinct keys. State, central and district intake routes have no verified listings in this directory. Institutional premises can also consult their facilities team.
+- A stale, disputed or unavailable review leaves the reference and its status visible while withholding the catalogue's published claim. Maintainers continue to use the existing server-authorized review and Git source-correction process.
+- The site file format is now version 2. It adds a list of checklist IDs and the resident's assessment. Version 1 files restore with no checked items and an unreviewed assessment. A restored draft uses the current catalogue for citations. Editable wording goes into the reviewed text download and printout. The JSON draft contains the structured fields for further editing. No database backfill is needed. An older client can still use version 1 files but cannot restore version 2. Keep a reviewed text copy before rolling the feature back.
+
+### Additional manual checks
+
+1. Open a city and check one preparation item before adding any events. Review the summary, save a draft, restore it in a fresh session and check the citations and checklist.
+2. Record a fogging request followed by a reported action and a later observation. Expect the request to add zero observation days and the later observation to prompt reinspection.
+3. Select a site, narrow the resource search, then reset the filters. Expect all resources to return and the same site to remain open. Check the city on the summary.
+4. Dispute the suggested follow-up and change the summary wording. Check that copy, print and download require a fresh review and that the printed site summary contains the city-specific source references.
+5. Simulate a failed or pending review. Expect the original-source link and review warning, with no checked-source claim.

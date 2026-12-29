@@ -1,4 +1,17 @@
 {
+  "vectorControl": {
+    "back": "All learning tools",
+    "title": "Mosquito control and repeat sites",
+    "place": "Municipality",
+    "topic": "Category",
+    "reset": "Reset filters",
+    "checklist": "Preparation checklist",
+    "assessment": "Your assessment of the suggested follow-up",
+    "editSummary": "Edit summary wording",
+    "print": "Print summary",
+    "fogging": "Fogging requested",
+    "tracker": "Private site tracker"
+  },
   "workerWelfareJourney": {
     "navLabel": "Worker Welfare Pathway Guide",
     "eyebrow": "Worker registration and welfare",
