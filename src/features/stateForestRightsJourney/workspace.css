@@ -1,0 +1,14 @@
+.sfr-shell { max-width: 65rem; margin: 0 auto; padding: 1rem; color: var(--text-primary, #172033); }
+.sfr-panel, .sfr-card { border: 1px solid var(--border-main, #8794a5); border-radius: .7rem; background: var(--bg-card, #fff); padding: clamp(.85rem, 3vw, 1.5rem); margin: 1rem 0; }
+.sfr-card { border-left: .3rem solid #287386; }
+.sfr-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .85rem; align-items: start; }
+.sfr-shell label { display: grid; gap: .3rem; font-weight: 600; }
+.sfr-shell input:not([type=checkbox]), .sfr-shell select { box-sizing: border-box; width: 100%; min-height: 2.7rem; padding: .45rem; border: 1px solid #788496; border-radius: .3rem; background: var(--bg-card, #fff); color: inherit; font: inherit; }
+.sfr-shell .sfr-check { display: flex; gap: .55rem; align-items: baseline; font-weight: 400; margin: .5rem 0; }
+.sfr-shell input[type=checkbox] { width: 1.15rem; height: 1.15rem; flex: 0 0 auto; }
+.sfr-shell fieldset { border: 1px solid #8794a5; border-radius: .4rem; margin: .75rem 0; min-width: 0; }
+.sfr-shell button { font: inherit; color: #fff; background: #164e63; border: 1px solid #164e63; border-radius: .35rem; padding: .55rem .85rem; margin: .35rem .35rem .35rem 0; cursor: pointer; }
+.sfr-shell button:disabled { opacity: .65; cursor: not-allowed; }
+.sfr-shell a { color: var(--link-color, #075a87); text-decoration: underline; overflow-wrap: anywhere; }
+.sfr-shell :focus-visible { outline: 3px solid #b45309; outline-offset: 3px; }
+.sfr-warning { border-left: .25rem solid #a16207; padding-left: .7rem; }

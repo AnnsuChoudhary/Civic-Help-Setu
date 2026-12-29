@@ -10,6 +10,8 @@ describe('RabiesPepCalculatorCard', () => {
     expect(html).toContain('Category I (No Exposure)');
     expect(html).toContain('Category II (Minor Exposure)');
     expect(html).toContain('Category III (Severe Exposure)');
+    expect(html).toContain('aria-pressed="true"');
+    expect(html).toContain('>Selected</span>');
   });
 
   it('renders Category III RIG calculation and vaccination schedule', () => {

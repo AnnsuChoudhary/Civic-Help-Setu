@@ -41,6 +41,13 @@ describe('category icon resilience', () => {
     expect(resolveServiceCategoryIcon(category)).toBe(expected);
   });
 
+  it('uses a consistent square frame for the default category icon', () => {
+    const html = renderToStaticMarkup(<ServiceCategoryIcon category="Health" />);
+    expect(html).toContain('width:16px');
+    expect(html).toContain('height:16px');
+    expect(html).toContain('justify-content:center');
+  });
+
   it('keeps icon markup compact for category pills', () => {
     const html = renderToStaticMarkup(<ServiceCategoryIcon category="Transport" size={14} />);
     expect(html).toContain('width="14"');
