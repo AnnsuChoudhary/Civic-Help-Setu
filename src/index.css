@@ -2498,6 +2498,11 @@ main :where([role="note"],[role="alert"],[class*="warning-callout"],[class*="inf
   border: 1px solid rgba(245, 158, 11, 0.35);
   color: var(--text-primary);
 }
+/* Document previews keep captions readable and visually attached to the preview. */
+main figure { min-width: 0; }
+main figure figcaption { margin-top: 0.55rem; padding-inline: 0.2rem; max-width: 72ch; color: var(--text-secondary, #a1a1aa); font-size: 0.9rem; line-height: 1.55; overflow-wrap: anywhere; }
+main figure :where(img,video,iframe) { display: block; max-width: 100%; }
+
 .toilet-reporter-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
