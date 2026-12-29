@@ -91,6 +91,7 @@ const UTILITY_LINKS = [
   { to: '/public-health-insurance-guide', label: 'Disability Public Health & Insurance Guide' },
   { to: '/disability-tax-deduction', label: 'Disability Tax Deduction Assistant' },
   { to: '/public-works-tracker', label: 'Public Works Milestone Tracker' },
+  { to: '/learn/contractor-safety-register', label: 'Public works contractor safety incident and corrective action register' },
   { to: '/road-excavation-tracker', label: 'Road Excavation Permit and Post-Work Restoration Compliance Tracker' },
   { to: '/public-toilet-audit-network', label: 'Public Toilet Availability, Accessibility & Maintenance Audit Network' },
   { to: '/parking-fee-dispute', label: 'Municipal Parking Fee Dispute & Digital Receipt Verification Assistant' },
