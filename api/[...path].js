@@ -181,6 +181,7 @@ import foodInspectionTracker from "./_lib/handlers/food-safety-inspection-tracke
 
 import waterQualityNavigator from "./_lib/handlers/drinking-water-quality-navigator.js";
 import schoolMealOversight from "./_lib/handlers/school-meal-oversight.js";
+import schoolMealInspectionRegister from "./_lib/handlers/school-meal-inspection-register.js";
 import sewerOverflow from "./_lib/handlers/sewer-overflow-reporting.js";
 import streetlightMonitor from "./_lib/handlers/streetlight-repair-monitor.js";
 import roadExcavation from "./_lib/handlers/road-excavation-tracker.js";
@@ -355,6 +356,7 @@ const baseHandlers = {
 
   "drinking-water-quality-navigator": waterQualityNavigator,
   "school-meal-oversight": schoolMealOversight,
+  "school-meal-inspection-register": schoolMealInspectionRegister,
   "sewer-overflow-reporting": sewerOverflow,
   "streetlight-repair-monitor": streetlightMonitor,
   "road-excavation-tracker": roadExcavation,
@@ -814,6 +816,7 @@ export function createApiDispatcher({
       "ai-hallucination-reports",
       "agent-memory-scope",
       "anganwadi-supply-monitor",
+      "school-meal-inspection-register",
       "agent-approval-inbox",
       "grievance-department-routing",
       "complaint-triage",

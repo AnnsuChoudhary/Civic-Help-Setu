@@ -125,6 +125,7 @@
     "parkingFeeDispute": "Parking Fee & Receipt Check",
     "pdsEposCaseBuilder": "PDS ePoS & Ration Denial",
     "anganwadiSupplyNavigator": "Anganwadi Service & Nutrition Navigator",
+    "schoolMealInspectionRegister": "School Meal Inspection Register",
     "schoolMealOversight": "School Midday Meal Oversight",
     "footpathResolution": "Footpath & Walking Route Planner",
     "pensionFamilyTransition": "Pension Family Benefit Transition",
@@ -1378,6 +1379,16 @@
     "title": "Community Pond Encroachment Complaint Evidence & Restoration Follow-Up",
     "subtitle": "Organize public records, authority-specific checklists, dated factual observations, and a redacted printable follow-up summary.",
     "disclaimer": "Independent civic-information guide — not a government authority. Does not file complaints, verify live case status, or guarantee outcomes."
+  },
+  "schoolMealInspectionRegister": {
+    "title": "Public Government School Meal Quality Inspection and Corrective Action Register",
+    "subtitle": "Auditable register for published school meal inspection summaries, food-safety observations, corrective actions with owners and due dates, follow-up visits, and separated community observations.",
+    "tabs": {
+      "register": "1. Inspection Register",
+      "community": "2. Community Observations & Moderation",
+      "evidence": "3. Private Evidence, Reminders & Export",
+      "audit": "4. Aggregation & Audit History"
+    }
   },
   "schoolMealOversight": {
     "eyebrow": "PM POSHAN / School Meal Oversight Workspace",
