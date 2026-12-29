@@ -2872,6 +2872,12 @@ p, span, h1, h2, h3, h4, h5, h6, li, dt, dd, td, th {
 }
 
 
+/* Wide embedded material stays within the viewport and can scroll locally when needed. */
+main :where(iframe,embed,object,video,canvas,pre,table) { max-width: 100%; }
+main :where(iframe,embed,object,video,canvas) { min-width: 0; }
+main pre, main .table-responsive, main [role="region"][aria-label*="table"] { overflow-x: auto; overscroll-behavior-inline: contain; }
+main :where(img,svg,canvas) { height: auto; }
+
 /* Consistent keyboard focus for links, controls, and custom tab stops (#4171). */
 a:focus-visible {
   text-decoration: underline !important;
