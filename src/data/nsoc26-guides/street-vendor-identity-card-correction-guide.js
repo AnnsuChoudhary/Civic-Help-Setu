@@ -1,4 +1,4 @@
-{
+export default {
   "id": "street-vendor-identity-card-correction-guide",
   "title": "[NSOC26][level2][feature] Street vendor identity card correction guide",
   "summary": "A citizen-facing guide to street vendor identity card correction, with clear local authority checks, evidence preparation and official follow-up.",
