@@ -112,9 +112,9 @@ it('shows official links, offline feedback, a removable entry and language contr
 
 describe('noise case-log import guidance', () => {
   it('explains that the file picker restores a local JSON backup, not evidence media', () => {
-    const html = renderToStaticMarkup(<NoiseCases />);
-    expect(html).toContain('previously exported JSON case-log backup');
-    expect(html).toContain('does not accept audio, video or photo evidence');
-    expect(html).toContain('aria-describedby="noise-cases-import-help"');
+    render(<MemoryRouter><NoiseCases /></MemoryRouter>);
+    expect(screen.getByText(/previously exported JSON case-log backup/i)).toBeTruthy();
+    expect(screen.getByText(/does not accept audio, video or photo evidence/i)).toBeTruthy();
+    expect(screen.getByLabelText(/Replace log with local JSON draft/i).getAttribute('aria-describedby')).toBe('noise-cases-import-help');
   });
 });
