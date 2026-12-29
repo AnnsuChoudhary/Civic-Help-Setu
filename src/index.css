@@ -2891,6 +2891,13 @@ summary:focus-visible,
 }
 
 /* Keep focused controls legible without relying on hover or color changes. */
+/* Printed service contacts retain readable labels and useful contact details. */
+@media print {
+  main [class*="helpline"], main [class*="official-contact"], main [class*="contact-section"] { break-inside: avoid; color: #111 !important; background: transparent !important; border: 1px solid #777 !important; box-shadow: none !important; }
+  main [class*="helpline"] a, main [class*="official-contact"] a, main [class*="contact-section"] a { color: #111 !important; text-decoration: underline !important; overflow-wrap: anywhere; }
+  main [class*="helpline"] :where(h2,h3,h4), main [class*="official-contact"] :where(h2,h3,h4) { color: #111 !important; }
+}
+
 .input-field:focus-visible {
   outline: 3px solid var(--focus-ring, #7dd3fc);
   outline-offset: 3px;
