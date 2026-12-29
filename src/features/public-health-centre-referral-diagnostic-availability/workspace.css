@@ -172,6 +172,30 @@
   cursor: pointer;
 }
 .empty { padding: .9rem; border: 1px dashed #cbd5df; border-radius: 10px; }
+.comparison-filters,
+.comparison-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: .9rem; }
+.comparison-group { margin-top: 1rem; }
+.comparison-record { min-width: 0; padding: 1rem; border: 1px solid #dce5ed; border-radius: 12px; background: #f8fafc; }
+.comparison-record h4 { margin-top: 0; }
+.comparison-record p,
+.source-meta { overflow-wrap: anywhere; }
+.published-price { font-size: 1.1rem; }
+.stale-notice { padding: .65rem; border-left: 4px solid #9a5b00; background: #fff7e6; color: #633900; }
+.button-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: .6rem .9rem;
+  border: 1px solid #276b8d;
+  border-radius: 9px;
+  color: #276b8d;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.summary-confirm { display: flex; align-items: flex-start; gap: .6rem; }
+.summary-confirm input { flex: 0 0 auto; margin-top: .25rem; }
+.summary-review > .summary-print { display: none; }
+.actions button:disabled { opacity: .55; cursor: not-allowed; }
 .panel textarea { min-height: 120px; resize: vertical; }
 .sr-only {
   position: absolute;
@@ -207,4 +231,11 @@
   .civic-workspace { padding: 0; }
   .panel,
   .civic-hero { box-shadow: none; break-inside: avoid; }
+  .summary-review .summary-print { display: none; }
+  body.diagnostic-summary-print .civic-workspace > :not(.workspace-grid) { display: none !important; }
+  body.diagnostic-summary-print .workspace-grid > :not(.workspace-main) { display: none !important; }
+  body.diagnostic-summary-print .workspace-main > :not(:last-child) { display: none !important; }
+  body.diagnostic-summary-print .workspace-main > .panel:last-child > :not(.summary-review) { display: none !important; }
+  body.diagnostic-summary-print .summary-review > :not(.summary-print) { display: none !important; }
+  body.diagnostic-summary-print .summary-review[data-reviewed='true'] .summary-print { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
 }

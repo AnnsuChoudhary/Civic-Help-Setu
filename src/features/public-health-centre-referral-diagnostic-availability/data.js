@@ -1,8 +1,8 @@
 export const FEATURE = {
   "slug": "public-health-centre-referral-diagnostic-availability",
-  "title": "Public Health Centre Referral Slip and Diagnostic Service Availability Guide",
-  "summary": "A public-health-centre preparation guide for referral slips, diagnostic service information, sample collection and report retrieval.",
-  "warning": "This workspace does not confirm live diagnostic availability, interpret results or provide medical advice. Confirm current services, sample collection instructions and clinical questions with the health facility or authorised health worker. Do not upload referral slips, reports or patient identifiers.",
+  "title": "Diagnostic Test Price and Public Facility Availability Comparison Portal",
+  "summary": "Compare diagnostic test names and published prices at public facilities, then check current availability and eligibility directly with the facility.",
+  "warning": "Published facility listings and prices can be stale. A listing does not confirm availability today, eligibility, appointment access or the exact test panel. Confirm current details with the public facility or authorised health worker. This portal does not recommend tests or interpret results. Do not enter patient identifiers or health information, and do not upload clinical documents.",
   "groups": [
     "Facility and referral jurisdiction",
     "Referral slip and service scope",
@@ -14,121 +14,121 @@ export const FEATURE = {
     {
       "id": "check-1",
       "group": "Facility and referral jurisdiction",
-      "label": "Identify the competent authority, service owner and jurisdiction for public health centre, PHC/CHC and referral facility jurisdiction.",
+      "label": "Select a state or district and identify the public facility responsible for the published listing.",
       "required": true
     },
     {
       "id": "check-2",
       "group": "Facility and referral jurisdiction",
-      "label": "Locate the current official portal, prescribed form, schedule or notice for public health centre, PHC/CHC and referral facility jurisdiction; record its publication and effective dates.",
+      "label": "Check that the issuing authority and facility name match the official page.",
       "required": true
     },
     {
       "id": "check-3",
       "group": "Facility and referral jurisdiction",
-      "label": "Check the applicable eligibility, document, deadline or facility-specific requirements for public health centre, PHC/CHC and referral facility jurisdiction; distinguish mandatory rules from general guidance.",
+      "label": "Record the official source title, jurisdiction and URL for the listed facility.",
       "required": true
     },
     {
       "id": "check-4",
       "group": "Facility and referral jurisdiction",
-      "label": "Record the official source title, HTTPS URL and last-verified date for public health centre, PHC/CHC and referral facility jurisdiction; mark unavailable details unverified.",
+      "label": "Check the publication or last-updated date shown on the facility source.",
       "required": true
     },
     {
       "id": "check-5",
       "group": "Referral slip and service scope",
-      "label": "Identify the competent authority, service owner and jurisdiction for referral slip fields, issuing clinician and receiving facility instructions.",
+      "label": "Confirm with the facility whether a referral is required for the listed service.",
       "required": true
     },
     {
       "id": "check-6",
       "group": "Referral slip and service scope",
-      "label": "Locate the current official portal, prescribed form, schedule or notice for referral slip fields, issuing clinician and receiving facility instructions; record its publication and effective dates.",
+      "label": "Ask the receiving facility which department handles the clinician-recommended test.",
       "required": true
     },
     {
       "id": "check-7",
       "group": "Referral slip and service scope",
-      "label": "Check the applicable eligibility, document, deadline or facility-specific requirements for referral slip fields, issuing clinician and receiving facility instructions; distinguish mandatory rules from general guidance.",
+      "label": "Check any referral or eligibility conditions directly with the facility.",
       "required": true
     },
     {
       "id": "check-8",
       "group": "Referral slip and service scope",
-      "label": "Record the official source title, HTTPS URL and last-verified date for referral slip fields, issuing clinician and receiving facility instructions; mark unavailable details unverified.",
+      "label": "Do not infer patient eligibility from a listing or price.",
       "required": true
     },
     {
       "id": "check-9",
       "group": "Diagnostics and collection details",
-      "label": "Identify the competent authority, service owner and jurisdiction for published diagnostic tests, eligibility, preparation and sample collection schedule.",
+      "label": "Compare the facility-listed test wording with the test named by the clinician.",
       "required": true
     },
     {
       "id": "check-10",
       "group": "Diagnostics and collection details",
-      "label": "Locate the current official portal, prescribed form, schedule or notice for published diagnostic tests, eligibility, preparation and sample collection schedule; record its publication and effective dates.",
+      "label": "Check whether the listed test panel includes the components you were told to ask about.",
       "required": true
     },
     {
       "id": "check-11",
       "group": "Diagnostics and collection details",
-      "label": "Check the applicable eligibility, document, deadline or facility-specific requirements for published diagnostic tests, eligibility, preparation and sample collection schedule; distinguish mandatory rules from general guidance.",
+      "label": "Record the published price and the date shown beside it.",
       "required": true
     },
     {
       "id": "check-12",
       "group": "Diagnostics and collection details",
-      "label": "Record the official source title, HTTPS URL and last-verified date for published diagnostic tests, eligibility, preparation and sample collection schedule; mark unavailable details unverified.",
+      "label": "Confirm the current price and any additional charges with the facility.",
       "required": true
     },
     {
       "id": "check-13",
       "group": "Report retrieval and follow-up",
-      "label": "Identify the competent authority, service owner and jurisdiction for report retrieval channel, expected publication notices and authorised follow-up.",
+      "label": "Ask whether the test is currently being collected at the facility.",
       "required": true
     },
     {
       "id": "check-14",
       "group": "Report retrieval and follow-up",
-      "label": "Locate the current official portal, prescribed form, schedule or notice for report retrieval channel, expected publication notices and authorised follow-up; record its publication and effective dates.",
+      "label": "Confirm collection hours, appointment needs and sample instructions directly.",
       "required": true
     },
     {
       "id": "check-15",
       "group": "Report retrieval and follow-up",
-      "label": "Check the applicable eligibility, document, deadline or facility-specific requirements for report retrieval channel, expected publication notices and authorised follow-up; distinguish mandatory rules from general guidance.",
+      "label": "Ask the facility how and when reports can be retrieved.",
       "required": true
     },
     {
       "id": "check-16",
       "group": "Report retrieval and follow-up",
-      "label": "Record the official source title, HTTPS URL and last-verified date for report retrieval channel, expected publication notices and authorised follow-up; mark unavailable details unverified.",
+      "label": "Keep any official receipt or reference privately for follow-up.",
       "required": true
     },
     {
       "id": "check-17",
       "group": "Patient privacy and source review",
-      "label": "Identify the competent authority, service owner and jurisdiction for official contact, grievance route, source freshness and patient-data protection.",
+      "label": "Treat a published listing as historical information when its review date is stale.",
       "required": true
     },
     {
       "id": "check-18",
       "group": "Patient privacy and source review",
-      "label": "Locate the current official portal, prescribed form, schedule or notice for official contact, grievance route, source freshness and patient-data protection; record its publication and effective dates.",
+      "label": "Report a stale or changed source using its public record ID only.",
       "required": true
     },
     {
       "id": "check-19",
       "group": "Patient privacy and source review",
-      "label": "Check the applicable eligibility, document, deadline or facility-specific requirements for official contact, grievance route, source freshness and patient-data protection; distinguish mandatory rules from general guidance.",
+      "label": "Keep patient identifiers and clinical records out of notes and exports.",
       "required": false
     },
     {
       "id": "check-20",
       "group": "Patient privacy and source review",
-      "label": "Record the official source title, HTTPS URL and last-verified date for official contact, grievance route, source freshness and patient-data protection; mark unavailable details unverified.",
+      "label": "Recheck the official source before travel or payment.",
       "required": false
     }
   ],
