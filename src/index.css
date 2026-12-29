@@ -2921,6 +2921,12 @@ main :where(dd,[class*="metadata-value"],[class*="meta-value"]) { color: var(--t
 }
 
 
+/* Disabled form controls must not imply that they can be activated. */
+main :where(button,input,select,textarea,[role="button"]):disabled,
+main :where(button,input,select,textarea,[role="button"])[aria-disabled="true"] { cursor: not-allowed; opacity: 0.58; box-shadow: none; filter: saturate(0.55); }
+main :where(button,input,select,textarea,[role="button"]):disabled:hover,
+main :where(button,input,select,textarea,[role="button"])[aria-disabled="true"]:hover { transform: none; }
+
 /* Explicit text supplements the active navigation colour and marker. */
 /* External official references are identifiable without relying on colour alone. */
 main a[href^="https://"]:not([href*="civic-help-setu"]):not([class*="button"]) { text-decoration-thickness: 1px; text-underline-offset: 0.18em; overflow-wrap: anywhere; }
