@@ -1,0 +1,7 @@
+.guide-workspace__citizen-heading,.guide-workspace__official-heading{display:grid;gap:.3rem;margin-bottom:.45rem}
+.guide-workspace__citizen-heading{padding:.75rem .85rem;border-inline-start:4px solid #2563eb;border-radius:.5rem;background:#eff6ff;color:#1e3a8a}
+.guide-workspace__official-heading{padding:.75rem .85rem;border-inline-start:4px solid #047857;border-radius:.5rem;background:#ecfdf5;color:#064e3b}
+.guide-workspace__type-label{font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.guide-workspace__citizen-heading h2,.guide-workspace__official-heading h2{margin:0}
+.guide-workspace__citizen-heading + p{line-height:1.55}
+@media(prefers-contrast:more){.guide-workspace__citizen-heading,.guide-workspace__official-heading{border:2px solid currentColor}}
