@@ -970,6 +970,17 @@ service cloud.firestore {
     match /trafficSignalSafetyAudit/{auditId} {
 
 
+    // Government Hospital Queue Transparency & Appointment Access Navigator (#4301): server API only.
+    // Private visitor drafts remain strictly browser-local per user scope (zero patient PII, Aadhaar, ABHA, MRN, or raw files).
+    match /hospitalQueueNavigatorReviews/{recordId} {
+      allow read, write: if false;
+    }
+    match /hospitalQueueNavigatorCorrections/{receiptCode} {
+      allow read, write: if false;
+    }
+    match /hospitalQueueNavigatorAudit/{auditId} {
+
+
     // Traffic E-Challan Evidence Review & Grievance Preparation Workspace (#4299 / #4319): server API only.
     // Private citizen drafts stay browser-local per user scope (zero Aadhaar, contacts, payment credentials, or raw files).
     match /challanSourceReviews/{recordId} {
@@ -979,6 +990,20 @@ service cloud.firestore {
       allow read, write: if false;
     }
     match /challanReviewAudit/{auditId} {
+      allow read, write: if false;
+    }
+
+    // Public Hospital Essential Medicine Stock-Out Reporting and Substitution Guidance Directory (#4302): server API only.
+    // Private patient drafts remain strictly browser-local per user scope (zero names, UHID, ABHA, Aadhaar, or clinical records).
+    match /medicineStockoutReviews/{recordId} {
+      allow read, write: if false;
+    }
+    match /medicineStockoutCorrections/{receiptCode} {
+      allow read, write: if false;
+    }
+    match /medicineStockoutAudit/{auditId} {
+      allow read, write: if false;
+    }
 
     // Government School Building Safety and Essential Facilities Audit (#4290): server API only.
     // Private citizen drafts remain strictly browser-local per user scope (zero raw files or PII).
@@ -989,6 +1014,7 @@ service cloud.firestore {
       allow read, write: if false;
     }
     match /schoolBuildingSafetyAudit/{auditId} {
+
 
       allow read, write: if false;
     }

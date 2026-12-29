@@ -1010,21 +1010,48 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Per-user isolated public toilet 6-dimension audit checklist, neutral observation notes, editable summary, and sanitized local evidence metadata inventory (zero Aadhaar, PAN, phones, emails, passwords, OTPs, or raw image bytes)'
   },
+
+  'chs_hospital_queue_navigator_v1': {
+    owner: 'Features/HospitalQueueNavigator',
+
   'chs_traffic_signal_junction_safety_v1': {
     owner: 'Features/TrafficSignalJunctionSafety',
+
     storageType: 'localStorage',
     classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
     retention: 'Stored locally per user/guest scope; supports immediate per-user clear and full purge on consent withdrawal',
     consentRequired: true,
+
+    description: 'Per-user isolated government hospital OPD appointment channel, token/schedule checkpoint checklist, non-identifying visitor observations, and stripped-evidence metadata inventory (zero patient names, Aadhaar, ABHA, MRN/UHID, phones, emails, passwords, OTPs, or raw image bytes)'
+
+
+
     description: 'Per-user isolated time-bounded signal failure & junction arm observations, safety checks, checklist state, and stripped-evidence metadata inventory (zero Aadhaar, PAN, vehicle registration plates, phones, personal emails, passwords, OTPs, or raw image bytes)'
   },
+
   'chs_traffic_challan_review_v1': {
     owner: 'Features/TrafficChallanReviewWorkspace',
     storageType: 'localStorage',
     classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
     retention: 'Stored locally per user/guest scope; supports JSON export, immediate per-user clear, and full purge on consent withdrawal',
     consentRequired: true,
+
+
     description: 'Per-user isolated e-challan observation checklist, signage/location/payment comparison notes, editable summary, and stripped-evidence metadata inventory (zero Aadhaar, PAN, phones, emails, passwords, OTPs, bank/UPI credentials, or raw image bytes)'
+  },
+  'chs_medicine_stockout_directory_v1': {
+    owner: 'Features/MedicineStockoutDirectory',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Stored locally per user/guest scope; supports JSON export, immediate per-user clear, and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Per-user isolated hospital medicine stock-out observation checklist, substitution-boundary notes, editable summary, and stripped-evidence metadata inventory (zero patient names, Aadhaar, ABHA, UHID/MRN, phones, emails, passwords, OTPs, or raw files)'
+
+    description: 'Per-user isolated e-challan observation checklist, signage/location/payment comparison notes, editable summary, and stripped-evidence metadata inventory (zero Aadhaar, PAN, phones, emails, passwords, OTPs, bank/UPI credentials, or raw image bytes)',
+
+
+    description: 'Per-user isolated e-challan observation checklist, signage/location/payment comparison notes, editable summary, and stripped-evidence metadata inventory (zero Aadhaar, PAN, phones, emails, passwords, OTPs, bank/UPI credentials, or raw image bytes)'
+
   },
   'civicbridge_parking_dispute_draft_v1': {
     owner: 'Features/ParkingDispute',
@@ -1033,6 +1060,7 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Stored locally per user/guest scope (keyed with :userId or :guest); supports immediate clear and consent-withdrawal purge',
     consentRequired: true,
     description: 'Per-user isolated municipal parking receipt comparison draft, evidence checklist, redacted chronology, and sanitized file metadata inventory (zero Aadhaar, PAN, phones, emails, passwords, OTPs, or raw image bytes)'
+
   },
   'chs_market_fire_safety_v1': {
     owner: 'Features/MarketFireSafetyTracker',
@@ -1057,6 +1085,7 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Consent-gated local draft scoped per user/guest; supports JSON export, immediate clear, and full purge on consent withdrawal',
     consentRequired: true,
     description: 'Per-user isolated anti-ragging process state, confidentiality preference, personal reminders, sanitized evidence metadata inventory, and redacted notes (zero student/accused names, room numbers, Aadhaar, PAN, phones, emails, passwords, OTPs, or raw file bytes)'
+
   }
 };
 

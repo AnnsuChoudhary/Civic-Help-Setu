@@ -503,6 +503,7 @@ const ApprenticeshipComplianceExplorerPage = lazy(() => import('./pages/Apprenti
 const PublicChildcareExplorerPage = lazy(() => import('./pages/PublicChildcareExplorerPage'));
 const PatientRightsWorkflowPage = lazy(() => import('./pages/PatientRightsWorkflowPage'));
 const MedicinePriceControlPage = lazy(() => import('./pages/MedicinePriceControlPage'));
+const MedicineStockoutDirectoryPage = lazy(() => import('./pages/MedicineStockoutDirectoryPage'));
 const ElectricityConsumerWorkspace = lazy(() => import('./pages/ElectricityConsumerWorkspace'));
 const CatalogueVisualQaWorkspace = lazy(() => import('./pages/CatalogueVisualQaWorkspace'));
 const GovernmentAppointmentReschedulingWorkspace = lazy(() => import('./pages/GovernmentAppointmentReschedulingWorkspace'));
@@ -551,7 +552,11 @@ const AnganwadiSupplyNavigatorPage = lazy(() => import('./pages/AnganwadiSupplyN
 const SchoolMealOversightPage = lazy(() => import('./pages/SchoolMealOversightPage'));
 const SchoolMealInspectionRegisterPage = lazy(() => import('./pages/SchoolMealInspectionRegisterPage'));
 const FootpathResolutionPage = lazy(() => import('./pages/FootpathResolutionPage'));
+
+const HospitalQueueNavigatorPage = lazy(() => import('./pages/HospitalQueueNavigatorPage'));
+
 const TrafficSignalJunctionSafetyPage = lazy(() => import('./pages/TrafficSignalJunctionSafetyPage'));
+
 const RoadExcavationTrackerPage = lazy(() => import('./pages/RoadExcavationTrackerPage'));
 const PdsWeighingScaleTrackerPage = lazy(() => import('./pages/PdsWeighingScaleTrackerPage'));
 const PackagedGoodsEvidenceWorkspace = lazy(() => import('./pages/PackagedGoodsEvidenceWorkspace'));
@@ -1391,9 +1396,15 @@ function AppRoot() {
                             <Route path="/patient-rights-workflow" element={<PatientRightsWorkflowPage />} />
                             <Route path="/medical-record-access-workflow" element={<PatientRightsWorkflowPage />} />
                             <Route path="/services/patient-rights-workflow" element={<PatientRightsWorkflowPage />} />
+                            <Route path="/hospital-queue-navigator" element={<HospitalQueueNavigatorPage />} />
+                            <Route path="/government-hospital-queue-navigator" element={<HospitalQueueNavigatorPage />} />
+                            <Route path="/services/hospital-queue-navigator" element={<HospitalQueueNavigatorPage />} />
                             <Route path="/medicine-price-control" element={<MedicinePriceControlPage />} />
                             <Route path="/essential-drug-price-comparison" element={<MedicinePriceControlPage />} />
                             <Route path="/services/medicine-price-control" element={<MedicinePriceControlPage />} />
+                            <Route path="/medicine-stockout-directory" element={<MedicineStockoutDirectoryPage />} />
+                            <Route path="/hospital-medicine-stockout" element={<MedicineStockoutDirectoryPage />} />
+                            <Route path="/services/medicine-stockout-directory" element={<MedicineStockoutDirectoryPage />} />
                             <Route path="/patient-rights-charter" element={<ClinicalEstablishmentWorkspace />} />
                             <Route path="/hospital-billing-audit" element={<ClinicalEstablishmentWorkspace />} />
                             <Route path="/electricity-consumer-workspace" element={<ElectricityConsumerWorkspace />} />
