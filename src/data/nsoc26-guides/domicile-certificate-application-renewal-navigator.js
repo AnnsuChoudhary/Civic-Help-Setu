@@ -1,4 +1,4 @@
-{
+export default {
   "id": "domicile-certificate-application-renewal-navigator",
   "title": "[NSOC26][level2][feature] Domicile certificate application and renewal navigator",
   "summary": "A citizen guide to domicile certificate application and renewal, understanding local validity rules, preparing evidence and checking the official application outcome.",
