@@ -446,6 +446,7 @@ const ServiceDetails = ({ previewService = null }) => {
             </div>
 
             <div
+              className="service-detail-actions"
               style={{
                 display: 'flex',
                 flexDirection: 'column',
@@ -468,6 +469,7 @@ const ServiceDetails = ({ previewService = null }) => {
               </button>
 
               <div
+                className="service-detail-action-grid"
                 style={{
                   display: 'grid',
                   gridTemplateColumns: '1fr 1fr',
