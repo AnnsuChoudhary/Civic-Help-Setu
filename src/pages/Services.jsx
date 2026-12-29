@@ -56,6 +56,7 @@ const CHIP_LINK_STYLE = {
 };
 
 const UTILITY_LINKS = [
+  { to: '/learn/women-enterprise-grant-disclosure', label: 'Women entrepreneurship grant disclosure guide' },
   { to: '/learn/municipal-construction-debris-tracker', label: 'Construction debris permits, pickup and reporting', variant: 'button' },
   { to: '/learn/shelter-admission-continuity', label: 'Shelter admission and missing documents', variant: 'button' },
   { to: '/learn/bus-accessibility-uptime', label: 'Bus accessibility and assistance observations', variant: 'button' },
