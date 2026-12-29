@@ -18,6 +18,7 @@ import {
   queryNotices,
 } from '../../services/noticeDigestService';
 import { safeHttpUrl } from '../../utils/safeContent';
+import './PublicNoticeDigestModal.css';
 
 /**
  * Formats ISO date string to human-readable locale format
@@ -345,6 +346,7 @@ const PublicNoticeDigestModal = ({ isOpen, onClose, serviceId = null, serviceNam
 
                 {/* Key Distinctions: Publication Date vs Setu Review Date */}
                 <div
+                  className="civic-notice-metadata-row"
                   style={{
                     display: 'flex',
                     flexWrap: 'wrap',
@@ -355,14 +357,14 @@ const PublicNoticeDigestModal = ({ isOpen, onClose, serviceId = null, serviceNam
                     fontSize: '0.8rem',
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#38bdf8' }}>
+                  <div className="civic-notice-metadata-item" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#38bdf8' }}>
                     <Calendar size={15} />
                     <span>
                       <strong>Gazette Published:</strong> {formatDate(notice.gazettePublicationDate)}
                     </span>
                   </div>
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#10b981' }}>
+                  <div className="civic-notice-metadata-item" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#10b981' }}>
                     <Clock size={15} />
                     <span>
                       <strong>Civic Help Setu Reviewed:</strong> {formatDate(notice.reviewedAtDate)}
@@ -370,8 +372,18 @@ const PublicNoticeDigestModal = ({ isOpen, onClose, serviceId = null, serviceNam
                   </div>
 
                   {notice.reviewedBy && (
-                    <div style={{ color: 'var(--text-tertiary)' }}>
+                    <div className="civic-notice-metadata-item civic-notice-metadata-item--reviewer" style={{ color: 'var(--text-tertiary)' }}>
                       <span>By: {notice.reviewedBy}</span>
+                    </div>
+                  )}
+                  {notice.issuingBody && (
+                    <div className="civic-notice-metadata-item">
+                      <span><strong>Issuing body:</strong> {notice.issuingBody}</span>
+                    </div>
+                  )}
+                  {notice.referenceNumber && (
+                    <div className="civic-notice-metadata-item">
+                      <span><strong>Reference:</strong> {notice.referenceNumber}</span>
                     </div>
                   )}
                 </div>

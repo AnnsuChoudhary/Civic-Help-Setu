@@ -57,6 +57,8 @@ const CHIP_LINK_STYLE = {
 
 const UTILITY_LINKS = [
   { to: '/learn/hospital-medicine-stockout', label: 'Hospital medicine stock and procurement', variant: 'button' },
+  { to: '/learn/district-renewable-disclosure', label: 'District renewable energy asset disclosures', variant: 'button' },
+  { to: '/learn/road-blackspot-budget-outcome', label: 'Road blackspot budget and outcome monitor' },
   { to: '/accessible-shelters', label: 'Accessible emergency shelters', variant: 'button' },
   { to: '/policy-comments', label: 'Public consultation comments', variant: 'button' },
   { to: '/device-support', label: 'Assistive device repair and support', variant: 'button' },
@@ -90,6 +92,7 @@ const UTILITY_LINKS = [
   { to: '/niramaya-guide', label: 'Niramaya Health Insurance Guide' },
   { to: '/pwd-disaster-support', label: 'PwD Disaster & Assistive-Device Support' },
   { to: '/public-health-insurance-guide', label: 'Disability Public Health & Insurance Guide' },
+  { to: '/hospital-queue-navigator', label: 'Government Hospital Queue Transparency & Appointment Access Navigator' },
   { to: '/disability-tax-deduction', label: 'Disability Tax Deduction Assistant' },
   { to: '/public-works-tracker', label: 'Public Works Milestone Tracker' },
   { to: '/road-excavation-tracker', label: 'Road Excavation Permit and Post-Work Restoration Compliance Tracker' },
@@ -116,7 +119,11 @@ const UTILITY_LINKS = [
 
 
   { to: '/traffic-echallan-review', label: 'Traffic E-Challan Evidence Review & Grievance Preparation Workspace' },
+
+  { to: '/medicine-stockout-directory', label: 'Public Hospital Essential Medicine Stock-Out Reporting & Substitution Guidance Directory' },
+
   { to: '/market-fire-safety-tracker', label: 'Local Market Fire Safety Inspection & Corrective Action Transparency Tracker' },
+
 
   { to: '/cemetery-navigator', label: 'Cemetery Land Record & Grievance Navigator' },
   { to: '/data-quality-lineage', label: 'Data Quality & Version Lineage' },
@@ -140,6 +147,7 @@ const UTILITY_LINKS = [
   { to: '/inland-port-customs-directory', label: 'Inland port customs facilitation directory & notice tracker' },
   { to: '/agricultural-procurement-dispute', label: 'Agricultural procurement dispute preparation' },
   { to: '/crop-loss-compensation-tracker', label: 'Agricultural Crop-Loss Compensation Evidence & Multi-Agency Claim Tracker' },
+  { to: '/learn/crop-loss-evidence-reconciliation', label: 'District crop-loss assessment & claim evidence reconciliation' },
   { to: '/utility-meter-evidence', label: 'Meter reading & bill correction evidence' },
   { to: '/planned-shutdown-monitor', label: 'Planned shutdown & restoration monitor' },
   { to: '/benefit-payment-reversal', label: 'Benefit payment reversal & failed credit assistant' },
@@ -2238,7 +2246,7 @@ const Services = () => {
                 onClearSearch={() => handleSearchChange('')}
               />
               <RelatedCategoryRecovery
-                visible={directoryState.status === 'ready' && filteredServices.length === 0}
+                visible={directoryState.status === 'ready' && filteredServices.length === 0 && Boolean(deferredSearchQuery.trim())}
                 searchQuery={deferredSearchQuery}
                 onClear={handleResetFilters}
               />
