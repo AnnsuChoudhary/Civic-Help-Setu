@@ -516,17 +516,29 @@ test('duplicate grievance records are server-only (#2753)', async () => {
   }
 });
 
+
 test('street vendor dispute planner review and audit records are server-only (#4334)', async () => {
   const collections = [
     'vendorDisputeSourceReviews',
     'vendorDisputeCorrections',
     'vendorDisputeReviewAudit',
+
+test('market fire safety governance records are server-only (#4335)', async () => {
+  const collections = [
+    'marketFireSafetyReviews',
+    'marketFireSafetyCorrections',
+    'marketFireSafetyAudit',
+
   ];
   for (const name of collections) {
     for (const ctx of [admin(), citizen(), anonymous(), signedOut()]) {
       await assertFails(getDoc(doc(ctx, `${name}/x1`)));
       await assertFails(getDocs(collection(ctx, name)));
+
       await assertFails(setDoc(doc(ctx, `${name}/x1`), { status: 'pending' }));
+
+      await assertFails(setDoc(doc(ctx, `${name}/x1`), { status: 'pending_review' }));
+
       await assertFails(deleteDoc(doc(ctx, `${name}/x1`)));
     }
   }

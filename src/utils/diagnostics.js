@@ -54,9 +54,15 @@ export const ROUTE_PATTERNS = [
   '/services/ward-budget-proposal',
   '/ward-budget',
   '/ward-budget/:id',
+
   '/street-vendor-dispute-planner',
   '/vendor-survey-dispute',
   '/services/street-vendor-dispute-planner',
+
+  '/market-fire-safety-tracker',
+  '/local-market-fire-safety',
+  '/services/market-fire-safety-tracker',
+
   '/services/:id',
   '/acronyms',
   '/eligibility',
@@ -193,6 +199,9 @@ export const ROUTE_PATTERNS = [
   '/school-midday-meal-oversight',
   '/school-meal-oversight',
   '/services/school-midday-meal-oversight',
+  '/school-meal-inspection-register',
+  '/services/school-meal-inspection-register',
+  '/learn/5231-public-government-school-meal-quality-inspection',
   '/footpath-resolution',
   '/footpath-encroachment-planner',
   '/services/footpath-resolution',
