@@ -1,0 +1,23 @@
+.sac { max-width: 70rem; margin: auto; padding: clamp(1rem, 3vw, 2rem); color: #172f40; background: #f3f7f8; line-height: 1.55; overflow-wrap: anywhere; }
+.sac :is(section, article, fieldset, header) { min-width: 0; border: 1px solid #a6bac4; border-radius: .55rem; padding: 1rem; background: #fff; }
+.sac section { margin: 1.25rem 0; }
+.sac h1 { font-size: clamp(1.65rem, 4vw, 2.4rem); }
+.sac :is(h1,h2,h3) { color: #173b50; line-height: 1.25; }
+.sac-grid, .sac-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .8rem; margin: .8rem 0; }
+.sac-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+.sac label { display: block; margin: .55rem 0; }
+.sac :is(select,input:not([type=checkbox])) { display: block; width: 100%; min-width: 0; box-sizing: border-box; min-height: 2.75rem; padding: .4rem; font: inherit; color: #172f40; background: #fff; border: 1px solid #587180; border-radius: .3rem; }
+.sac input[type=checkbox] { width: 1.2rem; height: 1.2rem; vertical-align: middle; accent-color: #155465; }
+.sac button { font: inherit; min-height: 2.75rem; margin: .3rem .4rem .3rem 0; padding: .45rem .8rem; color: #fff; background: #155465; border: 1px solid #155465; border-radius: .3rem; cursor: pointer; }
+.sac button:disabled { background: #e3e9ed; color: #435461; border-color: #80929e; cursor: default; }
+.sac a, .sac summary { color: #06557a; text-decoration: underline; }
+.sac summary { cursor: pointer; padding: .5rem 0; }
+.sac :focus-visible, .sac #sac-plan:focus { outline: 3px solid #a43e00; outline-offset: 3px; }
+.sac-warning { padding: .6rem; border-left: .3rem solid #955100; color: #683700; background: #fff4df; }
+.sac-print { white-space: pre-wrap; font: inherit; }
+@media (forced-colors: active) { .sac button { border: 1px solid ButtonText; } }
+@media print {
+  body:has(.sac-print) * { visibility: hidden; }
+  .sac-print, .sac-print * { visibility: visible !important; }
+  .sac-print { position: absolute; top: 0; left: 0; width: 100%; }
+}

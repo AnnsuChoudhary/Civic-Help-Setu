@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import './GuideWorkspace.guidance.css';
 
 const STATES = [
   'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh',
@@ -235,9 +236,9 @@ export default function GuideWorkspace({ config, storageKey }) {
       <section className="mb-6 rounded-xl border p-5" aria-labelledby="checklist-title">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 id="checklist-title" className="text-xl font-semibold">Step-by-step checklist</h2>
+            <div className="guide-workspace__citizen-heading"><span className="guide-workspace__type-label">Citizen preparation · planning aid</span><h2 id="checklist-title" className="text-xl font-semibold">Citizen preparation checklist</h2></div>
             <p className="text-sm text-gray-600">
-              {done.length} of {config.steps.length} completed · {progress}%
+              Use these steps to organise your preparation. They are not official instructions or a decision on eligibility. {done.length} of {config.steps.length} completed · {progress}%
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -319,7 +320,7 @@ export default function GuideWorkspace({ config, storageKey }) {
       </section>
 
       <section className="mb-6 rounded-xl border p-5">
-        <h2 className="mb-2 text-xl font-semibold">Official source register</h2>
+        <div className="guide-workspace__official-heading"><span className="guide-workspace__type-label">Authority reference · verify directly</span><h2 className="mb-2 text-xl font-semibold">Official source register</h2></div>
         <p className="mb-3 text-sm text-gray-600">
           Add only sources personally checked on the responsible authority's website.
           None are pre-filled or claimed to be verified.
