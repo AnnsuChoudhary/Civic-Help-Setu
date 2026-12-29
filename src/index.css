@@ -2823,6 +2823,12 @@ p, span, h1, h2, h3, h4, h5, h6, li, dt, dd, td, th {
 }
 
 
+/* Disabled form controls must not imply that they can be activated. */
+main :where(button,input,select,textarea,[role="button"]):disabled,
+main :where(button,input,select,textarea,[role="button"])[aria-disabled="true"] { cursor: not-allowed; opacity: 0.58; box-shadow: none; filter: saturate(0.55); }
+main :where(button,input,select,textarea,[role="button"]):disabled:hover,
+main :where(button,input,select,textarea,[role="button"])[aria-disabled="true"]:hover { transform: none; }
+
 /* Explicit text supplements the active navigation colour and marker. */
 .nav-current-state__label {
   letter-spacing: 0.02em;
