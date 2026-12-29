@@ -56,6 +56,7 @@ const CHIP_LINK_STYLE = {
 };
 
 const UTILITY_LINKS = [
+  { to: '/learn/district-renewable-disclosure', label: 'District renewable energy asset disclosures', variant: 'button' },
   { to: '/accessible-shelters', label: 'Accessible emergency shelters', variant: 'button' },
   { to: '/policy-comments', label: 'Public consultation comments', variant: 'button' },
   { to: '/device-support', label: 'Assistive device repair and support', variant: 'button' },
