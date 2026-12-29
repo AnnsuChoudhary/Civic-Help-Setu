@@ -194,6 +194,7 @@ import medicineStockoutDirectory from "./_lib/handlers/medicine-stockout-directo
 import marketFireSafety from "./_lib/handlers/market-fire-safety.js";
 
 import roadSafetyAuditReview from "./_lib/handlers/road-safety-audit-review.js";
+import contractorSafetyRegister from "./_lib/handlers/contractor-safety-register.js";
 import roadBlackspotBudgetReview from "./_lib/handlers/road-blackspot-budget-review.js";
 
 import apprenticeshipDisputeReview from "./_lib/handlers/apprenticeship-dispute-review.js";
@@ -386,6 +387,7 @@ const baseHandlers = {
 
 
   "road-safety-audit-review": roadSafetyAuditReview,
+  "contractor-safety-register": contractorSafetyRegister,
   "road-blackspot-budget-review": roadBlackspotBudgetReview,
   "apprenticeship-dispute-review": apprenticeshipDisputeReview,
   "food-safety-inspection-tracker": foodInspectionTracker,
@@ -988,6 +990,7 @@ export function createApiDispatcher({
     }
 
     try {
+      if (routeHandler === contractorSafetyRegister) return await contractorSafetyRegister(req, res);
       if (routeHandler === cropLossSourceReviews) return await cropLossSourceReviews(req, res);
       if (routeHandler === ruralRoadSourceReviews) return await ruralRoadSourceReviews(req, res);
       if (routeHandler === ruralRoadObservations) return await ruralRoadObservations(req, res);
