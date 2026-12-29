@@ -2968,6 +2968,11 @@ summary:focus-visible,
 }
 
 
+/* Accessibility settings labels remain fully visible at compact widths and zoom. */
+main [class*="accessibility"] label, main [class*="accessibility"] [class*="label"] { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; line-height: 1.45; }
+main [class*="accessibility"] :where(button,input,select) { min-width: 0; max-width: 100%; }
+main [class*="accessibility"] label :where(span,strong) { min-width: 0; overflow-wrap: anywhere; }
+
 /* Consistent section rhythm for long-form workspaces and nested guidance pages. */
 main .section > .container > section + section,
 main .section > .container > article + section,
