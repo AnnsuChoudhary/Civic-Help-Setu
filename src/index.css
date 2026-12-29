@@ -1080,8 +1080,17 @@ html[data-high-contrast="true"] .nav-drawer-indicator {
 }
 
 /* Anchor-focus scroll-margin for guide sections */
+/* Keep in-page destinations clear of the persistent 5rem navigation bar. */
+html {
+  scroll-padding-block-start: var(--sticky-header-height, 5rem);
+}
+
+:where(main [id]) {
+  scroll-margin-block-start: 0.75rem;
+}
+
 [id^="guide-"] {
-  scroll-margin-top: 5rem;
+  scroll-margin-top: 0.75rem;
 }
 [id^="guide-"]:focus {
   outline: none;
