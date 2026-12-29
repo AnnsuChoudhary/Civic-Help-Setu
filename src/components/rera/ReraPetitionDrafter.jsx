@@ -7,6 +7,7 @@ import {
   draftReraDisputePetition,
 } from '../../services/reraDisputeService.js';
 import { FileText, Copy, Check, Download, ExternalLink, ShieldCheck } from 'lucide-react';
+import './ReraPetitionDrafter.css';
 
 export default function ReraPetitionDrafter({
   petitionState = {},
@@ -91,6 +92,7 @@ export default function ReraPetitionDrafter({
         </div>
 
         <a
+          className="rera-authority-portal-link"
           href={jurisdiction.portalUrl}
           target="_blank"
           rel="noopener noreferrer"
@@ -107,6 +109,23 @@ export default function ReraPetitionDrafter({
           <ExternalLink size={14} />
         </a>
       </div>
+
+      <section className="rera-authority-details" aria-label="Official RERA authority details">
+        <div>
+          <span>Responsible authority</span>
+          <strong>{jurisdiction.authorityName}</strong>
+        </div>
+        <div>
+          <span>Official portal</span>
+          <a href={jurisdiction.portalUrl} target="_blank" rel="noopener noreferrer">
+            {jurisdiction.portalUrl} <ExternalLink size={13} aria-hidden="true" />
+          </a>
+        </div>
+        <div>
+          <span>Applicable rules reference</span>
+          <strong>{jurisdiction.rulesCitation}</strong>
+        </div>
+      </section>
 
       {/* Jurisdiction & Form Selection */}
       <div
