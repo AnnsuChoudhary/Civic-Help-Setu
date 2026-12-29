@@ -56,6 +56,7 @@ const CHIP_LINK_STYLE = {
 };
 
 const UTILITY_LINKS = [
+  { to: '/learn/shelter-admission-continuity', label: 'Shelter admission and missing documents', variant: 'button' },
   { to: '/learn/bus-accessibility-uptime', label: 'Bus accessibility and assistance observations', variant: 'button' },
   { to: '/learn/hospital-medicine-stockout', label: 'Hospital medicine stock and procurement', variant: 'button' },
   { to: '/learn/district-renewable-disclosure', label: 'District renewable energy asset disclosures', variant: 'button' },

@@ -132,6 +132,7 @@ import firewallScan from "./_lib/handlers/firewall-scan.js";
 import noticeOrderExplainer from "./_lib/handlers/notice-order-explainer.js";
 import caregiverDocumentChecklist from "./_lib/handlers/caregiver-document-checklist.js";
 import municipalChecklists from "./_lib/handlers/municipal-checklists.js";
+import shelterAdmissionContinuity from "./_lib/handlers/shelter-admission-continuity.js";
 import busAccessibilityUptime from "./_lib/handlers/bus-accessibility-uptime.js";
 import cropLossSourceReviews from "./_lib/handlers/crop-loss-source-reviews.js";
 import buildingCertificates from "./_lib/handlers/building-certificates.js";
@@ -456,6 +457,7 @@ const baseHandlers = {
   "privacy-exports": privacyExports,
   "caregiver-document-checklist": caregiverDocumentChecklist,
   "municipal-checklists": municipalChecklists,
+  "shelter-admission-continuity": shelterAdmissionContinuity,
   "bus-accessibility-uptime": busAccessibilityUptime,
   "crop-loss-source-reviews": cropLossSourceReviews,
   "building-certificates": buildingCertificates,
@@ -999,6 +1001,7 @@ export function createApiDispatcher({
       if (routeHandler === procurementMilestoneSources) return await procurementMilestoneSources(req, res);
       if (routeHandler === procurementMilestoneSubmissions) return await procurementMilestoneSubmissions(req, res);
       if (routeHandler === municipalChecklists) return await municipalChecklists(req, res);
+      if (routeHandler === shelterAdmissionContinuity) return await shelterAdmissionContinuity(req, res);
       if (routeHandler === busAccessibilityUptime) return await busAccessibilityUptime(req, res);
 
       if (routeHandler === tenderTimeline) return await tenderTimeline(req, res);
