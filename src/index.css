@@ -2041,6 +2041,28 @@ p, span, h1, h2, h3, h4, h5, h6, li, dt, dd, td, th {
   font-size: 0.85rem;
 }
 
+/* Downloadable resources: make pointer and keyboard interaction unmistakable. */
+a[download],
+a[href][download] {
+  border-radius: 0.35rem;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition: color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+a[download]:hover {
+  color: var(--accent, #60a5fa);
+  background: color-mix(in srgb, var(--accent, #60a5fa) 10%, transparent);
+  text-decoration-thickness: 2px;
+}
+a[download]:focus-visible {
+  outline: 3px solid var(--accent, #60a5fa);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent, #60a5fa) 18%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  a[download] { transition: none; }
+}
+
 .wq-view-toggle {
   display: flex;
   align-items: center;
