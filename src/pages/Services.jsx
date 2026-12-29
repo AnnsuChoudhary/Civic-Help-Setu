@@ -56,6 +56,7 @@ const CHIP_LINK_STYLE = {
 };
 
 const UTILITY_LINKS = [
+  { to: '/learn/district-renewable-disclosure', label: 'District renewable energy asset disclosures', variant: 'button' },
   { to: '/learn/road-blackspot-budget-outcome', label: 'Road blackspot budget and outcome monitor' },
   { to: '/accessible-shelters', label: 'Accessible emergency shelters', variant: 'button' },
   { to: '/policy-comments', label: 'Public consultation comments', variant: 'button' },
