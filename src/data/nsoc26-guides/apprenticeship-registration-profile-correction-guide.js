@@ -1,4 +1,4 @@
-{
+export default {
   "id": "apprenticeship-registration-profile-correction-guide",
   "title": "[NSOC26][level2][feature] Apprenticeship registration profile correction guide",
   "summary": "A privacy-conscious guide to apprenticeship registration profile correction, official profile checks, institution coordination and safe follow-up.",
