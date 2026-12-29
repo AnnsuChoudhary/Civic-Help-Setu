@@ -168,12 +168,16 @@ import agentToolRegistry from "./_lib/handlers/agent-tool-registry.js";
 import boardClaims from "./_lib/handlers/construction-worker-claims.js";
 import agentMemoryScope from "./_lib/handlers/agent-memory-scope.js";
 import footpathResolution from "./_lib/handlers/footpath-resolution.js";
+
+import hospitalQueueNavigator from "./_lib/handlers/hospital-queue-navigator.js";
+
 import ruralRoadSourceReviews from "./_lib/handlers/rural-road-source-reviews.js";
 import ruralRoadObservations from "./_lib/handlers/rural-road-observations.js";
 
 import pensionFamilyTransition from "./_lib/handlers/pension-family-transition.js";
 
 import trafficSignalSafety from "./_lib/handlers/traffic-signal-junction-safety.js";
+
 
 import challanReview from "./_lib/handlers/traffic-echallan-review.js";
 import marketFireSafety from "./_lib/handlers/market-fire-safety.js";
@@ -346,12 +350,16 @@ const baseHandlers = {
   "construction-worker-claims": boardClaims,
   "agent-memory-scope": agentMemoryScope,
   "footpath-resolution": footpathResolution,
+
+  "hospital-queue-navigator": hospitalQueueNavigator,
+
   "rural-road-source-reviews": ruralRoadSourceReviews,
   "rural-road-observations": ruralRoadObservations,
 
   "pension-family-transition": pensionFamilyTransition,
 
   "traffic-signal-junction-safety": trafficSignalSafety,
+
 
   "traffic-echallan-review": challanReview,
   "market-fire-safety": marketFireSafety,
@@ -907,6 +915,11 @@ export function createApiDispatcher({
       "counter-journey",
       "footpath-resolution",
 
+
+      "hospital-queue-navigator",
+
+      "traffic-echallan-review",
+
       "pension-family-transition",
 
 
@@ -917,6 +930,7 @@ export function createApiDispatcher({
       "market-fire-safety",
 
       "government-college-anti-ragging-navigator",
+
 
       "handwritten-intake",
       "import-batches",

@@ -550,7 +550,11 @@ const AnganwadiSupplyNavigatorPage = lazy(() => import('./pages/AnganwadiSupplyN
 const SchoolMealOversightPage = lazy(() => import('./pages/SchoolMealOversightPage'));
 const SchoolMealInspectionRegisterPage = lazy(() => import('./pages/SchoolMealInspectionRegisterPage'));
 const FootpathResolutionPage = lazy(() => import('./pages/FootpathResolutionPage'));
+
+const HospitalQueueNavigatorPage = lazy(() => import('./pages/HospitalQueueNavigatorPage'));
+
 const TrafficSignalJunctionSafetyPage = lazy(() => import('./pages/TrafficSignalJunctionSafetyPage'));
+
 const RoadExcavationTrackerPage = lazy(() => import('./pages/RoadExcavationTrackerPage'));
 const PdsWeighingScaleTrackerPage = lazy(() => import('./pages/PdsWeighingScaleTrackerPage'));
 const PackagedGoodsEvidenceWorkspace = lazy(() => import('./pages/PackagedGoodsEvidenceWorkspace'));
@@ -1390,6 +1394,9 @@ function AppRoot() {
                             <Route path="/patient-rights-workflow" element={<PatientRightsWorkflowPage />} />
                             <Route path="/medical-record-access-workflow" element={<PatientRightsWorkflowPage />} />
                             <Route path="/services/patient-rights-workflow" element={<PatientRightsWorkflowPage />} />
+                            <Route path="/hospital-queue-navigator" element={<HospitalQueueNavigatorPage />} />
+                            <Route path="/government-hospital-queue-navigator" element={<HospitalQueueNavigatorPage />} />
+                            <Route path="/services/hospital-queue-navigator" element={<HospitalQueueNavigatorPage />} />
                             <Route path="/medicine-price-control" element={<MedicinePriceControlPage />} />
                             <Route path="/essential-drug-price-comparison" element={<MedicinePriceControlPage />} />
                             <Route path="/services/medicine-price-control" element={<MedicinePriceControlPage />} />
