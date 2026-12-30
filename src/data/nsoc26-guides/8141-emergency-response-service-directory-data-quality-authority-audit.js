@@ -3,9 +3,9 @@ import EmergencyResponseDirectoryAuditWorkspace from '../../components/nsoc26-gu
 export default {
   id: '8141-emergency-response-service-directory-data-quality-authority-audit',
   title: '[NSOC26][level3][feature] Emergency response service directory data quality and authority audit dashboard',
-  summary: 'A directory-governance workspace for checking emergency service records for source ownership, verification freshness, expiry, unsafe URLs and possible duplicates before public information is relied upon.',
-  focus: 'Includes searchable findings, category filters, CSV export and a session-only review activity preview. Bundled records are synthetic and must be replaced by approved source data before operational use.',
-  jurisdictionNote: 'Emergency service ownership varies by State/UT, district, municipality and service provider. Confirm each record with the competent authority. This preview does not provide authenticated role enforcement, durable audit storage or live directory synchronization.',
+  summary: 'Audit emergency service directory records for completeness, source provenance, freshness, review dates, publication status and duplicate candidates before public information is relied upon.',
+  focus: 'Includes record editing, quality filters, source checks, JSON import, CSV/JSON export, review activity and a documented human-verification workflow. All sample records are synthetic.',
+  jurisdictionNote: 'Emergency service ownership varies by State/UT, district, municipality and service provider. Confirm each record with the competent authority. This client-side preview does not provide authenticated roles, durable audit storage or live directory synchronization.',
   checklist: [], steps: [], scenarios: [], sourceHints: [],
   workspace: EmergencyResponseDirectoryAuditWorkspace,
 };
