@@ -1,0 +1,1 @@
+export default [{path:'nsoc26-public-building-structural-hazard',title:'Emergency public building structural hazard report',summary:'Prepare a safe observation report and official inspection follow-up note.',load:()=>import('../../features/nsoc26Level3/issue-8118/Workspace.jsx')}];
