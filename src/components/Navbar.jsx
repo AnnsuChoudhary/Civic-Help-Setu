@@ -720,6 +720,7 @@ const EXPLORE_LINKS = [
   { to: '/unorganised-worker-scheme-resolution', label: 'Worker Scheme Enrollment & Duplicate Resolution', icon: BookOpen },
   { to: '/noise-pollution-workspace', label: 'Noise Pollution & Curfew', icon: Volume2 },
   { to: '/solid-waste-workspace', label: 'Solid Waste & NGT', icon: Recycle },
+  { to: '/assistive-device-repair-coordinator', activeTarget: '/assistive-device-repair-coordinator', label: 'Emergency disability assistive-device repair and replacement service coordinator', icon: Wrench },
   { to: '/msw-route-reconciliation', label: 'MSW Collection Route Reconciliation & Missed-Pickup', icon: Recycle },
   { to: '/msw-facility-compliance', label: 'MSW Facility Compliance Disclosure Explorer', icon: Recycle },
   { to: '/route-planning', label: 'Route Planning & Audit', icon: Route },

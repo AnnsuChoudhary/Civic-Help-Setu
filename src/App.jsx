@@ -81,6 +81,7 @@ const SchoolCollegeClosureVerification = lazy(() => import('./features/school-co
 const PublicFerryDisruptionBoardPage = lazy(() => import('./pages/PublicFerryDisruptionBoardPage'));
 const AssistiveCommunicationAccess = lazy(() => import('./features/assistive-communication-access/AssistiveCommunicationAccess'));
 const PdsInspectionDisclosureViewer = lazy(() => import('./pages/PdsInspectionDisclosureViewer'));
+const AssistiveDeviceRepairCoordinator = lazy(() => import('./features/assistive-device-repair-coordinator/AssistiveDeviceRepairCoordinator'));
 const SeniorPensionLifeCertificateGuide = lazy(() => import('./pages/SeniorPensionLifeCertificateGuide'));
 const DishaEarlyInterventionDirectory = lazy(() => import('./pages/DishaEarlyInterventionDirectory'));
 const DisabilityStudentHostelGrantDirectory = lazy(() => import('./pages/DisabilityStudentHostelGrantDirectory'));
@@ -1006,6 +1007,7 @@ function AppRoot() {
                             <Route path="/tender-readiness" element={<TenderReadinessWorkspace />} />
                             <Route path="/procurement-monitor" element={<ProcurementAccessibilityMonitorPage />} />
                             <Route path="/tender-accessibility-monitor" element={<ProcurementAccessibilityMonitorPage />} />
+                            <Route path="/assistive-device-repair-coordinator" element={<AssistiveDeviceRepairCoordinator />} />
                             <Route path="/student-support/edistrict-status-escalation" element={<StudentEDistrictStatusGuidePage />} />
                             <Route path="/public-works-tracker" element={<PublicWorksMilestoneTrackerPage />} />
                             <Route path="/tender-milestone-tracker" element={<PublicWorksMilestoneTrackerPage />} />
