@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import guide from '../../data/nsoc26-guides/8118-emergency-public-building-structural-hazard-complaint-inspection-followup-tracker.js';
 import { validateIncidentFields, validateNoticeRecord, getWorkspaceAvailability } from './emergencyCivicResponseEngine';
+import { buildingHazardFixtures } from '../../features/nsoc26-8118-building-hazard/domainFixtures';
+import * as domainRules from '../../features/nsoc26-8118-building-hazard/domainRules';
 const config=guide.workspaceConfig;
 describe('issue #8118 public safety continuity workflow',()=>{
  it('registers a dedicated interactive catalogue guide',()=>{expect(guide.pageComponent).toBe('EmergencyCivicResponseWorkspace');expect(config.issueId).toBe(8118);});
