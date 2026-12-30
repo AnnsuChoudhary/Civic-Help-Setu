@@ -635,6 +635,7 @@ const EXPLORE_LINKS = [
   { to: '/groundwater-compliance', label: 'Groundwater & Borewell Compliance', icon: Droplets },
   { to: '/pds-shops', label: 'Fair Price Shops (PDS)', icon: Store },
   { to: '/school-disability-accommodation-planner', label: 'School Disability Accommodation Planner', icon: BookOpen },
+  { to: '/school-meal-continuity', activeTarget: '/school-meal-continuity', label: 'Emergency public school meal continuity and child nutrition service notice hub', icon: Utensils },
   { to: '/community-facilities', label: 'Community Facilities', icon: Home },
   { to: '/gram-sabha-notice-resolution-records-guide', label: 'Gram Sabha Meeting Notice and Resolution Record Access', icon: Landmark },
   { to: '/community-hall-dispute-assistant', labelKey: 'nav.communityHallDispute', fallback: 'Community Hall Fee & Dispute Assistant', icon: Landmark },
