@@ -63,22 +63,6 @@ export default {
       "maxLength": 240
     },
     {
-      "name": "suspectedOwner",
-      "label": "Suspected road / utility owner (not verified)",
-      "type": "select",
-      "required": false,
-      "maxLength": 120,
-      "options": ["Not known yet", "Municipal / local body", "State public works department", "National highway authority", "Water / sewer utility", "Electricity / telecom utility", "Other / to be confirmed"]
-    },
-    {
-      "name": "immediateThreat",
-      "label": "Is there an immediate threat to life or serious injury?",
-      "type": "select",
-      "required": true,
-      "maxLength": 20,
-      "options": ["no", "yes", "unsure"]
-    },
-    {
       "name": "workOrder",
       "label": "Published work-order reference (if known)",
       "type": "text",
