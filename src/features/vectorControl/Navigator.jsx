@@ -116,7 +116,12 @@ function Workspace({ auth }) {
   const language = useContext(LanguageContext);
 
   const t = language?.t || ((_, fallback) => fallback);
-  const [area, place] = useState('');
+  const [area, setAreaFilter] = useState('');
+  const [siteArea, setSiteArea] = useState('');
+  function chooseMunicipality(value) {
+    setAreaFilter(value);
+    setSiteArea(value);
+  }
   const [topic, pick] = useState('');
   const [q, query] = useState('');
 
@@ -195,14 +200,20 @@ function Workspace({ auth }) {
           team too. Fees, response deadlines and escalation rules are unverified. These summaries
           and translations are unofficial.
         </p>
+        <details>
+          <summary>Which office handles this request?</summary>
+          <p>Use the listed municipal complaint channel to request an inspection, fogging or source reduction. Record the response and follow up with the same city. For institutional premises, also check with the facilities team.</p>
+          <p>This directory has no verified district, state or central submission or escalation channel for these requests. Confirm any referral with the municipality.</p>
+        </details>
         <h2>Choose a municipality</h2>
         <div className="vector-filters">
           <label>
             {t('vectorControl.place', 'Municipality')}
-            <select value={area} onChange={(e) => place(e.target.value)}>
+            <select value={area} onChange={(e) => chooseMunicipality(e.target.value)}>
               <option value="">Choose city · show all resources</option>
-              <option value="TN">Chennai</option>
-              <option value="MH">Mumbai</option>
+              {Object.entries(areas).map(([code, label]) => (
+                <option key={code} value={code}>{label}</option>
+              ))}
               <option value="unavailable">Other municipality</option>
             </select>
           </label>
@@ -231,7 +242,7 @@ function Workspace({ auth }) {
         </p>
         <button
           onClick={() => {
-            place('');
+            setAreaFilter('');
             pick('');
             query('');
             filterQueue(false);
@@ -261,7 +272,7 @@ function Workspace({ auth }) {
             Do not use another city’s channel.
           </p>
         )}
-        <Timeline rows={rows} reviews={reviews} area={area} place={place} />
+        <Timeline rows={rows} reviews={reviews} area={siteArea} place={chooseMunicipality} />
         <h2>Municipal contacts and guidance</h2>
         {!results.length && <p>No matches. Try fewer words or reset filters.</p>}
         {results.map((row) => {
@@ -284,10 +295,11 @@ function Workspace({ auth }) {
               <p className="vector-print">{citation(row, state)}</p>
               {entry?.state !== 'retired' && (
                 <>
-                  <p>
-                    <strong>Published information · </strong>
-                    {row.fact}
-                  </p>
+                  {state === 'Source checked' ? (
+                    <p><strong>Published information · </strong>{row.fact}</p>
+                  ) : (
+                    <p>Current guidance is unconfirmed. Check the original municipal source.</p>
+                  )}
                   <a href={row.url} target="_blank" rel="noopener noreferrer">
                     Official source · {row.title} (leaves Civic Help Setu)
                   </a>

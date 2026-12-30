@@ -71,6 +71,12 @@ export default function OfficialSourceFreshnessBadge({
   onReportOutdated
 }) {
   const status = computeFreshnessStatus(lastVerifiedDate);
+  const verifiedDate = status.daysOld !== null
+    ? new Date(lastVerifiedDate)
+    : null;
+  const verifiedDateLabel = verifiedDate && !Number.isNaN(verifiedDate.getTime())
+    ? verifiedDate.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })
+    : null;
 
   return (
     <div className={`osfb-wrapper ${status.cssClass}`} aria-label={`Source freshness: ${status.label}`}>
@@ -86,9 +92,9 @@ export default function OfficialSourceFreshnessBadge({
           </div>
 
           {status.daysOld !== null && (
-            <span className="osfb-days-count">
-              {status.daysOld === 0 ? 'Today' : `${status.daysOld}d ago`}
-            </span>
+            <time className="osfb-days-count" dateTime={verifiedDate?.toISOString()}>
+              {verifiedDateLabel ? `Updated ${verifiedDateLabel}` : 'Date unavailable'}
+            </time>
           )}
         </div>
 

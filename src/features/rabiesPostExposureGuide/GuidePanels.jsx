@@ -96,8 +96,11 @@ export function UrgentStepsPanel({ copy }) {
                   {step.order}
                 </span>
                 <strong>{step.title}</strong>
-                <span className="rpe-kind-pill">
-                  {step.kind === 'official_referral' ? 'Official Referral' : 'General Guidance'}
+                <span
+                  className="rpe-kind-pill"
+                  aria-label={step.kind === 'official_referral' ? 'Step type: official care or referral' : 'Step type: general preparation guidance'}
+                >
+                  {step.kind === 'official_referral' ? 'Official care / referral' : 'General preparation guidance'}
                 </span>
               </div>
               <p>{step.detail}</p>

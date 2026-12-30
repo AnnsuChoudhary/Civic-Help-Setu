@@ -32,6 +32,7 @@ import roadHazards from "./_lib/road-hazards.js";
 import bottleneckFeedback from "./_lib/handlers/bottleneck-feedback.js";
 import accessibilityAccommodation from "./_lib/handlers/accessibility-accommodation.js";
 import deviceSourceReview from "./_lib/handlers/device-source-review.js";
+import environmentalRestorationBond from "./_lib/handlers/environmental-restoration-bond.js";
 import civilSourceReview from "./_lib/handlers/civil-source-review.js";
 import acquisitionReview from "./_lib/handlers/land-acquisition.js";
 import birthDeathCorrection from "./_lib/handlers/birth-death-correction.js";
@@ -57,6 +58,7 @@ import emailPreferences from "./_lib/handlers/email/preferences.js";
 import emailVerify from "./_lib/handlers/email/verify.js";
 import fireCompliance from "./_lib/handlers/fire-compliance-feedback.js";
 import internshipDisclosures from "./_lib/handlers/internship-disclosures.js";
+import skillOutcomeVerification from "./_lib/handlers/skill-outcome-verification.js";
 import schemeRuleReview from "./_lib/handlers/scheme-rule-review.js";
 import knowledgeProvenance from "./_lib/handlers/knowledge-provenance.js";
 import libraryCorrections from "./_lib/handlers/library-corrections.js";
@@ -86,6 +88,11 @@ import busPassNavigator from "./_lib/handlers/bus-pass-navigator.js";
 import fareRevisionExplainer from "./_lib/handlers/fare-revision-explainer.js";
 import veterinaryReports from "./_lib/handlers/veterinary-reports.js";
 import hospitalReferralPolicies from "./_lib/handlers/hospital-referral-policies.js";
+import energyRetrofitSourceReviews from "./_lib/handlers/energy-retrofit-source-reviews.js";
+import schoolTransportSourceReviews from "./_lib/handlers/school-transport-source-reviews.js";
+import hospitalMedicineStockout from "./_lib/handlers/hospital-medicine-stockout.js";
+import districtRenewableDisclosures from "./_lib/handlers/district-renewable-disclosures.js";
+import landLeaseSourceReviews from "./_lib/handlers/land-lease-source-reviews.js";
 import inclusiveEducationLocator from "./_lib/handlers/inclusive-education-locator.js";
 import unclaimedPropertyGuide from "./_lib/handlers/unclaimed-property-guide.js";
 import tradeLicenceNocPlanner from "./_lib/handlers/trade-licence-noc-planner.js";
@@ -101,6 +108,7 @@ import wardAnalytics from "./_lib/handlers/ward-analytics.js";
 import gigWelfare from "./_lib/handlers/gig-worker-welfare.js";
 import migrantPortabilitySourceReviews from "./_lib/handlers/migrant-portability-source-reviews.js";
 import welfareContinuity from "./_lib/handlers/welfare-continuity.js";
+import womenEnterpriseGrantDisclosure from "./_lib/handlers/women-enterprise-grant-disclosure.js";
 import waterTankerReports from "./_lib/handlers/water-tanker-reports.js";
 
 import parkingFeeDispute from "./_lib/handlers/parking-fee-dispute.js";
@@ -113,6 +121,8 @@ import patientRightsReports from "./_lib/handlers/patient-rights-reports.js";
 import studentGrievanceReports from "./_lib/handlers/student-grievance-reports.js";
 import shelterReadiness from "./_lib/handlers/shelter-readiness.js";
 import medicinePriceReports from "./_lib/handlers/medicine-price-reports.js";
+import essentialMedicineStockout from "./_lib/handlers/essential-medicine-stockout.js";
+import hospitalQueueAppointment from "./_lib/handlers/hospital-queue-appointment.js";
 import shelterAccess from "./_lib/handlers/shelter-access.js";
 import childcare from "./_lib/handlers/childcare.js";
 import educationBarriers from "./_lib/handlers/education-barriers.js";
@@ -128,6 +138,10 @@ import firewallScan from "./_lib/handlers/firewall-scan.js";
 import noticeOrderExplainer from "./_lib/handlers/notice-order-explainer.js";
 import caregiverDocumentChecklist from "./_lib/handlers/caregiver-document-checklist.js";
 import municipalChecklists from "./_lib/handlers/municipal-checklists.js";
+import municipalConstructionDebris from "./_lib/handlers/municipal-construction-debris.js";
+import shelterAdmissionContinuity from "./_lib/handlers/shelter-admission-continuity.js";
+import busAccessibilityUptime from "./_lib/handlers/bus-accessibility-uptime.js";
+import cropLossSourceReviews from "./_lib/handlers/crop-loss-source-reviews.js";
 import buildingCertificates from "./_lib/handlers/building-certificates.js";
 import seniorProxyAssistance from "./_lib/handlers/senior-proxy-assistance.js";
 import mgnregaEvidenceBuilder from "./_lib/handlers/mgnrega-evidence-builder.js";
@@ -168,22 +182,42 @@ import agentToolRegistry from "./_lib/handlers/agent-tool-registry.js";
 import boardClaims from "./_lib/handlers/construction-worker-claims.js";
 import agentMemoryScope from "./_lib/handlers/agent-memory-scope.js";
 import footpathResolution from "./_lib/handlers/footpath-resolution.js";
+
+import hospitalQueueNavigator from "./_lib/handlers/hospital-queue-navigator.js";
+
 import ruralRoadSourceReviews from "./_lib/handlers/rural-road-source-reviews.js";
+import disabilityPensionReviewSources from "./_lib/handlers/disability-pension-review-sources.js";
+import stateForestRightsReviews from "./_lib/handlers/state-forest-rights-reviews.js";
+import municipalAirActionReviews from "./_lib/handlers/municipal-air-action-reviews.js";
 import ruralRoadObservations from "./_lib/handlers/rural-road-observations.js";
+import ruralWaterObservations from "./_lib/handlers/rural-water-observations.js";
+import ruralWaterFunctionalityReviews from "./_lib/handlers/rural-water-functionality-reviews.js";
+import procurementMilestoneSources from "./_lib/handlers/procurement-milestone-sources.js";
+import procurementMilestoneSubmissions from "./_lib/handlers/procurement-milestone-submissions.js";
 
 import pensionFamilyTransition from "./_lib/handlers/pension-family-transition.js";
 
 import trafficSignalSafety from "./_lib/handlers/traffic-signal-junction-safety.js";
+import landMutationAudit from "./_lib/handlers/land-mutation-audit.js";
+
 
 import challanReview from "./_lib/handlers/traffic-echallan-review.js";
+
+import streetVendorDisputePlanner from "./_lib/handlers/street-vendor-dispute-planner.js";
+import medicineStockoutDirectory from "./_lib/handlers/medicine-stockout-directory.js";
+
 import marketFireSafety from "./_lib/handlers/market-fire-safety.js";
+
 import roadSafetyAuditReview from "./_lib/handlers/road-safety-audit-review.js";
+import contractorSafetyRegister from "./_lib/handlers/contractor-safety-register.js";
+import roadBlackspotBudgetReview from "./_lib/handlers/road-blackspot-budget-review.js";
 
 import apprenticeshipDisputeReview from "./_lib/handlers/apprenticeship-dispute-review.js";
 import foodInspectionTracker from "./_lib/handlers/food-safety-inspection-tracker.js";
 
 import waterQualityNavigator from "./_lib/handlers/drinking-water-quality-navigator.js";
 import schoolFeeRegulationNavigator from "./_lib/handlers/school-fee-regulation-navigator.js";
+import diagnosticPriceComparison from "./_lib/handlers/diagnostic-price-comparison.js";
 import schoolMealOversight from "./_lib/handlers/school-meal-oversight.js";
 import schoolMealInspectionRegister from "./_lib/handlers/school-meal-inspection-register.js";
 import sewerOverflow from "./_lib/handlers/sewer-overflow-reporting.js";
@@ -225,6 +259,7 @@ import mediationDirectory from "./_lib/handlers/mediation-directory.js";
 import dataQualityLineage from "./_lib/handlers/data-quality-lineage.js";
 import productSafety from "./_lib/handlers/product-safety.js";
 import weighbridgeCalibration from "./_lib/handlers/weighbridge-calibration.js";
+import examLeakGuide from "./_lib/handlers/exam-paper-leak-guide.js";
 import utilityMeterEvidence from "./_lib/handlers/utility-meter-evidence.js";
 import benefitPaymentReversals from "./_lib/handlers/benefit-payment-reversals.js";
 import heatReliefObservations from "./_lib/handlers/heat-relief-observations.js";
@@ -347,22 +382,42 @@ const baseHandlers = {
   "construction-worker-claims": boardClaims,
   "agent-memory-scope": agentMemoryScope,
   "footpath-resolution": footpathResolution,
+
+  "hospital-queue-navigator": hospitalQueueNavigator,
+
   "rural-road-source-reviews": ruralRoadSourceReviews,
+  "disability-pension-review-sources": disabilityPensionReviewSources,
+  "state-forest-rights-reviews": stateForestRightsReviews,
+  "municipal-air-action-reviews": municipalAirActionReviews,
   "rural-road-observations": ruralRoadObservations,
+  "rural-water-observations": ruralWaterObservations,
+  "rural-water-functionality-reviews": ruralWaterFunctionalityReviews,
+  "procurement-milestone-sources": procurementMilestoneSources,
+  "procurement-milestone-submissions": procurementMilestoneSubmissions,
 
   "pension-family-transition": pensionFamilyTransition,
 
   "traffic-signal-junction-safety": trafficSignalSafety,
+  "land-mutation-audit": landMutationAudit,
+
 
   "traffic-echallan-review": challanReview,
+
+  "street-vendor-dispute-planner": streetVendorDisputePlanner,
+  "medicine-stockout-directory": medicineStockoutDirectory,
+
   "market-fire-safety": marketFireSafety,
 
+
   "road-safety-audit-review": roadSafetyAuditReview,
+  "contractor-safety-register": contractorSafetyRegister,
+  "road-blackspot-budget-review": roadBlackspotBudgetReview,
   "apprenticeship-dispute-review": apprenticeshipDisputeReview,
   "food-safety-inspection-tracker": foodInspectionTracker,
 
   "drinking-water-quality-navigator": waterQualityNavigator,
   "school-fee-regulation-navigator": schoolFeeRegulationNavigator,
+  "diagnostic-price-comparison": diagnosticPriceComparison,
   "school-meal-oversight": schoolMealOversight,
   "school-meal-inspection-register": schoolMealInspectionRegister,
   "sewer-overflow-reporting": sewerOverflow,
@@ -402,6 +457,7 @@ const baseHandlers = {
   "heatwave-cooling-directory": heatReliefObservations,
   "knowledge-provenance": knowledgeProvenance,
   "internship-disclosures": internshipDisclosures,
+  "skill-outcome-verification": skillOutcomeVerification,
   "scheme-rule-review": schemeRuleReview,
   "civic-release-ledger": civicReleaseLedger,
   "library-corrections": libraryCorrections,
@@ -424,6 +480,10 @@ const baseHandlers = {
   "privacy-exports": privacyExports,
   "caregiver-document-checklist": caregiverDocumentChecklist,
   "municipal-checklists": municipalChecklists,
+  "municipal-construction-debris": municipalConstructionDebris,
+  "shelter-admission-continuity": shelterAdmissionContinuity,
+  "bus-accessibility-uptime": busAccessibilityUptime,
+  "crop-loss-source-reviews": cropLossSourceReviews,
   "building-certificates": buildingCertificates,
   "pm-kisan-exception-guide": pmKisanExceptionGuide,
   "scheme-renewal-calendar": schemeRenewalCalendar,
@@ -431,6 +491,7 @@ const baseHandlers = {
   "service-availability-status": serviceAvailabilityStatus,
   "office-queue-observatory": officeQueueObservatory,
   "device-source-review": deviceSourceReview,
+  "environmental-restoration-bond": environmentalRestorationBond,
   "civil-source-review": civilSourceReview,
   "land-acquisition": acquisitionReview,
   "birth-death-correction": birthDeathCorrection,
@@ -483,6 +544,11 @@ const baseHandlers = {
   "fare-revision-explainer": fareRevisionExplainer,
   "veterinary-reports": veterinaryReports,
   "hospital-referral-policies": hospitalReferralPolicies,
+  "energy-retrofit-source-reviews": energyRetrofitSourceReviews,
+  "school-transport-source-reviews": schoolTransportSourceReviews,
+  "hospital-medicine-stockout": hospitalMedicineStockout,
+  "district-renewable-disclosures": districtRenewableDisclosures,
+  "land-lease-source-reviews": landLeaseSourceReviews,
   "inclusive-education-locator": inclusiveEducationLocator,
   "unclaimed-property-guide": unclaimedPropertyGuide,
   "school-transfer-equivalence": schoolTransferEquivalence,
@@ -505,6 +571,7 @@ const baseHandlers = {
   "gig-worker-welfare": gigWelfare,
   "migrant-portability-source-reviews": migrantPortabilitySourceReviews,
   "welfare-continuity": welfareContinuity,
+  "women-enterprise-grant-disclosure": womenEnterpriseGrantDisclosure,
   "water-tanker-reports": waterTankerReports,
 
   "parking-fee-dispute": parkingFeeDispute,
@@ -517,6 +584,8 @@ const baseHandlers = {
   "student-grievance-reports": studentGrievanceReports,
   "shelter-readiness": shelterReadiness,
   "medicine-price-reports": medicinePriceReports,
+  "essential-medicine-stockout": essentialMedicineStockout,
+  "hospital-queue-appointment": hospitalQueueAppointment,
 
   "workflow-completion-analytics": workflowCompletionAnalytics,
   "shelter-access": shelterAccess,
@@ -536,6 +605,7 @@ const baseHandlers = {
   "product-safety": productSafety,
   "weighbridge-calibration": weighbridgeCalibration,
   "utility-meter-evidence": utilityMeterEvidence,
+  "exam-paper-leak-guide": examLeakGuide,
   "zk-attribute-proof-verify": zkAttributeProofVerify,
   "school-zone-audits": schoolZoneAudits,
   "civic-draft-sync": civicDraftSync,
@@ -909,16 +979,28 @@ export function createApiDispatcher({
       "counter-journey",
       "footpath-resolution",
 
+
+      "hospital-queue-navigator",
+
+      "traffic-echallan-review",
+
       "pension-family-transition",
 
 
       "traffic-signal-junction-safety",
+      "land-mutation-audit",
 
 
       "traffic-echallan-review",
+
+      "street-vendor-dispute-planner",
+      "medicine-stockout-directory",
+
       "market-fire-safety",
 
+
       "government-college-anti-ragging-navigator",
+
 
       "handwritten-intake",
       "import-batches",
@@ -946,13 +1028,30 @@ export function createApiDispatcher({
     try {
       // Private fee evidence and review data must bypass shared caches and replay storage.
       if (routeHandler === schoolFeeRegulationNavigator) return await schoolFeeRegulationNavigator(req, res);
+      // Private evidence and review data must bypass shared caches and replay storage.
+      if (routeHandler === diagnosticPriceComparison) return await diagnosticPriceComparison(req, res);
+      if (routeHandler === essentialMedicineStockout) return await essentialMedicineStockout(req, res);
+      if (routeHandler === hospitalQueueAppointment) return await hospitalQueueAppointment(req, res);
+      if (routeHandler === contractorSafetyRegister) return await contractorSafetyRegister(req, res);
+      if (routeHandler === cropLossSourceReviews) return await cropLossSourceReviews(req, res);
       if (routeHandler === ruralRoadSourceReviews) return await ruralRoadSourceReviews(req, res);
+      if (routeHandler === disabilityPensionReviewSources) return await disabilityPensionReviewSources(req, res);
+      if (routeHandler === stateForestRightsReviews) return await stateForestRightsReviews(req, res);
+      if (routeHandler === municipalAirActionReviews) return await municipalAirActionReviews(req, res);
       if (routeHandler === ruralRoadObservations) return await ruralRoadObservations(req, res);
+      if (routeHandler === ruralWaterObservations) return await ruralWaterObservations(req, res);
+      if (routeHandler === ruralWaterFunctionalityReviews) return await ruralWaterFunctionalityReviews(req, res);
+      if (routeHandler === procurementMilestoneSources) return await procurementMilestoneSources(req, res);
+      if (routeHandler === procurementMilestoneSubmissions) return await procurementMilestoneSubmissions(req, res);
       if (routeHandler === municipalChecklists) return await municipalChecklists(req, res);
+      if (routeHandler === municipalConstructionDebris) return await municipalConstructionDebris(req, res);
+      if (routeHandler === shelterAdmissionContinuity) return await shelterAdmissionContinuity(req, res);
+      if (routeHandler === busAccessibilityUptime) return await busAccessibilityUptime(req, res);
 
       if (routeHandler === tenderTimeline) return await tenderTimeline(req, res);
 
       if (routeHandler === welfareContinuity) return await welfareContinuity(req, res);
+      if (routeHandler === womenEnterpriseGrantDisclosure) return await womenEnterpriseGrantDisclosure(req, res);
       if (routeHandler === buildingCertificates) return await buildingCertificates(req, res);
 
       // Private checklist codes and snapshots must never enter cache or replay storage.
@@ -962,7 +1061,16 @@ export function createApiDispatcher({
       // Private veterinary moderation must never enter shared cache or replay storage.
       if (routeHandler === veterinaryReports) return await veterinaryReports(req, res);
       if (routeHandler === hospitalReferralPolicies) return await hospitalReferralPolicies(req, res);
+
+      if (routeHandler === energyRetrofitSourceReviews) return await energyRetrofitSourceReviews(req, res);
+      if (routeHandler === schoolTransportSourceReviews) return await schoolTransportSourceReviews(req, res);
+      if (routeHandler === hospitalMedicineStockout) return await hospitalMedicineStockout(req, res);
+      if (routeHandler === districtRenewableDisclosures) return await districtRenewableDisclosures(req, res);
+
+      if (routeHandler === landLeaseSourceReviews) return await landLeaseSourceReviews(req, res);
+
       if (routeHandler === transitInterchangeSourceReviews) return await transitInterchangeSourceReviews(req, res);
+
       // Recognition review queues, notifications, and audit logs must never enter shared cache.
       if (routeHandler === contributorRecognitionNominations) {
         return await contributorRecognitionNominations(req, res);
@@ -981,6 +1089,8 @@ export function createApiDispatcher({
 
       if (routeHandler === mentorship) return await mentorship(req, res);
       if (routeHandler === deviceSourceReview) return await deviceSourceReview(req, res);
+      if (routeHandler === environmentalRestorationBond) return await environmentalRestorationBond(req, res);
+      if (routeHandler === roadBlackspotBudgetReview) return await roadBlackspotBudgetReview(req, res);
 
       await initializeCacheSystem();
 
@@ -1006,6 +1116,8 @@ export function createApiDispatcher({
       }
       const wrappedHandler = (r, s) => {
         const request = delegatedRoute ? delegatedRequest : r;
+        // Private workspace responses must never be replayed by the shared idempotency store.
+        if (effectiveRoute === "exam-paper-leak-guide") return routeHandler(request, s);
         return idempotencyLayer.execute(
           request,
           s,
