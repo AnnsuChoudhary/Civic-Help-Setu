@@ -357,3 +357,25 @@
   .ppr-stage:hover,
   .ppr-actions button:hover { transform: none; }
 }
+
+.ppr-decision {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--border-main);
+  border-radius: .8rem;
+  background: var(--bg-subtle);
+}
+.ppr-decision h4 { margin: 0 0 .65rem; }
+.ppr-decision p { margin: .4rem 0; line-height: 1.55; }
+.ppr-decision ul { padding-left: 1.2rem; }
+.ppr-decision li { margin: .35rem 0; line-height: 1.5; }
+.ppr-privacy-warning {
+  padding: .8rem 1rem;
+  border-left: 4px solid #b7791f;
+  border-radius: .5rem;
+  background: color-mix(in srgb, #b7791f 12%, var(--bg-card));
+  font-weight: 650;
+}
+@media (max-width: 650px) {
+  .ppr-decision { padding: .8rem; }
+}
