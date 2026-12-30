@@ -1,3 +1,5 @@
+import * as domainRules from '../../features/nsoc26-8127-telecom/domainRules.js';
+import { telecomFixtures } from '../../features/nsoc26-8127-telecom/domainFixtures.js';
 export default {
   id: '8127-emergency-public-internet-telecom-outage-grievance-relief-access-navigator',
   title: '[NSOC26][level3][feature] Emergency public internet and telecom outage grievance and relief access navigator',
@@ -215,7 +217,42 @@ export default {
   ],
   "exportName": "telecom-outage-grievance",
   "liveFeedConnected": false,
-  "initialNotices": []
+  "initialNotices": [],
+  "domainWorkflow": {
+    "domainKey":"telecom-outage",
+    "tabLabel":"Telecom outage and relief access",
+    "title":"Emergency internet and telecom outage grievance tracker",
+    "description":"Prepare a broad-area outage report, review provider/authority notices and record official offline alternatives without collecting subscriber credentials.",
+    "boundary":"No live network feed, subscriber lookup or restoration test is connected. Do not enter phone numbers, subscriber IDs, SIM/IMEI details, OTPs or passwords. Sample records are synthetic.",
+    "formTitle":"Add a public outage notice",
+    "recordsHeading":"Local telecom outage register",
+    "searchPlaceholder":"Search district, locality, provider or service",
+    "draftTitle":"Telecom outage grievance preparation note",
+    "exportName":"telecom-outage-register.csv",
+    "draftName":"telecom-outage-preparation.txt",
+    "titleField":"affectedService","areaField":"locality","statusField":"status","sourceField":"sourceUrl","verifiedField":"verifiedAt",
+    "maxAgeDays":7,"initialStatus":"draft",
+    "statuses":["draft","source-check","authority-review","provider-confirmed","restored","withdrawn","unverified"],
+    "transitions":{"draft":["source-check","unverified"],"source-check":["authority-review","unverified"],"authority-review":["provider-confirmed","restored","withdrawn"],"provider-confirmed":["restored","withdrawn"],"restored":["withdrawn"],"unverified":["source-check"],"withdrawn":[]},
+    "metricLabels":{"total":"Outage records","stale":"Stale notices","unverified":"Unverified","withdrawn":"Withdrawn"},
+    "duplicateKeys":["district","locality","provider","affectedService","outageStart"],
+    "exportFields":["localReference","district","locality","provider","affectedService","outageType","outageStart","offlineAlternative","sourceUrl","verifiedAt","status"],
+    "fields":[
+      {"name":"district","label":"District / broad area","type":"text","required":true,"maxLength":100},
+      {"name":"locality","label":"Locality / public service area","type":"text","required":true,"maxLength":120},
+      {"name":"provider","label":"Provider name as published","type":"text","required":true,"maxLength":120},
+      {"name":"affectedService","label":"Affected service","type":"select","required":true,"options":["Mobile voice","Mobile data","Fixed broadband","Public internet access"]},
+      {"name":"outageType","label":"Outage information type","type":"select","required":true,"options":["Public service interruption notice","Community outage report","Withdrawn service notice"]},
+      {"name":"outageStart","label":"Outage start / observation date","type":"date","required":true},
+      {"name":"offlineAlternative","label":"Official offline alternative, if published","type":"textarea","required":false,"maxLength":200},
+      {"name":"sourceUrl","label":"Official provider / authority source URL","type":"url","required":false,"maxLength":500},
+      {"name":"verifiedAt","label":"Last checked date","type":"date","required":false},
+      {"name":"status","label":"Local review status","type":"select","required":true,"options":["draft","source-check","authority-review","provider-confirmed","restored","withdrawn","unverified"]}
+    ],
+    "initialRecords":telecomFixtures,
+    "disclaimer":"This page does not test network availability, submit provider tickets or restore connectivity. Use only official offline alternatives; no contact number is invented."
+  },
+  "domainRules": domainRules
 },
   checklist: [], steps: [], scenarios: [], sourceHints: [],
 };
