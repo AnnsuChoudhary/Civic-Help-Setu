@@ -1,4 +1,4 @@
-{
+export default {
   "id": "stray-animal-injury-reporting-municipal-response-guide",
   "title": "[NSOC26][level2][feature] Stray animal injury reporting and municipal response guide",
   "summary": "A safe, citizen-facing guide to stray animal injury reporting and municipal response, with evidence prompts, official reporting routes and practical follow-up steps.",
