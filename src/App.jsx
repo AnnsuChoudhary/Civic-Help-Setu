@@ -77,6 +77,7 @@ const SpeechHearingCommunicationFacilityFinder = lazy(() => import('./pages/Spee
 const LanguagePreferenceSettings = lazy(() => import('./pages/LanguagePreferenceSettings'));
 const DisabilityResearchFellowshipGuide = lazy(() => import('./pages/DisabilityResearchFellowshipGuide'));
 const DisabilityScholarshipFinder = lazy(() => import('./pages/DisabilityScholarshipFinder'));
+const DrinkingWaterAdvisoryActions = lazy(() => import('./features/drinking-water-advisory-actions/DrinkingWaterAdvisoryActions'));
 const NSOC26GuideCatalogue = lazy(() => import('./pages/NSOC26GuideCatalogue'));
 const HeritageSiteNavigator = lazy(() => import('./features/nsoc26-4883-public-heritage-site-access-navigator/components/HeritageSiteNavigator'));
 const EcourtsCauseListNavigator = lazy(() => import('./features/nsoc26-3260-ecourts-cause-list-navigator/components/EcourtsCauseListNavigator'));
@@ -1049,6 +1050,7 @@ function AppRoot() {
 
                             {/* Agentic Civic Complaint Quality and Completeness Coach (#1190) */}
                             <Route path="/complaint-coach" element={<ComplaintQualityCoachWorkspace />} />
+                            <Route path="/drinking-water-advisory-actions" element={<DrinkingWaterAdvisoryActions />} />
                             <Route path="/services/:serviceId/complaint-coach" element={<ComplaintQualityCoachWorkspace />} />
                             {/* Civic case collaboration space with granular, revocable sharing */}
                             <Route path="/case-collaboration" element={<CaseCollaborationWorkspace />} />

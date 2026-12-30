@@ -767,6 +767,7 @@ const EXPLORE_LINKS = [
   { to: '/flood-board', labelKey: 'nav.floodBoard', fallback: 'UP Flood & Drain Response', icon: Droplets },
   { to: '/school-zone-safety', labelKey: 'nav.schoolZoneSafety', fallback: 'School Zone Safety', icon: School },
   { to: '/government-school-building-safety', labelKey: 'nav.governmentSchoolBuildingSafety', fallback: 'School Building Safety Audit', icon: School },
+  { to: '/drinking-water-advisory-actions', activeTarget: '/drinking-water-advisory-actions', label: 'Drinking-water contamination advisory and household safety action navigator', icon: Droplets },
   { to: '/pedestrian-barrier-map', labelKey: 'nav.pedestrianBarriers', fallback: 'Pedestrian Barrier Map', icon: Navigation },
   { to: '/footpath-resolution', labelKey: 'nav.footpathResolution', fallback: 'Footpath & Walking Route Planner', icon: Navigation },
   { to: '/footpath-continuity-map', labelKey: 'nav.footpathContinuityMap', fallback: 'Footpath Continuity & Crossing Gap Map', icon: Navigation },
