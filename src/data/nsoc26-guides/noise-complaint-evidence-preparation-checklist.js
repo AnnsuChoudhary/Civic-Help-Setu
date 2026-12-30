@@ -1,4 +1,4 @@
-{
+export default {
   "id": "noise-complaint-evidence-preparation-checklist",
   "title": "[NSOC26][level2][feature] Noise complaint evidence preparation checklist",
   "summary": "A safe, citizen-facing guide to noise complaint evidence preparation, with evidence prompts, official reporting routes and practical follow-up steps.",
@@ -329,4 +329,4 @@
     ]
   },
   "lastReviewed": "Re-check current local safety and response guidance before acting."
-}
+};
