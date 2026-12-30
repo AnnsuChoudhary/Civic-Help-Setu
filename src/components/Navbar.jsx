@@ -538,6 +538,7 @@ const PREFIX_TARGETS = new Set([
 ]);
 
 const EXPLORE_LINKS = [
+  { to: '/emergency-response', label: 'Emergency Response Navigator', icon: MapPin },
   { to: '/emergency-blood-donation', activeTarget: '/emergency-blood-donation', label: 'Emergency Blood Donation Navigator', icon: HeartPulse },
   { to: '/services', labelKey: 'nav.services', fallback: 'Services', icon: BookOpen },
   { to: '/emergency-medicine-access', activeTarget: '/emergency-medicine-access', label: 'Public emergency medicine access and government pharmacy referral directory', icon: Pill },

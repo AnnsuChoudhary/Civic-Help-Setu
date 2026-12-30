@@ -10,6 +10,7 @@ import { ConfirmationDialogProvider } from './context/ConfirmationDialogContext'
 
 import SkipToContent from './components/common/SkipToContent';
 import Navbar from './components/Navbar';
+import EmergencyResponseHub from './features/emergency-response/EmergencyResponseHub';
 import MobileBottomNavigation from './components/navigation/MobileBottomNavigation';
 import Footer from './components/Footer';
 import ToastContainer from './components/ToastContainer';
@@ -771,6 +772,7 @@ function AppRoot() {
 
                         <Suspense fallback={<div className="section" role="status" aria-live="polite"><div className="container">Loading page…</div></div>}>
                           <Routes>
+                            <Route path="/emergency-response/:slug?" element={<EmergencyResponseHub />} />
                             <Route path="/" element={<Home />} />
                             <Route path="/guides/student-exam-fee-reimbursement" element={<StudentCompetitiveExamFeeReimbursementFinder />} />
                             <Route path="/guides/student-coaching-attendance-continuity" element={<StudentCoachingAttendanceContinuityGuide />} />
