@@ -259,6 +259,7 @@ const PATH_ALIASES = {
     '/complaint-evidence-vault',
     '/evidence-vault',
     '/services/complaint-evidence-vault',
+  ],
   '/market-fire-safety-tracker': [
     '/market-fire-safety-tracker',
     '/local-market-fire-safety',
