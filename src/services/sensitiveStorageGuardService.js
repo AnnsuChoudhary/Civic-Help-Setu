@@ -1013,30 +1013,26 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
 
   'chs_hospital_queue_navigator_v1': {
     owner: 'Features/HospitalQueueNavigator',
-
-  'chs_traffic_signal_junction_safety_v1': {
-    owner: 'Features/TrafficSignalJunctionSafety',
-
     storageType: 'localStorage',
     classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
     retention: 'Stored locally per user/guest scope; supports immediate per-user clear and full purge on consent withdrawal',
     consentRequired: true,
-
-    description: 'Per-user isolated government hospital OPD appointment channel, token/schedule checkpoint checklist, non-identifying visitor observations, and stripped-evidence metadata inventory (zero patient names, Aadhaar, ABHA, MRN/UHID, phones, emails, passwords, OTPs, or raw image bytes)'
-
-
-
-    description: 'Per-user isolated time-bounded signal failure & junction arm observations, safety checks, checklist state, and stripped-evidence metadata inventory (zero Aadhaar, PAN, vehicle registration plates, phones, personal emails, passwords, OTPs, or raw image bytes)'
+    description: 'Per-user isolated government hospital OPD appointment channel, token and schedule checkpoint checklist, non-identifying visitor observations, and stripped-evidence metadata inventory (zero patient names, Aadhaar, ABHA, MRN/UHID, phones, emails, passwords, OTPs, or raw image bytes)'
   },
-
+  'chs_traffic_signal_junction_safety_v1': {
+    owner: 'Features/TrafficSignalJunctionSafety',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Stored locally per user/guest scope; supports immediate per-user clear and full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Per-user isolated time-bounded signal failure and junction arm observations, safety checks, checklist state, and stripped-evidence metadata inventory (zero Aadhaar, PAN, vehicle registration plates, phones, personal emails, passwords, OTPs, or raw image bytes)'
+  },
   'chs_traffic_challan_review_v1': {
     owner: 'Features/TrafficChallanReviewWorkspace',
     storageType: 'localStorage',
     classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
     retention: 'Stored locally per user/guest scope; supports JSON export, immediate per-user clear, and full purge on consent withdrawal',
     consentRequired: true,
-
-
     description: 'Per-user isolated e-challan observation checklist, signage/location/payment comparison notes, editable summary, and stripped-evidence metadata inventory (zero Aadhaar, PAN, phones, emails, passwords, OTPs, bank/UPI credentials, or raw image bytes)'
   },
   'chs_medicine_stockout_directory_v1': {
@@ -1046,12 +1042,6 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     retention: 'Stored locally per user/guest scope; supports JSON export, immediate per-user clear, and full purge on consent withdrawal',
     consentRequired: true,
     description: 'Per-user isolated hospital medicine stock-out observation checklist, substitution-boundary notes, editable summary, and stripped-evidence metadata inventory (zero patient names, Aadhaar, ABHA, UHID/MRN, phones, emails, passwords, OTPs, or raw files)'
-
-    description: 'Per-user isolated e-challan observation checklist, signage/location/payment comparison notes, editable summary, and stripped-evidence metadata inventory (zero Aadhaar, PAN, phones, emails, passwords, OTPs, bank/UPI credentials, or raw image bytes)',
-
-
-    description: 'Per-user isolated e-challan observation checklist, signage/location/payment comparison notes, editable summary, and stripped-evidence metadata inventory (zero Aadhaar, PAN, phones, emails, passwords, OTPs, bank/UPI credentials, or raw image bytes)'
-
   },
   'civicbridge_parking_dispute_draft_v1': {
     owner: 'Features/ParkingDispute',

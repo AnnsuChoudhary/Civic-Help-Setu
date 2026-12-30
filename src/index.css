@@ -1064,8 +1064,17 @@ html[data-high-contrast="true"] .nav-drawer-indicator {
   border: 1px solid rgba(168, 85, 247, 0.25);
 }
 
+/* Keep in-page destinations clear of the persistent 5rem navigation bar. */
+html {
+  scroll-padding-block-start: var(--sticky-header-height, 5rem);
+}
+
+:where(main [id]) {
+  scroll-margin-block-start: 0.75rem;
+}
+
 [id^="guide-"] {
-  scroll-margin-top: 5rem;
+  scroll-margin-top: 0.75rem;
 }
 [id^="guide-"]:focus {
   outline: none;
@@ -3185,4 +3194,23 @@ main a[href^="http"] {
 
 main :where(p, li, dd, dt, span, strong) {
   min-width: 0;
+}
+
+/* Ensure secondary text links keep a high-contrast keyboard focus indicator. */
+main a:not([role="button"]):focus-visible {
+  outline: 3px solid var(--focus-ring, #7dd3fc);
+  outline-offset: 4px;
+  border-radius: 0.2rem;
+  box-shadow: 0 0 0 2px var(--bg-main, #050505);
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+@media (forced-colors: active) {
+  main a:not([role="button"]):focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 4px;
+    box-shadow: none;
+  }
 }
