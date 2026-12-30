@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import guide from '../../data/nsoc26-guides/8116-public-gas-cylinder-supply-disruption-emergency-complaint-routing-guide.js';
 import { validateIncidentFields, validateNoticeRecord, getWorkspaceAvailability } from './emergencyCivicResponseEngine';
+import { lpgFixtures } from '../../features/nsoc26-8116-lpg/domainFixtures';
+import * as domainRules from '../../features/nsoc26-8116-lpg/domainRules';
 const config=guide.workspaceConfig;
 describe('issue #8116 fuel / LPG information workflow',()=>{
  it('registers the dedicated guide in the catalogue',()=>{expect(guide.pageComponent).toBe('EmergencyCivicResponseWorkspace');expect(config.issueId).toBe(8116);});
