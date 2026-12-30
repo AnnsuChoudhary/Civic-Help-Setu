@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import guide from '../../data/nsoc26-guides/8123-emergency-public-housing-habitability-inspection-temporary-accommodation-referral.js';
 import { validateIncidentFields, validateNoticeRecord, getWorkspaceAvailability } from './emergencyCivicResponseEngine';
+import { housingFixtures } from '../../features/nsoc26-8123-housing/domainFixtures';
+import * as domainRules from '../../features/nsoc26-8123-housing/domainRules';
 const config=guide.workspaceConfig;
 describe('issue #8123 housing / transport workflow',()=>{
  it('registers the issue-specific catalogue workspace',()=>{expect(guide.pageComponent).toBe('EmergencyCivicResponseWorkspace');expect(config.issueId).toBe(8123);});
