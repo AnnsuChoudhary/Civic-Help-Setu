@@ -36,3 +36,91 @@ The department or agency that owns the road, water service, utility or public as
 
 ## Production limitations
 This PR adds a client-side preparation and review workflow. It does not connect to a government database, geocode a location, dispatch emergency services, submit a complaint, verify a contractor, determine service safety or persist an official status history. A production deployment requires authenticated backend services, privacy and retention controls, authority-approved feeds, security review and field validation.
+
+
+## Detailed authority-resolution behaviour
+
+The report builder never assigns a contractor or authority automatically. The authority helper returns a list of possible responsibility categories based on the resident's own tentative selection, but the result remains explicitly marked as requiring official confirmation. If a resident enters a confirmed office name, that value is retained as a user-entered statement; it is not verified by the application and it does not trigger submission.
+
+| Situation | Workspace behaviour | What the resident should verify |
+|---|---|---|
+| Municipal road | Suggests the local body as a possible route | Ward, road register and official complaint channel |
+| State road | Suggests the State road authority only when selected by the resident | Road classification and competent division |
+| National highway | Suggests a notified highway authority category | Exact highway segment and current official channel |
+| Utility trench | Keeps both utility and road owner visible | Work permit issuer and reinstatement responsibility |
+| Unknown ownership | Leaves the route unresolved | Ask the local body or relevant asset owner to identify responsibility |
+
+## Hazard severity boundary
+
+This page is not an emergency triage system. A report of an immediate threat must leave the ordinary form workflow and direct the resident to move away and use the locally applicable emergency service. The application does not assign severity scores, estimate injury risk, predict traffic impact, or dispatch a response.
+
+## Evidence boundary
+
+Evidence is optional. The interface does not require a photograph or upload. If a separate official channel requests evidence, it should be captured only from a safe public position and redacted to remove faces, vehicle registration plates, private addresses and unrelated personal information. A user must not approach a trench, enter a worksite or stand in traffic to obtain evidence.
+
+## Source lifecycle rules
+
+The application distinguishes:
+- withdrawn notices;
+- suspended notices;
+- reopening notices;
+- unverified records;
+- records whose verification date is stale;
+- records with a date recorded but no independent live confirmation.
+
+A date recorded in a form is not the same as a source having been verified by the platform. HTTPS validation checks transport format only. It does not prove that a domain is operated by a government authority.
+
+## Operational readiness checklist for maintainers
+
+- [ ] Identify the official data owner for each road asset category.
+- [ ] Obtain a written source-update responsibility and review cadence.
+- [ ] Verify the canonical URL and the exact area covered by each notice.
+- [ ] Record who checked the source and when in the secured administrative system.
+- [ ] Set expiry/review dates based on the source's own update cycle.
+- [ ] Mark withdrawn or superseded notices and preserve their public correction history.
+- [ ] Provide an accessible correction request route.
+- [ ] Keep reporter identity and private evidence out of the public notice directory.
+- [ ] Audit export permissions before introducing persistent storage.
+- [ ] Monitor broken links and publish a source-unavailable state rather than a guessed status.
+
+## Suggested production API contract (not implemented by this PR)
+
+A future authenticated service could expose a read-only public notice endpoint and a separate restricted correction workflow. This PR intentionally does not add a network submission endpoint.
+
+### Public notice read model
+
+- `noticeId`: opaque stable identifier;
+- `title`: short public notice title;
+- `area`: broad road segment or ward;
+- `authority`: issuing public body;
+- `sourceUrl`: canonical official source;
+- `verifiedAt`: last successful human verification;
+- `status`: active, suspended, reopened, withdrawn or unknown;
+- `updatedAt`: server timestamp for the public record;
+- `reviewDueAt`: next human review date.
+
+### Restricted correction event
+
+- `eventId`: opaque audit identifier;
+- `noticeId`: affected record;
+- `actorRole`: authorised maintainer role;
+- `action`: created, corrected, superseded or withdrawn;
+- `reason`: non-sensitive public correction reason;
+- `occurredAt`: server timestamp;
+- `previousVersion`: immutable version reference.
+
+The future service must enforce role checks on the server. A client-side hidden button is not access control.
+
+## Acceptance criteria mapping
+
+| Issue requirement | Implemented behaviour |
+|---|---|
+| Approximate location and observation | Required area/date and short non-sensitive description |
+| Optional evidence | No mandatory upload; safety and redaction guidance |
+| Route by road owner | Explicit authority categories and unresolved state when ownership is unclear |
+| Duplicate reports | Same area/date/category duplicate warning within the current session |
+| Stale worksite status | Date-based source freshness and withdrawn/suspended/reopened distinctions |
+| Official source | HTTPS validation, visible source URL, authority and verification date |
+| Privacy | Sensitive-data checks and no public identity fields |
+| Tests | Engine tests and issue-specific configuration assertions |
+| Documentation | Source ownership, update process, limitations and production boundary |
