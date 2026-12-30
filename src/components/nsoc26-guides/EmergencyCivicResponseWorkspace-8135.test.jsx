@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import guide from '../../data/nsoc26-guides/8135-emergency-public-childcare-safe-temporary-care-service-navigator.js';
 import { validateIncidentFields, validateNoticeRecord, getWorkspaceAvailability } from './emergencyCivicResponseEngine';
+import { childcareFixtures } from '../../features/nsoc26-8135-childcare/domainFixtures';
+import * as domainRules from '../../features/nsoc26-8135-childcare/domainRules';
 const config=guide.workspaceConfig;
 describe('issue #8135 safeguarding workflow',()=>{
  it('registers a dedicated catalogue page',()=>{expect(guide.pageComponent).toBe('EmergencyCivicResponseWorkspace');expect(config.issueId).toBe(8135);});
