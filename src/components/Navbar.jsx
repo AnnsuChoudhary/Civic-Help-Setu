@@ -282,10 +282,22 @@ const PATH_ALIASES = {
     '/medical-record-access-workflow',
     '/services/patient-rights-workflow',
   ],
+  '/hospital-queue-navigator': [
+    '/hospital-queue-navigator',
+    '/government-hospital-queue-navigator',
+    '/services/hospital-queue-navigator',
+    '/learn/hospital-queue-navigator',
+  ],
   '/medicine-price-control': [
     '/medicine-price-control',
     '/essential-drug-price-comparison',
     '/services/medicine-price-control',
+  ],
+  '/medicine-stockout-directory': [
+    '/medicine-stockout-directory',
+    '/hospital-medicine-stockout',
+    '/services/medicine-stockout-directory',
+    '/learn/medicine-stockout-directory',
   ],
   '/product-recalls': ['/product-recalls', '/services/product-recalls'],
   '/weighbridge-calibration-guide': [
@@ -297,6 +309,11 @@ const PATH_ALIASES = {
     '/street-vendor-hygiene-directory',
     '/vendor-hygiene-training',
     '/street-food-municipal-support',
+  ],
+  '/street-vendor-dispute-planner': [
+    '/street-vendor-dispute-planner',
+    '/vendor-survey-dispute',
+    '/services/street-vendor-dispute-planner',
   ],
   '/urban-tree-census-register': [
     '/urban-tree-census-register',
@@ -686,7 +703,9 @@ const EXPLORE_LINKS = [
   { to: '/anganwadi-supply-navigator', labelKey: 'nav.anganwadiSupplyNavigator', fallback: 'Anganwadi Service & Nutrition Navigator', icon: HeartHandshake },
   { to: '/school-midday-meal-oversight', labelKey: 'nav.schoolMealOversight', fallback: 'School Midday Meal Oversight', icon: School },
   { to: '/patient-rights-workflow', label: 'Patient Rights & Medical Record Access', icon: HeartPulse },
+  { to: '/hospital-queue-navigator', labelKey: 'nav.hospitalQueueNavigator', fallback: 'Hospital Queue & Appointment Navigator', icon: HeartPulse },
   { to: '/medicine-price-control', label: 'Medicine Price-Control & Essential Drugs', icon: HeartPulse },
+  { to: '/medicine-stockout-directory', labelKey: 'nav.medicineStockoutDirectory', fallback: 'Hospital Medicine Stock-Out Directory', icon: HeartPulse },
   { to: '/construction-worker-benefit-tracker', label: 'Construction Worker Benefit Tracker', icon: BookOpen },
   { to: '/bocw-benefit-reconciliation', label: 'Construction Worker Renewal & Cess Benefit Navigator', icon: BookOpen },
   { to: '/learn/discharge-continuity-simulator', labelKey: 'nav.dischargeContinuitySimulator', fallback: 'Discharge Continuity Simulator', icon: HeartPulse },
@@ -707,6 +726,7 @@ const EXPLORE_LINKS = [
   { to: '/disability-benefit-simulator', labelKey: 'nav.disabilitySimulator', fallback: 'Disability Benefit Simulator', icon: HeartHandshake },
   { to: '/dark-patterns-workspace', label: 'Dark Patterns & Consumer Redressal', icon: Scale },
   { to: '/street-vendor-workspace', label: 'Street Vendor Rights & TVC', icon: Store },
+  { to: '/street-vendor-dispute-planner', labelKey: 'nav.streetVendorDisputePlanner', fallback: 'Street Vendor Dispute Planner', icon: Store },
   { to: '/municipal-hawker-stall-allocation-notice-guide', label: 'Municipal Hawker Market Stall Allocation Notice Verification', icon: Store },
   { to: '/rte-quota-workspace', label: 'RTE Quota & Child Rights', icon: GraduationCap },
   { to: '/evidence-dossier', label: 'Evidence Dossier & Integrity', icon: FolderLock },
@@ -2331,9 +2351,22 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/hospital-queue-navigator',
+                activeTarget: '/hospital-queue-navigator',
+                label: t('nav.hospitalQueueNavigator', 'Hospital Queue & Appointment Navigator'),
+                icon: HeartPulse,
+              })}
+
+              {renderNavLink({
                 to: '/medicine-price-control',
                 activeTarget: '/medicine-price-control',
                 label: 'Medicine Price-Control & Essential Drugs',
+                icon: HeartPulse,
+              })}
+              {renderNavLink({
+                to: '/medicine-stockout-directory',
+                activeTarget: '/medicine-stockout-directory',
+                label: t('nav.medicineStockoutDirectory', 'Hospital Medicine Stock-Out Directory'),
                 icon: HeartPulse,
               })}
               {renderNavLink({
@@ -2431,6 +2464,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({
                 to: '/street-vendor-workspace',
                 label: 'Street Vendor Rights & TVC',
+                icon: Store,
+              })}
+              {renderNavLink({
+                to: '/street-vendor-dispute-planner',
+                activeTarget: '/street-vendor-dispute-planner',
+                label: t('nav.streetVendorDisputePlanner', 'Street Vendor Dispute Planner'),
                 icon: Store,
               })}
 
