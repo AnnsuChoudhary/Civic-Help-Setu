@@ -1,0 +1,1 @@
+export default [{path:'nsoc26-housing-habitability-referral',title:'Emergency housing inspection and accommodation referral',summary:'Prepare an official inspection or temporary accommodation enquiry.',load:()=>import('../../features/nsoc26Level3/issue-8123/Workspace.jsx')}];
