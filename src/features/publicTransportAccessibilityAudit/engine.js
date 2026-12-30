@@ -206,7 +206,10 @@ function buildPrimaryAuthority(stateProfile, mode, localBody, barrier) {
       title: stateProfile.metroAuthority,
       detail:
         'Station interiors (lifts, escalators, tactile strips, fare gates) sit with the Metro SPV; footpaths and feeder bays outside station exits typically sit with the local body or PWD.',
-      sourceId: stateProfile.sourceIds.find((id) => id.includes('dmrc') || id.includes('bmrcl') || id.includes('cmrl')) || 'harmonised-2021',
+      sourceId:
+        stateProfile.sourceIds.find(
+          (id) => id.includes('dmrc') || id.includes('bmrcl') || id.includes('cmrl'),
+        ) || 'harmonised-2021',
     };
   }
 
@@ -228,18 +231,41 @@ function buildPrimaryAuthority(stateProfile, mode, localBody, barrier) {
         barrier.id === 'station_amenities'
           ? 'Inter-city terminal toilets, waiting halls, and parking typically sit with the depot/ISBT manager or municipal/development corporation managing the terminal.'
           : 'Inter-city fleet, boarding, and depot barriers belong to the State Road Transport Corporation or State Transport Department.',
-      sourceId: stateProfile.sourceIds.find((id) => !id.includes('scpd') && !id.includes('sjsa') && !id.includes('dwdsc') && !id.includes('scd') && !id.includes('sje') && !id.includes('wb-portal') && !id.includes('dmrc') && !id.includes('bmrcl') && !id.includes('cmrl')) || 'morth-bus-code',
+      sourceId:
+        stateProfile.sourceIds.find(
+          (id) =>
+            !id.includes('scpd') &&
+            !id.includes('sjsa') &&
+            !id.includes('dwdsc') &&
+            !id.includes('scd') &&
+            !id.includes('sje') &&
+            !id.includes('wb-portal') &&
+            !id.includes('dmrc') &&
+            !id.includes('bmrcl') &&
+            !id.includes('cmrl'),
+        ) || 'morth-bus-code',
     };
   }
 
-  // Default: city_bus
   if (barrier.id === 'station_amenities' || barrier.id === 'boarding_physical') {
     return {
       tier: 'Local / Field',
       title: `${stateProfile.cityBusAuthority} · Local asset owner (${localBody.label})`,
       detail:
         'Confirm whether the barrier is on the bus itself (operator/fleet complaint) or at the shelter, kerb, or waiting bay (municipal body, PWD, or smart-city SPV).',
-      sourceId: stateProfile.sourceIds.find((id) => !id.includes('scpd') && !id.includes('sjsa') && !id.includes('dwdsc') && !id.includes('scd') && !id.includes('sje') && !id.includes('wb-portal') && !id.includes('dmrc') && !id.includes('bmrcl') && !id.includes('cmrl')) || 'morth-bus-code',
+      sourceId:
+        stateProfile.sourceIds.find(
+          (id) =>
+            !id.includes('scpd') &&
+            !id.includes('sjsa') &&
+            !id.includes('dwdsc') &&
+            !id.includes('scd') &&
+            !id.includes('sje') &&
+            !id.includes('wb-portal') &&
+            !id.includes('dmrc') &&
+            !id.includes('bmrcl') &&
+            !id.includes('cmrl'),
+        ) || 'morth-bus-code',
     };
   }
 
@@ -248,7 +274,19 @@ function buildPrimaryAuthority(stateProfile, mode, localBody, barrier) {
     title: stateProfile.cityBusAuthority,
     detail:
       'City bus service barriers generally route to the city bus undertaking or depot controller first, while physical shelter/kerb defects may require a parallel municipal ticket.',
-    sourceId: stateProfile.sourceIds.find((id) => !id.includes('scpd') && !id.includes('sjsa') && !id.includes('dwdsc') && !id.includes('scd') && !id.includes('sje') && !id.includes('wb-portal') && !id.includes('dmrc') && !id.includes('bmrcl') && !id.includes('cmrl')) || 'morth-bus-code',
+    sourceId:
+      stateProfile.sourceIds.find(
+        (id) =>
+          !id.includes('scpd') &&
+          !id.includes('sjsa') &&
+          !id.includes('dwdsc') &&
+          !id.includes('scd') &&
+          !id.includes('sje') &&
+          !id.includes('wb-portal') &&
+          !id.includes('dmrc') &&
+          !id.includes('bmrcl') &&
+          !id.includes('cmrl'),
+      ) || 'morth-bus-code',
   };
 }
 
@@ -328,7 +366,9 @@ export function resolveJurisdictionRoute(
   } = {},
   referenceDate = DEFAULT_REFERENCE_DATE,
 ) {
-  const stateProfile = STATE_PROFILES.find((s) => s.id === stateId) || STATE_PROFILES.find((s) => s.id === 'other_state');
+  const stateProfile =
+    STATE_PROFILES.find((s) => s.id === stateId) ||
+    STATE_PROFILES.find((s) => s.id === 'other_state');
   const mode = TRANSPORT_MODES.find((m) => m.id === modeId) || TRANSPORT_MODES[0];
   const localBody = LOCAL_BODY_TYPES.find((l) => l.id === localBodyType) || LOCAL_BODY_TYPES[0];
   const barrier = BARRIER_CATEGORIES.find((b) => b.id === barrierCategory) || BARRIER_CATEGORIES[0];
@@ -339,7 +379,6 @@ export function resolveJurisdictionRoute(
     mode.id === 'railways' ||
     (mode.id === 'metro_rail' && stateProfile.id === 'west_bengal');
 
-  // Strictly scope sources: national matching mode + state-specific only for non-central modes
   const matchingSources = SOURCE_CATALOG.filter((source) => {
     const modeMatch = source.modes.includes(mode.id);
     if (!modeMatch) return false;
@@ -348,7 +387,6 @@ export function resolveJurisdictionRoute(
     return stateProfile.sourceIds.includes(source.id);
   }).map((source) => getSourceWithFreshness(source, referenceDate));
 
-  // Ensure the local unavailable register note is always visible for city_bus / last_mile even in fallback
   const localUnavailable = SOURCE_CATALOG.find((s) => s.id === 'ward-shelter-register-unavailable');
   if (
     localUnavailable &&

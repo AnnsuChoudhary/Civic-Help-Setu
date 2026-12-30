@@ -79,7 +79,7 @@ describe('PublicTransportAccessibilityAudit UI', () => {
       target: { value: 'Initial check & owner identification' },
     });
     fireEvent.change(screen.getByLabelText(/Non-sensitive factual observation/i), {
-      target: { value: 'Aadhaar 2345 6789 0123 and phone 9876543210 near ramp' },
+      target: { value: 'Sample ID 2345 6789 0123 and phone 9876543210 near ramp' },
     });
 
     expect(screen.getByText(/Privacy warning — sensitive pattern detected/i)).toBeTruthy();

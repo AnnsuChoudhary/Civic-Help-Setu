@@ -128,42 +128,60 @@ export const BARRIER_CATEGORIES = Object.freeze([
     id: 'boarding_physical',
     label: 'Step-free boarding, ramp, kerb height or gap',
     shortLabel: 'Boarding / ramp',
-    priorityDocs: ['Objective measurements or step-height/gap description (no personal data)', 'Exact stop/platform/gate label and date/time observed'],
+    priorityDocs: [
+      'Objective measurements or step-height/gap description (no personal data)',
+      'Exact stop/platform/gate label and date/time observed',
+    ],
     standardHint: 'RPwD Act 2016 Sec. 41(1)(b)-(c) & Harmonised Guidelines 2021 (G.S.R. 413(E))',
   },
   {
     id: 'tactile_wayfinding',
     label: 'Tactile paths, Braille, signage or wayfinding',
     shortLabel: 'Tactile / signage',
-    priorityDocs: ['Location of broken/missing tactile tile or illegible sign', 'Direction of travel between entrance, counter, and boarding bay'],
+    priorityDocs: [
+      'Location of broken/missing tactile tile or illegible sign',
+      'Direction of travel between entrance, counter, and boarding bay',
+    ],
     standardHint: 'Harmonised Guidelines 2021 / Indian Railways Accessibility Guidelines 2023',
   },
   {
     id: 'audio_digital',
     label: 'Audio-visual announcements, ticketing app or website',
     shortLabel: 'Audio / digital',
-    priorityDocs: ['Page URL or screen name (never include OTPs/passwords)', 'Assistive technology/browser issue note or missing caption/announcement timestamp'],
+    priorityDocs: [
+      'Page URL or screen name (never include OTPs/passwords)',
+      'Assistive technology/browser issue note or missing caption/announcement timestamp',
+    ],
     standardHint: 'RPwD Act 2016 Sec. 40 / Rule 15 accessibility standards (digital & ICT)',
   },
   {
     id: 'station_amenities',
     label: 'Accessible toilet, waiting area, water or parking',
     shortLabel: 'Amenities',
-    priorityDocs: ['Facility label (e.g., locked toilet, missing grab rail, blocked parking bay)', 'Note whether alternative accessible facility was available nearby'],
+    priorityDocs: [
+      'Facility label (e.g., locked toilet, missing grab rail, blocked parking bay)',
+      'Note whether alternative accessible facility was available nearby',
+    ],
     standardHint: 'RPwD Act 2016 Sec. 41(1)(a) hub facilities requirement',
   },
   {
     id: 'lift_escalator_outage',
     label: 'Broken lift, escalator, obstructed ramp or repeat outage',
     shortLabel: 'Lift / outage',
-    priorityDocs: ['Lift/escalator ID or bay number and duration of outage', 'Prior complaint reference number if repeat outage (redact personal info)'],
+    priorityDocs: [
+      'Lift/escalator ID or bay number and duration of outage',
+      'Prior complaint reference number if repeat outage (redact personal info)',
+    ],
     standardHint: 'Operator maintenance SLA & statutory accessibility continuity obligation',
   },
   {
     id: 'service_denial',
     label: 'Refusal of boarding, denied assistance or staff conduct',
     shortLabel: 'Service denial',
-    priorityDocs: ['Route/train/flight number (general), date/time, and objective sequence of events', 'Copy of booking/receipt with PNR, phone, email, and name masked before sharing'],
+    priorityDocs: [
+      'Route/train/flight number (general), date/time, and objective sequence of events',
+      'Copy of booking/receipt with PNR, phone, email, and name masked before sharing',
+    ],
     standardHint: 'RPwD Act 2016 non-discrimination duty; DGCA CAR Sec. 3 Series M Part I (air)',
   },
 ]);

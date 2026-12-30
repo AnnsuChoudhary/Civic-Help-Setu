@@ -1090,7 +1090,7 @@ export default function PublicTransportAccessibilityAudit({
                       id={`${uid}-privacy-sample`}
                       value={privacySample}
                       onChange={(e) => setPrivacySample(e.target.value)}
-                      placeholder="Try dummy values like: Aadhaar 2345 6789 0123, UDID: KA12345678, PNR: 4512345678, MH12AB1234, phone 9876543210"
+                      placeholder="Try dummy values like: UDID: KA12345678, PNR: 4512345678, MH12AB1234, phone 9876543210"
                     />
                   </div>
                   {privacySample && (
