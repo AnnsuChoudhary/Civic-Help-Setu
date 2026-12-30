@@ -1,3 +1,5 @@
+import * as domainRules from '../../features/nsoc26-8129-waste/domainRules.js';
+import { wasteFixtures } from '../../features/nsoc26-8129-waste/domainFixtures.js';
 export default {
   id: '8129-emergency-waste-accumulation-biomedical-waste-collection-escalation-directory',
   title: '[NSOC26][level3][feature] Emergency waste accumulation and biomedical waste collection escalation directory',
@@ -221,7 +223,43 @@ export default {
   ],
   "exportName": "waste-collection-disruption-report",
   "liveFeedConnected": false,
-  "initialNotices": []
+  "initialNotices": [],
+  "domainWorkflow": {
+    "domainKey":"waste-collection",
+    "tabLabel":"Waste stream and operator escalation",
+    "title":"Emergency waste accumulation and biomedical collection tracker",
+    "description":"Separate municipal collection issues from biomedical waste concerns and verify the responsible authority and authorised operator before a collection status is recorded.",
+    "boundary":"Residents must not handle, open, sort, move, transport or dispose of biomedical waste. Patient and facility case details are not collected. Sample records are synthetic.",
+    "formTitle":"Prepare a public collection escalation record",
+    "recordsHeading":"Local waste collection register",
+    "searchPlaceholder":"Search area, waste stream or collection point",
+    "draftTitle":"Waste collection escalation note",
+    "exportName":"waste-collection-register.csv",
+    "draftName":"waste-collection-escalation.txt",
+    "titleField":"issueType","areaField":"serviceArea","statusField":"status","sourceField":"sourceUrl","verifiedField":"verifiedAt",
+    "maxAgeDays":14,"initialStatus":"draft",
+    "statuses":["draft","authority-review","operator-confirmed","collection-scheduled","collected","withdrawn","unverified"],
+    "transitions":{"draft":["authority-review","unverified"],"authority-review":["operator-confirmed","withdrawn"],"operator-confirmed":["collection-scheduled","withdrawn"],"collection-scheduled":["collected","withdrawn"],"collected":[],"unverified":["authority-review"],"withdrawn":[]},
+    "metricLabels":{"total":"Local records","stale":"Stale sources","unverified":"Unverified","withdrawn":"Withdrawn","biomedicalUnconfirmed":"Biomedical operator unconfirmed"},
+    "duplicateKeys":["serviceArea","wasteStream","collectionPoint","observedDate"],
+    "exportFields":["localReference","serviceArea","wasteStream","collectionPoint","issueType","operatorAuthorisation","authority","sourceUrl","verifiedAt","status"],
+    "fields":[
+      {"name":"serviceArea","label":"District / broad service area","type":"text","required":true,"maxLength":100},
+      {"name":"wasteStream","label":"Waste stream","type":"select","required":true,"options":["Municipal solid waste","Biomedical waste"]},
+      {"name":"collectionPoint","label":"Public collection point / facility category","type":"text","required":true,"maxLength":120},
+      {"name":"issueType","label":"Collection issue","type":"select","required":true,"options":["Missed public collection","Authorised collection confirmation required","Published collection notice needs review"]},
+      {"name":"operatorAuthorisation","label":"Operator authorisation status","type":"select","required":true,"options":["not-applicable","awaiting-confirmation","confirmed-by-authority"]},
+      {"name":"observedDate","label":"Date observed","type":"date","required":true},
+      {"name":"publicSummary","label":"Neutral public service summary","type":"textarea","required":true,"maxLength":240},
+      {"name":"authority","label":"Responsible authority","type":"text","required":false,"maxLength":120},
+      {"name":"sourceUrl","label":"Official source URL","type":"url","required":false,"maxLength":500},
+      {"name":"verifiedAt","label":"Last checked date","type":"date","required":false},
+      {"name":"status","label":"Local review status","type":"select","required":true,"options":["draft","authority-review","operator-confirmed","collection-scheduled","collected","withdrawn","unverified"]}
+    ],
+    "initialRecords":wasteFixtures,
+    "disclaimer":"No waste is collected or handled by this tool. Biomedical waste requires an authority-confirmed authorised operator. No complaint or collection dispatch is submitted."
+  },
+  "domainRules": domainRules
 },
   checklist: [], steps: [], scenarios: [], sourceHints: [],
 };
