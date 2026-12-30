@@ -25,3 +25,44 @@ Tests cover required report fields, source URL validation, catalogue registratio
 
 ## Limitations
 This client-side prototype does not inspect structures, assess photos, determine habitability, assess vaccine stock, manage patient appointments, submit complaints or retain official case history. No live inspection status, vaccine inventory or session availability is claimed. Production use requires secure authority integrations, privacy and health-data review, accessibility testing and approved source data.
+
+## Specialist building hazard inspection follow-up workflow
+
+The specialist tab records public building notices and safe public-area observations. It does not perform a structural inspection, determine whether a building is safe or unsafe, or issue an access restriction.
+
+### Safety boundary
+
+Do not enter a damaged building, climb onto a structure, measure cracks, test beams, touch exposed wiring, remove supports or take photographs from inside a potentially unsafe area. Only record what is visible from a safe public place. Follow official restriction or evacuation instructions.
+
+### Privacy and location minimisation
+
+Use a district and broad public building area. Do not enter a private home address, unit number, occupant name, phone number or family details. Do not publish restricted access details that could expose occupants or responders.
+
+### Authority and status checks
+
+The responsible authority may be a municipality, district administration, development authority or public building owner. A resident observation is not an engineering finding. Inspection, restriction and resolution states require a current authority source. Stale or missing sources remain unverified.
+
+### Resident preparation
+
+1. Record the broad public area and building category.
+2. Describe only what is visible from a safe public place.
+3. Do not enter or test the structure.
+4. Check the official building authority notice.
+5. Use the authority's own inspection/complaint process.
+6. Follow current restriction or evacuation instructions.
+7. Keep any official acknowledgement privately.
+
+### Maintainer checklist
+
+- [ ] Broad area is used instead of a private address.
+- [ ] No occupant identity or private contact is present.
+- [ ] No unsafe inspection instruction is included.
+- [ ] Resident observation is separate from authority finding.
+- [ ] Inspection/resolution status has an official source.
+- [ ] Stale and withdrawn notices are visible.
+- [ ] The page does not certify structural safety.
+- [ ] Local references are not described as inspection reports.
+
+### Production limitations
+
+This prototype does not integrate with building inspection systems, structural engineering reports, public works asset databases, emergency dispatch or accommodation systems. It does not certify safety or manage access restrictions. Production use requires an authority-owned source, secure audit history, privacy review and a correction process.
