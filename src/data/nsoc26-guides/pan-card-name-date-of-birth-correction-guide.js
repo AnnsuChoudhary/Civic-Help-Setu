@@ -1,4 +1,4 @@
-{
+export default {
   "id": "pan-card-name-date-of-birth-correction-guide",
   "title": "[NSOC26][level2][feature] PAN card name and date-of-birth correction guide",
   "summary": "A step-by-step guide to PAN card name and date-of-birth correction, selecting the correct official service, preparing evidence and checking the updated record.",
@@ -328,4 +328,4 @@
     ]
   },
   "lastReviewed": "Re-check current official instructions before acting."
-}
+};
