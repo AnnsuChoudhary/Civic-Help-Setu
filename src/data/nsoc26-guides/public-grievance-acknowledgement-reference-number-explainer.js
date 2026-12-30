@@ -1,4 +1,4 @@
-{
+export default {
   "id": "public-grievance-acknowledgement-reference-number-explainer",
   "title": "[NSOC26][level2][feature] Public grievance acknowledgement and reference number explainer",
   "summary": "A practical guide to public grievance acknowledgement and reference number, with official verification steps, clear status or facility information and responsible follow-up.",
@@ -324,4 +324,4 @@
     ]
   },
   "lastReviewed": "Re-check official publications and facility details before relying on them."
-}
+};
