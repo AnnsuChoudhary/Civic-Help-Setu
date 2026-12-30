@@ -1,4 +1,4 @@
-{
+export default {
   "id": "community-centre-accessibility-feature-directory",
   "title": "[NSOC26][level2][feature] Community centre accessibility feature directory",
   "summary": "A practical guide to community centre accessibility feature directory, with official verification steps, clear status or facility information and responsible follow-up.",
