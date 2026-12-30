@@ -91,6 +91,7 @@ const DisabilityLivelihoodAllowanceDirectory = lazy(() => import('./pages/Disabi
 const DialysisCriticalCareReferrals = lazy(() => import('./features/dialysis-critical-care-referrals/DialysisCriticalCareReferrals'));
 const DisabilityPensionPaymentTracker = lazy(() => import('./pages/DisabilityPensionPaymentTracker'));
 const DisabilityMarriageAssistanceGuide = lazy(() => import('./pages/DisabilityMarriageAssistanceGuide'));
+const EmergencyChildcareContinuity = lazy(() => import('./features/emergency-childcare-continuity/EmergencyChildcareContinuity'));
 const AccessibleSchoolTransportAllowanceNavigator = lazy(() => import('./pages/AccessibleSchoolTransportAllowanceNavigator'));
 const SpeechHearingCommunicationFacilityFinder = lazy(() => import('./pages/SpeechHearingCommunicationFacilityFinder'));
 const LanguagePreferenceSettings = lazy(() => import('./pages/LanguagePreferenceSettings'));
@@ -1046,6 +1047,7 @@ function AppRoot() {
                             <Route path="/algorithm-registry" element={<AlgorithmRegistryPage />} />
                             <Route path="/records-requests" element={<RecordsRequestTrackerPage />} />
                             <Route path="/glossary" element={<MultilingualGlossaryPage />} />
+                            <Route path="/emergency-childcare-continuity" element={<EmergencyChildcareContinuity />} />
                             <Route path="/data-portability" element={<DataPortabilityPage />} />
                             <Route path="/student-support/aadhaar-update-appointment" element={<StudentAadhaarUpdateAppointmentPage />} />
                             <Route path="/facility-directory" element={<CommunityFacilityDirectory />} />
