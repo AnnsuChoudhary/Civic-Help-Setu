@@ -1,4 +1,4 @@
-{
+export default {
   "id": "public-street-encroachment-complaint-preparation-guide",
   "title": "[NSOC26][level2][feature] Public street encroachment complaint preparation guide",
   "summary": "A citizen guide to public street encroachment complaint, including safe observation, jurisdiction checks, official reporting and follow-up steps.",
@@ -329,4 +329,4 @@
     ]
   },
   "lastReviewed": "Check current local notices and complaint routes before acting."
-}
+};
