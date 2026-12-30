@@ -1,3 +1,5 @@
+import * as domainRules from '../../features/nsoc26-8118-building-hazard/domainRules.js';
+import { buildingHazardFixtures } from '../../features/nsoc26-8118-building-hazard/domainFixtures.js';
 export default {
   id: '8118-emergency-public-building-structural-hazard-complaint-inspection-followup-tracker',
   title: '[NSOC26][level3][feature] Emergency public building structural hazard complaint and inspection follow-up tracker',
@@ -217,7 +219,41 @@ export default {
   ],
   "exportName": "public-building-hazard-inspection-request",
   "liveFeedConnected": false,
-  "initialNotices": []
+  "initialNotices": [],
+  "domainWorkflow": {
+    "domainKey":"building-hazard",
+    "tabLabel":"Building hazard inspection follow-up",
+    "title":"Emergency public building structural hazard complaint and inspection follow-up tracker",
+    "description":"Prepare a broad-area report about a public building concern and track authority-published inspection/restriction notices without assessing structural safety.",
+    "boundary":"Do not enter, climb, measure, test or photograph from inside a potentially unsafe structure. This tool does not certify structural safety or replace an authority inspection.",
+    "formTitle":"Prepare a safe public-area observation",
+    "recordsHeading":"Local building hazard notice register",
+    "searchPlaceholder":"Search district, building category or public notice",
+    "draftTitle":"Public building inspection follow-up preparation note",
+    "exportName":"public-building-hazard-register.csv",
+    "draftName":"public-building-hazard-preparation.txt",
+    "titleField":"buildingCategory","areaField":"area","statusField":"status","sourceField":"sourceUrl","verifiedField":"verifiedAt",
+    "maxAgeDays":14,"initialStatus":"draft",
+    "statuses":["draft","observation-recorded","authority-review","inspection-requested","inspected","restricted-access-notice","resolved","withdrawn","unverified"],
+    "transitions":{"draft":["observation-recorded","unverified"],"observation-recorded":["authority-review","withdrawn"],"authority-review":["inspection-requested","restricted-access-notice","withdrawn"],"inspection-requested":["inspected","withdrawn"],"inspected":["resolved","restricted-access-notice","withdrawn"],"restricted-access-notice":["resolved","withdrawn"],"resolved":["withdrawn"],"unverified":["authority-review"],"withdrawn":[]},
+    "metricLabels":{"total":"Local reports","stale":"Stale notices","unverified":"Unverified","withdrawn":"Withdrawn"},
+    "duplicateKeys":["district","area","buildingCategory","visibleSign","observationDate"],
+    "exportFields":["localReference","district","area","buildingCategory","visibleSign","observationDate","authority","sourceUrl","verifiedAt","status"],
+    "fields":[
+      {"name":"district","label":"District / broad area","type":"text","required":true,"maxLength":100},
+      {"name":"area","label":"Public building area / ward","type":"text","required":true,"maxLength":120},
+      {"name":"buildingCategory","label":"Public building category","type":"select","required":true,"options":["Public community building","Public service building","Public transport building"]},
+      {"name":"visibleSign","label":"What is visible from a safe public place?","type":"textarea","required":true,"maxLength":240},
+      {"name":"observationDate","label":"Date observed","type":"date","required":true},
+      {"name":"authority","label":"Responsible public authority","type":"text","required":false,"maxLength":120},
+      {"name":"sourceUrl","label":"Official inspection/restriction notice URL","type":"url","required":false,"maxLength":500},
+      {"name":"verifiedAt","label":"Last checked date","type":"date","required":false},
+      {"name":"status","label":"Local review status","type":"select","required":true,"options":["draft","observation-recorded","authority-review","inspection-requested","inspected","restricted-access-notice","resolved","withdrawn","unverified"]}
+    ],
+    "initialRecords":buildingHazardFixtures,
+    "disclaimer":"This tool does not inspect or certify a building. Do not enter a potentially unsafe structure. Local notes are not submitted."
+  },
+  "domainRules": domainRules
 },
   checklist: [], steps: [], scenarios: [], sourceHints: [],
 };
