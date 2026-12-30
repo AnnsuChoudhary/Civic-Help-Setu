@@ -1,4 +1,4 @@
-{
+export default {
   "id": "water-bill-name-correction-account-transfer-guide",
   "title": "[NSOC26][level2][feature] Water bill name correction and account transfer guide",
   "summary": "A practical guide to water bill name correction and account transfer, with authority checks, document preparation, account-status guidance and safe follow-up.",
@@ -325,4 +325,4 @@
     ]
   },
   "lastReviewed": "Confirm current municipal, land and utility rules before acting."
-}
+};
