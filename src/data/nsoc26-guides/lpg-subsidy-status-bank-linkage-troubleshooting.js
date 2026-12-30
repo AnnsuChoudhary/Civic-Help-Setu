@@ -1,4 +1,4 @@
-{
+export default {
   "id": "lpg-subsidy-status-bank-linkage-troubleshooting",
   "title": "[NSOC26][level2][feature] LPG subsidy status and bank-linkage troubleshooting",
   "summary": "A privacy-conscious guide to LPG subsidy status and bank-linkage troubleshooting, official record checks, discrepancy reporting and safe follow-up.",
@@ -325,4 +325,4 @@
     ]
   },
   "lastReviewed": "Check current State/UT scheme and official account instructions before acting."
-}
+};
