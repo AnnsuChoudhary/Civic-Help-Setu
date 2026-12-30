@@ -3182,6 +3182,20 @@ main .section :where(.workspace-section, .guidance-section, .content-section) > 
   }
 }
 
+/* Long official portal URLs must remain inside their content panel. */
+main a[href^="http"] {
+  display: inline;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+main :where(p, li, dd, dt, span, strong) {
+  min-width: 0;
+}
+
 /* Ensure secondary text links keep a high-contrast keyboard focus indicator. */
 main a:not([role="button"]):focus-visible {
   outline: 3px solid var(--focus-ring, #7dd3fc);
