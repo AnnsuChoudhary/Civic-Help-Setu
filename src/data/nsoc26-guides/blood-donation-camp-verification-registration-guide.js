@@ -1,4 +1,4 @@
-{
+export default {
   "id": "blood-donation-camp-verification-registration-guide",
   "title": "Blood donation camp verification and registration guide",
   "summary": "A practical, citizen-facing guide to preparing for blood donation camp, checking the responsible official channel and responding to common delays or information gaps.",
