@@ -431,3 +431,24 @@ flex-direction:column
 
 }
 
+
+.traffic-case-filters{grid-template-columns:2fr 1fr 1fr}
+.traffic-case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:1rem 0}
+.traffic-case-grid button{display:grid;gap:.45rem;padding:1rem;border:1px solid var(--border-main);border-radius:.75rem;background:var(--bg-main);color:var(--text-primary);text-align:left;cursor:pointer;transition:border-color .18s,background .18s,transform .18s}
+.traffic-case-grid button:hover{transform:translateY(-2px);border-color:var(--accent)}
+.traffic-case-grid button.selected{border-color:var(--accent);background:var(--accent-bg)}
+.traffic-case-grid span,.traffic-case-grid p{margin:0;color:var(--text-secondary);font-size:.82rem;line-height:1.5}
+.traffic-case-detail,.traffic-review-grid,.traffic-request-builder{display:grid;gap:.7rem;margin-top:1rem;padding:1rem;border:1px solid var(--border-main);border-radius:.8rem;background:var(--bg-subtle)}
+.traffic-case-detail h4,.traffic-case-detail h5,.traffic-request-builder h4,.traffic-request-builder h5{margin:.2rem 0}
+.traffic-case-detail li,.traffic-case-detail p,.traffic-request-builder li{line-height:1.55}
+.traffic-review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.traffic-review-grid label,.traffic-request-builder label{display:grid;gap:.35rem;font-size:.84rem;font-weight:650}
+.traffic-review-grid input[type=checkbox],.traffic-check input{width:1rem;height:1rem;accent-color:var(--accent)}
+.traffic-request-builder input{width:100%;min-height:2.5rem;padding:.6rem .7rem;border:1px solid var(--border-main);border-radius:.55rem;background:var(--bg-main);color:var(--text-primary);font:inherit}
+.traffic-request-builder .traffic-check{display:flex;grid-template-columns:auto 1fr;align-items:center;gap:.6rem}
+.traffic-request-builder pre{overflow:auto;white-space:pre-wrap;padding:.9rem;border:1px solid var(--border-main);border-radius:.65rem;background:var(--bg-main);font:.8rem/1.55 ui-monospace,monospace}
+.traffic-stage-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.traffic-stage-list article{padding:.8rem;border:1px solid var(--border-main);border-radius:.65rem;background:var(--bg-subtle)}
+.traffic-stage-list p{margin:.3rem 0 0;font-size:.82rem}
+@media(max-width:700px){.traffic-case-filters,.traffic-review-grid,.traffic-stage-list{grid-template-columns:1fr}.traffic-case-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.traffic-case-grid button{transition:none}.traffic-case-grid button:hover{transform:none}}
