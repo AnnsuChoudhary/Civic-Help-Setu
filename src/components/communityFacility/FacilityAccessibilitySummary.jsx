@@ -1,3 +1,5 @@
+import './FacilityAccessibilitySummary.css';
+
 const ACCESSIBILITY_FIELDS = [
   { key: 'wheelchairAccessible', label: 'Step-free / ramp access', shortLabel: 'Ramp access' },
   { key: 'accessibleWashroom', label: 'Accessible toilet', shortLabel: 'Accessible toilet' },
