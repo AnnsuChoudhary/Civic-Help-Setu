@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import './pension-payment-recovery-workspace.css';
 import { classifyPaymentProblem, validatePrivateNote } from './pension-payment-recovery-decision-rules.js';
+import { findRecoveryScenarios } from './pension-payment-recovery-scenarios.js';
 
 const STAGES = [
   { id: 'bank', title: 'Bank or channel trace', detail: 'Ask the bank or payment operator whether an instruction arrived, whether it was credited, and whether a return reason is available.' },
@@ -42,10 +43,12 @@ export default function PensionPaymentRecoveryWorkspace({ guide }) {
   const [events, setEvents] = useState([]);
   const [showExport, setShowExport] = useState(false);
   const [message, setMessage] = useState('');
+  const [scenarioQuery, setScenarioQuery] = useState('');
 
   const progress = Math.round((completed.length / STAGES.length) * 100);
   const decision = useMemo(() => classifyPaymentProblem(issue), [issue]);
   const noteReview = useMemo(() => validatePrivateNote(notes), [notes]);
+  const matchingScenarios = useMemo(() => findRecoveryScenarios(scenarioQuery).slice(0, 12), [scenarioQuery]);
   const plan = useMemo(() => [
     guide.title,
     '',
@@ -181,6 +184,22 @@ export default function PensionPaymentRecoveryWorkspace({ guide }) {
       <section className="ppr-card ppr-scenarios">
         <div className="ppr-section-heading"><div><span className="ppr-step">04</span><h3>Common recovery scenarios</h3></div></div>
         {guide.scenarios?.map((scenario) => <details key={scenario.title}><summary>{scenario.title}</summary><p>{scenario.detail}</p></details>)}
+      </section>
+
+      <section className="ppr-card ppr-scenarios">
+        <div className="ppr-section-heading"><div><span className="ppr-step">05</span><h3>Search the recovery scenario library</h3></div></div>
+        <label className="ppr-notes-label">Search by symptom or situation
+          <input value={scenarioQuery} maxLength={80} onChange={(event) => setScenarioQuery(event.target.value)} placeholder="Try returned payment, dormant account or verification" />
+        </label>
+        <p className="ppr-muted" aria-live="polite">Showing {matchingScenarios.length} matching preparation scenarios (up to 12).</p>
+        <div className="ppr-scenario-results">{matchingScenarios.map((scenario) => <article key={scenario.id}>
+          <h4>{scenario.title}</h4>
+          <p>{scenario.firstCheck}</p>
+          <p><strong>First contact:</strong> {scenario.firstResponsible}</p>
+          <p><strong>Ask:</strong> {scenario.questionToAsk}</p>
+          <p><strong>Keep privately:</strong> {scenario.privateRecordToKeep}</p>
+          <p className="ppr-muted">{scenario.privacyAndFraudSafeguard}</p>
+        </article>)}</div>
       </section>
 
       <section className="ppr-card ppr-timeline">
