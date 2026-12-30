@@ -1,16 +1,26 @@
 {
+  "schoolVacancies": {
+    "title": "সরকারি স্কুল শিক্ষক শূন্যপদ ও বিষয়ভিত্তিক কভারেজ স্বচ্ছতা ড্যাশবোর্ড",
+    "eyebrow": "শিক্ষা · জনসাধারণের প্রকাশনা",
+    "explore": "প্রকাশনা দেখুন",
+    "compare": "নির্বাচিত রেকর্ড তুলনা করুন",
+    "sources": "উৎস ও কভারেজ সীমা",
+    "summary": "প্রমাণ সারসংক্ষেপ তৈরি করুন",
+    "private": "ব্যক্তিগত খসড়া ও সংশোধনের অনুরোধ",
+    "reset": "ফিল্টার রিসেট করুন"
+  },
   "vectorControl": {
-    "back": "All learning tools",
-    "title": "Mosquito control and repeat sites",
-    "place": "Municipality",
-    "topic": "Category",
-    "reset": "Reset filters",
-    "checklist": "Preparation checklist",
-    "assessment": "Your assessment of the suggested follow-up",
-    "editSummary": "Edit summary wording",
-    "print": "Print summary",
-    "fogging": "Fogging requested",
-    "tracker": "Private site tracker"
+    "back": "সব শেখার টুল",
+    "title": "মশা নিয়ন্ত্রণ ও বারবার আক্রান্ত স্থান",
+    "place": "পৌরসভা",
+    "topic": "বিভাগ",
+    "reset": "ফিল্টার রিসেট করুন",
+    "checklist": "প্রস্তুতির চেকলিস্ট",
+    "assessment": "প্রস্তাবিত পরবর্তী পদক্ষেপ সম্পর্কে আপনার মূল্যায়ন",
+    "editSummary": "সারসংক্ষেপের লেখা সম্পাদনা করুন",
+    "print": "সারসংক্ষেপ প্রিন্ট করুন",
+    "fogging": "ফগিংয়ের অনুরোধ করা হয়েছে",
+    "tracker": "ব্যক্তিগত স্থান ট্র্যাকার"
   },
   "workerWelfareJourney": {
     "navLabel": "Worker Welfare Pathway Guide",

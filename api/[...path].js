@@ -262,6 +262,7 @@ import mediationDirectory from "./_lib/handlers/mediation-directory.js";
 import dataQualityLineage from "./_lib/handlers/data-quality-lineage.js";
 import productSafety from "./_lib/handlers/product-safety.js";
 import weighbridgeCalibration from "./_lib/handlers/weighbridge-calibration.js";
+import schoolTeacherVacancyDashboard from "./_lib/handlers/school-teacher-vacancy-dashboard.js";
 import examLeakGuide from "./_lib/handlers/exam-paper-leak-guide.js";
 import utilityMeterEvidence from "./_lib/handlers/utility-meter-evidence.js";
 import benefitPaymentReversals from "./_lib/handlers/benefit-payment-reversals.js";
@@ -611,6 +612,7 @@ const baseHandlers = {
   "product-safety": productSafety,
   "weighbridge-calibration": weighbridgeCalibration,
   "utility-meter-evidence": utilityMeterEvidence,
+  "school-teacher-vacancy-dashboard": schoolTeacherVacancyDashboard,
   "exam-paper-leak-guide": examLeakGuide,
   "zk-attribute-proof-verify": zkAttributeProofVerify,
   "school-zone-audits": schoolZoneAudits,
@@ -962,6 +964,7 @@ export function createApiDispatcher({
       "product-safety",
       "weighbridge-calibration",
       "utility-meter-evidence",
+      "school-teacher-vacancy-dashboard",
       "property-tax-objection",
       "voter-roll-assistant",
       "birth-death-correction",
@@ -1033,6 +1036,8 @@ export function createApiDispatcher({
     }
 
     try {
+      // Private drafts, uploads and review records must bypass shared caches and replay storage.
+      if (routeHandler === schoolTeacherVacancyDashboard) return await schoolTeacherVacancyDashboard(req, res);
       // Private fee evidence and review data must bypass shared caches and replay storage.
       if (routeHandler === schoolFeeRegulationNavigator) return await schoolFeeRegulationNavigator(req, res);
       // Private evidence and review data must bypass shared caches and replay storage.
