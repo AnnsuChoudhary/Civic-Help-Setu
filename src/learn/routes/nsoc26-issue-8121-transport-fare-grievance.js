@@ -1,0 +1,1 @@
+export default [{path:'nsoc26-transport-fare-grievance',title:'Emergency transport fare and stranded passenger grievance',summary:'Prepare a redacted fare irregularity or disruption complaint.',load:()=>import('../../features/nsoc26Level3/issue-8121/Workspace.jsx')}];
