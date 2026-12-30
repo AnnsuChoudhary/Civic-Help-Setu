@@ -1,4 +1,4 @@
-{
+export default {
   "id": "death-certificate-application-document-checklist",
   "title": "[NSOC26][level2][feature] Death certificate application document checklist",
   "summary": "A practical guide to death certificate application, identifying the correct registrar, preparing record details and resolving common search or download problems.",
