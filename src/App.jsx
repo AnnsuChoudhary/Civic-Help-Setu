@@ -33,6 +33,7 @@ const PublicLibraryAccessGuide = lazy(() => import('./pages/PublicLibraryAccessG
 const RationDistributionContinuity = lazy(() => import('./features/ration-distribution-continuity/RationDistributionContinuity'));
 const StreetVendorRenewalGuide = lazy(() => import('./pages/StreetVendorRenewalGuide'));
 const CremationGroundRulesGuide = lazy(() => import('./pages/CremationGroundRulesGuide'));
+const BankingAccessDisruption = lazy(() => import('./features/banking-access-disruption/BankingAccessDisruption'));
 const AssistiveDeviceRepairGuide = lazy(() => import('./pages/AssistiveDeviceRepairGuide'));
 const AnganwadiCoverageVerificationGuide = lazy(() => import('./pages/AnganwadiCoverageVerificationGuide'));
 const PolytechnicFeeConcessionGuide = lazy(() => import('./pages/PolytechnicFeeConcessionGuide'));
@@ -815,6 +816,7 @@ function AppRoot() {
                                 </ProtectedRoute>
                             } />
                             <Route path="/wallet" element={
+                            <Route path="/banking-access-disruption" element={<BankingAccessDisruption />} />
                                 <ProtectedRoute>
                                     <CitizenDataWallet />
                                 </ProtectedRoute>
