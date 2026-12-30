@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import guide from '../../data/nsoc26-guides/8127-emergency-public-internet-telecom-outage-grievance-relief-access-navigator.js';
 import { validateIncidentFields, validateNoticeRecord, getWorkspaceAvailability } from './emergencyCivicResponseEngine';
+import { telecomFixtures } from '../../features/nsoc26-8127-telecom/domainFixtures';
+import * as domainRules from '../../features/nsoc26-8127-telecom/domainRules';
 const config=guide.workspaceConfig;
 describe('issue #8127 continuity navigator',()=>{
  it('registers a dedicated catalogue workspace',()=>{expect(guide.pageComponent).toBe('EmergencyCivicResponseWorkspace');expect(config.issueId).toBe(8127);});
