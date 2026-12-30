@@ -142,3 +142,48 @@ A production service should use server-side authorisation for notice edits, immu
 ## 14. Production limitations
 
 The current front-end prototype does not book a facility, verify operating hours, allocate capacity, accept payments, send a municipal complaint, provide a live status feed or store protected family information. A production rollout requires a public authority data owner, approved source process, privacy assessment, accessibility review, backend audit controls and an incident response plan.
+
+## 15. Source update and review cadence
+
+A source review should be triggered when:
+- the authority publishes a new notice;
+- a public service is reported as interrupted or restored;
+- the source URL changes or becomes unavailable;
+- the notice is corrected, superseded or withdrawn;
+- a resident reports a mismatch between the directory and the official source;
+- the configured review date is reached.
+
+The review cadence should be set by the data owner based on the source's actual update frequency. Do not assign an arbitrary review date and then treat it as evidence that a service is available.
+
+## 16. Public language for uncertainty
+
+Use:
+- “The authority notice was last checked on the date shown.”
+- “The source does not publish an accessibility detail.”
+- “The public facility status could not be confirmed.”
+- “This notice has been withdrawn; confirm current arrangements with the authority.”
+
+Avoid:
+- “The facility is definitely open.”
+- “A place is guaranteed.”
+- “The family can use this facility now.”
+- “The fee is fixed” unless a current official fee notice supports it.
+- “The municipal authority has resolved the issue” unless an authority source confirms that outcome.
+
+## 17. Separation of public directory and protected case handling
+
+A future booking or complaint service may need protected information. That information must not be stored in the public notice register. A separate protected workflow must define the legal basis, purpose, access roles, retention, deletion, audit logging and incident response before collecting personal details.
+
+## 18. Reviewer sign-off
+
+Before a public record is treated as current, a reviewer should be able to answer:
+1. Who published the source?
+2. Which district and facility does it cover?
+3. What date was it published?
+4. When was it last checked?
+5. Has it been corrected or withdrawn?
+6. Are any family or deceased-person details exposed?
+7. Does the summary avoid implying a booking or guaranteed service?
+8. Is the official correction route documented?
+
+If any answer is unknown, retain an unverified or stale state and escalate to the data owner.
