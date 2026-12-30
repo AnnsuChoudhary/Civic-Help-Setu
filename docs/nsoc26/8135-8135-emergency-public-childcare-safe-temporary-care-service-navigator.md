@@ -98,3 +98,64 @@ Where an official source publishes information about physical accessibility, lan
 Tests cover child personal-data detection, source URL validation, provider authorisation before publication, duplicate listing detection, stale/unverified provider states, constrained status transitions, local reference disclaimers and export safety.
 
 The current feature is a front-end service navigator. It does not verify providers against a live government registry, process child-protection referrals, perform background checks, confirm capacity, store child records, or provide emergency placement. A production implementation requires an authority-owned source, safeguarding review, access controls, privacy impact assessment and a separate secure referral channel.
+
+## Additional safeguarding review checklist
+
+Before a service listing is treated as authority-confirmed, a maintainer should verify:
+- the publishing body is the competent district, State/UT or child-protection authority;
+- the provider is explicitly authorised or named in the authority's notice;
+- the service type matches the notice and is not inferred from a provider's marketing;
+- the geographic area is correct and not expanded beyond the published coverage;
+- the service's current status has not been suspended, withdrawn or superseded;
+- accessibility details are supported by a source and are not guessed;
+- no child or family case data has been copied into the directory;
+- the last-checked date and next review date are recorded.
+
+If any of these points cannot be confirmed, the listing remains unverified. The absence of a published service does not prove that no support exists; it means the platform does not have a verified public source to show.
+
+## Language for uncertain information
+
+Prefer precise statements such as:
+- “The authority source does not publish an accessibility detail.”
+- “Provider authorisation has not been confirmed from the cited source.”
+- “This listing needs a fresh check.”
+- “Contact the competent district authority for the current process.”
+
+Avoid statements such as:
+- “This centre is definitely open.”
+- “A child will be accepted.”
+- “A placement is guaranteed.”
+- “The provider is safe” or “the provider is unsafe.”
+- “This service is available to every family.”
+
+## Incident escalation and immediate safeguarding concerns
+
+This navigator is not an emergency helpline and does not receive child protection reports. If a child is in immediate danger, users must move to a safe place and contact the locally applicable emergency or child-protection authority directly. Do not wait for a local draft, a directory refresh or a response from this website.
+
+Do not encourage a resident to confront an unverified provider, publish a child's location, share photographs publicly or circulate a child's personal story. Use official safeguarding channels and follow the authority's confidentiality instructions.
+
+## Data governance for future authority integrations
+
+A future service directory should store only public provider metadata in the public catalogue. Any protected referral workflow must be a separate service with:
+1. explicit legal basis and purpose limitation;
+2. authenticated authorised staff roles;
+3. encryption in transit and at rest;
+4. strict access logging and periodic review;
+5. retention and deletion policy;
+6. secure attachment handling if evidence is truly required;
+7. incident reporting for accidental disclosure;
+8. a process for correcting or withdrawing inaccurate listings;
+9. accessibility testing with assistive technologies;
+10. a safeguarding review before launch.
+
+The public catalogue must never expose protected case information as a side effect of a referral integration.
+
+## Reviewer checklist
+
+- Confirm no child-level identity or medical fields appear in the UI.
+- Confirm that an unverified provider cannot move directly to published status.
+- Confirm that the UI does not promise a placement, capacity or operating time.
+- Confirm that provider authorisation is distinguished from a source URL format check.
+- Confirm that stale and withdrawn listings remain clearly labelled.
+- Confirm that local references are not described as referral receipts.
+- Confirm that the page does not imply it has contacted a child protection authority.
