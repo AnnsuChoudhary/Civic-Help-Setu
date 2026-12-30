@@ -1,4 +1,4 @@
-{
+export default {
   "id": "public-park-maintenance-complaint-submission-guide",
   "title": "[NSOC26][level2][feature] Public park maintenance complaint submission guide",
   "summary": "A citizen-facing guide to public park maintenance complaint, with clear local authority checks, evidence preparation and official follow-up.",
