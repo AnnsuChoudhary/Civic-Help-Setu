@@ -1,4 +1,4 @@
-{
+export default {
   "id": "property-tax-payment-receipt-recovery-guide",
   "title": "[NSOC26][level2][feature] Property tax payment receipt recovery guide",
   "summary": "A practical guide to property tax payment receipt recovery, official record checks, document preparation and resolving common portal or payment issues.",
@@ -325,4 +325,4 @@
     ]
   },
   "lastReviewed": "Check current municipal fee, renewal and payment instructions before acting."
-}
+};
