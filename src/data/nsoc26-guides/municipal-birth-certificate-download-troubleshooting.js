@@ -1,4 +1,4 @@
-{
+export default {
   "id": "municipal-birth-certificate-download-troubleshooting",
   "title": "[NSOC26][level2][feature] Municipal birth certificate download troubleshooting",
   "summary": "A practical guide to municipal birth certificate download troubleshooting, identifying the correct registrar, preparing record details and resolving common search or download problems.",
@@ -325,4 +325,4 @@
     ]
   },
   "lastReviewed": "Confirm the current local registration procedure before acting."
-}
+};
