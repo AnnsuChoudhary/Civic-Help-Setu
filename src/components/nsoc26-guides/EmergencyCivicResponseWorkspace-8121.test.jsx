@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import guide from '../../data/nsoc26-guides/8121-emergency-public-transport-fare-overcharging-stranded-passenger-grievance-workflow.js';
 import { validateIncidentFields, validateNoticeRecord, getWorkspaceAvailability } from './emergencyCivicResponseEngine';
+import { transportFareFixtures } from '../../features/nsoc26-8121-transport-fare/domainFixtures';
+import * as domainRules from '../../features/nsoc26-8121-transport-fare/domainRules';
 const config=guide.workspaceConfig;
 describe('issue #8121 housing / transport workflow',()=>{
  it('registers the issue-specific catalogue workspace',()=>{expect(guide.pageComponent).toBe('EmergencyCivicResponseWorkspace');expect(config.issueId).toBe(8121);});
