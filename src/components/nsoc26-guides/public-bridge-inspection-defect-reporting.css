@@ -431,3 +431,16 @@ flex-direction:column
 
 }
 
+
+.bridge-case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:1rem 0}
+.bridge-case-grid button{display:grid;gap:.45rem;padding:1rem;border:1px solid var(--border-main);border-radius:.75rem;background:var(--bg-main);color:var(--text-primary);text-align:left;cursor:pointer}
+.bridge-case-grid button.selected,.bridge-case-grid button:hover{border-color:var(--accent);background:var(--accent-bg)}
+.bridge-case-grid span,.bridge-case-grid p{margin:0;color:var(--text-secondary);font-size:.82rem;line-height:1.5}
+.bridge-case-detail,.bridge-assessment{display:grid;gap:.6rem;margin-top:1rem;padding:1rem;border:1px solid var(--border-main);border-radius:.8rem;background:var(--bg-subtle)}
+.bridge-case-detail h4,.bridge-case-detail h5,.bridge-assessment h4{margin:0}
+.bridge-case-detail li,.bridge-case-detail p,.bridge-assessment li{line-height:1.55}
+.bridge-assessment label{display:flex;align-items:center;gap:.6rem;font-size:.84rem}
+.bridge-assessment textarea,.bridge-assessment input{padding:.6rem;border:1px solid var(--border-main);border-radius:.5rem;background:var(--bg-main);color:var(--text-primary);font:inherit}
+.bridge-assessment textarea{min-height:80px}
+.bridge-assessment pre{overflow:auto;white-space:pre-wrap;padding:.8rem;border:1px solid var(--border-main);border-radius:.6rem;background:var(--bg-main);font:.8rem/1.55 ui-monospace,monospace}
+@media(max-width:650px){.bridge-case-grid{grid-template-columns:1fr}}
