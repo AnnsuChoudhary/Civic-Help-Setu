@@ -1,0 +1,1 @@
+export default [{path:'nsoc26-roadwork-excavation-hazard-report',title:'Emergency roadwork and excavation hazard report',summary:'Prepare a safe, privacy-conscious road excavation hazard report.',load:()=>import('../../features/nsoc26Level3/issue-8139/Workspace.jsx')}];
