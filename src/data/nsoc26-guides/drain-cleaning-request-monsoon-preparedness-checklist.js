@@ -1,4 +1,4 @@
-{
+export default {
   "id": "drain-cleaning-request-monsoon-preparedness-checklist",
   "title": "[NSOC26][level2][feature] Drain cleaning request and monsoon preparedness checklist",
   "summary": "A practical guide to drain cleaning request and monsoon preparedness, with safe reporting steps, service-schedule checks, evidence prompts and follow-up routes.",
@@ -330,4 +330,4 @@
     ]
   },
   "lastReviewed": "Check current municipal service schedules and safety advisories."
-}
+};
