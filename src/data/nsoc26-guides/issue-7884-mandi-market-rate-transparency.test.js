@@ -8,8 +8,8 @@ describe('issue 7884 mandi market rate transparency guide', () => {
   });
   it('explains wholesale price fields without promising a farmer sale price', () => {
     expect(guide.focus).toMatch(/wholesale/i);
-    expect(guide.scenarios.join(' ')).toMatch(/guarantee|retail/i);
-    expect(guide.steps.join(' ')).toMatch(/minimum, modal and maximum/i);
+    expect(guide.scenarios.map((scenario) => scenario.response).join(' ')).toMatch(/guarantee|retail/i);
+    expect(guide.steps.map((step) => step.detail).join(' ')).toMatch(/minimum, modal and maximum/i);
   });
   it('links official market data sources and avoids hard-coded market prices', () => {
     expect(guide.sourceHints.join(' ')).toMatch(/agmarknet|data.gov.in/i);
