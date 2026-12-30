@@ -540,6 +540,7 @@ const PREFIX_TARGETS = new Set([
 const EXPLORE_LINKS = [
   { to: '/emergency-blood-donation', activeTarget: '/emergency-blood-donation', label: 'Emergency Blood Donation Navigator', icon: HeartPulse },
   { to: '/services', labelKey: 'nav.services', fallback: 'Services', icon: BookOpen },
+  { to: '/emergency-medicine-access', activeTarget: '/emergency-medicine-access', label: 'Public emergency medicine access and government pharmacy referral directory', icon: Pill },
   { to: '/guides/student-deposit-refund', label: 'Student Deposit Refund Tracker', icon: ReceiptText },
   { to: '/guides/student-state-transport-concession', label: 'Student Transport Concession', icon: Route },
   { to: '/guides/student-fee-concession-renewal', label: 'Fee Concession Renewal', icon: GraduationCap },
