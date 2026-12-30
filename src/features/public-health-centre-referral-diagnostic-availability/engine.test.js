@@ -79,7 +79,13 @@ describe('feature workspace helpers', () => {
       checked: [],
       sources: [],
       notes: '',
+      comparisons: [],
     });
+  });
+
+  it('recovers only string comparison IDs from a saved draft', () => {
+    expect(readDraft({ getItem: () => JSON.stringify({ comparisons: ['DTP-1', 2, null] }) }, 'draft'))
+      .toMatchObject({ comparisons: ['DTP-1'] });
   });
 
   it('protects CSV formula prefixes and uses real line breaks', () => {
@@ -100,5 +106,29 @@ describe('feature workspace helpers', () => {
 
   it('includes a substantive feature checklist', () => {
     expect(FEATURE.tasks.length).toBeGreaterThanOrEqual(18);
+  });
+
+  it('includes full source provenance for selected comparison records', () => {
+    const record = {
+      testLabel: 'CBC',
+      facility: 'Public hospital',
+      sourceTestName: 'Complete blood count',
+      publishedPrice: { amount: 150, basis: 'per listed test' },
+      source: {
+        publicationDate: '2025-03-11',
+        lastVerifiedDate: '2026-12-29',
+        authority: 'State health authority',
+        jurisdiction: 'District, State',
+        title: 'Official price list',
+        url: 'https://health.gov.in/rates',
+      },
+      freshnessLabel: 'stale',
+      eligibility: 'Not stated',
+    };
+    const summary = buildPreparationSummary(FEATURE, { checked: [], sources: [], notes: '' }, [record]);
+    expect(summary).toContain('State health authority');
+    expect(summary).toContain('District, State');
+    expect(summary).toContain('https://health.gov.in/rates');
+    expect(summary).toContain('Status: stale');
   });
 });
