@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import guide from '../../data/nsoc26-guides/8128-emergency-public-school-meal-child-nutrition-service-continuity-navigator.js';
 import { validateIncidentFields, validateNoticeRecord, getWorkspaceAvailability } from './emergencyCivicResponseEngine';
+import { schoolMealFixtures } from '../../features/nsoc26-8128-school-meals/domainFixtures';
+import * as domainRules from '../../features/nsoc26-8128-school-meals/domainRules';
 const config=guide.workspaceConfig;
 describe('issue #8128 continuity navigator',()=>{
  it('registers a dedicated catalogue workspace',()=>{expect(guide.pageComponent).toBe('EmergencyCivicResponseWorkspace');expect(config.issueId).toBe(8128);});
