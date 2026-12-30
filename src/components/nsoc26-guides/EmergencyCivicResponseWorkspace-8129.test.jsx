@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import guide from '../../data/nsoc26-guides/8129-emergency-waste-accumulation-biomedical-waste-collection-escalation-directory.js';
 import { validateIncidentFields, validateNoticeRecord, getWorkspaceAvailability } from './emergencyCivicResponseEngine';
+import { wasteFixtures } from '../../features/nsoc26-8129-waste/domainFixtures';
+import * as domainRules from '../../features/nsoc26-8129-waste/domainRules';
 const config=guide.workspaceConfig;
 describe('issue #8129 public facility workflow',()=>{
  it('registers the issue as an interactive catalogue guide',()=>{expect(guide.pageComponent).toBe('EmergencyCivicResponseWorkspace');expect(config.issueId).toBe(8129);});
