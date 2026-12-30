@@ -1,3 +1,5 @@
+import * as domainRules from '../../features/nsoc26-8137-food-safety/domainRules.js';
+import { foodSafetyFixtures } from '../../features/nsoc26-8137-food-safety/domainFixtures.js';
 export default {
   id: '8137-emergency-public-food-safety-incident-notice-inspection-authority-tracker',
   title: '[NSOC26][level3][feature] Emergency public food safety incident notice and inspection authority tracker',
@@ -216,7 +218,43 @@ export default {
   ],
   "exportName": "food-safety-notice-review",
   "liveFeedConnected": false,
-  "initialNotices": []
+  "initialNotices": [],
+  "domainWorkflow": {
+    "domainKey":"food-safety",
+    "tabLabel":"Food incident notice tracker",
+    "title":"Official food-safety incident notice tracker",
+    "description":"Review authority-issued notices, affected public areas, corrections and inspection follow-up without making an independent food-safety finding.",
+    "boundary":"This workspace must never declare food safe, unsafe or contaminated. Only the competent food-safety authority may publish inspection findings or corrective directions. Sample entries are synthetic.",
+    "formTitle":"Add an authority notice reference",
+    "recordsHeading":"Local notice register",
+    "searchPlaceholder":"Search notice, facility or affected area",
+    "draftTitle":"Food-safety notice review note",
+    "exportName":"food-safety-notice-review.csv",
+    "draftName":"food-safety-notice-review.txt",
+    "titleField":"noticeTitle","areaField":"affectedArea","statusField":"status","sourceField":"sourceUrl","verifiedField":"verifiedAt",
+    "maxAgeDays":14,"initialStatus":"draft",
+    "statuses":["draft","source-check","authority-review","published","corrected","withdrawn","unverified"],
+    "transitions":{"draft":["source-check","unverified"],"source-check":["authority-review","unverified"],"authority-review":["published","corrected","withdrawn"],"published":["corrected","withdrawn"],"corrected":["withdrawn"],"unverified":["source-check"],"withdrawn":[]},
+    "metricLabels":{"total":"Notice records","stale":"Stale sources","unverified":"Unverified","conflicts":"Conflicting notices","withdrawn":"Withdrawn"},
+    "duplicateKeys":["noticeTitle","affectedArea","noticeDate","sourceUrl"],
+    "conflictKeys":["affectedArea","facilityType","noticeDate"],
+    "exportFields":["localReference","noticeTitle","authority","affectedArea","facilityType","noticeDate","noticeStatus","sourceUrl","verifiedAt","status"],
+    "fields":[
+      {"name":"noticeTitle","label":"Official notice title","type":"text","required":true,"maxLength":120},
+      {"name":"authority","label":"Issuing food-safety authority","type":"text","required":true,"maxLength":120},
+      {"name":"affectedArea","label":"Affected public area / district","type":"text","required":true,"maxLength":120},
+      {"name":"facilityType","label":"Facility or service type","type":"select","required":true,"options":["Public distribution point","Relief kitchen","Community meal centre","Food market","Other public food service"]},
+      {"name":"noticeDate","label":"Notice publication date","type":"date","required":true},
+      {"name":"noticeStatus","label":"Status stated by the authority","type":"select","required":true,"options":["notice-issued","inspection-pending","corrected","withdrawn","unknown"]},
+      {"name":"publicSummary","label":"Neutral summary of the authority notice","type":"textarea","required":true,"maxLength":300},
+      {"name":"sourceUrl","label":"Official notice URL","type":"url","required":true,"maxLength":500},
+      {"name":"verifiedAt","label":"Last checked date","type":"date","required":true},
+      {"name":"status","label":"Local review status","type":"select","required":true,"options":["draft","source-check","authority-review","published","corrected","withdrawn","unverified"]}
+    ],
+    "initialRecords":foodSafetyFixtures,
+    "disclaimer":"Local records only. No inspection is performed, no food is declared safe or unsafe, and no notice is sent to an authority."
+  },
+  "domainRules": domainRules
 },
   checklist: [], steps: [], scenarios: [], sourceHints: [],
 };
