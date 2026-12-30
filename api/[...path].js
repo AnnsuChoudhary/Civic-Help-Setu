@@ -121,6 +121,7 @@ import patientRightsReports from "./_lib/handlers/patient-rights-reports.js";
 import studentGrievanceReports from "./_lib/handlers/student-grievance-reports.js";
 import shelterReadiness from "./_lib/handlers/shelter-readiness.js";
 import medicinePriceReports from "./_lib/handlers/medicine-price-reports.js";
+import hospitalQueueAppointment from "./_lib/handlers/hospital-queue-appointment.js";
 import shelterAccess from "./_lib/handlers/shelter-access.js";
 import childcare from "./_lib/handlers/childcare.js";
 import educationBarriers from "./_lib/handlers/education-barriers.js";
@@ -578,6 +579,7 @@ const baseHandlers = {
   "student-grievance-reports": studentGrievanceReports,
   "shelter-readiness": shelterReadiness,
   "medicine-price-reports": medicinePriceReports,
+  "hospital-queue-appointment": hospitalQueueAppointment,
 
   "workflow-completion-analytics": workflowCompletionAnalytics,
   "shelter-access": shelterAccess,
@@ -1018,6 +1020,7 @@ export function createApiDispatcher({
     }
 
     try {
+      if (routeHandler === hospitalQueueAppointment) return await hospitalQueueAppointment(req, res);
       if (routeHandler === contractorSafetyRegister) return await contractorSafetyRegister(req, res);
       if (routeHandler === cropLossSourceReviews) return await cropLossSourceReviews(req, res);
       if (routeHandler === ruralRoadSourceReviews) return await ruralRoadSourceReviews(req, res);
