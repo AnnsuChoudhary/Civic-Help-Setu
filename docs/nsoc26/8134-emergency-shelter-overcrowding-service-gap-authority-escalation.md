@@ -29,3 +29,58 @@ Tests cover issue-specific form validation, source-backed notice entry, catalogu
 
 ## Limitations
 This is a client-side preparation prototype. It does not measure shelter capacity, inspect a facility, verify community reports, publish official status, dispatch emergency services, submit grievances or store an official case history. No live local availability or protected shelter details are supplied. Production use requires authority-approved data, secure backend workflows and privacy/safeguarding review.
+
+## Specialist service-gap reporting workflow
+
+The specialist tab focuses on publicly observable service gaps, not shelter occupancy or security. It helps a resident prepare a neutral report about an accessibility issue, unclear registration instructions or a published closure notice and keeps the review state visible.
+
+### What may be recorded
+
+- broad district or public service area;
+- public facility category;
+- service-gap category;
+- non-sensitive access impact;
+- date observed;
+- official source URL, if one exists;
+- last-checked date and local review status.
+
+### What must not be recorded or displayed
+
+- estimated or actual shelter occupancy;
+- number of beds, rooms, residents or available spaces;
+- shelter security arrangements, entry points, staff rosters or access codes;
+- exact sensitive shelter locations not publicly designated for residents;
+- names, phone numbers, identity details or medical information of residents;
+- photographs or notes that reveal the location of vulnerable people.
+
+The application must not create a public crowd-sourced occupancy map. It must not infer that a shelter is full, safe, unsafe, open or closed based on an unverified observation.
+
+### Community report versus authority update
+
+A community report is a statement from a resident and remains unverified until an authorised agency reviews it. A verified update requires an official source and a named authority. The platform does not decide whether a shelter is fit for occupancy or whether a service gap is legally established.
+
+A duplicate warning is a prompt for human comparison. It does not merge reports, reveal another reporter's identity or suppress a potentially distinct concern.
+
+### Escalation and follow-up
+
+1. Record only the broad public area and observable service gap.
+2. Avoid estimating capacity or describing security arrangements.
+3. Check whether the authority has published a notice covering that facility.
+4. Confirm the responsible district or local authority from an official source.
+5. Use the authority's own reporting channel for an urgent service gap.
+6. Keep any official acknowledgement separately.
+7. Re-check the notice before treating a closure or reopening as current.
+
+If there is immediate danger to a resident, use the locally applicable emergency process directly. This page does not dispatch assistance.
+
+### Data freshness and correction workflow
+
+Stale source dates must be labelled and must not be described as current. Missing sources remain unverified. Withdrawn notices remain visible as withdrawn. Conflicting notices require an authorised maintainer to compare the source chronology and document the correction.
+
+A future backend should record the source owner, last-checked date, review due date, authorised reviewer role, correction reason and immutable version reference. Reporter details must remain separate from public service metadata.
+
+### Test coverage and production boundary
+
+Tests cover sensitive occupancy/security content, date and URL validation, duplicate detection, community-report versus authority-review states, stale source handling, constrained transitions, local-only references and CSV formula escaping.
+
+This front-end prototype does not connect to shelter registration systems, publish occupancy data, confirm capacity, receive protected case details, dispatch responders or maintain a durable authority audit log. Production use requires a district data owner, approved source process, role-based access, privacy review and an incident response plan.
