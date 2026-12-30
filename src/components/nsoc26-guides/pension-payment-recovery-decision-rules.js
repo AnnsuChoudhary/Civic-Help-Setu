@@ -111,7 +111,7 @@ const RULES = [
   },
   {
     id: 'no-instruction-known',
-    signals: ['no instruction', 'no payment message', 'not received by bank'],
+    signals: ['no instruction', 'no payment message', 'not received by bank', 'payment not credited', 'no credit received'],
     classification: PAYMENT_FAILURE_CLASSES.PAYMENT_INSTRUCTION_UNKNOWN,
     firstContact: ORGANISATION_ROLES.DISBURSING_AUTHORITY,
     nextContact: ORGANISATION_ROLES.BANK,
