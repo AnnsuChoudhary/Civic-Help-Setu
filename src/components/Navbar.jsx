@@ -735,6 +735,7 @@ const EXPLORE_LINKS = [
   { to: '/public-hospital-referral-follow-up', label: 'Public Hospital Referral Follow Up', icon: BookOpen },
   { to: '/accessibility-route-builder', labelKey: 'nav.accessibilityRouteBuilder', fallback: 'Accessibility Route Builder', icon: Route },
   { to: '/disability-benefit-simulator', labelKey: 'nav.disabilitySimulator', fallback: 'Disability Benefit Simulator', icon: HeartHandshake },
+  { to: '/emergency-childcare-continuity', activeTarget: '/emergency-childcare-continuity', label: 'Emergency childcare continuity and verified temporary care support navigator', icon: Baby },
   { to: '/dark-patterns-workspace', label: 'Dark Patterns & Consumer Redressal', icon: Scale },
   { to: '/street-vendor-workspace', label: 'Street Vendor Rights & TVC', icon: Store },
   { to: '/street-vendor-dispute-planner', labelKey: 'nav.streetVendorDisputePlanner', fallback: 'Street Vendor Dispute Planner', icon: Store },
