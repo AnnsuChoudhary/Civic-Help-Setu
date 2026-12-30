@@ -719,6 +719,7 @@ const EXPLORE_LINKS = [
   { to: '/medicine-stockout-directory', labelKey: 'nav.medicineStockoutDirectory', fallback: 'Hospital Medicine Stock-Out Directory', icon: HeartPulse },
   { to: '/construction-worker-benefit-tracker', label: 'Construction Worker Benefit Tracker', icon: BookOpen },
   { to: '/bocw-benefit-reconciliation', label: 'Construction Worker Renewal & Cess Benefit Navigator', icon: BookOpen },
+  { to: '/maternal-newborn-care-access', activeTarget: '/maternal-newborn-care-access', label: 'Emergency maternal and newborn care facility availability navigator', icon: HeartPulse },
   { to: '/learn/discharge-continuity-simulator', labelKey: 'nav.dischargeContinuitySimulator', fallback: 'Discharge Continuity Simulator', icon: HeartPulse },
   { to: '/outbreak-info-simulator', labelKey: 'nav.outbreakSimulator', fallback: 'Outbreak Info Simulator', icon: Radio },
   { to: '/electricity-consumer-workspace', label: 'Electricity & Consumer Rights', icon: Zap },

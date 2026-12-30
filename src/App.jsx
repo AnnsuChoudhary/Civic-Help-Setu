@@ -69,6 +69,7 @@ const PdsInspectionDisclosureViewer = lazy(() => import('./pages/PdsInspectionDi
 const SeniorPensionLifeCertificateGuide = lazy(() => import('./pages/SeniorPensionLifeCertificateGuide'));
 const DishaEarlyInterventionDirectory = lazy(() => import('./pages/DishaEarlyInterventionDirectory'));
 const DisabilityStudentHostelGrantDirectory = lazy(() => import('./pages/DisabilityStudentHostelGrantDirectory'));
+const MaternalNewbornCareAccess = lazy(() => import('./features/maternal-newborn-care-access/MaternalNewbornCareAccess'));
 const DisabilityLivelihoodAllowanceDirectory = lazy(() => import('./pages/DisabilityLivelihoodAllowanceDirectory'));
 const DisabilityPensionPaymentTracker = lazy(() => import('./pages/DisabilityPensionPaymentTracker'));
 const DisabilityMarriageAssistanceGuide = lazy(() => import('./pages/DisabilityMarriageAssistanceGuide'));
@@ -992,6 +993,7 @@ function AppRoot() {
                             <Route path="/community-hall-booking-rules" element={<CommunityHallDisputeWorkspace />} />
                             <Route path="/hall-fee-cancellation-dispute" element={<CommunityHallDisputeWorkspace />} />
                             <Route path="/senior-pathway" element={<SeniorCitizenPathwayPage />} />
+                            <Route path="/maternal-newborn-care-access" element={<MaternalNewbornCareAccess />} />
                             <Route path="/document-authenticity" element={<DocumentAuthenticityPage />} />
                             <Route path="/water-notices" element={<WaterNoticesPage />} />
                             <Route path="/scam-reports" element={<ScamTriagePage />} />
