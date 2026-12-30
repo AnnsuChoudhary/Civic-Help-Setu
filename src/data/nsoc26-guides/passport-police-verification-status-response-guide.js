@@ -1,4 +1,4 @@
-{
+export default {
   "id": "passport-police-verification-status-response-guide",
   "title": "[NSOC26][level2][feature] Passport police verification status and response guide",
   "summary": "A privacy-conscious guide to passport police verification status and response, official status checks, appointment preparation and responding to requests from the competent authority.",
@@ -324,4 +324,4 @@
     ]
   },
   "lastReviewed": "Re-check the relevant official portal before acting."
-}
+};
