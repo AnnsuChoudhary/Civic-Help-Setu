@@ -775,6 +775,7 @@ const EXPLORE_LINKS = [
   { to: '/urban-tree-census-register', labelKey: 'nav.urbanTreeCensusRegister', fallback: 'Urban Tree Census & Objection Register', icon: Trees },
   { to: '/learn/climate-adaptation-town-planner', labelKey: 'nav.climateTownPlanner', fallback: 'Climate Adaptation Town Planner', icon: Trees },
   { to: '/streetlights', labelKey: 'nav.streetlights', fallback: 'Streetlight Outages', icon: Lightbulb },
+  { to: '/emergency-shelter-status-verification', activeTarget: '/emergency-shelter-status-verification', label: 'Public emergency shelter status verification and authority publishing workflow', icon: Home },
   { to: '/streetlight-repair-monitor', labelKey: 'nav.streetlightMonitor', fallback: 'Streetlight Failure & Repair Monitor', icon: Lightbulb },
   { to: '/portal-outage-directory', label: 'Official Portal Outage & Alternate Channel Directory', icon: AlertTriangle },
   { to: '/relief-operations', labelKey: 'nav.reliefOperations', fallback: 'Disaster Relief Operations', icon: HeartHandshake },
