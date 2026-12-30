@@ -1,3 +1,5 @@
+import * as domainRules from '../../features/nsoc26-8133-cremation/domainRules.js';
+import { cremationFixtures } from '../../features/nsoc26-8133-cremation/domainFixtures.js';
 export default {
   id: '8133-emergency-public-cremation-burial-facility-disruption-complaint-workflow',
   title: '[NSOC26][level3][feature] Emergency public cremation and burial facility disruption complaint workflow',
@@ -214,7 +216,41 @@ export default {
   ],
   "exportName": "public-facility-disruption-report",
   "liveFeedConnected": false,
-  "initialNotices": []
+  "initialNotices": [],
+  "domainWorkflow": {
+    "domainKey":"cremation-disruption",
+    "tabLabel":"Public facility disruption tracker",
+    "title":"Public cremation and burial facility disruption tracker",
+    "description":"Prepare a respectful, privacy-safe report about public facility access, service interruptions, published closure notices or unclear public arrangements.",
+    "boundary":"Do not collect names or personal details about a deceased person or family. This tool does not book a facility, assess eligibility, publish operating hours or change municipal arrangements.",
+    "formTitle":"Add a public facility notice reference",
+    "recordsHeading":"Local facility disruption register",
+    "searchPlaceholder":"Search district, facility type or disruption",
+    "draftTitle":"Public cremation/burial facility disruption note",
+    "exportName":"public-facility-disruption-register.csv",
+    "draftName":"public-facility-disruption-note.txt",
+    "titleField":"facilityType","areaField":"district","statusField":"status","sourceField":"sourceUrl","verifiedField":"verifiedAt",
+    "maxAgeDays":30,"initialStatus":"draft",
+    "statuses":["draft","source-check","authority-review","public-notice","service-restored","withdrawn","unverified"],
+    "transitions":{"draft":["source-check","unverified"],"source-check":["authority-review","unverified"],"authority-review":["public-notice","service-restored","withdrawn"],"public-notice":["service-restored","withdrawn"],"service-restored":["withdrawn"],"unverified":["source-check"],"withdrawn":[]},
+    "metricLabels":{"total":"Facility records","stale":"Stale sources","unverified":"Unverified","withdrawn":"Withdrawn"},
+    "duplicateKeys":["district","facilityType","disruptionType","serviceDate"],
+    "exportFields":["localReference","district","facilityType","disruptionType","serviceDate","authority","sourceUrl","verifiedAt","status"],
+    "fields":[
+      {"name":"district","label":"District / broad area","type":"text","required":true,"maxLength":100},
+      {"name":"facilityType","label":"Public facility type","type":"select","required":true,"options":["Public cremation facility","Public burial ground"]},
+      {"name":"disruptionType","label":"Public service disruption","type":"select","required":true,"options":["Public water or sanitation service interruption","Published service closure notice","Accessibility information unavailable","Public fee information unclear"]},
+      {"name":"serviceDate","label":"Date observed / notice date","type":"date","required":true},
+      {"name":"authority","label":"Responsible local authority category/name","type":"text","required":true,"maxLength":120},
+      {"name":"publicSummary","label":"Neutral public service summary","type":"textarea","required":true,"maxLength":240},
+      {"name":"sourceUrl","label":"Official source URL","type":"url","required":true,"maxLength":500},
+      {"name":"verifiedAt","label":"Last checked date","type":"date","required":true},
+      {"name":"status","label":"Local review status","type":"select","required":true,"options":["draft","source-check","authority-review","public-notice","service-restored","withdrawn","unverified"]}
+    ],
+    "initialRecords":cremationFixtures,
+    "disclaimer":"This is a local preparation aid. No family details are requested and no booking, complaint or municipal service change is submitted."
+  },
+  "domainRules": domainRules
 },
   checklist: [], steps: [], scenarios: [], sourceHints: [],
 };
