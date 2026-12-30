@@ -1,0 +1,31 @@
+import { describe, expect, it } from 'vitest';
+import guide from '../../data/nsoc26-guides/8139-emergency-roadwork-excavation-hazard-reporting.js';
+import { validateIncidentFields, validateNoticeRecord, getWorkspaceAvailability } from './emergencyCivicResponseEngine';
+const config = guide.workspaceConfig;
+describe('issue #8139 emergency workflow configuration', () => {
+  it('registers the feature in the NSOC26 guide catalogue', () => {
+    expect(guide.pageComponent).toBe('EmergencyCivicResponseWorkspace');
+    expect(config.issueId).toBe(8139);
+    expect(config.reportFields.length).toBeGreaterThanOrEqual(5);
+  });
+  it('requires jurisdiction-specific information without requesting identity data', () => {
+    expect(config.reportFields.some((field) => field.name === 'area' && field.required)).toBe(true);
+    expect(config.reportFields.some((field) => /aadhaar|bank|otp|password|patient/i.test(field.label))).toBe(false);
+  });
+  it('rejects missing required report context and overlong fields', () => {
+    const errors = validateIncidentFields(config.reportFields, {});
+    expect(Object.keys(errors).length).toBeGreaterThan(0);
+    const longField = config.reportFields.find((field) => field.maxLength);
+    expect(validateIncidentFields([longField], { [longField.name]: 'x'.repeat(longField.maxLength + 1) })[longField.name]).toBeTruthy();
+  });
+  it('requires a source-backed notice and does not claim live data', () => {
+    expect(Object.keys(validateNoticeRecord(config.noticeFields, {})).length).toBeGreaterThan(0);
+    expect(getWorkspaceAvailability(config).state).toBe('unavailable');
+  });
+  it('contains safety, authority routing, source and scenario guidance', () => {
+    expect(config.safetySteps.length).toBeGreaterThanOrEqual(3);
+    expect(config.authorityRoutes.length).toBeGreaterThanOrEqual(3);
+    expect(config.scenarios.length).toBeGreaterThanOrEqual(3);
+    expect(config.officialStartingPoints.every((source) => source.url.startsWith('https://'))).toBe(true);
+  });
+});
