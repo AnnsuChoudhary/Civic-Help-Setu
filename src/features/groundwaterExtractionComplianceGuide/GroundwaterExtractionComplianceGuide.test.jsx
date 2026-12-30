@@ -1,201 +1,187 @@
 // @vitest-environment jsdom
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { cleanup, render, screen, within } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import GroundwaterExtractionComplianceGuide from './GroundwaterExtractionComplianceGuide.jsx';
-import { STORAGE_KEY, resetMemoryFallbackForTests } from './storage.js';
+import { STORAGE_KEY } from './storage.js';
 
-function renderGuide() {
+function renderGuide(props = {}) {
   return render(
     <MemoryRouter>
-      <GroundwaterExtractionComplianceGuide />
-    </MemoryRouter>
+      <GroundwaterExtractionComplianceGuide {...props} />
+    </MemoryRouter>,
   );
 }
 
-describe('GroundwaterExtractionComplianceGuide UI & Accessibility', () => {
-  beforeEach(() => {
-    localStorage.clear();
-    resetMemoryFallbackForTests();
-  });
+beforeEach(() => {
+  window.localStorage.clear();
+});
 
-  afterEach(() => {
-    cleanup();
-  });
+afterEach(() => {
+  cleanup();
+});
 
-  it('renders single h1, skip link, non-government disclaimer, and privacy storage notice', () => {
+describe('GroundwaterExtractionComplianceGuide UI & Accessibility (#6876)', () => {
+  it('renders H1, disclaimers, privacy notice, and default zero localStorage writes', () => {
     renderGuide();
-    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
-    expect(screen.getByRole('link', { name: /Skip to main compliance workflow/i })).toBeTruthy();
-    expect(screen.getByText(/not a government agency/i)).toBeTruthy();
-    expect(screen.getByText(/localStorage/i)).toBeTruthy();
+    expect(
+      screen.getByRole('heading', {
+        level: 1,
+        name: /Groundwater Extraction Permission & Borewell Compliance Guide/i,
+      }),
+    ).toBeTruthy();
+    expect(screen.getByText(/Not a government service or legal determination/i)).toBeTruthy();
+    expect(screen.getByText(/Session-only by default/i)).toBeTruthy();
+    expect(screen.getAllByText(/Official source/i).length).toBeGreaterThan(0);
+    expect(window.localStorage.getItem(STORAGE_KEY)).toBeNull();
   });
 
-  it('validates step 1 and step 2 inputs with aria-invalid and role=alert before proceeding', async () => {
-    const user = userEvent.setup();
+  it('supports keyboard navigation across tabs (ArrowRight, ArrowLeft, End, Home)', () => {
     renderGuide();
+    const firstTab = screen.getByRole('tab', { name: /1\. Authority & Decision/i });
+    firstTab.focus();
+    fireEvent.keyDown(firstTab, { key: 'ArrowRight' });
+    const docsTab = screen.getByRole('tab', { name: /2\. Document Prep/i });
+    expect(docsTab.getAttribute('aria-selected')).toBe('true');
 
-    await user.click(screen.getByRole('button', { name: /Continue to Use Category/i }));
-    expect(screen.getByRole('alert').textContent).toContain('Select a State or Union Territory');
-    expect(screen.getByLabelText(/State \/ Union Territory/i).getAttribute('aria-invalid')).toBe('true');
+    fireEvent.keyDown(docsTab, { key: 'End' });
+    const reportTab = screen.getByRole('tab', { name: /6\. Report Gap/i });
+    expect(reportTab.getAttribute('aria-selected')).toBe('true');
 
-    await user.selectOptions(screen.getByLabelText(/State \/ Union Territory/i), 'DL');
-    await user.click(screen.getByRole('button', { name: /Continue to Use Category/i }));
+    fireEvent.keyDown(reportTab, { key: 'Home' });
+    expect(firstTab.getAttribute('aria-selected')).toBe('true');
 
-    await user.click(screen.getByRole('button', { name: /Show Compliance Pathway/i }));
-    expect(screen.getByRole('alert').textContent).toContain('Select a groundwater use category');
-    expect(screen.getByLabelText(/Groundwater Use Category/i).getAttribute('aria-invalid')).toBe('true');
+    fireEvent.keyDown(firstTab, { key: 'ArrowLeft' });
+    expect(reportTab.getAttribute('aria-selected')).toBe('true');
   });
 
-  it('walks Delhi domestic scenario end-to-end and displays official links, freshness, and limitations at point of use', async () => {
-    const user = userEvent.setup();
+  it('updates routing across Maharashtra/Pune conflict, Tamil Nadu/Chennai override, and unlisted fallback', () => {
     renderGuide();
+    const stateSelect = screen.getByLabelText(/State \/ Union Territory/i);
 
-    await user.selectOptions(screen.getByLabelText(/State \/ Union Territory/i), 'DL');
-    await user.type(screen.getByLabelText(/District \/ Block \/ Taluk/i), 'New Delhi');
-    await user.selectOptions(screen.getByLabelText(/Assessment Unit Category/i), 'over_exploited');
-    await user.selectOptions(screen.getByLabelText(/Notified Area Status/i), 'notified');
-    await user.click(screen.getByRole('button', { name: /Continue to Use Category/i }));
+    fireEvent.change(stateSelect, { target: { value: 'maharashtra' } });
+    expect(screen.getAllByText(/S\.O\. 3289\(E\)/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Conflicting \/ overlapping notice check/i).length).toBeGreaterThan(0);
 
-    await user.selectOptions(screen.getByLabelText(/Groundwater Use Category/i), 'individual_domestic');
-    await user.click(screen.getByRole('button', { name: /Show Compliance Pathway/i }));
+    fireEvent.change(stateSelect, { target: { value: 'tamil_nadu' } });
+    expect(screen.getAllByText(/CMWSSB/i).length).toBeGreaterThan(0);
 
-    expect(screen.getByText(/Do NOT rely on central CGWA/i)).toBeTruthy();
-    expect(screen.getByText(/Joint UT & district-level rules apply/i)).toBeTruthy();
-    expect(screen.getByText(/Navigation aid only/i)).toBeTruthy();
+    fireEvent.change(stateSelect, { target: { value: 'other_unlisted' } });
+    expect(screen.getByText(/Incomplete Coverage — Verify Locally/i)).toBeTruthy();
+  });
 
-    const links = screen.getAllByRole('link', { name: /Open official link/i });
-    expect(links.length).toBeGreaterThanOrEqual(3);
-    for (const link of links) {
-      expect(link.getAttribute('href').startsWith('https://')).toBe(true);
-      expect(link.getAttribute('rel')).toBe('noopener noreferrer');
+  it('shows emergency 112 banner for abandoned borewell closure and validates daily volume', () => {
+    renderGuide();
+    const activitySelect = screen.getByLabelText(/What are you trying to do/i);
+    fireEvent.change(activitySelect, { target: { value: 'abandoned_borewell_closure' } });
+    expect(screen.getByText(/Call 112/i)).toBeTruthy();
+
+    const volumeInput = screen.getByLabelText(/Estimated daily extraction/i);
+    fireEvent.change(volumeInput, { target: { value: '-25' } });
+    expect(screen.getByText(/non-negative number/i)).toBeTruthy();
+  });
+
+  it('manages document checklist progress, privacy shield alert, and opt-in localStorage toggle', () => {
+    renderGuide();
+    fireEvent.click(screen.getByRole('tab', { name: /2\. Document Prep/i }));
+
+    const readyButtons = screen.getAllByRole('button', { name: 'Ready' });
+    fireEvent.click(readyButtons[0]);
+    expect(screen.getByText(/^1 \/ \d+ ready/i)).toBeTruthy();
+
+    const noteInput = screen.getByLabelText(/Private reminders/i);
+    fireEvent.change(noteInput, { target: { value: 'Call 9876543210 for update' } });
+    expect(screen.getByText(/Privacy shield redacted/i)).toBeTruthy();
+
+    const optInBox = screen.getByRole('checkbox', { name: /opt-in localStorage/i });
+    fireEvent.click(optInBox);
+    const savedRaw = window.localStorage.getItem(STORAGE_KEY);
+    expect(savedRaw).toBeTruthy();
+    expect(savedRaw).not.toContain('9876543210');
+
+    fireEvent.click(screen.getByRole('button', { name: /Clear draft & reset/i }));
+    expect(window.localStorage.getItem(STORAGE_KEY)).toBeNull();
+  });
+
+  it('filters Official Sources directory, exposes stale/unavailable badges, and renders empty state with reset', () => {
+    renderGuide();
+    fireEvent.click(screen.getByRole('tab', { name: /5\. Official Sources/i }));
+    expect(screen.getAllByText(/Outdated \/ Stale/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Unavailable — Use fallback/i).length).toBeGreaterThan(0);
+
+    const searchInput = screen.getByLabelText(/Search authorities/i);
+    fireEvent.change(searchInput, { target: { value: 'nonexistent-query-xyz' } });
+    expect(screen.getByText(/No matching source records/i)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: /Clear filters/i }));
+    expect(screen.queryByText(/No matching source records/i)).toBeNull();
+  });
+
+  it('validates and sanitizes public correction reports without leaking private notes', () => {
+    renderGuide();
+    fireEvent.click(screen.getByRole('tab', { name: /2\. Document Prep/i }));
+    fireEvent.change(screen.getByLabelText(/Private reminders/i), {
+      target: { value: 'PRIVATE_LOCAL_NOTE_XYZ' },
+    });
+
+    fireEvent.click(screen.getByRole('tab', { name: /6\. Report Gap/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Generate sanitized correction report/i }));
+    expect(screen.getByText(/at least 15 characters/i)).toBeTruthy();
+
+    fireEvent.change(screen.getByLabelText(/What changed or looks wrong/i), {
+      target: {
+        value: 'Notice URL changed on portal; reach 9876543210 for screenshot copy.',
+      },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Generate sanitized correction report/i }));
+    const payloadText = screen.getByText(/public_sanitized_report/i).textContent;
+    expect(payloadText).not.toContain('PRIVATE_LOCAL_NOTE_XYZ');
+    expect(payloadText).not.toContain('9876543210');
+  });
+
+  it('renders loading, offline, and error states plus bilingual Hindi toggle', () => {
+    const { unmount } = renderGuide({ initialStatus: 'loading' });
+    expect(screen.getByText(/Checking catalog & source records/i)).toBeTruthy();
+    unmount();
+
+    const errRender = renderGuide({ initialStatus: 'error', sources: [] });
+    expect(screen.getByText(/Unable to load reference guide/i)).toBeTruthy();
+    errRender.unmount();
+
+    renderGuide({ offline: true });
+    expect(screen.getByText(/You appear to be offline/i)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: /हिन्दी में देखें/i }));
+    expect(
+      screen.getByRole('heading', {
+        level: 1,
+        name: /भूजल निकासी अनुमति एवं बोरवेल अनुपालन मार्गदर्शिका/i,
+      }),
+    ).toBeTruthy();
+  });
+
+  it('contains no unsafe DOM/HTML APIs or navigator.geolocation calls in source files', () => {
+    const dir = path.dirname(fileURLToPath(import.meta.url));
+    const sourceFiles = fs
+      .readdirSync(dir)
+      .filter((name) => /\.(js|jsx)$/.test(name) && !name.includes('.test.'));
+    const bannedPatterns = [
+      'dangerouslySetInnerHTML',
+      '.innerHTML',
+      '.outerHTML',
+      'document.write',
+      'insertAdjacentHTML',
+      'createContextualFragment',
+      'navigator.geolocation',
+    ];
+    for (const file of sourceFiles) {
+      const text = fs.readFileSync(path.join(dir, file), 'utf8');
+      for (const pattern of bannedPatterns) {
+        expect(text.includes(pattern)).toBe(false);
+      }
     }
-    expect(screen.getAllByText(/Last verified:/i).length).toBeGreaterThanOrEqual(3);
-    expect(screen.getAllByText(/Applicable version:/i).length).toBeGreaterThanOrEqual(3);
-  });
-
-  it('supports keyboard ArrowRight, ArrowLeft, Home, and End navigation on tabs', async () => {
-    const user = userEvent.setup();
-    renderGuide();
-
-    const tab1 = screen.getByRole('tab', { name: /1\. Pathway Finder/i });
-    tab1.focus();
-    await user.keyboard('{ArrowRight}');
-    const tab2 = screen.getByRole('tab', { name: /2\. Renewal & Reporting/i });
-    expect(tab2.getAttribute('aria-selected')).toBe('true');
-
-    await user.keyboard('{End}');
-    const tab7 = screen.getByRole('tab', { name: /7\. Glossary & Limits/i });
-    expect(tab7.getAttribute('aria-selected')).toBe('true');
-
-    await user.keyboard('{Home}');
-    expect(tab1.getAttribute('aria-selected')).toBe('true');
-
-    await user.keyboard('{ArrowLeft}');
-    expect(tab7.getAttribute('aria-selected')).toBe('true');
-  });
-
-  it('displays loading, empty, and error states cleanly and recovers via retry', async () => {
-    const user = userEvent.setup();
-    renderGuide();
-
-    await user.click(screen.getByRole('button', { name: /Preview Loading/i }));
-    expect(screen.getByRole('status').getAttribute('aria-busy')).toBe('true');
-
-    await user.click(screen.getByRole('button', { name: /Preview Empty Filter/i }));
-    expect(screen.getByText(/No matching groundwater records/i)).toBeTruthy();
-
-    await user.click(screen.getByRole('button', { name: /Preview Error/i }));
-    expect(screen.getByRole('alert').textContent).toContain('GW-VIEW-ERR');
-
-    await user.click(screen.getByRole('button', { name: /Retry Loading View/i }));
-    expect(screen.getByRole('heading', { name: /Guided Groundwater Permission Pathway Finder/i })).toBeTruthy();
-  });
-
-  it('handles renewal validation, national vs state empty filter recovery, and transparent stale/conflicting sources', async () => {
-    const user = userEvent.setup();
-    renderGuide();
-
-    // Renewal planner
-    await user.click(screen.getByRole('tab', { name: /2\. Renewal & Reporting/i }));
-    await user.click(screen.getByRole('button', { name: /Calculate Filing Window/i }));
-    expect(screen.getByRole('alert').textContent).toContain('expiry date');
-
-    await user.type(screen.getByLabelText(/Existing NOC Expiry Date/i), '2027-06-30');
-    await user.click(screen.getByRole('button', { name: /Calculate Filing Window/i }));
-    const renewalStatus = screen.getByRole('status');
-    expect(renewalStatus.textContent).toContain('2027-04-01');
-    expect(renewalStatus.textContent).toContain('90 days before expiry');
-
-    // Matrix filter & empty state recovery
-    await user.click(screen.getByRole('tab', { name: /3\. National vs State Rules/i }));
-    await user.type(screen.getByLabelText(/Search state, authority, or Act/i), 'no-match-xyz');
-    expect(screen.getByText(/No matching jurisdictions/i)).toBeTruthy();
-    await user.click(screen.getByRole('button', { name: /Clear Filters/i }));
-    expect(screen.getByText('Maharashtra')).toBeTruthy();
-
-    // Official Sources freshness audit
-    await user.click(screen.getByRole('tab', { name: /5\. Official Sources/i }));
-    const tnCard = screen.getByRole('article', { name: /Tamil Nadu Water Resources/i });
-    expect(tnCard.textContent).toMatch(/Stale \(\d+d ago\)/i);
-    const kaCard = screen.getByRole('article', { name: /Karnataka Ground Water Authority/i });
-    expect(kaCard.textContent).toContain('Conflicting / Ambiguous');
-    const unavailCard = screen.getByRole('article', { name: /Discontinued District Borewell/i });
-    expect(unavailCard.textContent).toContain('Unavailable / Offline');
-    const legacyCard = screen.getByRole('article', { name: /NOCAP Legacy Portal/i });
-    expect(legacyCard.textContent).toContain('Superseded (Legacy)');
-  });
-
-  it('scrubs PII before saving to localStorage and supports deleting and clearing all local data', async () => {
-    const user = userEvent.setup();
-    renderGuide();
-
-    await user.click(screen.getByRole('tab', { name: /4\. Local Compliance Log/i }));
-    await user.type(screen.getByLabelText(/Short Non-Personal Label/i), 'Site A 9876543210');
-    await user.type(screen.getByLabelText(/Notes/i), 'Khasra 99/2 citizen@example.com');
-    await user.click(screen.getByRole('button', { name: /Save Local Reminder/i }));
-
-    expect(screen.getByRole('status').textContent).toMatch(/automatically redacted/i);
-    const rawStored = localStorage.getItem(STORAGE_KEY);
-    expect(rawStored).not.toContain('9876543210');
-    expect(rawStored).not.toContain('citizen@example.com');
-    expect(rawStored).not.toContain('99/2');
-
-    // Add a second reminder and delete just the first one, then clear all
-    await user.type(screen.getByLabelText(/Short Non-Personal Label/i), 'Site B audit');
-    await user.click(screen.getByRole('button', { name: /Save Local Reminder/i }));
-    const removeButtons = screen.getAllByRole('button', { name: /Remove/i });
-    expect(removeButtons).toHaveLength(2);
-    await user.click(removeButtons[0]);
-    expect(screen.getAllByRole('button', { name: /Remove/i })).toHaveLength(1);
-
-    await user.click(screen.getByRole('button', { name: /Clear All Saved Data/i }));
-    expect(localStorage.getItem(STORAGE_KEY)).toBeNull();
-  });
-
-  it('generates sanitized outdated-information report drafts and supports Hindi toggle', async () => {
-    const user = userEvent.setup();
-    renderGuide();
-
-    await user.click(screen.getByRole('tab', { name: /6\. Report Outdated Info/i }));
-    await user.type(screen.getByLabelText(/Affected State \/ UT \/ District/i), 'Tamil Nadu');
-    await user.type(
-      screen.getByLabelText(/Suggested Official HTTPS URL/i),
-      'https://www.tn.gov.in/water?ref=abc'
-    );
-    await user.type(
-      screen.getByLabelText(/What changed or looks wrong/i),
-      'Portal link moved; reach 9876543210 for copy of the public notification.'
-    );
-    await user.click(screen.getByRole('button', { name: /Generate Sanitized Report Draft/i }));
-
-    const region = screen.getByRole('region', { name: /Sanitized report draft/i });
-    expect(within(region).getByText(/https:\/\/www\.tn\.gov\.in\/water/)).toBeTruthy();
-    expect(region.textContent).not.toContain('?ref=abc');
-    expect(region.textContent).not.toContain('9876543210');
-
-    await user.selectOptions(screen.getByLabelText(/Language/i), 'hi');
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('भूजल निकासी अनुमति');
   });
 });

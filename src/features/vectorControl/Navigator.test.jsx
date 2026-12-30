@@ -50,10 +50,14 @@ it('isolates sites, announces duplicate entries and invalidates export approval 
   expect(host.querySelector('.vector-controls [role=status]').textContent).toContain(
     'already recorded',
   );
-  const consent = host.querySelector('.vector-plan input[type=checkbox]');
+  const consent = host.querySelector('.vector-plan > label input[type=checkbox]');
   expect(consent.checked).toBe(false);
   act(() => consent.click());
   expect(host.querySelector('.vector-plan pre').textContent).toContain('chennaicorporation.gov.in');
+  click(host, 'Reset filters');
+  expect(host.querySelectorAll('article')).toHaveLength(6);
+  expect(host.querySelector('.vector-plan h3').textContent).toContain('Chennai');
+  expect(host.querySelector('.vector-plan pre').textContent).not.toContain('mcgm.gov.in');
   click(host, 'Edit');
   expect(document.activeElement.type).toBe('date');
   expect(consent.checked).toBe(false);
@@ -130,4 +134,35 @@ it.each([
   { type: 'image/png', name: 'photo.png', size: 3000000 },
 ])('rejects unsafe evidence %o', async (file) => {
   await expect(privateImage(file)).rejects.toThrow();
+});
+
+it('exports a checklist before any event and requires review again after a change', async () => {
+  const host = await mount();
+  change(host.querySelector('select'), 'MH');
+  const item = host.querySelector('.vector-plan fieldset input[type=checkbox]');
+  act(() => item.click());
+  const preview = host.querySelector('.vector-plan pre');
+  expect(preview.textContent).toContain('[x] Check the dates');
+  expect(preview.textContent).toContain('mcgm.gov.in');
+  expect(preview.textContent).not.toContain('chennaicorporation.gov.in');
+  const consent = host.querySelector('.vector-plan > label input[type=checkbox]');
+  act(() => {
+    expect(preview.dispatchEvent(new Event('copy', { bubbles: true, cancelable: true }))).toBe(false);
+  });
+  act(() => consent.click());
+  expect(preview.dispatchEvent(new Event('copy', { bubbles: true, cancelable: true }))).toBe(true);
+  const assessment = [...host.querySelectorAll('select')].find((s) => s.labels[0].textContent.includes('Your assessment'));
+  change(assessment, 'Disputed by resident');
+  expect(preview.textContent).toContain('Disputed by resident');
+  expect(consent.checked).toBe(false);
+});
+
+it('withholds the published claim while its source is under review', async () => {
+  const host = await mount(async () => ({
+    ok: true,
+    json: async () => ({ 'tn-report': { state: 'pending', revision: 1 } }),
+  }));
+  expect(host.textContent).toContain('Current guidance is unconfirmed');
+  expect(host.textContent).not.toContain('The city grievance form provides a complaint number on submission.');
+  expect(host.querySelector('a[href*="BeforeReg.do"]')).toBeTruthy();
 });

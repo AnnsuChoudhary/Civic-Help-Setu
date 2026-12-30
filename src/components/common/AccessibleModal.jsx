@@ -50,7 +50,7 @@ const AccessibleModal = ({
           width: '100%',
           minWidth: 0,
           maxWidth,
-          maxHeight: 'min(90vh, 48rem)',
+          maxHeight: 'min(calc(100dvh - max(1.5rem, env(safe-area-inset-top) + env(safe-area-inset-bottom))), 48rem)',
           backgroundColor: 'var(--bg-surface)',
           borderRadius: '1.25rem',
           border: '1px solid var(--border-main)',

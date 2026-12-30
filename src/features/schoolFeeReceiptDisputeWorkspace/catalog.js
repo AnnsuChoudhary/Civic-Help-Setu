@@ -220,7 +220,7 @@ const REGULATOR_ENRICHMENT = {
 };
 
 export const AUTHORITY_PROFILES = Object.freeze([
-  ...STATE_SCHOOL_FEE_REGULATORS.map((reg) => ({
+  ...STATE_SCHOOL_FEE_REGULATORS.filter((reg) => !EXTRA_JURISDICTIONS.some((extra) => extra.state === reg.state)).map((reg) => ({
     ...reg,
     ...(REGULATOR_ENRICHMENT[reg.state] || {
       level: 'state',

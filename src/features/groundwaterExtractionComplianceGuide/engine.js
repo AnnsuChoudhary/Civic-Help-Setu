@@ -1,557 +1,604 @@
 /**
- * Pure domain logic for the Groundwater Extraction Permission and
- * Borewell Compliance Guide (#6856).
- *
- * Covers:
- *  - Official source freshness evaluation (fresh / stale / missing / conflicting / unavailable / superseded / incomplete)
- *  - State, UT, district, assessment-unit, and use-category pathway resolution
- *  - Renewal filing window & overdue calculation
- *  - National vs. State rules comparison filtering
- *  - Safe JSON / formula-safe CSV exports
- *  - PII-scrubbed outdated-information report draft generation
+ * @file engine.js
+ * @description Pure deterministic workflow engine for Groundwater Extraction Permission
+ * and Borewell Compliance Guide (#6856 / #6876): source freshness evaluation, 4-tier
+ * jurisdiction routing, validation, checklist filtering, safe export/import, and
+ * non-determination guards.
  */
 
 import {
-  ASSESSMENT_UNITS,
+  ACTIVITY_TYPES,
+  ASSESSMENT_ZONE_STATUSES,
+  DOCUMENT_CHECKLIST_ITEMS,
   GUIDE_META,
+  JURISDICTION_PROFILES,
   OFFICIAL_SOURCES,
-  STATE_PROFILES,
-  USE_CATEGORIES,
+  USER_CATEGORIES,
 } from './catalog.js';
-import { escapeCsvCell, redactGroundwaterText, safeHttpsUrl, safeShareableHttpsUrl } from './privacy.js';
-import { isValidIsoDate, parseIsoDateUtc } from './schema.js';
+import {
+  DRAFT_SCHEMA_VERSION,
+  MAX_IMPORT_BYTES,
+  escapeCsvCell,
+  isOfficialGovUrl,
+  redactGroundwaterNote,
+  safeHttpsUrl,
+} from './privacy.js';
 
-const MS_PER_DAY = 24 * 60 * 60 * 1000;
+const ISO_DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+const MS_PER_DAY = 86400000;
 
 /**
- * Evaluates source freshness and transparency state relative to referenceDate.
+ * Strictly validates a YYYY-MM-DD calendar date (rejects impossible dates like 2026-02-30).
  */
-export function evaluateSourceFreshness(
-  source,
-  referenceDate = GUIDE_META.referenceDate,
-  staleAfterDays = GUIDE_META.staleAfterDays
-) {
+export function parseIsoDate(value) {
+  if (typeof value !== 'string') return null;
+  const match = ISO_DATE_RE.exec(value.trim());
+  if (!match) return null;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const dt = new Date(Date.UTC(year, month - 1, day));
+  if (
+    dt.getUTCFullYear() !== year ||
+    dt.getUTCMonth() !== month - 1 ||
+    dt.getUTCDate() !== day
+  ) {
+    return null;
+  }
+  return dt;
+}
+
+/**
+ * Computes transparent source freshness and trust status without silently hiding gaps.
+ * Possible statuses: current | aging | stale | expired | conflicting | unavailable | incomplete
+ */
+export function evaluateSourceFreshness(source, referenceDate = GUIDE_META.lastReviewedDate) {
   if (!source || typeof source !== 'object') {
     return {
-      code: 'incomplete',
-      badge: 'Incomplete metadata',
-      needsVerification: true,
-      daysSinceVerified: null,
-      detail: 'Source record is missing or unreadable.',
+      status: 'incomplete',
+      label: 'Incomplete — Missing record',
+      symbol: '?',
+      ageDays: null,
+      isGovDomain: false,
+      safeUrl: '',
+      detail: 'Source record is missing or unreadable. Verify directly with the competent authority.',
     };
   }
 
-  const refMs = parseIsoDateUtc(referenceDate);
-  const verMs = isValidIsoDate(source.lastVerifiedDate)
-    ? parseIsoDateUtc(source.lastVerifiedDate)
-    : null;
-  const daysSinceVerified =
-    refMs !== null && verMs !== null ? Math.floor((refMs - verMs) / MS_PER_DAY) : null;
+  const safeUrl = safeHttpsUrl(source.url);
+  const isGovDomain = safeUrl ? isOfficialGovUrl(safeUrl) : false;
+  const refDt = parseIsoDate(referenceDate) || parseIsoDate(GUIDE_META.lastReviewedDate);
+  const verifiedDt = parseIsoDate(source.lastVerifiedDate);
+  const validToDt = source.validTo ? parseIsoDate(source.validTo) : null;
+  const ageDays =
+    verifiedDt && refDt ? Math.floor((refDt.getTime() - verifiedDt.getTime()) / MS_PER_DAY) : null;
 
-  const hasSafeUrl = Boolean(safeHttpsUrl(source.url));
-
-  if (source.dataStatus === 'unavailable') {
+  if (source.dataStatus === 'unavailable' || (!safeUrl && source.dataStatus !== 'incomplete')) {
     return {
-      code: 'unavailable',
-      badge: 'Unavailable / Offline',
-      needsVerification: true,
-      daysSinceVerified,
-      detail:
-        'Official link is unavailable or discontinued. Do not assume an exemption or guess a replacement link.',
+      status: 'unavailable',
+      label: 'Unavailable — Use fallback',
+      symbol: '×',
+      ageDays,
+      isGovDomain,
+      safeUrl: '',
+      detail: source.notes || 'Official link is unavailable or removed. Use the listed fallback portal.',
+    };
+  }
+
+  if (
+    source.dataStatus === 'incomplete' ||
+    !source.issuingAuthority ||
+    !source.ruleVersion ||
+    !verifiedDt
+  ) {
+    return {
+      status: 'incomplete',
+      label: 'Incomplete — Verify locally',
+      symbol: '?',
+      ageDays,
+      isGovDomain,
+      safeUrl,
+      detail: 'Missing issuing authority, rule version, or last-verified date. Do not assume rules apply.',
     };
   }
 
   if (source.dataStatus === 'conflicting') {
     return {
-      code: 'conflicting',
-      badge: 'Conflicting / Ambiguous',
-      needsVerification: true,
-      daysSinceVerified,
+      status: 'conflicting',
+      label: 'Conflicting / Layered Notices',
+      symbol: '!',
+      ageDays,
+      isGovDomain,
+      safeUrl,
       detail:
-        'Multiple portals or conflicting notices exist. Follow the stricter published rule until confirmed in writing by the competent authority.',
+        source.conflictNote ||
+        'Multiple overlapping or amended notices apply. Confirm the latest controlling order with the issuing authority.',
     };
   }
 
-  if (source.dataStatus === 'superseded') {
+  if (validToDt && refDt && validToDt.getTime() < refDt.getTime()) {
     return {
-      code: 'superseded',
-      badge: 'Superseded (Legacy)',
-      needsVerification: true,
-      daysSinceVerified,
-      detail:
-        'Replaced by a newer portal or notification. Use the active replacement portal for new filings and record migration.',
+      status: 'expired',
+      label: 'Expired — Check replacement',
+      symbol: '×',
+      ageDays,
+      isGovDomain,
+      safeUrl,
+      detail: `Notice validity ended on ${source.validTo}. Confirm any replacement circular before acting.`,
     };
   }
 
-  if (source.dataStatus === 'incomplete' || !verMs || (!hasSafeUrl && source.dataKind === 'official_reference')) {
+  if (ageDays !== null && ageDays > GUIDE_META.staleAfterDays) {
     return {
-      code: 'incomplete',
-      badge: 'Incomplete metadata',
-      needsVerification: true,
-      daysSinceVerified,
-      detail: !verMs
-        ? 'Missing last-verified date — treat as unverified until reviewed against the official authority.'
-        : 'Portal link, fee schedule, or district coverage is incomplete. Verify directly with the issuing authority.',
+      status: 'stale',
+      label: `Outdated / Stale (${ageDays}d)`,
+      symbol: '▲',
+      ageDays,
+      isGovDomain,
+      safeUrl,
+      detail: `Last verified ${ageDays} days ago (threshold ${GUIDE_META.staleAfterDays} days). Re-verify on the official portal.`,
     };
   }
 
-  if (source.dataStatus === 'stale' || (daysSinceVerified !== null && daysSinceVerified > staleAfterDays)) {
+  if (ageDays !== null && ageDays > GUIDE_META.agingAfterDays) {
     return {
-      code: 'stale',
-      badge: `Stale (${daysSinceVerified ?? '>' + staleAfterDays}d ago)`,
-      needsVerification: true,
-      daysSinceVerified,
-      detail: `Last verified over ${staleAfterDays} days ago. Re-check the live official portal for amendments.`,
-    };
-  }
-
-  if (daysSinceVerified !== null && daysSinceVerified < 0) {
-    return {
-      code: 'incomplete',
-      badge: 'Date check needed',
-      needsVerification: true,
-      daysSinceVerified,
-      detail: 'Verification date is ahead of the reference date; verify catalog metadata.',
+      status: 'aging',
+      label: `Review Due (${ageDays}d)`,
+      symbol: '◔',
+      ageDays,
+      isGovDomain,
+      safeUrl,
+      detail: `Last verified ${ageDays} days ago. Check for recent circulars or amendments.`,
     };
   }
 
   return {
-    code: 'verified',
-    badge: 'Verified reference',
-    needsVerification: false,
-    daysSinceVerified,
-    detail:
-      daysSinceVerified === null
-        ? 'Active HTTPS reference.'
-        : `Verified ${daysSinceVerified} day${daysSinceVerified === 1 ? '' : 's'} ago against the reference snapshot.`,
+    status: 'current',
+    label: ageDays !== null && ageDays >= 0 ? `Verified (${ageDays}d ago)` : 'Verified',
+    symbol: '✓',
+    ageDays,
+    isGovDomain,
+    safeUrl,
+    detail: isGovDomain
+      ? 'Strict HTTPS official .gov.in / .nic.in domain.'
+      : 'HTTPS link verified; confirm host authenticity.',
   };
 }
 
 /**
- * Looks up hydrated official sources with freshness assessments for a list of IDs.
+ * Validates decision workflow inputs before computing routing guidance.
  */
-export function resolveSourcesByIds(sourceIds = [], referenceDate = GUIDE_META.referenceDate) {
-  const map = new Map(OFFICIAL_SOURCES.map((s) => [s.id, s]));
-  return sourceIds
-    .map((id) => map.get(id))
-    .filter(Boolean)
-    .map((source) => ({
-      ...source,
-      safeUrl: safeHttpsUrl(source.url),
-      freshness: evaluateSourceFreshness(source, referenceDate),
-    }));
+export function validateDecisionInput(input = {}, profiles = JURISDICTION_PROFILES) {
+  const errors = {};
+  const validProfile = profiles.find((p) => p.id === input.stateId);
+  if (!validProfile) {
+    errors.stateId = 'Select a state/UT (or "Other / Unlisted State or UT").';
+  } else if (
+    input.districtId &&
+    !validProfile.districts.some((d) => d.id === input.districtId)
+  ) {
+    errors.districtId = 'Select a valid district option for the chosen state.';
+  }
+
+  if (!USER_CATEGORIES.some((c) => c.id === input.userCategory)) {
+    errors.userCategory = 'Select a user category.';
+  }
+  if (!ACTIVITY_TYPES.some((a) => a.id === input.activityType)) {
+    errors.activityType = 'Select the compliance task or activity.';
+  }
+  if (!ASSESSMENT_ZONE_STATUSES.some((z) => z.id === input.zoneStatus)) {
+    errors.zoneStatus = 'Select an assessment unit status (or "Unsure").';
+  }
+
+  const rawVol = input.dailyVolumeKld;
+  if (rawVol !== '' && rawVol !== null && rawVol !== undefined) {
+    const strVol = String(rawVol).trim();
+    if (strVol !== '') {
+      const parsed = Number(strVol);
+      if (!Number.isFinite(parsed) || Number.isNaN(parsed) || parsed < 0) {
+        errors.dailyVolumeKld = 'Daily extraction volume must be a non-negative number in KLD (m³/day).';
+      } else if (parsed > GUIDE_META.maxDailyVolumeKld) {
+        errors.dailyVolumeKld = `Enter a realistic value up to ${GUIDE_META.maxDailyVolumeKld.toLocaleString('en-IN')} KLD, or leave blank if unknown.`;
+      }
+    }
+  }
+
+  return {
+    ok: Object.keys(errors).length === 0,
+    errors,
+  };
 }
 
 /**
- * Resolves the regulator, permission pathway, renewal summary, reporting duties,
- * caveats, and point-of-use official sources for the user's selected scenario.
+ * Produces deterministic, jurisdiction-aware routing across Central, State, District,
+ * and Local-body layers without ever declaring legal eligibility, exemption, or approval.
  */
-export function resolvePermissionPathway(input, referenceDate = GUIDE_META.referenceDate) {
-  const state =
-    STATE_PROFILES.find((s) => s.code === input?.stateCode) ||
-    STATE_PROFILES.find((s) => s.code === 'OTHER');
-  const use =
-    USE_CATEGORIES.find((u) => u.id === input?.useCategory) || USE_CATEGORIES[0];
-  const assessment =
-    ASSESSMENT_UNITS.find((a) => a.id === input?.assessmentUnit) ||
-    ASSESSMENT_UNITS.find((a) => a.id === 'unknown');
+export function resolveJurisdictionRouting(
+  input,
+  {
+    profiles = JURISDICTION_PROFILES,
+    sources = OFFICIAL_SOURCES,
+    referenceDate = GUIDE_META.lastReviewedDate,
+  } = {},
+) {
+  const validation = validateDecisionInput(input, profiles);
+  if (!validation.ok) {
+    return { ok: false, errors: validation.errors };
+  }
 
-  const notifiedArea = input?.notifiedArea || 'unknown';
-  const wellType = input?.wellType || 'not_sure';
-  const districtLabel = redactGroundwaterText(input?.districtLabel || '', {
-    max: 80,
-    multiline: false,
+  const profile = profiles.find((p) => p.id === input.stateId);
+  const district =
+    profile.districts.find((d) => d.id === input.districtId) || profile.districts[0];
+
+  const sourceMap = new Map(sources.map((s) => [s.id, s]));
+  const ids = new Set(profile.primarySourceIds || []);
+  if (Array.isArray(district.overrideSourceIds)) {
+    district.overrideSourceIds.forEach((id) => ids.add(id));
+  }
+  if (input.activityType === 'unauthorized_extraction_report') {
+    ids.add('src-cpgrams');
+    ids.add('src-ngt');
+  }
+  if (input.activityType === 'abandoned_borewell_closure') {
+    ids.add('src-sc-2010-safety');
+  }
+
+  const applicableSources = Array.from(ids)
+    .map((id) => sourceMap.get(id))
+    .filter(Boolean)
+    .map((src) => ({
+      ...src,
+      freshness: evaluateSourceFreshness(src, referenceDate),
+    }));
+
+  const warnings = [];
+  const conflicts = [];
+  let emergencyNotice = null;
+  let volumeNote = null;
+
+  if (profile.conflictNotice) {
+    conflicts.push(profile.conflictNotice);
+  }
+
+  applicableSources.forEach((src) => {
+    if (src.freshness.status === 'conflicting' && src.conflictNote) {
+      if (!conflicts.includes(src.conflictNote)) conflicts.push(src.conflictNote);
+    }
+    if (src.freshness.status === 'stale' || src.freshness.status === 'expired') {
+      warnings.push(`${src.title}: ${src.freshness.detail}`);
+    }
+    if (src.freshness.status === 'unavailable') {
+      const fallback = src.fallbackSourceId ? sourceMap.get(src.fallbackSourceId) : null;
+      warnings.push(
+        `${src.title} is unavailable.${fallback ? ` Use verified fallback: ${fallback.title}.` : ''}`,
+      );
+    }
+    if (src.freshness.status === 'incomplete') {
+      warnings.push(`${src.title}: ${src.freshness.detail}`);
+    }
   });
 
-  const kldRaw = input?.extractionKld;
-  const parsedKld =
-    kldRaw !== '' && kldRaw !== null && kldRaw !== undefined && Number.isFinite(Number(kldRaw))
-      ? Number(kldRaw)
-      : null;
-
-  const isNationalCgwa = state.regime === 'national_cgwa';
-  const isDelhiJoint = state.regime === 'ut_joint';
-  const isFallback = state.regime === 'verify_jurisdiction';
-
-  const alerts = [];
-  const nextSteps = [];
-  const reportingDuties = [];
-
-  // Determine headline pathway label without giving a legal determination
-  let pathwayBadge;
-  let pathwayHeadline;
-  let pathwayDetail = use.nationalSummary;
-
-  if (isFallback) {
-    pathwayBadge = 'Verify Jurisdiction First';
-    pathwayHeadline = 'Confirm State SGWA vs. Central CGWA jurisdiction before proceeding';
-    pathwayDetail =
-      'This State or Union Territory does not have a dedicated profile in this guide yet. Do not assume an exemption or central rule applies until you confirm whether a State Ground Water Authority is notified.';
-    alerts.push({
-      severity: 'warning',
-      title: 'Incomplete state coverage',
-      message: state.conflictOrGapNote,
-    });
-  } else if (isDelhiJoint) {
-    pathwayBadge = 'Prior Permission / District Review Likely';
-    pathwayHeadline = 'Check DJB, DPCC, and your Revenue District Magistrate Advisory Committee';
-    pathwayDetail =
-      'NCT of Delhi enforces stricter joint directions (DJB / DPCC / District Magistrate / NGT orders). Do NOT rely on central CGWA individual-domestic exemptions in Delhi.';
-    alerts.push({
-      severity: 'warning',
-      title: 'Joint UT & district-level rules apply',
-      message: state.districtDifferences,
-    });
-  } else if (!isNationalCgwa) {
-    pathwayBadge = 'State SGWA Pathway';
-    pathwayHeadline = `Check ${state.name} (${state.regulator}) before applying centrally`;
-    pathwayDetail = `${state.name} has a state-level framework (${state.legalFramework}). Central CGWA exemptions, fees, and 90-day deemed-extension terms do NOT automatically govern state permits. ${use.commonMisconception}`;
-    if (state.conflictOrGapNote) {
-      alerts.push({
-        severity: state.dataStatus === 'conflicting' || state.dataStatus === 'stale' ? 'warning' : 'info',
-        title: `Data caveat for ${state.name}`,
-        message: state.conflictOrGapNote,
-      });
-    }
-  } else {
-    // National CGWA-regulated state
-    if (
-      use.id === 'individual_domestic' ||
-      use.id === 'agriculture' ||
-      (use.id === 'msme_under_10' && (parsedKld === null || parsedKld < 10)) ||
-      (use.id === 'drinking_only_small_project' && (parsedKld === null || parsedKld <= 5))
-    ) {
-      pathwayBadge = 'Likely Exempt (Verify Local Rules)';
-      pathwayHeadline = 'Generally exempt from CGWA NOC — verify conditions & local bylaws';
-    } else if (use.id === 'msme_under_10' && parsedKld !== null && parsedKld >= 10) {
-      pathwayBadge = 'Threshold Exceeded — NOC Likely Required';
-      pathwayHeadline = 'Extraction ≥ 10 KLD exceeds the CGWA MSME exemption threshold';
-      pathwayDetail =
-        'Because your estimated extraction is 10 KLD or more, the MSME <10 KLD exemption generally does not apply under CGWA S.O. 3289(E). Review industrial/commercial NOC rules on Bhu-Neer.';
-      alerts.push({
-        severity: 'warning',
-        title: 'Volume crosses 10 KLD threshold',
-        message: 'Check full NOC, metering, and recharge conditions before extraction.',
-      });
-    } else if (use.id === 'drinking_only_small_project' && parsedKld !== null && parsedKld > 5) {
-      pathwayBadge = 'Threshold Exceeded — Verify NOC';
-      pathwayHeadline = 'Extraction > 5 KLD exceeds the S.O. 1509(E) domestic-only threshold';
-      pathwayDetail =
-        'The amendment S.O. 1509(E) exemption pathway covers drinking/domestic-only project drawal up to 5 KLD. Higher volumes require full pathway verification on Bhu-Neer.';
-      alerts.push({
-        severity: 'warning',
-        title: 'Volume crosses 5 KLD threshold',
-        message: 'Verify project NOC obligations on Bhu-Neer.',
-      });
-    } else if (use.id === 'packaged_drinking_water') {
-      pathwayBadge = 'Strict NOC Required';
-      pathwayHeadline = 'Packaged drinking water / bottling requires prior NOC & separate licences';
-    } else if (use.id === 'group_housing' || use.id === 'public_drinking_water') {
-      pathwayBadge = 'Conditional — Verify on Bhu-Neer';
-      pathwayHeadline = 'Verify conditional exemption vs. NOC requirement for your volume and area';
-    } else if (use.id === 'existing_well_regularization') {
-      pathwayBadge = 'Verify Existing Well Status';
-      pathwayHeadline = 'Check Bhu-Neer registration, NOCAP migration, and renewal status';
-    } else {
-      pathwayBadge = 'Prior NOC Likely Required';
-      pathwayHeadline = 'Apply via Bhu-Neer under CGWA guidelines (confirm latest amendments)';
-    }
-  }
-
-  // District / notified-area / assessment-unit overlays
-  if (notifiedArea === 'notified') {
-    alerts.push({
-      severity: 'warning',
-      title: 'Notified area selected',
+  if (
+    input.activityType === 'abandoned_borewell_closure' ||
+    input.activityType === 'unauthorized_extraction_report'
+  ) {
+    emergencyNotice = {
+      number: GUIDE_META.emergencyNumber,
+      title: 'Immediate physical hazard? Call 112',
       message:
-        'Notified districts, blocks, taluks, or watersheds impose stricter rules — including mandatory registration of existing wells or bans on new extraction even where non-notified areas are exempt.',
-    });
-  } else if (notifiedArea === 'unknown') {
-    alerts.push({
-      severity: 'info',
-      title: 'Notified-area status unknown',
-      message:
-        'Verify with your District Collector / SGWA / CGWA whether this block, taluk, or watershed is formally notified.',
-    });
+        'If a child or person is trapped, or an open borewell poses immediate danger to life, contact emergency services (112) and local police/fire/district administration right away. Civic Help Setu is NOT an emergency dispatch system.',
+    };
   }
 
-  if (assessment.id === 'over_exploited' || assessment.id === 'critical') {
-    alerts.push({
-      severity: 'warning',
-      title: `Assessment unit: ${assessment.label}`,
-      message: assessment.guidance,
-    });
-  } else if (assessment.id === 'unknown' || assessment.id === 'saline') {
-    alerts.push({
-      severity: 'info',
-      title: `Assessment unit: ${assessment.label}`,
-      message: assessment.guidance,
-    });
-  }
-
-  if (wellType === 'proposed_borewell') {
-    nextSteps.push(
-      'Check whether advance drilling notice, registered-rig requirement, or local building/municipal permission applies BEFORE drilling.'
-    );
-  } else if (wellType === 'existing_borewell') {
-    nextSteps.push(
-      'Check privately (offline) whether this existing borewell holds a registration, State NOC, or legacy NOCAP certificate requiring Bhu-Neer migration or renewal.'
-    );
-  } else {
-    nextSteps.push(
-      'Confirm whether the structure is an existing borewell/open well or a newly proposed abstraction point, as regularization and drilling rules differ.'
-    );
-  }
-
-  nextSteps.push(
-    districtLabel
-      ? `Check district/block status for "${districtLabel}" on IN-GRES (ingres.iith.ac.in) and ${state.regulator} notices.`
-      : `Check your block/taluk/mandal category on IN-GRES (ingres.iith.ac.in) and ${state.regulator} notices.`
-  );
-  nextSteps.push(`Review the official portal summary: ${state.portalSummary}`);
-  nextSteps.push(
-    `Confirm fee schedules and processing timelines directly on the official portal (${state.feeAndSla}).`
-  );
-
-  // Reporting duties summary
-  reportingDuties.push(use.reportingSummary);
-  if (parsedKld !== null && parsedKld >= 100 && isNationalCgwa) {
-    reportingDuties.push(
-      'High-volume alert (≥100 KLD): CGWA guidelines commonly mandate independent water audit reports, telemetry, and DWLR piezometer monitoring — confirm exact terms in your NOC letter.'
-    );
-  } else if (parsedKld !== null && parsedKld >= 10 && isNationalCgwa) {
-    reportingDuties.push(
-      'Volume ≥10 KLD: Expect tamper-proof digital flow meter, calibration certificates, and recharge/RWH compliance conditions (verify telemetry threshold on Bhu-Neer).'
-    );
-  }
-  reportingDuties.push(state.validityNote);
-
-  const sources = resolveSourcesByIds(state.sourceIds, referenceDate);
-  const hasStaleOrUncertainSource = sources.some((s) => s.freshness.needsVerification);
-
-  return {
-    state,
-    use,
-    assessment,
-    notifiedArea,
-    wellType,
-    districtLabel,
-    extractionKld: parsedKld,
-    pathwayBadge,
-    pathwayHeadline,
-    pathwayDetail,
-    renewalSummary: isNationalCgwa ? use.renewalSummary : state.validityNote,
-    reportingDuties,
-    alerts,
-    nextSteps,
-    sources,
-    hasStaleOrUncertainSource,
-    limitationNote:
-      'Navigation aid only — not a legal determination, permit decision, or guarantee of eligibility. Confirm exact obligations with the competent authority.',
-  };
-}
-
-/**
- * Computes pre-expiry renewal window milestones from an NOC expiry date.
- * Defaults to the CGWA 90-day reference window (user-adjustable for state orders).
- */
-export function calculateRenewalWindow({
-  expiryDate,
-  submissionDate = '',
-  advanceDays = 90,
-  referenceDate = GUIDE_META.referenceDate,
-}) {
-  const expiryMs = parseIsoDateUtc(expiryDate);
-  const refMs = parseIsoDateUtc(referenceDate);
-  if (expiryMs === null || refMs === null) {
-    return { ok: false, error: 'Valid ISO expiry date (YYYY-MM-DD) is required.' };
-  }
-  const safeAdvance = Math.max(1, Math.min(365, Math.floor(Number(advanceDays) || 90)));
-  const filingDeadlineMs = expiryMs - safeAdvance * MS_PER_DAY;
-  const filingDeadlineDate = new Date(filingDeadlineMs).toISOString().slice(0, 10);
-  const daysUntilExpiry = Math.round((expiryMs - refMs) / MS_PER_DAY);
-  const daysUntilFilingDeadline = Math.round((filingDeadlineMs - refMs) / MS_PER_DAY);
-
-  const subMs = submissionDate ? parseIsoDateUtc(submissionDate) : null;
-  if (submissionDate && subMs === null) {
-    return { ok: false, error: 'Submission date must be a valid ISO date (YYYY-MM-DD).' };
-  }
-
-  let status = 'on_track';
-  let headline = 'Renewal window has not started yet';
-  let guidance = `Plan compliance proofs (meter calibration, RWH logs, water audit if applicable) before ${filingDeadlineDate}.`;
-
-  if (subMs !== null) {
-    if (subMs <= filingDeadlineMs) {
-      status = 'filed_on_time';
-      headline = 'Filed within the advance renewal window';
-      guidance =
-        'Under CGWA reference guidelines, timely filing may allow deemed extension pending disposal — confirm status on Bhu-Neer or your State portal (State rules vary).';
-    } else if (subMs <= expiryMs) {
-      status = 'filed_late_before_expiry';
-      headline = 'Filed after the advance deadline (before expiry)';
-      guidance =
-        'Check official notices on late-renewal processing fees or potential Environmental Compensation (EC) risk with your competent authority.';
+  const rawVol = String(input.dailyVolumeKld ?? '').trim();
+  const volumeKld = rawVol === '' ? null : Number(rawVol);
+  if (volumeKld !== null) {
+    if (volumeKld <= 5) {
+      volumeNote =
+        'Entered volume (≤ 5 KLD): Note that CGWA Amendment S.O. 1509(E) contains a 5 KLD drinking/domestic provision for certain industrial/infra/mining projects, BUT state/district/notified-area rules (e.g., Delhi, Chennai, Karnataka notified talukas, Maharashtra protection zones) may still require prior permission or registration. Verify locally.';
+    } else if (volumeKld <= 10) {
+      volumeNote =
+        'Entered volume (5–10 KLD): Verify whether abstraction exceeds local/state domestic thresholds and whether a digital flow meter or NOC is required.';
     } else {
-      status = 'filed_after_expiry';
-      headline = 'Filed after NOC expiry — lapse risk';
-      guidance =
-        'Extraction after expiry without timely renewal may be treated as unpermitted. Confirm revival/EC instructions immediately with the competent authority.';
+      volumeNote =
+        'Entered volume (> 10 KLD): High-volume extraction commonly triggers NOC scrutiny, digital flow meters, piezometers/telemetry, rainwater recharge, and water audits depending on jurisdiction and assessment zone.';
     }
-  } else if (daysUntilExpiry < 0) {
-    status = 'expired';
-    headline = `Expired ${Math.abs(daysUntilExpiry)} day${Math.abs(daysUntilExpiry) === 1 ? '' : 's'} ago`;
-    guidance =
-      'Do not continue unpermitted extraction assuming deemed extension. Contact the competent authority immediately to check revival or compliance requirements.';
-  } else if (daysUntilFilingDeadline <= 0) {
-    status = 'window_open_overdue';
-    headline = `Inside final ${safeAdvance}-day window (${daysUntilExpiry} day${daysUntilExpiry === 1 ? '' : 's'} to expiry)`;
-    guidance =
-      'The recommended advance filing date has passed. Gather compliance documents and submit on the official portal immediately.';
+  }
+
+  let outcomeCode = 'verify_exemption_or_permission';
+  let outcomeLabel = 'Verify Exemption or Permission Requirement Officially';
+  let outcomeSummary =
+    'Confirm your exact block/ward category, local-body notifications, and category-specific rules with the listed authorities before drilling or extracting.';
+
+  if (profile.framework === 'incomplete_fallback') {
+    outcomeCode = 'incomplete_verify_locally';
+    outcomeLabel = 'Incomplete Coverage — Verify Locally';
+    outcomeSummary =
+      'This state/district is not fully cataloged. Civic Help Setu does not apply another jurisdiction’s rules here. Check CGWB, CGWA Bhu-Neer, and your State/District Groundwater office.';
+  } else if (input.activityType === 'abandoned_borewell_closure') {
+    outcomeCode = 'mandatory_safety_closure';
+    outcomeLabel = 'Safety Action & Closure Certification Pathway';
+    outcomeSummary =
+      'Abandoned or dry borewells must be physically secured immediately, filled from bottom to ground level, and certified closed with local authorities under Supreme Court WP(C) 36/2009 orders.';
+  } else if (input.activityType === 'unauthorized_extraction_report') {
+    outcomeCode = 'reporting_channel';
+    outcomeLabel = 'Non-Emergency Official Reporting Pathway';
+    outcomeSummary =
+      'Route factual, privacy-safe reports to the District Ground Water Council / Collector / local body first, then State Authority or CPGRAMS / NGT as appropriate.';
+  } else if (input.activityType === 'noc_renewal_or_expansion') {
+    outcomeCode = 'registration_or_renewal_check';
+    outcomeLabel = 'Renewal / Modification Preparation Pathway';
+    outcomeSummary =
+      'Check the issuing portal’s renewal window (often 60–90 days prior to expiry), flow-meter logs, water-audit requirements, and any amended circulars.';
+  } else if (
+    profile.framework === 'state_led_restricted' ||
+    input.zoneStatus === 'notified_restricted' ||
+    input.zoneStatus === 'over_exploited' ||
+    input.zoneStatus === 'critical' ||
+    ['industrial_mining_infra', 'bulk_water_supplier', 'commercial_msme'].includes(
+      input.userCategory,
+    ) ||
+    (volumeKld !== null && volumeKld > 5)
+  ) {
+    outcomeCode = 'prior_permission_likely_required';
+    outcomeLabel = 'Prior Permission / Formal Check Typically Required';
+    outcomeSummary =
+      'Restricted/critical zones, restricted states (e.g., NCT of Delhi), or non-domestic/bulk extraction generally require prior permission, registration, or written confirmation from the competent authority. Verify exact applicability officially.';
+  } else if (input.zoneStatus === 'unknown') {
+    outcomeCode = 'verify_exemption_or_permission';
+    outcomeLabel = 'Zone Status Unknown — Verify Before Acting';
+    outcomeSummary =
+      'Because the block/ward assessment category is unsure, do not assume exemption. Look up your exact assessment unit on CGWB or your State portal first.';
   }
 
   return {
     ok: true,
-    expiryDate,
-    filingDeadlineDate,
-    advanceDays: safeAdvance,
-    daysUntilExpiry,
-    daysUntilFilingDeadline,
-    status,
-    headline,
-    guidance,
-    caveat:
-      'Reference calculation only — verify exact deadline counting rules, deemed-extension eligibility, and state-specific advance notice windows on your NOC certificate and official portal.',
+    profile,
+    district,
+    authorityStack: [
+      { tier: 'central', label: 'Central Authority', detail: profile.authorityStack.central },
+      { tier: 'state', label: 'State / UT Authority', detail: profile.authorityStack.state },
+      { tier: 'district', label: 'District Committee / Collector', detail: profile.authorityStack.district },
+      { tier: 'local_body', label: 'Local Body (ULB / Gram Panchayat)', detail: profile.authorityStack.local_body },
+    ],
+    outcomeCode,
+    outcomeLabel,
+    outcomeSummary,
+    exemptionCaveat: profile.exemptionCaveat,
+    conflicts,
+    warnings,
+    emergencyNotice,
+    volumeNote,
+    applicableSources,
+    nonDeterminationStatement:
+      'Information & navigation aid only: Civic Help Setu does not determine borewell legality, domestic exemption, NOC eligibility, fee amounts, or violations, and does not submit applications.',
   };
 }
 
 /**
- * Filters state profiles for the National vs. State comparison matrix.
+ * Filters document & safety preparation items for the active jurisdiction routing.
  */
-export function filterStateMatrix(profiles = STATE_PROFILES, { regime = 'all', query = '', onlyCaveats = false } = {}) {
-  const q = String(query || '').trim().toLowerCase();
-  return profiles.filter((profile) => {
-    if (regime !== 'all' && profile.regime !== regime) return false;
-    if (onlyCaveats && !profile.conflictOrGapNote && profile.dataStatus === 'verified') {
-      return false;
-    }
-    if (!q) return true;
-    const haystack = [
-      profile.name,
-      profile.code,
-      profile.regulator,
-      profile.legalFramework,
-      profile.districtDifferences,
-      profile.portalSummary,
-    ]
-      .join(' ')
-      .toLowerCase();
-    return haystack.includes(q);
-  });
-}
-
-/**
- * Summarizes official catalog freshness across all sources.
- */
-export function summarizeCatalogHealth(
+export function buildChecklistForRoute(
+  input,
   sources = OFFICIAL_SOURCES,
-  referenceDate = GUIDE_META.referenceDate
+  referenceDate = GUIDE_META.lastReviewedDate,
 ) {
-  const counts = {
-    total: sources.length,
-    verified: 0,
-    stale: 0,
-    incomplete: 0,
-    conflicting: 0,
-    unavailable: 0,
-    superseded: 0,
-    illustrative: 0,
-  };
-  for (const source of sources) {
-    if (source.dataKind === 'illustrative_edge_case') {
-      counts.illustrative += 1;
-    }
-    const { code } = evaluateSourceFreshness(source, referenceDate);
-    if (Object.prototype.hasOwnProperty.call(counts, code)) {
-      counts[code] += 1;
-    }
-  }
-  return counts;
+  const sourceMap = new Map(sources.map((s) => [s.id, s]));
+  return DOCUMENT_CHECKLIST_ITEMS.filter((item) => {
+    const matchesActivity = item.activities.includes(input.activityType);
+    const matchesCategory =
+      item.categories === 'all' || item.categories.includes(input.userCategory);
+    return matchesActivity && matchesCategory;
+  }).map((item) => {
+    const source = sourceMap.get(item.sourceId) || null;
+    return {
+      ...item,
+      source,
+      freshness: evaluateSourceFreshness(source, referenceDate),
+    };
+  });
 }
 
 /**
- * Exports compliance log entries as JSON string (already PII-redacted).
+ * Searches and filters the official sources directory cleanly.
  */
-export function buildComplianceExportJson(entries = []) {
-  return JSON.stringify(
-    {
-      schema: 'civic-help-setu.groundwater-compliance-log.v1',
-      catalogVersion: GUIDE_META.catalogVersion,
-      exportedAt: new Date().toISOString(),
-      disclaimer:
-        'Browser-only informational notes; not submitted to any government portal. Personal and permit identifiers are redacted.',
-      entries,
-    },
-    null,
-    2
-  );
-}
-
-/**
- * Exports compliance log entries as formula-injection-safe CSV.
- */
-export function buildComplianceExportCsv(entries = []) {
-  const headers = ['ID', 'Label', 'State', 'UseCategory', 'TaskType', 'Status', 'DueDate', 'Notes', 'CreatedAt'];
-  const rows = [headers.map(escapeCsvCell).join(',')];
-  for (const item of entries) {
-    rows.push(
-      [
-        item.id,
-        item.label,
-        item.stateCode,
-        item.useCategory,
-        item.category,
-        item.status,
-        item.dueDate,
-        item.notes,
-        item.createdAt,
+export function filterSources(
+  sources = OFFICIAL_SOURCES,
+  { tier = 'all', freshness = 'all', query = '' } = {},
+  referenceDate = GUIDE_META.lastReviewedDate,
+) {
+  const needle = String(query ?? '').trim().toLowerCase();
+  return sources
+    .map((src) => ({ ...src, freshness: evaluateSourceFreshness(src, referenceDate) }))
+    .filter((entry) => {
+      if (tier !== 'all' && entry.tier !== tier) return false;
+      if (freshness !== 'all' && entry.freshness.status !== freshness) return false;
+      if (!needle) return true;
+      const haystack = [
+        entry.title,
+        entry.issuingAuthority,
+        entry.geography,
+        entry.ruleVersion,
+        entry.notes,
+        entry.conflictNote,
       ]
-        .map(escapeCsvCell)
-        .join(',')
-    );
-  }
-  return rows.join('\n');
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(needle);
+    });
 }
 
 /**
- * Builds a PII-scrubbed draft report for outdated, conflicting, or missing information.
+ * Creates a privacy-minimized JSON export of the resident's preparation workspace.
  */
-export function buildGapReportDraft(input) {
-  const issueType = redactGroundwaterText(input?.issueType || 'outdated_notification', {
-    max: 60,
-    multiline: false,
-  });
-  const jurisdiction = redactGroundwaterText(input?.jurisdiction || '', {
-    max: 100,
-    multiline: false,
-  });
-  const description = redactGroundwaterText(input?.description || '', {
-    max: 1000,
-    multiline: true,
-  });
-  const suggestedUrl = input?.suggestedUrl ? safeShareableHttpsUrl(input.suggestedUrl) : '';
+export function buildDraftExportJson(state) {
+  const payload = {
+    schemaVersion: DRAFT_SCHEMA_VERSION,
+    guideVersion: GUIDE_META.guideVersion,
+    exportedAt: state.exportedAt || GUIDE_META.lastReviewedDate,
+    notice: 'Unencrypted private preparation draft — delete from shared devices after use.',
+    decision: {
+      stateId: state.decision.stateId,
+      districtId: state.decision.districtId,
+      userCategory: state.decision.userCategory,
+      activityType: state.decision.activityType,
+      zoneStatus: state.decision.zoneStatus,
+      dailyVolumeKld: state.decision.dailyVolumeKld,
+    },
+    checklistStatus: state.checklistStatus || {},
+    caseLabel: redactGroundwaterNote(state.caseLabel || '', { max: 60, multiline: false }),
+    privateNote: redactGroundwaterNote(state.privateNote || '', { max: 500, multiline: true }),
+  };
+  return JSON.stringify(payload, null, 2);
+}
 
+/**
+ * Validates and safely restores a private draft JSON file.
+ * Resets completed checklist items if guideVersion differs so residents re-verify updated rules.
+ */
+export function parseAndValidateDraftJson(rawText, currentGuideVersion = GUIDE_META.guideVersion) {
+  if (typeof rawText !== 'string' || !rawText.trim()) {
+    return { ok: false, error: 'Draft file is empty.' };
+  }
+  const byteSize = new TextEncoder().encode(rawText).length;
+  if (byteSize > MAX_IMPORT_BYTES) {
+    return { ok: false, error: 'Draft file exceeds the 16 KB safety limit.' };
+  }
+
+  let parsed;
+  try {
+    parsed = JSON.parse(rawText);
+  } catch {
+    return { ok: false, error: 'Draft file is not valid JSON.' };
+  }
+
+  if (
+    !parsed ||
+    typeof parsed !== 'object' ||
+    Array.isArray(parsed) ||
+    parsed.schemaVersion !== DRAFT_SCHEMA_VERSION ||
+    !parsed.decision ||
+    typeof parsed.decision !== 'object'
+  ) {
+    return { ok: false, error: 'Draft schema version is unsupported or malformed.' };
+  }
+
+  const validation = validateDecisionInput(parsed.decision);
+  if (!validation.ok) {
+    return {
+      ok: false,
+      error: 'Draft contains invalid jurisdiction or category fields.',
+    };
+  }
+
+  const versionChanged = parsed.guideVersion !== currentGuideVersion;
+  const safeStatuses = {};
+  if (!versionChanged && parsed.checklistStatus && typeof parsed.checklistStatus === 'object') {
+    const allowedIds = new Set(DOCUMENT_CHECKLIST_ITEMS.map((i) => i.id));
+    for (const [k, v] of Object.entries(parsed.checklistStatus)) {
+      if (allowedIds.has(k) && ['pending', 'ready', 'na'].includes(v)) {
+        safeStatuses[k] = v;
+      }
+    }
+  }
+
+  return {
+    ok: true,
+    versionChanged,
+    warning: versionChanged
+      ? 'This draft was created with an older guide revision. Completed checklist items were reset so you re-verify updated rules.'
+      : null,
+    data: {
+      decision: {
+        stateId: parsed.decision.stateId,
+        districtId: parsed.decision.districtId || '',
+        userCategory: parsed.decision.userCategory,
+        activityType: parsed.decision.activityType,
+        zoneStatus: parsed.decision.zoneStatus,
+        dailyVolumeKld: parsed.decision.dailyVolumeKld ?? '',
+      },
+      checklistStatus: safeStatuses,
+      caseLabel: redactGroundwaterNote(parsed.caseLabel || '', { max: 60, multiline: false }),
+      privateNote: redactGroundwaterNote(parsed.privateNote || '', { max: 500, multiline: true }),
+    },
+  };
+}
+
+/**
+ * Generates a plain-text preparation summary that deliberately OMITS private notes
+ * and case labels so it is safer to print or hand to an advisor/counter.
+ */
+export function buildPlainTextSummary(routing, checklist, checklistStatus = {}) {
+  if (!routing || !routing.ok) return '';
   const lines = [
-    `[Groundwater Guide #6856] Data / Source Update Report`,
-    `Catalog version: ${GUIDE_META.catalogVersion}`,
-    `Issue type: ${issueType}`,
-    `Affected jurisdiction: ${jurisdiction || 'Not specified'}`,
-    `Suggested official HTTPS link: ${suggestedUrl || 'None provided'}`,
-    ``,
-    `Summary (sensitive identifiers scrubbed):`,
-    description || 'No description provided.',
-    ``,
-    `Privacy check: Do not attach personal IDs, exact plot/khasra numbers, borewell numbers, or private contact details.`,
+    'Civic Help Setu — Groundwater Permission & Borewell Compliance Summary',
+    `Guide version: ${GUIDE_META.guideVersion} (Verified: ${GUIDE_META.lastReviewedDate})`,
+    'DISCLAIMER: Informational navigation aid only — NOT an approval, legal determination, or filed application.',
+    'PRIVACY: Private notes and case labels are intentionally omitted from this summary.',
+    '',
+    `Jurisdiction: ${routing.profile.state} · ${routing.district.label}`,
+    `Outcome Guidance: ${routing.outcomeLabel}`,
+    routing.outcomeSummary,
+    '',
+    'Four-Tier Public Authority Stack:',
+    ...routing.authorityStack.map((a) => `- [${a.label}] ${a.detail}`),
+    '',
   ];
+
+  if (routing.conflicts.length > 0) {
+    lines.push('Conflicts / Overlapping Notices to Verify:');
+    routing.conflicts.forEach((c) => lines.push(`! ${c}`));
+    lines.push('');
+  }
+
+  lines.push('Preparation Checklist:');
+  checklist.forEach((item) => {
+    const status = checklistStatus[item.id] || 'pending';
+    const marker = status === 'ready' ? '[READY]' : status === 'na' ? '[N/A]' : '[PENDING]';
+    lines.push(`${marker} ${item.title}`);
+  });
+
+  lines.push('');
+  lines.push('Official Source URLs:');
+  routing.applicableSources.forEach((src) => {
+    const urlText = src.freshness.safeUrl || '(Unavailable — use fallback)';
+    lines.push(
+      `- ${src.title} | ${src.ruleVersion || 'Unspecified version'} | Verified: ${src.lastVerifiedDate || 'Unknown'} | ${urlText}`,
+    );
+  });
+
   return lines.join('\n');
+}
+
+/**
+ * Exports checklist items as CSV with formula-injection neutralization and no private notes.
+ */
+export function buildChecklistCsv(checklist, checklistStatus = {}, routing = null) {
+  const header = [
+    'Jurisdiction',
+    'Item ID',
+    'Tier',
+    'Checklist Item',
+    'Status',
+    'Source Authority',
+    'Rule Version',
+    'Last Verified',
+    'Source Freshness',
+    'Official URL',
+  ];
+  const jurisdiction = routing?.ok ? `${routing.profile.state} - ${routing.district.label}` : 'Unspecified';
+  const rows = checklist.map((item) => [
+    jurisdiction,
+    item.id,
+    item.tier,
+    item.title,
+    checklistStatus[item.id] || 'pending',
+    item.source?.issuingAuthority || 'Unknown',
+    item.source?.ruleVersion || 'Unspecified',
+    item.source?.lastVerifiedDate || 'Unknown',
+    item.freshness?.label || 'Unknown',
+    item.freshness?.safeUrl || '',
+  ]);
+  return [header, ...rows].map((row) => row.map(escapeCsvCell).join(',')).join('\n');
 }

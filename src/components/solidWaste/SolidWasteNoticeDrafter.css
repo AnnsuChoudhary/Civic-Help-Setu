@@ -1,0 +1,7 @@
+.swm-field-help {
+  margin: 0 0 0.4rem;
+  color: var(--text-secondary, #64748b);
+  font-size: 0.76rem;
+  line-height: 1.45;
+  max-width: 68ch;
+}

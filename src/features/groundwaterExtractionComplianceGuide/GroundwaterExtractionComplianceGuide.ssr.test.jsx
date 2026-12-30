@@ -3,16 +3,16 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import GroundwaterExtractionComplianceGuide from './GroundwaterExtractionComplianceGuide.jsx';
 
-describe('GroundwaterExtractionComplianceGuide SSR', () => {
-  it('renders cleanly on the server without window or localStorage errors', () => {
+describe('GroundwaterExtractionComplianceGuide SSR (#6876)', () => {
+  it('renders cleanly to static markup without browser globals', () => {
     const html = renderToStaticMarkup(
-      <MemoryRouter>
+      <MemoryRouter initialEntries={['/learn/groundwater-extraction-permission-compliance-guide']}>
         <GroundwaterExtractionComplianceGuide />
-      </MemoryRouter>
+      </MemoryRouter>,
     );
-    expect(html).toContain('Groundwater Extraction Permission and Borewell Compliance Guide');
-    expect(html).toContain('Information Aid Only');
-    expect(html).toContain('Guided Groundwater Permission Pathway Finder');
-    expect(html).toContain('not a government agency');
+    expect(html).toContain('Groundwater Extraction Permission');
+    expect(html).toContain('Not a government service or legal determination');
+    expect(html).toContain('Session-only by default');
+    expect(html).toContain('https://antharjala.karnataka.gov.in/');
   });
 });

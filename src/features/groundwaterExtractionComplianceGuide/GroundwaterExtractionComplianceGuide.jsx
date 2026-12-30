@@ -1,266 +1,400 @@
-import { useEffect, useRef, useState } from 'react';
-import { Droplets } from 'lucide-react';
-import { EmptyState, ErrorState, LoadingState } from '../../components/common/AsyncStatePanel.jsx';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Droplets, ShieldCheck, WifiOff } from 'lucide-react';
+import { ErrorState, LoadingState } from '../../components/common/AsyncStatePanel.jsx';
 import StandardPageHeader from '../../components/common/StandardPageHeader.jsx';
+import { GUIDE_META, OFFICIAL_SOURCES } from './catalog.js';
 import {
-  GapReportPanel,
-  GlossaryPanel,
-  JurisdictionMatrixPanel,
-  ComplianceLogPanel,
+  buildChecklistCsv,
+  buildChecklistForRoute,
+  buildDraftExportJson,
+  buildPlainTextSummary,
+  parseAndValidateDraftJson,
+  resolveJurisdictionRouting,
+  validateDecisionInput,
+} from './engine.js';
+import {
+  AuthorityDecisionPanel,
+  DocumentPrepPanel,
   OfficialSourcesPanel,
-  PathwayFinderPanel,
-  RenewalPlannerPanel,
-} from './CompliancePanels.jsx';
-import { GUIDE_META } from './catalog.js';
-import { clearComplianceLog, loadComplianceLog, saveComplianceLog } from './storage.js';
-import { TRANSLATIONS } from './translations.js';
+  ProcessStagesPanel,
+  ReportGapPanel,
+  SafetyEscalationPanel,
+} from './GuidePanels.jsx';
+import { redactGroundwaterNote } from './privacy.js';
+import { clearOptInDraft, readOptInDraft, writeOptInDraft } from './storage.js';
+import { COPY } from './translations.js';
 import './workspace.css';
 
-const TAB_KEYS = ['pathway', 'renewal', 'matrix', 'tracker', 'sources', 'report', 'glossary'];
+const DEFAULT_DECISION = {
+  stateId: 'karnataka',
+  districtId: 'bengaluru_urban',
+  userCategory: 'domestic_household',
+  activityType: 'new_borewell',
+  zoneStatus: 'over_exploited',
+  dailyVolumeKld: '',
+};
 
-export default function GroundwaterExtractionComplianceGuide() {
-  const [language, setLanguage] = useState('en');
-  const [activeTab, setActiveTab] = useState('pathway');
-  const [viewState, setViewState] = useState('ready'); // ready | loading | empty | error
+const TAB_IDS = ['route', 'docs', 'process', 'escalation', 'sources', 'report'];
+
+function downloadTextFile(filename, content, mimeType) {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+export default function GroundwaterExtractionComplianceGuide({
+  offline: forcedOffline,
+  initialStatus = 'ready',
+  sources = OFFICIAL_SOURCES,
+}) {
+  const [status, setStatus] = useState(() => {
+    if (initialStatus !== 'ready') return initialStatus;
+    return Array.isArray(sources) && sources.length > 0 ? 'ready' : 'error';
+  });
   const [retryCount, setRetryCount] = useState(0);
-  const [isOffline, setIsOffline] = useState(false);
+  const [lang, setLang] = useState('en');
+  const [activeTab, setActiveTab] = useState('route');
+  const [networkOffline, setNetworkOffline] = useState(
+    () => typeof navigator !== 'undefined' && navigator.onLine === false,
+  );
 
-  const [logState, setLogState] = useState(() => loadComplianceLog());
-  const tabRefs = useRef({});
-  const t = TRANSLATIONS[language] || TRANSLATIONS.en;
+  // Read any previously opted-in device draft once via lazy state initializer (zero refs in render).
+  const [initialDraft] = useState(() => readOptInDraft());
+
+  const [saveOptIn, setSaveOptIn] = useState(() => Boolean(initialDraft?.found && initialDraft?.ok));
+  const [decision, setDecision] = useState(() => initialDraft?.data?.decision || DEFAULT_DECISION);
+  const [checklistStatus, setChecklistStatus] = useState(
+    () => initialDraft?.data?.checklistStatus || {},
+  );
+  const [caseLabel, setCaseLabel] = useState(() => initialDraft?.data?.caseLabel || '');
+  const [privateNote, setPrivateNote] = useState(() => initialDraft?.data?.privateNote || '');
+  const [statusMessage, setStatusMessage] = useState(() => initialDraft?.warning || '');
+  const [importError, setImportError] = useState(
+    () => (initialDraft?.found && !initialDraft?.ok ? initialDraft.error : ''),
+  );
+  const tabRefs = useRef([]);
 
   useEffect(() => {
-    if (typeof window === 'undefined' || typeof navigator === 'undefined') return undefined;
-    const syncNetwork = () => setIsOffline(navigator.onLine === false);
-    syncNetwork();
-    window.addEventListener('online', syncNetwork);
-    window.addEventListener('offline', syncNetwork);
+    const onOnline = () => setNetworkOffline(false);
+    const onOffline = () => setNetworkOffline(true);
+    window.addEventListener('online', onOnline);
+    window.addEventListener('offline', onOffline);
     return () => {
-      window.removeEventListener('online', syncNetwork);
-      window.removeEventListener('offline', syncNetwork);
+      window.removeEventListener('online', onOnline);
+      window.removeEventListener('offline', onOffline);
     };
   }, []);
 
-  const handleTabKeyDown = (event, index) => {
-    let nextIndex = -1;
-    if (event.key === 'ArrowRight') nextIndex = (index + 1) % TAB_KEYS.length;
-    else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + TAB_KEYS.length) % TAB_KEYS.length;
-    else if (event.key === 'Home') nextIndex = 0;
-    else if (event.key === 'End') nextIndex = TAB_KEYS.length - 1;
-    if (nextIndex === -1) return;
+  const offline = typeof forcedOffline === 'boolean' ? forcedOffline : networkOffline;
+  const copy = COPY[lang] || COPY.en;
 
-    event.preventDefault();
-    const nextKey = TAB_KEYS[nextIndex];
-    setActiveTab(nextKey);
-    tabRefs.current[nextKey]?.focus();
+  const validation = useMemo(() => validateDecisionInput(decision), [decision]);
+  const routing = useMemo(
+    () => (validation.ok ? resolveJurisdictionRouting(decision, { sources }) : null),
+    [decision, sources, validation.ok],
+  );
+  const checklist = useMemo(
+    () => buildChecklistForRoute(decision, sources),
+    [decision, sources],
+  );
+
+  const persistIfOptedIn = (nextState, enabled = saveOptIn) => {
+    if (!enabled) return;
+    const saved = writeOptInDraft(nextState);
+    if (!saved.ok) setImportError(saved.error);
   };
 
-  const handleAddLogEntry = (entry) => {
-    const nextEntries = [
-      {
-        ...entry,
-        id: entry.id || `gw-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
-        createdAt: entry.createdAt || new Date().toISOString().slice(0, 10),
-      },
-      ...logState.entries,
-    ];
-    const saved = saveComplianceLog(nextEntries);
-    setLogState({
-      entries: saved.entries,
-      storageMode: saved.storageMode,
-      error: saved.error,
-    });
-    if (!entry.id) {
-      setActiveTab('tracker');
+  const handleDecisionChange = (nextDecision) => {
+    setDecision(nextDecision);
+    persistIfOptedIn({ decision: nextDecision, checklistStatus, caseLabel, privateNote });
+  };
+
+  const handleToggleChecklist = (itemId, nextValue) => {
+    const nextChecklist = { ...checklistStatus, [itemId]: nextValue };
+    setChecklistStatus(nextChecklist);
+    persistIfOptedIn({ decision, checklistStatus: nextChecklist, caseLabel, privateNote });
+  };
+
+  const handleCaseLabelChange = (value) => {
+    setCaseLabel(value);
+    persistIfOptedIn({ decision, checklistStatus, caseLabel: value, privateNote });
+  };
+
+  const handlePrivateNoteChange = (value) => {
+    setPrivateNote(value);
+    persistIfOptedIn({ decision, checklistStatus, caseLabel, privateNote: value });
+  };
+
+  const handleToggleSaveOptIn = (checked) => {
+    setSaveOptIn(checked);
+    setImportError('');
+    if (checked) {
+      const saved = writeOptInDraft({ decision, checklistStatus, caseLabel, privateNote });
+      setStatusMessage(
+        saved.ok
+          ? 'Saved sanitized draft on this device (localStorage opt-in enabled).'
+          : '',
+      );
+      if (!saved.ok) setImportError(saved.error);
+    } else {
+      clearOptInDraft();
+      setStatusMessage('Cleared device copy. Continuing in session-only mode.');
     }
   };
 
-  const handleDeleteLogEntry = (id) => {
-    const nextEntries = logState.entries.filter((item) => item.id !== id);
-    const saved = saveComplianceLog(nextEntries);
-    setLogState({
-      entries: saved.entries,
-      storageMode: saved.storageMode,
-      error: saved.error,
-    });
+  const handleClearAll = () => {
+    clearOptInDraft();
+    setSaveOptIn(false);
+    setDecision(DEFAULT_DECISION);
+    setChecklistStatus({});
+    setCaseLabel('');
+    setPrivateNote('');
+    setImportError('');
+    setStatusMessage('All session notes and optional local draft data cleared.');
   };
 
-  const handleClearAllLog = () => {
-    const cleared = clearComplianceLog();
-    setLogState({
-      entries: [],
-      storageMode: logState.storageMode,
-      error: cleared.error,
+  const handleExportJson = () => {
+    const json = buildDraftExportJson({
+      decision,
+      checklistStatus,
+      caseLabel,
+      privateNote,
     });
+    downloadTextFile('groundwater-private-draft.json', json, 'application/json');
+    setStatusMessage('Downloaded redacted private draft (.json). Delete on shared devices after use.');
   };
 
-  const handleRetry = () => {
+  const handleExportTxt = () => {
+    const text = buildPlainTextSummary(routing, checklist, checklistStatus);
+    downloadTextFile('groundwater-safe-summary.txt', text, 'text/plain;charset=utf-8');
+    setStatusMessage('Downloaded safe summary (.txt) — private notes and case labels omitted.');
+  };
+
+  const handleExportCsv = () => {
+    const csv = buildChecklistCsv(checklist, checklistStatus, routing);
+    downloadTextFile('groundwater-checklist.csv', csv, 'text/csv;charset=utf-8');
+    setStatusMessage('Exported checklist (.csv) with formula neutralization and no private notes.');
+  };
+
+  const handleImportJson = async (file) => {
+    setImportError('');
+    setStatusMessage('');
+    try {
+      const rawText = await file.text();
+      const parsed = parseAndValidateDraftJson(rawText, GUIDE_META.guideVersion);
+      if (!parsed.ok) {
+        setImportError(parsed.error);
+        return;
+      }
+      setDecision(parsed.data.decision);
+      setChecklistStatus(parsed.data.checklistStatus);
+      setCaseLabel(redactGroundwaterNote(parsed.data.caseLabel, { max: 60, multiline: false }));
+      setPrivateNote(redactGroundwaterNote(parsed.data.privateNote, { max: 500, multiline: true }));
+      setStatusMessage(
+        parsed.warning || 'Private draft restored into this session with redaction applied.',
+      );
+      if (saveOptIn) {
+        writeOptInDraft(parsed.data);
+      }
+    } catch {
+      setImportError('Could not read the selected file.');
+    }
+  };
+
+  const handleRetryCatalog = () => {
     setRetryCount((prev) => prev + 1);
-    setViewState('ready');
+    if (Array.isArray(sources) && sources.length > 0) {
+      setStatus('ready');
+    }
   };
+
+  const handleTabKeyDown = (event, index) => {
+    let nextIndex = -1;
+    if (event.key === 'ArrowRight') nextIndex = (index + 1) % TAB_IDS.length;
+    if (event.key === 'ArrowLeft') nextIndex = (index - 1 + TAB_IDS.length) % TAB_IDS.length;
+    if (event.key === 'Home') nextIndex = 0;
+    if (event.key === 'End') nextIndex = TAB_IDS.length - 1;
+    if (nextIndex !== -1) {
+      event.preventDefault();
+      setActiveTab(TAB_IDS[nextIndex]);
+      tabRefs.current[nextIndex]?.focus();
+    }
+  };
+
+  const activeIdx = TAB_IDS.indexOf(activeTab);
 
   return (
-    <div className="gwg-shell">
-      <a href="#gwg-main-panel" className="gwg-skip-link">
-        {t.skipToMain}
-      </a>
-
+    <main className="gwg-shell" aria-label={copy.title}>
       <div className="gwg-container">
         <StandardPageHeader
-          eyebrow={t.eyebrow}
-          eyebrowIcon={<Droplets size={18} />}
-          title={t.title}
-          subtitle={t.subtitle}
-          badgeText={t.badge}
-          badgeType="warning"
+          eyebrow={copy.eyebrow}
+          eyebrowIcon={<Droplets size={16} aria-hidden="true" />}
           breadcrumbs={[
             { label: 'Home', to: '/' },
             { label: 'Learn', to: '/learn' },
-            { label: t.title },
+            { label: 'Groundwater Extraction & Borewell Guide' },
           ]}
+          title={copy.title}
+          subtitle={copy.subtitle}
+          badgeText={`v${GUIDE_META.guideVersion}`}
+          badgeType="accent"
+          align="left"
+          maxWidth="820px"
         >
-          <div className="gwg-header-meta">
-            <label className="gwg-inline-control" htmlFor="gwg-language-select">
-              {t.languageLabel}:
-              <select
-                id="gwg-language-select"
-                value={language}
-                onChange={(e) => setLanguage(e.target.value)}
-              >
-                <option value="en">English</option>
-                <option value="hi">हिन्दी</option>
-              </select>
-            </label>
-            <span>
-              {t.lastCatalogReview}: <strong>{GUIDE_META.lastReviewedDate}</strong>
-            </span>
-            <span>
-              {t.ruleVersion}: <strong>{GUIDE_META.catalogVersion}</strong>
-            </span>
-          </div>
+          <button
+            type="button"
+            className="gwg-btn"
+            onClick={() => setLang((prev) => (prev === 'en' ? 'hi' : 'en'))}
+          >
+            {copy.langToggle}
+          </button>
+          <span className="gwg-verified-chip">
+            Last catalog review: {GUIDE_META.lastReviewedDate}
+          </span>
         </StandardPageHeader>
 
-        <div className="gwg-banner gwg-banner--scope" role="note" aria-label={t.scopeHeading}>
-          <strong>{t.scopeHeading}</strong>
-          {t.scopeBody}
-        </div>
-
-        <div className="gwg-banner gwg-banner--privacy" role="note" aria-label={t.storageHeading}>
-          <strong>{t.storageHeading}</strong>
-          {t.storageBody}
-        </div>
-
-        {isOffline && (
-          <div className="gwg-banner gwg-banner--offline" role="status" aria-live="polite">
-            <strong>Offline Mode</strong>
-            {t.offlineNotice}
+        {offline && (
+          <div className="gwg-alert gwg-alert--warning" role="status" aria-live="polite">
+            <WifiOff size={18} aria-hidden="true" />
+            <p>{copy.offlineBanner}</p>
           </div>
         )}
 
-        <div className="gwg-qa-bar" role="group" aria-label={t.demoControlsLabel}>
-          <span>{t.demoControlsLabel}:</span>
-          <button type="button" onClick={() => setViewState('loading')}>
-            {t.showLoading}
-          </button>
-          <button type="button" onClick={() => setViewState('empty')}>
-            {t.showEmpty}
-          </button>
-          <button type="button" onClick={() => setViewState('error')}>
-            {t.showError}
-          </button>
-          {viewState !== 'ready' && (
-            <button type="button" onClick={() => setViewState('ready')}>
-              {t.resetView}
-            </button>
-          )}
+        <div className="gwg-notice-grid">
+          <div className="gwg-notice-card">
+            <ShieldCheck size={18} aria-hidden="true" />
+            <div>
+              <strong>{copy.disclaimerTitle}</strong>
+              <p>{copy.disclaimerBody}</p>
+            </div>
+          </div>
+          <div className="gwg-notice-card">
+            <ShieldCheck size={18} aria-hidden="true" />
+            <div>
+              <strong>{copy.privacyTitle}</strong>
+              <p>{copy.privacyBody}</p>
+            </div>
+          </div>
         </div>
 
-        <div className="gwg-tablist" role="tablist" aria-label="Groundwater compliance sections">
-          {TAB_KEYS.map((key, index) => (
-            <button
-              key={key}
-              id={`gwg-tab-${key}`}
-              ref={(node) => {
-                tabRefs.current[key] = node;
-              }}
-              type="button"
-              role="tab"
-              className="gwg-tab"
-              aria-selected={activeTab === key}
-              aria-controls={`gwg-tabpanel-${key}`}
-              tabIndex={activeTab === key ? 0 : -1}
-              onClick={() => {
-                setActiveTab(key);
-                setViewState('ready');
-              }}
-              onKeyDown={(event) => handleTabKeyDown(event, index)}
-            >
-              {t.tabs[key]}
-            </button>
-          ))}
-        </div>
+        {status === 'loading' && (
+          <LoadingState title={copy.loadingTitle} message={copy.loadingMsg} />
+        )}
 
-        <main id="gwg-main-panel">
-          {viewState === 'loading' && (
-            <LoadingState
-              title="Loading groundwater compliance reference"
-              message="Checking jurisdiction profiles, official source freshness, and browser-local reminders..."
-            />
-          )}
+        {status === 'error' && (
+          <ErrorState
+            title={copy.errorTitle}
+            message="The reference source catalog could not be validated. Retry to re-check local records."
+            errorCode="CATALOG_UNAVAILABLE"
+            onRetry={handleRetryCatalog}
+            retryLabel={copy.recheckBtn}
+            retryCount={retryCount}
+            maxRetries={3}
+          />
+        )}
 
-          {viewState === 'empty' && (
-            <EmptyState
-              title="No matching groundwater records"
-              message="No rules or notifications matched the selected filters. Do not assume an exemption — verify directly with the competent authority."
-              provenanceNote={`Catalog snapshot reviewed ${GUIDE_META.lastReviewedDate}.`}
-              actionLabel={t.resetView}
-              onAction={() => setViewState('ready')}
-            />
-          )}
+        {status === 'ready' && (
+          <>
+            <div className="gwg-tablist" role="tablist" aria-label="Groundwater guide workflow steps">
+              {TAB_IDS.map((tabId, index) => (
+                <button
+                  key={tabId}
+                  ref={(el) => {
+                    tabRefs.current[index] = el;
+                  }}
+                  id={`gwg-tab-${tabId}`}
+                  type="button"
+                  role="tab"
+                  className={`gwg-tab${activeTab === tabId ? ' is-active' : ''}`}
+                  aria-selected={activeTab === tabId}
+                  aria-controls={`gwg-panel-${tabId}`}
+                  tabIndex={activeTab === tabId ? 0 : -1}
+                  onClick={() => setActiveTab(tabId)}
+                  onKeyDown={(e) => handleTabKeyDown(e, index)}
+                >
+                  {copy.tabs[tabId]}
+                </button>
+              ))}
+            </div>
 
-          {viewState === 'error' && (
-            <ErrorState
-              title="Could not load reference view"
-              errorCode="GW-VIEW-ERR"
-              message="A temporary issue interrupted rendering this compliance section. Your browser-only reminders were not affected."
-              onRetry={handleRetry}
-              retryLabel="Retry Loading View"
-              retryCount={retryCount}
-              maxRetries={3}
-            />
-          )}
-
-          {viewState === 'ready' && (
             <div
-              id={`gwg-tabpanel-${activeTab}`}
+              id={`gwg-panel-${activeTab}`}
               role="tabpanel"
               aria-labelledby={`gwg-tab-${activeTab}`}
+              className="gwg-tabpanel"
             >
-              {activeTab === 'pathway' && (
-                <PathwayFinderPanel
-                  onAddToLog={handleAddLogEntry}
-                  onPrefillRenewal={() => setActiveTab('renewal')}
+              {activeTab === 'route' && (
+                <AuthorityDecisionPanel
+                  decision={decision}
+                  onDecisionChange={handleDecisionChange}
+                  validationErrors={validation.errors}
+                  routing={routing}
+                  onNext={() => setActiveTab('docs')}
                 />
               )}
-              {activeTab === 'renewal' && <RenewalPlannerPanel />}
-              {activeTab === 'matrix' && <JurisdictionMatrixPanel />}
-              {activeTab === 'tracker' && (
-                <ComplianceLogPanel
-                  entries={logState.entries}
-                  storageMode={logState.storageMode}
-                  storageError={logState.error}
-                  onSaveEntry={handleAddLogEntry}
-                  onDeleteEntry={handleDeleteLogEntry}
-                  onClearAll={handleClearAllLog}
+
+              {activeTab === 'docs' && (
+                <DocumentPrepPanel
+                  copy={copy}
+                  routing={routing}
+                  checklist={checklist}
+                  checklistStatus={checklistStatus}
+                  onToggleChecklist={handleToggleChecklist}
+                  caseLabel={caseLabel}
+                  onCaseLabelChange={handleCaseLabelChange}
+                  privateNote={privateNote}
+                  onPrivateNoteChange={handlePrivateNoteChange}
+                  saveOptIn={saveOptIn}
+                  onToggleSaveOptIn={handleToggleSaveOptIn}
+                  onExportJson={handleExportJson}
+                  onExportTxt={handleExportTxt}
+                  onExportCsv={handleExportCsv}
+                  onImportJson={handleImportJson}
+                  onClearAll={handleClearAll}
+                  statusMessage={statusMessage}
+                  importError={importError}
                 />
               )}
+
+              {activeTab === 'process' && <ProcessStagesPanel />}
+
+              {activeTab === 'escalation' && <SafetyEscalationPanel />}
+
               {activeTab === 'sources' && <OfficialSourcesPanel />}
-              {activeTab === 'report' && <GapReportPanel />}
-              {activeTab === 'glossary' && <GlossaryPanel />}
+
+              {activeTab === 'report' && <ReportGapPanel copy={copy} />}
             </div>
-          )}
-        </main>
+
+            <nav className="gwg-step-nav" aria-label="Step navigation">
+              <button
+                type="button"
+                className="gwg-btn"
+                disabled={activeIdx <= 0}
+                onClick={() => setActiveTab(TAB_IDS[activeIdx - 1])}
+              >
+                {copy.prevStep}
+              </button>
+              <span className="gwg-muted">
+                Step {activeIdx + 1} of {TAB_IDS.length}
+              </span>
+              <button
+                type="button"
+                className="gwg-btn gwg-btn--primary"
+                disabled={activeIdx >= TAB_IDS.length - 1}
+                onClick={() => setActiveTab(TAB_IDS[activeIdx + 1])}
+              >
+                {copy.nextStep}
+              </button>
+            </nav>
+          </>
+        )}
       </div>
-    </div>
+    </main>
   );
 }
