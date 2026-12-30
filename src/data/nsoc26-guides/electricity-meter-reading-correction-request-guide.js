@@ -1,4 +1,4 @@
-{
+export default {
   "id": "electricity-meter-reading-correction-request-guide",
   "title": "[NSOC26][level2][feature] Electricity meter reading correction request guide",
   "summary": "A practical guide to electricity meter reading correction request, official utility notices, safe meter evidence and consumer follow-up.",
