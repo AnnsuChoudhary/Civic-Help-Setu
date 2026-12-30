@@ -14,6 +14,7 @@ import {
   LoadingState,
 } from '../../components/common/AsyncStatePanel.jsx';
 import {
+  BASE_AUTHORITIES_MATRIX,
   CATEGORY_OPTIONS,
   CHECKLIST_GROUPS,
   CORRECTION_ISSUE_TYPES,
@@ -33,6 +34,7 @@ import {
   getAllowedLocalBodies,
   getEffectiveReferenceDate,
   resolveRoutingPlan,
+  validateCorrectionInputs,
   validateGrievanceInputs,
 } from './engine.js';
 import { detectSensitiveData, redactSensitiveText } from './privacy.js';
@@ -85,9 +87,15 @@ function FreshnessBadge({ status }) {
   );
 }
 
-function SourceRecordCard({ source, headingLevel = 'h4', isOffline = false }) {
+function SourceRecordCard({
+  source,
+  headingLevel = 'h4',
+  isOffline = false,
+  onCopyCitation = null,
+}) {
   const Heading = headingLevel;
   const { freshness } = source;
+  const citationUrl = source.shareableUrl || source.displayUrl;
   return (
     <article className={`apgr-source-card apgr-source-card--${freshness.status}`}>
       <div className="apgr-source-card__header">
@@ -128,20 +136,32 @@ function SourceRecordCard({ source, headingLevel = 'h4', isOffline = false }) {
       {source.notes ? <p className="apgr-source-card__note">{source.notes}</p> : null}
 
       <div className="apgr-source-card__footer">
-        {freshness.linkAllowed && source.displayUrl ? (
+        {freshness.linkAllowed && citationUrl ? (
           <>
             <p className="apgr-url-text">
-              Official URL: <span>{source.displayUrl}</span>
+              Official URL: <span>{citationUrl}</span>
             </p>
-            <a
-              className="apgr-link-btn"
-              href={source.displayUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Open ${source.title} official site in a new tab`}
-            >
-              Open official portal <span aria-hidden="true">↗</span>
-            </a>
+            <div className="apgr-card-actions">
+              <a
+                className="apgr-link-btn"
+                href={citationUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open ${source.title} official site in a new tab`}
+              >
+                Open official portal <span aria-hidden="true">↗</span>
+              </a>
+              {onCopyCitation ? (
+                <button
+                  type="button"
+                  className="apgr-btn apgr-btn--secondary apgr-btn--compact"
+                  onClick={() => onCopyCitation(source)}
+                  aria-label={`Copy official citation for ${source.title}`}
+                >
+                  Copy citation
+                </button>
+              ) : null}
+            </div>
             {freshness.status === 'stale' ? (
               <p className="apgr-inline-warning" role="note">
                 This reference is past the 180-day review window. Confirm active rules on the portal before relying on it.
@@ -200,6 +220,7 @@ export default function AirPollutionGrievanceRouting({
   const [corrSourceId, setCorrSourceId] = useState('');
   const [corrIssueType, setCorrIssueType] = useState(CORRECTION_ISSUE_TYPES[0].id);
   const [corrNotes, setCorrNotes] = useState('');
+  const [corrError, setCorrError] = useState('');
   const [corrDraft, setCorrDraft] = useState('');
   const [corrStatus, setCorrStatus] = useState('');
 
@@ -401,8 +422,30 @@ export default function AirPollutionGrievanceRouting({
     setSourceStatusFilter('all');
   };
 
+  const handleCopyCitation = (source) => {
+    const citationUrl = source.shareableUrl || source.displayUrl;
+    if (!citationUrl) return;
+    const citation = `${source.title} — ${source.authority} | Geography: ${source.geography} | Version: ${source.ruleVersion} | Last verified: ${source.lastVerifiedDate || 'Unknown'} | Status: ${source.freshness.status} | URL: ${citationUrl}`;
+    handleCopyText(
+      citation,
+      `Copied official citation for ${source.title}.`,
+      'Clipboard unavailable. Copy the official URL manually.'
+    );
+  };
+
   const handleCorrectionSubmit = (event) => {
     event.preventDefault();
+    const validation = validateCorrectionInputs({
+      sourceId: corrSourceId,
+      notes: corrNotes,
+    });
+    if (!validation.isValid) {
+      setCorrError(validation.error);
+      setCorrDraft('');
+      setCorrStatus('');
+      return;
+    }
+    setCorrError('');
     const { text, redactedFindings } = buildCorrectionReportDraft({
       sourceId: corrSourceId,
       stateId: values.stateId,
@@ -448,6 +491,7 @@ export default function AirPollutionGrievanceRouting({
         <div className="apgr-meta-strip">
           <span>Rule version: {MODULE_META.ruleVersion}</span>
           <span>Reference date: {effectiveRefDate}</span>
+          <span>Related: #{MODULE_META.relatedIssues.join(', #')}</span>
           <span>Storage: In-memory session only (no uploads)</span>
         </div>
       </header>
@@ -539,7 +583,9 @@ export default function AirPollutionGrievanceRouting({
                 <h2>Please complete required selections</h2>
                 <ul>
                   {activeErrorEntries.map(([field, msg]) => (
-                    <li key={field}>{msg}</li>
+                    <li key={field}>
+                      <a href={`#apgr-field-${field}`}>{msg}</a>
+                    </li>
                   ))}
                 </ul>
               </div>
@@ -563,7 +609,7 @@ export default function AirPollutionGrievanceRouting({
             ) : null}
 
             <form className="apgr-form" onSubmit={handleRouteSubmit} noValidate>
-              <fieldset className="apgr-fieldset">
+              <fieldset id="apgr-field-urgency" className="apgr-fieldset" tabIndex={-1}>
                 <legend>Step 1 — Safety check *</legend>
                 <div className="apgr-radio-grid">
                   {URGENCY_OPTIONS.map((option) => (
@@ -602,6 +648,7 @@ export default function AirPollutionGrievanceRouting({
                       <label className="apgr-field">
                         <span>State or Union Territory *</span>
                         <select
+                          id="apgr-field-stateId"
                           value={values.stateId}
                           onChange={(e) => updateField('stateId', e.target.value)}
                           aria-invalid={Boolean(errors.stateId)}
@@ -624,6 +671,7 @@ export default function AirPollutionGrievanceRouting({
                       <label className="apgr-field">
                         <span>Local body / area type (optional)</span>
                         <select
+                          id="apgr-field-localBodyId"
                           value={values.localBodyId}
                           onChange={(e) => updateField('localBodyId', e.target.value)}
                           disabled={!values.stateId}
@@ -647,6 +695,7 @@ export default function AirPollutionGrievanceRouting({
                       <label className="apgr-field">
                         <span>Air pollution issue category *</span>
                         <select
+                          id="apgr-field-categoryId"
                           value={values.categoryId}
                           onChange={(e) => updateField('categoryId', e.target.value)}
                           aria-invalid={Boolean(errors.categoryId)}
@@ -669,6 +718,7 @@ export default function AirPollutionGrievanceRouting({
                       <label className="apgr-field">
                         <span>Current grievance stage *</span>
                         <select
+                          id="apgr-field-stageId"
                           value={values.stageId}
                           onChange={(e) => updateField('stageId', e.target.value)}
                           aria-invalid={Boolean(errors.stageId)}
@@ -802,6 +852,7 @@ export default function AirPollutionGrievanceRouting({
                             source={src}
                             headingLevel="h4"
                             isOffline={isOffline}
+                            onCopyCitation={handleCopyCitation}
                           />
                         </li>
                       ))}
@@ -833,6 +884,34 @@ export default function AirPollutionGrievanceRouting({
                 ) : null}
               </section>
             ) : null}
+            <section className="apgr-matrix-section" aria-label="Multi-authority tier comparison">
+              <h2>How authority levels differ across India</h2>
+              <p className="apgr-small-note">
+                No single portal handles every air pollution grievance. Confirm which level applies
+                to your geography and issue before submitting directly on an official site.
+              </p>
+              <div className="apgr-table-wrap">
+                <table className="apgr-matrix-table">
+                  <caption>Multi-authority air pollution grievance routing tiers</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Tier</th>
+                      <th scope="col">Representative Authority</th>
+                      <th scope="col">Typical Scope &amp; Role</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {BASE_AUTHORITIES_MATRIX.map((row) => (
+                      <tr key={row.level}>
+                        <th scope="row">{row.level}</th>
+                        <td>{row.body}</td>
+                        <td>{row.role}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
           </section>
 
           <section
@@ -843,6 +922,18 @@ export default function AirPollutionGrievanceRouting({
             className="apgr-panel"
           >
             <h2>Evidence preparation &amp; privacy-safe packet</h2>
+            {isUrgent ? (
+              <div className="apgr-emergency-box" role="alert">
+                <p>
+                  <strong>Emergency safety check active:</strong> Do not pause to assemble evidence
+                  during immediate danger. Move to fresh air safely and call{' '}
+                  <a href={`tel:${MODULE_META.emergencyPhoneIndia}`}>
+                    {MODULE_META.emergencyPhoneIndia}
+                  </a>{' '}
+                  (India) or your local emergency number first.
+                </p>
+              </div>
+            ) : null}
             <p>
               Use this checklist to prepare objective, non-sensitive observations before opening the
               official portal for your jurisdiction. Nothing is submitted from this page.
@@ -1068,6 +1159,11 @@ export default function AirPollutionGrievanceRouting({
               </label>
             </div>
 
+            <p className="apgr-source-count" role="status" aria-live="polite">
+              Showing {filteredSources.length} of {sources.length} official source
+              {sources.length === 1 ? '' : 's'}
+            </p>
+
             {filteredSources.length === 0 ? (
               <EmptyState
                 title="No matching official sources"
@@ -1083,6 +1179,7 @@ export default function AirPollutionGrievanceRouting({
                     source={src}
                     headingLevel="h3"
                     isOffline={isOffline}
+                    onCopyCitation={handleCopyCitation}
                   />
                 ))}
               </div>
@@ -1096,13 +1193,16 @@ export default function AirPollutionGrievanceRouting({
                 personal IDs, receipts, phone numbers, or case evidence.
               </p>
 
-              <form className="apgr-form" onSubmit={handleCorrectionSubmit}>
+              <form className="apgr-form" onSubmit={handleCorrectionSubmit} noValidate>
                 <div className="apgr-field-grid">
                   <label className="apgr-field">
                     <span>Source entry</span>
                     <select
                       value={corrSourceId}
-                      onChange={(e) => setCorrSourceId(e.target.value)}
+                      onChange={(e) => {
+                        setCorrSourceId(e.target.value);
+                        if (corrError) setCorrError('');
+                      }}
                     >
                       <option value="">General / unlisted jurisdiction</option>
                       {sources.map((src) => (
@@ -1145,14 +1245,23 @@ export default function AirPollutionGrievanceRouting({
                   </div>
                 ) : null}
 
+                {corrError ? (
+                  <p id="apgr-corr-error" className="apgr-field-error" role="alert">
+                    {corrError}
+                  </p>
+                ) : null}
+
                 <label className="apgr-field">
                   <span>Discrepancy notes (public info only)</span>
                   <textarea
                     rows={3}
                     value={corrNotes}
+                    aria-invalid={Boolean(corrError)}
+                    aria-describedby={corrError ? 'apgr-corr-error' : undefined}
                     onChange={(e) => {
                       setCorrNotes(e.target.value);
                       setCorrStatus('');
+                      if (corrError) setCorrError('');
                     }}
                     placeholder="Example: Portal moved to a new HTTPS page or a newer circular replaced the listed notice."
                   />
