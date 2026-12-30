@@ -28,3 +28,50 @@ The feature includes tests for required field validation, source URL checks, cat
 
 ## Limitations
 This client-side prototype does not inspect a facility, determine service safety, certify authorisation, collect waste, provide medical advice, submit a complaint or maintain an official status history. It includes no live contacts or current availability. Production use requires authority-approved data, secure backend workflows, privacy review and accessibility testing.
+
+## Specialist public-facility disruption workflow
+
+The specialist tab tracks public facility service information only. It helps a resident prepare a neutral report about access, sanitation, published closure notices or unclear public arrangements. It does not manage bookings or make arrangements for a family.
+
+### Privacy and respectful language
+
+Do not request or publish a deceased person's name, family member names, phone numbers, home addresses, identity numbers, medical records, death certificate references or personal funeral arrangements. A public service disruption report can be prepared without those details.
+
+Use neutral language such as “public water service information is unavailable” or “the published facility notice needs confirmation.” Do not describe an individual family, speculate about a cause of death or publish private circumstances.
+
+### Service disruption categories
+
+- Public water or sanitation service interruption;
+- published service closure notice;
+- accessibility information unavailable;
+- public fee information unclear.
+
+The categories are public-service labels. They do not imply that a facility is open, closed, eligible for use or available at a particular time.
+
+### Source and jurisdiction checks
+
+The responsible authority may be a municipality, local body, district administration or another public facility owner. The user should confirm the competent office and current process from an official directory. A social media post or forwarded message is not an authoritative facility status.
+
+Each source record should preserve the publisher, broad district, facility type, notice date, last-checked date and current source URL. If the source is stale or missing, the directory should show uncertainty rather than inventing an operating status.
+
+### Correction and withdrawal
+
+When an authority changes a public facility notice, the maintainer should preserve the earlier source and record the new notice. A withdrawn notice must not be shown as current. A local “service restored” status is not a confirmation unless an authority-published source supports it.
+
+### Resident preparation steps
+
+1. Select the broad district or public service area.
+2. Choose the public facility category.
+3. Describe only the public service disruption.
+4. Check the latest authority-published notice.
+5. Confirm the responsible local authority.
+6. Use the official complaint channel if a report is needed.
+7. Keep any official acknowledgement privately.
+
+Do not include family identity or private details in the public-facing preparation note.
+
+### Test coverage and production limitations
+
+Tests cover personal-data rejection, strict dates, secure source validation, duplicate detection, stale/unverified notices, authority-source requirements for publication, constrained status transitions, local references and spreadsheet-safe exports.
+
+This prototype does not book a cremation or burial facility, allocate capacity, publish verified opening hours, collect family details, accept payments, submit municipal complaints or provide emergency arrangements. Production deployment requires an official source owner, a correction process, accessibility review, backend authorisation and privacy/security approval.
