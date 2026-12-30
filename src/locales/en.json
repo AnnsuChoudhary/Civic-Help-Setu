@@ -142,6 +142,7 @@
     "schoolMealInspectionRegister": "School Meal Inspection Register",
     "schoolMealOversight": "School Midday Meal Oversight",
     "footpathResolution": "Footpath & Walking Route Planner",
+    "footpathContinuityMap": "Footpath Continuity & Crossing Gap Map",
     "pensionFamilyTransition": "Pension Family Benefit Transition",
     "trafficSignalSafety": "Signal Failure & Junction Safety",
     "trafficChallanReview": "Traffic E-Challan Review",
@@ -1429,6 +1430,18 @@
       "workflows": "2. Separated Transition Steps",
       "readiness": "3. Document Readiness & Reminders",
       "corrections": "4. Corrections & Update History",
+      "handoff": "5. Official Channels & Export"
+    }
+  },
+  "footpathContinuityMap": {
+    "eyebrow": "Urban Pedestrian Accessibility & Provenance Workspace (#5232)",
+    "title": "Public City Footpath Continuity & Accessible Crossing Gap Mapping Tool",
+    "subtitle": "Map footpath segments, individual accessible crossing features, separated verified vs community observations, duplicate reports, and municipal repair commitments while protecting reporter locations.",
+    "tabs": {
+      "map": "1. Route Segments & Public Map",
+      "report": "2. Report Gap & Duplicate Links",
+      "evidence": "3. Private Evidence & Reminders",
+      "moderation": "4. Reviewer Queue & History",
       "handoff": "5. Official Channels & Export"
     }
   },

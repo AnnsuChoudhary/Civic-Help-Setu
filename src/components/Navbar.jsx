@@ -231,6 +231,11 @@ const PATH_ALIASES = {
     '/services/footpath-resolution',
     '/learn/footpath-resolution',
   ],
+  '/footpath-continuity-map': [
+    '/footpath-continuity-map',
+    '/services/footpath-continuity-map',
+    '/learn/5232-public-city-footpath-continuity-crossing-gap-map',
+  ],
 
   '/pension-family-transition': [
     '/pension-family-transition',
@@ -758,6 +763,7 @@ const EXPLORE_LINKS = [
   { to: '/government-school-building-safety', labelKey: 'nav.governmentSchoolBuildingSafety', fallback: 'School Building Safety Audit', icon: School },
   { to: '/pedestrian-barrier-map', labelKey: 'nav.pedestrianBarriers', fallback: 'Pedestrian Barrier Map', icon: Navigation },
   { to: '/footpath-resolution', labelKey: 'nav.footpathResolution', fallback: 'Footpath & Walking Route Planner', icon: Navigation },
+  { to: '/footpath-continuity-map', labelKey: 'nav.footpathContinuityMap', fallback: 'Footpath Continuity & Crossing Gap Map', icon: Navigation },
   { to: '/traffic-signal-junction-safety', labelKey: 'nav.trafficSignalSafety', fallback: 'Signal Failure & Junction Safety', icon: AlertTriangle },
   { to: '/tree-health', labelKey: 'nav.treeHealth', fallback: 'Tree Health Inventory', icon: Trees },
   { to: '/urban-tree-census-register', labelKey: 'nav.urbanTreeCensusRegister', fallback: 'Urban Tree Census & Objection Register', icon: Trees },
@@ -2656,11 +2662,21 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/footpath-continuity-map',
+                activeTarget: '/footpath-continuity-map',
+                label: t('nav.footpathContinuityMap', 'Footpath Continuity & Crossing Gap Map'),
+                icon: Navigation,
+              })}
+
+              {renderNavLink({
 
                 to: '/pension-family-transition',
                 activeTarget: '/pension-family-transition',
                 label: t('nav.pensionFamilyTransition', 'Pension Family Benefit Transition'),
                 icon: HeartHandshake,
+              })}
+
+              {renderNavLink({
 
                 to: '/traffic-signal-junction-safety',
                 activeTarget: '/traffic-signal-junction-safety',

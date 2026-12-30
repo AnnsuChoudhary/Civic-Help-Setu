@@ -184,6 +184,7 @@ import boardClaims from "./_lib/handlers/construction-worker-claims.js";
 import agentMemoryScope from "./_lib/handlers/agent-memory-scope.js";
 import footpathResolution from "./_lib/handlers/footpath-resolution.js";
 
+import footpathContinuityMap from "./_lib/handlers/footpath-continuity-map.js";
 import hospitalQueueNavigator from "./_lib/handlers/hospital-queue-navigator.js";
 
 import ruralRoadSourceReviews from "./_lib/handlers/rural-road-source-reviews.js";
@@ -195,6 +196,7 @@ import ruralWaterObservations from "./_lib/handlers/rural-water-observations.js"
 import ruralWaterFunctionalityReviews from "./_lib/handlers/rural-water-functionality-reviews.js";
 import procurementMilestoneSources from "./_lib/handlers/procurement-milestone-sources.js";
 import procurementMilestoneSubmissions from "./_lib/handlers/procurement-milestone-submissions.js";
+
 
 import pensionFamilyTransition from "./_lib/handlers/pension-family-transition.js";
 
@@ -384,6 +386,7 @@ const baseHandlers = {
   "agent-memory-scope": agentMemoryScope,
   "footpath-resolution": footpathResolution,
 
+  "footpath-continuity-map": footpathContinuityMap,
   "hospital-queue-navigator": hospitalQueueNavigator,
 
   "rural-road-source-reviews": ruralRoadSourceReviews,
@@ -395,6 +398,7 @@ const baseHandlers = {
   "rural-water-functionality-reviews": ruralWaterFunctionalityReviews,
   "procurement-milestone-sources": procurementMilestoneSources,
   "procurement-milestone-submissions": procurementMilestoneSubmissions,
+
 
   "pension-family-transition": pensionFamilyTransition,
 
@@ -980,6 +984,7 @@ export function createApiDispatcher({
       "civic-source-freshness-prediction",
       "counter-journey",
       "footpath-resolution",
+      "footpath-continuity-map",
 
 
       "hospital-queue-navigator",

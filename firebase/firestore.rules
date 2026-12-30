@@ -1031,6 +1031,17 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+
+    // Public City Footpath Continuity and Accessible Crossing Gap Mapping Tool (#5232): server API only.
+    // Private local drafts, user reminders, and stripped evidence metadata stay browser-local per user scope.
+    match /footpathContinuityRecords/{recordId} {
+      allow read, write: if false;
+    }
+    match /footpathContinuityObservations/{receiptCode} {
+      allow read, write: if false;
+    }
+    match /footpathContinuityAudit/{auditId} {
+
     // Public Government School Meal Quality Inspection and Corrective Action Register (#5231): server API only.
     // Local custom drafts, reminders, and evidence metadata stay browser-local per user scope (zero child PII or raw files).
     match /schoolMealInspectionRecords/{recordId} {
@@ -1040,6 +1051,7 @@ service cloud.firestore {
       allow read, write: if false;
     }
     match /schoolMealInspectionAudit/{auditId} {
+
       allow read, write: if false;
     }
 

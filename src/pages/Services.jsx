@@ -121,6 +121,7 @@ const UTILITY_LINKS = [
   { to: '/school-midday-meal-oversight', label: 'School Midday Meal Quality & Delivery Oversight Portal' },
   { to: '/school-meal-inspection-register', label: 'Public Government School Meal Quality Inspection & Corrective Action Register' },
   { to: '/footpath-resolution', label: 'Footpath Encroachment & Accessible Walking Route Resolution Planner' },
+  { to: '/footpath-continuity-map', label: 'Public City Footpath Continuity & Accessible Crossing Gap Mapping Tool' },
 
   { to: '/pension-family-transition', label: 'Public Government Pension Family Benefit Transition & Document Readiness Planner' },
 

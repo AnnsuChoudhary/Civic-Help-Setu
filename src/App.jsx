@@ -552,6 +552,7 @@ const AnganwadiSupplyNavigatorPage = lazy(() => import('./pages/AnganwadiSupplyN
 const SchoolMealOversightPage = lazy(() => import('./pages/SchoolMealOversightPage'));
 const SchoolMealInspectionRegisterPage = lazy(() => import('./pages/SchoolMealInspectionRegisterPage'));
 const FootpathResolutionPage = lazy(() => import('./pages/FootpathResolutionPage'));
+const FootpathContinuityMapPage = lazy(() => import('./pages/FootpathContinuityMapPage'));
 
 const HospitalQueueNavigatorPage = lazy(() => import('./pages/HospitalQueueNavigatorPage'));
 
@@ -1733,6 +1734,8 @@ function AppRoot() {
                             <Route path="/footpath-resolution" element={<FootpathResolutionPage />} />
                             <Route path="/footpath-encroachment-planner" element={<FootpathResolutionPage />} />
                             <Route path="/services/footpath-resolution" element={<FootpathResolutionPage />} />
+                            <Route path="/footpath-continuity-map" element={<FootpathContinuityMapPage />} />
+                            <Route path="/services/footpath-continuity-map" element={<FootpathContinuityMapPage />} />
                             <Route path="/traffic-signal-junction-safety" element={<TrafficSignalJunctionSafetyPage />} />
                             <Route path="/junction-safety-coordinator" element={<TrafficSignalJunctionSafetyPage />} />
                             <Route path="/services/traffic-signal-junction-safety" element={<TrafficSignalJunctionSafetyPage />} />

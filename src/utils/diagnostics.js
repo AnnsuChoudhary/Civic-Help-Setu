@@ -205,6 +205,9 @@ export const ROUTE_PATTERNS = [
   '/footpath-resolution',
   '/footpath-encroachment-planner',
   '/services/footpath-resolution',
+  '/footpath-continuity-map',
+  '/services/footpath-continuity-map',
+  '/learn/5232-public-city-footpath-continuity-crossing-gap-map',
 
   '/pension-family-transition',
   '/services/pension-family-transition',
