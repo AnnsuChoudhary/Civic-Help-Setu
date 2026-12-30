@@ -1,0 +1,1 @@
+export default [{path:'nsoc26-ferry-suspension-notices',title:'Emergency ferry and river crossing notices',summary:'Review official ferry suspension, reopening and alternate service notices.',load:()=>import('../../features/nsoc26Level3/issue-8124/Workspace.jsx')}];
