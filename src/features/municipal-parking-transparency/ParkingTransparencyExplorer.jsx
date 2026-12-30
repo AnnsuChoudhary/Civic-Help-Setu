@@ -12,6 +12,7 @@ import {
 } from './model.js';
 import { PARKING_REVIEW_SCENARIOS, buildScenarioChecklist, buildScenarioRequest, findReviewScenarios, getReviewScenario } from './review-workflows.js';
 import { EVIDENCE_TYPES, EVIDENCE_REVIEW_STEPS, buildEvidenceSummary, createEvidenceIndex, evidenceGaps } from './evidence-register.js';
+import { BILLING_UNITS, calculateIndicativeCharge, compareScheduleAndReceipt, validateFeeSchedule } from './fee-schedule-review.js';
 import './parking-transparency.css';
 
 const emptyContract = {
@@ -55,6 +56,12 @@ export default function ParkingTransparencyExplorer() {
   const [evidenceForm, setEvidenceForm] = useState({ type: EVIDENCE_TYPES[0].id, title: '', source: '', observedOn: '', publishedOn: '', applicability: '', redacted: false });
   const [evidenceGapsList, setEvidenceGapsList] = useState([]);
   const [reviewChecks, setReviewChecks] = useState({});
+  const [schedule, setSchedule] = useState({ scheduleReference: '', effectiveFrom: '', effectiveTo: '', vehicleClass: 'Four-wheeler', billingUnit: 'per-hour', baseAmount: '30', graceMinutes: '0', maximumAmount: '', issuingAuthority: '', sourceUrl: '', location: '' });
+  const [durationMinutes, setDurationMinutes] = useState('60');
+  const [receiptAmount, setReceiptAmount] = useState('');
+  const [scheduleErrors, setScheduleErrors] = useState([]);
+  const scheduleEstimate = useMemo(() => calculateIndicativeCharge(schedule, { minutes: durationMinutes }), [schedule, durationMinutes]);
+  const scheduleComparison = useMemo(() => compareScheduleAndReceipt(schedule, { minutes: durationMinutes, amount: receiptAmount }), [schedule, durationMinutes, receiptAmount]);
 
   const scenarioResults = useMemo(() => findReviewScenarios(scenarioQuery, scenarioCategory), [scenarioQuery, scenarioCategory]);
   const selectedScenario = useMemo(() => getReviewScenario(activeScenario), [activeScenario]);
@@ -249,6 +256,38 @@ export default function ParkingTransparencyExplorer() {
         <h2>Evidence review before sending</h2>
         <div className="pt-check-grid">{EVIDENCE_REVIEW_STEPS.map((step) => <label className="pt-check-row" key={step.id}><input type="checkbox" checked={Boolean(reviewChecks[`evidence-${step.id}`])} onChange={(event) => setReviewChecks((current) => ({ ...current, [`evidence-${step.id}`]: event.target.checked }))} /><span><strong>{step.label}</strong><small>{step.hint}</small></span></label>)}</div>
         <p className="pt-notice">A completed checklist is a preparation aid, not proof that a source is genuine, that a fee is unlawful, or that an authority has accepted a complaint.</p>
+      </section>
+
+      <section className="pt-panel">
+        <span className="pt-kicker">07 / SCHEDULE CALCULATOR</span>
+        <h2>Check a fee schedule calculation</h2>
+        <p className="pt-muted">Enter values copied from an applicable published schedule. This is an indicative arithmetic helper only; it does not decide which schedule is legally in force.</p>
+        <form className="pt-form" onSubmit={(event) => { event.preventDefault(); setScheduleErrors(validateFeeSchedule(schedule)); }}>
+          <div className="pt-grid">
+            <label>Schedule reference<input value={schedule.scheduleReference} onChange={(event) => setSchedule((current) => ({ ...current, scheduleReference: event.target.value }))} /></label>
+            <label>Issuing authority<input value={schedule.issuingAuthority} onChange={(event) => setSchedule((current) => ({ ...current, issuingAuthority: event.target.value }))} /></label>
+            <label>Effective from<input type="date" value={schedule.effectiveFrom} onChange={(event) => setSchedule((current) => ({ ...current, effectiveFrom: event.target.value }))} /></label>
+            <label>Effective to<input type="date" value={schedule.effectiveTo} onChange={(event) => setSchedule((current) => ({ ...current, effectiveTo: event.target.value }))} /></label>
+            <label>Vehicle class<input value={schedule.vehicleClass} onChange={(event) => setSchedule((current) => ({ ...current, vehicleClass: event.target.value }))} /></label>
+            <label>Billing unit<select value={schedule.billingUnit} onChange={(event) => setSchedule((current) => ({ ...current, billingUnit: event.target.value }))}>{BILLING_UNITS.map((unit) => <option key={unit.id} value={unit.id}>{unit.label}</option>)}</select></label>
+            <label>Base amount (₹)<input inputMode="decimal" value={schedule.baseAmount} onChange={(event) => setSchedule((current) => ({ ...current, baseAmount: event.target.value }))} /></label>
+            <label>Grace minutes<input inputMode="numeric" value={schedule.graceMinutes} onChange={(event) => setSchedule((current) => ({ ...current, graceMinutes: event.target.value }))} /></label>
+            <label>Maximum amount (₹)<input inputMode="decimal" value={schedule.maximumAmount} onChange={(event) => setSchedule((current) => ({ ...current, maximumAmount: event.target.value }))} /></label>
+            <label>Public source URL<input type="url" value={schedule.sourceUrl} onChange={(event) => setSchedule((current) => ({ ...current, sourceUrl: event.target.value }))} /></label>
+          </div>
+          <button className="pt-secondary" type="submit">Validate schedule fields</button>
+          {scheduleErrors.length > 0 && <ul className="pt-errors" role="alert">{scheduleErrors.map((error) => <li key={error}>{error}</li>)}</ul>}
+        </form>
+        <div className="pt-grid pt-schedule-calc">
+          <label>Parking duration (minutes)<input inputMode="numeric" value={durationMinutes} onChange={(event) => setDurationMinutes(event.target.value)} /></label>
+          <label>Receipt amount (₹)<input inputMode="decimal" value={receiptAmount} onChange={(event) => setReceiptAmount(event.target.value)} /></label>
+        </div>
+        <div className="pt-comparison" aria-live="polite">
+          <strong>Indicative amount: {scheduleEstimate.valid ? `₹${scheduleEstimate.amount.toFixed(2)}` : 'Not available'}</strong>
+          <p>{scheduleEstimate.reason}</p>
+          {receiptAmount !== '' && <p>{scheduleComparison.explanation}</p>}
+        </div>
+        <p className="pt-muted">Before relying on a result, confirm the location, vehicle class, effective date, concessions, taxes, maximum charge, rounding rule and any amendments in the official schedule.</p>
       </section>
 
       <footer className="pt-footer">Civic Help Setu · Independent information tool · Verify every record with the issuing local authority before relying on it.</footer>
