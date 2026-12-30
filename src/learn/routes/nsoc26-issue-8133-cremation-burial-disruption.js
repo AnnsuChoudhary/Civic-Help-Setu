@@ -1,0 +1,1 @@
+export default [{path:'nsoc26-emergency-cremation-burial-disruption',title:'Emergency cremation and burial facility disruption',summary:'Prepare a respectful, privacy-safe public facility disruption report.',load:()=>import('../../features/nsoc26Level3/issue-8133/Workspace.jsx')}];
