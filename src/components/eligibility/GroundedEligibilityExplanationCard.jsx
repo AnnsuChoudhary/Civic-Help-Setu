@@ -101,10 +101,11 @@ export default function GroundedEligibilityExplanationCard({ assessment }) {
         </span>
       </div>
 
-      {/* Narrative Explanation */}
-      <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-        {exp.narrative}
-      </p>
+      {/* Explain the result separately from the outcome and recommended action. */}
+      <section className="eligibility-result-card__explanation" aria-labelledby="eligibility-result-reason">
+        <h5 id="eligibility-result-reason">Why this result?</h5>
+        <p>{exp.narrative}</p>
+      </section>
 
       {/* Key Takeaways */}
       {exp.keyTakeaways.length > 0 && (

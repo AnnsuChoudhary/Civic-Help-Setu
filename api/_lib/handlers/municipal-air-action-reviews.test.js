@@ -1,0 +1,45 @@
+import { describe, expect, it } from 'vitest';
+import { createAirActionReviewHandler } from './municipal-air-action-reviews.js';
+
+const limit = { take: () => ({ allowed: true }) };
+function memoryDb() {
+  const values = new Map();
+  const ref = id => ({ id, collection: () => ({ doc: n => ref(id + '/events/' + n),
+    orderBy: () => ({ limit: () => ({ get: async () => ({ docs: [...values.entries()].filter(([k]) => k.startsWith(id + '/events/')).map(([, v]) => ({ data: () => v })) }) }) }) }) });
+  return { collection: () => ({ doc: ref }), getAll: async (...refs) => refs.map(r => ({ data: () => values.get(r.id) })),
+    runTransaction: async fn => fn({ get: async r => ({ data: () => values.get(r.id) }), set: (r, v) => values.set(r.id, v),
+      create: (r, v) => { if (values.has(r.id)) throw Error('duplicate'); values.set(r.id, v); } }) };
+}
+async function call(handler, method, body, url = '/') {
+  const res = { setHeader() {}, status(code) { this.code = code; return this; }, json(data) { this.data = data; return this; } };
+  await handler({ method, body, url, headers: {} }, res); return res;
+}
+describe('air action source review API', () => {
+  it('validates reports, deduplicates retries and restricts review and history', async () => {
+    const db = memoryDb();
+    const options = { getDb: async () => db, rate: limit, readLimit: limit, now: () => new Date('2026-12-29T12:00:00Z') };
+    const handler = createAirActionReviewHandler({ ...options, verify: async () => ({ ok: true, role: 'admin', actorId: 'synthetic-editor', jurisdiction: 'Maharashtra' }) });
+    const outsider = createAirActionReviewHandler({ ...options, verify: async () => ({ ok: true, role: 'admin', actorId: 'synthetic-editor', jurisdiction: 'Delhi' }) });
+    const command = { id: 'mumbai-ward-inspections', version: 1, revision: 0, action: 'submit', reason: 'conflict' };
+    expect((await call(handler, 'POST', { ...command, name: 'synthetic' })).code).toBe(400);
+    expect((await call(handler, 'POST', command)).data.review.revision).toBe(1);
+    expect((await call(handler, 'POST', command)).data.review.revision).toBe(1);
+    const decision = { ...command, revision: 1, action: 'publish', reason: 'verified' };
+    expect((await call(outsider, 'POST', decision)).code).toBe(403);
+    expect((await call(outsider, 'GET', null, '/?history=' + command.id)).code).toBe(403);
+    expect((await call(handler, 'POST', decision)).data.review.pending).toEqual([]);
+    const history = await call(handler, 'GET', null, '/?history=' + command.id);
+    expect(history.data.events).toHaveLength(2);
+    expect(JSON.stringify(history.data)).not.toContain('synthetic-editor');
+  });
+  it('fails closed when storage or authorization is unavailable', async () => {
+    const handler = createAirActionReviewHandler({ getDb: async () => null, verify: async () => ({ ok: false, status: 401 }), rate: limit, readLimit: limit });
+    expect((await call(handler, 'GET')).code).toBe(503);
+    expect((await call(handler, 'GET', null, '/?history=mumbai-ward-inspections')).code).toBe(401);
+  });
+  it('registers the route on the existing dispatcher', async () => {
+    const { createApiDispatcher } = await import('../../[...path].js');
+    const dispatch = createApiDispatcher({ gatewayMiddleware: null, backpressureMiddleware: null });
+    expect((await call(dispatch, 'POST', {}, '/api/municipal-air-action-reviews')).code).toBe(400);
+  }, 30000);
+});

@@ -28,6 +28,8 @@ describe('RabiesPostExposureGuide UI, a11y, offline & privacy', () => {
     const { container } = renderGuide();
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
     expect(screen.getByText(/Urgent Medical Assessment Comes First/i)).toBeTruthy();
+    expect(screen.getAllByText(/Official care \/ referral/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/General preparation guidance/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/independent informational platform only/i)).toBeTruthy();
     expect(screen.getByText(/Live ARV\/RIG vaccine stock is NOT connected/i)).toBeTruthy();
     expect(container.querySelectorAll('input[type="file"]')).toHaveLength(0);

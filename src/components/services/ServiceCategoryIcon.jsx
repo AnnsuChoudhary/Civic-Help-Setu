@@ -15,10 +15,10 @@ export const resolveServiceCategoryIcon = (category = '') => {
   return entry?.Icon || FolderOpen;
 };
 
-const ServiceCategoryIcon = ({ category, size = 15 }) => {
+const ServiceCategoryIcon = ({ category, size = 16 }) => {
   const Icon = resolveServiceCategoryIcon(category);
   return (
-    <span className="service-category-icon" aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center', flexShrink: 0 }}>
+    <span className="service-category-icon" aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flex: `0 0 ${size}px`, width: size, height: size, lineHeight: 0 }}>
       <Icon size={size} strokeWidth={1.9} />
     </span>
   );
