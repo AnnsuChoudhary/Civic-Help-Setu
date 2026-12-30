@@ -54,6 +54,7 @@ const ResourceExchangePage = lazy(() => import('./components/resource-exchange/R
 const WildlifeRescueRoutingGuidePage = lazy(() => import('./pages/WildlifeRescueRoutingGuidePage'));
 const PatientMedicalRecordRequestPage = lazy(() => import('./pages/PatientMedicalRecordRequestPage'));
 const HospitalGrievanceEscalationGuidePage = lazy(() => import('./pages/HospitalGrievanceEscalationGuidePage'));
+const RoadBridgeClosureTracker = lazy(() => import('./features/road-bridge-closure-tracker/RoadBridgeClosureTracker'));
 const BloodBankLicenceSourceGuidePage = lazy(() => import('./pages/BloodBankLicenceSourceGuidePage'));
 const ElectricityMeterTestingGuidePage = lazy(() => import('./pages/ElectricityMeterTestingGuidePage'));
 const ElectricityConnectionNavigatorPage = lazy(() => import('./pages/ElectricityConnectionNavigatorPage'));
@@ -912,6 +913,7 @@ function AppRoot() {
                             <Route path="/services/change-feed" element={<ChangeFeedPage />} />
                             <Route path="/change-feed" element={<ChangeFeedPage />} />
                             <Route path="/correction-banners" element={<CorrectionBannerWorkflowPage />} />
+                            <Route path="/road-bridge-closure-tracker" element={<RoadBridgeClosureTracker />} />
                             <Route path="/student-support/passport-readiness" element={<StudentPassportReadinessGuidePage />} />
                             <Route path="/portal-monitor" element={<PortalChangeMonitorWorkspace />} />
                             <Route path="/broken-link-monitor" element={<PortalChangeMonitorWorkspace />} />
