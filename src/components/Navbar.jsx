@@ -538,6 +538,7 @@ const PREFIX_TARGETS = new Set([
 ]);
 
 const EXPLORE_LINKS = [
+  { to: '/emergency-response', label: 'Emergency Response Navigator', icon: MapPin },
   { to: '/services', labelKey: 'nav.services', fallback: 'Services', icon: BookOpen },
   { to: '/guides/student-deposit-refund', label: 'Student Deposit Refund Tracker', icon: ReceiptText },
   { to: '/guides/student-state-transport-concession', label: 'Student Transport Concession', icon: Route },
