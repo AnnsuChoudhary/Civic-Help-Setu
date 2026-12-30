@@ -1,56 +1,143 @@
 import { useMemo, useState } from 'react';
+import {
+  RELIEF_FIELDS, RELIEF_CHECKLIST_GROUPS, RELIEF_SCENARIOS,
+  buildReliefPreparationNote, validateReliefPreparation, validateChronology,
+  getFormFreshness, isOfficialHttpsUrl,
+} from './emergencyReliefPreparationEngine';
 import './EmergencyReliefLanguageWorkspace.css';
-
-export const EMERGENCYRELIEFLANGUAGEWORKSPACE_FIELDS = [{"name":"region","label":"State / district","type":"text","required":true},{"name":"reliefType","label":"Relief service or benefit","type":"select","required":true,"options":["Emergency relief assistance","Temporary shelter support","Food or essential supply support","Damage or livelihood assistance","Other / not yet clear"]},{"name":"language","label":"Preferred assistance language","type":"text","required":true},{"name":"formVersion","label":"Official form title / version","type":"text","required":false},{"name":"issue","label":"Non-sensitive question or form difficulty","type":"textarea","required":true}];
-export const EMERGENCYRELIEFLANGUAGEWORKSPACE_TASKS = ["Locate the relief notice on the responsible State/UT or district website.","Confirm the form title, issuing department, version and publication date.","Check whether an official translation or language-assistance service is listed.","Compare translated guidance with the current official form before relying on it.","List only documents explicitly required by the current authority instructions.","Keep Aadhaar numbers, bank details, OTPs and medical records out of this preparation workspace.","Use the authority's published grievance channel and retain its acknowledgement privately."];
-export const EMERGENCYRELIEFLANGUAGEWORKSPACE_SCENARIOS = [["No translated form is published","Do not treat a machine translation or forwarded copy as an official form. Ask the issuing department whether language assistance is available."],["Two form versions appear online","Prefer the current authority notice and ask the department to confirm which version is accepted."],["A portal is inaccessible in the preferred language","Look for an official facilitation centre or published language-support contact; do not share credentials with intermediaries."]];
-
-export function validateEmergencyReliefLanguageWorkspace(values) {
-  const errors = {};
-  for (const field of EMERGENCYRELIEFLANGUAGEWORKSPACE_FIELDS) {
-    if (field.required && !String(values[field.name] || '').trim()) errors[field.name] = 'This field is required.';
-    if (String(values[field.name] || '').length > (field.type === 'textarea' ? 500 : 160)) errors[field.name] = 'Please shorten this entry.';
-  }
-  return errors;
-}
-
-export function buildEmergencyReliefLanguageWorkspaceNote(values, completed) {
-  const errors = validateEmergencyReliefLanguageWorkspace(values);
-  if (Object.keys(errors).length) return { ok: false, errors, text: '' };
-  const lines = ['[NSOC26][level3][feature] Public emergency relief grievance language assistance and form preparation workspace', '', ...EMERGENCYRELIEFLANGUAGEWORKSPACE_FIELDS.map((field) => field.label + ': ' + (String(values[field.name] || '').trim() || 'Not supplied')), '', 'Preparation checklist:', ...EMERGENCYRELIEFLANGUAGEWORKSPACE_TASKS.map((task, index) => (completed.includes(index) ? '[x] ' : '[ ] ') + task), '', 'This is a locally prepared note only. It has not been submitted to an authority and does not confirm eligibility, service availability or official status.'];
-  return { ok: true, errors: {}, text: lines.join('\\n') };
-}
 
 function downloadNote(text) {
   const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
-  const anchor = document.createElement('a'); anchor.href = url; anchor.download = '8140-emergency-relief-grievance-language-assistance-form-preparation.txt'; anchor.click(); URL.revokeObjectURL(url);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = 'emergency-relief-preparation-note.txt';
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  URL.revokeObjectURL(url);
 }
 
 export default function EmergencyReliefLanguageWorkspace() {
   const [values, setValues] = useState({});
   const [completed, setCompleted] = useState([]);
+  const [chronology, setChronology] = useState([{ date: '', event: '' }]);
+  const [chronologyErrors, setChronologyErrors] = useState({});
   const [errors, setErrors] = useState({});
-  const [prepared, setPrepared] = useState('');
+  const [warnings, setWarnings] = useState([]);
+  const [draft, setDraft] = useState('');
   const [status, setStatus] = useState('');
-  const [showAllTasks, setShowAllTasks] = useState(false);
-  const progress = Math.round(completed.length / EMERGENCYRELIEFLANGUAGEWORKSPACE_TASKS.length * 100);
-  const note = useMemo(() => buildEmergencyReliefLanguageWorkspaceNote(values, completed), [values, completed]);
-  function update(name, value) { setValues((current) => ({ ...current, [name]: value })); setErrors((current) => ({ ...current, [name]: '' })); }
+  const [activeTab, setActiveTab] = useState('prepare');
+  const validation = useMemo(() => validateReliefPreparation(values), [values]);
+  const freshness = getFormFreshness(values.publicationDate);
+  const completedCount = completed.length;
+  const totalTasks = RELIEF_CHECKLIST_GROUPS.reduce((total, group) => total + group.items.length, 0);
+  const progress = Math.round(completedCount / totalTasks * 100);
+
+  function updateField(name, value) {
+    setValues((current) => ({ ...current, [name]: value }));
+    setErrors((current) => ({ ...current, [name]: '' }));
+    setDraft('');
+  }
+  function toggleTask(id) {
+    setCompleted((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
+  }
+  function updateChronology(index, key, value) {
+    setChronology((current) => current.map((row, rowIndex) => rowIndex === index ? { ...row, [key]: value } : row));
+    setChronologyErrors((current) => ({ ...current, [index]: '' }));
+    setDraft('');
+  }
   function prepare(event) {
     event.preventDefault();
-    const result = buildEmergencyReliefLanguageWorkspaceNote(values, completed);
+    const result = buildReliefPreparationNote(values, completed, chronology.filter((row) => row.date || row.event));
     setErrors(result.errors);
-    if (!result.ok) { setPrepared(''); setStatus('Complete the required fields before preparing the note.'); return; }
-    setPrepared(result.text); setStatus('Draft prepared locally. Review every detail and confirm the official process before sharing it.');
+    setChronologyErrors(result.chronologyErrors);
+    setWarnings(result.warnings);
+    if (!result.ok) {
+      setDraft('');
+      setStatus('Review the highlighted fields before preparing the note.');
+      return;
+    }
+    setDraft(result.text);
+    setStatus('Draft prepared in this page session. It has not been sent to an authority.');
+    setActiveTab('review');
   }
-  function toggleTask(index) { setCompleted((current) => current.includes(index) ? current.filter((item) => item !== index) : [...current, index]); }
-  return <main className="emergencyrelieflanguageworkspace-shell">
-    <header className="ecw-header"><p className="ecw-kicker">Emergency relief · language access</p><h2>[NSOC26][level3][feature] Public emergency relief grievance language assistance and form preparation workspace</h2><p>Prepare a plain-language relief grievance brief, identify official language assistance and keep the form version and jurisdiction visible before using an authority\\'s own submission channel.</p><aside role="note">This workspace stores entries only in the current page session. It does not submit relief claims or collect identity, bank, OTP or medical details.</aside></header>
-    <section className="ecw-panel"><div className="ecw-title"><div><h3>Prepare a grievance brief</h3><p>Use non-sensitive details only. Required fields are marked.</p></div><span>Session only</span></div>
-      <form onSubmit={prepare} noValidate><div className="ecw-fields">{EMERGENCYRELIEFLANGUAGEWORKSPACE_FIELDS.map((field) => <label key={field.name}>{field.label}{field.required ? ' *' : ''}{field.type === 'select' ? <select value={values[field.name] || ''} onChange={(event) => update(field.name, event.target.value)}><option value="">Choose an option</option>{field.options.map((option) => <option key={option}>{option}</option>)}</select> : field.type === 'textarea' ? <textarea rows="3" maxLength="500" value={values[field.name] || ''} onChange={(event) => update(field.name, event.target.value)} /> : <input type="text" maxLength="160" value={values[field.name] || ''} onChange={(event) => update(field.name, event.target.value)} />}{errors[field.name] && <small className="ecw-error">{errors[field.name]}</small>}</label>)}</div><button type="submit">Prepare local note</button></form><p className="ecw-status" role="status" aria-live="polite">{status || 'No information is sent or saved by this workspace.'}</p>
-      {prepared && <div className="ecw-preview"><h4>Review your draft</h4><pre>{prepared}</pre><button type="button" onClick={() => downloadNote(prepared)}>Download text note</button></div>}
-    </section>
-    <section className="ecw-panel"><div className="ecw-title"><div><h3>Readiness checklist</h3><p>Track what you have checked against current official instructions.</p></div><strong>{completed.length}/{EMERGENCYRELIEFLANGUAGEWORKSPACE_TASKS.length}</strong></div><div className="ecw-progress" role="progressbar" aria-label="Preparation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow={progress}><span style={{ width: progress + '%' }} /></div><ul className="ecw-checks">{EMERGENCYRELIEFLANGUAGEWORKSPACE_TASKS.map((task, index) => <li key={task}><label><input type="checkbox" checked={completed.includes(index)} onChange={() => toggleTask(index)} /><span>{task}</span></label></li>)}</ul></section>
-    <section className="ecw-panel"><h3>Situations to watch for</h3><div className="ecw-scenarios">{EMERGENCYRELIEFLANGUAGEWORKSPACE_SCENARIOS.map(([title, detail]) => <article key={title}><h4>{title}</h4><p>{detail}</p></article>)}</div><button className="ecw-link" type="button" onClick={() => setShowAllTasks((value) => !value)}>{showAllTasks ? 'Hide' : 'Show'} source-check reminders</button>{showAllTasks && <ul><li>National Government Services Portal: https://services.india.gov.in/</li><li>National Portal of India: https://www.india.gov.in/</li><li>Use CPGRAMS only where the matter is within Central Government grievance jurisdiction: https://pgportal.gov.in/</li></ul>}</section>
+  function addChronology() {
+    setChronology((current) => current.length >= 8 ? current : [...current, { date: '', event: '' }]);
+  }
+  function removeChronology(index) {
+    setChronology((current) => current.filter((_, rowIndex) => rowIndex !== index));
+  }
+  async function copyDraft() {
+    if (!draft) return;
+    try {
+      await navigator.clipboard.writeText(draft);
+      setStatus('Draft copied locally. Review it before sharing.');
+    } catch {
+      setStatus('Clipboard access is unavailable. Use the download option instead.');
+    }
+  }
+
+  return <main className="er-language-shell">
+    <header className="erl-hero">
+      <p className="erl-eyebrow">Emergency relief · language access</p>
+      <h2>Relief grievance language assistance and form preparation</h2>
+      <p>Prepare a clear, non-sensitive brief; verify the issuing department and form version; and check whether official language assistance is available.</p>
+      <aside role="note"><strong>Privacy and status:</strong> Entries remain in this page session. This tool does not translate official forms, decide eligibility, submit grievances or confirm that an authority has received a request. Do not enter identity numbers, bank details, OTPs, passwords or medical records.</aside>
+    </header>
+
+    <nav className="erl-tabs" aria-label="Workspace sections">
+      <button type="button" aria-pressed={activeTab === 'prepare'} onClick={() => setActiveTab('prepare')}>1. Prepare</button>
+      <button type="button" aria-pressed={activeTab === 'checklist'} onClick={() => setActiveTab('checklist')}>2. Verify and prepare</button>
+      <button type="button" aria-pressed={activeTab === 'review'} onClick={() => setActiveTab('review')}>3. Review note</button>
+    </nav>
+
+    {activeTab === 'prepare' && <section className="erl-panel">
+      <div className="erl-panel-heading"><div><h3>Grievance context</h3><p>Use general, non-identifying information only.</p></div><span>Local session</span></div>
+      <form onSubmit={prepare} noValidate>
+        <div className="erl-fields">
+          {RELIEF_FIELDS.map((field) => <label key={field.name}>
+            <span>{field.label}{field.required ? ' *' : ''}</span>
+            {field.name === 'reliefType' ? <select value={values[field.name] || ''} onChange={(event) => updateField(field.name, event.target.value)}><option value="">Choose a category</option>{['Emergency relief assistance', 'Temporary shelter support', 'Food or essential supply support', 'Damage or livelihood assistance', 'Other / not yet clear'].map((item) => <option key={item}>{item}</option>)}</select>
+              : field.name === 'difficulty' ? <textarea rows="3" maxLength={field.maxLength} value={values[field.name] || ''} onChange={(event) => updateField(field.name, event.target.value)} placeholder="Describe the form question without personal identifiers." />
+                : <input type={field.name === 'publicationDate' ? 'date' : 'text'} maxLength={field.maxLength} value={values[field.name] || ''} onChange={(event) => updateField(field.name, event.target.value)} placeholder={field.name === 'officialFormUrl' ? 'https://official-department.example/form' : ''} />}
+            <small>{String(values[field.name] || '').length}/{field.maxLength} characters</small>
+            {errors[field.name] && <small className="erl-error">{errors[field.name]}</small>}
+          </label>)}
+        </div>
+        <div className="erl-source-status">
+          <strong>Form source check:</strong> {values.officialFormUrl ? (isOfficialHttpsUrl(values.officialFormUrl) ? 'HTTPS URL format accepted; ownership still needs independent confirmation.' : 'The URL is not accepted. Use a valid HTTPS URL without embedded credentials.') : 'No official form URL recorded.'}
+          <p className={'erl-freshness erl-freshness-' + freshness.state}>{freshness.label}</p>
+          {values.officialFormUrl && isOfficialHttpsUrl(values.officialFormUrl) && <a href={values.officialFormUrl} target="_blank" rel="noreferrer">Open the entered source in a new tab</a>}
+        </div>
+        <button type="submit">Validate and prepare draft</button>
+      </form>
+      {warnings.map((warning) => <p className="erl-warning" key={warning}>{warning}</p>)}
+      <p className="erl-status" role="status" aria-live="polite">{status || 'No information is sent or saved by this workspace.'}</p>
+    </section>}
+
+    {activeTab === 'checklist' && <section className="erl-panel">
+      <div className="erl-panel-heading"><div><h3>Official form and language checklist</h3><p>Mark an item only after checking the responsible authority’s current instructions.</p></div><strong>{completedCount}/{totalTasks} · {progress}%</strong></div>
+      <div className="erl-progress" role="progressbar" aria-label="Preparation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow={progress}><span style={{ width: progress + '%' }} /></div>
+      {RELIEF_CHECKLIST_GROUPS.map((group) => <fieldset className="erl-check-group" key={group.id}><legend>{group.title}</legend>{group.items.map((item, index) => { const id = group.id + ':' + index; return <label key={id}><input type="checkbox" checked={completed.includes(id)} onChange={() => toggleTask(id)} /><span>{item}</span></label>; })}</fieldset>)}
+      <div className="erl-scenarios"><h3>Common situations</h3>{RELIEF_SCENARIOS.map((scenario) => <article key={scenario.id}><h4>{scenario.title}</h4><p>{scenario.guidance}</p></article>)}</div>
+    </section>}
+
+    {activeTab === 'review' && <section className="erl-panel">
+      <div className="erl-panel-heading"><div><h3>Review and download your note</h3><p>Chronology entries are optional and must remain non-sensitive.</p></div><span>{draft ? 'Draft ready' : 'Not prepared'}</span></div>
+      <div className="erl-chronology">
+        <h4>Issue chronology</h4>
+        {chronology.map((row, index) => <div className="erl-chronology-row" key={index}>
+          <label>Date<input type="date" value={row.date} onChange={(event) => updateChronology(index, 'date', event.target.value)} /></label>
+          <label>Event / form difficulty<textarea rows="2" maxLength="240" value={row.event} onChange={(event) => updateChronology(index, 'event', event.target.value)} placeholder="Describe the event without names or identifiers." /></label>
+          <button type="button" className="erl-quiet" onClick={() => removeChronology(index)} disabled={chronology.length === 1}>Remove row</button>
+          {chronologyErrors[index] && <p className="erl-error">{chronologyErrors[index]}</p>}
+        </div>)}
+        <button type="button" className="erl-secondary" onClick={addChronology} disabled={chronology.length >= 8}>Add chronology row</button>
+      </div>
+      {draft ? <><pre className="erl-draft">{draft}</pre><div className="erl-actions"><button type="button" onClick={copyDraft}>Copy note</button><button type="button" className="erl-secondary" onClick={() => downloadNote(draft)}>Download note</button></div></> : <p className="erl-empty">Complete the required fields in the Prepare section and validate them to generate a draft.</p>}
+      <p className="erl-status" role="status" aria-live="polite">{status}</p>
+    </section>}
+
+    <footer className="erl-footer"><strong>Official starting points (not a confirmation of local service availability)</strong><ul><li><a href="https://services.india.gov.in/" target="_blank" rel="noreferrer">National Government Services Portal</a> — discover department services.</li><li><a href="https://www.india.gov.in/" target="_blank" rel="noreferrer">National Portal of India</a> — locate official State/UT and ministry sites.</li><li><a href="https://pgportal.gov.in/" target="_blank" rel="noreferrer">CPGRAMS</a> — use only for grievances within Central Government scope.</li></ul></footer>
   </main>;
 }
