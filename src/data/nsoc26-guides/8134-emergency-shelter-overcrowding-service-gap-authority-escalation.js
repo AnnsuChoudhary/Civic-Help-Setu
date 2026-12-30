@@ -1,3 +1,5 @@
+import * as domainRules from '../../features/nsoc26-8134-shelter/domainRules.js';
+import { shelterGapFixtures } from '../../features/nsoc26-8134-shelter/domainFixtures.js';
 export default {
   id: '8134-emergency-shelter-overcrowding-service-gap-authority-escalation',
   title: '[NSOC26][level3][feature] Public emergency shelter overcrowding and service gap authority escalation guide',
@@ -201,7 +203,41 @@ export default {
   ],
   "exportName": "shelter-service-gap-report",
   "liveFeedConnected": false,
-  "initialNotices": []
+  "initialNotices": [],
+  "domainWorkflow": {
+    "domainKey":"shelter-gap",
+    "tabLabel":"Shelter service-gap escalation",
+    "title":"Emergency shelter service-gap reporting and authority escalation",
+    "description":"Prepare a report about publicly observable service gaps such as inaccessible sanitation, unclear registration instructions or a published closure notice.",
+    "boundary":"Community observations remain unverified until an authorised agency reviews them. Do not publish occupancy estimates, room/bed counts, shelter security details or sensitive shelter locations.",
+    "formTitle":"Prepare a non-sensitive service-gap record",
+    "recordsHeading":"Local shelter gap register",
+    "searchPlaceholder":"Search district, facility type or service gap",
+    "draftTitle":"Emergency shelter service-gap preparation note",
+    "exportName":"shelter-service-gap-register.csv",
+    "draftName":"shelter-service-gap-note.txt",
+    "titleField":"gapCategory","areaField":"district","statusField":"status","sourceField":"sourceUrl","verifiedField":"verifiedAt",
+    "maxAgeDays":14,"initialStatus":"community-reported",
+    "statuses":["draft","community-reported","authority-review","verified-update","withdrawn","unverified"],
+    "transitions":{"draft":["community-reported","unverified"],"community-reported":["authority-review","withdrawn"],"authority-review":["verified-update","withdrawn"],"verified-update":["withdrawn"],"unverified":["authority-review"],"withdrawn":[]},
+    "metricLabels":{"total":"Local reports","unverified":"Unverified reports","stale":"Stale source records","awaitingAuthority":"Awaiting review","withdrawn":"Withdrawn"},
+    "duplicateKeys":["district","facilityType","gapCategory","observationDate"],
+    "exportFields":["localReference","district","facilityType","gapCategory","accessImpact","observationDate","sourceUrl","verifiedAt","status"],
+    "fields":[
+      {"name":"district","label":"District / broad area","type":"text","required":true,"maxLength":100},
+      {"name":"facilityType","label":"Public facility type","type":"select","required":true,"options":["Public emergency shelter","Temporary relief centre"]},
+      {"name":"gapCategory","label":"Observable service gap","type":"select","required":true,"options":["Accessible sanitation unavailable","Registration instructions unclear","Published closure notice needs review"]},
+      {"name":"accessImpact","label":"Non-sensitive access impact","type":"textarea","required":true,"maxLength":180},
+      {"name":"observationDate","label":"Date observed","type":"date","required":true},
+      {"name":"publicSummary","label":"Neutral public summary","type":"textarea","required":true,"maxLength":250},
+      {"name":"sourceUrl","label":"Official source URL, if available","type":"url","required":false,"maxLength":500},
+      {"name":"verifiedAt","label":"Last checked date","type":"date","required":false},
+      {"name":"status","label":"Local review status","type":"select","required":true,"options":["draft","community-reported","authority-review","verified-update","withdrawn","unverified"]}
+    ],
+    "initialRecords":shelterGapFixtures,
+    "disclaimer":"No occupancy or security information is collected. Community reports are unverified until reviewed by an authorised agency. No report is submitted."
+  },
+  "domainRules": domainRules
 },
   checklist: [], steps: [], scenarios: [], sourceHints: [],
 };
