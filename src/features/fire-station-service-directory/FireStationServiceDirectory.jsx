@@ -1,6 +1,10 @@
 import { useMemo, useState } from 'react';
 import { AlertCircle, ClipboardCheck, FileText, Plus, Search, ShieldCheck, Trash2 } from 'lucide-react';
 import { FEATURE, RECORD_STATUSES, buildPreparationNote, classifyRecord, filterRecords, summarizeRecords, validateRecord } from './model.js';
+import { PUBLIC_FIRE_SERVICE_TYPES, COVERAGE_REVIEW_DIMENSIONS, reviewCoverageAnswers, serviceTypeSearch, validateStationEntry, compareStationEntries } from './coverage-and-services.js';
+import { FIRE_SERVICE_SCENARIOS, findFireServiceScenarios, getFireServiceScenario, buildScenarioActionList } from './fire-service-scenarios.js';
+import { FIRE_SERVICE_ROUTES, routeFireServiceConcern, buildAuthorityEnquiry, validatePublicStationContact } from './authority-routing.js';
+import { SERVICE_DIRECTORY_QUALITY_CHECKS, scoreDirectoryQuality, buildDirectoryReviewSummary, createDirectoryRecord, directoryRecordWarnings, buildDirectoryCorrectionRequest } from './service-directory-planning.js';
 import './fire-station-service-directory.css';
 
 const EMPTY_RECORD = { title: '', jurisdiction: '', category: FEATURE.categories[0], sourceUrl: '', publicationDate: '', lastChecked: '', notes: '' };
@@ -18,6 +22,22 @@ export default function FireStationServiceDirectory() {
   const [notes, setNotes] = useState('');
   const [brief, setBrief] = useState('');
   const [feedback, setFeedback] = useState('');
+  const [serviceSearch, setServiceSearch] = useState('');
+  const [scenarioSearch, setScenarioSearch] = useState('');
+  const [selectedScenario, setSelectedScenario] = useState('response-time');
+  const [coverageAnswers, setCoverageAnswers] = useState({});
+  const [qualityAnswers, setQualityAnswers] = useState({});
+  const [stationEntry, setStationEntry] = useState({ stationName: '', authority: '', publicAddress: '', district: '', serviceType: '', sourceUrl: '', sourceDate: '', lastChecked: '' });
+  const [stationErrors, setStationErrors] = useState([]);
+  const [stationWarnings, setStationWarnings] = useState([]);
+  const [correctionNote, setCorrectionNote] = useState('');
+
+  const serviceResults = useMemo(() => serviceTypeSearch(serviceSearch), [serviceSearch]);
+  const scenarioResults = useMemo(() => findFireServiceScenarios(scenarioSearch), [scenarioSearch]);
+  const activeScenario = useMemo(() => getFireServiceScenario(selectedScenario), [selectedScenario]);
+  const coverageScore = useMemo(() => reviewCoverageAnswers(coverageAnswers), [coverageAnswers]);
+  const qualityScore = useMemo(() => scoreDirectoryQuality(qualityAnswers), [qualityAnswers]);
+
 
   const visibleRecords = useMemo(() => filterRecords(records, { query, category, status }), [records, query, category, status]);
   const summary = useMemo(() => summarizeRecords(records), [records]);
@@ -99,6 +119,73 @@ export default function FireStationServiceDirectory() {
       </section>
 
       <section className="civic-learn__panel" aria-labelledby="civic-learn-scenarios-title"><span className="civic-learn__kicker">05 · Common situations</span><h2 id="civic-learn-scenarios-title">Questions and safe next steps</h2><div className="civic-learn__scenario-grid">{FEATURE.scenarios.map((item) => <article key={item.title}><h3>{item.title}</h3><p>{item.detail}</p></article>)}</div></section>
+      <section className="civic-learn__panel">
+        <span className="civic-learn__kicker">06 · Public service catalogue</span>
+        <h2>Separate fire service information by purpose</h2>
+        <p className="civic-learn__muted">This catalogue defines what belongs in a public directory and what must remain unknown or private unless the authority explicitly publishes it.</p>
+        <label>Search public service types<input value={serviceSearch} onChange={(event) => setServiceSearch(event.target.value)} placeholder="Education, inspection, emergency contact..." /></label>
+        <div className="civic-learn__scenario-grid">{serviceResults.map((item) => <article key={item.id}><h3>{item.title}</h3><h4>Public fields</h4><ul>{item.publicFields.map((field) => <li key={field}>{field}</li>)}</ul><h4>Disclosure boundaries</h4><ul>{item.exclusions.map((field) => <li key={field}>{field}</li>)}</ul></article>)}</div>
+      </section>
+
+      <section className="civic-learn__panel">
+        <span className="civic-learn__kicker">07 · Station record quality</span>
+        <h2>Validate a public station record</h2>
+        <p className="civic-learn__muted">Use only details from an official public source. Response times, staffing and live availability are not inferred or stored.</p>
+        <form className="civic-learn__form" onSubmit={(event) => {
+          event.preventDefault();
+          const nextErrors = validateStationEntry(stationEntry);
+          setStationErrors(nextErrors);
+          if (!nextErrors.length) {
+            const record = createDirectoryRecord(stationEntry);
+            setStationWarnings(directoryRecordWarnings(record));
+            setCorrectionNote(buildDirectoryCorrectionRequest(record, 'Please confirm that this public record is current.'));
+          }
+        }}>
+          <label>Station name<input value={stationEntry.stationName} onChange={(event) => setStationEntry((current) => ({ ...current, stationName: event.target.value }))} /></label>
+          <label>Fire authority<input value={stationEntry.authority} onChange={(event) => setStationEntry((current) => ({ ...current, authority: event.target.value }))} /></label>
+          <label>Public address / locality<input value={stationEntry.publicAddress} onChange={(event) => setStationEntry((current) => ({ ...current, publicAddress: event.target.value }))} /></label>
+          <label>District / jurisdiction<input value={stationEntry.district} onChange={(event) => setStationEntry((current) => ({ ...current, district: event.target.value }))} /></label>
+          <label>Service type<input value={stationEntry.serviceType} onChange={(event) => setStationEntry((current) => ({ ...current, serviceType: event.target.value }))} /></label>
+          <label>Official source URL<input type="url" value={stationEntry.sourceUrl} onChange={(event) => setStationEntry((current) => ({ ...current, sourceUrl: event.target.value }))} /></label>
+          <label>Source publication date<input type="date" value={stationEntry.sourceDate} onChange={(event) => setStationEntry((current) => ({ ...current, sourceDate: event.target.value }))} /></label>
+          <label>Last checked<input type="date" value={stationEntry.lastChecked} onChange={(event) => setStationEntry((current) => ({ ...current, lastChecked: event.target.value }))} /></label>
+          <button className="civic-learn__primary" type="submit">Validate station record</button>
+        </form>
+        {stationErrors.length > 0 && <ul className="civic-learn__errors" role="alert">{stationErrors.map((item) => <li key={item}>{item}</li>)}</ul>}
+        {stationWarnings.length > 0 && <div className="civic-learn__notice"><div><strong>Record quality warnings</strong><ul>{stationWarnings.map((item) => <li key={item}>{item}</li>)}</ul></div></div>}
+        {correctionNote && <div className="civic-learn__brief"><pre>{correctionNote}</pre></div>}
+      </section>
+
+      <section className="civic-learn__panel">
+        <span className="civic-learn__kicker">08 · Coverage review</span>
+        <h2>Check whether a public directory entry is complete</h2>
+        <div className="civic-learn__metrics"><div><strong>{coverageScore.percentage}%</strong><span>Coverage review</span></div><div><strong>{coverageScore.completed}</strong><span>Checks complete</span></div><div><strong>{coverageScore.outstanding.length}</strong><span>Outstanding</span></div></div>
+        <div className="civic-learn__checklist">{COVERAGE_REVIEW_DIMENSIONS.map((item) => <label key={item.id}><input type="checkbox" checked={Boolean(coverageAnswers[item.id])} onChange={(event) => setCoverageAnswers((current) => ({ ...current, [item.id]: event.target.checked }))} /><span><strong>{item.label}</strong><small>{item.question}</small></span></label>)}</div>
+      </section>
+
+      <section className="civic-learn__panel">
+        <span className="civic-learn__kicker">09 · Scenario navigator</span>
+        <h2>Find a safe next step for a directory question</h2>
+        <label>Search scenarios<input value={scenarioSearch} onChange={(event) => setScenarioSearch(event.target.value)} placeholder="Address, duplicate, response time, training..." /></label>
+        <label>Scenario<select value={selectedScenario} onChange={(event) => setSelectedScenario(event.target.value)}>{scenarioResults.map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}</select></label>
+        {activeScenario && <div className="civic-learn__scenario-grid"><article><h3>First check</h3><p>{activeScenario.firstCheck}</p><h3>Safe next step</h3><p>{activeScenario.safeNextStep}</p></article><article><h3>Do not</h3><p>{activeScenario.doNot}</p><ul>{buildScenarioActionList(activeScenario).map((item) => <li key={item}>{item}</li>)}</ul></article></div>}
+      </section>
+
+      <section className="civic-learn__panel">
+        <span className="civic-learn__kicker">10 · Authority routing</span>
+        <h2>Choose the appropriate public enquiry route</h2>
+        <div className="civic-learn__scenario-grid">{FIRE_SERVICE_ROUTES.map((route) => <article key={route.id}><h3>{route.title}</h3><p><strong>Office:</strong> {route.office}</p><p><strong>Channel:</strong> {route.channel}</p><p>{route.note}</p></article>)}</div>
+        <p><strong>Emergency reminder:</strong> {routeFireServiceConcern({ category: 'emergency', immediateDanger: true }).note}</p>
+      </section>
+
+      <section className="civic-learn__panel">
+        <span className="civic-learn__kicker">11 · Directory quality review</span>
+        <h2>Review completeness and public-source quality</h2>
+        <div className="civic-learn__metrics"><div><strong>{qualityScore.percentage}%</strong><span>Quality checks</span></div><div><strong>{qualityScore.completed}</strong><span>Completed</span></div><div><strong>{qualityScore.outstanding.length}</strong><span>Outstanding</span></div></div>
+        <div className="civic-learn__checklist">{SERVICE_DIRECTORY_QUALITY_CHECKS.map((item) => <label key={item.id}><input type="checkbox" checked={Boolean(qualityAnswers[item.id])} onChange={(event) => setQualityAnswers((current) => ({ ...current, [item.id]: event.target.checked }))} /><span><strong>{item.label}</strong><small>{item.why}</small></span></label>)}</div>
+        <div className="civic-learn__brief"><pre>{buildDirectoryReviewSummary(qualityAnswers)}</pre></div>
+      </section>
+
       <section className="civic-learn__panel civic-learn__privacy"><h2>Privacy and responsible use</h2><ul>{FEATURE.privacy.map((item) => <li key={item}>{item}</li>)}</ul><h3>Official discovery sources</h3><ul>{FEATURE.sources.map((item) => <li key={item}>{item}</li>)}</ul><p>Always verify current rules, service availability, forms and jurisdiction with the responsible authority. This workspace is not an official government portal.</p></section>
     </main>
   );
