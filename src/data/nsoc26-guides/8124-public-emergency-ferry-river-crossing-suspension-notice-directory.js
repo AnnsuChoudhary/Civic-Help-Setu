@@ -1,3 +1,5 @@
+import * as domainRules from '../../features/nsoc26-8124-ferry/domainRules.js';
+import { ferryFixtures } from '../../features/nsoc26-8124-ferry/domainFixtures.js';
 export default {
   id: '8124-public-emergency-ferry-river-crossing-suspension-notice-directory',
   title: '[NSOC26][level3][feature] Public emergency ferry and river crossing suspension notice directory',
@@ -209,7 +211,42 @@ export default {
   ],
   "exportName": "ferry-crossing-notice-enquiry",
   "liveFeedConnected": false,
-  "initialNotices": []
+  "initialNotices": [],
+  "domainWorkflow": {
+    "domainKey":"ferry-crossing",
+    "tabLabel":"Ferry and river crossing notices",
+    "title":"Public ferry and river crossing suspension notice directory",
+    "description":"Review authority-published route suspensions, reopening notices, crossing points and source freshness without recommending unofficial alternatives.",
+    "boundary":"Do not use unofficial boats, unmarked landings or unsafe alternative crossings. A reopening notice does not establish current navigability or safety. No live vessel feed is connected.",
+    "formTitle":"Add a public ferry notice",
+    "recordsHeading":"Local ferry notice register",
+    "searchPlaceholder":"Search route, crossing point or operator",
+    "draftTitle":"Ferry suspension notice review",
+    "exportName":"ferry-crossing-notice-register.csv",
+    "draftName":"ferry-crossing-notice-note.txt",
+    "titleField":"routeName","areaField":"district","statusField":"status","sourceField":"sourceUrl","verifiedField":"verifiedAt",
+    "maxAgeDays":3,"initialStatus":"draft",
+    "statuses":["draft","source-check","authority-review","suspended","reopened","withdrawn","unverified"],
+    "transitions":{"draft":["source-check","unverified"],"source-check":["authority-review","unverified"],"authority-review":["suspended","reopened","withdrawn"],"suspended":["reopened","withdrawn"],"reopened":["suspended","withdrawn"],"unverified":["source-check"],"withdrawn":[]},
+    "metricLabels":{"total":"Route notices","stale":"Stale notices","unverified":"Unverified","suspended":"Suspended","reopened":"Reopening notices"},
+    "duplicateKeys":["district","routeName","crossingPoint","noticePublishedAt"],
+    "exportFields":["localReference","district","routeName","operator","crossingPoint","noticeType","noticePublishedAt","sourceUrl","verifiedAt","status"],
+    "fields":[
+      {"name":"district","label":"District / broad river area","type":"text","required":true,"maxLength":100},
+      {"name":"routeName","label":"Public ferry route name","type":"text","required":true,"maxLength":120},
+      {"name":"operator","label":"Operator as named by authority","type":"text","required":true,"maxLength":120},
+      {"name":"crossingPoint","label":"Public crossing / landing point","type":"text","required":true,"maxLength":120},
+      {"name":"noticeType","label":"Notice type","type":"select","required":true,"options":["Temporary suspension notice","Reopening notice","Community suspension report"]},
+      {"name":"noticePublishedAt","label":"Notice publication / observation date","type":"date","required":true},
+      {"name":"publicSummary","label":"Neutral notice summary","type":"textarea","required":true,"maxLength":240},
+      {"name":"sourceUrl","label":"Official source URL","type":"url","required":false,"maxLength":500},
+      {"name":"verifiedAt","label":"Last checked date","type":"date","required":false},
+      {"name":"status","label":"Local review status","type":"select","required":true,"options":["draft","source-check","authority-review","suspended","reopened","withdrawn","unverified"]}
+    ],
+    "initialRecords":ferryFixtures,
+    "disclaimer":"No vessel tracking, crossing clearance or safety assessment is provided. Check current instructions from the ferry/river authority."
+  },
+  "domainRules": domainRules
 },
   checklist: [], steps: [], scenarios: [], sourceHints: [],
 };
