@@ -1,4 +1,4 @@
-{
+export default {
   "id": "marriage-certificate-appointment-preparation-guide",
   "title": "[NSOC26][level2][feature] Marriage certificate appointment preparation guide",
   "summary": "A citizen guide to marriage certificate appointment preparation, with official appointment or application preparation, evidence prompts and practical follow-up steps.",
@@ -325,4 +325,4 @@
     ]
   },
   "lastReviewed": "Confirm the current local procedure before acting."
-}
+};
