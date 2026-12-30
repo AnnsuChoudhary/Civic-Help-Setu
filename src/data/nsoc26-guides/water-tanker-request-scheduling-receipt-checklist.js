@@ -1,4 +1,4 @@
-{
+export default {
   "id": "water-tanker-request-scheduling-receipt-checklist",
   "title": "[NSOC26][level2][feature] Water tanker request scheduling and receipt checklist",
   "summary": "A practical guide to municipal water tanker request scheduling, safe verification, reporting details and checking the authority's response.",
@@ -325,4 +325,4 @@
     ]
   },
   "lastReviewed": "Re-check the official authority homepage before using any service link."
-}
+};
