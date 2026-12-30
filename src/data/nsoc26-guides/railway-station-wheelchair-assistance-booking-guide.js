@@ -1,4 +1,4 @@
-{
+export default {
   "id": "railway-station-wheelchair-assistance-booking-guide",
   "title": "[NSOC26][level2][feature] Railway station wheelchair assistance booking guide",
   "summary": "A citizen guide to checking station-specific wheelchair assistance, preparing journey information and following up when assistance is unavailable or delayed.",
@@ -329,4 +329,4 @@
     ]
   },
   "lastReviewed": "Reconfirm station-specific availability and instructions before travel."
-}
+};
