@@ -13,6 +13,9 @@ describe('issue #8139 roadwork hazard feature integration', () => {
   it('registers a dedicated detail page in the NSOC26 guide catalogue', () => {
     expect(guide.pageComponent).toBe('EmergencyCivicResponseWorkspace');
     expect(config.issueId).toBe(8139);
+    expect(config.domainWorkflow.domainKey).toBe('roadwork');
+    expect(config.domainRules.validateEntry).toBe(domainRules.validateEntry);
+    expect(roadworkFixtures.length).toBeGreaterThanOrEqual(3);
     expect(config.reportFields.length).toBeGreaterThanOrEqual(5);
   });
   it('captures an approximate public area without asking for a home address', () => {
