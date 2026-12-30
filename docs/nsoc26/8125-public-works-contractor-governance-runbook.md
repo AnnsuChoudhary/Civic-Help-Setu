@@ -136,3 +136,7 @@ A production deployment requires an asset-owner source agreement, work-order int
 ## 14. Production limitations
 
 This prototype does not connect to procurement portals, contractor registries, work-order systems, asset GIS, repair dispatch or payment records. It does not adjudicate performance, issue a repair order or verify completion. A production release requires approved authority data, role-based backend controls, privacy review and a source correction process.
+
+## 15. Reviewer sign-off
+
+Before a record is presented as an authority-confirmed finding, verify the work-order source, asset owner, jurisdiction, notice date and current status. If any evidence is missing, keep the record as a resident observation or mark it unverified. Never convert an unresolved allegation into a public contractor-performance conclusion.
