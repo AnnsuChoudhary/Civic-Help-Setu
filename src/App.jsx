@@ -49,6 +49,7 @@ const SchoolMealContinuity = lazy(() => import('./features/school-meal-continuit
 const DomesticWorkerWelfareGuide = lazy(() => import('./pages/DomesticWorkerWelfareGuide'));
 const CitizenDataWallet = lazy(() => import('./pages/CitizenDataWallet'));
 
+const DisabilityPensionPaymentDelayWorkflow = lazy(() => import('./pages/DisabilityPensionPaymentDelayWorkflow'));
 const OldAgePensionLifeCertificateGuide = lazy(() => import('./pages/OldAgePensionLifeCertificateGuide'));
 const PublicHealthCentreMedicineComplaintTool = lazy(() => import('./pages/PublicHealthCentreMedicineComplaintTool'));
 const GovernmentBloodBankLicenceDirectory = lazy(() => import('./pages/GovernmentBloodBankLicenceDirectory'));
@@ -2052,6 +2053,7 @@ function AppRoot() {
                             <Route path="/language-preferences" element={<LanguagePreferenceSettings />} />
                             <Route path="/disability-research-fellowship-guide" element={<DisabilityResearchFellowshipGuide />} />
                             <Route path="/public-park-maintenance-directory" element={<PublicParkDirectory />} />
+                            <Route path="/disability-pension-payment-delay-workflow" element={<DisabilityPensionPaymentDelayWorkflow />} />
                             <Route path="/old-age-pension-life-certificate-guide" element={<OldAgePensionLifeCertificateGuide />} />
                             <Route path="/public-health-centre-medicine-complaint-tool" element={<PublicHealthCentreMedicineComplaintTool />} />
                             <Route path="/government-blood-bank-licence-directory" element={<GovernmentBloodBankLicenceDirectory />} />
