@@ -783,6 +783,7 @@ const EXPLORE_LINKS = [
   { to: '/translation-workspace', labelKey: 'nav.translationWorkspace', fallback: 'Translation Workspace', icon: KeyRound },
   { to: '/student-income-certificate-guide', label: 'Student Income Certificate Guide', icon: GraduationCap },
   { to: '/campus-road-safety', label: 'Student Road Safety and Traffic Hazard Reporting Near Institutions' },
+  { to: '/domestic-violence-protection-support', activeTarget: '/domestic-violence-protection-support', label: 'Domestic violence emergency support and protection order service navigator', icon: ShieldAlert },
   { to: '/first-time-voter-guide', label: 'Student Voter Registration and Electoral Literacy Guide for First-Time Voters' },
   { to: '/aadhaar-update', label: 'Student Aadhaar Update Appointment and Document Checklist' },
   { to: '/student-community-certificate-guide', label: 'Student Community Certificate Guide', icon: GraduationCap },
