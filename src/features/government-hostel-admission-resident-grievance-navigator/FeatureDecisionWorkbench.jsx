@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { ArrowRight, ClipboardCheck, ShieldAlert } from 'lucide-react';
 import { DECISION_WORKFLOW, assessWorkflowCase, buildWorkflowNote } from './feature-decision-workflow.js';
 import './feature-decision-workbench.css';
+import FeatureCaseReviewMatrix from './FeatureCaseReviewMatrix.jsx';
 const EMPTY = { locality: '', issueType: DECISION_WORKFLOW.issueTypes[0].value, observedDate: '', notes: '' };
 export default function FeatureDecisionWorkbench() {
  const [input,setInput]=useState(EMPTY),[review,setReview]=useState(null),[note,setNote]=useState(''),[checked,setChecked]=useState({});
