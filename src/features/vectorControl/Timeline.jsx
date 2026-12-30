@@ -1,4 +1,5 @@
-import { useState, useRef } from 'react';
+import { useContext, useState, useRef } from 'react';
+import { LanguageContext } from '../../context/LanguageContext';
 import { areas, citation, status, today } from './catalog';
 import {
   sites,
@@ -6,28 +7,32 @@ import {
   categories,
   evidence,
   defaultNote,
+  checklist,
+  assessments,
   cleanNote,
   entry,
   validate,
   recover,
   followUp,
   summary,
+  summaryBody,
 } from './history';
 import { privateImage, save } from './files';
 
-function Choice({ label, options, value, change }) {
+function Choice({ label, options, value, change, optionLabel = (option) => option }) {
   return (
     <label>
       {label}
       <select value={value} onChange={(e) => change(e.target.value)}>
         {options.map((option) => (
-          <option key={option}>{option}</option>
+          <option key={option} value={option}>{optionLabel(option)}</option>
         ))}
       </select>
     </label>
   );
 }
 export default function Timeline({ rows, reviews, area, place }) {
+  const t = useContext(LanguageContext)?.t || ((_, fallback) => fallback);
   const [site, select] = useState(sites[0]);
   const [logs, setLogs] = useState({});
   const [message, say] = useState('');
@@ -64,7 +69,7 @@ export default function Timeline({ rows, reviews, area, place }) {
   }
   return (
     <section className="vector-log" aria-label="Private site tracker">
-      <h2>Private site tracker</h2>
+      <h2>{t('vectorControl.tracker', 'Private site tracker')}</h2>
       <p>
         Use the same letter for each visit to one site. Only you need to know where it is. No names,
         phone numbers, addresses or case numbers. Entries stay in this page until cleared, reloaded
@@ -105,13 +110,14 @@ export default function Timeline({ rows, reviews, area, place }) {
       {areas[area] && (
         <Site
           key={key + generation}
-          draft={logs[key] || { area, site, entries: [], note: defaultNote }}
+          draft={logs[key] || { area, site, entries: [], note: defaultNote, checks: [], assessment: assessments[0] }}
           update={(updated) => {
             setLogs((prev) => ({ ...prev, [key]: updated }));
             say('');
           }}
           rows={rows.filter((row) => row.area === area)}
           reviews={reviews}
+          t={t}
         />
       )}
       <div className="vector-controls">
@@ -146,7 +152,7 @@ export default function Timeline({ rows, reviews, area, place }) {
     </section>
   );
 }
-function Site({ draft, update, rows, reviews }) {
+function Site({ draft, update, rows, reviews, t }) {
   const [form, change] = useState(entry);
   const [editing, edit] = useState(-1);
   const [notice, say] = useState('');
@@ -155,26 +161,15 @@ function Site({ draft, update, rows, reviews }) {
   const dateInput = useRef(null);
   const { entries, note } = draft;
   const references = rows.map((row) => citation(row, status(row, reviews[row.id]?.state)));
-  const text = summary(draft, references);
+  const generatedBody = summaryBody(draft);
+  const [editedBody, setEditedBody] = useState(null);
+  const bodyText = editedBody?.original === generatedBody ? editedBody.value : generatedBody;
+  const text = summary(draft, references, bodyText);
   const safe = cleanNote(note);
-  const ok = review === text && safe && entries.length > 0 && editing === -1;
-  const { days, advice } = followUp(entries);
-  const route = rows.find(
-    (row) =>
-      row.topic ===
-      (days > 1 ||
-      entries.some((e) =>
-        [
-          'Inspection requested',
-          'Source reduction requested',
-          'Acknowledgement received',
-          'Closure reported',
-          'Action reported',
-        ].includes(e.kind),
-      )
-        ? 'Follow-up'
-        : 'Report'),
-  );
+  const bodySafe = Boolean(bodyText.trim()) && cleanNote(bodyText, 16000);
+  const ok = review === text && safe && bodySafe && editing === -1;
+  const { days, advice, topic } = followUp(entries);
+  const route = rows.find((row) => row.topic === topic);
   function reset() {
     edit(-1);
     change(entry());
@@ -183,7 +178,7 @@ function Site({ draft, update, rows, reviews }) {
   function commit() {
     try {
       const updated = validate([...entries.filter((_, i) => i !== editing), form]);
-      update({ ...draft, entries: updated });
+      update({ ...draft, entries: updated, assessment: assessments[0] });
       say(editing === -1 ? 'Event recorded privately.' : 'Event corrected.');
       reset();
     } catch (error) {
@@ -234,6 +229,7 @@ function Site({ draft, update, rows, reviews }) {
             <Choice
               label="Event"
               options={events}
+              optionLabel={(kind) => kind === 'Fogging requested' ? t('vectorControl.fogging', kind) : kind}
               value={form.kind}
               change={(v) => field('kind', v)}
             />
@@ -276,7 +272,7 @@ function Site({ draft, update, rows, reviews }) {
                 <button
                   aria-label={'Remove event ' + (i + 1)}
                   onClick={() => {
-                    update({ ...draft, entries: entries.filter((_, j) => j !== i) });
+                    update({ ...draft, entries: entries.filter((_, j) => j !== i), assessment: assessments[0] });
                     reset();
                     say('Event removed.');
                   }}
@@ -319,6 +315,23 @@ function Site({ draft, update, rows, reviews }) {
             </div>
           )}
         </details>
+        <fieldset>
+          <legend>{t('vectorControl.checklist', 'Preparation checklist')}</legend>
+          {Object.entries(checklist).map(([id, label]) => (
+            <label key={id}>
+              <input type="checkbox" checked={draft.checks.includes(id)} onChange={(e) => {
+                update({ ...draft, checks: e.target.checked ? [...draft.checks, id] : draft.checks.filter((key) => key !== id) });
+                confirm(false);
+              }} />
+              {label}
+            </label>
+          ))}
+        </fieldset>
+        <Choice label={t('vectorControl.assessment', 'Your assessment of the suggested follow-up')} options={assessments}
+          value={draft.assessment} change={(assessment) => { update({ ...draft, assessment }); confirm(false); }} />
+        {draft.assessment === 'Disputed by resident' && <p>Correct the timeline or describe your concern in the follow-up request. Your assessment stays in the private summary. To request a maintainer review of the suggestion, <a
+          href="https://github.com/GoldRay19/Civic-Help-Setu/issues/new?title=Vector-control%20follow-up%20classification"
+          target="_blank" rel="noopener noreferrer">open a project issue (public GitHub page)</a>. Describe the sequence using invented dates and a site letter. Keep private evidence on your device.</p>}
         <label>
           Edit follow-up request
           <textarea
@@ -333,18 +346,30 @@ function Site({ draft, update, rows, reviews }) {
         </label>
         {!safe && <p role="alert">Remove personal details or credentials before saving.</p>}
       </div>
-      {entries.length > 0 && safe && (
+      {(entries.length > 0 || draft.checks.length > 0) && safe && (
         <>
-          <pre>{text}</pre>
+          <details>
+            <summary>{t('vectorControl.editSummary', 'Edit summary wording')}</summary>
+            <label>Text for the printed or downloaded summary
+              <textarea rows={8} maxLength={16000} value={bodyText} onChange={(e) => {
+                setEditedBody({ original: generatedBody, value: e.target.value });
+                confirm(false);
+              }} onCopy={(e) => { if (!ok) e.preventDefault(); }} />
+            </label>
+            <p>Your citations stay attached. Changing a timeline or checklist regenerates the wording. The JSON draft saves the structured entries.</p>
+            {!bodySafe && <p role="alert">Enter a summary and remove identifying details before sharing.</p>}
+          </details>
+          <pre onCopy={(e) => { if (!ok) { e.preventDefault(); say('Review the summary before copying.'); } }}>{text}</pre>
           <label>
             <input
               type="checkbox"
               checked={ok}
-              disabled={editing !== -1}
+              disabled={editing !== -1 || !bodySafe}
               onChange={(e) => confirm(e.target.checked ? text : false)}
             />
             I reviewed this site summary and can safely save it.
           </label>
+          <button disabled={!ok} onClick={() => window.print()}>{t('vectorControl.print', 'Print summary')}</button>
           <button disabled={!ok} onClick={() => save(text, 'site-summary.txt', 'text/plain')}>
             Download summary
           </button>
@@ -352,7 +377,7 @@ function Site({ draft, update, rows, reviews }) {
             disabled={!ok}
             onClick={() =>
               save(
-                JSON.stringify({ ...draft, version: 1, references }),
+                JSON.stringify({ ...draft, version: 2, references }),
                 'site-draft.json',
                 'application/json',
               )

@@ -1,0 +1,57 @@
+.erb-shell {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(.75rem, 3vw, 2rem);
+  color: var(--text-main, #182235);
+}
+.erb-shell h1 { font-size: clamp(1.65rem, 4vw, 2.5rem); line-height: 1.2; }
+.erb-kicker { font-weight: 700; }
+.erb-panel, .erb-callout, .erb-project {
+  border: 1px solid #9aabba;
+  border-radius: .65rem;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+.erb-panel, .erb-project { background: var(--surface-main, #fff); }
+.erb-callout { background: #eaf3ff; color: #193658; }
+.erb-warning { color: #8c2912; font-weight: 650; }
+.erb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: .8rem; align-items: end; }
+.erb-grid label, .erb-actions label { display: flex; flex-direction: column; gap: .3rem; font-weight: 600; }
+.erb-shell input:not([type=checkbox]), .erb-shell select, .erb-shell button {
+  font: inherit;
+  border: 1px solid #78899c;
+  border-radius: .35rem;
+  min-height: 2.6rem;
+  padding: .45rem .65rem;
+  color: inherit;
+  background: var(--surface-main, #fff);
+  max-width: 100%;
+}
+.erb-shell button { cursor: pointer; font-weight: 650; margin: .35rem .25rem .35rem 0; }
+.erb-shell button:disabled { cursor: not-allowed; opacity: .65; }
+.erb-shell :focus-visible { outline: 3px solid #1769aa; outline-offset: 2px; }
+.erb-table-wrap { overflow-x: auto; }
+.erb-shell table { width: 100%; border-collapse: collapse; text-align: left; }
+.erb-shell caption { text-align: left; font-weight: 700; padding: .5rem 0; }
+.erb-shell th, .erb-shell td { border: 1px solid #a8b5c4; padding: .65rem; vertical-align: top; min-width: 9rem; overflow-wrap: anywhere; }
+.erb-shell th { background: #eaf0f6; color: #182235; }
+.erb-shell blockquote { margin: .6rem 0; padding-left: .7rem; border-left: 3px solid #50789d; }
+.erb-shell blockquote footer { font-size: .88rem; }
+.erb-actions { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; }
+.erb-compact table, .erb-compact tbody, .erb-compact tr, .erb-compact td { display: block; }
+.erb-compact thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.erb-compact td { min-width: 0; border: 0; }
+.erb-compact td::before { content: attr(data-label) " · "; font-weight: 700; }
+.erb-compact tr { border: 1px solid #a8b5c4; margin: .6rem 0; }
+@media (max-width: 600px) {
+  .erb-panel, .erb-project { padding: .65rem; }
+  .erb-actions { align-items: stretch; flex-direction: column; }
+}
+@media (prefers-contrast: more) {
+  .erb-panel, .erb-project, .erb-shell td, .erb-shell th { border-width: 2px; }
+}
+@media print {
+  .erb-shell button, .erb-grid, .erb-actions { display: none; }
+  .erb-table-wrap { overflow: visible; }
+  .erb-shell th, .erb-shell td { min-width: 0; }
+}
