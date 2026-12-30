@@ -759,6 +759,7 @@ const EXPLORE_LINKS = [
   { to: '/ward-budget', labelKey: 'nav.wardBudget', fallback: 'Ward Budget & Deliberation', icon: Users },
   { to: '/public-hearing-roleplay-studio', labelKey: 'nav.publicHearingRoleplayStudio', fallback: 'Public Hearing Roleplay Studio', icon: Scale },
   { to: '/federated-data', labelKey: 'nav.federatedData', fallback: 'Federated Civic Data', icon: Database },
+  { to: '/community-health-cluster-referral', activeTarget: '/community-health-cluster-referral', label: 'Community disease-cluster reporting and public health authority referral workflow', icon: Activity },
   { to: '/open-contracting', labelKey: 'nav.openContracting', fallback: 'Procurement Red Flags', icon: ShieldAlert },
   { to: '/municipal-contract-monitor', labelKey: 'nav.municipalContractMonitor', fallback: 'Municipal Contract Monitor', icon: FileText },
   { to: '/road-safety', labelKey: 'nav.roadSafety', fallback: 'Road Safety Blackspots', icon: AlertTriangle },
