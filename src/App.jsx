@@ -22,6 +22,7 @@ import RouteErrorBoundary from './components/common/RouteErrorBoundary';
 import RouteMetadata from './components/RouteMetadata';
 import { ServiceCardSkeletonGrid } from './components/ServiceCardSkeleton';
 const StudentCompetitiveExamFeeReimbursementFinder = lazy(() => import('./pages/StudentCompetitiveExamFeeReimbursementFinder'));
+const EmergencyBloodDonationNavigator = lazy(() => import('./features/emergency-blood-donation/EmergencyBloodDonationNavigator'));
 const StudentCoachingAttendanceContinuityGuide = lazy(() => import('./pages/StudentCoachingAttendanceContinuityGuide'));
 const StudentCoachingCentreTransferGuide = lazy(() => import('./pages/StudentCoachingCentreTransferGuide'));
 const ResearchFellowshipCertificateGuide = lazy(() => import('./pages/ResearchFellowshipCertificateGuide'));
@@ -775,6 +776,7 @@ function AppRoot() {
                             <Route path="/bereavement-planner" element={<BereavementPlanner />} />
                             <Route path="/public-consultation-workspace" element={<ConsultationWorkspace />} />
                             <Route path="/assistive-device-lifecycle" element={<DeviceNavigator />} />
+                            <Route path="/emergency-blood-donation" element={<EmergencyBloodDonationNavigator />} />
                             <Route path="/services" element={<Suspense fallback={<ServicesFallback />}><Services /></Suspense>} />
                             <Route path="/guides/student-deposit-refund" element={<StudentDepositRefundTracker />} />
                             <Route path="/guides/senior-citizen-maintenance-tribunal" element={<SeniorCitizenTribunalPreparation />} />
