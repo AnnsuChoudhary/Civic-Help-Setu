@@ -55,6 +55,7 @@ const WildlifeRescueRoutingGuidePage = lazy(() => import('./pages/WildlifeRescue
 const PatientMedicalRecordRequestPage = lazy(() => import('./pages/PatientMedicalRecordRequestPage'));
 const HospitalGrievanceEscalationGuidePage = lazy(() => import('./pages/HospitalGrievanceEscalationGuidePage'));
 const BloodBankLicenceSourceGuidePage = lazy(() => import('./pages/BloodBankLicenceSourceGuidePage'));
+const BurialCremationContinuity = lazy(() => import('./features/burial-cremation-continuity/BurialCremationContinuity'));
 const ElectricityMeterTestingGuidePage = lazy(() => import('./pages/ElectricityMeterTestingGuidePage'));
 const ElectricityConnectionNavigatorPage = lazy(() => import('./pages/ElectricityConnectionNavigatorPage'));
 const PlasticProducerResponsibilityGuidePage = lazy(() => import('./pages/PlasticProducerResponsibilityGuidePage'));
@@ -920,6 +921,7 @@ function AppRoot() {
                             <Route path="/ward-budget/:id" element={<WardBudgetWorkspace />} />
                             <Route path="/digital-twin" element={<CivicWorkflowDigitalTwinWorkspace />} />
                             <Route path="/eligibility-compare" element={<EligibilityCompareWorkspacePage />} />
+                            <Route path="/burial-cremation-continuity" element={<BurialCremationContinuity />} />
                             <Route path="/compare-jurisdictions" element={<JurisdictionRequirementComparisonPage />} />
                             <Route path="/student-support/police-character-certificate" element={<StudentPoliceCharacterCertificateGuidePage />} />
                             <Route path="/jurisdiction-comparison" element={<JurisdictionRequirementComparisonPage />} />

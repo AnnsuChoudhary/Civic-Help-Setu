@@ -647,6 +647,7 @@ const EXPLORE_LINKS = [
   { to: '/bus-depot-lost-property-claim-guide', label: 'Public Bus Depot Lost Property Claim and Follow-up', icon: BusFront },
   { to: '/school-transfer-guide', label: 'School Transfer & Equivalence', icon: GraduationCap },
   { to: '/exam-accommodation-planner', label: 'Exam Accommodation Planner', icon: FileText },
+  { to: '/burial-cremation-continuity', activeTarget: '/burial-cremation-continuity', label: 'Emergency burial and cremation public service continuity information guide', icon: HeartHandshake },
   { to: '/women-disability-support', labelKey: 'nav.womenDisabilitySupport', fallback: 'Women & Disability Support', icon: HeartHandshake },
   { to: '/college-migration-eligibility-guide', label: 'College Migration Eligibility Guide', icon: BookOpen },
   { to: '/skill-training-assessment-result-recheck-guide', label: 'Government Skill Training Assessment Recheck and Result Correction', icon: GraduationCap },
