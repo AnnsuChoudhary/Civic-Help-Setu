@@ -1,4 +1,4 @@
-{
+export default {
   "id": "trade-licence-renewal-reminder-document-checklist",
   "title": "[NSOC26][level2][feature] Trade licence renewal reminder and document checklist",
   "summary": "A practical guide to trade licence renewal, official record checks, document preparation and resolving common portal or payment issues.",
