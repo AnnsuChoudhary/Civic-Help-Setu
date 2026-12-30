@@ -1,0 +1,84 @@
+/* Ordered application guidance should read as distinct, connected steps. */
+.next-step-guide__list {
+  display: grid;
+  gap: 0.85rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: application-step;
+}
+.next-step-guide__item {
+  min-width: 0;
+  padding: clamp(0.9rem, 2.2vw, 1.2rem);
+  border: 1px solid var(--border-main);
+  border-radius: 0.85rem;
+  background: var(--glass-bg-subtle);
+  overflow-wrap: anywhere;
+}
+.next-step-guide__step-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.next-step-guide__step-number {
+  display: inline-flex;
+  flex: 0 0 2rem;
+  width: 2rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--accent-main);
+  border-radius: 50%;
+  color: var(--accent-main);
+  background: var(--accent-light);
+  font-weight: 800;
+  line-height: 1;
+}
+.next-step-guide__step-title-row {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  min-width: 0;
+  padding-block: 0.2rem;
+}
+.next-step-guide__step-title {
+  min-width: 0;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.next-step-guide__step-description {
+  margin: 0.7rem 0 0 2.75rem;
+  max-width: 78ch;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.next-step-guide__action,
+.next-step-guide__confirmation-note {
+  margin-inline-start: 2.75rem;
+}
+.next-step-guide__confirmation-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  line-height: 1.5;
+}
+.next-step-guide__confirmation-note svg {
+  flex: 0 0 auto;
+  margin-top: 0.2rem;
+}
+@media (max-width: 560px) {
+  .next-step-guide__step-description,
+  .next-step-guide__action,
+  .next-step-guide__confirmation-note {
+    margin-inline-start: 0;
+  }
+  .next-step-guide__step-header { gap: 0.55rem; }
+  .next-step-guide__step-number { flex-basis: 1.8rem; width: 1.8rem; height: 1.8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .next-step-guide__item { scroll-behavior: auto; transition: none; }
+}

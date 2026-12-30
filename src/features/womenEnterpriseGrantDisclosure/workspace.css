@@ -1,0 +1,28 @@
+.weg { max-width: 70rem; margin: auto; padding: 1rem; color: #183441; background: #edf4f6; line-height: 1.6; overflow-wrap: anywhere; }
+.weg :is(header,section,article) { min-width: 0; background: white; border: 1px solid #a7bac3; border-radius: .65rem; padding: clamp(.8rem, 2vw, 1.5rem); margin-block: 1rem; }
+.weg header { border-top: .4rem solid #145566; }
+.weg h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); }
+.weg h2 { font-size: 1.45rem; }
+.weg h3 { font-size: 1.15rem; }
+.weg label { display: block; font-weight: 600; margin-block: .6rem; }
+.weg :is(input:not([type=checkbox]),select,button) { font: inherit; box-sizing: border-box; min-height: 2.75rem; max-width: 100%; padding: .5rem; border: 1px solid #526c7a; border-radius: .35rem; color: inherit; background: white; }
+.weg :is(input:not([type=checkbox]),select) { display: block; width: 100%; }
+.weg input[type=checkbox] { accent-color: #145566; width: 1.2rem; height: 1.2rem; vertical-align: middle; }
+.weg button { color: white; background: #145566; cursor: pointer; margin: .3rem .5rem .3rem 0; white-space: normal; }
+.weg button:disabled { color: #45535c; background: #e5eaed; cursor: default; }
+.weg a, .weg summary { color: #075778; text-decoration: underline; }
+.weg summary { cursor: pointer; padding: .5rem 0; }
+.weg :focus-visible { outline: 3px solid #a33c00; outline-offset: 3px; }
+.weg-grid,.weg-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap: .75rem; }
+.weg-cards { grid-template-columns: repeat(auto-fit,minmax(min(100%,20rem),1fr)); }
+.weg-cards article { margin: 0; }
+.weg fieldset { min-width: 0; border: 1px solid #a7bac3; }
+.weg dt { font-weight: 700; }
+.weg dd { margin: 0 0 .6rem; }
+.weg-warning { background: #fff3d9; color: #673800; padding: .6rem; }
+.weg pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+@media print {
+  body:has(.weg) :is(header,nav,footer,aside),
+  .weg > :not(.weg-plan), .weg-plan > :not(.weg-print) { display: none !important; }
+  .weg,.weg-plan,.weg-print { background: white; color: black; border: 0; padding: 0; }
+}

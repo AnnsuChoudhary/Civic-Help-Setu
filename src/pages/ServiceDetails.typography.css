@@ -12,3 +12,41 @@
   .service-details__responsive-content :where(p, li, dd) { line-height: 1.68; }
 }
 @media (prefers-reduced-motion: reduce) { .service-details__responsive-content * { scroll-behavior: auto !important; } }
+
+
+/* Keep civic process illustrations and their explanations visually connected. */
+.service-details__responsive-content figure {
+  min-width: 0;
+  max-width: 100%;
+  margin: clamp(1rem, 2.5vw, 1.5rem) 0;
+}
+.service-details__responsive-content figure > :where(img, svg, picture) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+.service-details__responsive-content figure > figcaption {
+  display: block;
+  max-width: 76ch;
+  margin: 0.55rem auto 0;
+  padding: 0.45rem 0.75rem;
+  border-inline-start: 3px solid var(--accent-main);
+  border-radius: 0 0.35rem 0.35rem 0;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.service-details__responsive-content figure > figcaption strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+@media (max-width: 600px) {
+  .service-details__responsive-content figure > figcaption {
+    margin-top: 0.45rem;
+    padding-inline: 0.6rem;
+    font-size: 0.82rem;
+  }
+}
