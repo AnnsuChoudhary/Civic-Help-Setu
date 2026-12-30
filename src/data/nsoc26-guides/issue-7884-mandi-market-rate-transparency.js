@@ -1,5 +1,6 @@
 export default {
   id: '7884',
+  pageComponent: 'MandiMarketRateWorkspace',
   title: 'Public Mandi Market Rate Source and Update Transparency Page',
   summary: 'Understand where mandi prices come from, how to verify the market/commodity/date and how to distinguish the market observation date from the portal retrieval time. This guide does not publish invented or live price values.',
   focus: 'AGMARKNET and e-NAM expose wholesale market information. A reported minimum, modal or maximum price is not a retail price, a guaranteed sale price or a prediction. Always inspect the market, commodity, variety, unit, arrivals and observation date before comparing figures.',
