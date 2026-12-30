@@ -1,4 +1,4 @@
-{
+export default {
   "id": "aadhaar-mobile-number-update-appointment-guide",
   "title": "[NSOC26][level2][feature] Aadhaar mobile number update appointment guide",
   "summary": "A privacy-conscious guide to Aadhaar mobile number update appointment, official status checks, appointment preparation and responding to requests from the competent authority.",
