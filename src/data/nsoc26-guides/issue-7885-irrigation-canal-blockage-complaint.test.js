@@ -16,4 +16,20 @@ describe('issue 7885 irrigation canal blockage guide', () => {
     expect(labels).not.toMatch(/Aadhaar|OTP|password|bank account/i);
     expect(guide.sourceHints.join(' ')).toMatch(/jalshakti-dowr.gov.in/);
   });
+
+  it('keeps checklist identifiers unique and report prompts actionable', () => {
+    const ids = guide.checklist.map((item) => item.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(guide.checklist.every((item) => item.label.trim() && item.detail.trim())).toBe(true);
+  });
+  it('validates workflow field uniqueness and select option availability', () => {
+    const fields = guide.workflow.fields;
+    expect(new Set(fields.map((field) => field.name)).size).toBe(fields.length);
+    expect(fields.filter((field) => field.type === 'select').every((field) => field.options?.length >= 2)).toBe(true);
+    expect(guide.workflow.nextSteps.length).toBeGreaterThanOrEqual(4);
+  });
+  it('provides official source starting points', () => {
+    expect(guide.sourceHints.every((hint) => /https?:\/\//.test(hint))).toBe(true);
+  });
+
 });
