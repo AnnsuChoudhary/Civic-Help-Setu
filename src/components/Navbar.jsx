@@ -751,6 +751,7 @@ const EXPLORE_LINKS = [
   { to: '/vaccination-record-correction', label: 'Vaccination Record Correction', icon: BookOpen },
   { to: '/track', labelKey: 'nav.track', fallback: 'Track Status', icon: Settings },
   { to: '/civic-works', labelKey: 'nav.civicWorks', fallback: 'Ward Public Works', icon: Users },
+  { to: '/essential-medicine-stockout-referrals', activeTarget: '/essential-medicine-stockout-referrals', label: 'Essential medicine stockout reporting and public facility referral directory', icon: Pill },
   { to: '/micro-volunteer-board', activeTarget: '/micro-volunteer', labelKey: 'nav.microVolunteer', fallback: 'Micro-Volunteer Board', icon: ClipboardList },
   { to: '/public-projects', label: 'Public Project Timeline', icon: Building2 },
   { to: '/site-diary-investigator', labelKey: 'nav.siteDiaryInvestigator', fallback: 'Site Diary Investigator', icon: ClipboardList },

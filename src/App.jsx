@@ -74,6 +74,7 @@ const DisabilityPensionPaymentTracker = lazy(() => import('./pages/DisabilityPen
 const DisabilityMarriageAssistanceGuide = lazy(() => import('./pages/DisabilityMarriageAssistanceGuide'));
 const AccessibleSchoolTransportAllowanceNavigator = lazy(() => import('./pages/AccessibleSchoolTransportAllowanceNavigator'));
 const SpeechHearingCommunicationFacilityFinder = lazy(() => import('./pages/SpeechHearingCommunicationFacilityFinder'));
+const EssentialMedicineStockoutReferrals = lazy(() => import('./features/essential-medicine-stockout-referrals/EssentialMedicineStockoutReferrals'));
 const LanguagePreferenceSettings = lazy(() => import('./pages/LanguagePreferenceSettings'));
 const DisabilityResearchFellowshipGuide = lazy(() => import('./pages/DisabilityResearchFellowshipGuide'));
 const DisabilityScholarshipFinder = lazy(() => import('./pages/DisabilityScholarshipFinder'));
@@ -1024,6 +1025,7 @@ function AppRoot() {
                             <Route path="/standpost-repair" element={<WaterStandpostRepairWorkspace />} />
                             <Route path="/student-support/first-time-voter-guide" element={<StudentFirstTimeVoterGuidePage />} />
                             <Route path="/complaint-evidence" element={<ComplaintEvidenceOrganizerPage />} />
+                            <Route path="/essential-medicine-stockout-referrals" element={<EssentialMedicineStockoutReferrals />} />
 
                             <Route path="/flood-planner" element={<UpFloodRoutePlanner />} />
                             <Route path="/flood-checklist" element={<FloodPreparednessChecklistPage />} />
