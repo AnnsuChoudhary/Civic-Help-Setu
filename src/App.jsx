@@ -84,6 +84,7 @@ const MunicipalPropertyDemolitionInventory = lazy(() => import('./features/nsoc2
 const UtilityBillCorrectionWorkspace = lazy(() => import('./pages/UtilityBillCorrectionWorkspace'));
 const DisabilityPensionVerificationWorkspace = lazy(() => import('./pages/DisabilityPensionVerificationWorkspace'));
 const VikaasDayCareCentreFinder = lazy(() => import('./pages/VikaasDayCareCentreFinder'));
+const AmbulanceHospitalReferral = lazy(() => import('./features/ambulance-hospital-referral/AmbulanceHospitalReferral'));
 const SahyogiCaregiverSupportDirectory = lazy(() => import('./pages/SahyogiCaregiverSupportDirectory'));
 const StudentDocumentAttestationWorkspace = lazy(() => import('./pages/StudentDocumentAttestationWorkspace'));
 const SeniorCitizenHomeVisitWorkspace = lazy(() => import('./pages/SeniorCitizenHomeVisitWorkspace'));
@@ -1094,6 +1095,7 @@ function AppRoot() {
                             <Route path="/services/exam-accommodation-planner" element={<ExamAccommodationPlannerPage />} />
                             <Route path="/women-disability-support" element={<WomenDisabilitySupportDirectory />} />
                             <Route path="/services/women-disability-support" element={<WomenDisabilitySupportDirectory />} />
+                            <Route path="/ambulance-hospital-referral" element={<AmbulanceHospitalReferral />} />
                             <Route path="/workplace-accommodation" element={<WorkplaceAccommodation />} />
                             <Route path="/disability-grievance-navigator" element={<DisabilityGrievanceNavigatorPage />} />
                             <Route path="/services/disability-grievance-navigator" element={<DisabilityGrievanceNavigatorPage />} />
