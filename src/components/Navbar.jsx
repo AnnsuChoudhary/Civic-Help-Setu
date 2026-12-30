@@ -619,6 +619,7 @@ const EXPLORE_LINKS = [
   { to: '/up-heatwave-relief', labelKey: 'nav.heatwaveRelief', fallback: 'UP Heatwave & Cooling Map', icon: Sun },
   { to: '/heatwave-action-dashboard', labelKey: 'nav.heatwaveActionDashboard', fallback: 'Heatwave Action Dashboard', icon: Sun },
   { to: '/school-transfer-certificate-follow-up', label: 'School Transfer Certificate Follow Up', icon: BookOpen },
+  { to: '/exam-disruption-support', activeTarget: '/exam-disruption-support', label: 'Emergency public examination disruption, student support and document recovery navigator', icon: GraduationCap },
   { to: '/learn/heat-equity-detective', labelKey: 'nav.heatEquityDetective', fallback: 'Heat Equity Detective', icon: Trees },
   { to: '/water-quality', label: 'Water Quality Register', icon: Droplets },
   { to: '/public-water-sample-collection-request-guide', label: 'Public Drinking Water Supply Complaint Sample Collection Request', icon: Droplets },
