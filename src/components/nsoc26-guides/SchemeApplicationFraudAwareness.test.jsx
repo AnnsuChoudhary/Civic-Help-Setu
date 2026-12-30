@@ -33,4 +33,22 @@ describe('SchemeApplicationFraudAwareness', () => {
     fireEvent.click(screen.getByLabelText(guide.checklist[0].label));
     expect(screen.getByText('13%')).toBeTruthy();
   });
+
+  it('searches and opens a structured fraud warning pattern', () => {
+    render(<SchemeApplicationFraudAwareness guide={guide} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Fraud pattern library' }));
+    expect(screen.getByText(/Showing 96 of 96 patterns/)).toBeTruthy();
+    fireEvent.change(screen.getByLabelText('Search warning patterns'), { target: { value: 'OTP' } });
+    expect(screen.getByText(/Showing 8 of 96 patterns/)).toBeTruthy();
+    fireEvent.click(screen.getAllByRole('button', { name: /OTP or PIN request/ })[0]);
+    expect(screen.getByText(/Verification steps/)).toBeTruthy();
+  });
+  it('classifies a suspicious claim and provides exposure guidance', () => {
+    render(<SchemeApplicationFraudAwareness guide={guide} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Fraud pattern library' }));
+    fireEvent.change(screen.getByLabelText('Describe only what happened'), { target: { value: 'A caller asks for an OTP and urgent fee' } });
+    expect(screen.getByText('OTP or PIN request')).toBeTruthy();
+    fireEvent.click(screen.getByLabelText('An OTP was shared'));
+    expect(screen.getByText(/Contact the relevant account provider/)).toBeTruthy();
+  });
 });
