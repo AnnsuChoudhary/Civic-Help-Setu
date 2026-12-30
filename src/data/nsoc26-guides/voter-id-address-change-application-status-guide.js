@@ -1,4 +1,4 @@
-{
+export default {
   "id": "voter-id-address-change-application-status-guide",
   "title": "[NSOC26][level2][feature] Voter ID address change and application status guide",
   "summary": "A citizen guide to voter ID address change and application status, with official appointment or application preparation, evidence prompts and practical follow-up steps.",
@@ -325,4 +325,4 @@
     ]
   },
   "lastReviewed": "Confirm the current local procedure before acting."
-}
+};
