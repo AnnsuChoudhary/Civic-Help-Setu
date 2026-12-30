@@ -1,5 +1,6 @@
 export default {
   id: '7883',
+  pageComponent: 'FieldGuideWorkspace',
   title: 'Farm Machinery Subsidy Application Document Checklist',
   summary: 'Prepare to check current farm machinery assistance and submit through the official central or state agriculture channel. The guide separates applicant, machine, scheme-year and document checks and never assumes a subsidy amount or approval.',
   focus: 'Farm machinery assistance is implemented through central and state arrangements. Eligibility, eligible equipment, application windows, beneficiary contribution, subsidy ceilings, approved dealers and payment steps can change by scheme year and state. Verify the current state circular and portal before buying machinery or paying anyone.',
