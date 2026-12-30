@@ -1,3 +1,5 @@
+import * as domainRules from '../../features/nsoc26-8121-transport-fare/domainRules.js';
+import { transportFareFixtures } from '../../features/nsoc26-8121-transport-fare/domainFixtures.js';
 export default {
   id: '8121-emergency-public-transport-fare-overcharging-stranded-passenger-grievance-workflow',
   title: '[NSOC26][level3][feature] Emergency public transport fare overcharging and stranded passenger grievance workflow',
@@ -223,7 +225,44 @@ export default {
   ],
   "exportName": "transport-fare-passenger-grievance",
   "liveFeedConnected": false,
-  "initialNotices": []
+  "initialNotices": [],
+  "domainWorkflow": {
+    "domainKey":"transport-fare",
+    "tabLabel":"Fare comparison and grievance",
+    "title":"Emergency transport fare overcharging and stranded passenger grievance workflow",
+    "description":"Compare a cited published fare with a passenger-reported amount and prepare an authority enquiry without making a legal overcharge finding or processing a refund.",
+    "boundary":"A numeric difference is only a potential discrepancy. This tool does not determine a legal overcharge, validate a ticket, guarantee a refund or collect passenger identity. Sample records are synthetic.",
+    "formTitle":"Prepare a non-identifying fare enquiry",
+    "recordsHeading":"Local fare comparison register",
+    "searchPlaceholder":"Search district, route or operator",
+    "draftTitle":"Public transport fare grievance preparation",
+    "exportName":"transport-fare-review-register.csv",
+    "draftName":"transport-fare-grievance-note.txt",
+    "titleField":"route","areaField":"district","statusField":"status","sourceField":"sourceUrl","verifiedField":"verifiedAt",
+    "maxAgeDays":30,"initialStatus":"draft",
+    "statuses":["draft","fare-check","authority-review","grievance-prepared","refund-requested","refund-confirmed","withdrawn","unverified"],
+    "transitions":{"draft":["fare-check","unverified"],"fare-check":["authority-review","grievance-prepared"],"authority-review":["grievance-prepared","refund-requested","withdrawn"],"grievance-prepared":["refund-requested","withdrawn"],"refund-requested":["refund-confirmed","withdrawn"],"refund-confirmed":[],"unverified":["fare-check"],"withdrawn":[]},
+    "metricLabels":{"total":"Fare records","stale":"Stale sources","unverified":"Unverified","potentialDifferences":"Potential fare differences","withdrawn":"Withdrawn"},
+    "duplicateKeys":["district","operator","route","journeyDate"],
+    "exportFields":["localReference","district","operator","route","journeyDate","issueType","publishedFare","chargedFare","fareCurrency","fareSource","sourceUrl","verifiedAt","status"],
+    "fields":[
+      {"name":"district","label":"District / broad area","type":"text","required":true,"maxLength":100},
+      {"name":"operator","label":"Public transport operator","type":"text","required":true,"maxLength":120},
+      {"name":"route","label":"Route / service identifier","type":"text","required":true,"maxLength":120},
+      {"name":"journeyDate","label":"Journey date","type":"date","required":true},
+      {"name":"issueType","label":"Grievance category","type":"select","required":true,"options":["Fare amount differs from published source","Passenger stranded after service disruption","Published fare notice needs review"]},
+      {"name":"publishedFare","label":"Published fare amount, if sourced","type":"text","required":false,"maxLength":20},
+      {"name":"chargedFare","label":"Passenger-reported amount charged","type":"text","required":false,"maxLength":20},
+      {"name":"fareCurrency","label":"Currency code","type":"text","required":true,"maxLength":3},
+      {"name":"fareSource","label":"Published fare source title","type":"text","required":false,"maxLength":120},
+      {"name":"sourceUrl","label":"Official fare/source URL","type":"url","required":false,"maxLength":500},
+      {"name":"verifiedAt","label":"Last checked date","type":"date","required":false},
+      {"name":"status","label":"Local grievance status","type":"select","required":true,"options":["draft","fare-check","authority-review","grievance-prepared","refund-requested","refund-confirmed","withdrawn","unverified"]}
+    ],
+    "initialRecords":transportFareFixtures,
+    "disclaimer":"No passenger identity, ticket ID or payment account is collected. The tool does not adjudicate overcharging or process refunds."
+  },
+  "domainRules": domainRules
 },
   checklist: [], steps: [], scenarios: [], sourceHints: [],
 };
