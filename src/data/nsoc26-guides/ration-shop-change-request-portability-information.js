@@ -1,4 +1,4 @@
-{
+export default {
   "id": "ration-shop-change-request-portability-information",
   "title": "[NSOC26][level2][feature] Ration shop change request and portability information",
   "summary": "A citizen guide to ration shop change request and portability, with local eligibility checks, official request preparation and status follow-up.",
@@ -325,4 +325,4 @@
     ]
   },
   "lastReviewed": "Confirm current State/UT instructions before acting."
-}
+};
