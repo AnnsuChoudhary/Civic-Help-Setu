@@ -838,6 +838,7 @@ const EXPLORE_LINKS = [
   { to: '/anti-ragging-support', label: 'Student Anti-Ragging Complaint and Support Route Finder' },
   { to: '/government-college-anti-ragging-navigator', labelKey: 'nav.governmentCollegeAntiRaggingNavigator', fallback: 'Government College Anti-Ragging Navigator', icon: ShieldAlert },
   { to: '/university-grievance-ombudsperson', label: 'University Student Grievance & Ombudsperson Tracker', icon: GraduationCap },
+  { to: '/ambulance-hospital-referral', activeTarget: '/ambulance-hospital-referral', label: 'Emergency ambulance access and public hospital referral information directory', icon: Ambulance },
   { to: '/university-affiliation-monitor', label: 'University Affiliation & Course Intake Monitor', icon: GraduationCap },
   { to: '/abc-credit-transfer', label: 'Student Academic Bank of Credits (ABC) Account and Credit Transfer Guide' },
   { to: '/student-record-mismatch', label: 'Student Name and Date-of-Birth Record Mismatch Resolution Guide' },
