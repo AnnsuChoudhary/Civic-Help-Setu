@@ -1,8 +1,9 @@
 /**
  * @file engine.js
  * @description Pure deterministic workflow engine for Groundwater Extraction Permission
- * and Borewell Compliance Guide (#6876): source freshness evaluation, 4-tier jurisdiction
- * routing, validation, checklist filtering, safe export/import, and non-determination guards.
+ * and Borewell Compliance Guide (#6856 / #6876): source freshness evaluation, 4-tier
+ * jurisdiction routing, validation, checklist filtering, safe export/import, and
+ * non-determination guards.
  */
 
 import {
@@ -304,7 +305,6 @@ export function resolveJurisdictionRouting(
     }
   }
 
-  // Determine high-level informational routing outcome (never a legal determination!)
   let outcomeCode = 'verify_exemption_or_permission';
   let outcomeLabel = 'Verify Exemption or Permission Requirement Officially';
   let outcomeSummary =

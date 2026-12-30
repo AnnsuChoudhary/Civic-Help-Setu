@@ -2,7 +2,10 @@
  * @file privacy.js
  * @description Data minimization, PII/secret redaction, official HTTPS URL validation,
  * CSV formula-injection neutralization, and public-vs-private payload allow-listing
- * for the Groundwater Extraction Permission and Borewell Compliance Guide (#6876).
+ * for the Groundwater Extraction Permission and Borewell Compliance Guide (#6856 / #6876).
+ *
+ * Reuses repository-wide helpers in src/utils/dataMinimization.js and
+ * src/utils/safeContent.js, adding groundwater-specific identifier redaction.
  */
 
 import { minimizeForExternal, stripUrlForSharing } from '../../utils/dataMinimization.js';
@@ -16,19 +19,22 @@ const EXTRA_GROUNDWATER_PATTERNS = [
   // OTP / PIN / passcode values
   [/\b(?:otp|pin|passcode)\s*[:=-]?\s*\d{4,8}\b/gi, '[REDACTED_OTP]'],
   // Indian drilling rig / vehicle registration numbers (e.g., KA 01 AB 1234, MH-12-DE-4567)
-  [/\b[A-Z]{2}[\s-]?\d{2}[\s-]?[A-Z]{1,2}[\s-]?\d{4}\b/gi, '[REDACTED_VEHICLE_OR_RIG]'],
+  [/\b[A-Z]{2}[\s-]?\d{2}[\s-]?[A-Z]{1,3}[\s-]?\d{4}\b/gi, '[REDACTED_VEHICLE_OR_RIG]'],
   // Bank IFSC codes
   [/\b[A-Z]{4}0[A-Z0-9]{6}\b/gi, '[REDACTED_IFSC]'],
   // UPI handles
-  [/\b[A-Za-z0-9._-]{2,}@(?:ok(?:axis|hdfcbank|icici|sbi)|ybl|upi|ibl|paytm)\b/gi, '[REDACTED_UPI]'],
-  // House, flat, plot, door, survey, khasra, khata numbers
   [
-    /\b(?:house|flat|apt|apartment|door|plot|survey|khasra|khata|gat|h\.?no\.?|s\.?no\.?)\s*[:#-]?\s*[A-Za-z0-9/-]{1,16}\b/gi,
+    /\b[A-Za-z0-9._-]{2,}@(?:ok(?:axis|hdfcbank|icici|sbi)|ybl|upi|ibl|paytm|axl)\b/gi,
+    '[REDACTED_UPI]',
+  ],
+  // House, flat, plot, door, survey, khasra, khata, ward/holding numbers
+  [
+    /\b(?:house|flat|apt|apartment|door|ward\s*house|h\.?no\.?|s\.?no\.?|khasra|khata|khatauni|survey|gat|gata|plot|dag|holding|patta)\s*(?:no\.?|number|#)?\s*[:=-]?\s*[A-Za-z0-9/-]{1,24}\b/gi,
     '[REDACTED_PROPERTY_ID]',
   ],
   // Groundwater NOC / Borewell / Rig / RTI / Grievance / Board application IDs
   [
-    /\b(?:NOC|CGWA|CGWB|KGWA|UPGWD|GSDA|DJB|CMWSSB|WALTA|RIG|BW|RTI|APP|CMP|COMP)[-/][A-Z0-9/-]{3,}\b/gi,
+    /\b(?:NOC|CGWA|CGWB|BHUNEER|NOCAP|SGWA|KGWA|UPGWD|SWID|GSDA|PWRDA|HWRA|DJB|CMWSSB|WALTA|RIG|BW|RTI|APP|CMP|COMP)[-/][A-Z0-9/-]{3,}\b/gi,
     '[REDACTED_REF]',
   ],
   // Bank account numbers with labels
@@ -38,21 +44,35 @@ const EXTRA_GROUNDWATER_PATTERNS = [
     /(?<!\d)-?\d{1,3}\.\d{2,}\s*[°]?\s*[NSns]?\s*[,;/]\s*-?\d{1,3}\.\d{2,}\s*[°]?\s*[EWew]?(?!\d)/g,
     '[REDACTED_LOCATION]',
   ],
-  // Standalone 8+ digit identifiers (utility meter numbers, consumer IDs, etc.)
+  // Standalone 8-18 digit identifiers (utility meter numbers, consumer IDs, etc.)
   [/(?<!\d)\d{8,18}(?!\d)/g, '[REDACTED_NUMBER]'],
 ];
+
+const SENSITIVE_HINT_RE =
+  /\[REDACTED_(?:EMAIL|PHONE|AADHAAR|PAN|ID|REF|LOCATION|SECRET|OTP|VEHICLE|VEHICLE_OR_RIG|IFSC|UPI|NUMBER|ACCOUNT|PROPERTY_ID|LAND_ID|ADDRESS_ID|PERMIT_REF)\]/;
 
 /**
  * Strips markup, secrets, personal identifiers, property/survey numbers,
  * coordinates, and application reference IDs from free-text inputs.
  */
 export function redactGroundwaterNote(value, { max = 800, multiline = true } = {}) {
-  const cleaned = sanitizePlainText(value, { max: max * 2, multiline });
+  if (value === null || value === undefined) return '';
+  const cleaned = sanitizePlainText(String(value), { max: max * 2, multiline });
   let redacted = minimizeForExternal(cleaned);
   for (const [pattern, replacement] of EXTRA_GROUNDWATER_PATTERNS) {
     redacted = redacted.replace(pattern, replacement);
   }
   return redacted.trim().slice(0, max);
+}
+
+/**
+ * Alias for compliance log redaction.
+ */
+export function redactGroundwaterText(value, options = {}) {
+  return redactGroundwaterNote(value, {
+    max: options.max ?? 1000,
+    multiline: options.multiline ?? true,
+  });
 }
 
 /**
@@ -93,12 +113,32 @@ export function detectSensitivePatterns(value) {
 }
 
 /**
+ * Returns true if the input contained sensitive patterns that were scrubbed.
+ */
+export function detectAndRedactGroundwaterText(value, options) {
+  const original = sanitizePlainText(String(value ?? ''), {
+    max: (options?.max ?? 1000) * 2,
+    multiline: options?.multiline ?? true,
+  });
+  const redacted = redactGroundwaterText(original, options);
+  return {
+    text: redacted,
+    wasRedacted: SENSITIVE_HINT_RE.test(redacted) && redacted !== original,
+  };
+}
+
+/**
  * Allows strictly HTTPS URLs with no embedded credentials or dangerous protocols.
  */
 export function safeHttpsUrl(value) {
-  const normalized = safeHttpUrl(value);
-  if (!normalized || !normalized.startsWith('https://')) return '';
-  return normalized;
+  const checked = safeHttpUrl(value);
+  if (!checked) return '';
+  try {
+    const parsed = new URL(checked);
+    return parsed.protocol === 'https:' ? parsed.href : '';
+  } catch {
+    return '';
+  }
 }
 
 /**
@@ -132,9 +172,37 @@ export function safeShareableHttpsUrl(value) {
  * Neutralizes CSV formula injection (`=`, `+`, `-`, `@`, tab, CR) and quotes cell.
  */
 export function escapeCsvCell(value) {
-  const str = String(value ?? '');
-  const safe = /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
-  return `"${safe.replace(/"/g, '""')}"`;
+  const raw = sanitizePlainText(String(value ?? ''), { max: 2000, multiline: false });
+  const formulaSafe = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+  return `"${formulaSafe.replaceAll('"', '""')}"`;
+}
+
+/**
+ * Sanitizes a local compliance log entry before persistence.
+ */
+export function sanitizeComplianceLogEntry(entry) {
+  const labelResult = detectAndRedactGroundwaterText(entry?.label || '', {
+    max: 100,
+    multiline: false,
+  });
+  const notesResult = detectAndRedactGroundwaterText(entry?.notes || '', {
+    max: 500,
+    multiline: true,
+  });
+  return {
+    entry: {
+      id: sanitizePlainText(String(entry?.id || ''), { max: 80, multiline: false }),
+      label: labelResult.text,
+      stateCode: sanitizePlainText(String(entry?.stateCode || ''), { max: 16, multiline: false }),
+      useCategory: sanitizePlainText(String(entry?.useCategory || ''), { max: 60, multiline: false }),
+      category: sanitizePlainText(String(entry?.category || ''), { max: 40, multiline: false }),
+      status: sanitizePlainText(String(entry?.status || ''), { max: 40, multiline: false }),
+      dueDate: sanitizePlainText(String(entry?.dueDate || ''), { max: 16, multiline: false }),
+      notes: notesResult.text,
+      createdAt: sanitizePlainText(String(entry?.createdAt || ''), { max: 40, multiline: false }),
+    },
+    wasRedacted: labelResult.wasRedacted || notesResult.wasRedacted,
+  };
 }
 
 /**
@@ -154,7 +222,11 @@ export const CORRECTION_ISSUE_TYPES = [
  * Guarantees private notes, case labels, checklist progress, owner identity,
  * and exact location/coordinates can never leak into public views or issue drafts.
  */
-export function buildPublicSourceCorrectionPayload(input = {}, catalogSources = [], reportedOn = '2026-12-29') {
+export function buildPublicSourceCorrectionPayload(
+  input = {},
+  catalogSources = [],
+  reportedOn = '2026-12-29',
+) {
   const errors = [];
   const recordId = sanitizePlainText(String(input.recordId ?? ''), { max: 80, multiline: false });
   const issueType = sanitizePlainText(String(input.issueType ?? ''), { max: 60, multiline: false });
@@ -209,7 +281,8 @@ export function buildPublicSourceCorrectionPayload(input = {}, catalogSources = 
       sanitizedSummary,
       sourceUrlChecked: sourceUrlChecked || safeShareableHttpsUrl(source.url) || 'none_provided',
       reportedOn: sanitizePlainText(String(reportedOn), { max: 16, multiline: false }),
-      privacyNote: 'Personal identifiers, case notes, and coordinates are excluded from this public report.',
+      privacyNote:
+        'Personal identifiers, case notes, and coordinates are excluded from this public report.',
     },
   };
 }
