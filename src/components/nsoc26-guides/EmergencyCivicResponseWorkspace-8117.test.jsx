@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import guide from '../../data/nsoc26-guides/8117-emergency-fuel-supply-interruption-essential-service-priority-information-hub.js';
 import { validateIncidentFields, validateNoticeRecord, getWorkspaceAvailability } from './emergencyCivicResponseEngine';
+import { fuelSupplyFixtures } from '../../features/nsoc26-8117-fuel/domainFixtures';
+import * as domainRules from '../../features/nsoc26-8117-fuel/domainRules';
 const config=guide.workspaceConfig;
 describe('issue #8117 fuel / LPG information workflow',()=>{
  it('registers the dedicated guide in the catalogue',()=>{expect(guide.pageComponent).toBe('EmergencyCivicResponseWorkspace');expect(config.issueId).toBe(8117);});
