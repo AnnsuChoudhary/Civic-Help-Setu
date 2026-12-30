@@ -124,3 +124,47 @@ The future service must enforce role checks on the server. A client-side hidden 
 | Privacy | Sensitive-data checks and no public identity fields |
 | Tests | Engine tests and issue-specific configuration assertions |
 | Documentation | Source ownership, update process, limitations and production boundary |
+
+## Specialist roadwork notice and ownership register
+
+The specialist tab provides a source-backed register for worksite notices, road ownership, work-order references and reopening/withdrawal history. It complements the resident report preparation form; it does not inspect a site or determine whether an excavation is safe.
+
+### Ownership and jurisdiction
+
+The road surface, excavation permit and utility work may belong to different authorities. A municipality may maintain a road while a water, sewer, electricity or telecom utility performs an excavation under a separate permit. A contractor name does not prove the contractor is the competent grievance authority.
+
+The record therefore requires a road/utility owner category and an official source. If ownership is not confirmed, the item remains in review. The page does not invent an office, contractor contact or complaint number.
+
+### Notice lifecycle
+
+- **Active:** a source record states that work is active; this is not a safety finding.
+- **Suspended:** a source says work is suspended; the hazard may still remain.
+- **Reopened:** an authority notice states a road segment has reopened; users must confirm the exact segment and current instructions.
+- **Withdrawn:** the notice is withdrawn and must not be treated as current.
+- **Unknown:** the source does not establish the current state.
+- **Stale/unverified:** the source date or URL cannot support a current claim.
+
+### Safe report preparation
+
+Residents should remain outside the worksite and away from traffic. The form accepts only broad public location details and a short observation visible from a safe public place. It does not require a photograph, GPS coordinate, vehicle plate, home address or private phone number.
+
+### Maintainer source checklist
+
+1. Confirm the road classification and asset owner.
+2. Identify whether the work is a road project or utility excavation.
+3. Obtain the authority-published notice or public work-order reference.
+4. Confirm the exact segment and dates covered by the notice.
+5. Record the last human verification date.
+6. Check for a later suspension, reopening or withdrawal notice.
+7. Preserve the earlier notice when a new notice supersedes it.
+8. Keep unverified community claims separate from official status.
+9. Never describe a site as safe based on a reopening notice.
+10. Publish a stale or unavailable state when the source cannot be checked.
+
+### Test coverage
+
+The issue-specific tests cover safe observation text, unsafe approach/entry instructions, private details, road-owner confirmation, duplicate reports, stale sources, withdrawn notices, reopening language and local-only draft disclaimers.
+
+### Production limitations
+
+The specialist module does not connect to road asset GIS, work permit systems, contractor registries, live traffic feeds or emergency dispatch. It does not verify an excavation, assess structural or utility safety, or submit a complaint. Production use requires approved asset-owner data, source ownership, backend audit controls, a safe correction workflow and privacy review.
