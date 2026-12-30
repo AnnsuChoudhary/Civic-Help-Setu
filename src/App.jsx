@@ -28,6 +28,7 @@ const ResearchFellowshipCertificateGuide = lazy(() => import('./pages/ResearchFe
 const FootpathObstructionComplaintGuide = lazy(() => import('./pages/FootpathObstructionComplaintGuide'));
 const PublicParkDirectory = lazy(() => import('./features/nsoc26-2842-public-parks/PublicParkDirectory'));
 const PublicLibraryAccessGuide = lazy(() => import('./pages/PublicLibraryAccessGuide'));
+const RationDistributionContinuity = lazy(() => import('./features/ration-distribution-continuity/RationDistributionContinuity'));
 const StreetVendorRenewalGuide = lazy(() => import('./pages/StreetVendorRenewalGuide'));
 const CremationGroundRulesGuide = lazy(() => import('./pages/CremationGroundRulesGuide'));
 const AssistiveDeviceRepairGuide = lazy(() => import('./pages/AssistiveDeviceRepairGuide'));
@@ -778,6 +779,7 @@ function AppRoot() {
                             <Route path="/services" element={<Suspense fallback={<ServicesFallback />}><Services /></Suspense>} />
                             <Route path="/guides/student-deposit-refund" element={<StudentDepositRefundTracker />} />
                             <Route path="/guides/senior-citizen-maintenance-tribunal" element={<SeniorCitizenTribunalPreparation />} />
+                            <Route path="/ration-distribution-continuity" element={<RationDistributionContinuity />} />
                             <Route path="/guides/education-loan-interest-subsidy" element={<EducationLoanInterestSubsidyChecker />} />
                             <Route path="/guides/death-registration-correction" element={<DeathRegistrationCorrectionGuide />} />
                             <Route path="/guides/student-fee-concession-renewal" element={<StudentFeeConcessionRenewalNavigator />} />

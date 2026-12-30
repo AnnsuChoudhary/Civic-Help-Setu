@@ -555,6 +555,7 @@ const EXPLORE_LINKS = [
   { to: '/disability-pension-payment-tracker', activeTarget: '/disability-pension-payment-tracker', label: 'Disability Pension Payment Tracker', icon: HeartPulse },
   { to: '/disability-marriage-assistance-guide', activeTarget: '/disability-marriage-assistance-guide', label: 'Disability Marriage Assistance Guide', icon: HeartHandshake },
   { to: '/accessible-school-transport-allowance', activeTarget: '/accessible-school-transport-allowance', label: 'Accessible School Transport & Escort Support', icon: BusFront },
+  { to: '/ration-distribution-continuity', activeTarget: '/ration-distribution-continuity', label: 'Emergency public ration distribution continuity and grievance navigator', icon: Store },
   { to: '/speech-hearing-support-finder', activeTarget: '/speech-hearing-support-finder', label: 'Speech, Hearing & Communication Support', icon: Accessibility },
   { to: '/disability-research-fellowship-guide', activeTarget: '/disability-research-fellowship-guide', label: 'Disability Research Fellowship Guide', icon: GraduationCap },
   { to: '/disability-scholarship-finder', activeTarget: '/disability-scholarship-finder', label: 'Disability Scholarship Finder', icon: GraduationCap },
