@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import './pension-payment-recovery-workspace.css';
+import { classifyPaymentProblem, validatePrivateNote } from './pension-payment-recovery-decision-rules.js';
 
 const STAGES = [
   { id: 'bank', title: 'Bank or channel trace', detail: 'Ask the bank or payment operator whether an instruction arrived, whether it was credited, and whether a return reason is available.' },
@@ -43,6 +44,8 @@ export default function PensionPaymentRecoveryWorkspace({ guide }) {
   const [message, setMessage] = useState('');
 
   const progress = Math.round((completed.length / STAGES.length) * 100);
+  const decision = useMemo(() => classifyPaymentProblem(issue), [issue]);
+  const noteReview = useMemo(() => validatePrivateNote(notes), [notes]);
   const plan = useMemo(() => [
     guide.title,
     '',
@@ -79,6 +82,10 @@ export default function PensionPaymentRecoveryWorkspace({ guide }) {
   }
 
   function copyPlan() {
+    if (!noteReview.safe) {
+      setMessage('Remove sensitive financial or identity information before copying this note.');
+      return;
+    }
     if (!navigator.clipboard?.writeText) {
       setMessage('Clipboard is unavailable in this browser. Use the download option instead.');
       return;
@@ -133,6 +140,7 @@ export default function PensionPaymentRecoveryWorkspace({ guide }) {
           </label>
         </div>
         <div className="ppr-guidance" role="status"><strong>Suggested first step</strong><p>{ISSUE_HINTS[issue]}</p></div>
+        <div className="ppr-decision"><h4>Suggested responsibility hand-off</h4><p><strong>First contact:</strong> {decision.firstContact}</p><p><strong>Next contact:</strong> {decision.nextContact}</p><p><strong>Classification:</strong> {decision.classification}</p><ul>{decision.questions.map((question) => <li key={question}>{question}</li>)}</ul><p className="ppr-muted">Confirm responsibility through current official channels. This is not a payment-status determination.</p></div>
       </section>
 
       <section className="ppr-card">
@@ -159,6 +167,7 @@ export default function PensionPaymentRecoveryWorkspace({ guide }) {
         <label className="ppr-notes-label">Private notes
           <textarea value={notes} maxLength={1200} onChange={(event) => setNotes(event.target.value)} placeholder="Record dates, office names and responses. Avoid sensitive identifiers." />
         </label>
+        {!noteReview.safe && <p className="ppr-privacy-warning" role="alert">Remove possible sensitive financial or identity information before copying this note.</p>}
         <div className="ppr-actions">
           <button type="button" onClick={() => setShowExport((value) => !value)}>{showExport ? 'Hide preparation note' : 'Preview preparation note'}</button>
           <button type="button" className="ppr-secondary" onClick={copyPlan}>Copy note</button>
