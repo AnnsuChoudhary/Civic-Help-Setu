@@ -1,11 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import guide from '../../data/nsoc26-guides/8138-emergency-water-tanker-schedule-supply-failure.js';
 import { validateIncidentFields, validateNoticeRecord, getWorkspaceAvailability } from './emergencyCivicResponseEngine';
+import { waterTankerFixtures } from '../../features/nsoc26-8138-water-tanker/domainFixtures';
+import * as domainRules from '../../features/nsoc26-8138-water-tanker/domainRules';
 const config = guide.workspaceConfig;
 describe('issue #8138 emergency workflow configuration', () => {
   it('registers the feature in the NSOC26 guide catalogue', () => {
     expect(guide.pageComponent).toBe('EmergencyCivicResponseWorkspace');
     expect(config.issueId).toBe(8138);
+    expect(config.domainWorkflow.domainKey).toBe('water-tanker');
+    expect(config.domainRules.validateEntry).toBe(domainRules.validateEntry);
+    expect(waterTankerFixtures.length).toBeGreaterThanOrEqual(3);
     expect(config.reportFields.length).toBeGreaterThanOrEqual(5);
   });
   it('requires jurisdiction-specific information without requesting identity data', () => {
