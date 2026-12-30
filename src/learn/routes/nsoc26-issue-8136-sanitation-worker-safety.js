@@ -1,0 +1,1 @@
+export default [{path:'nsoc26-sanitation-worker-safety-support',title:'Emergency sanitation worker safety and support',summary:'Prepare a privacy-safe worker safety or welfare enquiry.',load:()=>import('../../features/nsoc26Level3/issue-8136/Workspace.jsx')}];
