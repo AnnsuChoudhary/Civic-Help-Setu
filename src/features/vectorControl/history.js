@@ -13,6 +13,7 @@ export const events = [
   'Observed',
   'Inspection requested',
   'Source reduction requested',
+  'Fogging requested',
   'Acknowledgement received',
   'Visit reported',
   'Action reported',
@@ -27,11 +28,18 @@ export const evidence = [
   'Municipal reply',
   'Action record',
 ];
+export const checklist = {
+  dates: 'Check the dates and issue categories against your own notes.',
+  evidence: 'Check the evidence inventory and remove identifying details.',
+  destination: 'Check the official destination for this municipality.',
+  response: 'Compare any reported municipal action with the next observation.',
+};
+export const assessments = ['Unreviewed', 'Agrees with my notes', 'Disputed by resident'];
 export const defaultNote =
   'Please inspect the reported site, check the source of standing water and confirm any action taken.';
-export const cleanNote = (text) =>
+export const cleanNote = (text, maxLength = 800) =>
   typeof text === 'string' &&
-  text.length <= 800 &&
+  text.length <= maxLength &&
   !/(@|\d{5}|\b(?:otp|password|aadhaar)\b)/i.test(text) &&
   inspectStringForPII(text).clean;
 export const entry = () => ({
@@ -74,15 +82,22 @@ export function validate(entries) {
 }
 export function recover(data) {
   if (
-    data?.version !== 1 ||
+    ![1, 2].includes(data?.version) ||
+    typeof data.area !== 'string' ||
     !Object.hasOwn(areas, data.area) ||
     !sites.includes(data.site) ||
     !cleanNote(data.note) ||
     !Array.isArray(data.entries) ||
-    !data.entries.length
+    (data.version === 1 && !data.entries.length)
   )
     throw Error('Invalid site draft.');
-  return { area: data.area, site: data.site, note: data.note, entries: validate(data.entries) };
+  const checks = data.version === 1 ? [] : data.checks;
+  const assessment = data.version === 1 ? assessments[0] : data.assessment;
+  if (!Array.isArray(checks) || !checks.every((id) => typeof id === 'string' && Object.hasOwn(checklist, id)) ||
+      new Set(checks).size !== checks.length || !assessments.includes(assessment)) {
+    throw Error('Invalid checklist or assessment.');
+  }
+  return { area: data.area, site: data.site, note: data.note, entries: validate(data.entries), checks, assessment };
 }
 export function followUp(entries) {
   const sorted = ordered(entries);
@@ -94,11 +109,10 @@ export function followUp(entries) {
   );
   const clear = sorted.findLast((item) => item.kind === 'No standing water observed');
   let advice = 'Record what you observed, then request an inspection through the official channel.';
-  if (
-    sorted.some(
-      (item) => item.kind.includes('requested') || item.kind === 'Acknowledgement received',
-    )
-  )
+  const needsStatus = sorted.some(({ kind }) =>
+    kind.endsWith(' requested') || ['Acknowledgement received', 'Visit reported', 'Action reported', 'Closure reported'].includes(kind),
+  );
+  if (needsStatus)
     advice = 'Use the municipal status channel. Keep the official reference private.';
   if (closure)
     advice =
@@ -113,9 +127,9 @@ export function followUp(entries) {
       'No standing water was last observed. Keep the timeline for comparison. This is not verified resolution.';
   if (last && clear?.date === last)
     advice = 'Observations differ on the same date. Check the records before drawing conclusions.';
-  return { days, advice };
+  return { days, advice, topic: needsStatus || days > 1 ? 'Follow-up' : 'Report' };
 }
-export function summary(draft, references) {
+export function summaryBody(draft) {
   const { days, advice } = followUp(draft.entries);
   return [
     'Private municipal follow-up · unverified observations',
@@ -123,10 +137,13 @@ export function summary(draft, references) {
     'Prepared ' + today(),
     'Observation days · ' + days,
     ...ordered(draft.entries).map((e) => [e.date, e.category, e.kind, e.proof].join(' · ')),
-    advice,
+    'Suggested follow-up · ' + advice,
+    'Resident assessment · ' + (draft.assessment || assessments[0]),
     draft.note,
-    'Official references',
-    ...references,
-    'Nothing was filed by Civic Help Setu.',
+    'Preparation checklist',
+    ...Object.entries(checklist).map(([id, label]) => (draft.checks?.includes(id) ? '[x] ' : '[ ] ') + label),
   ].join('\n');
+}
+export function summary(draft, references, body = summaryBody(draft)) {
+  return [body, 'Official references', ...references, 'Nothing was filed by Civic Help Setu.'].join('\n');
 }
