@@ -114,7 +114,7 @@ export function redactSensitiveText(input) {
 }
 
 /**
- * Masks an acknowledgement or waiting-list-reference so only non-sensitive prefix
+ * Masks an acknowledgement or waiting-list/reference so only non-sensitive prefix
  * and trailing characters remain visible by default.
  * @param {string} rawRef
  * @returns {string}
