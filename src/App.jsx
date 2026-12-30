@@ -82,6 +82,7 @@ const HeritageSiteNavigator = lazy(() => import('./features/nsoc26-4883-public-h
 const EcourtsCauseListNavigator = lazy(() => import('./features/nsoc26-3260-ecourts-cause-list-navigator/components/EcourtsCauseListNavigator'));
 const MunicipalPropertyDemolitionInventory = lazy(() => import('./features/nsoc26-5230-public-municipal-property-demolition-inventory/components/DemolitionInventoryExplorer'));
 const UtilityBillCorrectionWorkspace = lazy(() => import('./pages/UtilityBillCorrectionWorkspace'));
+const MissingPersonFamilyAssistance = lazy(() => import('./features/missing-person-family-assistance/MissingPersonFamilyAssistance'));
 const DisabilityPensionVerificationWorkspace = lazy(() => import('./pages/DisabilityPensionVerificationWorkspace'));
 const VikaasDayCareCentreFinder = lazy(() => import('./pages/VikaasDayCareCentreFinder'));
 const SahyogiCaregiverSupportDirectory = lazy(() => import('./pages/SahyogiCaregiverSupportDirectory'));
@@ -1086,6 +1087,7 @@ function AppRoot() {
                             <Route path="/workplace-creche-access-complaints" element={<WorkplaceCrecheAccessWorkspace />} />
                             <Route path="/unclaimed-property-guide" element={<UnclaimedPropertyGuidePage />} />
                             <Route path="/services/unclaimed-property-guide" element={<UnclaimedPropertyGuidePage />} />
+                            <Route path="/missing-person-family-assistance" element={<MissingPersonFamilyAssistance />} />
                             <Route path="/school-transfer-guide" element={<SchoolTransferEquivalenceGuide />} />
                             <Route path="/services/school-transfer-guide" element={<SchoolTransferEquivalenceGuide />} />
                             <Route path="/school-continuity-planner" element={<SchoolContinuityPlannerPage />} />

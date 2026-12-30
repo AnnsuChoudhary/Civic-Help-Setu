@@ -799,6 +799,7 @@ const EXPLORE_LINKS = [
   { to: '/municipal-animal-birth-control-transparency-register', label: 'Transparency Register', icon: BookOpen },
   { to: '/municipal-abc-coverage-map', labelKey: 'nav.abcCoverageMap', fallback: 'ABC Coverage & Sterilization Map', icon: MapPin },
   { to: '/public-playground-equipment-safety-report', label: 'Public Playground Equipment Safety Report', icon: BookOpen },
+  { to: '/missing-person-family-assistance', activeTarget: '/missing-person-family-assistance', label: 'Missing person emergency reporting and family assistance service navigator', icon: Search },
   { to: '/public-street-tree-hazard-reporting', label: 'Public Street Tree Hazard Reporting', icon: BookOpen },
   { to: '/hostel-deposit-mess-billing', label: 'Student Hostel Deposit Refund and Mess Billing Complaint Guide' },
   { to: '/bus-stop-accessibility', label: 'Student Bus Stop and Last-Mile Accessibility Reporting Tool' },
