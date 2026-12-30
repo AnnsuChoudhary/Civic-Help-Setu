@@ -36,3 +36,73 @@ The department or agency that owns the road, water service, utility or public as
 
 ## Production limitations
 This PR adds a client-side preparation and review workflow. It does not connect to a government database, geocode a location, dispatch emergency services, submit a complaint, verify a contractor, determine service safety or persist an official status history. A production deployment requires authenticated backend services, privacy and retention controls, authority-approved feeds, security review and field validation.
+
+## Specialist schedule reconciliation module
+
+The specialist tab adds a second workflow alongside the general report preparation page. It is designed for comparing published schedule records, not tracking vehicles or estimating actual water availability.
+
+### Data fields and their meaning
+
+| Field | Use | Privacy / accuracy boundary |
+|---|---|---|
+| Service area | District, ward or broad public locality | Do not enter a household address |
+| Ward | Administrative coverage label | Confirm boundary from an official ward source |
+| Provider | Publishing water department or authorised provider | Do not assume a contractor is the competent authority |
+| Distribution point | Publicly named collection point | Avoid private premises or exact household locations |
+| Scheduled date | Date stated by the authority | A schedule date is not a delivery guarantee |
+| Start / end window | Published time range | The interface checks ordering and overlap only |
+| Schedule reference | Public notice/work reference | Do not invent a reference |
+| Source URL | Authority-published source | HTTPS is a format check, not proof of authority |
+| Last checked | Date a maintainer reviewed the source | Old dates are marked stale |
+| Status | Draft, published, changed, cancelled, superseded or unverified | Local changes do not update the government schedule |
+
+### Schedule conflict model
+
+A conflict candidate is raised when two entries describe the same broad service area, public distribution point and scheduled date, and their time windows overlap. Adjacent windows are not treated as overlapping. Different wards or different points are not merged merely because their provider names match.
+
+A conflict is a prompt for a human maintainer to compare the underlying authority notices. It is not proof that one schedule is false. One notice may have superseded another, or the two entries may represent different service runs. The interface therefore preserves both records and never silently deletes or combines them.
+
+### Freshness and public language
+
+- A recent last-checked date is displayed as a recorded date, not as a real-time confirmation.
+- A date older than the configured review window is labelled stale.
+- Missing, malformed or insecure source information is labelled unverified.
+- Cancelled and superseded schedules are not described as current.
+- No sample record is presented as a live tanker route, position, dispatch or guaranteed delivery.
+
+### Missed-service preparation
+
+A resident should record the broad locality, the public distribution point, the scheduled date/window and the difference between the published schedule and what was observed. The report should not include a phone number, Aadhaar number, bank information, OTP, password, household member list or private address.
+
+If a schedule has changed, the user should compare the newer authority notice and preserve the old notice reference. A local note created in this workspace is not an official complaint acknowledgement.
+
+### Authority ownership checks
+
+The competent authority can vary by State/UT, urban local body, rural water department, ward, public water point and provider. The user must confirm the official source publisher, geographic coverage, exact ward/public point, current grievance route and whether a later notice supersedes the schedule.
+
+Do not use a forwarded message, crowd-sourced map pin or unverified phone number as a substitute for an official directory.
+
+### Low-bandwidth and accessibility notes
+
+The specialist tab uses a lightweight form and local state only. It does not poll a live location feed, load a map, download large media or require an account. All inputs use visible labels, field errors are associated with the form, status updates use a live region and the layout collapses on narrow screens.
+
+### Maintainer checklist
+
+- [ ] Obtain the canonical authority schedule URL.
+- [ ] Confirm that the source covers the exact ward and public distribution point.
+- [ ] Record the last human verification date.
+- [ ] Check whether a later notice supersedes the schedule.
+- [ ] Compare overlapping windows before publishing a correction.
+- [ ] Preserve both original and corrected source references.
+- [ ] Mark cancelled or superseded records explicitly.
+- [ ] Do not publish live vehicle location or driver details.
+- [ ] Do not promise a delivery time or quantity that the source does not guarantee.
+- [ ] Re-check the source when residents report a schedule mismatch.
+
+### Test coverage
+
+The domain rules suite covers strict date parsing, 24-hour time validation, ordered windows, sensitive-data rejection, HTTPS credentials, duplicate keys, overlap boundaries, cross-locality separation, stale/unverified classification, allowed status transitions, local reference creation, CSV formula escaping and non-guarantee disclaimers. The integration suite verifies catalogue registration, the specialist tab configuration, synthetic fixtures, the no-live-feed boundary and schedule conflict handling.
+
+### Production boundary
+
+This PR provides a client-side preparation and reconciliation prototype. It does not connect to municipal tanker dispatch systems, reveal tanker GPS positions, authenticate providers, persist complaints, send SMS alerts, confirm delivery, publish real-time stock or resolve ward boundaries. A production rollout requires a verified data owner, documented refresh service, server-side authorisation, audit history, privacy review and a published correction process.
