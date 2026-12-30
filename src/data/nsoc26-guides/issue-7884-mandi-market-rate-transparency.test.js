@@ -15,4 +15,21 @@ describe('issue 7884 mandi market rate transparency guide', () => {
     expect(guide.sourceHints.join(' ')).toMatch(/agmarknet|data.gov.in/i);
     expect(JSON.stringify(guide)).not.toMatch(/₹\s?\d{2,}/);
   });
+
+  it('requires distinct market observation and portal retrieval dates', () => {
+    const names = guide.workflow.fields.map((field) => field.name);
+    expect(names).toContain('observationDate');
+    expect(names).toContain('retrievedAt');
+    expect(names.indexOf('observationDate')).not.toBe(names.indexOf('retrievedAt'));
+  });
+  it('keeps checklist and workflow identifiers unique', () => {
+    expect(new Set(guide.checklist.map((item) => item.id)).size).toBe(guide.checklist.length);
+    const names = guide.workflow.fields.map((field) => field.name);
+    expect(new Set(names).size).toBe(names.length);
+  });
+  it('has official source links and explicit stale-data handling', () => {
+    expect(guide.sourceHints.every((hint) => /https?:\/\//.test(hint))).toBe(true);
+    expect(guide.scenarios.map((scenario) => scenario.response).join(' ')).toMatch(/old market value|current/i);
+  });
+
 });
