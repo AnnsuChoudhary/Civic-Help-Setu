@@ -884,6 +884,7 @@ const EXPLORE_LINKS = [
   { to: '/placement-cell-standards', label: 'Student Placement Cell Service Standards and Complaint Route' },
   { to: '/campus-electricity-complaint', label: 'Student Campus Electricity and Power-Outage Service Complaint Guide' },
   { to: '/campus-water-sanitation', label: 'Student Campus Drinking Water and Sanitation Complaint Tracker' },
+  { to: '/old-age-pension-life-certificate-guide', activeTarget: '/old-age-pension-life-certificate-guide', label: "Old-age pension beneficiary life certificate submission guide", icon: FileText },
   { to: '/public-health-centre-medicine-complaint-tool', activeTarget: '/public-health-centre-medicine-complaint-tool', label: "Public health centre medicine availability complaint preparation tool", icon: FileText },
   { to: '/government-blood-bank-licence-directory', activeTarget: '/government-blood-bank-licence-directory', label: "Government blood bank licence and service information directory", icon: FileText },
   { to: '/public-vaccination-session-verification-guide', activeTarget: '/public-vaccination-session-verification-guide', label: "Public vaccination session location and schedule verification guide", icon: FileText },
