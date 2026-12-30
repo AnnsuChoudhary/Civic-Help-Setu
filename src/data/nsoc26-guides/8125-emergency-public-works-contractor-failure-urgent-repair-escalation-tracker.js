@@ -1,3 +1,5 @@
+import * as domainRules from '../../features/nsoc26-8125-public-works/domainRules.js';
+import { publicWorksFixtures } from '../../features/nsoc26-8125-public-works/domainFixtures.js';
 export default {
   id: '8125-emergency-public-works-contractor-failure-urgent-repair-escalation-tracker',
   title: '[NSOC26][level3][feature] Emergency public works contractor failure and urgent repair escalation tracker',
@@ -217,7 +219,44 @@ export default {
   ],
   "exportName": "public-works-urgent-repair-report",
   "liveFeedConnected": false,
-  "initialNotices": []
+  "initialNotices": [],
+  "domainWorkflow": {
+    "domainKey":"public-works",
+    "tabLabel":"Public works repair escalation",
+    "title":"Emergency public works contractor failure and urgent repair tracker",
+    "description":"Prepare a neutral public asset report, compare published work-order notices and track authority follow-up without treating a resident observation as proof of contractor failure.",
+    "boundary":"A resident observation is not an official contractor finding. Do not attempt repairs, enter drains or climb public infrastructure. Do not publish contractor personal contact details. Sample records are synthetic.",
+    "formTitle":"Prepare a public asset issue record",
+    "recordsHeading":"Local public works register",
+    "searchPlaceholder":"Search area, asset type or work order",
+    "draftTitle":"Public works urgent repair preparation note",
+    "exportName":"public-works-escalation-register.csv",
+    "draftName":"public-works-escalation-note.txt",
+    "titleField":"publicAsset","areaField":"area","statusField":"status","sourceField":"sourceUrl","verifiedField":"verifiedAt",
+    "maxAgeDays":30,"initialStatus":"draft",
+    "statuses":["draft","observation-recorded","authority-review","contractor-notified","repair-scheduled","repair-confirmed","withdrawn","unverified"],
+    "transitions":{"draft":["observation-recorded","unverified"],"observation-recorded":["authority-review","withdrawn"],"authority-review":["contractor-notified","repair-scheduled","withdrawn"],"contractor-notified":["repair-scheduled","withdrawn"],"repair-scheduled":["repair-confirmed","withdrawn"],"repair-confirmed":[],"unverified":["authority-review"],"withdrawn":[]},
+    "metricLabels":{"total":"Local records","stale":"Stale sources","unverified":"Unverified","withdrawn":"Withdrawn","authorityFindings":"Authority findings"},
+    "duplicateKeys":["district","area","publicAsset","observationDate"],
+    "exportFields":["localReference","district","area","publicAsset","workOrderReference","authority","contractorStatus","issueObserved","observationDate","sourceUrl","verifiedAt","status"],
+    "fields":[
+      {"name":"district","label":"District / broad area","type":"text","required":true,"maxLength":100},
+      {"name":"area","label":"Public asset area / segment","type":"text","required":true,"maxLength":120},
+      {"name":"publicAsset","label":"Public asset type","type":"select","required":true,"options":["Public road","Public drain","Bridge","Streetlight","Public water asset"]},
+      {"name":"workOrderReference","label":"Public work-order reference, if known","type":"text","required":false,"maxLength":80},
+      {"name":"authority","label":"Responsible public authority","type":"text","required":false,"maxLength":120},
+      {"name":"contractorStatus","label":"Status stated in public notice / report","type":"select","required":true,"options":["Work progress notice published","Community report of delay","Work suspended notice","Withdrawn notice","Unknown"]},
+      {"name":"claimType","label":"Evidence classification","type":"select","required":true,"options":["Resident observation","authority-confirmed contractor failure"]},
+      {"name":"issueObserved","label":"Neutral public asset observation","type":"textarea","required":true,"maxLength":240},
+      {"name":"observationDate","label":"Date observed","type":"date","required":true},
+      {"name":"sourceUrl","label":"Official source URL, if available","type":"url","required":false,"maxLength":500},
+      {"name":"verifiedAt","label":"Last checked date","type":"date","required":false},
+      {"name":"status","label":"Local review status","type":"select","required":true,"options":["draft","observation-recorded","authority-review","contractor-notified","repair-scheduled","repair-confirmed","withdrawn","unverified"]}
+    ],
+    "initialRecords":publicWorksFixtures,
+    "disclaimer":"No repair order is created and no contractor failure is adjudicated. Local records remain in this browser session and are not submitted."
+  },
+  "domainRules": domainRules
 },
   checklist: [], steps: [], scenarios: [], sourceHints: [],
 };
