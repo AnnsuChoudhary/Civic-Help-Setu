@@ -49,6 +49,7 @@ const SchoolMealContinuity = lazy(() => import('./features/school-meal-continuit
 const DomesticWorkerWelfareGuide = lazy(() => import('./pages/DomesticWorkerWelfareGuide'));
 const CitizenDataWallet = lazy(() => import('./pages/CitizenDataWallet'));
 
+const GovernmentBloodBankLicenceDirectory = lazy(() => import('./pages/GovernmentBloodBankLicenceDirectory'));
 const PublicVaccinationSessionVerificationGuide = lazy(() => import('./pages/PublicVaccinationSessionVerificationGuide'));
 const SchoolTransferCertificateGrievanceNavigator = lazy(() => import('./pages/SchoolTransferCertificateGrievanceNavigator'));
 const SchoolInfrastructureComplaintTracker = lazy(() => import('./pages/SchoolInfrastructureComplaintTracker'));
@@ -2049,6 +2050,7 @@ function AppRoot() {
                             <Route path="/language-preferences" element={<LanguagePreferenceSettings />} />
                             <Route path="/disability-research-fellowship-guide" element={<DisabilityResearchFellowshipGuide />} />
                             <Route path="/public-park-maintenance-directory" element={<PublicParkDirectory />} />
+                            <Route path="/government-blood-bank-licence-directory" element={<GovernmentBloodBankLicenceDirectory />} />
                             <Route path="/public-vaccination-session-verification-guide" element={<PublicVaccinationSessionVerificationGuide />} />
                             <Route path="/school-transfer-certificate-grievance-navigator" element={<SchoolTransferCertificateGrievanceNavigator />} />
                             <Route path="/school-infrastructure-complaint-tracker" element={<SchoolInfrastructureComplaintTracker />} />

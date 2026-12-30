@@ -884,6 +884,7 @@ const EXPLORE_LINKS = [
   { to: '/placement-cell-standards', label: 'Student Placement Cell Service Standards and Complaint Route' },
   { to: '/campus-electricity-complaint', label: 'Student Campus Electricity and Power-Outage Service Complaint Guide' },
   { to: '/campus-water-sanitation', label: 'Student Campus Drinking Water and Sanitation Complaint Tracker' },
+  { to: '/government-blood-bank-licence-directory', activeTarget: '/government-blood-bank-licence-directory', label: "Government blood bank licence and service information directory", icon: FileText },
   { to: '/public-vaccination-session-verification-guide', activeTarget: '/public-vaccination-session-verification-guide', label: "Public vaccination session location and schedule verification guide", icon: FileText },
   { to: '/school-transfer-certificate-grievance-navigator', activeTarget: '/school-transfer-certificate-grievance-navigator', label: "School transfer certificate request and grievance navigator", icon: FileText },
   { to: '/school-infrastructure-complaint-tracker', activeTarget: '/school-infrastructure-complaint-tracker', label: "Government school infrastructure complaint and follow-up tracker", icon: FileText },
