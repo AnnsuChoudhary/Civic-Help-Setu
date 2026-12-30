@@ -28,11 +28,11 @@
     "services:validate": "node scripts/validateServiceData.mjs"
   },
   "dependencies": {
-    "@clerk/backend": "^3.33.1",
+    "@clerk/backend": "^3.41.0",
     "@clerk/clerk-react": "^5.61.10",
     "@clerk/react": "^6.22.4",
     "@clerk/themes": "^2.4.57",
-    "firebase-admin": "^14.5.1",
+    "firebase-admin": "^14.7.0",
     "lucide-react": "^1.91.0",
     "qrcode-generator": "2.0.4",
     "react": "^19.3.1",
@@ -46,15 +46,15 @@
     "@testing-library/user-event": "^14.6.15",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.2.7",
-    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-react": "^6.4.0",
     "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "jsdom": "^31.3.0",
-    "robots-parser": "3.0.1",
+    "robots-parser": "3.1.2",
     "lighthouse": "^13.9.1",
-    "vite": "^8.4.4",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2"
   }
 }

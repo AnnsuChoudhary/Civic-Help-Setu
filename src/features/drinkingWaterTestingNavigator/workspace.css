@@ -1,0 +1,531 @@
+/* Mobile-first, accessible styles for Drinking Water Quality Testing Navigator (#7281) */
+
+.dwt-shell {
+  padding: 1.5rem 1rem 3rem;
+  color: var(--text-primary, #0f172a);
+}
+
+.dwt-container {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.dwt-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.dwt-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  z-index: 60;
+}
+
+.dwt-skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+.dwt-header-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.dwt-control-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.dwt-control-inline select,
+.dwt-control-inline input,
+.dwt-field select,
+.dwt-field input,
+.dwt-field textarea {
+  min-height: 44px;
+  padding: 0.5rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-main, #cbd5e1);
+  background: var(--surface-card, #ffffff);
+  color: var(--text-primary, #0f172a);
+  font-family: inherit;
+  font-size: 0.95rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.dwt-control-inline select,
+.dwt-control-inline input {
+  width: auto;
+}
+
+.dwt-shell :focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+.dwt-banner {
+  border-radius: 10px;
+  padding: 0.95rem 1.05rem;
+  margin: 0.9rem 0;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.dwt-banner h2,
+.dwt-banner h4 {
+  margin: 0 0 0.4rem;
+}
+
+.dwt-banner--safeguard {
+  border-left: 5px solid #1e3a8a;
+  background: #eff6ff;
+}
+
+.dwt-banner--info {
+  border-color: #0284c7;
+  border-left: 5px solid #0284c7;
+  background: #f0f9ff;
+}
+
+.dwt-banner--warning {
+  border-color: #b45309;
+  border-left: 5px solid #b45309;
+  background: #fffbeb;
+  color: #78350f;
+}
+
+.dwt-banner--offline {
+  border-color: #92400e;
+  border-left: 5px solid #92400e;
+  background: #fef3c7;
+  color: #78350f;
+}
+
+.dwt-banner--emergency,
+.dwt-banner--error {
+  border-color: #b91c1c;
+  border-left: 6px solid #991b1b;
+  background: #fef2f2;
+  color: #7f1d1d;
+}
+
+.dwt-banner--success {
+  border-color: #047857;
+  border-left: 5px solid #047857;
+  background: #ecfdf5;
+  color: #064e3b;
+}
+
+.dwt-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1.25rem 0 1rem;
+  border-bottom: 2px solid var(--border-main, #cbd5e1);
+  padding-bottom: 0.5rem;
+}
+
+.dwt-tab {
+  min-height: 44px;
+  padding: 0.5rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-main, #cbd5e1);
+  background: var(--surface-card, #ffffff);
+  color: var(--text-primary, #0f172a);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.dwt-tab:hover {
+  background: #eff6ff;
+}
+
+.dwt-tab--active {
+  background: #1e3a8a;
+  border-color: #1e3a8a;
+  color: #ffffff;
+}
+
+.dwt-tab--active:hover {
+  background: #1e40af;
+}
+
+.dwt-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.dwt-panel h2 {
+  margin: 0.25rem 0;
+  font-size: 1.4rem;
+}
+
+.dwt-panel h3 {
+  margin: 0.5rem 0 0.25rem;
+  font-size: 1.12rem;
+}
+
+.dwt-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.85rem;
+  align-items: end;
+}
+
+.dwt-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.dwt-field label,
+.dwt-field > span {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.dwt-check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.4rem 0;
+  cursor: pointer;
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+
+.dwt-check-row input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+}
+
+.dwt-check-row--boxed {
+  border: 1px solid var(--border-main, #cbd5e1);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  background: var(--surface-card, #ffffff);
+}
+
+.dwt-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.dwt-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1rem;
+}
+
+.dwt-card {
+  border: 1px solid var(--border-main, #cbd5e1);
+  border-radius: 10px;
+  padding: 1rem;
+  background: var(--surface-card, #ffffff);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.dwt-card--highlight {
+  border-color: #1d4ed8;
+  border-width: 2px;
+  background: #f8fafc;
+}
+
+.dwt-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.dwt-card-head h3,
+.dwt-card-head h4 {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.dwt-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.dwt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.dwt-badge--success {
+  background: #dcfce7;
+  color: #14532d;
+  border-color: #86efac;
+}
+
+.dwt-badge--info {
+  background: #e0f2fe;
+  color: #0c4a6e;
+  border-color: #7dd3fc;
+}
+
+.dwt-badge--warning {
+  background: #fef3c7;
+  color: #78350f;
+  border-color: #fcd34d;
+}
+
+.dwt-badge--danger {
+  background: #fee2e2;
+  color: #7f1d1d;
+  border-color: #fca5a5;
+}
+
+.dwt-badge--neutral {
+  background: #e2e8f0;
+  color: #1e293b;
+  border-color: #cbd5e1;
+}
+
+.dwt-meta {
+  font-size: 0.88rem;
+  color: var(--text-secondary, #334155);
+  margin: 0;
+}
+
+.dwt-emphasis {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0.2rem 0;
+}
+
+.dwt-note {
+  font-size: 0.9rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  background: #f1f5f9;
+  margin: 0;
+}
+
+.dwt-inline-warn {
+  font-size: 0.88rem;
+  color: #92400e;
+  background: #fffbeb;
+  border-left: 4px solid #b45309;
+  padding: 0.5rem 0.7rem;
+  border-radius: 6px;
+  margin: 0;
+}
+
+.dwt-unavailable-label {
+  font-size: 0.86rem;
+  font-style: italic;
+  color: #7f1d1d;
+}
+
+.dwt-btn-row,
+.dwt-toolbar,
+.dwt-inline-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.dwt-toolbar {
+  justify-content: space-between;
+}
+
+.dwt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.dwt-btn--primary {
+  background: #1e3a8a;
+  color: #ffffff;
+}
+
+.dwt-btn--primary:hover {
+  background: #1e40af;
+}
+
+.dwt-btn--secondary {
+  background: #ffffff;
+  color: #1e3a8a;
+  border-color: #1e3a8a;
+}
+
+.dwt-btn--secondary:hover {
+  background: #eff6ff;
+}
+
+.dwt-btn--danger {
+  background: #fef2f2;
+  color: #991b1b;
+  border-color: #b91c1c;
+}
+
+.dwt-btn--danger:hover {
+  background: #fee2e2;
+}
+
+.dwt-link-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.dwt-text-link {
+  color: #1d4ed8;
+  font-weight: 600;
+  font-size: 0.88rem;
+  text-decoration: underline;
+}
+
+.dwt-callout {
+  border-radius: 10px;
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  padding: 1rem;
+}
+
+.dwt-callout h3 {
+  margin-top: 0;
+}
+
+.dwt-list {
+  margin: 0.25rem 0;
+  padding-left: 1.25rem;
+  line-height: 1.55;
+}
+
+.dwt-ladder {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.dwt-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border-main, #cbd5e1);
+  border-radius: 10px;
+}
+
+.dwt-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+  font-size: 0.89rem;
+}
+
+.dwt-table th,
+.dwt-table td {
+  text-align: left;
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+
+.dwt-table thead th {
+  background: #f1f5f9;
+  font-weight: 700;
+}
+
+.dwt-table-conflict {
+  margin-top: 0.35rem;
+  color: #92400e;
+  font-size: 0.84rem;
+}
+
+.dwt-glossary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.85rem;
+  margin: 0;
+}
+
+.dwt-glossary dt {
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.dwt-glossary dd {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.dwt-spaced-top {
+  margin-top: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dwt-shell * {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .dwt-skip-link,
+  .dwt-tablist,
+  .dwt-header-controls,
+  .dwt-btn-row {
+    display: none !important;
+  }
+
+  .dwt-card {
+    break-inside: avoid;
+    border-color: #64748b;
+  }
+}

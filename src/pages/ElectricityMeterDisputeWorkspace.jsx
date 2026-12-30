@@ -618,7 +618,7 @@ export default function ElectricityMeterDisputeWorkspace() {
             <SectionHeading
               eyebrow="Follow-up record"
               title="Keep a dated activity log"
-              description="Record enquiry dates and non-sensitive responses. Do not store confidential reference numbers here."
+              description="Record the enquiry date and whether an acknowledgement was received. Keep the full complaint reference private and enter it only in the electricity provider’s official tracking portal; do not paste it into this local notes field."
             />
             <div className="civic-timeline-controls">
               <label htmlFor="civic-timeline-entry">New follow-up note</label>

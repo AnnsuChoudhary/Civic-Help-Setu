@@ -1,0 +1,304 @@
+.stsm-page {
+  max-width: var(--page-max-width, 1200px);
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem) var(--page-gutter, 1.25rem) 3rem;
+  color: var(--text-primary, #f8fafc);
+  font-family: var(--font-sans, system-ui, sans-serif);
+  overflow-x: clip;
+}
+
+.stsm-page.stsm-low-bandwidth {
+  max-width: 960px;
+}
+
+.stsm-hero,
+.stsm-panel,
+.stsm-card {
+  background: var(--bg-card, #121216);
+  border: 1px solid var(--border-main, rgba(255, 255, 255, 0.16));
+  border-radius: 0.75rem;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.stsm-eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-main, #38bdf8);
+}
+
+.stsm-hero h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.4rem, 2.8vw, 2rem);
+  line-height: 1.25;
+}
+
+.stsm-lead {
+  margin: 0 0 0.85rem;
+  color: var(--text-secondary, #b4b4bd);
+  line-height: 1.55;
+  max-width: 78ch;
+}
+
+.stsm-disclaimer {
+  border-left: 4px solid #f59e0b;
+  background: rgba(245, 158, 11, 0.12);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 0.65rem;
+}
+
+.stsm-privacy-banner {
+  border-left: 4px solid #10b981;
+  background: rgba(16, 185, 129, 0.12);
+  border-radius: 0.5rem;
+  padding: 0.65rem 1rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.stsm-controls-bar,
+.stsm-actions,
+.stsm-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.stsm-tabs {
+  border-bottom: 1px solid var(--border-main, rgba(255, 255, 255, 0.16));
+  padding-bottom: 0.65rem;
+}
+
+.stsm-btn,
+.stsm-tab {
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-interactive, rgba(255, 255, 255, 0.28));
+  background: var(--bg-secondary, #1a1a22);
+  color: var(--text-primary, #ffffff);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.stsm-btn:hover,
+.stsm-tab:hover {
+  border-color: var(--accent-main, #38bdf8);
+}
+
+.stsm-btn:focus-visible,
+.stsm-tab:focus-visible,
+.stsm-field input:focus-visible,
+.stsm-field select:focus-visible,
+.stsm-field textarea:focus-visible {
+  outline: 2px solid var(--focus-ring, #7dd3fc);
+  outline-offset: 2px;
+}
+
+.stsm-tab[aria-selected='true'] {
+  background: var(--accent-main, #38bdf8);
+  color: #09090b;
+  border-color: var(--accent-main, #38bdf8);
+}
+
+.stsm-btn-primary {
+  background: var(--accent-main, #38bdf8);
+  color: #09090b;
+  border-color: var(--accent-main, #38bdf8);
+}
+
+.stsm-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.stsm-filters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.stsm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.stsm-field input,
+.stsm-field select,
+.stsm-field textarea {
+  min-height: 44px;
+  padding: 0.5rem 0.65rem;
+  border-radius: 0.45rem;
+  border: 1px solid var(--border-interactive, rgba(255, 255, 255, 0.24));
+  background: var(--bg-tertiary, #0e0e12);
+  color: var(--text-primary, #ffffff);
+  font-size: 0.9rem;
+}
+
+.stsm-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.stsm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.stsm-table caption {
+  text-align: left;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.stsm-table th,
+.stsm-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.65rem 0.7rem;
+  border-bottom: 1px solid var(--border-light, rgba(255, 255, 255, 0.12));
+}
+
+.stsm-table thead th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary, #b4b4bd);
+}
+
+.stsm-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border: 1px solid currentColor;
+  margin-right: 0.35rem;
+  margin-bottom: 0.25rem;
+}
+
+.stsm-badge-official {
+  color: #38bdf8;
+}
+
+.stsm-badge-derived {
+  color: #c084fc;
+}
+
+.stsm-badge-public {
+  color: #fbbf24;
+}
+
+.stsm-badge-healthy {
+  color: #10b981;
+}
+
+.stsm-badge-stale,
+.stsm-badge-review_due_soon {
+  color: #f59e0b;
+}
+
+.stsm-badge-conflicting,
+.stsm-badge-unavailable,
+.stsm-badge-missing_provenance {
+  color: #f87171;
+}
+
+.stsm-status {
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.5rem;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  margin-bottom: 0.85rem;
+}
+
+.stsm-alert {
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.5rem;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(248, 113, 113, 0.5);
+  margin-bottom: 0.85rem;
+}
+
+.stsm-split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.stsm-corridor-list,
+.stsm-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.stsm-corridor-step,
+.stsm-timeline-item {
+  border-left: 3px solid var(--accent-main, #38bdf8);
+  padding: 0.55rem 0.85rem;
+  background: var(--bg-secondary, rgba(255, 255, 255, 0.03));
+  border-radius: 0.45rem;
+}
+
+.stsm-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.84rem;
+}
+
+.stsm-digest-pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background: var(--bg-tertiary, #0e0e12);
+  border: 1px solid var(--border-main, rgba(255, 255, 255, 0.16));
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 720px) {
+  .stsm-table thead {
+    display: none;
+  }
+  .stsm-table tr {
+    display: block;
+    border: 1px solid var(--border-main, rgba(255, 255, 255, 0.14));
+    border-radius: 0.5rem;
+    margin-bottom: 0.75rem;
+    padding: 0.5rem;
+  }
+  .stsm-table th,
+  .stsm-table td {
+    display: block;
+    border: none;
+    padding: 0.35rem 0.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stsm-page * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,473 @@
+/* Clinical Establishment Registration Verification & Complaint Evidence (#6931) */
+
+.ce-workspace {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  color: var(--text-primary, #0f172a);
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.ce-workspace *,
+.ce-workspace *::before,
+.ce-workspace *::after {
+  box-sizing: border-box;
+}
+
+.ce-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.ce-lang-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ce-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-main, #cbd5e1);
+  background: var(--surface-card, #ffffff);
+  color: var(--text-primary, #0f172a);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.ce-btn:hover {
+  background: var(--surface-hover, #f1f5f9);
+}
+
+.ce-btn:focus-visible,
+.ce-tab:focus-visible,
+.ce-input:focus-visible,
+.ce-select:focus-visible,
+.ce-textarea:focus-visible,
+.ce-source-link:focus-visible,
+.ce-checkbox:focus-visible {
+  outline: 3px solid var(--accent-main, #0284c7);
+  outline-offset: 2px;
+}
+
+.ce-btn--primary {
+  background: #0f4c81;
+  border-color: #0f4c81;
+  color: #ffffff;
+}
+
+.ce-btn--primary:hover {
+  background: #0c3d68;
+}
+
+.ce-btn--danger {
+  border-color: #b91c1c;
+  color: #991b1b;
+}
+
+.ce-btn--active {
+  background: #0f4c81;
+  border-color: #0f4c81;
+  color: #ffffff;
+}
+
+.ce-btn--sm {
+  min-height: 36px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+.ce-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ce-banner {
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border-main, #cbd5e1);
+  background: #f8fafc;
+  line-height: 1.5;
+}
+
+.ce-banner h2,
+.ce-banner h3,
+.ce-banner p {
+  margin: 0;
+}
+
+.ce-banner p + p,
+.ce-banner h2 + p,
+.ce-banner h3 + p {
+  margin-top: 0.3rem;
+}
+
+.ce-banner--scope {
+  background: #f0f9ff;
+  border-color: #7dd3fc;
+  color: #0c4a6e;
+}
+
+.ce-banner--emergency {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #7f1d1d;
+}
+
+.ce-banner--warning {
+  background: #fffbeb;
+  border-color: #fcd34d;
+  color: #78350f;
+}
+
+.ce-banner--offline {
+  background: #f1f5f9;
+  border-color: #64748b;
+  color: #1e293b;
+}
+
+.ce-banner--unavailable {
+  background: #f5f3ff;
+  border-color: #c4b5fd;
+  color: #4c1d95;
+}
+
+.ce-banner--success {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #065f46;
+}
+
+.ce-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1.25rem 0 1rem;
+  border-bottom: 2px solid var(--border-main, #e2e8f0);
+  padding-bottom: 0.6rem;
+}
+
+.ce-tab {
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--border-main, #cbd5e1);
+  border-radius: 8px;
+  background: var(--surface-card, #ffffff);
+  color: var(--text-primary, #1e293b);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ce-tab[aria-selected='true'] {
+  background: #0f4c81;
+  border-color: #0f4c81;
+  color: #ffffff;
+}
+
+.ce-card {
+  border: 1px solid var(--border-main, #cbd5e1);
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  background: var(--surface-card, #ffffff);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.ce-card h3,
+.ce-card h4 {
+  margin: 0 0 0.4rem;
+}
+
+.ce-card p {
+  margin: 0.25rem 0;
+  line-height: 1.5;
+}
+
+.ce-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.ce-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem;
+}
+
+.ce-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ce-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary, #1e293b);
+}
+
+.ce-help {
+  font-size: 0.82rem;
+  color: #475569;
+}
+
+.ce-error-text {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #991b1b;
+}
+
+.ce-input,
+.ce-select,
+.ce-textarea {
+  min-height: 44px;
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--border-main, #94a3b8);
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+.ce-textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.ce-checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.4rem 0;
+  cursor: pointer;
+}
+
+.ce-checkbox {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: #0f4c81;
+}
+
+.ce-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.ce-badge--fresh {
+  background: #ecfdf5;
+  border-color: #059669;
+  color: #065f46;
+}
+
+.ce-badge--aging {
+  background: #fffbeb;
+  border-color: #d97706;
+  color: #78350f;
+}
+
+.ce-badge--stale,
+.ce-badge--future_dated {
+  background: #fef2f2;
+  border-color: #dc2626;
+  color: #7f1d1d;
+}
+
+.ce-badge--conflicting {
+  background: #fff7ed;
+  border-color: #ea580c;
+  color: #7c2d12;
+}
+
+.ce-badge--unavailable,
+.ce-badge--superseded,
+.ce-badge--unverified {
+  background: #f1f5f9;
+  border-color: #475569;
+  color: #1e293b;
+}
+
+.ce-badge--sample {
+  background: #eef2ff;
+  border-color: #6366f1;
+  color: #312e81;
+}
+
+.ce-badge--official {
+  background: #f0f9ff;
+  border-color: #0284c7;
+  color: #0c4a6e;
+}
+
+.ce-source-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ce-source-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ce-meta-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.35rem 1rem;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  font-size: 0.85rem;
+}
+
+.ce-meta-list dt {
+  font-weight: 700;
+  color: #334155;
+}
+
+.ce-meta-list dd {
+  margin: 0 0 0.2rem;
+  color: #0f172a;
+  word-break: break-word;
+}
+
+.ce-source-link {
+  color: #0f4c81;
+  font-weight: 600;
+  text-decoration: underline;
+  word-break: break-all;
+}
+
+.ce-progress-track {
+  width: 100%;
+  height: 12px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+}
+
+.ce-progress-fill {
+  height: 100%;
+  background: #0f4c81;
+  transition: width 0.2s ease;
+}
+
+.ce-pre {
+  margin: 0;
+  padding: 0.85rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.84rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.ce-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.ce-list {
+  margin: 0.25rem 0 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ce-list-plain {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.ce-table-wrap {
+  overflow-x: auto;
+}
+
+.ce-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.ce-table th,
+.ce-table td {
+  text-align: left;
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+
+.ce-table th {
+  background: #f8fafc;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .ce-workspace {
+    padding: 1rem 0.75rem 2.5rem;
+  }
+
+  .ce-tab {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ce-btn,
+  .ce-progress-fill {
+    transition: none;
+  }
+}
+
+@media print {
+  .ce-toolbar,
+  .ce-tablist,
+  .ce-actions,
+  .no-print {
+    display: none !important;
+  }
+
+  .ce-card,
+  .ce-banner {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}

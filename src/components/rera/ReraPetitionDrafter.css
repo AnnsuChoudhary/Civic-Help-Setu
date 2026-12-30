@@ -1,0 +1,47 @@
+.rera-authority-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.65rem;
+  margin: 0 0 1.1rem;
+  min-width: 0;
+}
+.rera-authority-details > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  min-width: 0;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--border-main);
+  border-radius: 0.6rem;
+  background: var(--glass-bg);
+  line-height: 1.5;
+}
+.rera-authority-details span {
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.rera-authority-details strong,
+.rera-authority-details a {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.rera-authority-details a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--accent-main);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.rera-authority-details a svg { flex: 0 0 auto; }
+@media (max-width: 560px) {
+  .rera-authority-details { grid-template-columns: minmax(0, 1fr); }
+}
