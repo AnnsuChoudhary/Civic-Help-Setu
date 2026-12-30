@@ -1,3 +1,5 @@
+import * as domainRules from '../../features/nsoc26-8136-sanitation-worker/domainRules.js';
+import { sanitationSupportFixtures } from '../../features/nsoc26-8136-sanitation-worker/domainFixtures.js';
 export default {
   id: '8136-emergency-public-sanitation-worker-safety-complaint-support-navigator',
   title: '[NSOC26][level3][feature] Public emergency sanitation worker safety complaint and support navigator',
@@ -215,7 +217,41 @@ export default {
   ],
   "exportName": "sanitation-worker-support-report",
   "liveFeedConnected": false,
-  "initialNotices": []
+  "initialNotices": [],
+  "domainWorkflow": {
+    "domainKey":"sanitation-worker",
+    "tabLabel":"Worker safety support navigator",
+    "title":"Sanitation worker safety and support pathways",
+    "description":"Prepare a privacy-safe support enquiry for protective support gaps, unsafe emergency assignments, wage/relief delays or municipal service concerns.",
+    "boundary":"This navigator does not collect worker identities, provide hazardous work instructions, adjudicate employment claims or submit a complaint. Do not enter confined spaces, drains or waste-handling areas to gather evidence.",
+    "formTitle":"Prepare a non-identifying support record",
+    "recordsHeading":"Local support pathway register",
+    "searchPlaceholder":"Search service area, issue category or support route",
+    "draftTitle":"Sanitation worker support preparation note",
+    "exportName":"sanitation-worker-support-register.csv",
+    "draftName":"sanitation-worker-support-note.txt",
+    "titleField":"issueCategory","areaField":"serviceArea","statusField":"status","sourceField":"sourceUrl","verifiedField":"verifiedAt",
+    "maxAgeDays":30,"initialStatus":"draft",
+    "statuses":["draft","prepared","authority-review","support-referral","follow-up","closed","unverified"],
+    "transitions":{"draft":["prepared","unverified"],"prepared":["authority-review","support-referral"],"authority-review":["follow-up","support-referral","closed"],"support-referral":["follow-up","closed"],"follow-up":["closed"],"unverified":["prepared"],"closed":[]},
+    "metricLabels":{"total":"Local records","stale":"Stale routes","unverified":"Unverified","closed":"Closed locally"},
+    "duplicateKeys":["serviceArea","issueCategory","observedDate","affectedService"],
+    "exportFields":["localReference","serviceArea","issueCategory","affectedService","reportingRoute","sourceUrl","verifiedAt","status"],
+    "fields":[
+      {"name":"serviceArea","label":"District / broad service area","type":"text","required":true,"maxLength":100},
+      {"name":"issueCategory","label":"Support concern","type":"select","required":true,"options":["Protective support unavailable","Unsafe emergency assignment","Wage or relief delay","Service grievance"]},
+      {"name":"affectedService","label":"Public sanitation service","type":"text","required":true,"maxLength":120},
+      {"name":"observedDate","label":"Date observed","type":"date","required":true},
+      {"name":"reportingRoute","label":"Authority category to confirm","type":"select","required":true,"options":["Municipal sanitation department","Labour department","Occupational safety authority","District administration","Not known yet"]},
+      {"name":"publicSummary","label":"Non-identifying summary","type":"textarea","required":true,"maxLength":300},
+      {"name":"sourceUrl","label":"Official process/source URL","type":"url","required":false,"maxLength":500},
+      {"name":"verifiedAt","label":"Last checked date","type":"date","required":false},
+      {"name":"status","label":"Local preparation status","type":"select","required":true,"options":["draft","prepared","authority-review","support-referral","follow-up","closed","unverified"]}
+    ],
+    "initialRecords":sanitationSupportFixtures,
+    "disclaimer":"Do not add worker names, phone numbers, employee IDs or private addresses. Records remain local and are not submitted."
+  },
+  "domainRules": domainRules
 },
   checklist: [], steps: [], scenarios: [], sourceHints: [],
 };
