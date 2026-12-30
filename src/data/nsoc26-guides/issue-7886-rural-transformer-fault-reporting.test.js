@@ -16,4 +16,20 @@ describe('issue 7886 rural transformer fault guide', () => {
     const labels = guide.workflow.fields.map((field) => field.label).join(' ');
     expect(labels).not.toMatch(/password|OTP|Aadhaar|bank account/i);
   });
+
+  it('keeps checklist identifiers unique and every prompt actionable', () => {
+    const ids = guide.checklist.map((item) => item.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(guide.checklist.every((item) => item.label.trim() && item.detail.trim())).toBe(true);
+  });
+  it('provides usable workflow controls with unique names and select options', () => {
+    const fields = guide.workflow.fields;
+    expect(new Set(fields.map((field) => field.name)).size).toBe(fields.length);
+    expect(fields.filter((field) => field.type === 'select').every((field) => field.options?.length >= 2)).toBe(true);
+    expect(guide.workflow.nextSteps.length).toBeGreaterThanOrEqual(4);
+  });
+  it('keeps all source hints as navigable HTTP(S) references', () => {
+    expect(guide.sourceHints.every((hint) => /https?:\/\//.test(hint))).toBe(true);
+  });
+
 });
