@@ -1,3 +1,5 @@
+import * as domainRules from '../../features/nsoc26-8139-roadwork/domainRules.js';
+import { roadworkFixtures } from '../../features/nsoc26-8139-roadwork/domainFixtures.js';
 export default {
   id: '8139-emergency-roadwork-excavation-hazard-reporting',
   title: '[NSOC26][level3][feature] Emergency public roadwork and excavation hazard reporting',
@@ -215,7 +217,43 @@ export default {
   ],
   "exportName": "roadwork-hazard-report",
   "liveFeedConnected": false,
-  "initialNotices": []
+  "initialNotices": [],
+  "domainWorkflow": {
+    "domainKey":"roadwork",
+    "tabLabel":"Worksite notice and ownership review",
+    "title":"Roadwork and excavation notice review",
+    "description":"Review authority-published worksite notices, road ownership, freshness and withdrawal/reopening history before preparing a safe report.",
+    "boundary":"Do not approach, enter, touch or inspect a worksite. This tool cannot determine site safety. A reopening notice is not a safety assessment. Sample records are synthetic.",
+    "formTitle":"Add an authority-published worksite notice",
+    "recordsHeading":"Local roadwork notice register",
+    "searchPlaceholder":"Search road segment, work type or work-order reference",
+    "draftTitle":"Roadwork and excavation hazard preparation note",
+    "exportName":"roadwork-notice-register.csv",
+    "draftName":"roadwork-hazard-preparation.txt",
+    "titleField":"noticeTitle","areaField":"roadSegment","statusField":"status","sourceField":"sourceUrl","verifiedField":"verifiedAt",
+    "maxAgeDays":14,"initialStatus":"draft",
+    "statuses":["draft","source-check","authority-review","published","suspended","reopened","withdrawn","unverified"],
+    "transitions":{"draft":["source-check","unverified"],"source-check":["authority-review","unverified"],"authority-review":["published","suspended","withdrawn"],"published":["suspended","reopened","withdrawn"],"suspended":["source-check","withdrawn"],"reopened":["authority-review","withdrawn"],"unverified":["source-check"],"withdrawn":[]},
+    "metricLabels":{"total":"Notice records","stale":"Stale sources","unverified":"Unverified","withdrawn":"Withdrawn","reopened":"Reopening notices"},
+    "duplicateKeys":["roadSegment","workType","observedDate"],
+    "exportFields":["localReference","roadSegment","workType","roadOwner","noticeTitle","workOrderReference","noticeStatus","observedDate","sourceUrl","verifiedAt","status"],
+    "fields":[
+      {"name":"roadSegment","label":"Broad public road segment / ward","type":"text","required":true,"maxLength":120},
+      {"name":"workType","label":"Worksite notice type","type":"select","required":true,"options":["Road excavation notice","Pedestrian access notice","Utility excavation notice"]},
+      {"name":"roadOwner","label":"Road / utility owner (must be confirmed)","type":"select","required":true,"options":["Municipality","State PWD","National highway authority","Utility owner","Not confirmed"]},
+      {"name":"noticeTitle","label":"Official notice title","type":"text","required":true,"maxLength":120},
+      {"name":"workOrderReference","label":"Public work-order reference","type":"text","required":false,"maxLength":80},
+      {"name":"noticeStatus","label":"Status stated by the authority","type":"select","required":true,"options":["active","suspended","reopened","withdrawn","unknown"]},
+      {"name":"observedDate","label":"Date observed","type":"date","required":true},
+      {"name":"safeObservation","label":"What is visible from a safe public place?","type":"textarea","required":true,"maxLength":240},
+      {"name":"sourceUrl","label":"Official source URL","type":"url","required":true,"maxLength":500},
+      {"name":"verifiedAt","label":"Last checked date","type":"date","required":true},
+      {"name":"status","label":"Local review status","type":"select","required":true,"options":["draft","source-check","authority-review","published","suspended","reopened","withdrawn","unverified"]}
+    ],
+    "initialRecords":roadworkFixtures,
+    "disclaimer":"Local records only. No worksite inspection, emergency dispatch or official complaint submission occurs."
+  },
+  "domainRules": domainRules
 },
   checklist: [], steps: [], scenarios: [], sourceHints: [],
 };
