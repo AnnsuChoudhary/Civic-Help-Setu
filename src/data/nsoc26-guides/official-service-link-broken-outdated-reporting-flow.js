@@ -1,4 +1,4 @@
-{
+export default {
   "id": "official-service-link-broken-outdated-reporting-flow",
   "title": "[NSOC26][level2][feature] Official service link broken or outdated reporting flow",
   "summary": "A practical guide to broken or outdated official service link reporting, safe verification, reporting details and checking the authority's response.",
@@ -325,4 +325,4 @@
     ]
   },
   "lastReviewed": "Re-check the official authority homepage before using any service link."
-}
+};
