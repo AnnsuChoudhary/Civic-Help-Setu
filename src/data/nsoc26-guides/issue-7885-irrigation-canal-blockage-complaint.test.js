@@ -8,8 +8,8 @@ describe('issue 7885 irrigation canal blockage guide', () => {
   });
   it('distinguishes emergency breach risks from routine complaints', () => {
     expect(guide.focus).toMatch(/breach|flood/i);
-    expect(guide.scenarios.join(' ')).toMatch(/immediately/i);
-    expect(guide.steps.join(' ')).toMatch(/acknowledgement|division/i);
+    expect(guide.scenarios.map((scenario) => scenario.response).join(' ')).toMatch(/immediately/i);
+    expect(guide.steps.map((step) => step.detail).join(' ')).toMatch(/acknowledgement|division/i);
   });
   it('does not ask users to enter private identity or financial data', () => {
     const labels = guide.workflow.fields.map((field) => field.label).join(' ');
