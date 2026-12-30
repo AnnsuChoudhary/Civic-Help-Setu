@@ -440,3 +440,16 @@ flex-direction:column
 
 }
 
+
+.record-case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:1rem 0}
+.record-case-grid button{display:grid;gap:.45rem;padding:1rem;border:1px solid var(--border-main);border-radius:.75rem;background:var(--bg-main);color:var(--text-primary);text-align:left;cursor:pointer}
+.record-case-grid button.selected,.record-case-grid button:hover{border-color:var(--accent);background:var(--accent-bg)}
+.record-case-grid span,.record-case-grid p{margin:0;color:var(--text-secondary);font-size:.82rem;line-height:1.5}
+.record-case-detail,.record-readiness{display:grid;gap:.6rem;margin-top:1rem;padding:1rem;border:1px solid var(--border-main);border-radius:.8rem;background:var(--bg-subtle)}
+.record-case-detail h4,.record-case-detail h5,.record-readiness h4{margin:0}
+.record-case-detail li,.record-case-detail p,.record-readiness li{line-height:1.55}
+.record-readiness label{display:flex;align-items:center;gap:.6rem;font-size:.84rem}
+.record-readiness textarea{min-height:80px;padding:.7rem;border:1px solid var(--border-main);border-radius:.6rem;background:var(--bg-main);color:var(--text-primary);font:inherit}
+.record-readiness button{justify-self:start;padding:.65rem .9rem;border:1px solid var(--accent);border-radius:.6rem;background:var(--accent);color:white;font:inherit;font-weight:700}
+.record-readiness pre{overflow:auto;white-space:pre-wrap;padding:.8rem;border:1px solid var(--border-main);border-radius:.6rem;background:var(--bg-main);font:.8rem/1.55 ui-monospace,monospace}
+@media(max-width:650px){.record-case-grid{grid-template-columns:1fr}}
