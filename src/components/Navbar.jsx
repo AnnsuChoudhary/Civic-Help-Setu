@@ -592,6 +592,7 @@ const EXPLORE_LINKS = [
   { to: '/learn/public-drinking-water-point-directory', label: 'Public Drinking-Water Point Directory', icon: Droplets },
   { to: '/learn/building-collapse-public-assistance-directory', label: 'Building Collapse Assistance Directory', icon: ShieldAlert },
   { to: '/learn/landslide-advisory-road-closure-tracker', label: 'Landslide Advisory & Road Closures', icon: ShieldAlert },
+  { to: '/learn/earthquake-safe-public-building-hub', label: 'Earthquake Building Safety Hub', icon: Building2 },
   { to: '/crematorium-directory', label: 'Crematorium Directory', icon: Users },
   { to: '/public-cemetery-burial-record-maintenance-guide', label: 'Public Cemetery Burial Records & Maintenance', icon: FileText },
   { to: '/cemetery-navigator', labelKey: 'nav.cemeteryNavigator', fallback: 'Cemetery Land Record & Grievance', icon: Landmark },
