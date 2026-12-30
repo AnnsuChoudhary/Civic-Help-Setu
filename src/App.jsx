@@ -42,6 +42,7 @@ const MaternityBenefitStatusGuide = lazy(() => import('./pages/MaternityBenefitS
 const ScholarshipRenewalChecklistGuide = lazy(() => import('./pages/ScholarshipRenewalChecklistGuide'));
 const IdentityCertificateOutage = lazy(() => import('./features/identity-certificate-outage/IdentityCertificateOutage'));
 const GovernmentHostelStatusGuide = lazy(() => import('./pages/GovernmentHostelStatusGuide'));
+const ExamDisruptionSupport = lazy(() => import('./features/exam-disruption-support/ExamDisruptionSupport'));
 const PublicHospitalRecordCopyGuide = lazy(() => import('./pages/PublicHospitalRecordCopyGuide'));
 const DomesticWorkerWelfareGuide = lazy(() => import('./pages/DomesticWorkerWelfareGuide'));
 const CitizenDataWallet = lazy(() => import('./pages/CitizenDataWallet'));
@@ -885,6 +886,7 @@ function AppRoot() {
                             <Route path="/school-transfer-certificate-follow-up" element={<SchoolTransferCertificateWorkspace />} />
                             <Route path="/ward-issue-heatmap" element={<WardIssueHeatmapWorkspace />} />
                             <Route path="/civic-issue-heatmap" element={<WardIssueHeatmapWorkspace />} />
+                            <Route path="/exam-disruption-support" element={<ExamDisruptionSupport />} />
                             <Route path="/services/catalogue-visual-qa" element={<CatalogueVisualQaWorkspace />} />
                             <Route path="/student-support/internship-accommodation" element={<StudentInternshipAccommodationGuidePage />} />
                             <Route path="/catalogue-visual-qa" element={<CatalogueVisualQaWorkspace />} />
