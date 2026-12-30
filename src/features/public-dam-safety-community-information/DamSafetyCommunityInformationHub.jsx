@@ -1,5 +1,4 @@
 import DomainScenarioPanel from './DomainScenarioPanel.jsx';
-import DomainScenarioPanel from './DomainScenarioPanel.jsx';
 import { useMemo,useState } from 'react';
 import { AlertCircle,ClipboardCheck,FileText,Plus,Search,ShieldCheck,Trash2 } from 'lucide-react';
 import { FEATURE,RECORD_STATUSES,buildPreparationNote,classifyRecord,filterRecords,summarizeRecords,validateRecord } from './model.js';
