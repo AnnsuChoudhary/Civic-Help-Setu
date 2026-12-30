@@ -1,0 +1,1 @@
+export default [{path:'nsoc26-emergency-water-tanker-escalation',title:'Emergency water tanker schedule and supply escalation',summary:'Review dated official tanker notices and prepare a missed-service report.',load:()=>import('../../features/nsoc26Level3/issue-8138/Workspace.jsx')}];
