@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
 import './benefit-household-record-correction.css';
+import { householdCorrectionCases, searchHouseholdCorrectionCases } from './benefit-household-correction-cases.js';
+import { classifyHouseholdCorrection, validateMaskedReference, getHouseholdCorrectionRoute, buildCorrectionRequestOutline } from './benefit-household-correction-rules.js';
 
 const STATUS = ['Draft', 'Ready for review', 'Submitted', 'Acknowledged', 'Resolved'];
 const EMPTY = { title: '', topic: '', jurisdiction: '', authority: '', reference: '', sourceUrl: '', details: '' };
@@ -16,6 +18,11 @@ export default function BenefitHouseholdRecordCorrection({ guide }) {
   const [showForm, setShowForm] = useState(false);
   const [events, setEvents] = useState([]);
   const [activeTab, setActiveTab] = useState('workspace');
+  const [caseQuery, setCaseQuery] = useState('');
+  const [caseCategory, setCaseCategory] = useState('All');
+  const [caseSelection, setCaseSelection] = useState('');
+  const [classificationText, setClassificationText] = useState('');
+  const [requestOutline, setRequestOutline] = useState('');
   const config = guide.workspaceConfig || { topics: [], evidence: [], stages: [] };
 
   const visible = useMemo(() => items.filter((item) => {
@@ -24,6 +31,9 @@ export default function BenefitHouseholdRecordCorrection({ guide }) {
   }), [items, query, filter]);
   const progress = Math.round(completed.length / Math.max(guide.checklist.length, 1) * 100);
   const current = items.find((item) => item.id === selected) || null;
+  const caseResults = useMemo(() => searchHouseholdCorrectionCases(caseQuery, caseCategory), [caseQuery, caseCategory]);
+  const selectedCase = householdCorrectionCases.find((item) => item.id === caseSelection) || null;
+  const classification = classifyHouseholdCorrection(classificationText);
 
   function updateDraft(key, value) { setDraft((old) => ({ ...old, [key]: value })); }
   function recordEvent(item, action) {
@@ -117,6 +127,7 @@ export default function BenefitHouseholdRecordCorrection({ guide }) {
       <button type="button" className={activeTab === 'checklist' ? 'active' : ''} onClick={() => setActiveTab('checklist')}>Preparation checklist</button>
       <button type="button" className={activeTab === 'guidance' ? 'active' : ''} onClick={() => setActiveTab('guidance')}>Guidance and sources</button>
       <button type="button" className={activeTab === 'activity' ? 'active' : ''} onClick={() => setActiveTab('activity')}>Activity history</button>
+      <button type="button" className={activeTab === 'cases' ? 'active' : ''} onClick={() => setActiveTab('cases')}>Case library</button>
     </nav>
     {activeTab === 'workspace' && <section className="civic-panel">
       <div className="civic-panel-heading"><div><span className="civic-kicker">01 / Records</span><h3>Preparation records</h3></div><button type="button" onClick={() => setShowForm((value) => !value)}>{showForm ? 'Close form' : 'Add record'}</button></div>
@@ -140,6 +151,19 @@ export default function BenefitHouseholdRecordCorrection({ guide }) {
     </section>}
     {activeTab === 'checklist' && <section className="civic-panel"><span className="civic-kicker">02 / Readiness</span><h3>Preparation checklist</h3><p className="civic-muted">Complete these steps after checking the current instructions for your jurisdiction.</p><div className="civic-checklist">{guide.checklist.map((task) => <label key={task.id} className={completed.includes(task.id) ? 'is-complete' : ''}><input type="checkbox" checked={completed.includes(task.id)} onChange={() => toggleTask(task.id)} /><span>{task.label}</span></label>)}</div><div className="civic-toolbar"><button type="button" onClick={saveSession}>Save session</button><button type="button" className="civic-button-outline" onClick={restoreSession}>Restore session</button></div></section>}
     {activeTab === 'guidance' && <section className="civic-panel"><span className="civic-kicker">03 / Guidance</span><h3>Recommended process</h3><div className="civic-steps">{guide.steps.map((step, index) => <article key={step.title}><span>{String(index + 1).padStart(2, '0')}</span><div><h4>{step.title}</h4><p>{step.detail}</p></div></article>)}</div><h3>Common situations</h3><div className="civic-scenarios">{guide.scenarios.map((scenario) => <details key={scenario.title}><summary>{scenario.title}</summary><p>{scenario.detail}</p></details>)}</div><h3>Evidence to prepare</h3><ul className="civic-source-list">{config.evidence.map((item) => <li key={item}>{item}</li>)}</ul><h3>Official source discovery</h3><ul className="civic-source-list"><li><a href="https://services.india.gov.in/" target="_blank" rel="noreferrer">National Government Services Portal</a></li><li><a href="https://www.india.gov.in/" target="_blank" rel="noreferrer">National Portal of India</a></li>{guide.sourceHints.map((hint) => <li key={hint}>{hint}</li>)}</ul></section>}
+    {activeTab === 'cases' && <section className="civic-panel">
+      <span className="civic-kicker">05 / Case reference</span><h3>Household correction case library</h3>
+      <p className="civic-muted">Browse structured examples to help describe a discrepancy. These examples do not determine household status or eligibility.</p>
+      <div className="civic-filters">
+        <label>Search case patterns<input value={caseQuery} onChange={(event) => setCaseQuery(event.target.value)} placeholder="Try duplicate, split, spelling or rejection" /></label>
+        <label>Issue category<select value={caseCategory} onChange={(event) => setCaseCategory(event.target.value)}><option>All</option>{[...new Set(householdCorrectionCases.map((item) => item.category))].map((item) => <option key={item}>{item}</option>)}</select></label>
+      </div>
+      <p className="civic-muted" aria-live="polite">Showing {caseResults.length} of {householdCorrectionCases.length} case patterns.</p>
+      <div className="civic-case-grid">{caseResults.map((item) => <button type="button" key={item.id} className={'civic-case-card ' + (caseSelection === item.id ? 'selected' : '')} onClick={() => setCaseSelection(item.id)}><strong>{item.title}</strong><span>{item.situation}</span><small>First check: {item.firstCheck}</small></button>)}</div>
+      {selectedCase && <article className="civic-case-detail"><span className="civic-kicker">Selected case / {selectedCase.id}</span><h4>{selectedCase.title}</h4><p>{selectedCase.situation}</p><dl><dt>Safe action</dt><dd>{selectedCase.safeAction}</dd><dt>Privacy control</dt><dd>{selectedCase.privacyControl}</dd><dt>Follow-up</dt><dd>{selectedCase.followUp}</dd><dt>Closure signal</dt><dd>{selectedCase.closureSignal}</dd></dl><p className="civic-muted">{selectedCase.caution}</p></article>}
+      <div className="civic-classifier"><h4>Describe a discrepancy for a suggested category</h4><label>Factual description<textarea value={classificationText} onChange={(event) => setClassificationText(event.target.value)} maxLength={600} placeholder="Example: two entries appear to refer to the same household..." /></label><div className="civic-classifier-result"><strong>{classification.primary}</strong><span>{classification.confidence}</span><p>{classification.instruction}</p>{classification.alternatives.length > 0 && <small>Other possible categories: {classification.alternatives.join(', ')}</small>}</div></div>
+      <div className="civic-classifier"><h4>Prepare a neutral request outline</h4><button type="button" onClick={() => setRequestOutline(buildCorrectionRequestOutline({scheme:guide.title,issue:classificationText,desiredChange:classification.primary}))}>Generate outline</button>{requestOutline && <pre className="civic-request-outline">{requestOutline}</pre>}</div>
+    </section>}
     {activeTab === 'activity' && <section className="civic-panel"><span className="civic-kicker">04 / Audit trail</span><h3>Local activity history</h3>{events.length ? <ol className="civic-events">{events.map((event) => <li key={event.id}><strong>{event.action}</strong><span>{event.title}</span><time>{new Date(event.at).toLocaleString()}</time></li>)}</ol> : <div className="civic-empty"><span aria-hidden="true">◷</span><h4>No activity recorded</h4><p>Actions taken in this workspace will appear here.</p></div>}</section>}
     <footer className="civic-footer"><button type="button" className="civic-danger" onClick={resetWorkspace}>Clear workspace</button><p aria-live="polite" role="status">{notice || 'Your preparation data stays in this page session unless you choose to save or export it.'}</p></footer>
   </main>;
