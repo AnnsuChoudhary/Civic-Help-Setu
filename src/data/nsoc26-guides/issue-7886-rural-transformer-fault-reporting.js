@@ -1,5 +1,6 @@
 export default {
   id: '7886',
+  pageComponent: 'FieldGuideWorkspace',
   title: 'Rural Electricity Transformer Fault Reporting Guide',
   summary: 'Prepare a safety-first report for a damaged, leaking, smoking, overheating or otherwise faulty distribution transformer. Identify the responsible DISCOM, record a safe location description and follow the official complaint and escalation route.',
   focus: 'Keep well away from transformers, fallen wires, sparks, smoke, oil leaks and damaged enclosures. Never touch, open, climb or attempt to repair electrical equipment. Do not approach to take a photograph. If there is immediate danger, warn others from a safe distance and contact the appropriate local emergency service before making a routine utility complaint.',
