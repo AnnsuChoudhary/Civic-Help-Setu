@@ -72,6 +72,7 @@ const AnimalRescueLivestockEvacuation = lazy(() => import('./features/animal-res
 const OneNationOneRationCardPortabilityWorkspace = lazy(() => import('./pages/OneNationOneRationCardPortabilityWorkspace'));
 const SanitationClosureAlternatives = lazy(() => import('./features/sanitation-closure-alternatives/SanitationClosureAlternatives'));
 const RooftopSolarNetMeteringGuidePage = lazy(() => import('./pages/RooftopSolarNetMeteringGuidePage'));
+const PublicNoticeAccessibilityAudit = lazy(() => import('./features/public-notice-accessibility-audit/PublicNoticeAccessibilityAudit'));
 const LPGConnectionTransferGuidePage = lazy(() => import('./pages/LPGConnectionTransferGuidePage'));
 const LPGDeliverySubsidyGuide = lazy(() => import('./features/lpgDeliverySubsidyGuide/LPGDeliverySubsidyGuide'));
 const PublicBusPassComparisonPage = lazy(() => import('./pages/PublicBusPassComparisonPage'));
@@ -976,6 +977,7 @@ function AppRoot() {
                             <Route path="/services/degree-certificate-tracker" element={<DegreeCertificateTrackerPage />} />
                             <Route path="/university-affiliation-monitor" element={<AffiliationIntakeMonitorPage />} />
                             <Route path="/college-recognition-monitor" element={<AffiliationIntakeMonitorPage />} />
+                            <Route path="/public-notice-accessibility-audit" element={<PublicNoticeAccessibilityAudit />} />
                             <Route path="/services/university-affiliation-monitor" element={<AffiliationIntakeMonitorPage />} />
                             <Route path="/plain-language-review" element={<PlainLanguageReviewPage />} />
                             <Route path="/public-notice-translation-review" element={<NoticeTranslationReviewPage />} />

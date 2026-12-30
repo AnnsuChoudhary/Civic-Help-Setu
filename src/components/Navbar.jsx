@@ -693,6 +693,7 @@ const EXPLORE_LINKS = [
   { to: '/employment-exchange-registration-renewal', activeTarget: '/employment-exchange-registration-renewal', label: 'Employment Exchange Registration Renewal', icon: BookOpen },
   { to: '/learn/civic-evidence-redaction-puzzle', labelKey: 'nav.evidenceRedactionPuzzle', fallback: 'Evidence Redaction Puzzle', icon: EyeOff },
   { to: '/counter-demand', labelKey: 'nav.counterDemand', fallback: 'Counter Demand & Staffing', icon: BarChart2 },
+  { to: '/public-notice-accessibility-audit', activeTarget: '/public-notice-accessibility-audit', label: 'Emergency public notice accessibility and screen-reader compliance audit workspace', icon: Eye },
   { to: '/learn/bias-investigation', labelKey: 'nav.biasInvestigation', fallback: 'Data Bias Investigation', icon: Database },
   { to: '/surveys', label: 'Civic Surveys', icon: FileText },
   { to: '/learn/translation-quality-tournament', labelKey: 'nav.translationTournament', fallback: 'Translation Tournament', icon: Languages },
