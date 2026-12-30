@@ -65,6 +65,7 @@ const LPGDeliverySubsidyGuide = lazy(() => import('./features/lpgDeliverySubsidy
 const PublicBusPassComparisonPage = lazy(() => import('./pages/PublicBusPassComparisonPage'));
 const RailwayDivyangjanAssistancePage = lazy(() => import('./pages/RailwayDivyangjanAssistancePage'));
 const PublicFerryDisruptionBoardPage = lazy(() => import('./pages/PublicFerryDisruptionBoardPage'));
+const AssistiveCommunicationAccess = lazy(() => import('./features/assistive-communication-access/AssistiveCommunicationAccess'));
 const PdsInspectionDisclosureViewer = lazy(() => import('./pages/PdsInspectionDisclosureViewer'));
 const SeniorPensionLifeCertificateGuide = lazy(() => import('./pages/SeniorPensionLifeCertificateGuide'));
 const DishaEarlyInterventionDirectory = lazy(() => import('./pages/DishaEarlyInterventionDirectory'));
@@ -968,6 +969,7 @@ function AppRoot() {
                             <Route path="/student-support/education-rti-guide" element={<StudentEducationRTIGuidePage />} />
                             <Route path="/cremation-booking-fee-audit" element={<CremationBookingFeeAuditWorkspace />} />
                             <Route path="/services/cremation-booking-fee-audit" element={<CremationBookingFeeAuditWorkspace />} />
+                            <Route path="/assistive-communication-access" element={<AssistiveCommunicationAccess />} />
                             <Route path="/pds-shops" element={<FairPriceShopBoard />} />
                             <Route path="/pds-epos-case-builder" element={<PdsEposCaseBuilderPage />} />
                             <Route path="/ration-denial-case-builder" element={<PdsEposCaseBuilderPage />} />

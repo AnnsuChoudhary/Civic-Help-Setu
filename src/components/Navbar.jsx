@@ -695,6 +695,7 @@ const EXPLORE_LINKS = [
   { to: '/continuity-planner', labelKey: 'nav.continuityPlanner', fallback: 'Continuity & Drills', icon: ShieldAlert },
   { to: '/senior-citizen-tribunal', label: 'Senior Citizen Tribunal', icon: Scale },
   { to: '/rera-dispute-workspace', label: 'RERA Homebuyer Rights', icon: Building2 },
+  { to: '/assistive-communication-access', activeTarget: '/assistive-communication-access', label: 'Emergency assistive communication and sign-language support access directory', icon: Accessibility },
   { to: '/stray-animal-workspace', label: 'Stray Animal & Rabies PEP', icon: HeartHandshake },
   { to: '/animal-carcass-removal', label: 'Carcass Removal & Receipt', icon: ShieldAlert },
   { to: '/public-veterinary-hospital-vaccination-camp-guide', label: 'Public Veterinary Hospital Service and Livestock Vaccination Camp Enquiry', icon: HeartPulse },
