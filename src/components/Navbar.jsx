@@ -666,6 +666,7 @@ const EXPLORE_LINKS = [
   { to: '/disability-tax-deduction', labelKey: 'nav.disabilityTaxDeduction', fallback: 'Disability Tax Deductions', icon: ReceiptText },
   { to: '/pwd-disaster-support', labelKey: 'nav.pwdDisasterSupport', fallback: 'PwD Disaster & Device Support', icon: ShieldAlert },
   { to: '/tenders', labelKey: 'nav.tenders', fallback: 'Tender Readiness', icon: FileText },
+  { to: '/cremation-burial-assistance', activeTarget: '/cremation-burial-assistance', label: 'Emergency public cremation and burial service disruption assistance navigator', icon: Building2 },
   { to: '/public-works-tracker', labelKey: 'nav.publicWorksTracker', fallback: 'Public Works Milestones', icon: ClipboardList },
   { to: '/public-exam-access-support-request', label: 'Public Exam Access Support Request', icon: BookOpen },
   { to: '/trade-licence-noc-planner', label: 'Trade Licence & NOC Planner', icon: Store },
