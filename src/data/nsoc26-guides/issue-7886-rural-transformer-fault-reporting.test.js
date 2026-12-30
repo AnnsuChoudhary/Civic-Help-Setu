@@ -8,7 +8,7 @@ describe('issue 7886 rural transformer fault guide', () => {
   });
   it('includes safety-first instructions and escalation without invented DISCOM contacts', () => {
     expect(guide.focus).toMatch(/never touch|never approach/i);
-    expect(guide.steps.join(' ')).toMatch(/Consumer Grievance|Ombudsman|SERC/i);
+    expect(guide.steps.map((step) => step.detail).join(' ')).toMatch(/Consumer Grievance|Ombudsman|SERC/i);
     expect(guide.sourceHints.join(' ')).toMatch(/cea.nic.in/);
     expect(guide.sourceHints.join(' ')).not.toMatch(/1800[- ]?\d{6,}/);
   });
