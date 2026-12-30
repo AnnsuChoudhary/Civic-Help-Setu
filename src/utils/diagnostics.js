@@ -54,9 +54,15 @@ export const ROUTE_PATTERNS = [
   '/services/ward-budget-proposal',
   '/ward-budget',
   '/ward-budget/:id',
+
+  '/street-vendor-dispute-planner',
+  '/vendor-survey-dispute',
+  '/services/street-vendor-dispute-planner',
+
   '/market-fire-safety-tracker',
   '/local-market-fire-safety',
   '/services/market-fire-safety-tracker',
+
   '/services/:id',
   '/acronyms',
   '/eligibility',
@@ -199,6 +205,9 @@ export const ROUTE_PATTERNS = [
   '/footpath-resolution',
   '/footpath-encroachment-planner',
   '/services/footpath-resolution',
+  '/footpath-continuity-map',
+  '/services/footpath-continuity-map',
+  '/learn/5232-public-city-footpath-continuity-crossing-gap-map',
 
   '/pension-family-transition',
   '/services/pension-family-transition',
@@ -211,6 +220,9 @@ export const ROUTE_PATTERNS = [
   '/patient-rights-workflow',
   '/medical-record-access-workflow',
   '/services/patient-rights-workflow',
+  '/hospital-queue-navigator',
+  '/government-hospital-queue-navigator',
+  '/services/hospital-queue-navigator',
   '/medicine-price-control',
   '/essential-drug-price-comparison',
   '/services/medicine-price-control',
@@ -457,6 +469,12 @@ export const ROUTE_PATTERNS = [
   '/traffic-echallan-review',
   '/echallan-evidence-review',
   '/services/traffic-echallan-review',
+  '/complaint-evidence-vault',
+  '/evidence-vault',
+  '/services/complaint-evidence-vault',
+  '/medicine-stockout-directory',
+  '/hospital-medicine-stockout',
+  '/services/medicine-stockout-directory',
 
   '/government-school-building-safety',
   '/school-building-safety-audit',

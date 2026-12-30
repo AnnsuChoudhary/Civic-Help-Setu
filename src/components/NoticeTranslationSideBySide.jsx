@@ -15,8 +15,9 @@ import { getTranslationProposal, reviewTranslationProposal, detectStaleTranslati
 import { CIVIC_GLOSSARY } from '../data/civicGlossary.js';
 import { extractTermsFromText, checkTermConsistency } from '../services/civicNoticeTranslationService.js';
 import { useAuth } from '../context/AuthContext.jsx';
+import './NoticeTranslationSideBySide.css';
 
-const COMPARISON_COLUMNS = 'repeat(auto-fit, minmax(300px, 1fr))';
+const COMPARISON_COLUMNS = 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))';
 const SAFE_BORDER = '1px solid var(--border-light)';
 const SAFE_BG = 'var(--glass-bg)';
 
@@ -77,7 +78,8 @@ function TextDiffHighlight({ officialText, translatedText, consistencyChecks }) 
       </h3>
       <p
         style={{ whiteSpace: 'pre-wrap', fontSize: '0.875rem', color: 'var(--text-primary)' }}
-        aria-label="Official notice text"
+        className="notice-translation-copy"
+                  aria-label="Official notice text"
       >
         {officialText}
       </p>
@@ -87,7 +89,8 @@ function TextDiffHighlight({ officialText, translatedText, consistencyChecks }) 
       </h3>
       <p
         style={{ whiteSpace: 'pre-wrap', fontSize: '0.875rem', color: 'var(--text-primary)' }}
-        aria-label="Translated notice text"
+        className="notice-translation-copy"
+                  aria-label="Translated notice text"
       >
         {translatedText}
       </p>
@@ -319,7 +322,7 @@ export default function NoticeTranslationSideBySide({ noticeId, languageCode }) 
         {!loading && officialNotice && translation && (
           <div style={{ display: 'grid', gap: '2rem', gridTemplateColumns: COMPARISON_COLUMNS }}>
             {/* Official Notice Column */}
-            <div aria-labelledby="official-notice-label">
+            <div className="notice-translation-column" aria-labelledby="official-notice-label">
               <h2 id="official-notice-label" className="text-sm font-medium text-slate-700 mb-2" style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>
                 Official Notice
               </h2>
@@ -342,7 +345,7 @@ export default function NoticeTranslationSideBySide({ noticeId, languageCode }) 
             </div>
 
             {/* Translation Column */}
-            <div aria-labelledby="translation-label">
+            <div className="notice-translation-column" aria-labelledby="translation-label">
               <h2 id="translation-label" className="text-sm font-medium text-slate-700 mb-2" style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>
                 Translation ({languageCode || 'en'})
               </h2>

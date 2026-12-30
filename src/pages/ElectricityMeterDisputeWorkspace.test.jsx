@@ -9,3 +9,11 @@ describe('Electricity Meter Reading Dispute Preparation Guide',()=>{
  it('accepts a non-sensitive location detail',()=>{renderPage();const input=screen.getByLabelText('State or UT');fireEvent.change(input,{target:{value:'Example area'}});expect(input.value).toBe('Example area');});
  it('tracks checklist completion',()=>{renderPage();const box=screen.getAllByRole('checkbox')[0];fireEvent.click(box);expect(box.checked).toBe(true);expect(screen.getByRole('progressbar',{name:'Checklist completion'}).getAttribute('aria-valuenow')).toBe('13');});
 });
+describe('electricity complaint reference guidance', () => {
+  it('explains where the full complaint reference should be used', () => {
+    renderPage();
+    expect(screen.getByText(/Keep the full complaint reference private/i)).toBeTruthy();
+    expect(screen.getByText(/official tracking portal/i)).toBeTruthy();
+    expect(screen.getByText(/do not paste it into this local notes field/i)).toBeTruthy();
+  });
+});

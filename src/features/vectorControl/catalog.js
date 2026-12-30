@@ -1,9 +1,19 @@
-export const areas = { TN: 'Chennai · Tamil Nadu', MH: 'Mumbai · Maharashtra' };
-const hosts = {
-  TN: ['erp.chennaicorporation.gov.in', 'chennaicorporation.gov.in'],
-  MH: ['www.mcgm.gov.in', 'portal.mcgm.gov.in'],
+// TN and MH are legacy site-draft keys for these specific cities.
+const municipalities = {
+  TN: {
+    label: 'Chennai · Tamil Nadu',
+    authority: 'Greater Chennai Corporation',
+    hosts: ['erp.chennaicorporation.gov.in', 'chennaicorporation.gov.in'],
+  },
+  MH: {
+    label: 'Mumbai · Maharashtra',
+    authority: 'Brihanmumbai Municipal Corporation',
+    hosts: ['www.mcgm.gov.in', 'portal.mcgm.gov.in'],
+  },
 };
-const authorities = { TN: 'Greater Chennai Corporation', MH: 'Brihanmumbai Municipal Corporation' };
+export const areas = Object.fromEntries(
+  Object.entries(municipalities).map(([id, municipality]) => [id, municipality.label]),
+);
 export const topics = ['Report', 'Source reduction', 'Follow-up'];
 const faq =
   'https://www.mcgm.gov.in/irj/go/km/docs/documents/HomePage%20Data/FAQ/SANKALAN%20FAQ%20-ENGLISH%20COPY-%20MCGM%20MUMBAI.pdf#page=218';
@@ -75,7 +85,7 @@ export const records = [
   fact,
   tip,
   ...(next ? { next } : {}),
-  authority: authorities[area],
+  authority: municipalities[area].authority,
   version: 1,
   published: null,
   checked: '2026-12-24',
@@ -93,12 +103,13 @@ export function indexRecords(rows) {
     if (
       !row ||
       row.version !== 1 ||
-      row.authority !== authorities[row.area] ||
+      typeof row.area !== 'string' ||
+      !Object.hasOwn(municipalities, row.area) ||
+      row.authority !== municipalities[row.area].authority ||
       ![row.id, row.authority, row.title, row.fact, row.tip, row.url].every(
         (x) => typeof x === 'string' && x.trim(),
       ) ||
       !/^([a-z]{2})-[a-z-]+$/.test(row.id) ||
-      !Object.hasOwn(areas, row.area) ||
       !row.id.startsWith(row.area.toLowerCase() + '-') ||
       !topics.includes(row.topic) ||
       !Number.isInteger(row.days) ||
@@ -112,7 +123,7 @@ export function indexRecords(rows) {
       url.protocol !== 'https:' ||
       url.username ||
       url.password ||
-      !hosts[row.area].includes(url.host)
+      !municipalities[row.area].hosts.includes(url.host)
     )
       throw Error('Invalid destination');
     const prior = map.get(row.id);
@@ -131,7 +142,7 @@ export function indexRecords(rows) {
   return [...map.values()].sort((a, b) => a.id.localeCompare(b.id, 'en'));
 }
 const aliases = {
-  Report: 'mosquito breeding site nuisance stagnant standing water complaint',
+  Report: 'mosquito breeding site nuisance stagnant standing water complaint fogging',
   'Source reduction': 'remove water blocked drain container source reduction inspection',
   'Follow-up': 'repeat location returned again reopened missed action evidence closure status',
 };
