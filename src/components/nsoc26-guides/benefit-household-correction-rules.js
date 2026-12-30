@@ -108,3 +108,124 @@ export function getHouseholdCorrectionRoute(issueType) {
   };
   return map[issueType] || { owner: 'Confirm the scheme record owner', firstAction: 'Describe the discrepancy and ask for the official correction procedure.', evidence: 'Do not submit documents until the authority confirms what is required.', escalation: 'Follow the review route published for the scheme.' };
 }
+
+// Questions that help a resident obtain a precise, auditable response from the record owner.
+export const HOUSEHOLD_REVIEW_QUESTIONS = Object.freeze({
+  "Duplicate household key": [
+    "Which source record is treated as authoritative for this scheme?",
+    "What exact field or household relationship needs review?",
+    "Which current form, service page or office instruction governs this correction?",
+    "What minimum evidence is accepted, and how should unrelated identifiers be redacted?",
+    "Can the request be submitted remotely or through an accessible assisted channel?",
+    "How will an acknowledgement and written decision be provided?",
+    "What is the published review or grievance route if the request is declined?"
+  ],
+  "Unexpected household merge": [
+    "Which source record is treated as authoritative for this scheme?",
+    "What exact field or household relationship needs review?",
+    "Which current form, service page or office instruction governs this correction?",
+    "What minimum evidence is accepted, and how should unrelated identifiers be redacted?",
+    "Can the request be submitted remotely or through an accessible assisted channel?",
+    "How will an acknowledgement and written decision be provided?",
+    "What is the published review or grievance route if the request is declined?"
+  ],
+  "Household split after relocation": [
+    "Which source record is treated as authoritative for this scheme?",
+    "What exact field or household relationship needs review?",
+    "Which current form, service page or office instruction governs this correction?",
+    "What minimum evidence is accepted, and how should unrelated identifiers be redacted?",
+    "Can the request be submitted remotely or through an accessible assisted channel?",
+    "How will an acknowledgement and written decision be provided?",
+    "What is the published review or grievance route if the request is declined?"
+  ],
+  "Member omitted": [
+    "Which source record is treated as authoritative for this scheme?",
+    "What exact field or household relationship needs review?",
+    "Which current form, service page or office instruction governs this correction?",
+    "What minimum evidence is accepted, and how should unrelated identifiers be redacted?",
+    "Can the request be submitted remotely or through an accessible assisted channel?",
+    "How will an acknowledgement and written decision be provided?",
+    "What is the published review or grievance route if the request is declined?"
+  ],
+  "Member attached to wrong household": [
+    "Which source record is treated as authoritative for this scheme?",
+    "What exact field or household relationship needs review?",
+    "Which current form, service page or office instruction governs this correction?",
+    "What minimum evidence is accepted, and how should unrelated identifiers be redacted?",
+    "Can the request be submitted remotely or through an accessible assisted channel?",
+    "How will an acknowledgement and written decision be provided?",
+    "What is the published review or grievance route if the request is declined?"
+  ],
+  "Name variation": [
+    "Which source record is treated as authoritative for this scheme?",
+    "What exact field or household relationship needs review?",
+    "Which current form, service page or office instruction governs this correction?",
+    "What minimum evidence is accepted, and how should unrelated identifiers be redacted?",
+    "Can the request be submitted remotely or through an accessible assisted channel?",
+    "How will an acknowledgement and written decision be provided?",
+    "What is the published review or grievance route if the request is declined?"
+  ],
+  "Date mismatch": [
+    "Which source record is treated as authoritative for this scheme?",
+    "What exact field or household relationship needs review?",
+    "Which current form, service page or office instruction governs this correction?",
+    "What minimum evidence is accepted, and how should unrelated identifiers be redacted?",
+    "Can the request be submitted remotely or through an accessible assisted channel?",
+    "How will an acknowledgement and written decision be provided?",
+    "What is the published review or grievance route if the request is declined?"
+  ],
+  "Address mismatch": [
+    "Which source record is treated as authoritative for this scheme?",
+    "What exact field or household relationship needs review?",
+    "Which current form, service page or office instruction governs this correction?",
+    "What minimum evidence is accepted, and how should unrelated identifiers be redacted?",
+    "Can the request be submitted remotely or through an accessible assisted channel?",
+    "How will an acknowledgement and written decision be provided?",
+    "What is the published review or grievance route if the request is declined?"
+  ],
+  "Relationship field mismatch": [
+    "Which source record is treated as authoritative for this scheme?",
+    "What exact field or household relationship needs review?",
+    "Which current form, service page or office instruction governs this correction?",
+    "What minimum evidence is accepted, and how should unrelated identifiers be redacted?",
+    "Can the request be submitted remotely or through an accessible assisted channel?",
+    "How will an acknowledgement and written decision be provided?",
+    "What is the published review or grievance route if the request is declined?"
+  ],
+  "Inactive record still linked": [
+    "Which source record is treated as authoritative for this scheme?",
+    "What exact field or household relationship needs review?",
+    "Which current form, service page or office instruction governs this correction?",
+    "What minimum evidence is accepted, and how should unrelated identifiers be redacted?",
+    "Can the request be submitted remotely or through an accessible assisted channel?",
+    "How will an acknowledgement and written decision be provided?",
+    "What is the published review or grievance route if the request is declined?"
+  ],
+  "Different scheme master records": [
+    "Which source record is treated as authoritative for this scheme?",
+    "What exact field or household relationship needs review?",
+    "Which current form, service page or office instruction governs this correction?",
+    "What minimum evidence is accepted, and how should unrelated identifiers be redacted?",
+    "Can the request be submitted remotely or through an accessible assisted channel?",
+    "How will an acknowledgement and written decision be provided?",
+    "What is the published review or grievance route if the request is declined?"
+  ],
+  "Correction rejected without reason": [
+    "Which source record is treated as authoritative for this scheme?",
+    "What exact field or household relationship needs review?",
+    "Which current form, service page or office instruction governs this correction?",
+    "What minimum evidence is accepted, and how should unrelated identifiers be redacted?",
+    "Can the request be submitted remotely or through an accessible assisted channel?",
+    "How will an acknowledgement and written decision be provided?",
+    "What is the published review or grievance route if the request is declined?"
+  ]
+});
+
+export function getHouseholdReviewQuestions(issueType) {
+  return HOUSEHOLD_REVIEW_QUESTIONS[issueType] || [
+    'Which authority owns the affected record?',
+    'What published procedure applies?',
+    'What minimum evidence is required?',
+    'How can the resident obtain an acknowledgement and reasoned response?'
+  ];
+}
