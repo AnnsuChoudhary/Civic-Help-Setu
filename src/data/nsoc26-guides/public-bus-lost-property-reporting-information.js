@@ -1,4 +1,4 @@
-{
+export default {
   "id": "public-bus-lost-property-reporting-information",
   "title": "[NSOC26][level2][feature] Public bus lost-property reporting information page",
   "summary": "A citizen-facing guide to public bus lost-property reporting, including the official route, preparation details, evidence handling and practical follow-up steps.",
@@ -325,4 +325,4 @@
     ]
   },
   "lastReviewed": "Re-check current official instructions before acting."
-}
+};
