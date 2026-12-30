@@ -39,7 +39,7 @@ export function makeLocalIncidentReference(issueId, now = Date.now()) {
   return 'LOCAL-' + String(issueId) + '-' + Number(now).toString(36).toUpperCase();
 }
 export function incidentDuplicateKey(values) {
-  return [values.category || values.hazardType || values.incidentType || values.serviceNeed || values.concernType, values.area || values.locality, values.observedDate || values.scheduleDate, values.description]
+  return [values.category, values.area, values.observedDate, values.description]
     .map(normalizeIncidentText).join('|');
 }
 export function findPossibleIncidentDuplicate(candidate, previous) {
@@ -77,72 +77,10 @@ export function buildLocalIncidentPacket(config, values, checklist, reference, d
   return lines.join('\n');
 }
 export function getWorkspaceAvailability(config) {
-  if (config.feedError) return { state: 'error', label: 'The authority source could not be reached. Re-check the official source directly.' };
   if (config.liveFeedConnected !== true) return { state: 'unavailable', label: 'No live authority feed is connected. Do not infer current service status.' };
   if (!Array.isArray(config.notices) || config.notices.length === 0) return { state: 'empty', label: 'The connected source returned no notices.' };
   return { state: 'available', label: 'Source records are available; check each source date and status.' };
 }
 export function buildLocalExport(records) {
   return JSON.stringify({ schemaVersion: 1, exportedAt: new Date().toISOString(), records }, null, 2);
-}
-
-export function cleanIncidentFieldValue(value) {
-  return String(value ?? '')
-    .normalize('NFKC')
-    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, ' ')
-    .replace(/<[^>]*>/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, 1000);
-}
-
-export function findRoadworkIncidentDuplicate(candidate, previous) {
-  const category = normalizeIncidentText(candidate.hazardType || candidate.category);
-  const area = normalizeIncidentText(candidate.area || candidate.locality);
-  const date = String(candidate.observedDate || '');
-  if (!category || !area || !isIncidentDate(date, false)) return null;
-  return previous.find((item) =>
-    normalizeIncidentText(item.hazardType || item.category) === category &&
-    normalizeIncidentText(item.area || item.locality) === area &&
-    String(item.observedDate || '') === date
-  ) || null;
-}
-
-export function classifyRoadworkNoticeStatus(record, asOf = new Date().toISOString().slice(0, 10)) {
-  const status = normalizeIncidentText(record.status);
-  if (status === 'withdrawn') return { state: 'withdrawn', label: 'Withdrawn — do not rely on this notice' };
-  if (status === 'suspended') return { state: 'suspended', label: 'Suspended — confirm current position' };
-  if (status === 'reopened') return { state: 'reopened', label: 'Reopening notice — confirm exact road segment' };
-  if (!record.verifiedAt) return { state: 'unverified', label: 'No verification date recorded' };
-  const freshness = classifySourceFreshness(record.verifiedAt, asOf);
-  if (freshness.state === 'stale') return { state: 'stale', label: 'Stale source — re-check before relying on it' };
-  if (freshness.state !== 'recent') return { state: 'unverified', label: freshness.label };
-  return { state: 'date-recorded', label: 'Date recorded — independent authority confirmation still required' };
-}
-
-export function resolveRoadworkAuthority({ confirmedAuthority = '', roadOwner = '', workType = '' } = {}) {
-  const confirmed = cleanIncidentFieldValue(confirmedAuthority);
-  if (confirmed) return { state: 'confirmed-by-user', authority: confirmed, automaticSubmission: false };
-  const owner = normalizeIncidentText(roadOwner);
-  const work = normalizeIncidentText(workType);
-  let possibleRoutes = [];
-  if (owner.includes('municipal') || owner.includes('local body')) possibleRoutes = ['Municipal / local body'];
-  else if (owner.includes('highway')) possibleRoutes = ['Notified highway authority'];
-  else if (owner.includes('state') || owner.includes('pwd')) possibleRoutes = ['State public works department'];
-  else if (owner.includes('utility') || /water|sewer|electricity|telecom/.test(work)) possibleRoutes = ['Relevant utility owner', 'Road-owning agency'];
-  else possibleRoutes = ['Road-owning agency', 'Municipal / local body', 'Relevant utility owner', 'Notified highway authority'];
-  return { state: 'needs-official-confirmation', authority: '', possibleRoutes, automaticSubmission: false };
-}
-
-export function classifyRoadworkUrgency({ immediateThreat = false } = {}) {
-  return immediateThreat
-    ? { state: 'leave-and-contact-emergency-service', message: 'Move away and use the locally applicable emergency service directly. This website cannot dispatch help.' }
-    : { state: 'routine-authority-report', message: 'Prepare a non-urgent report only after reaching a safe place and confirming the responsible authority.' };
-}
-
-export function validateRoadworkEvidenceMetadata({ provided = false, safeToCapture = false, redacted = false } = {}) {
-  if (!provided) return { allowed: true, reason: 'Evidence is optional; a written observation is sufficient to prepare a report.' };
-  if (!safeToCapture) return { allowed: false, reason: 'Do not approach traffic or a worksite to capture evidence.' };
-  if (!redacted) return { allowed: false, reason: 'Remove faces, vehicle plates, private addresses and unrelated personal details before sharing evidence.' };
-  return { allowed: true, reason: 'Evidence metadata is marked as safely captured and redacted; confirm the authority accepts this format.' };
 }
