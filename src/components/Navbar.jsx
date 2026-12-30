@@ -702,6 +702,7 @@ const EXPLORE_LINKS = [
   { to: '/learn/pollution-evidence-quest', labelKey: 'nav.pollutionEvidenceQuest', fallback: 'Pollution Evidence Quest', icon: Leaf },
   { to: '/learn/data-interoperability-quest', labelKey: 'nav.dataInteroperabilityQuest', fallback: 'Data Interoperability Quest', icon: GitCompare },
   { to: '/learn/kiosk-usability', labelKey: 'nav.kioskUsability', fallback: 'Kiosk Usability Lab', icon: MonitorCheck },
+  { to: '/school-college-closure-verification', activeTarget: '/school-college-closure-verification', label: 'School and college emergency closure notice verification portal', icon: School },
   { to: '/evidence-bundles', label: 'Evidence Bundles', icon: FolderLock },
   { to: '/data-clean-room', label: 'Data Clean Room', icon: Shield },
   { to: '/up-jan-sunwai', labelKey: 'nav.upJanSunwai', fallback: 'UP Jan Sunwai & Hearings', icon: Calendar },
