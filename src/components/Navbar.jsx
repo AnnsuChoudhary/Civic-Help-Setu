@@ -743,6 +743,7 @@ const EXPLORE_LINKS = [
   { to: '/evidence-dossier', label: 'Evidence Dossier & Integrity', icon: FolderLock },
   { to: '/public-ambulance-service-feedback', label: 'Public Ambulance Service Feedback', icon: BookOpen },
   { to: '/legal-sources', label: 'Legal Source Review', icon: Scale },
+  { to: '/blood-request-verification-directory', activeTarget: '/blood-request-verification-directory', label: 'Emergency blood donation request verification and licensed blood-centre directory', icon: Droplets },
   { to: '/public-data-viz-challenge', labelKey: 'nav.dataVizChallenge', fallback: 'Data Visualisation Challenge', icon: BarChart2 },
   { to: '/rti-request-design-studio', labelKey: 'nav.rtiDesignStudio', fallback: 'RTI Request Design Studio', icon: FileSearch },
   { to: '/tenants', label: 'Authority Workspaces', icon: Building2 },

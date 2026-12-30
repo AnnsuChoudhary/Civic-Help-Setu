@@ -73,6 +73,7 @@ const DisabilityLivelihoodAllowanceDirectory = lazy(() => import('./pages/Disabi
 const DisabilityPensionPaymentTracker = lazy(() => import('./pages/DisabilityPensionPaymentTracker'));
 const DisabilityMarriageAssistanceGuide = lazy(() => import('./pages/DisabilityMarriageAssistanceGuide'));
 const AccessibleSchoolTransportAllowanceNavigator = lazy(() => import('./pages/AccessibleSchoolTransportAllowanceNavigator'));
+const BloodRequestVerificationDirectory = lazy(() => import('./features/blood-request-verification-directory/BloodRequestVerificationDirectory'));
 const SpeechHearingCommunicationFacilityFinder = lazy(() => import('./pages/SpeechHearingCommunicationFacilityFinder'));
 const LanguagePreferenceSettings = lazy(() => import('./pages/LanguagePreferenceSettings'));
 const DisabilityResearchFellowshipGuide = lazy(() => import('./pages/DisabilityResearchFellowshipGuide'));
@@ -1016,6 +1017,7 @@ function AppRoot() {
                             <Route path="/water-tankers" element={<WaterTankerTracker />} />
                             <Route path="/apprenticeship-profile-correction" element={<ApprenticeshipProfileCorrectionWorkspace />} />
                             <Route path="/apprenticeship-certificate-navigator" element={<ApprenticeshipCertificateNavigatorPage />} />
+                            <Route path="/blood-request-verification-directory" element={<BloodRequestVerificationDirectory />} />
                             <Route path="/services/apprenticeship-certificate-navigator" element={<ApprenticeshipCertificateNavigatorPage />} />
                             <Route path="/government-iti-trade-change-institute-transfer-guide" element={<GovernmentItiTransferGuide />} />
                             <Route path="/roadworks" element={<RoadworkNoticeboard />} />
