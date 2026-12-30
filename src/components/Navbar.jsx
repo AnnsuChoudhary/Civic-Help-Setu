@@ -884,6 +884,7 @@ const EXPLORE_LINKS = [
   { to: '/placement-cell-standards', label: 'Student Placement Cell Service Standards and Complaint Route' },
   { to: '/campus-electricity-complaint', label: 'Student Campus Electricity and Power-Outage Service Complaint Guide' },
   { to: '/campus-water-sanitation', label: 'Student Campus Drinking Water and Sanitation Complaint Tracker' },
+  { to: '/death-certificate-correction-duplicate-navigator', activeTarget: '/death-certificate-correction-duplicate-navigator', label: "Public death certificate correction and duplicate request navigator", icon: FileText },
   { to: '/disability-pension-payment-delay-workflow', activeTarget: '/disability-pension-payment-delay-workflow', label: "Government disability pension payment delay grievance workflow", icon: FileText },
   { to: '/old-age-pension-life-certificate-guide', activeTarget: '/old-age-pension-life-certificate-guide', label: "Old-age pension beneficiary life certificate submission guide", icon: FileText },
   { to: '/public-health-centre-medicine-complaint-tool', activeTarget: '/public-health-centre-medicine-complaint-tool', label: "Public health centre medicine availability complaint preparation tool", icon: FileText },
