@@ -26,6 +26,7 @@ const StudentCoachingAttendanceContinuityGuide = lazy(() => import('./pages/Stud
 const StudentCoachingCentreTransferGuide = lazy(() => import('./pages/StudentCoachingCentreTransferGuide'));
 const ResearchFellowshipCertificateGuide = lazy(() => import('./pages/ResearchFellowshipCertificateGuide'));
 const FootpathObstructionComplaintGuide = lazy(() => import('./pages/FootpathObstructionComplaintGuide'));
+const EmergencyMedicineAccess = lazy(() => import('./features/emergency-medicine-access/EmergencyMedicineAccess'));
 const PublicParkDirectory = lazy(() => import('./features/nsoc26-2842-public-parks/PublicParkDirectory'));
 const PublicLibraryAccessGuide = lazy(() => import('./pages/PublicLibraryAccessGuide'));
 const StreetVendorRenewalGuide = lazy(() => import('./pages/StreetVendorRenewalGuide'));
@@ -754,6 +755,7 @@ function AppRoot() {
                             <Route path="/anganwadi-coverage-worker-contact-verification" element={<AnganwadiCoverageVerificationGuide />} />
                             <Route path="/government-polytechnic-fee-concession-refund" element={<PolytechnicFeeConcessionGuide />} />
                             <Route path="/land-record-certified-copy-preparation" element={<LandRecordCertifiedCopyGuide />} />
+                            <Route path="/emergency-medicine-access" element={<EmergencyMedicineAccess />} />
                             <Route path="/maternity-benefit-status-escalation" element={<MaternityBenefitStatusGuide />} />
                             <Route path="/government-scholarship-renewal-deadline-missing-documents" element={<ScholarshipRenewalChecklistGuide />} />
                             <Route path="/government-student-hostel-application-waitlist" element={<GovernmentHostelStatusGuide />} />
