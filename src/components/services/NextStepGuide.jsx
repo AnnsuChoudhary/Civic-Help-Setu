@@ -1,6 +1,7 @@
 import { ExternalLink, AlertCircle, CheckCircle2, HelpCircle } from 'lucide-react';
 import { safeHttpUrl } from '../../utils/safeContent';
 import { generateNextStepGuide } from '../../services/nextStepGuideService';
+import './NextStepGuide.css';
 
 const NextStepGuide = ({ service }) => {
   const guide = generateNextStepGuide(service);

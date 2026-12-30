@@ -1,0 +1,19 @@
+.hospital-queue { max-width: 74rem; margin: auto; padding: clamp(1rem,3vw,2.5rem); line-height: 1.55; overflow-wrap: anywhere; }
+.hospital-queue * { box-sizing: border-box; }
+.hospital-queue header, .hospital-queue section { border: 1px solid #82909e; border-radius: .8rem; padding: clamp(1rem,2.5vw,1.8rem); margin-block: 1rem; }
+.hospital-queue-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: .8rem; align-items: start; }
+.hospital-queue-grid article { border: 1px solid #82909e; border-radius: .5rem; padding: .8rem; min-width: 0; }
+.hospital-queue label { display: grid; gap: .3rem; margin-block: .6rem; }
+.hospital-queue .hospital-queue-check { display: flex; align-items: center; gap: .5rem; }
+.hospital-queue input:not([type=checkbox]), .hospital-queue select, .hospital-queue textarea { width: 100%; min-width: 0; max-width: 100%; padding: .55rem; border: 1px solid #748395; border-radius: .3rem; background: transparent; color: inherit; }
+.hospital-queue button { padding: .55rem .8rem; margin: .25rem; color: inherit; background: transparent; border: 1px solid #748395; border-radius: .3rem; cursor: pointer; }
+.hospital-queue button:disabled { opacity: .55; cursor: default; }
+.hospital-queue :focus-visible { outline: 3px solid #3984e8; outline-offset: 2px; }
+.hospital-queue fieldset { min-width: 0; margin-block: .8rem; }
+.hospital-queue pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.hospital-queue-print { display: none; }
+@media print {
+  body * { visibility: hidden; }
+  .hospital-queue-print, .hospital-queue-print * { visibility: visible; }
+  .hospital-queue-print { display: block; position: absolute; inset: 0 auto auto 0; color: #000; background: #fff; white-space: pre-wrap; }
+}
