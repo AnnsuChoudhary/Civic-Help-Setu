@@ -663,6 +663,7 @@ const EXPLORE_LINKS = [
   { to: '/parking-fee-dispute', labelKey: 'nav.parkingFeeDispute', fallback: 'Parking Fee & Receipt Check', icon: ReceiptText },
   { to: '/traffic-echallan-review', labelKey: 'nav.trafficChallanReview', fallback: 'Traffic E-Challan Review', icon: FileSearch },
   { to: '/complaint-evidence-vault', label: 'Complaint Evidence Vault', icon: ShieldCheck },
+  { to: '/animal-rescue-livestock-evacuation', activeTarget: '/animal-rescue-livestock-evacuation', label: 'Public emergency animal rescue and livestock evacuation support directory', icon: HeartHandshake },
   { to: '/market-fire-safety-tracker', labelKey: 'nav.marketFireSafetyTracker', fallback: 'Market Fire Safety Tracker', icon: Flame },
   { to: '/rental-checklist', label: 'Rental Checklist', icon: KeyRound },
   { to: '/address-change-planner', labelKey: 'nav.addressChange', fallback: 'Address Change Planner', icon: Navigation },
