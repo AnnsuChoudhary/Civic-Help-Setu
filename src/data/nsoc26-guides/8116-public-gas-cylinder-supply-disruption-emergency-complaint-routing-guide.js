@@ -1,3 +1,5 @@
+import * as domainRules from '../../features/nsoc26-8116-lpg/domainRules.js';
+import { lpgFixtures } from '../../features/nsoc26-8116-lpg/domainFixtures.js';
 export default {
   id: '8116-public-gas-cylinder-supply-disruption-emergency-complaint-routing-guide',
   title: '[NSOC26][level3][feature] Public gas cylinder supply disruption and emergency complaint routing guide',
@@ -208,7 +210,42 @@ export default {
   ],
   "exportName": "lpg-supply-consumer-enquiry",
   "liveFeedConnected": false,
-  "initialNotices": []
+  "initialNotices": [],
+  "domainWorkflow": {
+    "domainKey":"lpg-disruption",
+    "tabLabel":"LPG supply and complaint routing",
+    "title":"Public gas cylinder supply disruption and emergency complaint routing guide",
+    "description":"Review authority-published LPG service notices, distributor-area disruptions and official consumer complaint routes without collecting private booking details.",
+    "boundary":"Do not enter consumer numbers, booking IDs, OTPs, payment details or private addresses. Do not attempt cylinder, regulator or valve repairs. This page does not book or dispatch a cylinder.",
+    "formTitle":"Add a public LPG service notice",
+    "recordsHeading":"Local LPG supply notice register",
+    "searchPlaceholder":"Search district, service area, provider or issue",
+    "draftTitle":"LPG supply disruption grievance preparation note",
+    "exportName":"lpg-service-notice-register.csv",
+    "draftName":"lpg-service-grievance-note.txt",
+    "titleField":"provider","areaField":"serviceArea","statusField":"status","sourceField":"sourceUrl","verifiedField":"verifiedAt",
+    "maxAgeDays":7,"initialStatus":"draft",
+    "statuses":["draft","source-check","provider-review","consumer-grievance-prepared","supply-interrupted","service-restored","withdrawn","unverified"],
+    "transitions":{"draft":["source-check","unverified"],"source-check":["provider-review","unverified"],"provider-review":["consumer-grievance-prepared","supply-interrupted","withdrawn"],"consumer-grievance-prepared":["supply-interrupted","service-restored","withdrawn"],"supply-interrupted":["service-restored","withdrawn"],"service-restored":["withdrawn"],"unverified":["source-check"],"withdrawn":[]},
+    "metricLabels":{"total":"Public notices","stale":"Stale sources","unverified":"Unverified","withdrawn":"Withdrawn"},
+    "duplicateKeys":["district","serviceArea","provider","issueType","noticeDate"],
+    "exportFields":["localReference","district","serviceArea","provider","issueType","authority","noticeDate","sourceUrl","verifiedAt","status"],
+    "fields":[
+      {"name":"district","label":"District / broad area","type":"text","required":true,"maxLength":100},
+      {"name":"serviceArea","label":"Public distributor/service area","type":"text","required":true,"maxLength":120},
+      {"name":"provider","label":"Provider name as published","type":"text","required":true,"maxLength":120},
+      {"name":"issueType","label":"Public service issue","type":"select","required":true,"options":["Public delivery disruption notice","Booking delay reported","Public distributor service interruption","Withdrawn supply notice"]},
+      {"name":"noticeDate","label":"Notice publication / observation date","type":"date","required":true},
+      {"name":"publicSummary","label":"Neutral public service summary","type":"textarea","required":true,"maxLength":240},
+      {"name":"authority","label":"Issuing authority","type":"text","required":false,"maxLength":120},
+      {"name":"sourceUrl","label":"Official provider/authority source URL","type":"url","required":false,"maxLength":500},
+      {"name":"verifiedAt","label":"Last checked date","type":"date","required":false},
+      {"name":"status","label":"Local review status","type":"select","required":true,"options":["draft","source-check","provider-review","consumer-grievance-prepared","supply-interrupted","service-restored","withdrawn","unverified"]}
+    ],
+    "initialRecords":lpgFixtures,
+    "disclaimer":"No consumer ID, booking, payment or address data is collected. No cylinder is booked, delivered or dispatched."
+  },
+  "domainRules": domainRules
 },
   checklist: [], steps: [], scenarios: [], sourceHints: [],
 };
