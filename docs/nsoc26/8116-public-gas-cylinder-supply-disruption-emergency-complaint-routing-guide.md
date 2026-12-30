@@ -31,3 +31,50 @@ Tests cover required fields, HTTPS source checks, catalogue registration and una
 
 ## Limitations
 This client-side prototype does not track cylinder stock, verify a specific distributor, book deliveries, submit complaints, repair equipment or dispatch emergency response. No live supply availability or delivery time is claimed. Production use requires secure provider integrations, privacy review, accessibility testing and approved source data.
+
+## Specialist LPG supply disruption and complaint routing workflow
+
+The specialist tab records public LPG service notices, broad distributor-area disruptions and official consumer complaint routing information. It does not access a consumer account, book a cylinder or dispatch a delivery.
+
+### Privacy boundary
+
+Do not collect:
+- LPG consumer or connection numbers;
+- booking/reference IDs;
+- phone numbers, OTPs, passwords or PINs;
+- payment or bank information;
+- private home addresses;
+- driver or distributor staff personal contacts.
+
+A public service notice can be described without a consumer account. Account-specific booking issues belong in the provider's secure official process.
+
+### Safety boundary
+
+Do not provide cylinder, regulator, valve, hose, leak-testing or repair instructions. Do not tell a user to move or disconnect a leaking cylinder. For a suspected gas leak, leave the area and follow the official emergency guidance from the competent provider/authority; do not rely on this form as an emergency response service.
+
+### Complaint routing
+
+The route may involve a distributor, oil marketing company, consumer grievance channel or district authority. The exact route depends on the provider and issue. Use only official provider/authority source links; do not invent a phone number or promise delivery.
+
+### Service status and freshness
+
+- Booking delay reported: not necessarily provider-confirmed.
+- Supply interrupted: requires an authority/provider source for a public status.
+- Service restored: requires a current source.
+- Withdrawn: prior notice no longer current.
+- Stale/unverified: source or last-check date is missing or old.
+
+### Maintainer checklist
+
+- [ ] Provider and broad distributor area are clear.
+- [ ] Source is official and HTTPS.
+- [ ] No consumer number or booking ID is collected.
+- [ ] No payment or contact credentials are collected.
+- [ ] No unsafe gas handling advice is given.
+- [ ] Stale and withdrawn notices are labelled.
+- [ ] Local reference is not a booking number.
+- [ ] No cylinder is described as booked or delivered without official evidence.
+
+### Production limitations
+
+The prototype does not connect to LPG booking systems, distributor CRM, delivery tracking, consumer accounts or emergency dispatch. It does not create a booking, process a complaint or confirm a delivery. Production use requires provider source ownership, secure authentication for account-specific support, privacy review and a correction process.
