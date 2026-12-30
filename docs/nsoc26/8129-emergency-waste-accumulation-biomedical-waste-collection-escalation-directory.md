@@ -29,3 +29,53 @@ Do not enter patient, worker or facility security details. A production implemen
 
 ## Limitations
 This client-side prototype does not collect, classify, transport or treat waste; verify operator authorisation; submit complaints; or maintain official case history. It contains no live local contacts or collection schedules. Production use requires authority-approved data, secure backend workflows, privacy review and accessibility testing.
+
+## Specialist waste-stream and authorised-operator workflow
+
+The specialist tab distinguishes municipal solid-waste collection from biomedical waste collection. This distinction is important because biomedical waste must be handled by an authorised operator under the applicable rules and must not be handled by residents using instructions from this guide.
+
+### Waste-stream classification
+
+| Stream | Scope of this navigator | Boundary |
+|---|---|---|
+| Municipal solid waste | Public collection point, missed collection notice, local authority route | Does not provide waste handling or disposal instructions |
+| Biomedical waste | Public information about authorised collection arrangements and service interruption | Does not expose patient details or permit public handling |
+
+### Authorised operator check
+
+For a biomedical waste record, the operator authorisation state must be confirmed by the competent authority before the local workflow can move to collection-scheduled. A provider name or vehicle sighting is not proof of authorisation. If authorisation is not confirmed, the record remains unverified and the resident should contact the responsible health facility or competent authority through its official channel.
+
+### Safety and privacy
+
+Do not open bags, sort waste, move containers, transport biomedical waste, burn waste or attempt to clean a spill. Do not enter a healthcare facility's restricted area to collect evidence. Do not include patient names, medical records, ward numbers tied to a patient, phone numbers or identity details in a public summary.
+
+### Source and status lifecycle
+
+- **Draft:** local preparation only.
+- **Authority review:** the public source or service owner is being checked.
+- **Operator confirmed:** the competent authority has confirmed the operator's authorisation.
+- **Collection scheduled:** a public authority source states a schedule; this does not dispatch a collection.
+- **Collected:** only a public authority/operator source can support this state.
+- **Withdrawn:** a previous notice is no longer current.
+- **Unverified/stale:** source or last-check metadata is missing or old.
+
+### Duplicate and correction handling
+
+A duplicate candidate is based on the broad service area, waste stream, collection point and observation date. Similar records must be compared by a human reviewer. The application does not merge complaints or decide that a collection has occurred.
+
+### Maintainer checklist
+
+1. Confirm the waste stream.
+2. Identify the competent local authority.
+3. For biomedical waste, confirm the authorised operator from an official source.
+4. Record only a public collection point or facility category.
+5. Preserve the notice URL and last-checked date.
+6. Keep patient and staff personal details out of public records.
+7. Mark source failures as unverified.
+8. Do not claim collection completion without an authority source.
+9. Preserve corrections and withdrawals.
+10. Review the record when a new authority notice is published.
+
+### Production limitations
+
+The current front-end prototype does not dispatch a collection vehicle, verify operator licences against a live registry, track waste containers, provide disposal instructions, collect patient data or maintain a durable audit log. A production deployment requires an authority-owned source, authorised operator registry, backend roles, privacy review and a documented incident escalation process.
