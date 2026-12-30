@@ -1,4 +1,4 @@
-{
+export default {
   "id": "caste-certificate-correction-duplicate-copy-guide",
   "title": "[NSOC26][level2][feature] Caste certificate correction and duplicate copy guide",
   "summary": "A practical guide to caste certificate correction and duplicate copy, identifying the issuing office, checking local rules and preparing a safe application or correction enquiry.",
