@@ -159,3 +159,39 @@ The public catalogue must never expose protected case information as a side effe
 - Confirm that stale and withdrawn listings remain clearly labelled.
 - Confirm that local references are not described as referral receipts.
 - Confirm that the page does not imply it has contacted a child protection authority.
+
+## Additional safeguarding and referral controls
+
+The public service directory must remain separate from a protected child-protection case-management process. A directory listing describes a public service and its official source; it does not contain a child's case, family history or referral details.
+
+### Before a service is recommended
+
+- Confirm the provider is named or authorised by a competent public authority.
+- Confirm the published service type and broad district coverage.
+- Check the source date and whether a newer notice supersedes it.
+- Review published accessibility details without inferring eligibility or capacity.
+- Confirm that the authority's official referral process is still active.
+- Keep all child and family details out of the public directory.
+
+### Unverified providers and informal offers
+
+An informal offer, social-media post or forwarded message must not be treated as an authorised temporary care service. If provider authorisation cannot be confirmed, the listing remains unverified and the page must direct the user to the competent child-protection authority for confirmation.
+
+The navigator must not endorse a private individual, arrange informal custody, match a child to a volunteer or imply that a placement is guaranteed.
+
+### Safe language and status
+
+Use “provider authorisation not confirmed” rather than “unregistered provider” unless an authority has made that finding. Use “service details need a fresh check” rather than “service closed” when the source is simply stale. Keep withdrawn and suspended listings distinguishable from current listings.
+
+### Safeguarding review questions
+
+1. Is the provider named in an authority source?
+2. Is the source current and scoped to the district?
+3. Are the service and accessibility details actually published?
+4. Does the listing avoid child-level information?
+5. Does the page avoid placement or capacity guarantees?
+6. Is the referral channel official and protected?
+7. Can a withdrawn listing be prevented from appearing as current?
+8. Is there a clear escalation route when safeguarding status is uncertain?
+
+A production release needs a safeguarding lead, approved data owner, privacy impact assessment, secure referral channel, role-based access and incident response process.
