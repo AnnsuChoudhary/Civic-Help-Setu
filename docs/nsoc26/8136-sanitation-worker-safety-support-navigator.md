@@ -155,3 +155,33 @@ Recommended controls include:
 - Confirm that a local status cannot be mistaken for an official authority outcome.
 - Confirm that no sample record is described as a real complaint or live service.
 - Confirm that the documentation explains the limits of the client-side prototype.
+
+## Additional governance and escalation checks
+
+A local support note should never be used to identify an individual worker publicly. A worker may face retaliation if a report exposes their name, roster, employer relationship, medical status or exact work location. The platform therefore keeps its public record to broad service-area information and non-identifying issue categories.
+
+### Before referring a concern
+
+- Confirm whether the matter is about workplace safety, wage/relief delay or a municipal service.
+- Check whether the authority category is responsible for the worker's employer or the public service.
+- Confirm the authority's current process from its official source.
+- Explain that the user may need a separate protected channel for a formal complaint.
+- Avoid promising anonymity unless the receiving authority's process explicitly provides it.
+- Do not ask the user to upload identity or medical documents to this page.
+
+### Source correction and withdrawal
+
+When an authority changes a process or contact route, the maintainer should record the replacement source, date checked and reason for correction. A stale route should remain labelled stale until reviewed. A withdrawn process must not be shown as a current reporting option.
+
+### Review questions
+
+1. Does the source belong to the competent public authority?
+2. Does the source apply to the selected State/UT and district?
+3. Does the summary avoid worker identity and medical information?
+4. Does the route distinguish labour matters from municipal service ownership?
+5. Does the page avoid hazardous work instructions?
+6. Is the local reference clearly distinguished from an official receipt?
+7. Is the source freshness state visible?
+8. Is there a documented process for correcting outdated guidance?
+
+A production implementation should require an approved source owner, a privacy officer, a security review and a documented referral relationship before it accepts any protected worker submission.
