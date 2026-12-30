@@ -1,0 +1,18 @@
+import { describe, expect, it } from 'vitest';
+import guide from './issue-7884-mandi-market-rate-transparency.js';
+
+describe('issue 7884 mandi market rate transparency guide', () => {
+  it('captures provenance and both observation and retrieval dates', () => {
+    expect(guide.id).toBe('7884');
+    expect(guide.workflow.fields.map((field) => field.name)).toEqual(expect.arrayContaining(['market', 'commodity', 'observationDate', 'retrievedAt', 'sourceUrl']));
+  });
+  it('explains wholesale price fields without promising a farmer sale price', () => {
+    expect(guide.focus).toMatch(/wholesale/i);
+    expect(guide.scenarios.join(' ')).toMatch(/guarantee|retail/i);
+    expect(guide.steps.join(' ')).toMatch(/minimum, modal and maximum/i);
+  });
+  it('links official market data sources and avoids hard-coded market prices', () => {
+    expect(guide.sourceHints.join(' ')).toMatch(/agmarknet|data.gov.in/i);
+    expect(JSON.stringify(guide)).not.toMatch(/₹\s?\d{2,}/);
+  });
+});
