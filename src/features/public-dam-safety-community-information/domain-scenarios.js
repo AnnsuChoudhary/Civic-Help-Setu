@@ -644,7 +644,7 @@ export function validateDomainSource(record = {}) {
   if (!String(record.authority || '').trim()) errors.push('Issuing authority is required.');
   try { const url = new URL(record.sourceUrl); if (url.protocol !== 'https:' || url.username || url.password) errors.push('Use an HTTPS source without embedded credentials.'); }
   catch { errors.push('Enter a valid official HTTPS source URL.'); }
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(record.checkedOn || ''))) errors.push('Record the source review date.');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(record.checkedOn || ''))) errors.push('Record the source review date.');
   return errors;
 }
 
@@ -663,7 +663,7 @@ export function compareDomainRecords(a = {}, b = {}) {
 
 export function buildDomainEnquiry({ topic, jurisdiction, reference, question } = {}) {
   const clean = (value) => String(value || '').replace(/[<>]/g, '').trim().slice(0, 500);
-  return ['Subject: Request for public information clarification', '', 'Topic: ' + (clean(topic) || 'Public information enquiry'), 'Jurisdiction: ' + (clean(jurisdiction) || 'To be confirmed'), 'Reference: ' + (clean(reference) || 'Not supplied'), '', clean(question) || 'Please identify the current process, competent office and public source.', '', 'Please provide a source link and acknowledgement reference if available.', 'This request does not assert a violation or request restricted personal information.'].join('\\n');
+  return ['Subject: Request for public information clarification', '', 'Topic: ' + (clean(topic) || 'Public information enquiry'), 'Jurisdiction: ' + (clean(jurisdiction) || 'To be confirmed'), 'Reference: ' + (clean(reference) || 'Not supplied'), '', clean(question) || 'Please identify the current process, competent office and public source.', '', 'Please provide a source link and acknowledgement reference if available.', 'This request does not assert a violation or request restricted personal information.'].join('\n');
 }
 
 export function summariseDomainCases(items = PUBLIC_DAM_SAFETY_COMMUNITY_INFORMATION_SCENARIOS) {
