@@ -1,4 +1,4 @@
-{
+export default {
   "id": "scholarship-bank-account-mismatch-resolution-checklist",
   "title": "[NSOC26][level2][feature] Scholarship bank account mismatch resolution checklist",
   "summary": "A privacy-conscious guide to scholarship bank account mismatch resolution, official profile checks, institution coordination and safe follow-up.",
@@ -325,4 +325,4 @@
     ]
   },
   "lastReviewed": "Check current programme and bank instructions before acting."
-}
+};
