@@ -1,5 +1,6 @@
 export default {
   id: '7881',
+  pageComponent: 'FieldGuideWorkspace',
   title: 'Rural Self-Help Group Scheme Application Information Hub',
   summary: 'A role-aware navigator for finding official self-help group formation, capacity-building, bank-linkage and livelihood support information. It helps identify the State Rural Livelihoods Mission and block-level support institution without implying that funding is guaranteed.',
   focus: 'DAY-NRLM and state rural livelihoods programmes work through community institutions, federations and banks. Revolving funds, community investment funds, credit and livelihood support have scheme-specific conditions and are not automatic individual cash grants. Verify the current state process and the group’s status with the official mission team.',
