@@ -1,4 +1,4 @@
-{
+export default {
   "id": "driving-licence-address-change-document-guide",
   "title": "[NSOC26][level2][feature] Driving licence address change and document guide",
   "summary": "A practical guide to driving licence address change, from identifying the correct RTO service to checking evidence, tracking the request and verifying the issued record.",
