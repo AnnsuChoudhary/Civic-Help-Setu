@@ -105,6 +105,7 @@ const NSOC26GuideCatalogue = lazy(() => import('./pages/NSOC26GuideCatalogue'));
 const EmergencyShelterStatusVerification = lazy(() => import('./features/emergency-shelter-status-verification/EmergencyShelterStatusVerification'));
 const HeritageSiteNavigator = lazy(() => import('./features/nsoc26-4883-public-heritage-site-access-navigator/components/HeritageSiteNavigator'));
 const EcourtsCauseListNavigator = lazy(() => import('./features/nsoc26-3260-ecourts-cause-list-navigator/components/EcourtsCauseListNavigator'));
+const DomesticViolenceProtectionSupport = lazy(() => import('./features/domestic-violence-protection-support/DomesticViolenceProtectionSupport'));
 const MunicipalPropertyDemolitionInventory = lazy(() => import('./features/nsoc26-5230-public-municipal-property-demolition-inventory/components/DemolitionInventoryExplorer'));
 const UtilityBillCorrectionWorkspace = lazy(() => import('./pages/UtilityBillCorrectionWorkspace'));
 const DisabilityPensionVerificationWorkspace = lazy(() => import('./pages/DisabilityPensionVerificationWorkspace'));
@@ -1120,6 +1121,7 @@ function AppRoot() {
                             <Route path="/rental-records" element={<RentalTransitionWorkspace />} />
                             <Route path="/library-directory" element={<LibraryDirectory />} />
                             <Route path="/library-facility-feedback" element={<LibraryFacilityFeedbackPage />} />
+                            <Route path="/domestic-violence-protection-support" element={<DomesticViolenceProtectionSupport />} />
                             <Route path="/transit-concessions" element={<TransitConcessionsDirectory />} />
                             <Route path="/services/transit-concessions" element={<TransitConcessionsDirectory />} />
                             <Route path="/fare-revision-explainer" element={<FareRevisionExplainerPage />} />
