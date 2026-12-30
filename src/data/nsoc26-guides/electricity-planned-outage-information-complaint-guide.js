@@ -1,4 +1,4 @@
-{
+export default {
   "id": "electricity-planned-outage-information-complaint-guide",
   "title": "[NSOC26][level2][feature] Electricity planned outage information and complaint page",
   "summary": "A practical guide to electricity planned outage information and complaint, official utility notices, safe meter evidence and consumer follow-up.",
@@ -324,4 +324,4 @@
     ]
   },
   "lastReviewed": "Check the current DISCOM notice and consumer instructions before acting."
-}
+};
