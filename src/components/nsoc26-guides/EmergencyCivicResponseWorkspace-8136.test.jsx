@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import guide from '../../data/nsoc26-guides/8136-emergency-public-sanitation-worker-safety-complaint-support-navigator.js';
 import { validateIncidentFields, validateNoticeRecord, getWorkspaceAvailability } from './emergencyCivicResponseEngine';
+import { sanitationSupportFixtures } from '../../features/nsoc26-8136-sanitation-worker/domainFixtures';
+import * as domainRules from '../../features/nsoc26-8136-sanitation-worker/domainRules';
 const config=guide.workspaceConfig;
 describe('issue #8136 configuration and workflow',()=>{
  it('is registered as a dedicated interactive guide',()=>{expect(guide.pageComponent).toBe('EmergencyCivicResponseWorkspace');expect(config.issueId).toBe(8136);});
