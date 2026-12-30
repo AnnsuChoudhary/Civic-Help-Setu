@@ -68,6 +68,7 @@ const ElectricityMeterTestingGuidePage = lazy(() => import('./pages/ElectricityM
 const CremationBurialAssistance = lazy(() => import('./features/cremation-burial-assistance/CremationBurialAssistance'));
 const ElectricityConnectionNavigatorPage = lazy(() => import('./pages/ElectricityConnectionNavigatorPage'));
 const PlasticProducerResponsibilityGuidePage = lazy(() => import('./pages/PlasticProducerResponsibilityGuidePage'));
+const AnimalRescueLivestockEvacuation = lazy(() => import('./features/animal-rescue-livestock-evacuation/AnimalRescueLivestockEvacuation'));
 const OneNationOneRationCardPortabilityWorkspace = lazy(() => import('./pages/OneNationOneRationCardPortabilityWorkspace'));
 const RooftopSolarNetMeteringGuidePage = lazy(() => import('./pages/RooftopSolarNetMeteringGuidePage'));
 const LPGConnectionTransferGuidePage = lazy(() => import('./pages/LPGConnectionTransferGuidePage'));
@@ -956,6 +957,7 @@ function AppRoot() {
                             <Route path="/eligibility" element={<Eligibility />} />
                             <Route path="/eligibility/explanation-trail" element={<EligibilityExplanationTrailPage />} />
                             <Route path="/eligibility/rules-check" element={<EligibilityRulesCheckWorkspace />} />
+                            <Route path="/animal-rescue-livestock-evacuation" element={<AnimalRescueLivestockEvacuation />} />
                             <Route path="/eligibility/policy-workspace" element={<EligibilityPolicyStaffWorkspace />} />
                             <Route path="/temporal-policy" element={<TemporalPolicyWorkspace />} />
                             <Route path="/policy-timeline" element={<TemporalPolicyWorkspace />} />
