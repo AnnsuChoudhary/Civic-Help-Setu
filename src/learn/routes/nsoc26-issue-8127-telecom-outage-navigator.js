@@ -1,0 +1,1 @@
+export default [{path:'nsoc26-emergency-telecom-outage-navigator',title:'Emergency telecom outage and grievance navigator',summary:'Prepare an outage complaint and find official operator escalation routes.',load:()=>import('../../features/nsoc26Level3/issue-8127/Workspace.jsx')}];
