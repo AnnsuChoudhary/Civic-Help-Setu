@@ -64,6 +64,7 @@ const LPGConnectionTransferGuidePage = lazy(() => import('./pages/LPGConnectionT
 const LPGDeliverySubsidyGuide = lazy(() => import('./features/lpgDeliverySubsidyGuide/LPGDeliverySubsidyGuide'));
 const PublicBusPassComparisonPage = lazy(() => import('./pages/PublicBusPassComparisonPage'));
 const RailwayDivyangjanAssistancePage = lazy(() => import('./pages/RailwayDivyangjanAssistancePage'));
+const SchoolCollegeClosureVerification = lazy(() => import('./features/school-college-closure-verification/SchoolCollegeClosureVerification'));
 const PublicFerryDisruptionBoardPage = lazy(() => import('./pages/PublicFerryDisruptionBoardPage'));
 const PdsInspectionDisclosureViewer = lazy(() => import('./pages/PdsInspectionDisclosureViewer'));
 const SeniorPensionLifeCertificateGuide = lazy(() => import('./pages/SeniorPensionLifeCertificateGuide'));
@@ -960,6 +961,7 @@ function AppRoot() {
                             <Route path="/office-verification-campaigns" element={<OfficeVerificationCampaignWorkspace />} />
                             <Route path="/college-migration-eligibility-guide" element={<CollegeMigrationEligibilityWorkspace />} />
                             <Route path="/office-campaigns" element={<OfficeVerificationCampaignWorkspace />} />
+                            <Route path="/school-college-closure-verification" element={<SchoolCollegeClosureVerification />} />
                             <Route path="/crematorium-directory" element={<CrematoriumDirectory />} />
                             <Route path="/crematoriums" element={<CrematoriumDirectory />} />
                             <Route path="/crematorium-environmental-compliance" element={<CrematoriumEnvironmentalComplianceHub />} />
