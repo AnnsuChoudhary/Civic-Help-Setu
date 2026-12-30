@@ -1,4 +1,4 @@
-{
+export default {
   "id": "school-transfer-certificate-request-correction-guide",
   "title": "[NSOC26][level2][feature] School transfer certificate request and correction guide",
   "summary": "A parent and student guide to school transfer certificate request and correction, with academic-year rule checks, school record preparation and safe follow-up.",
@@ -325,4 +325,4 @@
     ]
   },
   "lastReviewed": "Confirm current academic-year and local school instructions before acting."
-}
+};
