@@ -1,4 +1,4 @@
-{
+export default {
   "id": "public-toilet-facility-accessibility-feedback-guide",
   "title": "[NSOC26][level2][feature] Public toilet facility accessibility feedback guide",
   "summary": "A practical guide to public toilet facility accessibility feedback, official programme or facility checks, safe feedback and follow-up.",
@@ -324,4 +324,4 @@
     ]
   },
   "lastReviewed": "Confirm current local programme and facility information before relying on it."
-}
+};
