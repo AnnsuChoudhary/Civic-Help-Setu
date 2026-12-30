@@ -1,4 +1,4 @@
-{
+export default {
   "id": "animal-birth-control-programme-request-status-guide",
   "title": "[NSOC26][level2][feature] Animal birth control programme request and status guide",
   "summary": "A practical guide to animal birth control programme request and status, official programme or facility checks, safe feedback and follow-up.",
