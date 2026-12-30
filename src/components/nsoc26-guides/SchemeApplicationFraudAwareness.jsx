@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
 import './scheme-application-fraud-awareness.css';
+import { intermediaryFraudCases, searchIntermediaryFraudCases } from './intermediary-fraud-case-library.js';
+import { classifyIntermediaryClaim, assessExposure, buildFraudReportOutline } from './intermediary-fraud-triage.js';
 
 const STATUS = ['Draft', 'Ready for review', 'Submitted', 'Acknowledged', 'Resolved'];
 const EMPTY = { title: '', topic: '', jurisdiction: '', authority: '', reference: '', sourceUrl: '', details: '' };
@@ -16,6 +18,12 @@ export default function SchemeApplicationFraudAwareness({ guide }) {
   const [showForm, setShowForm] = useState(false);
   const [events, setEvents] = useState([]);
   const [activeTab, setActiveTab] = useState('workspace');
+  const [fraudQuery, setFraudQuery] = useState('');
+  const [fraudPattern, setFraudPattern] = useState('All');
+  const [fraudSelection, setFraudSelection] = useState('');
+  const [claimText, setClaimText] = useState('');
+  const [exposure, setExposure] = useState({ sharedOtp:false, sharedPassword:false, installedRemoteAccess:false, madePayment:false, sharedBankDetails:false });
+  const [reportOutline, setReportOutline] = useState('');
   const config = guide.workspaceConfig || { topics: [], evidence: [], stages: [] };
 
   const visible = useMemo(() => items.filter((item) => {
@@ -24,6 +32,10 @@ export default function SchemeApplicationFraudAwareness({ guide }) {
   }), [items, query, filter]);
   const progress = Math.round(completed.length / Math.max(guide.checklist.length, 1) * 100);
   const current = items.find((item) => item.id === selected) || null;
+  const fraudResults = useMemo(() => searchIntermediaryFraudCases(fraudQuery, fraudPattern), [fraudQuery, fraudPattern]);
+  const selectedFraudCase = intermediaryFraudCases.find((item) => item.id === fraudSelection) || null;
+  const claimClassification = classifyIntermediaryClaim(claimText);
+  const exposureActions = assessExposure(exposure);
 
   function updateDraft(key, value) { setDraft((old) => ({ ...old, [key]: value })); }
   function recordEvent(item, action) {
@@ -117,6 +129,7 @@ export default function SchemeApplicationFraudAwareness({ guide }) {
       <button type="button" className={activeTab === 'checklist' ? 'active' : ''} onClick={() => setActiveTab('checklist')}>Preparation checklist</button>
       <button type="button" className={activeTab === 'guidance' ? 'active' : ''} onClick={() => setActiveTab('guidance')}>Guidance and sources</button>
       <button type="button" className={activeTab === 'activity' ? 'active' : ''} onClick={() => setActiveTab('activity')}>Activity history</button>
+      <button type="button" className={activeTab === 'fraud-cases' ? 'active' : ''} onClick={() => setActiveTab('fraud-cases')}>Fraud pattern library</button>
     </nav>
     {activeTab === 'workspace' && <section className="civic-panel">
       <div className="civic-panel-heading"><div><span className="civic-kicker">01 / Records</span><h3>Preparation records</h3></div><button type="button" onClick={() => setShowForm((value) => !value)}>{showForm ? 'Close form' : 'Add record'}</button></div>
@@ -140,6 +153,17 @@ export default function SchemeApplicationFraudAwareness({ guide }) {
     </section>}
     {activeTab === 'checklist' && <section className="civic-panel"><span className="civic-kicker">02 / Readiness</span><h3>Preparation checklist</h3><p className="civic-muted">Complete these steps after checking the current instructions for your jurisdiction.</p><div className="civic-checklist">{guide.checklist.map((task) => <label key={task.id} className={completed.includes(task.id) ? 'is-complete' : ''}><input type="checkbox" checked={completed.includes(task.id)} onChange={() => toggleTask(task.id)} /><span>{task.label}</span></label>)}</div><div className="civic-toolbar"><button type="button" onClick={saveSession}>Save session</button><button type="button" className="civic-button-outline" onClick={restoreSession}>Restore session</button></div></section>}
     {activeTab === 'guidance' && <section className="civic-panel"><span className="civic-kicker">03 / Guidance</span><h3>Recommended process</h3><div className="civic-steps">{guide.steps.map((step, index) => <article key={step.title}><span>{String(index + 1).padStart(2, '0')}</span><div><h4>{step.title}</h4><p>{step.detail}</p></div></article>)}</div><h3>Common situations</h3><div className="civic-scenarios">{guide.scenarios.map((scenario) => <details key={scenario.title}><summary>{scenario.title}</summary><p>{scenario.detail}</p></details>)}</div><h3>Evidence to prepare</h3><ul className="civic-source-list">{config.evidence.map((item) => <li key={item}>{item}</li>)}</ul><h3>Official source discovery</h3><ul className="civic-source-list"><li><a href="https://services.india.gov.in/" target="_blank" rel="noreferrer">National Government Services Portal</a></li><li><a href="https://www.india.gov.in/" target="_blank" rel="noreferrer">National Portal of India</a></li>{guide.sourceHints.map((hint) => <li key={hint}>{hint}</li>)}</ul></section>}
+    {activeTab === 'fraud-cases' && <section className="civic-panel">
+      <span className="civic-kicker">05 / Safety intelligence</span><h3>Intermediary fraud pattern library</h3>
+      <p className="civic-muted">Use these patterns to pause, verify and report safely. A pattern is not proof of wrongdoing by any named person.</p>
+      <div className="civic-filters"><label>Search warning patterns<input value={fraudQuery} onChange={(event) => setFraudQuery(event.target.value)} placeholder="Search fees, OTP, fake portal or impersonation" /></label><label>Pattern type<select value={fraudPattern} onChange={(event) => setFraudPattern(event.target.value)}><option>All</option>{[...new Set(intermediaryFraudCases.map((item) => item.warningPattern))].map((item) => <option key={item}>{item}</option>)}</select></label></div>
+      <p className="civic-muted" aria-live="polite">Showing {fraudResults.length} of {intermediaryFraudCases.length} patterns.</p>
+      <div className="fraud-pattern-grid">{fraudResults.map((item) => <button type="button" key={item.id} className={'fraud-pattern-card '+(fraudSelection===item.id?'selected':'')} onClick={()=>setFraudSelection(item.id)}><strong>{item.warningPattern}</strong><span>{item.contactRoute}</span><p>{item.description}</p></button>)}</div>
+      {selectedFraudCase && <article className="fraud-pattern-detail"><span className="civic-kicker">Selected pattern / {selectedFraudCase.id}</span><h4>{selectedFraudCase.warningPattern}</h4><p>{selectedFraudCase.immediateSafetyAction}</p><h5>Verification steps</h5><ol>{selectedFraudCase.verificationSteps.map((step)=> <li key={step}>{step}</li>)}</ol><h5>Evidence to preserve safely</h5><ul>{selectedFraudCase.evidenceToPreserve.map((item)=> <li key={item}>{item}</li>)}</ul><p><strong>Privacy:</strong> {selectedFraudCase.privacySafeguard}</p><p><strong>Follow-up:</strong> {selectedFraudCase.followUp}</p><small>{selectedFraudCase.caution}</small></article>}
+      <div className="fraud-triage-tool"><h4>Classify a suspicious claim</h4><label>Describe only what happened<textarea value={claimText} onChange={(event)=>setClaimText(event.target.value)} maxLength={600} placeholder="Example: caller demanded an urgent fee and promised guaranteed approval..." /></label><div className="fraud-classification"><strong>{claimClassification.primary}</strong><span>{claimClassification.confidence}</span><p>{claimClassification.warning}</p>{claimClassification.alternatives.length>0 && <small>Other possible patterns: {claimClassification.alternatives.join(', ')}</small>}</div></div>
+      <div className="fraud-triage-tool"><h4>Immediate exposure checklist</h4><p>Choose only what has already happened to see general protective next steps.</p>{Object.entries({sharedOtp:'An OTP was shared',sharedPassword:'A password or PIN was shared',installedRemoteAccess:'Remote-access software was installed',madePayment:'A payment was made',sharedBankDetails:'Bank details were shared'}).map(([key,label])=><label className="fraud-check" key={key}><input type="checkbox" checked={exposure[key]} onChange={(event)=>setExposure((old)=>({...old,[key]:event.target.checked}))}/>{label}</label>)}<ul>{exposureActions.map((action)=><li key={action}>{action}</li>)}</ul></div>
+      <div className="fraud-triage-tool"><h4>Prepare a factual report outline</h4><button type="button" onClick={()=>setReportOutline(buildFraudReportOutline({scheme:guide.title,observedFacts:claimText}))}>Generate report outline</button>{reportOutline && <pre>{reportOutline}</pre>}</div>
+    </section>}
     {activeTab === 'activity' && <section className="civic-panel"><span className="civic-kicker">04 / Audit trail</span><h3>Local activity history</h3>{events.length ? <ol className="civic-events">{events.map((event) => <li key={event.id}><strong>{event.action}</strong><span>{event.title}</span><time>{new Date(event.at).toLocaleString()}</time></li>)}</ol> : <div className="civic-empty"><span aria-hidden="true">◷</span><h4>No activity recorded</h4><p>Actions taken in this workspace will appear here.</p></div>}</section>}
     <footer className="civic-footer"><button type="button" className="civic-danger" onClick={resetWorkspace}>Clear workspace</button><p aria-live="polite" role="status">{notice || 'Your preparation data stays in this page session unless you choose to save or export it.'}</p></footer>
   </main>;
