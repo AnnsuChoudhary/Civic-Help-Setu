@@ -1,3 +1,5 @@
+import * as domainRules from '../../features/nsoc26-8138-water-tanker/domainRules.js';
+import { waterTankerFixtures } from '../../features/nsoc26-8138-water-tanker/domainFixtures.js';
 export default {
   id: '8138-emergency-water-tanker-schedule-supply-failure',
   title: '[NSOC26][level3][feature] Public emergency water tanker schedule and supply failure escalation',
@@ -208,7 +210,53 @@ export default {
   ],
   "exportName": "emergency-water-supply-report",
   "liveFeedConnected": false,
-  "initialNotices": []
+  "initialNotices": [],
+  "domainWorkflow": {
+    "domainKey": "water-tanker",
+    "tabLabel": "Tanker schedule reconciliation",
+    "title": "Published tanker schedule reconciliation",
+    "description": "Compare locality-based public schedules, identify overlapping windows and prepare a missed-service note without implying live tanker movement.",
+    "boundary": "This module does not display vehicle GPS, driver contacts, live tanker positions, water stock or guaranteed delivery. All included examples are synthetic.",
+    "formTitle": "Add a published schedule reference",
+    "recordsHeading": "Local schedule register",
+    "searchPlaceholder": "Search ward, public point or provider",
+    "draftTitle": "Water tanker schedule review note",
+    "exportName": "water-tanker-schedule-register.csv",
+    "draftName": "water-tanker-schedule-review.txt",
+    "titleField": "servicePoint",
+    "areaField": "serviceArea",
+    "statusField": "status",
+    "sourceField": "sourceUrl",
+    "verifiedField": "verifiedAt",
+    "maxAgeDays": 7,
+    "initialStatus": "draft",
+    "statuses": ["draft","published","changed","cancelled","superseded","unverified"],
+    "transitions": {
+      "draft": ["published","unverified"],
+      "published": ["changed","cancelled","superseded"],
+      "changed": ["published","cancelled","superseded"],
+      "unverified": ["draft","published"],
+      "cancelled": [],
+      "superseded": []
+    },
+    "metricLabels": {"total":"Schedule records","stale":"Stale sources","unverified":"Unverified","conflicts":"Overlapping windows"},
+    "fields": [
+      {"name":"serviceArea","label":"District / service area","type":"text","required":true,"maxLength":100},
+      {"name":"ward","label":"Ward / local coverage","type":"text","required":true,"maxLength":60},
+      {"name":"provider","label":"Publishing department / provider","type":"text","required":true,"maxLength":100},
+      {"name":"servicePoint","label":"Public distribution point","type":"text","required":true,"maxLength":120},
+      {"name":"scheduledDate","label":"Published schedule date","type":"date","required":true,"allowFuture":true},
+      {"name":"windowStart","label":"Window start (24-hour time)","type":"time","required":true},
+      {"name":"windowEnd","label":"Window end (24-hour time)","type":"time","required":true},
+      {"name":"scheduleReference","label":"Public schedule / notice reference","type":"text","required":false,"maxLength":80},
+      {"name":"sourceUrl","label":"Authority-published schedule URL","type":"url","required":true,"maxLength":500},
+      {"name":"verifiedAt","label":"Last checked date","type":"date","required":true,"allowFuture":false},
+      {"name":"status","label":"Local record status","type":"select","required":true,"options":["draft","published","changed","cancelled","superseded","unverified"]}
+    ],
+    "initialRecords": waterTankerFixtures,
+    "disclaimer": "Local records and statuses stay in this browser session. Nothing is sent to a water authority, no tanker location is shown and no delivery is guaranteed."
+  },
+  "domainRules": domainRules
 },
   checklist: [], steps: [], scenarios: [], sourceHints: [],
 };
