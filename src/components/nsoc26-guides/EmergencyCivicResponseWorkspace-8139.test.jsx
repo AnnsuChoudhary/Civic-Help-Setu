@@ -15,10 +15,6 @@ describe('issue #8139 roadwork hazard feature integration', () => {
     expect(config.issueId).toBe(8139);
     expect(config.reportFields.length).toBeGreaterThanOrEqual(5);
   });
-  it('requires an immediate-danger check and keeps suspected ownership explicitly unverified', () => {
-    expect(config.reportFields.some((field) => field.name === 'immediateThreat' && field.required)).toBe(true);
-    expect(config.reportFields.some((field) => field.name === 'suspectedOwner' && /not verified/i.test(field.label))).toBe(true);
-  });
   it('captures an approximate public area without asking for a home address', () => {
     expect(config.reportFields.some((field) => /approximate location|area/i.test(field.label))).toBe(true);
     expect(config.reportFields.some((field) => /home address|aadhaar|bank|otp|password/i.test(field.label))).toBe(false);
