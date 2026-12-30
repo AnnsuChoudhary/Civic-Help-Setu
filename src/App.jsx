@@ -41,6 +41,7 @@ const PublicHospitalRecordCopyGuide = lazy(() => import('./pages/PublicHospitalR
 const DomesticWorkerWelfareGuide = lazy(() => import('./pages/DomesticWorkerWelfareGuide'));
 const CitizenDataWallet = lazy(() => import('./pages/CitizenDataWallet'));
 
+const OldAgePensionLifeCertificateGuide = lazy(() => import('./pages/OldAgePensionLifeCertificateGuide'));
 import VerifiableEvidenceBundleWorkspace from './pages/VerifiableEvidenceBundleWorkspace';
 
 
@@ -1984,6 +1985,7 @@ function AppRoot() {
                             <Route path="/language-preferences" element={<LanguagePreferenceSettings />} />
                             <Route path="/disability-research-fellowship-guide" element={<DisabilityResearchFellowshipGuide />} />
                             <Route path="/public-park-maintenance-directory" element={<PublicParkDirectory />} />
+                            <Route path="/old-age-pension-life-certificate-guide" element={<OldAgePensionLifeCertificateGuide />} />
                             <Route path="/faq" element={<FAQPage />} />
                             <Route path="*" element={<NotFound />} />
                           </Routes>
