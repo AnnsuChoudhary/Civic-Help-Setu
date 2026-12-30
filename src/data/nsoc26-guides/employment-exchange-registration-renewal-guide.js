@@ -1,4 +1,4 @@
-{
+export default {
   "id": "employment-exchange-registration-renewal-guide",
   "title": "[NSOC26][level2][feature] Employment exchange registration renewal guide",
   "summary": "A citizen guide to employment exchange registration renewal, with local eligibility checks, official request preparation and status follow-up.",
@@ -325,4 +325,4 @@
     ]
   },
   "lastReviewed": "Confirm current State/UT instructions before acting."
-}
+};
