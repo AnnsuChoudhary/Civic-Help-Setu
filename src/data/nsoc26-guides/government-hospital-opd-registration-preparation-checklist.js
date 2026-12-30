@@ -1,4 +1,4 @@
-{
+export default {
   "id": "government-hospital-opd-registration-preparation-checklist",
   "title": "Government hospital OPD registration preparation checklist",
   "summary": "A practical, citizen-facing guide to preparing for government hospital OPD registration, checking the responsible official channel and responding to common delays or information gaps.",
