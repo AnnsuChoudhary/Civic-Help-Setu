@@ -15,7 +15,7 @@
 export const MODULE_META = Object.freeze({
   issueNumber: 6883,
   linkedBaselineIssue: 6863,
-  relatedIssues: Object.freeze([6903]),
+  relatedIssues: Object.freeze([6903, 6923]),
   routeSlug: 'air-pollution-grievance-routing',
   ruleVersion: '2026.12.29-r1',
   defaultReferenceDate: '2026-12-29',
