@@ -1068,6 +1068,15 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     consentRequired: true,
     description: 'Per-user isolated market fire-safety hazard observation draft, corrective-action timeline, checklist ticks, and stripped-evidence metadata inventory (zero Aadhaar, PAN, phones, emails, passwords, OTPs, or raw image bytes)',
   },
+
+  'chs_complaint_evidence_vault_v1': {
+    owner: 'Features/ComplaintEvidenceVault',
+    storageType: 'localStorage',
+    classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
+    retention: 'Opt-in consent-gated per-scope local storage with bounded retention presets (7–365 days), 7-day deletion grace window, personal/legal holds, and immediate full purge on consent withdrawal',
+    consentRequired: true,
+    description: 'Consent-gated complaint reference tracker, evidence checklist state, metadata-only file SHA-256 fingerprints, expiring local review grants, follow-up chronology, and hash-chained audit log (zero raw file bytes, Aadhaar, PAN, IFSC, phone numbers, emails, OTPs, or passwords)'
+
   'chs_msw_facility_compliance_v1': {
     owner: 'Features/MswFacilityComplianceExplorer',
     storageType: 'localStorage',

@@ -130,6 +130,7 @@ const UTILITY_LINKS = [
 
   { to: '/traffic-echallan-review', label: 'Traffic E-Challan Evidence Review & Grievance Preparation Workspace' },
 
+  { to: '/complaint-evidence-vault', label: 'Civic Complaint Evidence Vault (Privacy & Retention Controls)' },
   { to: '/medicine-stockout-directory', label: 'Public Hospital Essential Medicine Stock-Out Reporting & Substitution Guidance Directory' },
 
   { to: '/market-fire-safety-tracker', label: 'Local Market Fire Safety Inspection & Corrective Action Transparency Tracker' },

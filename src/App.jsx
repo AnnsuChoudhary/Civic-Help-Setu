@@ -588,6 +588,7 @@ const AbuseDashboardPage = lazy(() => import('./components/abuse-control-plane/A
 const CostCarbonGovernorWorkspacePage = lazy(() => import('./pages/CostCarbonGovernorWorkspace'));
 const TrafficChallanWorkspace = lazy(() => import('./pages/TrafficChallanWorkspace'));
 const TrafficChallanReviewPage = lazy(() => import('./pages/TrafficChallanReviewPage'));
+const ComplaintEvidenceVaultPage = lazy(() => import('./pages/ComplaintEvidenceVaultPage'));
 const MarketFireSafetyTrackerPage = lazy(() => import('./pages/MarketFireSafetyTrackerPage'));
 const FoodSafetyWorkspace = lazy(() => import('./pages/FoodSafetyWorkspace'));
 const WorkflowCompletionAnalyticsWorkspace = lazy(() => import('./pages/WorkflowCompletionAnalyticsWorkspace'));
@@ -1621,6 +1622,9 @@ function AppRoot() {
                             <Route path="/traffic-echallan-review" element={<TrafficChallanReviewPage />} />
                             <Route path="/echallan-evidence-review" element={<TrafficChallanReviewPage />} />
                             <Route path="/services/traffic-echallan-review" element={<TrafficChallanReviewPage />} />
+                            <Route path="/complaint-evidence-vault" element={<ComplaintEvidenceVaultPage />} />
+                            <Route path="/evidence-vault" element={<ComplaintEvidenceVaultPage />} />
+                            <Route path="/services/complaint-evidence-vault" element={<ComplaintEvidenceVaultPage />} />
                             <Route path="/market-fire-safety-tracker" element={<MarketFireSafetyTrackerPage />} />
                             <Route path="/local-market-fire-safety" element={<MarketFireSafetyTrackerPage />} />
                             <Route path="/services/market-fire-safety-tracker" element={<MarketFireSafetyTrackerPage />} />

@@ -255,6 +255,10 @@ const PATH_ALIASES = {
     '/services/traffic-echallan-review',
     '/learn/traffic-echallan-review',
   ],
+  '/complaint-evidence-vault': [
+    '/complaint-evidence-vault',
+    '/evidence-vault',
+    '/services/complaint-evidence-vault',
   '/market-fire-safety-tracker': [
     '/market-fire-safety-tracker',
     '/local-market-fire-safety',
@@ -657,6 +661,7 @@ const EXPLORE_LINKS = [
   { to: '/service-centre-receipt-recovery', label: 'Service Centre Receipt Recovery', icon: ReceiptText },
   { to: '/parking-fee-dispute', labelKey: 'nav.parkingFeeDispute', fallback: 'Parking Fee & Receipt Check', icon: ReceiptText },
   { to: '/traffic-echallan-review', labelKey: 'nav.trafficChallanReview', fallback: 'Traffic E-Challan Review', icon: FileSearch },
+  { to: '/complaint-evidence-vault', label: 'Complaint Evidence Vault', icon: ShieldCheck },
   { to: '/market-fire-safety-tracker', labelKey: 'nav.marketFireSafetyTracker', fallback: 'Market Fire Safety Tracker', icon: Flame },
   { to: '/rental-checklist', label: 'Rental Checklist', icon: KeyRound },
   { to: '/address-change-planner', labelKey: 'nav.addressChange', fallback: 'Address Change Planner', icon: Navigation },
@@ -2096,12 +2101,18 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: FileSearch,
               })}
 
-              {renderNavLink({
-                to: '/market-fire-safety-tracker',
-                activeTarget: '/market-fire-safety-tracker',
-                label: t('nav.marketFireSafetyTracker', 'Market Fire Safety Tracker'),
-                icon: Flame,
-              })}
+              {{renderNavLink({
+  to: '/complaint-evidence-vault',
+  activeTarget: '/complaint-evidence-vault',
+  label: 'Complaint Evidence Vault',
+  icon: ShieldCheck,
+})}
+{renderNavLink({
+  to: '/market-fire-safety-tracker',
+  activeTarget: '/market-fire-safety-tracker',
+  label: t('nav.marketFireSafetyTracker', 'Market Fire Safety Tracker'),
+  icon: Flame,
+})}
 
               {renderNavLink({
                 to: '/rental-checklist',
