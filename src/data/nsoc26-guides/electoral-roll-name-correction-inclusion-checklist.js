@@ -1,4 +1,4 @@
-{
+export default {
   "id": "electoral-roll-name-correction-inclusion-checklist",
   "title": "[NSOC26][level2][feature] Electoral roll name correction and inclusion checklist",
   "summary": "A step-by-step guide to electoral roll name correction and inclusion, selecting the correct official service, preparing evidence and checking the updated record.",
