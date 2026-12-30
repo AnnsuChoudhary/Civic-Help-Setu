@@ -1,0 +1,1 @@
+export default [{path:'nsoc26-waste-biomedical-escalation',title:'Emergency waste and biomedical collection escalation',summary:'Separate household and regulated biomedical waste reporting routes.',load:()=>import('../../features/nsoc26Level3/issue-8129/Workspace.jsx')}];
