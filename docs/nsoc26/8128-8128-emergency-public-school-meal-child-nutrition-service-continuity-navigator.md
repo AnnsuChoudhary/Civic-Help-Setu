@@ -25,3 +25,50 @@ Tests cover required field validation, source URL checks, catalogue registration
 
 ## Limitations
 This client-side prototype does not measure network availability, query operator systems, locate public Wi-Fi, submit complaints, confirm a restoration, or maintain an official grievance history. No live local outage or alternate access availability is claimed. Production use requires authenticated backend integrations, privacy and security review, accessibility testing and official source approval.
+
+## Specialist school meal continuity workflow
+
+The specialist tab records public service notices about school meal continuity. It is designed to help maintainers compare authority notices, service dates, district coverage and corrections. It does not assess the nutritional quality of a meal, confirm that a child received a meal or guarantee a service schedule.
+
+### Privacy and child protection
+
+Do not collect or publish:
+- student names, roll numbers, dates of birth or school identifiers tied to an individual child;
+- allergy, disability, diagnosis or medical information;
+- family phone numbers, addresses or guardian contact details;
+- individual meal consumption or health records.
+
+Use only a broad school cluster or public service area. A formal concern involving an individual child must be raised through the competent authority's protected process, not this public directory.
+
+### Continuity status and source rules
+
+A community report of an interruption remains unverified until an authority source is checked. A continuity-confirmed status requires an official source URL and a recorded last-check date. A withdrawn notice must not be presented as current. Stale sources should be re-checked before a public statement is made.
+
+### Nutrition and food-safety boundary
+
+This page must not declare a meal healthy, unhealthy, safe, unsafe, nutritionally adequate or nutritionally inadequate. It does not assess menus, food quality, allergies, caloric value or individual nutrition. Only competent authorities and qualified professionals can make those determinations through their official processes.
+
+### Resident-facing process
+
+1. Identify the district and broad school service area.
+2. Check the current education department or district authority notice.
+3. Record the date and source of the published continuity information.
+4. Use the authority's official grievance process for a service interruption.
+5. Keep any student-specific details within the protected official channel.
+6. Do not treat a local reference as a school or meal-service acknowledgement.
+
+### Maintainer checklist
+
+- [ ] Source belongs to a competent education/district authority.
+- [ ] District and school cluster match the source.
+- [ ] Service date and last-checked date are recorded.
+- [ ] Withdrawn or superseded notices are not shown as current.
+- [ ] No student identity or health details are present.
+- [ ] No nutrition or food-safety conclusion is inferred.
+- [ ] Community reports remain unverified until source review.
+- [ ] The correction history is preserved.
+- [ ] The local-only limitation is visible.
+
+### Production limitations
+
+The prototype does not connect to school meal delivery systems, school attendance, food quality inspection, nutrition assessment, student records or live meal distribution. A production service requires an approved education authority source, privacy review, role-based editing, source freshness monitoring and a separate protected complaint channel.
