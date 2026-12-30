@@ -81,6 +81,7 @@ const NSOC26GuideCatalogue = lazy(() => import('./pages/NSOC26GuideCatalogue'));
 const HeritageSiteNavigator = lazy(() => import('./features/nsoc26-4883-public-heritage-site-access-navigator/components/HeritageSiteNavigator'));
 const EcourtsCauseListNavigator = lazy(() => import('./features/nsoc26-3260-ecourts-cause-list-navigator/components/EcourtsCauseListNavigator'));
 const MunicipalPropertyDemolitionInventory = lazy(() => import('./features/nsoc26-5230-public-municipal-property-demolition-inventory/components/DemolitionInventoryExplorer'));
+const ChildEmergencyProtectionHandover = lazy(() => import('./features/child-emergency-protection-handover/ChildEmergencyProtectionHandover'));
 const UtilityBillCorrectionWorkspace = lazy(() => import('./pages/UtilityBillCorrectionWorkspace'));
 const DisabilityPensionVerificationWorkspace = lazy(() => import('./pages/DisabilityPensionVerificationWorkspace'));
 const VikaasDayCareCentreFinder = lazy(() => import('./pages/VikaasDayCareCentreFinder'));
@@ -1078,6 +1079,7 @@ function AppRoot() {
                             <Route path="/early-intervention-directory" element={<EarlyInterventionDirectoryPage />} />
                             <Route path="/services/early-intervention-directory" element={<EarlyInterventionDirectoryPage />} />
                             <Route path="/ddrs-directory" element={<DdrsDirectoryPage />} />
+                            <Route path="/child-emergency-protection-handover" element={<ChildEmergencyProtectionHandover />} />
                             <Route path="/services/ddrs-directory" element={<DdrsDirectoryPage />} />
                             <Route path="/product-recalls" element={<ProductRecallAggregatorPage />} />
                             <Route path="/services/product-recalls" element={<ProductRecallAggregatorPage />} />

@@ -791,6 +791,7 @@ const EXPLORE_LINKS = [
   { to: '/campus-harassment-reporting-guide', label: 'Campus Harassment Reporting Guide', icon: ShieldAlert },
   { to: '/coaching-edtech-complaint-guide', label: 'Coaching and Ed-Tech Consumer Complaint Guide', icon: GraduationCap },
   { to: '/internship-offer-verification', label: 'Internship Offer Verification', icon: GraduationCap },
+  { to: '/child-emergency-protection-handover', activeTarget: '/child-emergency-protection-handover', label: 'Child emergency protection and safe handover authority directory', icon: ShieldCheck },
   { to: '/internship-stipend-navigator', label: 'Internship Stipend Delay Navigator', icon: GraduationCap },
   { to: '/internship-work-hours-safety', label: 'Internship Work-Hours, Leave and Safety Guide', icon: GraduationCap },
   { to: '/internship-certificate-resolution', label: 'Internship Certificate Resolution', icon: GraduationCap },
