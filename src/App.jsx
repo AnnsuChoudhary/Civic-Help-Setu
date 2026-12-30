@@ -85,6 +85,7 @@ const UtilityBillCorrectionWorkspace = lazy(() => import('./pages/UtilityBillCor
 const DisabilityPensionVerificationWorkspace = lazy(() => import('./pages/DisabilityPensionVerificationWorkspace'));
 const VikaasDayCareCentreFinder = lazy(() => import('./pages/VikaasDayCareCentreFinder'));
 const SahyogiCaregiverSupportDirectory = lazy(() => import('./pages/SahyogiCaregiverSupportDirectory'));
+const CycloneShelterReadiness = lazy(() => import('./features/cyclone-shelter-readiness/CycloneShelterReadiness'));
 const StudentDocumentAttestationWorkspace = lazy(() => import('./pages/StudentDocumentAttestationWorkspace'));
 const SeniorCitizenHomeVisitWorkspace = lazy(() => import('./pages/SeniorCitizenHomeVisitWorkspace'));
 const AccessibleBuildingReportWorkspace = lazy(() => import('./pages/AccessibleBuildingReportWorkspace'));
@@ -1102,6 +1103,7 @@ function AppRoot() {
                             <Route path="/pwd-disaster-support" element={<PwdDisasterSupportPage />} />
                             <Route path="/student-support/campus-electricity-complaints" element={<StudentCampusElectricityComplaintGuidePage />} />
                             <Route path="/services/pwd-disaster-support" element={<PwdDisasterSupportPage />} />
+                            <Route path="/cyclone-shelter-readiness" element={<CycloneShelterReadiness />} />
                             <Route path="/public-health-insurance-guide" element={<PublicHealthEntitlementGuidePage />} />
                             <Route path="/services/public-health-insurance-guide" element={<PublicHealthEntitlementGuidePage />} />
                             <Route path="/disability-tax-deduction" element={<DisabilityTaxDeductionPage />} />

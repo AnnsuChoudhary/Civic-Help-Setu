@@ -815,6 +815,7 @@ const EXPLORE_LINKS = [
   { to: '/internship-agreement-review', label: 'Internship Agreement and Unfair Bond Clause Explainer' },
   { to: '/mess-food-safety', label: 'Student Mess Food Safety and Hygiene Complaint Route' },
   { to: '/government-hostel-admission', label: 'Student Government Hostel Admission and Waiting-List Process Guide' },
+  { to: '/cyclone-shelter-readiness', activeTarget: '/cyclone-shelter-readiness', label: 'Cyclone evacuation shelter readiness and assistance directory', icon: Home },
   { to: '/wildlife-rescue-routing', label: 'Wildlife Rescue & Forest Department Routing' },
   { to: '/patient-medical-record-request', label: 'Patient Medical Record Copy Request Guide' },
   { to: '/hospital-grievance-escalation', label: 'Public Hospital Grievance & Escalation Guide' },
