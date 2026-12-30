@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import guide from '../../data/nsoc26-guides/8125-emergency-public-works-contractor-failure-urgent-repair-escalation-tracker.js';
 import { validateIncidentFields, validateNoticeRecord, getWorkspaceAvailability } from './emergencyCivicResponseEngine';
+import { publicWorksFixtures } from '../../features/nsoc26-8125-public-works/domainFixtures';
+import * as domainRules from '../../features/nsoc26-8125-public-works/domainRules';
 const config=guide.workspaceConfig;
 describe('issue #8125 public works / transport workflow',()=>{
  it('registers a dedicated interactive catalogue guide',()=>{expect(guide.pageComponent).toBe('EmergencyCivicResponseWorkspace');expect(config.issueId).toBe(8125);});
