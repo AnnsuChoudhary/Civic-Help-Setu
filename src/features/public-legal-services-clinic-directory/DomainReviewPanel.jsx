@@ -1,3 +1,4 @@
+import DomainScenarioLibrary from './DomainScenarioLibrary.jsx';
 import { useState } from 'react';
 import { AlertTriangle, ClipboardList, Route } from 'lucide-react';
 import { DOMAIN_WORKFLOW, assessDomainInput, buildDomainSummary } from './domain-workflow.js';
@@ -32,5 +33,6 @@ export default function DomainReviewPanel() {
     {assessment && <div className="domain-review__result" aria-live="polite"><strong>{assessment.status}</strong>{assessment.missing.length > 0 && <p>Still needed: {assessment.missing.join(', ')}.</p>}<div className="domain-review__route"><span>Suggested first contact</span><h3>{assessment.route.office}</h3><p>{assessment.route.nextStep}</p></div><details><summary>Review safeguards</summary><ul>{assessment.warnings.map((item) => <li key={item}>{item}</li>)}</ul></details><div className="domain-review__summary"><h3>Preparation note</h3><pre>{summary}</pre><button type="button" className="domain-review__clear" onClick={() => { setSummary(''); setAssessment(null); }}>Clear review</button></div></div>}
     <div className="domain-review__evidence"><h3>Feature-specific evidence prompts</h3><ul>{DOMAIN_WORKFLOW.evidence.map((item) => <li key={item}>{item}</li>)}</ul></div>
     <div className="domain-review__safeguard"><AlertTriangle size={17} aria-hidden="true" /><ul>{DOMAIN_WORKFLOW.safeguards.map((item) => <li key={item}>{item}</li>)}</ul></div>
-  </section>;
+  <DomainScenarioLibrary />
+</section>;
 }
