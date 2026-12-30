@@ -38,6 +38,7 @@ const MaternityBenefitStatusGuide = lazy(() => import('./pages/MaternityBenefitS
 const ScholarshipRenewalChecklistGuide = lazy(() => import('./pages/ScholarshipRenewalChecklistGuide'));
 const GovernmentHostelStatusGuide = lazy(() => import('./pages/GovernmentHostelStatusGuide'));
 const PublicHospitalRecordCopyGuide = lazy(() => import('./pages/PublicHospitalRecordCopyGuide'));
+const SchoolMealContinuity = lazy(() => import('./features/school-meal-continuity/SchoolMealContinuity'));
 const DomesticWorkerWelfareGuide = lazy(() => import('./pages/DomesticWorkerWelfareGuide'));
 const CitizenDataWallet = lazy(() => import('./pages/CitizenDataWallet'));
 
@@ -883,6 +884,7 @@ function AppRoot() {
                             <Route path="/services/jurisdiction-handoff" element={<JurisdictionHandoffWorkspace />} />
                             <Route path="/student-support/internship-accident-support" element={<StudentInternshipAccidentGuidePage />} />
                             <Route path="/jurisdiction-handoff" element={<JurisdictionHandoffWorkspace />} />
+                            <Route path="/school-meal-continuity" element={<SchoolMealContinuity />} />
                             <Route path="/services/:id/jurisdiction-map" element={<JurisdictionHandoffWorkspace />} />
                             <Route path="/jurisdiction-map" element={<JurisdictionHandoffWorkspace />} />
 
