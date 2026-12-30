@@ -77,7 +77,7 @@ describe('emergency directory audit engine', () => {
   });
   it('protects CSV exports against spreadsheet formula injection', () => {
     const csv = buildAuditCsv([{ ...valid, service: '=HYPERLINK("bad")', findings: [] }]);
-    expect(csv).toContain('""'=HYPERLINK');
+    expect(csv).toContain("'=HYPERLINK");
   });
   it('exports JSON with a versioned envelope', () => {
     const result = JSON.parse(buildAuditJson([valid]));
