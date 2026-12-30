@@ -312,7 +312,6 @@
   text-decoration: underline;
   word-break: break-word;
 }
-
 .mbsr-point-warning {
   flex-basis: 100%;
   background: var(--mbsr-warn-bg);

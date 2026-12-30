@@ -482,7 +482,6 @@ export function buildPlainTextSummary(plan, checkedDocIds = []) {
  * Builds a structured privacy-safe JSON export payload with forbidden keys stripped.
  */
 export function buildJsonExportPayload(plan, workspaceState = {}) {
-  const safeState = stripForbiddenKeys(workspaceState);
   const safeCheckedDocs = Array.isArray(safeState.checkedDocs)
     ? Array.from(
         new Set(
