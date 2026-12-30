@@ -1,0 +1,1 @@
+export default [{path:'nsoc26-emergency-shelter-service-gap',title:'Emergency shelter service-gap escalation',summary:'Prepare a privacy-safe report about public shelter service gaps.',load:()=>import('../../features/nsoc26Level3/issue-8134/Workspace.jsx')}];
