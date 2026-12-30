@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { filterBloodBankChecklist, licenceProgress } from './GovernmentBloodBankLicenceDirectoryWorkflow';
 import { CheckCircle2, Circle, ClipboardList, FileText, Search, ShieldCheck, ArrowRight, RotateCcw } from 'lucide-react';
 import './GovernmentBloodBankLicenceDirectory.css';
 
@@ -26,11 +27,9 @@ export default function GovernmentBloodBankLicenceDirectory() {
   const [reference, setReference] = useState('');
   const [stage, setStage] = useState('Preparation');
   const [submitted, setSubmitted] = useState(false);
-  const visibleItems = useMemo(() => workflow.filter((item) =>
-    item.title.toLowerCase().includes(query.toLowerCase())
-  ), [query]);
+  const visibleItems = useMemo(() => filterBloodBankChecklist(workflow, query), [query]);
   const completed = selected.length;
-  const progress = Math.round((completed / workflow.length) * 100);
+  const progress = licenceProgress(completed, workflow.length);
   const toggleItem = (id) => setSelected((current) => current.includes(id)
     ? current.filter((value) => value !== id) : [...current, id]);
   const reset = () => {
