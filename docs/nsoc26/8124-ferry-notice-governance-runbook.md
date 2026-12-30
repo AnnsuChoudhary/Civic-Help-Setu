@@ -125,3 +125,7 @@ A production system should use an authority-owned route register, authenticated 
 ## 14. Production limitations
 
 The prototype does not integrate with ferry dispatch, vessel GPS, weather, river gauges, ticketing, emergency rescue or navigation systems. It does not confirm navigability, vessel availability or safety. Production release requires an approved route data owner, source refresh process and correction workflow.
+
+## 15. Reviewer sign-off
+
+Before a route record is presented as current, confirm the exact route, crossing point, authority source and last-check date. If the notice is stale or the route cannot be confirmed, keep the item unverified. Never interpret a reopening notice as a navigation or safety clearance.
