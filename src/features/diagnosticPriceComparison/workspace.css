@@ -1,0 +1,30 @@
+.diagnostic-workspace { max-width: 75rem; margin: auto; padding: clamp(1rem,3vw,2.5rem); color: var(--text-primary,inherit); line-height: 1.55; }
+.diagnostic-workspace * { box-sizing: border-box; }
+.diagnostic-workspace .diagnostic-hero, .diagnostic-workspace section { border: 1px solid var(--border-main,#82909e); border-radius: .9rem; padding: clamp(1rem,2.5vw,1.8rem); margin-block: 1rem; background: var(--surface-primary,transparent); }
+.diagnostic-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap: .8rem; align-items: end; }
+.diagnostic-workspace label { display: grid; gap: .3rem; margin-block: .5rem; }
+.diagnostic-workspace .diagnostic-check { display: flex; align-items: center; gap: .5rem; }
+.diagnostic-workspace input:not([type=checkbox]), .diagnostic-workspace select, .diagnostic-workspace textarea { max-width: 100%; padding: .55rem; border: 1px solid #748395; border-radius: .3rem; background: transparent; color: inherit; }
+.diagnostic-workspace button { padding: .55rem .8rem; margin: .25rem; color: inherit; background: transparent; border: 1px solid #748395; border-radius: .3rem; cursor: pointer; }
+.diagnostic-workspace button:disabled { opacity: .55; cursor: default; }
+.diagnostic-workspace :focus-visible { outline: 3px solid #3984e8; outline-offset: 2px; }
+.diagnostic-table { overflow-x: auto; }
+.diagnostic-table table { width: 100%; border-collapse: collapse; text-align: left; }
+.diagnostic-table caption { text-align: left; font-weight: 600; padding: .5rem; }
+.diagnostic-table th, .diagnostic-table td { padding: .55rem; border: 1px solid #82909e; vertical-align: top; }
+.diagnostic-workspace small { display: block; }
+.diagnostic-workspace a, .diagnostic-workspace pre { overflow-wrap: anywhere; white-space: pre-wrap; }
+.diagnostic-print { display: none; }
+@media (max-width: 42rem) {
+  .diagnostic-table { overflow: visible; }
+  .diagnostic-table table, .diagnostic-table tbody, .diagnostic-table tr, .diagnostic-table td, .diagnostic-table th { display: block; }
+  .diagnostic-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .diagnostic-table tr { border: 1px solid #82909e; margin-block: .7rem; border-radius: .4rem; }
+  .diagnostic-table td, .diagnostic-table th { border: 0; overflow-wrap: anywhere; }
+  .diagnostic-table [data-label]::before { content: attr(data-label) ': '; font-weight: 600; }
+}
+@media print {
+  body * { visibility: hidden; }
+  .diagnostic-print, .diagnostic-print * { visibility: visible; }
+  .diagnostic-print { display: block; position: absolute; inset: 0 auto auto 0; color: #000; background: #fff; white-space: pre-wrap; }
+}

@@ -1,10 +1,16 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 
 /** Copies only the current guide URL, with a keyboard-selectable fallback. */
 export default function CopyGuideLinkButton({ serviceName = 'this guide' }) {
   const [message, setMessage] = useState('');
   const [fallbackUrl, setFallbackUrl] = useState('');
+
+  useEffect(() => {
+    if (!message.startsWith('Link copied')) return undefined;
+    const timeoutId = window.setTimeout(() => setMessage(''), 2500);
+    return () => window.clearTimeout(timeoutId);
+  }, [message]);
 
   const copyLink = async () => {
     const url = window.location.href;

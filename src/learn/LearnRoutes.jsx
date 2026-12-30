@@ -15,7 +15,7 @@ export function LearnIndex({ items = menu }) {
     <div className="section">
       <div className="container" style={{ maxWidth: 780 }}>
         <h1>Learn about civic services and rights</h1>
-        <p>Practice tools with invented people. They are not government applications, and nothing you do here is sent anywhere.</p>
+        <p>Explore civic information and preparation tools. They are not government applications. Optional account features may save data to Civic Help Setu.</p>
         <ul style={{ listStyle: 'none', padding: 0 }}>
           {items.map((d) => (
             <li key={d.path} style={{ border: '1px solid var(--border-main, #cbd5e1)', borderRadius: 8, padding: '0.75rem 1rem', margin: '0.75rem 0' }}>
