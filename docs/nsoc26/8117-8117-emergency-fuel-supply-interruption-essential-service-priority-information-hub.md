@@ -28,3 +28,47 @@ Tests cover required fields, source URL validation, catalogue registration and t
 
 ## Limitations
 This client-side prototype does not track fuel or cylinder stock, dispatch emergency response, verify individual distributors, book deliveries, submit complaints or retain official case history. No live supply availability is claimed. Production use requires secure provider integrations, privacy and security review, accessibility testing and authority-approved source data.
+
+## Specialist fuel supply and essential-service priority workflow
+
+The specialist tab tracks public fuel service notices and authority-published essential-service priority information. It does not monitor depot stock, reserve fuel, allocate supply or determine individual entitlement.
+
+### Public information boundary
+
+The directory may contain district, fuel type, broad public service area, affected essential service, authority notice, source URL and last-check date. It must not publish:
+- depot stock quantities or tank levels;
+- fuel storage locations, security codes or access arrangements;
+- private delivery schedules or logistics details;
+- driver names, personal contacts or vehicle registration;
+- customer identity, payment credentials or account information.
+
+### Essential-service priority guidance
+
+Priority information must be copied from a current authority-published notice. The platform must not decide who qualifies, grant a priority entitlement, promise a fuel allocation or reserve fuel for an individual. If no authority guidance is published, show “not published” rather than infer priority rules.
+
+### Safety boundary
+
+Do not provide fuel storage, transfer, decanting, handling or improvised distribution instructions. The page is an information navigator only and does not handle fuel or provide emergency dispatch.
+
+### Source and status checks
+
+- Interruption reported: a report exists; it is not necessarily authority-confirmed.
+- Priority guidance published: an authority source states the public guidance.
+- Service restored: a current authority source reports restoration.
+- Withdrawn: a prior notice is no longer current.
+- Stale/unverified: source or last-check date is missing or old.
+
+### Maintainer checklist
+
+- [ ] Fuel type and public service area are clear.
+- [ ] Source is from a competent authority.
+- [ ] Priority guidance is quoted only when published.
+- [ ] No stock, storage or depot security details are exposed.
+- [ ] No vehicle/driver personal details are collected.
+- [ ] No individual entitlement or fuel reservation is implied.
+- [ ] Stale and withdrawn notices are labelled.
+- [ ] Local reference is not an allocation number.
+
+### Production limitations
+
+The prototype does not connect to fuel inventory, oil company depot systems, delivery logistics, emergency allocation registers or payment systems. It does not guarantee availability or reserve fuel. Production use requires authority source ownership, backend access controls, privacy review and a correction workflow.
