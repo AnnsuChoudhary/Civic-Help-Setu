@@ -1,4 +1,4 @@
-{
+export default {
   "id": "traffic-challan-payment-receipt-dispute-preparation",
   "title": "[NSOC26][level2][feature] Traffic challan payment receipt and dispute preparation",
   "summary": "A citizen-facing guide to traffic challan receipt and dispute preparation, including the official route, preparation details, evidence handling and practical follow-up steps.",
