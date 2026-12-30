@@ -1,0 +1,1 @@
+export default [{path:'nsoc26-emergency-food-safety-notices',title:'Emergency food safety incident notices',summary:'Track source-backed food-safety notices and authority corrections.',load:()=>import('../../features/nsoc26Level3/issue-8137/Workspace.jsx')}];
