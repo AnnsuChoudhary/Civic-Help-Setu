@@ -102,6 +102,7 @@ const CommunityHealthClusterReferral = lazy(() => import('./features/community-h
 const DisabilityScholarshipFinder = lazy(() => import('./pages/DisabilityScholarshipFinder'));
 const DrinkingWaterAdvisoryActions = lazy(() => import('./features/drinking-water-advisory-actions/DrinkingWaterAdvisoryActions'));
 const NSOC26GuideCatalogue = lazy(() => import('./pages/NSOC26GuideCatalogue'));
+const EmergencyShelterStatusVerification = lazy(() => import('./features/emergency-shelter-status-verification/EmergencyShelterStatusVerification'));
 const HeritageSiteNavigator = lazy(() => import('./features/nsoc26-4883-public-heritage-site-access-navigator/components/HeritageSiteNavigator'));
 const EcourtsCauseListNavigator = lazy(() => import('./features/nsoc26-3260-ecourts-cause-list-navigator/components/EcourtsCauseListNavigator'));
 const MunicipalPropertyDemolitionInventory = lazy(() => import('./features/nsoc26-5230-public-municipal-property-demolition-inventory/components/DemolitionInventoryExplorer'));
@@ -1109,6 +1110,7 @@ function AppRoot() {
 
                             <Route path="/services/water-quality-register" element={<WaterQualityRegister />} />
                             <Route path="/water-quality" element={<WaterQualityRegister />} />
+                            <Route path="/emergency-shelter-status-verification" element={<EmergencyShelterStatusVerification />} />
                             <Route path="/appointment-prep" element={<AppointmentPrepChecklistPage />} />
                             <Route path="/water-quality-register" element={<WaterQualityRegister />} />
                             <Route path="/public-water-sample-collection-request-guide" element={<WaterSampleCollectionGuide />} />
