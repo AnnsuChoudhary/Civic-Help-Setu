@@ -131,7 +131,6 @@ export const FEATURE = {
       "group": "Acknowledgement and escalation",
       "label": "Record the official source title, HTTPS URL and last verification date for complaint reference, inspection request and consumer grievance escalation; mark unknown details unverified.",
       "required": false
-    }
     },
     {
       "id": "check-21",
@@ -159,11 +158,11 @@ export const FEATURE = {
     }
   ],
   "sourceTypes": [
-    "Official provider portal",
-    "India Post or PLI publication",
-    "Published consumer service rules",
-    "Official grievance channel",
-    "Written servicing office clarification"
+    "Official DISCOM portal",
+    "State electricity supply code and consumer service rules",
+    "Published transfer or servicing schedule",
+    "Official consumer grievance channel",
+    "Written subdivision office clarification"
   ]
 };
 
