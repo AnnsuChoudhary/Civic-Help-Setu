@@ -748,6 +748,7 @@ const EXPLORE_LINKS = [
   { to: '/forest-commons-game', labelKey: 'nav.forestCommonsGame', fallback: 'Forest Commons Game', icon: Trees },
   { to: '/public-hospital-medical-record-copy-request', label: 'Public Hospital Medical Record Copy Request', icon: BookOpen },
   { to: '/transit-rescue-game', labelKey: 'nav.transitRescueGame', fallback: 'Transit Network Rescue', icon: Route },
+  { to: '/dialysis-critical-care-referrals', activeTarget: '/dialysis-critical-care-referrals', label: 'Emergency dialysis and critical-care service interruption referral tracker', icon: Activity },
   { to: '/civic-language-decoder', labelKey: 'nav.civicLanguageDecoder', fallback: 'Civic Language Decoder', icon: Languages },
   { to: '/accessibility-audit-workspace', label: 'Universal Accessibility Audit', icon: Scale },
   { to: '/accessibility-tracker', label: 'Accessibility Complaint Tracker', icon: Scale },

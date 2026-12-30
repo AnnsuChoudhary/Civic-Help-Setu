@@ -88,6 +88,7 @@ const VaccinationSessionContinuity = lazy(() => import('./features/vaccination-s
 const DisabilityStudentHostelGrantDirectory = lazy(() => import('./pages/DisabilityStudentHostelGrantDirectory'));
 const MaternalNewbornCareAccess = lazy(() => import('./features/maternal-newborn-care-access/MaternalNewbornCareAccess'));
 const DisabilityLivelihoodAllowanceDirectory = lazy(() => import('./pages/DisabilityLivelihoodAllowanceDirectory'));
+const DialysisCriticalCareReferrals = lazy(() => import('./features/dialysis-critical-care-referrals/DialysisCriticalCareReferrals'));
 const DisabilityPensionPaymentTracker = lazy(() => import('./pages/DisabilityPensionPaymentTracker'));
 const DisabilityMarriageAssistanceGuide = lazy(() => import('./pages/DisabilityMarriageAssistanceGuide'));
 const AccessibleSchoolTransportAllowanceNavigator = lazy(() => import('./pages/AccessibleSchoolTransportAllowanceNavigator'));
@@ -1036,6 +1037,7 @@ function AppRoot() {
                             <Route path="/bulk-waste-pickup" element={<BulkWastePickupPage />} />
                             <Route path="/bwg-compliance-tracker" element={<BwgComplianceGuidancePage />} />
                             <Route path="/student-support/bank-dbt-readiness" element={<StudentBankDBTReadinessPage />} />
+                            <Route path="/dialysis-critical-care-referrals" element={<DialysisCriticalCareReferrals />} />
                             <Route path="/services/bulk-waste-pickup" element={<BulkWastePickupPage />} />
                             <Route path="/services/bwg-compliance-tracker" element={<BwgComplianceGuidancePage />} />
                             <Route path="/ewaste-collection" element={<EwasteCollectionGuidePage />} />
