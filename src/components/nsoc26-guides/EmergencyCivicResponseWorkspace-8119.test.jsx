@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import guide from '../../data/nsoc26-guides/8119-emergency-cold-chain-public-vaccine-service-continuity-tracker.js';
 import { validateIncidentFields, validateNoticeRecord, getWorkspaceAvailability } from './emergencyCivicResponseEngine';
+import { coldChainFixtures } from '../../features/nsoc26-8119-cold-chain/domainFixtures';
+import * as domainRules from '../../features/nsoc26-8119-cold-chain/domainRules';
 const config=guide.workspaceConfig;
 describe('issue #8119 public safety continuity workflow',()=>{
  it('registers a dedicated interactive catalogue guide',()=>{expect(guide.pageComponent).toBe('EmergencyCivicResponseWorkspace');expect(config.issueId).toBe(8119);});
