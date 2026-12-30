@@ -1,0 +1,1 @@
+export default [{path:'nsoc26-emergency-relief-language-assistance',title:'Emergency relief grievance language assistance',summary:'Prepare a privacy-safe relief grievance note and check official language support.',load:()=>import('../../features/nsoc26Level3/issue-8140/Workspace.jsx')}];
