@@ -62,6 +62,7 @@ import {
   Languages,
   MonitorCheck,
   EyeOff,
+  Flame,
   Globe2,
   Accessibility,
 } from 'lucide-react';
@@ -219,11 +220,21 @@ const PATH_ALIASES = {
     '/services/school-midday-meal-oversight',
     '/learn/school-meal-oversight',
   ],
+  '/school-meal-inspection-register': [
+    '/school-meal-inspection-register',
+    '/services/school-meal-inspection-register',
+    '/learn/5231-public-government-school-meal-quality-inspection',
+  ],
   '/footpath-resolution': [
     '/footpath-resolution',
     '/footpath-encroachment-planner',
     '/services/footpath-resolution',
     '/learn/footpath-resolution',
+  ],
+  '/footpath-continuity-map': [
+    '/footpath-continuity-map',
+    '/services/footpath-continuity-map',
+    '/learn/5232-public-city-footpath-continuity-crossing-gap-map',
   ],
 
   '/pension-family-transition': [
@@ -248,6 +259,10 @@ const PATH_ALIASES = {
     '/complaint-evidence-vault',
     '/evidence-vault',
     '/services/complaint-evidence-vault',
+  '/market-fire-safety-tracker': [
+    '/market-fire-safety-tracker',
+    '/local-market-fire-safety',
+    '/services/market-fire-safety-tracker',
   ],
   '/road-excavation-tracker': [
     '/road-excavation-tracker',
@@ -276,10 +291,22 @@ const PATH_ALIASES = {
     '/medical-record-access-workflow',
     '/services/patient-rights-workflow',
   ],
+  '/hospital-queue-navigator': [
+    '/hospital-queue-navigator',
+    '/government-hospital-queue-navigator',
+    '/services/hospital-queue-navigator',
+    '/learn/hospital-queue-navigator',
+  ],
   '/medicine-price-control': [
     '/medicine-price-control',
     '/essential-drug-price-comparison',
     '/services/medicine-price-control',
+  ],
+  '/medicine-stockout-directory': [
+    '/medicine-stockout-directory',
+    '/hospital-medicine-stockout',
+    '/services/medicine-stockout-directory',
+    '/learn/medicine-stockout-directory',
   ],
   '/product-recalls': ['/product-recalls', '/services/product-recalls'],
   '/weighbridge-calibration-guide': [
@@ -291,6 +318,11 @@ const PATH_ALIASES = {
     '/street-vendor-hygiene-directory',
     '/vendor-hygiene-training',
     '/street-food-municipal-support',
+  ],
+  '/street-vendor-dispute-planner': [
+    '/street-vendor-dispute-planner',
+    '/vendor-survey-dispute',
+    '/services/street-vendor-dispute-planner',
   ],
   '/urban-tree-census-register': [
     '/urban-tree-census-register',
@@ -630,6 +662,7 @@ const EXPLORE_LINKS = [
   { to: '/parking-fee-dispute', labelKey: 'nav.parkingFeeDispute', fallback: 'Parking Fee & Receipt Check', icon: ReceiptText },
   { to: '/traffic-echallan-review', labelKey: 'nav.trafficChallanReview', fallback: 'Traffic E-Challan Review', icon: FileSearch },
   { to: '/complaint-evidence-vault', label: 'Complaint Evidence Vault', icon: ShieldCheck },
+  { to: '/market-fire-safety-tracker', labelKey: 'nav.marketFireSafetyTracker', fallback: 'Market Fire Safety Tracker', icon: Flame },
   { to: '/rental-checklist', label: 'Rental Checklist', icon: KeyRound },
   { to: '/address-change-planner', labelKey: 'nav.addressChange', fallback: 'Address Change Planner', icon: Navigation },
   { to: '/safe-migration-game', labelKey: 'nav.safeMigrationGame', fallback: 'Safe Migration Planning Game', icon: Compass },
@@ -680,7 +713,9 @@ const EXPLORE_LINKS = [
   { to: '/anganwadi-supply-navigator', labelKey: 'nav.anganwadiSupplyNavigator', fallback: 'Anganwadi Service & Nutrition Navigator', icon: HeartHandshake },
   { to: '/school-midday-meal-oversight', labelKey: 'nav.schoolMealOversight', fallback: 'School Midday Meal Oversight', icon: School },
   { to: '/patient-rights-workflow', label: 'Patient Rights & Medical Record Access', icon: HeartPulse },
+  { to: '/hospital-queue-navigator', labelKey: 'nav.hospitalQueueNavigator', fallback: 'Hospital Queue & Appointment Navigator', icon: HeartPulse },
   { to: '/medicine-price-control', label: 'Medicine Price-Control & Essential Drugs', icon: HeartPulse },
+  { to: '/medicine-stockout-directory', labelKey: 'nav.medicineStockoutDirectory', fallback: 'Hospital Medicine Stock-Out Directory', icon: HeartPulse },
   { to: '/construction-worker-benefit-tracker', label: 'Construction Worker Benefit Tracker', icon: BookOpen },
   { to: '/bocw-benefit-reconciliation', label: 'Construction Worker Renewal & Cess Benefit Navigator', icon: BookOpen },
   { to: '/learn/discharge-continuity-simulator', labelKey: 'nav.dischargeContinuitySimulator', fallback: 'Discharge Continuity Simulator', icon: HeartPulse },
@@ -701,6 +736,7 @@ const EXPLORE_LINKS = [
   { to: '/disability-benefit-simulator', labelKey: 'nav.disabilitySimulator', fallback: 'Disability Benefit Simulator', icon: HeartHandshake },
   { to: '/dark-patterns-workspace', label: 'Dark Patterns & Consumer Redressal', icon: Scale },
   { to: '/street-vendor-workspace', label: 'Street Vendor Rights & TVC', icon: Store },
+  { to: '/street-vendor-dispute-planner', labelKey: 'nav.streetVendorDisputePlanner', fallback: 'Street Vendor Dispute Planner', icon: Store },
   { to: '/municipal-hawker-stall-allocation-notice-guide', label: 'Municipal Hawker Market Stall Allocation Notice Verification', icon: Store },
   { to: '/rte-quota-workspace', label: 'RTE Quota & Child Rights', icon: GraduationCap },
   { to: '/evidence-dossier', label: 'Evidence Dossier & Integrity', icon: FolderLock },
@@ -732,6 +768,7 @@ const EXPLORE_LINKS = [
   { to: '/government-school-building-safety', labelKey: 'nav.governmentSchoolBuildingSafety', fallback: 'School Building Safety Audit', icon: School },
   { to: '/pedestrian-barrier-map', labelKey: 'nav.pedestrianBarriers', fallback: 'Pedestrian Barrier Map', icon: Navigation },
   { to: '/footpath-resolution', labelKey: 'nav.footpathResolution', fallback: 'Footpath & Walking Route Planner', icon: Navigation },
+  { to: '/footpath-continuity-map', labelKey: 'nav.footpathContinuityMap', fallback: 'Footpath Continuity & Crossing Gap Map', icon: Navigation },
   { to: '/traffic-signal-junction-safety', labelKey: 'nav.trafficSignalSafety', fallback: 'Signal Failure & Junction Safety', icon: AlertTriangle },
   { to: '/tree-health', labelKey: 'nav.treeHealth', fallback: 'Tree Health Inventory', icon: Trees },
   { to: '/urban-tree-census-register', labelKey: 'nav.urbanTreeCensusRegister', fallback: 'Urban Tree Census & Objection Register', icon: Trees },
@@ -1866,6 +1903,13 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/school-meal-inspection-register',
+                activeTarget: '/school-meal-inspection-register',
+                label: t('nav.schoolMealInspectionRegister', 'School Meal Inspection Register'),
+                icon: School,
+              })}
+
+              {renderNavLink({
                 to: '/community-facilities',
                 label: 'Community Facilities',
                 icon: Home,
@@ -2057,12 +2101,18 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: FileSearch,
               })}
 
-              {renderNavLink({
-                to: '/complaint-evidence-vault',
-                activeTarget: '/complaint-evidence-vault',
-                label: 'Complaint Evidence Vault',
-                icon: ShieldCheck,
-              })}
+              {{renderNavLink({
+  to: '/complaint-evidence-vault',
+  activeTarget: '/complaint-evidence-vault',
+  label: 'Complaint Evidence Vault',
+  icon: ShieldCheck,
+})}
+{renderNavLink({
+  to: '/market-fire-safety-tracker',
+  activeTarget: '/market-fire-safety-tracker',
+  label: t('nav.marketFireSafetyTracker', 'Market Fire Safety Tracker'),
+  icon: Flame,
+})}
 
               {renderNavLink({
                 to: '/rental-checklist',
@@ -2318,9 +2368,22 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/hospital-queue-navigator',
+                activeTarget: '/hospital-queue-navigator',
+                label: t('nav.hospitalQueueNavigator', 'Hospital Queue & Appointment Navigator'),
+                icon: HeartPulse,
+              })}
+
+              {renderNavLink({
                 to: '/medicine-price-control',
                 activeTarget: '/medicine-price-control',
                 label: 'Medicine Price-Control & Essential Drugs',
+                icon: HeartPulse,
+              })}
+              {renderNavLink({
+                to: '/medicine-stockout-directory',
+                activeTarget: '/medicine-stockout-directory',
+                label: t('nav.medicineStockoutDirectory', 'Hospital Medicine Stock-Out Directory'),
                 icon: HeartPulse,
               })}
               {renderNavLink({
@@ -2418,6 +2481,12 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               {renderNavLink({
                 to: '/street-vendor-workspace',
                 label: 'Street Vendor Rights & TVC',
+                icon: Store,
+              })}
+              {renderNavLink({
+                to: '/street-vendor-dispute-planner',
+                activeTarget: '/street-vendor-dispute-planner',
+                label: t('nav.streetVendorDisputePlanner', 'Street Vendor Dispute Planner'),
                 icon: Store,
               })}
 
@@ -2604,11 +2673,21 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
               })}
 
               {renderNavLink({
+                to: '/footpath-continuity-map',
+                activeTarget: '/footpath-continuity-map',
+                label: t('nav.footpathContinuityMap', 'Footpath Continuity & Crossing Gap Map'),
+                icon: Navigation,
+              })}
+
+              {renderNavLink({
 
                 to: '/pension-family-transition',
                 activeTarget: '/pension-family-transition',
                 label: t('nav.pensionFamilyTransition', 'Pension Family Benefit Transition'),
                 icon: HeartHandshake,
+              })}
+
+              {renderNavLink({
 
                 to: '/traffic-signal-junction-safety',
                 activeTarget: '/traffic-signal-junction-safety',

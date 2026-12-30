@@ -170,7 +170,7 @@ const ServiceCard = ({
           {service.name}
         </h3>
 
-        {/* Description with multi-line clamp to prevent uneven card height */}
+        {/* Keep the complete service description available at increased browser zoom. */}
         <p
           className="service-card-desc"
           style={{
@@ -178,10 +178,7 @@ const ServiceCard = ({
             fontSize: '0.925rem',
             marginBottom: '1rem',
             lineHeight: '1.55',
-            display: '-webkit-box',
-            WebkitLineClamp: 3,
-            WebkitBoxOrient: 'vertical',
-            overflow: 'hidden',
+            overflowWrap: 'anywhere',
           }}
         >
           {service.shortDescription}

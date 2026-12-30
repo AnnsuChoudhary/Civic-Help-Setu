@@ -1,0 +1,560 @@
+/* Styles for Groundwater Extraction Permission and Borewell Compliance Guide (#7282) */
+
+.gwg-shell {
+  padding: 1.5rem 1rem 3rem;
+  color: var(--text-primary, #0f172a);
+}
+
+.gwg-container {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.gwg-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  z-index: 60;
+}
+
+.gwg-skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+.gwg-header-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.gwg-control-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.gwg-control-inline input,
+.gwg-control-inline select {
+  min-height: 44px;
+  padding: 0.4rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-main, #cbd5e1);
+  background: var(--surface-card, #ffffff);
+  color: var(--text-primary, #0f172a);
+}
+
+.gwg-banner {
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  margin: 0.85rem 0;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.gwg-banner--safeguard {
+  border-left: 5px solid #1e3a8a;
+  background: #eff6ff;
+}
+
+.gwg-banner--warning {
+  border-color: #b45309;
+  border-left: 5px solid #b45309;
+  background: #fffbeb;
+  color: #78350f;
+}
+
+.gwg-banner--offline {
+  border-color: #92400e;
+  border-left: 5px solid #92400e;
+  background: #fef3c7;
+  color: #78350f;
+}
+
+.gwg-banner--emergency,
+.gwg-banner--error {
+  border-color: #b91c1c;
+  border-left: 6px solid #991b1b;
+  background: #fef2f2;
+  color: #7f1d1d;
+}
+
+.gwg-banner--success {
+  border-color: #047857;
+  border-left: 5px solid #047857;
+  background: #ecfdf5;
+  color: #064e3b;
+}
+
+.gwg-card {
+  border: 1px solid var(--border-main, #cbd5e1);
+  border-radius: 12px;
+  padding: 1.15rem;
+  background: var(--surface-card, #ffffff);
+  color: var(--text-primary, #0f172a);
+}
+
+.gwg-controls-card {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.gwg-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.gwg-card__header h2,
+.gwg-card__header h3 {
+  margin: 0;
+}
+
+.gwg-stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.gwg-subpanel {
+  border: 1px solid var(--border-main, #e2e8f0);
+  border-radius: 10px;
+  padding: 0.9rem;
+  background: #f8fafc;
+}
+
+.gwg-subpanel h3 {
+  margin-top: 0;
+  font-size: 1rem;
+}
+
+.gwg-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.gwg-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.gwg-field-row {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.gwg-field-row label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.gwg-input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0.5rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-main, #94a3b8);
+  background: var(--surface-card, #ffffff);
+  color: var(--text-primary, #0f172a);
+  font: inherit;
+}
+
+.gwg-field-error {
+  color: #991b1b;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.gwg-checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.35rem 0;
+  cursor: pointer;
+}
+
+.gwg-checkbox-label input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+}
+
+.gwg-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1.25rem 0;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-main, #cbd5e1);
+}
+
+.gwg-tab {
+  min-height: 44px;
+  padding: 0.5rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-main, #94a3b8);
+  background: var(--surface-card, #f8fafc);
+  color: var(--text-primary, #0f172a);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gwg-tab--active {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+
+.gwg-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.gwg-btn {
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid #64748b;
+  background: #ffffff;
+  color: #0f172a;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gwg-btn--primary {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+
+.gwg-btn--danger {
+  border-color: #991b1b;
+  color: #991b1b;
+  background: #fef2f2;
+}
+
+.gwg-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1px solid #64748b;
+  background: #f1f5f9;
+  color: #0f172a;
+  white-space: nowrap;
+}
+
+.gwg-badge--verified {
+  border-color: #047857;
+  background: #ecfdf5;
+  color: #064e3b;
+}
+
+.gwg-badge--aging {
+  border-color: #1d4ed8;
+  background: #eff6ff;
+  color: #1e3a8a;
+}
+
+.gwg-badge--stale,
+.gwg-badge--conflicting {
+  border-color: #b45309;
+  background: #fffbeb;
+  color: #78350f;
+}
+
+.gwg-badge--expired,
+.gwg-badge--missing,
+.gwg-badge--unavailable {
+  border-color: #991b1b;
+  background: #fef2f2;
+  color: #7f1d1d;
+}
+
+.gwg-outcome-pill {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1px solid #1e3a8a;
+  background: #eff6ff;
+  color: #1e3a8a;
+}
+
+.gwg-source-card {
+  border: 1px solid var(--border-main, #cbd5e1);
+  border-radius: 10px;
+  padding: 1rem;
+  background: #ffffff;
+}
+
+.gwg-source-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.gwg-source-card__title {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.gwg-source-card__meta,
+.gwg-muted-note,
+.gwg-small-meta {
+  font-size: 0.875rem;
+  color: #334155;
+  line-height: 1.45;
+}
+
+.gwg-source-card__summary {
+  margin: 0.5rem 0;
+}
+
+.gwg-source-dates {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0.75rem 0;
+  padding: 0.65rem;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.gwg-source-dates dt {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+}
+
+.gwg-source-dates dd {
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+  color: #0f172a;
+}
+
+.gwg-inline-alert--warning {
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  border-left: 4px solid #b45309;
+  background: #fffbeb;
+  color: #78350f;
+  font-size: 0.88rem;
+}
+
+.gwg-ext-link {
+  font-weight: 600;
+  text-decoration: underline;
+  word-break: break-all;
+}
+
+.gwg-list {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.45rem;
+  line-height: 1.5;
+}
+
+.gwg-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.gwg-checklist__item {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.65rem 0.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.gwg-checklist__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+}
+
+.gwg-block-muted {
+  display: block;
+  font-size: 0.85rem;
+  color: #475569;
+  margin-top: 0.15rem;
+}
+
+.gwg-table-wrap {
+  overflow-x: auto;
+}
+
+.gwg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.gwg-table th,
+.gwg-table td {
+  border: 1px solid #cbd5e1;
+  padding: 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.gwg-table th {
+  background: #f1f5f9;
+}
+
+.gwg-form {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.gwg-preview-box {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.gwg-mono-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem;
+  padding: 0.7rem;
+  border-radius: 8px;
+  border: 1px solid #94a3b8;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.gwg-entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.gwg-escalation-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.gwg-health-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.gwg-glossary {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.gwg-glossary__item {
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 0.65rem;
+}
+
+.gwg-glossary__item dt {
+  font-weight: 700;
+}
+
+.gwg-glossary__item dd {
+  margin: 0.25rem 0 0;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.gwg-footer-note {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #cbd5e1;
+  font-size: 0.84rem;
+  color: #475569;
+}
+
+.gwg-shell :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .gwg-grid-2,
+  .gwg-grid-3,
+  .gwg-source-dates {
+    grid-template-columns: 1fr;
+  }
+
+  .gwg-shell {
+    padding: 1rem 0.75rem 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gwg-shell * {
+    scroll-behavior: auto;
+    transition: none;
+    animation: none;
+  }
+}
+
+@media print {
+  .gwg-skip-link,
+  .gwg-header-controls,
+  .gwg-tablist,
+  .gwg-btn-row,
+  .gwg-footer-note {
+    display: none;
+  }
+
+  .gwg-card,
+  .gwg-source-card {
+    break-inside: avoid;
+    border-color: #94a3b8;
+  }
+}

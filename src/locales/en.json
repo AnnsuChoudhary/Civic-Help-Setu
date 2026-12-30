@@ -1,4 +1,17 @@
 {
+  "vectorControl": {
+    "back": "All learning tools",
+    "title": "Mosquito control and repeat sites",
+    "place": "Municipality",
+    "topic": "Category",
+    "reset": "Reset filters",
+    "checklist": "Preparation checklist",
+    "assessment": "Your assessment of the suggested follow-up",
+    "editSummary": "Edit summary wording",
+    "print": "Print summary",
+    "fogging": "Fogging requested",
+    "tracker": "Private site tracker"
+  },
   "workerWelfareJourney": {
     "navLabel": "Worker Welfare Pathway Guide",
     "eyebrow": "Worker registration and welfare",
@@ -121,14 +134,20 @@
     "migrantWelfarePortability": "Migrant Welfare Portability",
     "gharaundaGuide": "Gharaunda Adult Group-Home Guide",
     "labourRightsScenario": "Labour Rights Scenario Engine",
+    "streetVendorDisputePlanner": "Street Vendor Dispute Planner",
+    "marketFireSafetyTracker": "Market Fire Safety Tracker",
     "parkingFeeDispute": "Parking Fee & Receipt Check",
     "pdsEposCaseBuilder": "PDS ePoS & Ration Denial",
     "anganwadiSupplyNavigator": "Anganwadi Service & Nutrition Navigator",
+    "schoolMealInspectionRegister": "School Meal Inspection Register",
     "schoolMealOversight": "School Midday Meal Oversight",
     "footpathResolution": "Footpath & Walking Route Planner",
+    "footpathContinuityMap": "Footpath Continuity & Crossing Gap Map",
     "pensionFamilyTransition": "Pension Family Benefit Transition",
     "trafficSignalSafety": "Signal Failure & Junction Safety",
     "trafficChallanReview": "Traffic E-Challan Review",
+    "medicineStockoutDirectory": "Hospital Medicine Stock-Out Directory",
+    "hospitalQueueNavigator": "Hospital Queue & Appointment Navigator",
     "roadExcavationTracker": "Road Excavation & Restoration",
     "stormwaterAccountability": "Stormwater Accountability",
     "cooperativeHousing": "Cooperative Housing & Registrar",
@@ -811,7 +830,7 @@
     "evidenceHeading": "Evidence checklist — references only; no files are uploaded",
     "privacyHeading": "Privacy reminder",
     "privacyWarning": "Do not enter bereaved-family names, exact private addresses, Aadhaar or other identity numbers, phone numbers, or medical details. Nothing in this worksheet is stored by the hub.",
-    "sensitiveContentWarning": "Sensitive-looking numbers or contact details were detected in the notes. The downloadable summary redacts common identifier patterns; review it before sharing.",
+    "sensitiveContentWarning": "Sensitive-looking numbers or contact details were detected. The downloadable summary redacts common identifier patterns; review it before sharing.",
     "validationHeading": "Please review the following:",
     "prepareButton": "Review draft and authority route",
     "printButton": "Print this page",
@@ -1378,6 +1397,16 @@
     "subtitle": "Organize public records, authority-specific checklists, dated factual observations, and a redacted printable follow-up summary.",
     "disclaimer": "Independent civic-information guide — not a government authority. Does not file complaints, verify live case status, or guarantee outcomes."
   },
+  "schoolMealInspectionRegister": {
+    "title": "Public Government School Meal Quality Inspection and Corrective Action Register",
+    "subtitle": "Auditable register for published school meal inspection summaries, food-safety observations, corrective actions with owners and due dates, follow-up visits, and separated community observations.",
+    "tabs": {
+      "register": "1. Inspection Register",
+      "community": "2. Community Observations & Moderation",
+      "evidence": "3. Private Evidence, Reminders & Export",
+      "audit": "4. Aggregation & Audit History"
+    }
+  },
   "schoolMealOversight": {
     "eyebrow": "PM POSHAN / School Meal Oversight Workspace",
     "badge": "No account required · Local-only evidence",
@@ -1401,6 +1430,18 @@
       "workflows": "2. Separated Transition Steps",
       "readiness": "3. Document Readiness & Reminders",
       "corrections": "4. Corrections & Update History",
+      "handoff": "5. Official Channels & Export"
+    }
+  },
+  "footpathContinuityMap": {
+    "eyebrow": "Urban Pedestrian Accessibility & Provenance Workspace (#5232)",
+    "title": "Public City Footpath Continuity & Accessible Crossing Gap Mapping Tool",
+    "subtitle": "Map footpath segments, individual accessible crossing features, separated verified vs community observations, duplicate reports, and municipal repair commitments while protecting reporter locations.",
+    "tabs": {
+      "map": "1. Route Segments & Public Map",
+      "report": "2. Report Gap & Duplicate Links",
+      "evidence": "3. Private Evidence & Reminders",
+      "moderation": "4. Reviewer Queue & History",
       "handoff": "5. Official Channels & Export"
     }
   },
@@ -1476,6 +1517,36 @@
     "title": "Public Government College Anti-Ragging Complaint Process and Support Referral Navigator",
     "subtitle": "Find verified official anti-ragging reporting channels, emergency safety guidance, supported confidentiality rules, counselling and legal-aid referrals, and a device-local preparation checklist."
   },
+  "streetVendorDispute": {
+    "backServices": "All Services",
+    "eyebrow": "Street Vendors Act, 2014 · TVC & Zone Governance",
+    "badge": "No account required · Local-only evidence",
+    "title": "Street Vendor Certificate, Vending Zone and Survey Record Dispute Planner",
+    "subtitle": "Organise TVC survey records, Certificate of Vending (CoV) renewals, vending-zone demarcation notices, seizure memos, and 5-tier authority routes privately without inferring eligibility or submitting applications.",
+    "subtitlePlain": "Check why your name is missing from the survey list, see how Certificate of Vending differs from a PM SVANidhi loan, strip photo location tags on your phone, and find the right municipal or committee office without filing anything here.",
+    "tabs": {
+      "builder": "1. Records & Authority Map",
+      "sources": "2. Official Sources & Disputes",
+      "evidence": "3. Private Evidence & Checklist",
+      "summary": "4. Editable Summary & Export"
+    }
+  },
+  "marketFireSafety": {
+    "backServices": "All Services",
+    "fireNocGuideLink": "Building Fire NOC Guide",
+    "eyebrow": "Market Life-Safety & Corrective Action Transparency",
+    "badge": "No account required · Local-only evidence",
+    "title": "Local Market Fire Safety Inspection & Corrective Action Transparency Tracker",
+    "subtitle": "Surface verified fire and electrical inspection disclosures across local markets, distinguish statutory requirements from unverified community observations, document blocked exits, unsafe wiring, and extinguisher access privately, and track corrective-action follow-up.",
+    "subtitlePlain": "Check fire inspection rules, spot missing or old records, report blocked market exits, unsafe wiring, or blocked fire extinguishers in your private log, and find the right municipal, fire, or electricity office without filing anything automatically.",
+    "resetFilters": "Reset filters",
+    "tabs": {
+      "report": "1. Hazard Report & Authority Map",
+      "disclosures": "2. Inspection Disclosures & Appeals",
+      "evidence": "3. Private Evidence & Checklist",
+      "summary": "4. Editable Summary & Export"
+    }
+  },
   "languagePreferences": {
     "eyebrow": "Accessibility and language",
     "title": "Language preferences",
@@ -1499,5 +1570,45 @@
     "supported": "Supported interface languages",
     "privacy": "Your language choice is a local interface preference. It does not change official records, application data or the language of source documents.",
     "fallbackNote": "Only interface labels are translated. Service guides and official text stay in English."
+  },
+  "diagnosticPriceAvailability": {
+    "eyebrow": "Diagnostic price comparison",
+    "important": "Important",
+    "publishedInfo": "Published public-facility information",
+    "heading": "Compare diagnostic listings",
+    "scope": "A listing confirms only what the cited page published. It does not confirm availability today, eligibility, appointment access or the exact panel a clinician may order.",
+    "sourceLanguage": "Official source wording and facility names remain in the language published by the authority.",
+    "search": "Search test, facility, district or record ID",
+    "state": "State",
+    "allStates": "All listed states",
+    "district": "District",
+    "allDistricts": "All listed districts",
+    "facility": "Facility",
+    "allFacilities": "All facilities",
+    "freshness": "Source review status",
+    "allStatuses": "All statuses",
+    "withinWindow": "Within 180-day review interval",
+    "stale": "Stale publication",
+    "unverified": "Unverified",
+    "unavailable": "Unavailable",
+    "retired": "Retired",
+    "matching": "Results match all search words and selected filters. They sort by test code, facility name and record ID.",
+    "reset": "Reset comparison filters",
+    "noCatalog": "No comparison data is available for unlisted states. Check the official state health department or facility directly.",
+    "listedTest": "Facility-listed test",
+    "price": "Published price",
+    "staleNotice": "Stale published price",
+    "freshnessNotice": "Source review status",
+    "sourceDated": "source page dated",
+    "confirmPrice": "Confirm the current price directly.",
+    "availability": "Availability today",
+    "unconfirmedAvailability": "Unconfirmed. The page lists this test, but live capacity or reagent availability is not reported.",
+    "eligibility": "Eligibility",
+    "panelCaveat": "Panel caveat",
+    "openSource": "Open official facility source (leaves Civic Help Setu)",
+    "addSummary": "Add to summary",
+    "removeSummary": "Remove from summary",
+    "reportCorrection": "Report stale or changed listing",
+    "noMatches": "No records match these filters. Reset filters or confirm the listing directly with the facility."
   }
 }

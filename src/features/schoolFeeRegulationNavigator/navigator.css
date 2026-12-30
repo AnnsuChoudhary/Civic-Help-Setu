@@ -1,0 +1,16 @@
+.fee-navigator { max-width: 68rem; margin: auto; padding: clamp(1rem,3vw,2.5rem); }
+.fee-navigator section { margin-block: 2rem; padding-top: 1rem; border-top: 1px solid #82909e; }
+.fee-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap: .8rem; align-items: end; }
+.fee-navigator label { display: grid; gap: .35rem; margin-block: .5rem; }
+.fee-navigator .fee-check { display: flex; align-items: center; gap: .5rem; }
+.fee-navigator input:not([type=checkbox]), .fee-navigator select, .fee-navigator textarea { box-sizing: border-box; max-width: 100%; border: 1px solid #748395; border-radius: .3rem; padding: .5rem; background: transparent; color: inherit; }
+.fee-navigator button { border: 1px solid #748395; border-radius: .3rem; padding: .5rem .8rem; margin: .25rem; color: inherit; background: transparent; cursor: pointer; }
+.fee-navigator button:disabled { opacity: .55; cursor: default; }
+.fee-navigator :focus-visible { outline: 3px solid #3984e8; outline-offset: 2px; }
+.fee-navigator li { margin-block: .8rem; overflow-wrap: anywhere; }
+.fee-print { display: none; }
+@media print {
+  body * { visibility: hidden; }
+  .fee-print, .fee-print * { visibility: visible; }
+  .fee-print { display: block; position: absolute; inset: 0 auto auto 0; white-space: pre-wrap; color: #000; background: #fff; }
+}

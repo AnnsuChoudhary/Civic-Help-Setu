@@ -1,0 +1,86 @@
+# Air Pollution Grievance Evidence and Multi-Authority Routing System
+
+Issues: #6863 and #6883
+
+## Purpose and Scope
+
+This module helps residents identify the appropriate public authority for air-pollution grievances, prepare objective and privacy-safe observations, understand official process stages, and inspect source-freshness indicators before acting.
+
+**Scope disclaimer:** Civic Help Setu is an independent information and navigation aid. It is not a government portal, legal determination, emergency dispatch service, or guarantee of eligibility, inspection, or outcome. No complaint is submitted from this workspace. For immediate danger, toxic gas leaks, active fires, or acute breathing distress in India, move to fresh air and dial **112** (or your local emergency number outside India).
+
+## Entry Points
+
+- Standalone Learn route: `/learn/air-pollution-grievance-routing` (registered in `src/learn/routes/air-pollution-grievance-routing.js`)
+- International Support Hub journey: `src/data/international-support/issue-6863-air-pollution-grievance-routing.js` (reuses `Workspace.jsx` and the same catalog/privacy modules)
+
+## Jurisdiction Variations and Multi-Authority Matrix
+
+Rules and complaint portals vary across central, regional, state, district, and local levels. The routing engine in `src/features/airPollutionGrievanceRouting/engine.js` never applies one jurisdiction's rules universally:
+
+| Tier | Representative Authority | Geographic Scope & Notes |
+|---|---|---|
+| Local / Municipal | MCD (Delhi), BMC (Mumbai), BBMP (Bengaluru), or generic fallback | Local portals are only attached when explicitly matched (e.g., BMC applies only to Mumbai municipal limits, not all of Maharashtra). |
+| District | District Collector / SDM / District Transport / Block Office | Relevant for rural stubble burning, smoking vehicles, and inter-department escalation. No district-level portal is fabricated. |
+| Regional | Commission for Air Quality Management (CAQM) | Applied only to NCT Delhi and user-confirmed notified NCR/adjoining districts in Uttar Pradesh and Haryana. |
+| State / UT | DPCC, MPCB, TNPCB, KSPCB, UPPCB, HSPCB, WBPCB, GPCB | Unlisted states return an honest `unavailable` routing status with national fallback links rather than substituting another state's board. |
+| Central / National | CPCB, MoEFCC, NAAQS 2009, India Code (Air Act, 1981), CPGRAMS, National Government Directory | National standards, policy context, and escalation/fallback references. |
+
+## Data Flow and Privacy Model
+
+1. **Client-side inputs:** Guided choices (`urgency`, `stateId`, optional `localBodyId` and `ncrZone`, `categoryId`, `stageId`) and optional non-sensitive notes (`generalArea`, `referenceId`, `factualSummary`).
+2. **In-memory session only:** All form values, checklist progress, and drafts live strictly in React component memory. The module writes zero cookies, zero `localStorage`/`sessionStorage` entries, zero analytics events, and sends zero network requests.
+3. **Emergency short-circuit:** Selecting immediate danger or unsure immediately displays India Dial 112 guidance without asking the resident to fill out grievance details.
+4. **Sensitive-data protection:** `privacy.js` scans text inputs for Aadhaar-like numbers, PAN, email addresses, Indian phone numbers, IFSC codes, bank account numbers, passport-like IDs, bearer tokens, and OTP/password/secret values. Detected values trigger an inline warning, offer one-click redaction, and are automatically redacted in generated packets and source-correction drafts.
+5. **Public-view isolation:** `sanitizePublicSummaryRecord()` strips free-text notes, street landmarks, raw reference IDs, and personal identifiers so sensitive submissions cannot appear in any public view. The Evidence & Packet tab displays a side-by-side Private Session Packet vs Public-View Safeguard Preview.
+6. **External link validation:** `safeOfficialHttpsUrl()` allows only `https://` URLs with no embedded credentials on an explicit official host allowlist (`ALLOWED_OFFICIAL_HOSTS`). `safeShareableOfficialUrl()` strips query strings and URL fragments from copied/exported citations.
+
+## Source Metadata and Freshness Maintenance
+
+Each record in `src/features/airPollutionGrievanceRouting/catalog.js` stores:
+
+- `title`, `authority`, `tier`, and `geography`
+- `url` (validated HTTPS official domain)
+- `publishedDate` (`null` when the official page does not publish a single canonical date — never fabricated)
+- `lastVerifiedDate` (`YYYY-MM-DD`)
+- `ruleVersion` (portal/notification version description)
+- `status` (`active`, `stale`, `conflicting`, `expired`, `unverified`, or `unavailable`)
+
+Freshness rules (`evaluateSourceFreshness`):
+
+- `active`: Valid metadata, valid official HTTPS URL, verified within the 180-day review cycle.
+- `stale`: Older than 180 days. Remains visible with a prominent re-verification warning.
+- `conflicting`, `expired`, `unverified`, `unavailable`: Clickable action links are withheld and the reason plus national fallback references are shown instead.
+- Date integrity checks reject invalid calendar dates (e.g., `2026-02-30`), future `lastVerifiedDate` values, and `publishedDate > lastVerifiedDate` as `unverified`.
+
+**Maintainer review workflow:**
+
+1. Open each official URL directly in a browser and confirm the issuing authority, active notice/version, and geographic scope.
+2. Update `lastVerifiedDate` only after verifying the live page; leave `publishedDate` as `null` if no canonical date is published.
+3. Set `status: 'conflicting'` (with `conflictNote`) or pass the ID in `conflictingIds` while conflicting official guidance is under review.
+4. Note: Catalog entries in this update retain `lastVerifiedDate: '2026-12-28'` from the baseline `#6863` metadata; maintainers should re-check live government portals when internet access is available.
+5. Re-run the automated tests after any catalog or host-allowlist change.
+
+## Reporting Incorrect Information
+
+Use the **3. Sources & Report Issue** tab to build a privacy-safe source-correction draft (`buildCorrectionReportDraft`), then submit it through the repository issue tracker. Include only:
+
+- The public official URL and source entry name
+- Applicable geography and rule/notice version
+- Description of the broken link, jurisdiction mismatch, outdated notice, conflict, or accessibility issue
+
+Do **not** attach Aadhaar/PAN details, complaint receipts, phone numbers, emails, private addresses, or case evidence.
+
+## Verification
+
+Run the focused test suite:
+
+```bash
+npm test -- src/features/airPollutionGrievanceRouting src/data/international-support/issue-6863-air-pollution-grievance-routing.test.jsx
+```
+
+Key checks covered by automated tests:
+
+- Representative jurisdiction variations (Delhi + MCD + CAQM, Maharashtra + Mumbai BMC vs non-Mumbai, Tamil Nadu, Karnataka + BBMP, Uttar Pradesh NCR vs non-NCR, Haryana NCR vs non-NCR, West Bengal, Gujarat, unlisted fallback)
+- Source-freshness edge cases (`active`, `stale`, `conflicting`, `expired`, `unverified`, `unavailable`, invalid URLs, invalid/future dates)
+- Sensitive-data detection, redaction, shareable URL sanitization, and public-view isolation
+- Accessible keyboard tabs, validation errors, loading/empty/error/retry/offline states, emergency short-circuit, error boundary fallback, SSR rendering, and Learn route registration uniqueness
