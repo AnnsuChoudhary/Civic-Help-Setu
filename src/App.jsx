@@ -68,6 +68,7 @@ const PublicFerryDisruptionBoardPage = lazy(() => import('./pages/PublicFerryDis
 const PdsInspectionDisclosureViewer = lazy(() => import('./pages/PdsInspectionDisclosureViewer'));
 const SeniorPensionLifeCertificateGuide = lazy(() => import('./pages/SeniorPensionLifeCertificateGuide'));
 const DishaEarlyInterventionDirectory = lazy(() => import('./pages/DishaEarlyInterventionDirectory'));
+const VaccinationSessionContinuity = lazy(() => import('./features/vaccination-session-continuity/VaccinationSessionContinuity'));
 const DisabilityStudentHostelGrantDirectory = lazy(() => import('./pages/DisabilityStudentHostelGrantDirectory'));
 const DisabilityLivelihoodAllowanceDirectory = lazy(() => import('./pages/DisabilityLivelihoodAllowanceDirectory'));
 const DisabilityPensionPaymentTracker = lazy(() => import('./pages/DisabilityPensionPaymentTracker'));
@@ -984,6 +985,7 @@ function AppRoot() {
                             <Route path="/open-contracting/:id" element={<OpenContractingWorkspace />} />
                             <Route path="/municipal-contract-monitor" element={<MunicipalContractMonitorPage />} />
                             <Route path="/contract-monitor" element={<MunicipalContractMonitorPage />} />
+                            <Route path="/vaccination-session-continuity" element={<VaccinationSessionContinuity />} />
                             <Route path="/contract-anomaly-simulator" element={<MunicipalContractMonitorPage />} />
                             <Route path="/student-support/service-fee-exemptions" element={<StudentServiceFeeExemptionGuidePage />} />
                             <Route path="/public-exam-access-support-request" element={<PublicExamAccessSupportWorkspace />} />
