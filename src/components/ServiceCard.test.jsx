@@ -157,4 +157,21 @@ describe('ServiceCard component (#568)', () => {
     );
     expect(htmlUndefined).toBe('');
   });
+
+
+  it('keeps the complete service description available instead of clipping it to three lines', () => {
+    const fullDescription = 'This complete service description remains available when the browser is zoomed in and the card becomes narrower. It can wrap naturally without being visually clipped.';
+    const html = renderToStaticMarkup(
+      <MemoryRouter>
+        <LanguageProvider>
+          <ServiceCard service={{ ...sampleService, shortDescription: fullDescription }} />
+        </LanguageProvider>
+      </MemoryRouter>
+    );
+
+    expect(html).toContain(fullDescription);
+    expect(html).not.toContain('WebkitLineClamp');
+    expect(html).not.toContain('display:-webkit-box');
+    expect(html).not.toContain('overflow:hidden');
+  });
 });

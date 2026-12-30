@@ -76,3 +76,23 @@ it('restores only allowlisted fields and regenerates the current source context'
   ])
     expect(() => recover({ ...d, ...change })).toThrow();
 });
+
+it('keeps fogging requests distinct from reported action and repeat observations', () => {
+  const request = { ...first, kind: 'Fogging requested' };
+  expect(validate([request])).toEqual([request]);
+  expect(followUp([request])).toMatchObject({ days: 0, topic: 'Follow-up' });
+  expect(search(rows, 'TN', 'Report', 'fogging')).toEqual([sample]);
+  expect(followUp([first, request, action, later]).advice).toContain('reinspection');
+});
+
+it('restores a checklist-only draft, rejects unknown checks and preserves the assessment', () => {
+  const draft = { version: 2, area: 'MH', site: 'Site B', entries: [], note: 'Check the dates',
+    checks: ['dates', 'response'], assessment: 'Disputed by resident' };
+  const restored = recover(draft);
+  expect(summary(restored, ['official'])).toContain('[x] Compare any reported municipal action');
+  expect(summary(restored, ['official'])).toContain('Disputed by resident');
+  for (const patch of [{ checks: ['unknown'] }, { checks: ['dates', 'dates'] }, { assessment: 'Confirmed finding' }]) {
+    expect(() => recover({ ...draft, ...patch })).toThrow();
+  }
+  expect(recover({ ...draft, version: 1, entries: [first] })).toMatchObject({ checks: [], assessment: 'Unreviewed' });
+});

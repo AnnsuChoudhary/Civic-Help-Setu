@@ -1,0 +1,24 @@
+.school-vacancies { max-width: 78rem; margin: auto; padding: clamp(1rem, 3vw, 2.5rem); color: var(--text-primary, inherit); }
+.school-vacancies section { margin-block: 2rem; border-top: 1px solid #82909e; padding-top: 1rem; }
+.school-vacancies-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .8rem; align-items: end; }
+.school-vacancies label { display: grid; gap: .3rem; margin-block: .5rem; }
+.school-vacancies input:not([type=checkbox]), .school-vacancies select, .school-vacancies textarea { max-width: 100%; box-sizing: border-box; border: 1px solid #748395; border-radius: .3rem; padding: .55rem; color: inherit; background: transparent; }
+.school-vacancies button { border: 1px solid #748395; background: transparent; color: inherit; padding: .55rem .8rem; border-radius: .3rem; margin: .25rem; cursor: pointer; }
+.school-vacancies button:disabled { opacity: .55; cursor: default; }
+.school-vacancies :focus-visible { outline: 3px solid #3984e8; outline-offset: 2px; }
+.school-vacancies .school-vacancies-check { display: flex; align-items: center; gap: .5rem; }
+.school-vacancies-table { overflow-x: auto; }
+.school-vacancies table { border-collapse: collapse; width: 100%; text-align: left; }
+.school-vacancies caption { font-weight: 600; text-align: left; padding: .6rem; }
+.school-vacancies th, .school-vacancies td { padding: .55rem; border: 1px solid #82909e; vertical-align: top; }
+.school-vacancies small { display: block; margin-top: .3rem; }
+.school-vacancies-print { display: none; }
+@media print {
+  .school-vacancies > :not(section), .school-vacancies section > :not(.school-vacancies-print) { display: none !important; }
+  .school-vacancies-print { display: block; white-space: pre-wrap; }
+}
+@media print {
+  body * { visibility: hidden; }
+  .school-vacancies-print, .school-vacancies-print * { visibility: visible; }
+  .school-vacancies-print { position: absolute; inset: 0 auto auto 0; color: #000; background: #fff; }
+}

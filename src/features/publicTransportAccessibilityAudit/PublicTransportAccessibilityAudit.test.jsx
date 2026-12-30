@@ -1,161 +1,172 @@
 // @vitest-environment jsdom
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import PublicTransportAccessibilityAudit from './PublicTransportAccessibilityAudit.jsx';
-import { clearWorkspaceState } from './storage.js';
 
-function renderWorkspace(props = {}) {
-  return render(
-    <MemoryRouter>
-      <PublicTransportAccessibilityAudit {...props} />
-    </MemoryRouter>
-  );
-}
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
 
 describe('PublicTransportAccessibilityAudit UI', () => {
-  beforeEach(() => {
-    clearWorkspaceState();
+  it('renders scope boundary, emergency safety note, and supports keyboard tab navigation', () => {
+    render(<PublicTransportAccessibilityAudit />);
+
+    expect(
+      screen.getByRole('heading', {
+        level: 1,
+        name: /Public Transport Accessibility Audit and Barrier Resolution Portal/i,
+      }),
+    ).toBeTruthy();
+    expect(screen.getByText(/not a government service/i)).toBeTruthy();
+    expect(screen.getByText(/Call 112/i)).toBeTruthy();
+
+    const workflowTab = screen.getByRole('tab', { name: 'Guided Workflow' });
+    workflowTab.focus();
+    fireEvent.keyDown(workflowTab, { key: 'ArrowRight' });
+    expect(screen.getByRole('tab', { name: 'Checklist & Packet' }).getAttribute('aria-selected')).toBe('true');
+
+    fireEvent.keyDown(screen.getByRole('tab', { name: 'Checklist & Packet' }), { key: 'End' });
+    expect(screen.getByRole('tab', { name: 'Report Outdated Info' }).getAttribute('aria-selected')).toBe('true');
+
+    fireEvent.keyDown(screen.getByRole('tab', { name: 'Report Outdated Info' }), { key: 'Home' });
+    expect(screen.getByRole('tab', { name: 'Guided Workflow' }).getAttribute('aria-selected')).toBe('true');
   });
 
-  afterEach(() => {
-    cleanup();
-    vi.restoreAllMocks();
+  it('updates authority routing dynamically for Kolkata Metro exception and fallback state', () => {
+    render(<PublicTransportAccessibilityAudit />);
+
+    fireEvent.change(screen.getByLabelText('State / Union Territory'), {
+      target: { value: 'west_bengal' },
+    });
+    fireEvent.change(screen.getByLabelText('Transport mode'), {
+      target: { value: 'metro_rail' },
+    });
+    expect(screen.getByText(/Kolkata Metro operates as an Indian Railways zone/i)).toBeTruthy();
+    expect(screen.getByText('Central statutory mode')).toBeTruthy();
+
+    fireEvent.change(screen.getByLabelText('State / Union Territory'), {
+      target: { value: 'other_state' },
+    });
+    fireEvent.change(screen.getByLabelText('Transport mode'), {
+      target: { value: 'city_bus' },
+    });
+    expect(screen.getByText(/not individually catalogued yet/i)).toBeTruthy();
   });
 
-  it('shows independent disclaimer, plain-language tabs, and inline validation errors on empty submit', () => {
-    renderWorkspace();
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain(
-      'Public Transport Accessibility Audit'
-    );
-    expect(screen.getByText(/not a government portal/i)).toBeTruthy();
+  it('handles checklist progress, validation errors, privacy warnings, packet redaction, and clipboard error recovery', async () => {
+    render(<PublicTransportAccessibilityAudit initialTab="checklist" />);
 
-    fireEvent.click(screen.getByRole('button', { name: /check & continue to evidence/i }));
-    expect(screen.getByRole('alert').textContent).toMatch(/fix/i);
-    expect(screen.getByRole('alert').textContent).toMatch(/general station, stop, or landmark/i);
-    expect(screen.getByLabelText(/General location/i).getAttribute('aria-invalid')).toBe('true');
-  });
+    const checkboxes = screen.getAllByRole('checkbox');
+    fireEvent.click(checkboxes[0]);
+    expect(screen.getByText(/1 of 12 completed/i)).toBeTruthy();
 
-  it('supports end-to-end citizen flow: load sample -> route -> evidence -> brief -> save follow-up', async () => {
-    const writeText = vi.fn().mockRejectedValue(new Error('Clipboard blocked'));
+    // Submit empty form to trigger inline validation
+    fireEvent.click(screen.getByRole('button', { name: 'Generate redacted packet' }));
+    expect(screen.getByText(/Please complete the required fields:/i)).toBeTruthy();
+    expect(
+      screen.getByLabelText(/State \/ District \/ Local Body/i).getAttribute('aria-invalid'),
+    ).toBe('true');
+
+    // Fill valid required fields + sensitive data
+    fireEvent.change(screen.getByLabelText(/State \/ District \/ Local Body/i), {
+      target: { value: 'Karnataka — Bengaluru' },
+    });
+    fireEvent.change(screen.getByLabelText(/Transport mode/i), {
+      target: { value: 'City / Municipal Bus & Bus Stop' },
+    });
+    fireEvent.change(screen.getByLabelText(/Current stage/i), {
+      target: { value: 'Initial check & owner identification' },
+    });
+    fireEvent.change(screen.getByLabelText(/Non-sensitive factual observation/i), {
+      target: { value: 'Sample ID 2345 6789 0123 and phone 9876543210 near ramp' },
+    });
+
+    expect(screen.getByText(/Privacy warning — sensitive pattern detected/i)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Generate redacted packet' }));
+    const preview = screen.getByLabelText('Generated preparation packet preview');
+    expect(preview.textContent).not.toContain('2345 6789 0123');
+    expect(preview.textContent).not.toContain('9876543210');
+    expect(preview.textContent).toContain('[REDACTED-AADHAAR]');
+
+    // Simulate clipboard rejection -> recoverable error banner
     Object.defineProperty(navigator, 'clipboard', {
-      value: { writeText },
       configurable: true,
+      value: { writeText: vi.fn().mockRejectedValue(new Error('Denied')) },
     });
-
-    renderWorkspace();
-    fireEvent.click(screen.getByRole('button', { name: /load bus stop curb sample/i }));
-    expect(screen.getByText(/Shared or uncertain agency ownership/i)).toBeTruthy();
-
-    fireEvent.click(screen.getByRole('button', { name: /check & continue to evidence/i }));
-    expect(screen.getByRole('heading', { name: /Accessible evidence preparation/i })).toBeTruthy();
-
-    // Missing alt-text and privacy checkboxes should show meaningful validation
-    fireEvent.change(screen.getByLabelText(/Factual evidence summary/i), {
-      target: { value: 'Blocked curb cut near bus shelter' },
+    fireEvent.click(screen.getByRole('button', { name: 'Copy TXT' }));
+    await waitFor(() => {
+      expect(screen.getByText(/Could not copy preparation packet automatically/i)).toBeTruthy();
     });
-    fireEvent.click(screen.getByRole('button', { name: /add evidence descriptor/i }));
-    expect(screen.getByRole('alert').textContent).toMatch(/alt-text description/i);
-
-    fireEvent.change(screen.getByLabelText(/Alt-text description/i), {
-      target: { value: 'High concrete curb without ramp blocks wheelchair entry.' },
-    });
-    fireEvent.click(screen.getByLabelText(/No bystander faces/i));
-    fireEvent.click(screen.getByLabelText(/No Aadhaar, PAN/i));
-    fireEvent.click(screen.getByRole('button', { name: /add evidence descriptor/i }));
-    expect(screen.getByText(/1\/1 ready/i)).toBeTruthy();
-
-    // Go to Complaint Brief, test clipboard fallback, and save to local Follow-Up Log
-    fireEvent.click(screen.getByRole('tab', { name: /3\. Complaint Brief/i }));
-    expect(screen.getByLabelText(/Generated complaint brief text/i).textContent).toContain(
-      'NOT submitted automatically'
-    );
-    fireEvent.click(screen.getByRole('button', { name: /copy brief text/i }));
-    expect(await screen.findByText(/Automatic copy is blocked/i)).toBeTruthy();
-
-    fireEvent.change(screen.getByLabelText(/Short non-personal label/i), {
-      target: { value: 'Sample curb barrier' },
-    });
-    fireEvent.click(screen.getByRole('button', { name: /save draft to follow-up log/i }));
-    expect(screen.getByText(/Saved to your private local Follow-Up Log/i)).toBeTruthy();
-
-    // Verify Follow-Up Log entry, update stage, then delete
-    fireEvent.click(screen.getByRole('tab', { name: /4\. Follow-Up Log/i }));
-    expect(screen.getByText('Sample curb barrier')).toBeTruthy();
-    fireEvent.change(screen.getByLabelText(/Update status/i), {
-      target: { value: 'submitted_externally' },
-    });
-    fireEvent.click(screen.getByRole('button', { name: /view escalation path/i }));
-    expect(screen.getByRole('heading', { name: /Escalation ladder/i })).toBeTruthy();
-    expect(screen.getByText(/Step 1:/i)).toBeTruthy();
-    expect(screen.getByText(/Step 3:/i)).toBeTruthy();
-
-    fireEvent.click(screen.getByRole('tab', { name: /4\. Follow-Up Log/i }));
-    fireEvent.click(screen.getByRole('button', { name: /delete entry/i }));
-    expect(screen.getByText(/No saved follow-up entries yet/i)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Dismiss / Retry' }));
+    expect(screen.queryByText(/Could not copy preparation packet automatically/i)).toBeNull();
   });
 
-  it('switches routing dynamically when Indian Railways and safety hazard are selected', () => {
-    renderWorkspace();
-    fireEvent.change(screen.getByLabelText(/Operator \/ transport mode/i), {
-      target: { value: 'indian_railways' },
-    });
-    expect(screen.getByText(/RailMadad 139/i)).toBeTruthy();
+  it('shows empty state when source filters match nothing and restores results on reset', () => {
+    render(<PublicTransportAccessibilityAudit initialTab="sources" />);
 
-    fireEvent.click(screen.getByLabelText(/Immediate physical safety hazard/i));
-    expect(screen.getByRole('alert').textContent).toContain('139');
+    fireEvent.change(screen.getByLabelText('Search sources'), {
+      target: { value: 'nonexistent-authority-xyz' },
+    });
+    expect(screen.getByText('No matching official sources')).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Reset source filters' }));
+    expect(screen.queryByText('No matching official sources')).toBeNull();
+    expect(screen.getByText(/Accessible India Campaign/i)).toBeTruthy();
   });
 
-  it('supports keyboard tab navigation (ArrowRight, ArrowLeft, End, Home)', () => {
-    renderWorkspace();
-    const firstTab = screen.getByRole('tab', { name: /1\. Audit & Route/i });
-    firstTab.focus();
-    fireEvent.keyDown(firstTab, { key: 'ArrowRight' });
-    expect(screen.getByRole('tab', { name: /2\. Evidence/i }).getAttribute('aria-selected')).toBe('true');
-
-    fireEvent.keyDown(screen.getByRole('tab', { name: /2\. Evidence/i }), { key: 'End' });
-    expect(screen.getByRole('tab', { name: /8\. Glossary/i }).getAttribute('aria-selected')).toBe('true');
-
-    fireEvent.keyDown(screen.getByRole('tab', { name: /8\. Glossary/i }), { key: 'Home' });
-    expect(screen.getByRole('tab', { name: /1\. Audit & Route/i }).getAttribute('aria-selected')).toBe('true');
-  });
-
-  it('filters official sources, shows empty state, renders gap report, and toggles Hindi copy', () => {
-    renderWorkspace({ initialTab: 'sources' });
-    expect(screen.getByText(/Stale \(>180d\)/i)).toBeTruthy();
-    fireEvent.change(screen.getByLabelText(/Search authority/i), {
-      target: { value: 'zzzz-no-such-source' },
-    });
-    expect(screen.getByText(/No sources match your filter/i)).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: /reset filters/i }));
-    expect(screen.getAllByText(/Verified/i).length).toBeGreaterThan(3);
-
-    fireEvent.click(screen.getByRole('tab', { name: /7\. Report Gap/i }));
-    fireEvent.change(screen.getByLabelText(/Describe the gap/i), {
-      target: { value: 'Official bus operator portal link moved to a new HTTPS subdomain.' },
-    });
-    fireEvent.click(screen.getByRole('button', { name: /generate sanitized update report/i }));
-    expect(screen.getByLabelText(/Sanitized data update report markdown/i).textContent).toContain(
-      'Data Update / Gap Report'
+  it('renders loading, offline, and error states cleanly and supports live online/offline events', () => {
+    const { rerender } = render(
+      <PublicTransportAccessibilityAudit
+        initialLoading
+        initialOffline
+        initialError="Simulated loading notice"
+      />,
     );
 
-    fireEvent.change(screen.getByLabelText(/Language/i), { target: { value: 'hi' } });
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain(
-      'सार्वजनिक परिवहन सुगम्यता ऑडिट'
-    );
-  });
-
-  it('renders loading, error with retry recovery, and offline states accessibly', () => {
-    const { unmount } = renderWorkspace({ initialViewState: 'loading' });
-    const busyStatus = screen.getAllByRole('status').find((el) => el.getAttribute('aria-busy') === 'true');
-    expect(busyStatus).toBeTruthy();
-    unmount();
-
-    const errRender = renderWorkspace({ initialViewState: 'error', simulateOffline: true });
     expect(screen.getByText(/Offline mode active/i)).toBeTruthy();
-    expect(screen.getByRole('alert').textContent).toMatch(/Could not load workflow state/i);
-    fireEvent.click(screen.getByRole('button', { name: /retry loading workflow/i }));
-    expect(screen.getByRole('tablist')).toBeTruthy();
-    errRender.unmount();
+    expect(screen.getByText('Simulated loading notice')).toBeTruthy();
+    expect(screen.getByText(/Loading jurisdiction rules/i)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Show workflow now' }));
+    expect(screen.queryByText(/Loading jurisdiction rules/i)).toBeNull();
+
+    rerender(<PublicTransportAccessibilityAudit />);
+    fireEvent(window, new Event('offline'));
+    expect(screen.getByText(/Offline mode active/i)).toBeTruthy();
+    fireEvent(window, new Event('online'));
+    expect(screen.queryByText(/Offline mode active/i)).toBeNull();
+  });
+
+  it('redacts sensitive data in privacy scratchpad, report builder, and resets session data', () => {
+    render(<PublicTransportAccessibilityAudit initialTab="privacy" />);
+    fireEvent.change(
+      screen.getByLabelText(/Paste draft notes to preview automatic sensitive-data redaction/i),
+      { target: { value: 'PNR: 4512345678 and email test@example.com' } },
+    );
+    const scratchPreview = screen.getByLabelText('Redacted text preview');
+    expect(scratchPreview.textContent).not.toContain('4512345678');
+    expect(scratchPreview.textContent).not.toContain('test@example.com');
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Report Outdated Info' }));
+    fireEvent.change(
+      screen.getByLabelText(/Suggested replacement official HTTPS URL/i),
+      { target: { value: 'http://bad-link.gov.in/' } },
+    );
+    fireEvent.change(
+      screen.getByLabelText(/What is outdated, broken, or conflicting/i),
+      { target: { value: 'Link redirected; phone 9876543210' } },
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Generate public-safe report JSON' }));
+
+    expect(screen.getByText(/Suggested URL excluded/i)).toBeTruthy();
+    expect(screen.getByText(/1 sensitive value\(s\) auto-redacted/i)).toBeTruthy();
+    const draftPreview = screen.getByLabelText('Public-safe report draft preview');
+    expect(draftPreview.textContent).toContain('"publicViewSafe": true');
+    expect(draftPreview.textContent).not.toContain('9876543210');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Reset session data' }));
+    expect(screen.queryByLabelText('Public-safe report draft preview')).toBeNull();
   });
 });

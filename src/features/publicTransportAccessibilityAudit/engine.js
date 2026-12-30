@@ -1,891 +1,727 @@
-/**
- * @file engine.js
- * @description Pure deterministic logic for source freshness auditing,
- * jurisdiction-aware operator routing, validation, accessible evidence
- * readiness, complaint brief generation, escalation guidance, and safe exports
- * (#7285).
- */
-
 import {
-  ASSET_TYPE_CATALOG,
-  BARRIER_CATALOG,
-  EVIDENCE_MODALITY_OPTIONS,
-  FOLLOW_UP_STAGE_META,
-  WORKFLOW_META,
-  getAssetTypeById,
-  getBarrierById,
-  getJurisdictionById,
-  getSourceById,
+  AUDIT_STAGES,
+  AUTHORITIES_MATRIX,
+  BARRIER_CATEGORIES,
+  CHECKLIST_GROUPS,
+  CONFLICT_AND_GAP_REGISTER,
+  DEFAULT_REFERENCE_DATE,
+  EMERGENCY_SAFETY_NOTICE,
+  FEATURE_TITLE,
+  ISSUE_ID,
+  LOCAL_BODY_TYPES,
+  PROCESS_STAGES,
+  SCOPE_DISCLAIMER,
+  SOURCE_CATALOG,
+  STATE_PROFILES,
+  STORAGE_DISCLOSURE,
+  TRANSPORT_MODES,
+  WORKFLOW_FORM_FIELDS,
 } from './catalog.js';
 import {
+  SESSION_STORAGE_POLICY,
   detectSensitivePatterns,
-  escapeCsvCell,
-  looksLikeSensitiveFilename,
-  redactCivicNote,
-  safeShareableHttpsUrl,
+  redactSensitiveText,
+  sanitizeOfficialUrl,
+  stripToPublicSummary,
 } from './privacy.js';
-import {
-  ASSET_TYPES,
-  BARRIER_SEVERITIES,
-  DEFAULT_REFERENCE_DATE,
-  OPERATOR_MODES,
-  STALE_THRESHOLD_DAYS,
-  daysBetweenIsoDates,
-  isValidIsoDate,
-  validateCorrectionDraft,
-} from './schema.js';
 
-/**
- * Evaluates the freshness and reliability status of an official source record
- * against a reference ISO date without inventing missing metadata.
- */
-export function getSourceFreshness(source, referenceDate = DEFAULT_REFERENCE_DATE) {
-  if (!source || typeof source !== 'object') {
-    return {
-      status: 'missing',
-      ageDays: null,
-      isActionable: false,
-      needsReverification: true,
-      label: 'Missing source',
-      reason: 'No source metadata was found for this item.',
-      safeUrl: '',
-    };
+const MS_PER_DAY = 86_400_000;
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+function parseIsoDateUtc(dateStr) {
+  if (typeof dateStr !== 'string' || !ISO_DATE_RE.test(dateStr.trim())) return null;
+  const [y, m, d] = dateStr.trim().split('-').map(Number);
+  const ts = Date.UTC(y, m - 1, d);
+  const check = new Date(ts);
+  if (
+    Number.isNaN(ts) ||
+    check.getUTCFullYear() !== y ||
+    check.getUTCMonth() !== m - 1 ||
+    check.getUTCDate() !== d
+  ) {
+    return null;
   }
+  return ts;
+}
 
-  const effectiveRef = isValidIsoDate(referenceDate) ? referenceDate : DEFAULT_REFERENCE_DATE;
-  const safeUrl = source.url ? safeShareableHttpsUrl(source.url) : '';
-  const hasInvalidNonEmptyUrl = Boolean(source.url) && !safeUrl;
+export function evaluateSourceFreshness(source, referenceDate = DEFAULT_REFERENCE_DATE) {
+  const safeUrl = sanitizeOfficialUrl(source?.url);
+  const hasValidUrl = Boolean(safeUrl);
 
-  if (source.dataStatus === 'unavailable') {
+  if (!source) {
     return {
       status: 'unavailable',
-      ageDays: null,
-      isActionable: false,
-      needsReverification: true,
       label: 'Unavailable',
-      reason: 'Verified HTTPS portal link is currently unavailable or offline.',
-      safeUrl: '',
+      tone: 'neutral',
+      ageDays: null,
+      hasValidUrl: false,
+      safeUrl: null,
+      reason: 'Source metadata is missing.',
     };
   }
 
-  if (source.dataStatus === 'conflicting') {
+  const refTs = parseIsoDateUtc(referenceDate);
+  const verifiedTs = parseIsoDateUtc(source.lastVerified);
+  const maxAgeDays = typeof source.maxAgeDays === 'number' && source.maxAgeDays > 0 ? source.maxAgeDays : 180;
+  const ageDays = refTs !== null && verifiedTs !== null ? Math.floor((refTs - verifiedTs) / MS_PER_DAY) : null;
+
+  if (source.explicitStatus === 'outdated' || source.explicitStatus === 'expired') {
+    return {
+      status: 'outdated',
+      label: 'Outdated / Superseded',
+      tone: 'danger',
+      ageDays,
+      hasValidUrl,
+      safeUrl,
+      reason: source.statusNote || 'Superseded by a newer official rule or notice.',
+    };
+  }
+
+  if (source.explicitStatus === 'conflicting') {
     return {
       status: 'conflicting',
-      ageDays: null,
-      isActionable: false,
-      needsReverification: true,
       label: 'Conflicting guidance',
-      reason: source.conflictNote || 'Multiple agencies or notices may apply — confirm ownership in writing.',
+      tone: 'warning',
+      ageDays,
+      hasValidUrl,
       safeUrl,
+      reason: source.statusNote || 'Conflicting rules or authorities apply; verify locally.',
     };
   }
 
-  if (source.dataStatus === 'superseded') {
-    return {
-      status: 'superseded',
-      ageDays: null,
-      isActionable: false,
-      needsReverification: true,
-      label: 'Superseded',
-      reason: 'Replaced by a newer official rule or portal — do not rely on this entry.',
-      safeUrl,
-    };
-  }
-
-  if (source.expiresOn && isValidIsoDate(source.expiresOn)) {
-    const daysUntilExpiry = daysBetweenIsoDates(effectiveRef, source.expiresOn);
-    if (daysUntilExpiry !== null && daysUntilExpiry < 0) {
-      return {
-        status: 'expired',
-        ageDays: Math.abs(daysUntilExpiry),
-        isActionable: false,
-        needsReverification: true,
-        label: 'Expired',
-        reason: `Target or notice date (${source.expiresOn}) has passed. Check latest official Gazette amendments.`,
-        safeUrl,
-      };
-    }
-  }
-
-  if (source.dataStatus === 'expired') {
-    return {
-      status: 'expired',
-      ageDays: null,
-      isActionable: false,
-      needsReverification: true,
-      label: 'Expired',
-      reason: 'This notice or target date has expired and must not be treated as an active deadline.',
-      safeUrl,
-    };
-  }
-
-  if (hasInvalidNonEmptyUrl) {
+  if (source.explicitStatus === 'unavailable' || !hasValidUrl) {
     return {
       status: 'unavailable',
-      ageDays: null,
-      isActionable: false,
-      needsReverification: true,
-      label: 'Unverified link protocol',
-      reason: 'Only HTTPS official links are surfaced. Verify the official portal directly.',
-      safeUrl: '',
-    };
-  }
-
-  if (!source.lastVerifiedDate || !isValidIsoDate(source.lastVerifiedDate)) {
-    return {
-      status: 'missing',
-      ageDays: null,
-      isActionable: false,
-      needsReverification: true,
-      label: 'Missing verification date',
-      reason: 'Last-verified date is missing or invalid; treat details as unverified.',
+      label: 'Official link unavailable',
+      tone: 'neutral',
+      ageDays,
+      hasValidUrl,
       safeUrl,
+      reason: source.statusNote || 'No verified public HTTPS URL is currently available for this record.',
     };
   }
 
-  const ageDays = daysBetweenIsoDates(source.lastVerifiedDate, effectiveRef);
-  if (ageDays === null || ageDays > STALE_THRESHOLD_DAYS) {
+  if (source.explicitStatus === 'unverified' || verifiedTs === null || refTs === null) {
+    return {
+      status: 'unverified',
+      label: 'Unverified',
+      tone: 'warning',
+      ageDays,
+      hasValidUrl,
+      safeUrl,
+      reason: source.statusNote || 'Verification date is missing or link requires manual confirmation.',
+    };
+  }
+
+  if (ageDays !== null && ageDays < 0) {
+    return {
+      status: 'unverified',
+      label: 'Future verification date',
+      tone: 'warning',
+      ageDays,
+      hasValidUrl,
+      safeUrl,
+      reason: `Verification date (${source.lastVerified}) is after the reference date (${referenceDate}). Confirm manually.`,
+    };
+  }
+
+  if (source.explicitStatus === 'stale' || (ageDays !== null && ageDays > maxAgeDays)) {
     return {
       status: 'stale',
-      ageDays,
-      isActionable: Boolean(safeUrl),
-      needsReverification: true,
       label: 'Stale — re-verify',
-      reason: `Last verified ${ageDays ?? '?'} days ago (over ${STALE_THRESHOLD_DAYS}-day review window). Confirm directly before acting.`,
+      tone: 'warning',
+      ageDays,
+      hasValidUrl,
       safeUrl,
+      reason:
+        ageDays !== null && ageDays > maxAgeDays
+          ? `Last verified ${ageDays} days ago (exceeds ${maxAgeDays}-day review cycle). Confirm on the official portal.`
+          : source.statusNote || 'Marked stale; confirm the latest official circular.',
     };
   }
 
-  if (source.dataStatus === 'incomplete') {
+  if (ageDays !== null && ageDays >= Math.floor(maxAgeDays * 0.8)) {
     return {
-      status: 'incomplete',
+      status: 'due_soon',
+      label: 'Re-verification due soon',
+      tone: 'info',
       ageDays,
-      isActionable: Boolean(safeUrl),
-      needsReverification: true,
-      label: 'Incomplete',
-      reason: 'Only partial official information is currently verified for this entry.',
+      hasValidUrl,
       safeUrl,
-    };
-  }
-
-  if (!safeUrl) {
-    return {
-      status: 'missing',
-      ageDays,
-      isActionable: false,
-      needsReverification: true,
-      label: 'Missing official URL',
-      reason: 'No verified HTTPS link is recorded for this authority.',
-      safeUrl: '',
+      reason: `Last verified ${ageDays} days ago (${maxAgeDays}-day review cycle).`,
     };
   }
 
   return {
-    status: 'verified',
+    status: 'active',
+    label: 'Active (verified)',
+    tone: 'success',
     ageDays,
-    isActionable: true,
-    needsReverification: false,
-    label: 'Verified',
-    reason: ageDays < 0
-      ? `Verification date (${source.lastVerifiedDate}) is ahead of selected reference date (${effectiveRef}).`
-      : `Verified on ${source.lastVerifiedDate} (${ageDays} day${ageDays === 1 ? '' : 's'} ago).`,
+    hasValidUrl,
     safeUrl,
+    reason: source.statusNote || 'Verified official HTTPS source within its current review window.',
   };
 }
 
-/**
- * Resolves the recommended operator, oversight authorities, linked official
- * sources, and transparent caveats based on jurisdiction, asset, barrier, and
- * travel/safety context.
- */
-export function resolveOperatorAndAuthorityRoute({
-  jurisdictionId = 'delhi',
-  assetType = 'station',
-  barrierType = 'step_free_entrance_missing',
-  operatorMode = 'metro_rail',
-  isSafetyHazard = false,
-  hasImmediateTravelNeed = false,
-  referenceDate = DEFAULT_REFERENCE_DATE,
-} = {}) {
-  const jurisdiction = getJurisdictionById(jurisdictionId);
-  const asset = getAssetTypeById(assetType);
-  const barrier = getBarrierById(barrierType);
-  const normalizedMode = OPERATOR_MODES.includes(operatorMode) ? operatorMode : 'unknown_operator';
-
-  let primaryOperatorLabel;
-  let primarySourceId;
-  let channelSummary;
-  let ownershipUncertain = false;
-
-  if (normalizedMode === 'indian_railways') {
-    primaryOperatorLabel = 'Indian Railways — Divisional / Station Authority (RailMadad 139)';
-    primarySourceId = 'src-railmadad';
-    channelSummary = 'File via RailMadad web portal/app, SMS "MADAD <issue>" to 139, or call 139 (24x7). For Kolkata Metro, Indian Railways rules apply.';
-  } else if (normalizedMode === 'metro_rail') {
-    primaryOperatorLabel = jurisdiction.metroOperator;
-    primarySourceId = jurisdiction.metroSourceId;
-    channelSummary =
-      primarySourceId === 'src-railmadad'
-        ? 'Kolkata Metro is an Indian Railways zone — use RailMadad (139) or railmadad.indianrailways.gov.in.'
-        : primarySourceId === 'src-edge-unavailable-depot'
-          ? 'No direct metro portal URL is verified for this jurisdiction yet. Verify your city metro authority official website or submit in writing at the station customer care desk.'
-          : `Report station, lift, gate, or PIS barriers to ${jurisdiction.metroOperator}. Keep any station acknowledgement slip offline.`;
-  } else if (normalizedMode === 'city_bus') {
-    primaryOperatorLabel = jurisdiction.cityBusOperator;
-    primarySourceId = jurisdiction.cityBusSourceId;
-    channelSummary =
-      primarySourceId === 'src-edge-unavailable-depot'
-        ? 'A verified HTTPS grievance form for this city bus operator is not currently listed. Use written depot submission or escalate through the State Commissioner (PwD).'
-        : `Report bus ramp, boarding, seating, or crew-access issues to ${jurisdiction.cityBusOperator}. Never include license plates or staff personal data in public drafts.`;
-  } else if (normalizedMode === 'state_intercity_bus') {
-    primaryOperatorLabel = `${jurisdiction.label} — State Road Transport Corporation / Intercity Depot`;
-    primarySourceId = 'src-edge-unavailable-depot';
-    channelSummary = 'Depot-level online forms vary widely across districts and are not individually verified here. Submit in writing to the Depot Manager or check the official state transport department portal.';
-    ownershipUncertain = true;
-  } else {
-    primaryOperatorLabel = `Operator unclear — check ${jurisdiction.label} transport operator and municipal body`;
-    primarySourceId = 'src-edge-conflicting-stop';
-    channelSummary = 'Because the operator or asset owner is uncertain, confirm responsibility on station/shelter signage first and consider sending parallel copies to the operator and local municipal ward.';
-    ownershipUncertain = true;
-  }
-
-  const primarySource = getSourceById(primarySourceId);
-  const scpdSource = getSourceById(jurisdiction.scpdSourceId);
-  const ccpdSource = getSourceById('src-ccpd');
-  const cpgramsSource = getSourceById('src-cpgrams');
-  const conflictSource = getSourceById('src-edge-conflicting-stop');
-
-  const isStopOrCurbOverlap =
-    asset.id === 'bus_stop' ||
-    barrier?.id === 'curb_or_footpath_blocked' ||
-    barrier?.id === 'stop_drainage_or_encroachment';
-
-  const secondaryAuthorities = [];
-  if (isStopOrCurbOverlap) {
-    secondaryAuthorities.push({
-      role: 'Parallel Municipal / PWD / Road-Owning Agency Check',
-      authority: `${jurisdiction.label} Municipal Corporation / PWD Engineering Ward`,
-      note: jurisdiction.municipalNote,
-      source: conflictSource,
-      freshness: getSourceFreshness(conflictSource, referenceDate),
-    });
-  }
-
-  if (normalizedMode === 'indian_railways' || primarySourceId === 'src-railmadad') {
-    secondaryAuthorities.push({
-      role: 'Central Grievance Escalation',
-      authority: 'CPGRAMS (Ministry of Railways)',
-      note: 'Use if RailMadad closure is unsatisfactory or the station barrier is systemic.',
-      source: cpgramsSource,
-      freshness: getSourceFreshness(cpgramsSource, referenceDate),
-    });
-    secondaryAuthorities.push({
-      role: 'Statutory Disability Commissioner',
-      authority: 'Chief Commissioner for Persons with Disabilities (CCPD)',
-      note: 'Competent statutory body under RPwD Act 2016 for central establishments including Indian Railways.',
-      source: ccpdSource,
-      freshness: getSourceFreshness(ccpdSource, referenceDate),
-    });
-  } else {
-    secondaryAuthorities.push({
-      role: 'State Statutory Disability Commissioner (SCPD)',
-      authority: jurisdiction.scpdAuthority,
-      note: 'Primary statutory escalation authority for state/city transport accessibility barriers under RPwD Act 2016.',
-      source: scpdSource,
-      freshness: getSourceFreshness(scpdSource, referenceDate),
-    });
-    secondaryAuthorities.push({
-      role: 'National Escalation / Policy Reference',
-      authority: 'CCPD & CPGRAMS',
-      note: 'Check CCPD for central/national standard issues or CPGRAMS where your state participates in the portal.',
-      source: ccpdSource,
-      freshness: getSourceFreshness(ccpdSource, referenceDate),
-    });
-  }
-
-  const standardIds = new Set([...asset.standardRefs, 'src-rpwd-act']);
-  if (barrier?.standardRef) standardIds.add(barrier.standardRef);
-
-  const standards = Array.from(standardIds)
-    .map((id) => getSourceById(id))
-    .filter(Boolean)
-    .map((source) => ({
-      source,
-      freshness: getSourceFreshness(source, referenceDate),
-    }));
-
-  const primaryFreshness = getSourceFreshness(primarySource, referenceDate);
-
-  const alerts = [];
-  if (isSafetyHazard) {
-    alerts.push({
-      level: 'urgent',
-      title: 'Immediate safety hazard flagged',
-      message:
-        normalizedMode === 'indian_railways'
-          ? 'If someone is in immediate physical danger at a station or platform, alert on-duty station staff / RPF or call 139 (Railways) or 112 (Emergency) first — do not rely on a web draft.'
-          : 'If a broken grate, open electrical panel, jammed lift entrapment, or traffic-exposed ramp poses immediate danger, alert on-site staff or call 112 (Emergency) immediately before preparing a complaint.',
-    });
-  }
-  if (hasImmediateTravelNeed) {
-    alerts.push({
-      level: 'warning',
-      title: 'Immediate travel assistance needed',
-      message:
-        normalizedMode === 'indian_railways'
-          ? 'Ask the Station Master desk or call 139 for immediate boarding/ramp assistance; log the accessibility barrier afterward for systemic follow-up.'
-          : 'Ask on-duty station/depot staff for step-free alternative routing or assistance right away, and record factual details once safe.',
-    });
-  }
-  if (isStopOrCurbOverlap || ownershipUncertain) {
-    alerts.push({
-      level: 'info',
-      title: 'Shared or uncertain agency ownership',
-      message: isStopOrCurbOverlap
-        ? `${jurisdiction.municipalNote} Keep proof of any redirection so neither agency closes the issue without transfer.`
-        : 'Operator ownership is not fully confirmed. Verify signage at the site and confirm in writing before escalating.',
-    });
-  }
-
-  const allFreshnessStatuses = [
-    primaryFreshness.status,
-    ...secondaryAuthorities.map((item) => item.freshness.status),
-    ...standards.map((item) => item.freshness.status),
-  ];
-
+function getSourceWithFreshness(source, referenceDate) {
   return {
-    jurisdiction,
-    asset,
-    barrier,
-    operatorMode: normalizedMode,
-    primaryOperatorLabel,
-    channelSummary,
-    primarySource,
-    primaryFreshness,
-    secondaryAuthorities,
-    standards,
-    ownershipUncertain,
-    isStopOrCurbOverlap,
-    alerts,
-    flags: {
-      hasStaleSource: allFreshnessStatuses.includes('stale'),
-      hasUnavailableSource: allFreshnessStatuses.includes('unavailable') || allFreshnessStatuses.includes('missing'),
-      hasConflictingSource: allFreshnessStatuses.includes('conflicting'),
-      hasExpiredSource: allFreshnessStatuses.includes('expired'),
-    },
-    helplineNote: jurisdiction.helplineNote,
-    unverifiedFeeAndSlaNote:
-      'Complaint fees, repair deadlines, and statutory response windows are not invented here. Confirm active fees and citizen charters directly on the linked official portals.',
+    ...source,
+    freshness: evaluateSourceFreshness(source, referenceDate),
   };
 }
 
-/**
- * Validates the citizen's audit/barrier draft and surfaces PII/redaction findings.
- */
-export function validateAuditDraft(draft, referenceDate = DEFAULT_REFERENCE_DATE) {
-  const errors = {};
-  const warnings = [];
-  const effectiveRef = isValidIsoDate(referenceDate) ? referenceDate : DEFAULT_REFERENCE_DATE;
-
-  if (!draft || typeof draft !== 'object') {
+function buildPrimaryAuthority(stateProfile, mode, localBody, barrier) {
+  if (mode.id === 'aviation') {
     return {
-      valid: false,
-      errors: { form: 'Audit draft details are missing.' },
-      warnings: [],
-      privacyFindings: [],
-      sanitizedDraft: null,
+      tier: 'National',
+      title: 'Airport Operator / Airline Grievance Desk (via AirSewa & DGCA)',
+      detail:
+        'Aviation accessibility is centrally regulated across India under DGCA CAR Section 3, Series M, Part I. State bus or municipal authorities do not govern boarding or terminal accessibility.',
+      sourceId: 'airsewa-portal',
     };
   }
 
-  if (!ASSET_TYPES.includes(draft.assetType)) {
-    errors.assetType = 'Select the type of public transport asset affected.';
+  if (mode.id === 'railways') {
+    return {
+      tier: 'National',
+      title: 'Station Master / Divisional Railway Manager (via RailMadad — 139)',
+      detail:
+        'Indian Railways stations, lifts, platforms, and coaches fall directly under Central Railway Zone jurisdiction across all states/UTs.',
+      sourceId: 'railmadad-portal',
+    };
   }
 
-  const barrier = getBarrierById(draft.barrierType);
-  if (!barrier) {
-    errors.barrierType = 'Select a barrier type.';
-  } else if (ASSET_TYPES.includes(draft.assetType) && barrier.assetType !== draft.assetType) {
-    errors.barrierType = 'Selected barrier does not match the chosen transport asset. Pick a matching barrier.';
-  }
-
-  if (!OPERATOR_MODES.includes(draft.operatorMode)) {
-    errors.operatorMode = 'Select the operator type (or "Not sure").';
-  }
-
-  if (!BARRIER_SEVERITIES.includes(draft.severity)) {
-    errors.severity = 'Select how severely the barrier affects access.';
-  }
-
-  const rawLocation = typeof draft.generalLocation === 'string' ? draft.generalLocation : '';
-  const cleanLocation = redactCivicNote(rawLocation, { max: 160, multiline: false });
-  if (cleanLocation.length < 4) {
-    errors.generalLocation = 'Enter a general station, stop, or landmark name (at least 4 characters). Do not include home addresses.';
-  }
-
-  const rawRoute = typeof draft.routeOrLine === 'string' ? draft.routeOrLine : '';
-  const cleanRoute = redactCivicNote(rawRoute, { max: 80, multiline: false });
-
-  const rawDesc = typeof draft.description === 'string' ? draft.description : '';
-  const cleanDesc = redactCivicNote(rawDesc, { max: 800, multiline: true });
-  if (cleanDesc.length < 15) {
-    errors.description = 'Describe what happened or what was inaccessible in at least 15 characters.';
-  }
-
-  if (!isValidIsoDate(draft.observedDate)) {
-    errors.observedDate = 'Enter a valid date (YYYY-MM-DD).';
-  } else {
-    const diff = daysBetweenIsoDates(effectiveRef, draft.observedDate);
-    if (diff !== null && diff > 0) {
-      errors.observedDate = `Observation date cannot be after the reference date (${effectiveRef}).`;
-    } else if (diff !== null && diff < -365) {
-      warnings.push('This observation is more than 1 year old. Mention whether the barrier is still present today.');
+  if (mode.id === 'metro_rail') {
+    if (stateProfile.id === 'west_bengal') {
+      return {
+        tier: 'National',
+        title: 'Kolkata Metro Railway (Indian Railways Zone — use RailMadad)',
+        detail:
+          'Unlike JV metro corporations in Delhi, Bengaluru, or Chennai, Kolkata Metro operates as a Central Indian Railways zone. Use RailMadad / CCPD for station-interior barriers.',
+        sourceId: 'railmadad-portal',
+      };
     }
-  }
-
-  const privacyFindings = Array.from(
-    new Set([
-      ...detectSensitivePatterns(rawLocation),
-      ...detectSensitivePatterns(rawRoute),
-      ...detectSensitivePatterns(rawDesc),
-    ])
-  );
-
-  if (privacyFindings.length > 0) {
-    warnings.push(
-      `Privacy shield automatically redacted possible sensitive details (${privacyFindings.join(', ')}). Keep personal IDs, ticket numbers, and contact info out of saved drafts.`
-    );
-  }
-
-  return {
-    valid: Object.keys(errors).length === 0,
-    errors,
-    warnings,
-    privacyFindings,
-    sanitizedDraft: {
-      jurisdictionId: getJurisdictionById(draft.jurisdictionId).id,
-      assetType: ASSET_TYPES.includes(draft.assetType) ? draft.assetType : 'station',
-      barrierType: barrier ? barrier.id : '',
-      operatorMode: OPERATOR_MODES.includes(draft.operatorMode) ? draft.operatorMode : 'unknown_operator',
-      severity: BARRIER_SEVERITIES.includes(draft.severity) ? draft.severity : 'partial_barrier',
-      generalLocation: cleanLocation,
-      routeOrLine: cleanRoute,
-      observedDate: isValidIsoDate(draft.observedDate) ? draft.observedDate : '',
-      description: cleanDesc,
-      isSafetyHazard: Boolean(draft.isSafetyHazard),
-      hasImmediateTravelNeed: Boolean(draft.hasImmediateTravelNeed),
-      isSystemicBarrier: Boolean(draft.isSystemicBarrier),
-    },
-  };
-}
-
-/**
- * Evaluates accessible evidence readiness without uploading or inspecting raw files.
- */
-export function assessEvidenceReadiness(evidenceItems = []) {
-  const items = Array.isArray(evidenceItems) ? evidenceItems : [];
-  if (items.length === 0) {
     return {
-      count: 0,
-      readyCount: 0,
-      accessibilityGaps: [],
-      privacyWarnings: [],
-      status: 'empty',
+      tier: 'State / UT',
+      title: stateProfile.metroAuthority,
+      detail:
+        'Station interiors (lifts, escalators, tactile strips, fare gates) sit with the Metro SPV; footpaths and feeder bays outside station exits typically sit with the local body or PWD.',
+      sourceId:
+        stateProfile.sourceIds.find(
+          (id) => id.includes('dmrc') || id.includes('bmrcl') || id.includes('cmrl'),
+        ) || 'harmonised-2021',
     };
   }
 
-  const accessibilityGaps = [];
+  if (mode.id === 'last_mile') {
+    return {
+      tier: localBody.id === 'rural_block' ? 'District' : 'Local / Field',
+      title: `${stateProfile.localFootpathAuthority} (${localBody.label})`,
+      detail:
+        'Footpaths, kerb ramps, crossings, and approach tracks depend on exact road ownership (municipal, cantonment, development authority, panchayat, state PWD, or NHAI on national highways).',
+      sourceId: 'harmonised-2021',
+    };
+  }
+
+  if (mode.id === 'state_bus') {
+    return {
+      tier: 'State / UT',
+      title: stateProfile.stateBusAuthority,
+      detail:
+        barrier.id === 'station_amenities'
+          ? 'Inter-city terminal toilets, waiting halls, and parking typically sit with the depot/ISBT manager or municipal/development corporation managing the terminal.'
+          : 'Inter-city fleet, boarding, and depot barriers belong to the State Road Transport Corporation or State Transport Department.',
+      sourceId:
+        stateProfile.sourceIds.find(
+          (id) =>
+            !id.includes('scpd') &&
+            !id.includes('sjsa') &&
+            !id.includes('dwdsc') &&
+            !id.includes('scd') &&
+            !id.includes('sje') &&
+            !id.includes('wb-portal') &&
+            !id.includes('dmrc') &&
+            !id.includes('bmrcl') &&
+            !id.includes('cmrl'),
+        ) || 'morth-bus-code',
+    };
+  }
+
+  if (barrier.id === 'station_amenities' || barrier.id === 'boarding_physical') {
+    return {
+      tier: 'Local / Field',
+      title: `${stateProfile.cityBusAuthority} · Local asset owner (${localBody.label})`,
+      detail:
+        'Confirm whether the barrier is on the bus itself (operator/fleet complaint) or at the shelter, kerb, or waiting bay (municipal body, PWD, or smart-city SPV).',
+      sourceId:
+        stateProfile.sourceIds.find(
+          (id) =>
+            !id.includes('scpd') &&
+            !id.includes('sjsa') &&
+            !id.includes('dwdsc') &&
+            !id.includes('scd') &&
+            !id.includes('sje') &&
+            !id.includes('wb-portal') &&
+            !id.includes('dmrc') &&
+            !id.includes('bmrcl') &&
+            !id.includes('cmrl'),
+        ) || 'morth-bus-code',
+    };
+  }
+
+  return {
+    tier: 'State / UT',
+    title: stateProfile.cityBusAuthority,
+    detail:
+      'City bus service barriers generally route to the city bus undertaking or depot controller first, while physical shelter/kerb defects may require a parallel municipal ticket.',
+    sourceId:
+      stateProfile.sourceIds.find(
+        (id) =>
+          !id.includes('scpd') &&
+          !id.includes('sjsa') &&
+          !id.includes('dwdsc') &&
+          !id.includes('scd') &&
+          !id.includes('sje') &&
+          !id.includes('wb-portal') &&
+          !id.includes('dmrc') &&
+          !id.includes('bmrcl') &&
+          !id.includes('cmrl'),
+      ) || 'morth-bus-code',
+  };
+}
+
+function buildEscalationPath(stateProfile, mode) {
+  const isCentralMode =
+    mode.id === 'aviation' ||
+    mode.id === 'railways' ||
+    (mode.id === 'metro_rail' && stateProfile.id === 'west_bengal');
+
+  if (isCentralMode) {
+    return [
+      {
+        order: 1,
+        level: 'Local / Field',
+        authority:
+          mode.id === 'aviation'
+            ? 'Airport Duty Terminal Manager / Airline Nodal Officer (Appellate Officer)'
+            : 'Station Master / On-duty Accessibility Helpdesk',
+        action: 'Seek immediate interim assistance and record a written/portal docket reference.',
+      },
+      {
+        order: 2,
+        level: 'National',
+        authority:
+          mode.id === 'aviation'
+            ? 'AirSewa Portal (Ministry of Civil Aviation) & DGCA'
+            : 'RailMadad (139) / Divisional Railway Manager (DRM)',
+        action: 'Escalate unresolved complaints or service denial with objective timestamps and masked receipts.',
+      },
+      {
+        order: 3,
+        level: 'National',
+        authority: 'Chief Commissioner for Persons with Disabilities (CCPD) / CPGRAMS',
+        action: 'File a statutory complaint under RPwD Act 2016 Sec. 74–77 for central-establishment non-compliance.',
+      },
+    ];
+  }
+
+  return [
+    {
+      order: 1,
+      level: 'Local / Field',
+      authority:
+        mode.id === 'last_mile'
+          ? `${stateProfile.localFootpathAuthority}`
+          : 'Depot Manager / Station Controller / Ward Engineering Office',
+      action: 'Record the exact barrier location, stop/bay label, date, and acknowledgement number.',
+    },
+    {
+      order: 2,
+      level: 'District',
+      authority: 'District Collector / DM, RTO / RTA & District PwD Welfare Officer',
+      action: 'Escalate when agencies dispute ownership (operator vs. municipal/PWD) or miss published timelines.',
+    },
+    {
+      order: 3,
+      level: 'State / UT',
+      authority: stateProfile.scpdName,
+      action: 'File a statutory accessibility complaint for unresolved barriers involving state/UT transit bodies or ULBs.',
+    },
+    {
+      order: 4,
+      level: 'National',
+      authority: 'CPGRAMS (if central funding/NH corridor applies) or CCPD statutory reference',
+      action: 'Use only when a central ministry/highway/railway nexus applies or to locate your State Commissioner office.',
+    },
+  ];
+}
+
+export function resolveJurisdictionRoute(
+  {
+    stateId = 'delhi',
+    modeId = 'city_bus',
+    localBodyType = 'municipal_corp',
+    barrierCategory = 'boarding_physical',
+    stageId = 'pre_audit',
+  } = {},
+  referenceDate = DEFAULT_REFERENCE_DATE,
+) {
+  const stateProfile =
+    STATE_PROFILES.find((s) => s.id === stateId) ||
+    STATE_PROFILES.find((s) => s.id === 'other_state');
+  const mode = TRANSPORT_MODES.find((m) => m.id === modeId) || TRANSPORT_MODES[0];
+  const localBody = LOCAL_BODY_TYPES.find((l) => l.id === localBodyType) || LOCAL_BODY_TYPES[0];
+  const barrier = BARRIER_CATEGORIES.find((b) => b.id === barrierCategory) || BARRIER_CATEGORIES[0];
+  const stage = AUDIT_STAGES.find((st) => st.id === stageId) || AUDIT_STAGES[0];
+
+  const isCentralMode =
+    mode.id === 'aviation' ||
+    mode.id === 'railways' ||
+    (mode.id === 'metro_rail' && stateProfile.id === 'west_bengal');
+
+  const matchingSources = SOURCE_CATALOG.filter((source) => {
+    const modeMatch = source.modes.includes(mode.id);
+    if (!modeMatch) return false;
+    if (source.level === 'National') return true;
+    if (isCentralMode) return false;
+    return stateProfile.sourceIds.includes(source.id);
+  }).map((source) => getSourceWithFreshness(source, referenceDate));
+
+  const localUnavailable = SOURCE_CATALOG.find((s) => s.id === 'ward-shelter-register-unavailable');
+  if (
+    localUnavailable &&
+    (mode.id === 'city_bus' || mode.id === 'last_mile') &&
+    !matchingSources.some((s) => s.id === localUnavailable.id)
+  ) {
+    matchingSources.push(getSourceWithFreshness(localUnavailable, referenceDate));
+  }
+
+  const conflicts = CONFLICT_AND_GAP_REGISTER.filter(
+    (conflict) =>
+      conflict.modes.includes(mode.id) &&
+      (conflict.affectedStates === 'all' || conflict.affectedStates.includes(stateProfile.id)),
+  ).map((conflict) => ({
+    ...conflict,
+    sources: conflict.sourceIds
+      .map((id) => SOURCE_CATALOG.find((s) => s.id === id))
+      .filter(Boolean)
+      .map((s) => getSourceWithFreshness(s, referenceDate)),
+  }));
+
+  const checklist = CHECKLIST_GROUPS.map((group) => ({
+    heading: group.heading,
+    items: group.items.map((item) => {
+      const relevant = item.modes.includes(mode.id);
+      const sourceMeta = SOURCE_CATALOG.find((s) => s.id === item.sourceId);
+      return {
+        ...item,
+        relevant,
+        priority: relevant ? 'primary' : 'optional',
+        source: sourceMeta ? getSourceWithFreshness(sourceMeta, referenceDate) : null,
+      };
+    }),
+  }));
+
+  const warnings = [];
+  if (stateProfile.isFallback) {
+    warnings.push({
+      id: 'fallback-state',
+      tone: 'warning',
+      message:
+        'Your State/UT is not individually catalogued yet. Civic Help Setu refuses to generalize another state’s bus operator or SCPD portal — confirm local contacts through your District Collectorate or CCPD’s directory.',
+    });
+  }
+  if (mode.id === 'metro_rail' && stateProfile.id === 'west_bengal') {
+    warnings.push({
+      id: 'kolkata-metro-exception',
+      tone: 'info',
+      message:
+        'Jurisdiction exception: Kolkata Metro operates as an Indian Railways zone (central RailMadad & CCPD route), unlike JV metro corporations in Delhi, Bengaluru, or Chennai.',
+    });
+  }
+  if (localBody.id === 'rural_block' && (mode.id === 'city_bus' || mode.id === 'last_mile')) {
+    warnings.push({
+      id: 'rural-split',
+      tone: 'warning',
+      message:
+        'Rural transit halts rarely have dedicated municipal shelter portals. Coordinate between the Gram Panchayat, Block Development Office, Zilla Parishad, and State PWD.',
+    });
+  }
+  if (localBody.id === 'cantonment_special') {
+    warnings.push({
+      id: 'cantonment-split',
+      tone: 'info',
+      message:
+        'Cantonment Boards, development authorities, and industrial townships maintain roads separately from adjoining municipal corporations — confirm road ownership before filing.',
+    });
+  }
+  const flaggedSources = matchingSources.filter((s) =>
+    ['outdated', 'stale', 'conflicting', 'unavailable', 'unverified'].includes(s.freshness.status),
+  );
+  if (flaggedSources.length > 0) {
+    warnings.push({
+      id: 'source-freshness-alerts',
+      tone: 'warning',
+      message: `${flaggedSources.length} source record(s) in this route are flagged as outdated, stale, unverified, or unavailable online. Review the freshness badges before citing.`,
+    });
+  }
+
+  return {
+    referenceDate,
+    isCentralMode,
+    isFallbackState: stateProfile.isFallback,
+    stateProfile,
+    mode,
+    localBody,
+    barrier,
+    stage,
+    primaryAuthority: buildPrimaryAuthority(stateProfile, mode, localBody, barrier),
+    escalationPath: buildEscalationPath(stateProfile, mode),
+    processStages: PROCESS_STAGES,
+    sources: matchingSources,
+    conflicts,
+    checklist,
+    warnings,
+    ownerSplitNote: mode.ownerSplitNote,
+    variationNote: isCentralMode
+      ? 'Central statutory mode: rules apply nationally, though approach footpaths outside station/airport gates remain under local municipal/PWD/NHAI ownership.'
+      : stateProfile.variationNote,
+    authoritiesMatrix: AUTHORITIES_MATRIX,
+  };
+}
+
+export function filterSources(
+  sources = SOURCE_CATALOG,
+  { query = '', statusFilter = 'all', levelFilter = 'all', modeFilter = 'all' } = {},
+  referenceDate = DEFAULT_REFERENCE_DATE,
+) {
+  const term = String(query || '').trim().toLowerCase();
+  return sources
+    .map((source) => (source.freshness ? source : getSourceWithFreshness(source, referenceDate)))
+    .filter((source) => {
+      if (statusFilter !== 'all' && source.freshness.status !== statusFilter) return false;
+      if (levelFilter !== 'all' && source.level !== levelFilter) return false;
+      if (modeFilter !== 'all' && !(source.modes || []).includes(modeFilter)) return false;
+      if (!term) return true;
+      const haystack = [
+        source.name,
+        source.issuingAuthority,
+        source.applicableGeography,
+        source.ruleVersion,
+        source.statusNote,
+        ...(source.tags || []),
+      ]
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(term);
+    });
+}
+
+export function validatePreparationForm(values = {}, fields = WORKFLOW_FORM_FIELDS) {
+  const errors = {};
   const privacyWarnings = [];
-  let readyCount = 0;
 
-  items.forEach((item, index) => {
-    const pos = index + 1;
-    const modalityMeta = EVIDENCE_MODALITY_OPTIONS.find((m) => m.id === item.modality);
-    let itemReady = true;
-
-    if (modalityMeta?.requiresAltOrTranscript) {
-      const text = typeof item.altTextOrTranscript === 'string' ? item.altTextOrTranscript.trim() : '';
-      if (text.length < 10) {
-        accessibilityGaps.push(
-          `Evidence item ${pos} (${modalityMeta.label}) needs at least 10 characters of ${
-            item.modality === 'photo_with_alt_text' ? 'alt-text description' : 'transcript summary'
-          }.`
-        );
-        itemReady = false;
+  for (const field of fields) {
+    const raw = String(values[field.id] ?? '').trim();
+    if (field.required && !raw) {
+      errors[field.id] = `${field.label} is required.`;
+    } else if (raw.length > 1500) {
+      errors[field.id] = `${field.label} must be 1,500 characters or fewer.`;
+    }
+    if (raw) {
+      const findings = detectSensitivePatterns(raw);
+      for (const finding of findings) {
+        privacyWarnings.push({
+          fieldId: field.id,
+          fieldLabel: field.label,
+          type: finding.type,
+          label: finding.label,
+          count: finding.count,
+        });
       }
     }
-
-    if (!item.noPersonalOrMedicalDataConfirmed) {
-      privacyWarnings.push(
-        `Evidence item ${pos}: confirm that no personal IDs, disability certificates, medical records, or staff personal data are included.`
-      );
-      itemReady = false;
-    }
-
-    if (item.sourceMode === 'local_file_reference' && looksLikeSensitiveFilename(item.fileLabel)) {
-      privacyWarnings.push(
-        `Evidence item ${pos}: file label looks like an ID, medical, or financial document. Remove it before saving or submitting externally.`
-      );
-      itemReady = false;
-    }
-
-    if (item.modality === 'photo_with_alt_text' && !item.facesAndPlatesRemoved) {
-      privacyWarnings.push(
-        `Evidence item ${pos}: confirm faces and vehicle number plates are blurred or excluded before sharing.`
-      );
-      itemReady = false;
-    }
-
-    if (itemReady) readyCount += 1;
-  });
+  }
 
   return {
-    count: items.length,
-    readyCount,
-    accessibilityGaps,
+    errors,
     privacyWarnings,
-    status: accessibilityGaps.length === 0 && privacyWarnings.length === 0 ? 'ready' : 'needs_attention',
+    isValid: Object.keys(errors).length === 0,
   };
 }
 
-/**
- * Generates a plain-language, privacy-safe complaint draft for citizens to copy
- * or download and submit themselves on the official portal or offline desk.
- */
-export function buildComplaintDraft({
-  draft,
+export function buildPreparationPacketText({
   route,
-  evidenceItems = [],
+  values = {},
+  checkedIds = {},
   referenceDate = DEFAULT_REFERENCE_DATE,
-  lang = 'en',
-}) {
-  const effectiveRef = isValidIsoDate(referenceDate) ? referenceDate : DEFAULT_REFERENCE_DATE;
-  const safeLocation = redactCivicNote(draft?.generalLocation || 'General location not entered', {
-    max: 160,
-    multiline: false,
-  });
-  const safeRoute = redactCivicNote(draft?.routeOrLine || '', { max: 80, multiline: false });
-  const safeDesc = redactCivicNote(draft?.description || 'Barrier description not entered.', {
-    max: 800,
-    multiline: true,
-  });
-
-  const isHi = lang === 'hi';
-  const heading = isHi
-    ? 'सार्वजनिक परिवहन सुगम्यता शिकायत ड्राफ्ट (केवल जानकारी के लिए)'
-    : 'PUBLIC TRANSPORT ACCESSIBILITY COMPLAINT DRAFT (INFORMATIONAL ONLY)';
-
-  const evidenceLines =
-    evidenceItems.length === 0
-      ? [isHi ? '- अभी कोई साक्ष्य विवरण नहीं जोड़ा गया।' : '- No evidence notes added yet (optional — add plain-text or accessible descriptors if available).']
-      : evidenceItems.map((item, idx) => {
-          const mod = EVIDENCE_MODALITY_OPTIONS.find((m) => m.id === item.modality)?.label || item.modality;
-          const desc = redactCivicNote(item.summary || '', { max: 250, multiline: false });
-          const alt = redactCivicNote(item.altTextOrTranscript || '', { max: 350, multiline: false });
-          return `${idx + 1}. [${mod}] ${desc}${alt ? ` | Alt-text/Transcript: ${alt}` : ''}`;
-        });
-
-  const sourceLine = route?.primaryFreshness?.safeUrl
-    ? `${route.primarySource?.title} (${route.primaryFreshness.safeUrl}) — Status: ${route.primaryFreshness.label}, Last verified: ${route.primarySource?.lastVerifiedDate || 'Missing'}`
-    : `${route?.primarySource?.title || 'Official portal not verified'} — Status: ${route?.primaryFreshness?.label || 'Unavailable'}`;
-
+} = {}) {
+  const resolved = route || resolveJurisdictionRoute({}, referenceDate);
   const lines = [
-    heading,
-    `Rule version: ${WORKFLOW_META.ruleVersion} | Prepared on: ${effectiveRef}`,
+    FEATURE_TITLE.toUpperCase(),
+    `Issue: #${ISSUE_ID} | Personal session-only preparation packet (NOT submitted to any government body)`,
+    `Reference date: ${resolved.referenceDate}`,
     '',
-    `To: ${route?.primaryOperatorLabel || 'Concerned Public Transport Operator / Authority'}`,
-    `Jurisdiction: ${route?.jurisdiction?.label || 'Verify locally'}`,
-    `Subject: Accessibility barrier at ${safeLocation} (${route?.asset?.label || 'Transport asset'})`,
+    'SELECTED JURISDICTION & CONTEXT',
+    `- State / UT: ${resolved.stateProfile.label}${resolved.isFallbackState ? ' [FALLBACK — verify locally]' : ''}`,
+    `- Transport mode: ${resolved.mode.label}`,
+    `- Local body context: ${resolved.localBody.label}`,
+    `- Barrier category: ${resolved.barrier.label}`,
+    `- Workflow stage: ${resolved.stage.label}`,
     '',
-    '1. BARRIER SUMMARY',
-    `- Asset type: ${route?.asset?.label || 'Not specified'}`,
-    `- Barrier type: ${route?.barrier?.label || 'Not specified'}`,
-    `- Access impact: ${draft?.severity || 'Not specified'}`,
-    `- General location: ${safeLocation}`,
-    ...(safeRoute ? [`- Route / line / platform / gate: ${safeRoute}`] : []),
-    `- Observed date: ${draft?.observedDate || 'Not specified'}`,
-    `- Systemic / recurring issue flagged: ${draft?.isSystemicBarrier ? 'Yes' : 'No / not confirmed'}`,
+    'PRIMARY RESPONSIBLE AUTHORITY',
+    `- [${resolved.primaryAuthority.tier}] ${resolved.primaryAuthority.title}`,
+    `  ${resolved.primaryAuthority.detail}`,
     '',
-    '2. FACTUAL DESCRIPTION (NO PERSONAL IDS)',
-    safeDesc,
+    'ESCALATION PATHWAY',
+    ...resolved.escalationPath.map(
+      (step) => `${step.order}. [${step.level}] ${step.authority} — ${step.action}`,
+    ),
     '',
-    '3. ACCESSIBLE EVIDENCE SUMMARY (LOCAL NOTES ONLY)',
-    ...evidenceLines,
+    'CASE NOTES (AUTO-REDACTED IF SENSITIVE PATTERNS DETECTED)',
+    ...WORKFLOW_FORM_FIELDS.map((field) => {
+      const raw = String(values[field.id] ?? '').trim();
+      const safe = raw ? redactSensitiveText(raw) : 'Not provided';
+      return `- ${field.label}: ${safe}`;
+    }),
     '',
-    '4. REQUESTED REMEDY (PLAIN LANGUAGE)',
-    '- Inspect the reported barrier and confirm the responsible owning agency in writing.',
-    '- Share an accessible temporary alternative route/assistance arrangement while repairs are pending.',
-    '- Provide a written complaint reference number and status update through an accessible format.',
-    '',
-    '5. STATUTORY & SOURCE REFERENCE',
-    `- Primary channel: ${sourceLine}`,
-    '- Legal basis: Rights of Persons with Disabilities (RPwD) Act, 2016 (Sections 40, 41 & 46) and RPwD Rules, 2017 (Rule 15) — check official DEPwD notifications for current amendments.',
-    '',
-    'SAFEGUARD NOTICE',
-    'Civic Help Setu is an independent informational tool. This draft was NOT submitted automatically. Add your own contact details only inside the official verified portal or offline desk if required.',
-    'Do not guarantee timelines, fees, or outcomes; verify citizen charters directly on the official portal.',
+    'CHECKLIST STATUS',
   ];
+
+  resolved.checklist.forEach((group) => {
+    lines.push(`[${group.heading}]`);
+    group.items.forEach((item) => {
+      lines.push(`${checkedIds[item.id] ? '- [x]' : '- [ ]'} ${item.text}`);
+    });
+  });
+
+  lines.push('', 'OFFICIAL SOURCES & FRESHNESS');
+  resolved.sources.forEach((source) => {
+    lines.push(
+      `- ${source.name} [${source.freshness.label}] | Authority: ${source.issuingAuthority} | Geography: ${source.applicableGeography} | Version: ${source.ruleVersion} | Last verified: ${source.lastVerified} | URL: ${source.freshness.safeUrl || 'Unavailable online'}`,
+    );
+  });
+
+  if (resolved.conflicts.length > 0) {
+    lines.push('', 'KNOWN CONFLICTS & INFORMATION GAPS');
+    resolved.conflicts.forEach((conflict) => {
+      lines.push(`- [${conflict.status.toUpperCase()}] ${conflict.title}: ${conflict.guidance}`);
+    });
+  }
+
+  lines.push(
+    '',
+    'PRIVACY & STORAGE',
+    `- ${STORAGE_DISCLOSURE.summary}`,
+    '',
+    'IMPORTANT DISCLAIMER',
+    `- ${SCOPE_DISCLAIMER}`,
+    `- ${EMERGENCY_SAFETY_NOTICE}`,
+  );
 
   return lines.join('\n');
 }
 
-/**
- * Produces jurisdiction-aware, non-invented escalation guidance based on the
- * current stage, operator mode, reference availability, and systemic scope.
- */
-export function buildEscalationGuidance({
-  jurisdictionId = 'delhi',
-  operatorMode = 'metro_rail',
-  currentStage = 'draft_prepared',
-  daysWaiting = 0,
-  hasWrittenRef = false,
-  isSystemicBarrier = false,
+export function buildPreparationPacketJson({
+  route,
+  values = {},
+  checkedIds = {},
   referenceDate = DEFAULT_REFERENCE_DATE,
 } = {}) {
-  const jurisdiction = getJurisdictionById(jurisdictionId);
-  const isRailway =
-    operatorMode === 'indian_railways' ||
-    (operatorMode === 'metro_rail' && jurisdiction.metroSourceId === 'src-railmadad');
-
-  const safeWaitDays = Number.isFinite(Number(daysWaiting)) && Number(daysWaiting) >= 0
-    ? Math.floor(Number(daysWaiting))
-    : 0;
-
-  const railSrc = getSourceById('src-railmadad');
-  const cpgramsSrc = getSourceById('src-cpgrams');
-  const ccpdSrc = getSourceById('src-ccpd');
-  const scpdSrc = getSourceById(jurisdiction.scpdSourceId);
-  const operatorSrc = getSourceById(
-    isRailway
-      ? 'src-railmadad'
-      : operatorMode === 'metro_rail'
-        ? jurisdiction.metroSourceId
-        : operatorMode === 'city_bus'
-          ? jurisdiction.cityBusSourceId
-          : 'src-edge-unavailable-depot'
-  );
-
-  const steps = [
-    {
-      stepNumber: 1,
-      tier: isRailway ? 'Indian Railways Primary Channel' : 'Operator / Station / Depot Frontline',
-      authority: isRailway ? 'RailMadad (139) / Station Master' : operatorMode === 'metro_rail' ? jurisdiction.metroOperator : jurisdiction.cityBusOperator,
-      action: isRailway
-        ? 'Lodge the barrier on RailMadad (portal/app) or call/SMS 139. Ask for a written complaint/docket reference.'
-        : 'Report directly via the operator portal, customer care desk, or written depot register. Ask for an acknowledgement slip or email reference.',
-      deadlineNote: 'No uniform SLA is verified here — check the operator citizen charter.',
-      feeNote: 'Fee status unverified — check official portal.',
-      source: operatorSrc,
-      freshness: getSourceFreshness(operatorSrc, referenceDate),
-      isRecommendedNow: ['draft_prepared', 'submitted_externally'].includes(currentStage),
-    },
-    {
-      stepNumber: 2,
-      tier: isRailway ? 'Central Portal Escalation (CPGRAMS)' : 'Nodal Officer / Municipal Parallel Check',
-      authority: isRailway ? 'CPGRAMS — Ministry of Railways' : `${jurisdiction.label} Transport Nodal Officer / Municipal Ward`,
-      action: isRailway
-        ? 'If RailMadad closes without resolving the physical/PIS barrier or remains unanswered, escalate on pgportal.gov.in citing your earlier docket offline.'
-        : 'If ownership is disputed (for example, bus stop curb vs bus operator) or no reply arrives, request written confirmation of the owning office and copy the municipal/PWD ward.',
-      deadlineNote: 'Verify active disposal timelines directly on pgportal.gov.in or state charter.',
-      feeNote: isRailway ? 'Free citizen portal (verify directly).' : 'Fee status unverified.',
-      source: isRailway ? cpgramsSrc : getSourceById('src-edge-conflicting-stop'),
-      freshness: getSourceFreshness(
-        isRailway ? cpgramsSrc : getSourceById('src-edge-conflicting-stop'),
-        referenceDate
-      ),
-      isRecommendedNow:
-        ['acknowledgement_received', 'operator_review_pending', 'repair_or_action_promised'].includes(currentStage) ||
-        safeWaitDays >= 15,
-    },
-    {
-      stepNumber: 3,
-      tier: isRailway ? 'Statutory Disability Authority (CCPD)' : 'State Disability Authority (SCPD)',
-      authority: isRailway
-        ? 'Court of the Chief Commissioner for Persons with Disabilities (CCPD)'
-        : jurisdiction.scpdAuthority,
-      action: isRailway
-        ? 'For systemic, unresolved, or rights-denial barriers on Indian Railways, review petition procedures under RPwD Act 2016 directly on ccpdcourt.gov.in.'
-        : `For systemic or unresolved state/city transport accessibility barriers, review filing procedures with ${jurisdiction.scpdAuthority}.`,
-      deadlineNote: 'Hearing schedules depend on the Commission — no fixed timeline guaranteed.',
-      feeNote: 'Confirm petition format and any procedural requirements on the official Commission portal.',
-      source: isRailway ? ccpdSrc : scpdSrc,
-      freshness: getSourceFreshness(isRailway ? ccpdSrc : scpdSrc, referenceDate),
-      isRecommendedNow:
-        isSystemicBarrier ||
-        ['escalated_to_authority', 'escalated_to_scpd_or_ccpd', 'closed_unresolved'].includes(currentStage),
-    },
-    {
-      stepNumber: 4,
-      tier: 'National Oversight / Systemic Reference',
-      authority: isRailway ? 'DEPwD / Accessible India Standards & Legal Aid' : 'CPGRAMS / CCPD (where applicable)',
-      action: isRailway
-        ? 'Document recurring multi-station barriers against Harmonised Guidelines 2021 and RPwD Rules 2017 (Rule 15). Consult District/State Legal Services Authority independently if legal representation is needed.'
-        : 'Where central funding, national standards, or central-body stations are involved, review CCPD (ccpdcourt.gov.in) or CPGRAMS options. Check official portals before filing.',
-      deadlineNote: 'Not verified — depends on forum and statutory rules.',
-      feeNote: 'Not verified — check official legal-aid or Commission rules.',
-      source: isRailway ? getSourceById('src-hg-2021') : ccpdSrc,
-      freshness: getSourceFreshness(isRailway ? getSourceById('src-hg-2021') : ccpdSrc, referenceDate),
-      isRecommendedNow: currentStage === 'closed_unresolved' && isSystemicBarrier,
-    },
-  ];
-
-  const guidanceNotes = [];
-  if (!hasWrittenRef && currentStage !== 'draft_prepared') {
-    guidanceNotes.push(
-      'You indicated you do not have a written acknowledgement reference. Higher authorities often ask for proof of prior reporting — note the date, channel, and station/depot desk used (without sharing sensitive personal IDs) or re-submit via a channel that issues a receipt.'
-    );
+  const resolved = route || resolveJurisdictionRoute({}, referenceDate);
+  const redactedValues = {};
+  for (const field of WORKFLOW_FORM_FIELDS) {
+    const raw = String(values[field.id] ?? '').trim();
+    redactedValues[field.id] = raw ? redactSensitiveText(raw) : '';
   }
-  if (isSystemicBarrier) {
-    guidanceNotes.push(
-      'Because this barrier is flagged as systemic/recurring, document multiple dates or affected locations factually. RPwD Act 2016 (Sections 41 & 46) provides statutory context for systemic accessibility reviews.'
-    );
-  }
-  if (safeWaitDays > 0 && !['resolved_verified', 'draft_prepared'].includes(currentStage)) {
-    guidanceNotes.push(
-      `Local elapsed counter: ${safeWaitDays} day${safeWaitDays === 1 ? '' : 's'} noted offline. This tool does NOT treat any day count as an automatic legal breach — verify the operator's published citizen charter.`
-    );
-  }
+
+  const completedChecklistIds = resolved.checklist
+    .flatMap((group) => group.items)
+    .filter((item) => Boolean(checkedIds[item.id]))
+    .map((item) => item.id);
 
   return {
-    jurisdiction,
-    isRailway,
-    currentStageMeta: FOLLOW_UP_STAGE_META[currentStage] || FOLLOW_UP_STAGE_META.draft_prepared,
-    steps,
-    guidanceNotes,
-    verifiedLegalBasis: {
-      rpwdAct: railSrc && getSourceById('src-rpwd-act'),
-      rpwdRules: getSourceById('src-rpwd-rules'),
+    schemaVersion: '1.0',
+    issueId: ISSUE_ID,
+    generatedAtReferenceDate: resolved.referenceDate,
+    submittedToGovernment: false,
+    storagePolicy: SESSION_STORAGE_POLICY,
+    context: stripToPublicSummary({
+      stateId: resolved.stateProfile.id,
+      modeId: resolved.mode.id,
+      localBodyType: resolved.localBody.id,
+      barrierCategory: resolved.barrier.id,
+      stageId: resolved.stage.id,
+    }),
+    primaryAuthority: {
+      tier: resolved.primaryAuthority.tier,
+      title: resolved.primaryAuthority.title,
+      detail: resolved.primaryAuthority.detail,
     },
+    escalationPath: resolved.escalationPath,
+    redactedNotes: redactedValues,
+    completedChecklistIds,
+    sources: resolved.sources.map((source) => ({
+      id: source.id,
+      name: source.name,
+      issuingAuthority: source.issuingAuthority,
+      applicableGeography: source.applicableGeography,
+      ruleVersion: source.ruleVersion,
+      lastVerified: source.lastVerified,
+      freshnessStatus: source.freshness.status,
+      url: source.freshness.safeUrl,
+    })),
+    conflicts: resolved.conflicts.map((conflict) => ({
+      id: conflict.id,
+      status: conflict.status,
+      title: conflict.title,
+      guidance: conflict.guidance,
+    })),
+    disclaimer: SCOPE_DISCLAIMER,
   };
 }
 
-/**
- * Generates a sanitized GitHub-ready gap/correction report draft without PII.
- */
-export function buildGapReportDraft(input, referenceDate = DEFAULT_REFERENCE_DATE) {
-  const validation = validateCorrectionDraft(input);
-  if (!validation.valid) {
-    return { valid: false, errors: validation.errors, markdown: '' };
-  }
+export function buildIncorrectInfoReportDraft({
+  route,
+  sourceId = '',
+  issueCategory = 'outdated_rule',
+  observedDetail = '',
+  suggestedUrl = '',
+  referenceDate = DEFAULT_REFERENCE_DATE,
+} = {}) {
+  const resolved = route || resolveJurisdictionRoute({}, referenceDate);
+  const matchedSource = SOURCE_CATALOG.find((s) => s.id === sourceId) || null;
+  const rawDetail = String(observedDetail || '').trim();
+  const detailFindings = detectSensitivePatterns(rawDetail);
+  const safeDetail = redactSensitiveText(rawDetail).slice(0, 600);
+  const sanitizedSuggestedUrl = suggestedUrl ? sanitizeOfficialUrl(suggestedUrl) : null;
+  const rejectedSuggestedUrl = Boolean(String(suggestedUrl || '').trim()) && !sanitizedSuggestedUrl;
 
-  const effectiveRef = isValidIsoDate(referenceDate) ? referenceDate : DEFAULT_REFERENCE_DATE;
-  const jurisdiction = getJurisdictionById(input.jurisdictionId);
-  const safeSummary = redactCivicNote(input.summary, { max: 800, multiline: true });
-  const safeUrl = input.officialUrl ? safeShareableHttpsUrl(input.officialUrl) : '';
+  const publicContext = stripToPublicSummary({
+    stateId: resolved.stateProfile.id,
+    modeId: resolved.mode.id,
+    localBodyType: resolved.localBody.id,
+    barrierCategory: resolved.barrier.id,
+    stageId: resolved.stage.id,
+    sourceId: matchedSource ? matchedSource.id : 'none',
+    reportedStatus: matchedSource
+      ? evaluateSourceFreshness(matchedSource, referenceDate).status
+      : 'missing',
+    issueCategory,
+  });
 
-  const markdown = [
-    `### Data Update / Gap Report — Public Transport Accessibility (${WORKFLOW_META.issueNumber})`,
-    '',
-    `- **Issue type:** ${input.issueType}`,
-    `- **Jurisdiction:** ${jurisdiction.label}`,
-    `- **Reported on:** ${effectiveRef}`,
-    `- **Rule version:** ${WORKFLOW_META.ruleVersion}`,
-    `- **Suggested official HTTPS link:** ${safeUrl || 'Not provided'}`,
-    '',
-    '#### Summary (sanitized — no personal data)',
-    safeSummary,
-    '',
-    '#### Maintainer verification checklist',
-    '- [ ] Confirm URL resolves over HTTPS to an official government/operator domain.',
-    '- [ ] Update `lastVerifiedDate` and `dataStatus` in `src/features/publicTransportAccessibilityAudit/catalog.js`.',
-    '- [ ] Run `npx vitest run src/features/publicTransportAccessibilityAudit`, lint, and security lint.',
-  ].join('\n');
-
-  return { valid: true, errors: {}, markdown };
-}
-
-/**
- * Exports local-only follow-up entries as sanitized JSON with explicit metadata.
- */
-export function exportAuditLogJson(entries = [], referenceDate = DEFAULT_REFERENCE_DATE) {
-  const effectiveRef = isValidIsoDate(referenceDate) ? referenceDate : DEFAULT_REFERENCE_DATE;
-  return JSON.stringify(
-    {
-      schema: 'civic-help-setu.public-transport-accessibility-audit.v1',
-      issue: WORKFLOW_META.issueNumber,
-      ruleVersion: WORKFLOW_META.ruleVersion,
-      exportedDate: effectiveRef,
-      dataKind: 'local_draft_unverified',
-      disclaimer: WORKFLOW_META.disclaimer,
-      records: Array.isArray(entries) ? entries : [],
+  return {
+    draft: {
+      schemaVersion: '1.0',
+      reportType: 'public-source-correction',
+      issueRef: ISSUE_ID,
+      referenceDate,
+      publicViewSafe: true,
+      context: publicContext,
+      observedChangeSummary: safeDetail || 'No additional detail provided.',
+      suggestedOfficialHttpsUrl: sanitizedSuggestedUrl,
     },
-    null,
-    2
-  );
-}
-
-/**
- * Exports local-only follow-up entries as formula-injection-safe CSV.
- */
-export function exportAuditLogCsv(entries = []) {
-  const headers = [
-    'ID',
-    'Label',
-    'Jurisdiction',
-    'Asset Type',
-    'Barrier Type',
-    'Operator Mode',
-    'Severity',
-    'General Location',
-    'Stage',
-    'Observed Date',
-    'Next Review Date',
-    'Evidence Count',
-    'Systemic Barrier',
-    'Data Kind',
-  ];
-  const rows = (Array.isArray(entries) ? entries : []).map((entry) => [
-    entry.id,
-    entry.shortLabel,
-    entry.jurisdictionId,
-    entry.assetType,
-    entry.barrierType,
-    entry.operatorMode,
-    entry.severity,
-    entry.generalLocation,
-    entry.stage,
-    entry.observedDate,
-    entry.nextReviewDate || '',
-    Array.isArray(entry.evidenceItems) ? entry.evidenceItems.length : 0,
-    entry.isSystemicBarrier ? 'yes' : 'no',
-    'local_draft_unverified',
-  ]);
-
-  return [headers, ...rows].map((row) => row.map(escapeCsvCell).join(',')).join('\n');
-}
-
-/**
- * Computes summary counts for the sources directory.
- */
-export function summarizeSourcesFreshness(sources = [], referenceDate = DEFAULT_REFERENCE_DATE) {
-  const counts = {
-    total: 0,
-    verified: 0,
-    stale: 0,
-    expired: 0,
-    conflicting: 0,
-    unavailable: 0,
-    missing: 0,
-    incomplete: 0,
+    redactedCount: detailFindings.reduce((sum, item) => sum + item.count, 0),
+    redactedTypes: detailFindings.map((item) => item.label),
+    rejectedSuggestedUrl,
   };
-  for (const src of sources) {
-    counts.total += 1;
-    const { status } = getSourceFreshness(src, referenceDate);
-    if (status in counts) {
-      counts[status] += 1;
-    } else {
-      counts.missing += 1;
-    }
-  }
-  return counts;
-}
-
-/**
- * Helpers re-exported cleanly for UI consistency.
- */
-export function getAllAssetOptions() {
-  return ASSET_TYPE_CATALOG;
-}
-
-export function getAllBarriersCount() {
-  return BARRIER_CATALOG.length;
 }

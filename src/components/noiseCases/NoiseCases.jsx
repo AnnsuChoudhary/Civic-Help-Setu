@@ -379,7 +379,13 @@ function CasePanel({ route, t, clear }) {
       <button onClick={clear}>{t('Clear session', 'सत्र मिटाएँ')}</button>
       <label>
         {t('Replace log with local JSON draft', 'स्थानीय JSON से सूची बदलें')}
-        <input type="file" accept=".json" onChange={load} />
+        <span id="noise-cases-import-help" className="noise-cases__import-help">
+          {t(
+            'Choose a previously exported JSON case-log backup (maximum 250 KB). This restores the log locally; it does not accept audio, video or photo evidence and does not upload files to an authority.',
+            'पहले निर्यात की गई JSON केस-लॉग फ़ाइल चुनें (अधिकतम 250 KB)। यह सूची को केवल स्थानीय रूप से पुनर्स्थापित करती है; इसमें ऑडियो, वीडियो या फ़ोटो साक्ष्य स्वीकार नहीं होते और फ़ाइलें किसी प्राधिकरण को अपलोड नहीं होतीं।',
+          )}
+        </span>
+        <input type="file" accept=".json,application/json" onChange={load} aria-describedby="noise-cases-import-help" id="noise-cases-import-file" />
       </label>
       <details>
         <summary>{t('Request human review', 'मानव समीक्षा')}</summary>
