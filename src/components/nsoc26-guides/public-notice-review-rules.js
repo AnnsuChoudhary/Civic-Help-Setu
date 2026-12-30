@@ -20,5 +20,5 @@ export function buildNoticeCorrectionLog({reference='',field='',oldText='',newTe
 }
 export function getNoticePublicationDecision({custodianConfirmed=false,ocrReviewed=false,privacyReviewed=false,versionChecked=false}={}){
  const checks=[['Custodian confirmation',custodianConfirmed],['Human OCR review',ocrReviewed],['Privacy review',privacyReviewed],['Current version check',versionChecked]];
- return {checks:checks.map(([label,complete])=>({label,complete})),canLabelAsVerified:checks.every(([,complete])=>complete),message:checks.every(([,complete])=>'x')?'Verified':'Keep clearly labelled as draft until every review is complete.'};
+ return {checks:checks.map(([label,complete])=>({label,complete})),canLabelAsVerified:checks.every(([,complete])=>complete),message:checks.every(([,complete])=>complete)?'Verified':'Keep clearly labelled as draft until every review is complete.'};
 }
