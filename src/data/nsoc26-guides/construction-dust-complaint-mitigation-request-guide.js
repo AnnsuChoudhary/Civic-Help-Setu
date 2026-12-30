@@ -1,4 +1,4 @@
-{
+export default {
   "id": "construction-dust-complaint-mitigation-request-guide",
   "title": "[NSOC26][level2][feature] Construction dust complaint and mitigation request guide",
   "summary": "A citizen guide to construction dust complaint and mitigation request, including safe observation, jurisdiction checks, official reporting and follow-up steps.",
