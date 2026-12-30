@@ -634,7 +634,7 @@ export function validateDomainSource(record = {}) {
     const url = new URL(record.sourceUrl);
     if (url.protocol !== 'https:' || url.username || url.password) errors.push('Use an official HTTPS source without embedded credentials.');
   } catch { errors.push('Enter a valid official HTTPS source URL.'); }
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(record.checkedOn || ''))) errors.push('Record the date the public source was checked.');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(record.checkedOn || ''))) errors.push('Record the date the public source was checked.');
   return errors;
 }
 
@@ -664,7 +664,7 @@ export function buildDomainEnquiry({ topic, jurisdiction, reference, question } 
     '',
     'Please provide a public source link and acknowledgement reference if available.',
     'This request seeks public process information only and does not make an allegation or request restricted personal or operational data.',
-  ].join('\\n');
+  ].join('\n');
 }
 
 export function summariseDomainCases(items = URBAN_ANIMAL_BIRTH_CONTROL_CONTRACT_TRANSPARENCY_SCENARIOS) {
