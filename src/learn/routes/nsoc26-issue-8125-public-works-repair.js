@@ -1,0 +1,1 @@
+export default [{path:'nsoc26-public-works-repair-escalation',title:'Emergency public works repair escalation',summary:'Prepare a source-backed public asset defect report and follow-up note.',load:()=>import('../../features/nsoc26Level3/issue-8125/Workspace.jsx')}];
