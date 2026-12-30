@@ -1,4 +1,4 @@
-{
+export default {
   "id": "disability-pension-status-and-document-guide",
   "title": "Disability pension application status and missing-document guide",
   "summary": "A practical, citizen-facing guide to preparing for disability pension, checking the responsible official channel and responding to common delays or information gaps.",
@@ -346,4 +346,4 @@
     ]
   },
   "lastReviewed": "Verify against the current official notice before relying on this guide."
-}
+};
