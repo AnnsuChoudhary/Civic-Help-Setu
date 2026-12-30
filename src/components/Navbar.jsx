@@ -563,6 +563,7 @@ const EXPLORE_LINKS = [
   { to: '/sahyogi-caregiver-support', activeTarget: '/sahyogi-caregiver-support', label: 'Sahyogi Caregiver Training & Support', icon: HeartHandshake },
   { to: '/pension-family-transition', labelKey: 'nav.pensionFamilyTransition', fallback: 'Pension Family Benefit Transition', icon: HeartHandshake },
   { to: '/student-document-attestation', activeTarget: '/student-document-attestation', label: 'Student Document Attestation', icon: Globe2 },
+  { to: '/banking-access-disruption', activeTarget: '/banking-access-disruption', label: 'Emergency banking access disruption and public benefit payment support navigator', icon: Landmark },
   { to: '/senior-citizen-home-visits', activeTarget: '/senior-citizen-home-visits', label: 'Senior Citizen Home Visits', icon: Home },
   { to: '/accessible-building-report', activeTarget: '/accessible-building-report', label: 'Accessible Building Reports', icon: Building2 },
   { to: '/crop-insurance-claim', activeTarget: '/crop-insurance-claim', label: 'Crop Insurance Claims', icon: ShieldCheck },
