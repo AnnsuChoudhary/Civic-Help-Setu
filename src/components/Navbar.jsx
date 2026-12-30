@@ -2102,7 +2102,7 @@ const Navbar = ({ initialOpen = false, defaultOpen } = {}) => {
                 icon: FileSearch,
               })}
 
-              {{renderNavLink({
+              {renderNavLink({
   to: '/complaint-evidence-vault',
   activeTarget: '/complaint-evidence-vault',
   label: 'Complaint Evidence Vault',
