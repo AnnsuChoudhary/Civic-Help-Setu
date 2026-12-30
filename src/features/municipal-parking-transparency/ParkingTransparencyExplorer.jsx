@@ -10,6 +10,8 @@ import {
   summarizeContracts,
   validateContract,
 } from './model.js';
+import { PARKING_REVIEW_SCENARIOS, buildScenarioChecklist, buildScenarioRequest, findReviewScenarios, getReviewScenario } from './review-workflows.js';
+import { EVIDENCE_TYPES, EVIDENCE_REVIEW_STEPS, buildEvidenceSummary, createEvidenceIndex, evidenceGaps } from './evidence-register.js';
 import './parking-transparency.css';
 
 const emptyContract = {
@@ -45,6 +47,20 @@ export default function ParkingTransparencyExplorer() {
   const [formErrors, setFormErrors] = useState([]);
   const [fee, setFee] = useState({ municipality: '', location: '', feeType: FEE_TYPES[0], publishedFee: '', displayedFee: '', contractReference: '', date: '', evidence: '' });
   const [draft, setDraft] = useState('');
+  const [scenarioQuery, setScenarioQuery] = useState('');
+  const [scenarioCategory, setScenarioCategory] = useState('');
+  const [activeScenario, setActiveScenario] = useState('fee-board-mismatch');
+  const [scenarioDraft, setScenarioDraft] = useState('');
+  const [evidenceEntries, setEvidenceEntries] = useState([]);
+  const [evidenceForm, setEvidenceForm] = useState({ type: EVIDENCE_TYPES[0].id, title: '', source: '', observedOn: '', publishedOn: '', applicability: '', redacted: false });
+  const [evidenceGapsList, setEvidenceGapsList] = useState([]);
+  const [reviewChecks, setReviewChecks] = useState({});
+
+  const scenarioResults = useMemo(() => findReviewScenarios(scenarioQuery, scenarioCategory), [scenarioQuery, scenarioCategory]);
+  const selectedScenario = useMemo(() => getReviewScenario(activeScenario), [activeScenario]);
+  const scenarioChecklist = useMemo(() => buildScenarioChecklist(selectedScenario), [selectedScenario]);
+  const evidenceIndex = useMemo(() => createEvidenceIndex(evidenceEntries), [evidenceEntries]);
+
 
   const filtered = useMemo(() => filterContracts(records, { query, region, status }), [records, query, region, status]);
   const summary = useMemo(() => summarizeContracts(records), [records]);
@@ -173,6 +189,68 @@ export default function ParkingTransparencyExplorer() {
         </div>
         <p className="pt-notice">Do not confront parking staff or obstruct vehicles. If a vehicle is being towed or an immediate safety issue exists, use the locally published official assistance channel. This tool does not provide legal advice or emergency response.</p>
       </section>
+      <section className="pt-panel">
+        <span className="pt-kicker">04 / ISSUE TRIAGE LIBRARY</span>
+        <h2>Choose a parking contract review scenario</h2>
+        <p className="pt-muted">Use a scenario to structure questions and evidence. These are preparation prompts, not findings about any particular municipality or operator.</p>
+        <div className="pt-filters">
+          <label>Search review scenarios<input value={scenarioQuery} onChange={(event) => setScenarioQuery(event.target.value)} placeholder="Search fees, contract, operator, access..." /></label>
+          <label>Scenario category<select value={scenarioCategory} onChange={(event) => setScenarioCategory(event.target.value)}><option value="">All categories</option>{[...new Set(PARKING_REVIEW_SCENARIOS.map((item) => item.category))].sort().map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
+          <label>Selected scenario<select value={activeScenario} onChange={(event) => { setActiveScenario(event.target.value); setScenarioDraft(''); }}>{scenarioResults.map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}</select></label>
+        </div>
+        {selectedScenario ? <div className="pt-scenario-detail">
+          <div className="pt-record-top"><span className="pt-status">{selectedScenario.category}</span><span className={selectedScenario.urgency === 'high' ? 'pt-status pt-status-expiring' : 'pt-status'}>{selectedScenario.urgency} priority prompt</span></div>
+          <h3>{selectedScenario.title}</h3>
+          <p>{selectedScenario.trigger}</p>
+          <div className="pt-check-grid">
+            <div><h3>First verification step</h3><p>{selectedScenario.firstCheck}</p></div>
+            <div><h3>Evidence to consider</h3><ul>{selectedScenario.evidence.map((item) => <li key={item}>{item}</li>)}</ul></div>
+            <div><h3>Questions to ask</h3><ul>{selectedScenario.ask.map((item) => <li key={item}>{item}</li>)}</ul></div>
+          </div>
+          <p className="pt-notice"><strong>Important boundary:</strong> {selectedScenario.avoid}</p>
+          <h3>Scenario readiness checklist</h3>
+          <div className="pt-checklist">{scenarioChecklist.map((item) => <label className="pt-check-row" key={item.id}><input type="checkbox" checked={Boolean(reviewChecks[item.id])} onChange={(event) => setReviewChecks((current) => ({ ...current, [item.id]: event.target.checked }))} /><span><strong>{item.label}</strong><small>{item.detail}</small></span></label>)}</div>
+          <button type="button" className="pt-primary" onClick={() => setScenarioDraft(buildScenarioRequest(selectedScenario, { municipality: fee.municipality, location: fee.location, date: fee.date, evidence: fee.evidence }))}>Build scenario request</button>
+          {scenarioDraft && <div className="pt-draft"><textarea rows="14" readOnly value={scenarioDraft} aria-label="Scenario request draft" /></div>}
+        </div> : <div className="pt-empty">No scenario matches those filters. Clear the search or choose another category.</div>}
+      </section>
+
+      <section className="pt-panel">
+        <span className="pt-kicker">05 / EVIDENCE REGISTER</span>
+        <h2>Index evidence without storing sensitive documents</h2>
+        <p className="pt-muted">This register stores short descriptions only. It does not upload files, retain images, authenticate records or submit evidence to an authority.</p>
+        <form className="pt-form" onSubmit={(event) => {
+          event.preventDefault();
+          if (!evidenceForm.title.trim() || !evidenceForm.source.trim()) return;
+          setEvidenceEntries((current) => [...current, { ...evidenceForm }]);
+          setEvidenceForm({ type: EVIDENCE_TYPES[0].id, title: '', source: '', observedOn: '', publishedOn: '', applicability: '', redacted: false });
+        }}>
+          <div className="pt-grid">
+            <label>Evidence type<select value={evidenceForm.type} onChange={(event) => setEvidenceForm((current) => ({ ...current, type: event.target.value }))}>{EVIDENCE_TYPES.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
+            <label>Short title<input value={evidenceForm.title} onChange={(event) => setEvidenceForm((current) => ({ ...current, title: event.target.value }))} required maxLength="160" /></label>
+            <label>Public source / origin<input value={evidenceForm.source} onChange={(event) => setEvidenceForm((current) => ({ ...current, source: event.target.value }))} required maxLength="500" /></label>
+            <label>Observed date<input type="date" value={evidenceForm.observedOn} onChange={(event) => setEvidenceForm((current) => ({ ...current, observedOn: event.target.value }))} /></label>
+            <label>Publication date<input type="date" value={evidenceForm.publishedOn} onChange={(event) => setEvidenceForm((current) => ({ ...current, publishedOn: event.target.value }))} /></label>
+            <label>Applicability notes<input value={evidenceForm.applicability} onChange={(event) => setEvidenceForm((current) => ({ ...current, applicability: event.target.value }))} maxLength="500" /></label>
+          </div>
+          <label className="pt-check-row"><input type="checkbox" checked={evidenceForm.redacted} onChange={(event) => setEvidenceForm((current) => ({ ...current, redacted: event.target.checked }))} /><span><strong>Unnecessary personal information has been redacted</strong><small>Confirm only after checking the source copy.</small></span></label>
+          <button type="submit" className="pt-primary">Add evidence index entry</button>
+        </form>
+        <div className="pt-record-list">{evidenceIndex.map((entry) => <article className="pt-record" key={entry.reference}><div><strong>{entry.reference} · {entry.title}</strong><p>{entry.type} · {entry.observedOn || entry.publishedOn || 'Date not recorded'}</p><small>{entry.source}</small></div><span className={entry.redacted ? 'pt-source pt-source-verified' : 'pt-source pt-source-stale'}>{entry.redacted ? 'Redaction confirmed' : 'Redaction not confirmed'}</span></article>)}</div>
+        <div className="pt-comparison"><strong>Evidence coverage check</strong><p>Choose the evidence types relevant to the scenario, then check which have an index entry.</p>
+          <div className="pt-check-grid">{EVIDENCE_TYPES.map((item) => <label className="pt-check-row" key={item.id}><input type="checkbox" checked={evidenceGapsList.includes(item.id)} onChange={(event) => setEvidenceGapsList((current) => event.target.checked ? [...current, item.id] : current.filter((value) => value !== item.id))} /><span>{item.label}</span></label>)}</div>
+          <p>{evidenceGaps(evidenceGapsList, evidenceIndex).length} selected evidence type(s) still have no index entry.</p>
+          <textarea rows="5" readOnly value={buildEvidenceSummary(evidenceIndex)} aria-label="Evidence index summary" />
+        </div>
+      </section>
+
+      <section className="pt-panel pt-guidance">
+        <span className="pt-kicker">06 / QUALITY CONTROL</span>
+        <h2>Evidence review before sending</h2>
+        <div className="pt-check-grid">{EVIDENCE_REVIEW_STEPS.map((step) => <label className="pt-check-row" key={step.id}><input type="checkbox" checked={Boolean(reviewChecks[`evidence-${step.id}`])} onChange={(event) => setReviewChecks((current) => ({ ...current, [`evidence-${step.id}`]: event.target.checked }))} /><span><strong>{step.label}</strong><small>{step.hint}</small></span></label>)}</div>
+        <p className="pt-notice">A completed checklist is a preparation aid, not proof that a source is genuine, that a fee is unlawful, or that an authority has accepted a complaint.</p>
+      </section>
+
       <footer className="pt-footer">Civic Help Setu · Independent information tool · Verify every record with the issuing local authority before relying on it.</footer>
     </main>
   );
