@@ -51,4 +51,17 @@ describe('BenefitHouseholdRecordCorrection', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Generate outline' }));
     expect(screen.getByText(/Request to review a household-record discrepancy/)).toBeTruthy();
   });
+
+  it('shows an empty state when a case search has no matches', () => {
+    render(<BenefitHouseholdRecordCorrection guide={guide} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Case library' }));
+    fireEvent.change(screen.getByLabelText('Search case patterns'), { target: { value: 'no-such-household-pattern' } });
+    expect(screen.getByText(/Showing 0 of 96 case patterns/)).toBeTruthy();
+  });
+  it('keeps the case library separate from official case status', () => {
+    render(<BenefitHouseholdRecordCorrection guide={guide} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Case library' }));
+    expect(screen.getByText(/do not determine household status or eligibility/i)).toBeTruthy();
+    expect(screen.getByText(/These examples do not determine household status or eligibility/)).toBeTruthy();
+  });
 });
