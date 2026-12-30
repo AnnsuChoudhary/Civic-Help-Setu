@@ -1,3 +1,5 @@
+import * as domainRules from '../../features/nsoc26-8123-housing/domainRules.js';
+import { housingFixtures } from '../../features/nsoc26-8123-housing/domainFixtures.js';
 export default {
   id: '8123-emergency-public-housing-habitability-inspection-temporary-accommodation-referral',
   title: '[NSOC26][level3][feature] Emergency public housing habitability inspection and temporary accommodation referral guide',
@@ -216,7 +218,42 @@ export default {
   ],
   "exportName": "housing-inspection-accommodation-enquiry",
   "liveFeedConnected": false,
-  "initialNotices": []
+  "initialNotices": [],
+  "domainWorkflow": {
+    "domainKey":"housing-habitability",
+    "tabLabel":"Housing inspection and referral",
+    "title":"Emergency public housing habitability inspection and temporary accommodation referral",
+    "description":"Prepare a broad-area report about publicly observable housing service concerns and identify the competent inspection or accommodation referral authority.",
+    "boundary":"This tool does not certify a dwelling as safe or unsafe, perform a structural inspection, assess tenancy rights or guarantee temporary accommodation. Do not enter or test a potentially unsafe structure.",
+    "formTitle":"Prepare a non-identifying housing concern",
+    "recordsHeading":"Local housing inspection register",
+    "searchPlaceholder":"Search district, housing type or public-area issue",
+    "draftTitle":"Housing inspection and temporary accommodation preparation note",
+    "exportName":"housing-inspection-register.csv",
+    "draftName":"housing-inspection-referral-note.txt",
+    "titleField":"housingType","areaField":"area","statusField":"status","sourceField":"sourceUrl","verifiedField":"verifiedAt",
+    "maxAgeDays":30,"initialStatus":"draft",
+    "statuses":["draft","observation-recorded","authority-review","inspection-requested","temporary-accommodation-referral","inspected","withdrawn","unverified"],
+    "transitions":{"draft":["observation-recorded","unverified"],"observation-recorded":["authority-review","withdrawn"],"authority-review":["inspection-requested","temporary-accommodation-referral","withdrawn"],"inspection-requested":["inspected","withdrawn"],"temporary-accommodation-referral":["withdrawn"],"inspected":["withdrawn"],"unverified":["authority-review"],"withdrawn":[]},
+    "metricLabels":{"total":"Local reports","stale":"Stale sources","unverified":"Unverified","withdrawn":"Withdrawn"},
+    "duplicateKeys":["district","area","housingType","visibleIssue","observedDate"],
+    "exportFields":["localReference","district","area","housingType","visibleIssue","inspectionRequestType","observedDate","authority","sourceUrl","verifiedAt","status"],
+    "fields":[
+      {"name":"district","label":"District / broad area","type":"text","required":true,"maxLength":100},
+      {"name":"area","label":"Public housing area / block","type":"text","required":true,"maxLength":120},
+      {"name":"housingType","label":"Public housing type","type":"select","required":true,"options":["Public housing complex","Public rental housing","Temporary accommodation facility"]},
+      {"name":"visibleIssue","label":"Public-area observation","type":"textarea","required":true,"maxLength":240},
+      {"name":"inspectionRequestType","label":"Inspection / referral enquiry type","type":"select","required":true,"options":["Public-area habitability inspection enquiry","Public-area repair/inspection enquiry","Published inspection notice","Temporary accommodation referral"]},
+      {"name":"observedDate","label":"Date observed","type":"date","required":true},
+      {"name":"authority","label":"Responsible public authority","type":"text","required":false,"maxLength":120},
+      {"name":"sourceUrl","label":"Official source URL","type":"url","required":false,"maxLength":500},
+      {"name":"verifiedAt","label":"Last checked date","type":"date","required":false},
+      {"name":"status","label":"Local review status","type":"select","required":true,"options":["draft","observation-recorded","authority-review","inspection-requested","temporary-accommodation-referral","inspected","withdrawn","unverified"]}
+    ],
+    "initialRecords":housingFixtures,
+    "disclaimer":"Do not include home addresses or tenant details. This page does not inspect a dwelling or approve temporary accommodation."
+  },
+  "domainRules": domainRules
 },
   checklist: [], steps: [], scenarios: [], sourceHints: [],
 };
