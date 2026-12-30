@@ -1,3 +1,5 @@
+import * as domainRules from '../../features/nsoc26-8119-cold-chain/domainRules.js';
+import { coldChainFixtures } from '../../features/nsoc26-8119-cold-chain/domainFixtures.js';
 export default {
   id: '8119-emergency-cold-chain-public-vaccine-service-continuity-tracker',
   title: '[NSOC26][level3][feature] Emergency cold-chain disruption and public vaccine service continuity tracker',
@@ -210,7 +212,43 @@ export default {
   ],
   "exportName": "public-vaccination-continuity-enquiry",
   "liveFeedConnected": false,
-  "initialNotices": []
+  "initialNotices": [],
+  "domainWorkflow": {
+    "domainKey":"cold-chain",
+    "tabLabel":"Vaccine service continuity notices",
+    "title":"Emergency cold-chain disruption and public vaccine service continuity tracker",
+    "description":"Review authority-published public immunisation session changes, clinic continuity notices and official alternative service information without exposing cold-chain operations or patient records.",
+    "boundary":"This tool does not assess vaccine storage, temperature excursions, viability, quality or clinical suitability. Do not enter patient details, batch IDs, stock quantities or cold-chain operational data.",
+    "formTitle":"Add a public immunisation service notice",
+    "recordsHeading":"Local vaccine service continuity register",
+    "searchPlaceholder":"Search district, clinic area or service type",
+    "draftTitle":"Public vaccine service continuity preparation note",
+    "exportName":"vaccine-service-continuity-register.csv",
+    "draftName":"vaccine-service-continuity-note.txt",
+    "titleField":"serviceType","areaField":"clinicArea","statusField":"status","sourceField":"sourceUrl","verifiedField":"verifiedAt",
+    "maxAgeDays":7,"initialStatus":"draft",
+    "statuses":["draft","source-check","authority-review","service-disrupted","alternative-published","restored","withdrawn","unverified"],
+    "transitions":{"draft":["source-check","unverified"],"source-check":["authority-review","unverified"],"authority-review":["service-disrupted","alternative-published","withdrawn"],"service-disrupted":["alternative-published","restored","withdrawn"],"alternative-published":["restored","withdrawn"],"restored":["withdrawn"],"unverified":["source-check"],"withdrawn":[]},
+    "metricLabels":{"total":"Service notices","stale":"Stale sources","unverified":"Unverified","withdrawn":"Withdrawn"},
+    "duplicateKeys":["district","clinicArea","serviceType","serviceDate"],
+    "exportFields":["localReference","district","clinicArea","serviceType","serviceDate","continuityStatus","alternativeService","authority","sourceUrl","verifiedAt","status"],
+    "fields":[
+      {"name":"district","label":"District / broad area","type":"text","required":true,"maxLength":100},
+      {"name":"clinicArea","label":"Public clinic / health centre cluster","type":"text","required":true,"maxLength":120},
+      {"name":"serviceType","label":"Public immunisation service","type":"select","required":true,"options":["Routine public immunisation session","Public vaccination session"]},
+      {"name":"serviceDate","label":"Service / notice date","type":"date","required":true},
+      {"name":"continuityStatus","label":"Status stated by authority","type":"select","required":true,"options":["Authority notice reports session change","Service interruption reported","Withdrawn notice","Unknown"]},
+      {"name":"alternativeService","label":"Official alternative service, if published","type":"textarea","required":false,"maxLength":160},
+      {"name":"publicSummary","label":"Neutral public service summary","type":"textarea","required":true,"maxLength":240},
+      {"name":"authority","label":"Issuing health authority","type":"text","required":false,"maxLength":120},
+      {"name":"sourceUrl","label":"Official source URL","type":"url","required":false,"maxLength":500},
+      {"name":"verifiedAt","label":"Last checked date","type":"date","required":false},
+      {"name":"status","label":"Local review status","type":"select","required":true,"options":["draft","source-check","authority-review","service-disrupted","alternative-published","restored","withdrawn","unverified"]}
+    ],
+    "initialRecords":coldChainFixtures,
+    "disclaimer":"No patient, batch, stock or temperature data is collected. The page does not assess vaccine viability or guarantee clinic availability."
+  },
+  "domainRules": domainRules
 },
   checklist: [], steps: [], scenarios: [], sourceHints: [],
 };
