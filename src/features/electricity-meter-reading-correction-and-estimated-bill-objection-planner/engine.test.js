@@ -101,4 +101,11 @@ describe('feature workspace helpers', () => {
   it('includes a substantive feature checklist', () => {
     expect(FEATURE.tasks.length).toBeGreaterThanOrEqual(18);
   });
+
+  it('includes consumer name transfer and account correction checks', () => {
+    const transferTasks = FEATURE.tasks.filter((task) => task.group === 'Consumer name transfer and account correction');
+    expect(transferTasks).toHaveLength(4);
+    expect(transferTasks.every((task) => task.required)).toBe(true);
+    expect(transferTasks.map((task) => task.label).join(' ')).toMatch(/ownership|occupancy|DISCOM|acknowledgement/i);
+  });
 });
