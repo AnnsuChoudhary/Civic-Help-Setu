@@ -1,0 +1,1 @@
+export default [{path:'nsoc26-vaccine-cold-chain-continuity',title:'Emergency vaccine service continuity notices',summary:'Track official vaccination service interruptions and rescheduling notices.',load:()=>import('../../features/nsoc26Level3/issue-8119/Workspace.jsx')}];
