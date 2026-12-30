@@ -1,4 +1,4 @@
-{
+export default {
   "id": "ews-certificate-application-readiness-checklist",
   "title": "[NSOC26][level2][feature] EWS certificate application readiness checklist",
   "summary": "A practical guide to EWS certificate application readiness, identifying the issuing office, checking local rules and preparing a safe application or correction enquiry.",
@@ -325,4 +325,4 @@
     ]
   },
   "lastReviewed": "Confirm the current State/UT rules before acting."
-}
+};
