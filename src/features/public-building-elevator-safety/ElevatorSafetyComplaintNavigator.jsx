@@ -1,3 +1,4 @@
+import ElevatorScenarioPanel from './ElevatorScenarioPanel.jsx';
 import { useMemo, useState } from 'react';
 import { AlertCircle, ClipboardCheck, FileText, Plus, Search, ShieldCheck, Trash2 } from 'lucide-react';
 import { FEATURE, RECORD_STATUSES, buildPreparationNote, classifyRecord, filterRecords, summarizeRecords, validateRecord } from './model.js';
@@ -100,6 +101,7 @@ export default function ElevatorSafetyComplaintNavigator() {
 
       <section className="civic-learn__panel" aria-labelledby="civic-learn-scenarios-title"><span className="civic-learn__kicker">05 · Common situations</span><h2 id="civic-learn-scenarios-title">Questions and safe next steps</h2><div className="civic-learn__scenario-grid">{FEATURE.scenarios.map((item) => <article key={item.title}><h3>{item.title}</h3><p>{item.detail}</p></article>)}</div></section>
       <section className="civic-learn__panel civic-learn__privacy"><h2>Privacy and responsible use</h2><ul>{FEATURE.privacy.map((item) => <li key={item}>{item}</li>)}</ul><h3>Official discovery sources</h3><ul>{FEATURE.sources.map((item) => <li key={item}>{item}</li>)}</ul><p>Always verify current rules, service availability, forms and jurisdiction with the responsible authority. This workspace is not an official government portal.</p></section>
-    </main>
+    <ElevatorScenarioPanel />
+      </main>
   );
 }
