@@ -1,4 +1,4 @@
-{
+export default {
   "id": "ration-entitlement-quantity-discrepancy-complaint-checklist",
   "title": "[NSOC26][level2][feature] Ration entitlement quantity discrepancy complaint checklist",
   "summary": "A privacy-conscious guide to ration entitlement quantity discrepancy complaint, official record checks, discrepancy reporting and safe follow-up.",
@@ -325,4 +325,4 @@
     ]
   },
   "lastReviewed": "Check current State/UT scheme and official account instructions before acting."
-}
+};
