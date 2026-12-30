@@ -729,6 +729,7 @@ const EXPLORE_LINKS = [
   { to: '/clinical-establishment-explorer', label: 'Clinical Establishment & Facility Explorer', icon: HeartPulse },
   { to: '/apprenticeship-compliance-explorer', label: 'Apprenticeship Compliance & Training Quality Explorer', icon: School },
   { to: '/public-childcare-explorer', activeTarget: '/public-childcare-explorer', label: 'Public Childcare & Inspection Explorer', icon: HeartHandshake },
+  { to: '/vaccination-session-continuity', activeTarget: '/vaccination-session-continuity', label: 'Public vaccination session disruption and catch-up service information hub', icon: HeartPulse },
   { to: '/anganwadi-supply-navigator', labelKey: 'nav.anganwadiSupplyNavigator', fallback: 'Anganwadi Service & Nutrition Navigator', icon: HeartHandshake },
   { to: '/school-midday-meal-oversight', labelKey: 'nav.schoolMealOversight', fallback: 'School Midday Meal Oversight', icon: School },
   { to: '/patient-rights-workflow', label: 'Patient Rights & Medical Record Access', icon: HeartPulse },
