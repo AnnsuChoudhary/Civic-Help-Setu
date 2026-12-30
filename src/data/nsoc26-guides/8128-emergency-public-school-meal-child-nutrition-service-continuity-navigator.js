@@ -1,3 +1,5 @@
+import * as domainRules from '../../features/nsoc26-8128-school-meals/domainRules.js';
+import { schoolMealFixtures } from '../../features/nsoc26-8128-school-meals/domainFixtures.js';
 export default {
   id: '8128-emergency-public-school-meal-child-nutrition-service-continuity-navigator',
   title: '[NSOC26][level3][feature] Emergency public school meal and child nutrition service continuity navigator',
@@ -216,7 +218,42 @@ export default {
   ],
   "exportName": "school-meal-continuity-enquiry",
   "liveFeedConnected": false,
-  "initialNotices": []
+  "initialNotices": [],
+  "domainWorkflow": {
+    "domainKey":"school-meal",
+    "tabLabel":"School meal continuity tracker",
+    "title":"Emergency school meal and child nutrition service continuity tracker",
+    "description":"Review public school meal continuity notices, service interruptions, official source dates and authority follow-up without collecting student-level information.",
+    "boundary":"This module does not assess nutrition quality, diagnose malnutrition, confirm a meal was served or guarantee meal availability. Do not enter student names, roll numbers, allergies, health records or family details.",
+    "formTitle":"Add a public meal-service notice",
+    "recordsHeading":"Local school meal continuity register",
+    "searchPlaceholder":"Search district, school cluster or programme",
+    "draftTitle":"School meal continuity preparation note",
+    "exportName":"school-meal-continuity-register.csv",
+    "draftName":"school-meal-continuity-note.txt",
+    "titleField":"mealProgram","areaField":"district","statusField":"status","sourceField":"sourceUrl","verifiedField":"verifiedAt",
+    "maxAgeDays":14,"initialStatus":"draft",
+    "statuses":["draft","source-check","authority-review","continuity-confirmed","service-disrupted","restored","withdrawn","unverified"],
+    "transitions":{"draft":["source-check","unverified"],"source-check":["authority-review","unverified"],"authority-review":["continuity-confirmed","service-disrupted","withdrawn"],"continuity-confirmed":["service-disrupted","restored","withdrawn"],"service-disrupted":["restored","withdrawn"],"restored":["withdrawn"],"unverified":["source-check"],"withdrawn":[]},
+    "metricLabels":{"total":"Service records","stale":"Stale sources","unverified":"Unverified","withdrawn":"Withdrawn"},
+    "duplicateKeys":["district","schoolCluster","mealProgram","serviceDate"],
+    "exportFields":["localReference","district","schoolCluster","mealProgram","serviceDate","continuityStatus","authority","sourceUrl","verifiedAt","status"],
+    "fields":[
+      {"name":"district","label":"District / broad area","type":"text","required":true,"maxLength":100},
+      {"name":"schoolCluster","label":"Public school cluster / service area","type":"text","required":true,"maxLength":120},
+      {"name":"mealProgram","label":"Public meal programme","type":"select","required":true,"options":["Public school meal service","School meal continuity information"]},
+      {"name":"serviceDate","label":"Date of service / notice","type":"date","required":true},
+      {"name":"continuityStatus","label":"Status stated by the authority","type":"select","required":true,"options":["Authority notice published","Service interruption reported","Withdrawn notice","Unknown"]},
+      {"name":"publicSummary","label":"Neutral public service summary","type":"textarea","required":true,"maxLength":240},
+      {"name":"authority","label":"Issuing authority","type":"text","required":false,"maxLength":120},
+      {"name":"sourceUrl","label":"Official source URL","type":"url","required":false,"maxLength":500},
+      {"name":"verifiedAt","label":"Last checked date","type":"date","required":false},
+      {"name":"status","label":"Local review status","type":"select","required":true,"options":["draft","source-check","authority-review","continuity-confirmed","service-disrupted","restored","withdrawn","unverified"]}
+    ],
+    "initialRecords":schoolMealFixtures,
+    "disclaimer":"Local preparation only. No student data is collected, no nutrition assessment is made and no meal delivery is guaranteed."
+  },
+  "domainRules": domainRules
 },
   checklist: [], steps: [], scenarios: [], sourceHints: [],
 };
