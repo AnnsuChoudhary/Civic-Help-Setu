@@ -34,10 +34,11 @@ export function auditDirectoryRecord(record, asOf = new Date().toISOString().sli
   const findings = [];
   const warnings = [];
   for (const key of REQUIRED) {
-    if (!String(record[key] || '').trim()) findings.push({ code: 'missing-' + key, severity: 'error', message: 'Missing ' + key });
+    if (!String(record[key] || '').trim()) findings.push({ code: 'missing-' + key, severity: record.status === 'published' ? 'error' : 'warning', message: 'Missing ' + key });
   }
   const source = inspectSourceUrl(record.source);
-  if (!source.valid) findings.push({ code: 'invalid-source', severity: 'error', message: source.reason });
+  if (!source.valid && record.source) findings.push({ code: 'invalid-source', severity: 'error', message: source.reason });
+  else if (!source.valid) findings.push({ code: 'missing-source', severity: record.status === 'published' ? 'error' : 'warning', message: 'No source URL is recorded.' });
   else warnings.push({ code: 'source-owner-review', severity: 'info', message: source.warning });
   if (record.verifiedAt && !isCalendarDate(record.verifiedAt)) findings.push({ code: 'invalid-verified-date', severity: 'error', message: 'Last verified date is not a valid calendar date.' });
   if (record.reviewBy && !isCalendarDate(record.reviewBy)) findings.push({ code: 'invalid-review-date', severity: 'error', message: 'Next review date is not a valid calendar date.' });
