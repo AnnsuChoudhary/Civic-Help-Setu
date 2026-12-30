@@ -33,4 +33,22 @@ describe('BenefitHouseholdRecordCorrection', () => {
     fireEvent.click(screen.getByLabelText(guide.checklist[0].label));
     expect(screen.getByText('13%')).toBeTruthy();
   });
+
+  it('searches the issue-specific case library and displays a selected case', () => {
+    render(<BenefitHouseholdRecordCorrection guide={guide} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Case library' }));
+    expect(screen.getByText(/Showing 96 of 96 case patterns/)).toBeTruthy();
+    fireEvent.change(screen.getByLabelText('Search case patterns'), { target: { value: 'duplicate' } });
+    expect(screen.getByText(/Showing 8 of 96 case patterns/)).toBeTruthy();
+    fireEvent.click(screen.getAllByRole('button', { name: /Duplicate household key/ })[0]);
+    expect(screen.getByText(/Privacy control/)).toBeTruthy();
+  });
+  it('classifies a household discrepancy and generates a neutral request outline', () => {
+    render(<BenefitHouseholdRecordCorrection guide={guide} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Case library' }));
+    fireEvent.change(screen.getByLabelText('Factual description'), { target: { value: 'Two entries appear to be a duplicate household record' } });
+    expect(screen.getByText('Duplicate household key')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Generate outline' }));
+    expect(screen.getByText(/Request to review a household-record discrepancy/)).toBeTruthy();
+  });
 });
