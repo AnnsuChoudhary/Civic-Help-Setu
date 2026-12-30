@@ -45,6 +45,8 @@ export default function BenefitHouseholdRecordCorrection({ guide }) {
       setNotice('Add a title, select a category and specify the relevant jurisdiction.');
       return;
     }
+    const referenceCheck = validateMaskedReference(draft.reference);
+    if (!referenceCheck.valid) { setNotice(referenceCheck.message); return; }
     if (draft.sourceUrl && !validUrl(draft.sourceUrl)) {
       setNotice('Enter a valid http(s) source URL or leave the field blank.');
       return;
