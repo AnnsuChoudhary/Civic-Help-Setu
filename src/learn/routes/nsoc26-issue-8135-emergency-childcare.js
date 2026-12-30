@@ -1,0 +1,1 @@
+export default [{path:'nsoc26-emergency-childcare-directory',title:'Emergency childcare and safe temporary care directory',summary:'Review official temporary childcare and child-protection service information.',load:()=>import('../../features/nsoc26Level3/issue-8135/Workspace.jsx')}];
