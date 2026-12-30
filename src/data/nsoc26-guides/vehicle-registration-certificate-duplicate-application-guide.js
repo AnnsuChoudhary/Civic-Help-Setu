@@ -1,4 +1,4 @@
-{
+export default {
   "id": "vehicle-registration-certificate-duplicate-application-guide",
   "title": "[NSOC26][level2][feature] Vehicle registration certificate duplicate application guide",
   "summary": "A practical guide to duplicate vehicle registration certificate application, from identifying the correct RTO service to checking evidence, tracking the request and verifying the issued record.",
