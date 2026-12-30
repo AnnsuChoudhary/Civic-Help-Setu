@@ -134,3 +134,7 @@ A production system should use provider-approved source links, role-based editin
 ## 14. Production limitations
 
 The prototype does not connect to LPG booking, distributor CRM, delivery tracking, payment or emergency dispatch systems. It does not create bookings, process complaints or confirm delivery. Production use requires provider source ownership, privacy review and secure account-specific support integration.
+
+## 15. Reviewer sign-off
+
+Before a public notice is treated as current, confirm the provider, broad service area, source publisher, notice date and last-check date. If any detail is missing, keep the record unverified. Do not infer a booking, delivery or emergency response from a local preparation status.
