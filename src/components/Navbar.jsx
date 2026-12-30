@@ -851,6 +851,7 @@ const EXPLORE_LINKS = [
   { to: '/placement-cell-standards', label: 'Student Placement Cell Service Standards and Complaint Route' },
   { to: '/campus-electricity-complaint', label: 'Student Campus Electricity and Power-Outage Service Complaint Guide' },
   { to: '/campus-water-sanitation', label: 'Student Campus Drinking Water and Sanitation Complaint Tracker' },
+  { to: '/school-transfer-certificate-grievance-navigator', activeTarget: '/school-transfer-certificate-grievance-navigator', label: "School transfer certificate request and grievance navigator", icon: FileText },
   { to: '/heatwave-shelter-directory', label: 'Heatwave & Cold-Wave Shelter Directory', icon: FileText },
   { to: '/public-evacuation-accessibility-audit', label: 'Evacuation Route Accessibility Audit', icon: Route },
   { to: '/animal-bite-official-care-locator', label: 'Animal Bite Official Care Locator', icon: BookOpen },
