@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import guide from '../../data/nsoc26-guides/8133-emergency-public-cremation-burial-facility-disruption-complaint-workflow.js';
 import { validateIncidentFields, validateNoticeRecord, getWorkspaceAvailability } from './emergencyCivicResponseEngine';
+import { cremationFixtures } from '../../features/nsoc26-8133-cremation/domainFixtures';
+import * as domainRules from '../../features/nsoc26-8133-cremation/domainRules';
 const config=guide.workspaceConfig;
 describe('issue #8133 public facility workflow',()=>{
  it('registers the issue as an interactive catalogue guide',()=>{expect(guide.pageComponent).toBe('EmergencyCivicResponseWorkspace');expect(config.issueId).toBe(8133);});
