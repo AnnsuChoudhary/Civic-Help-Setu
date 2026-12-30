@@ -2,12 +2,12 @@ import { useMemo, useState } from 'react';
 import {
   validateIncidentFields, validateNoticeRecord, makeLocalIncidentReference,
   findPossibleIncidentDuplicate, classifySourceFreshness, buildLocalIncidentPacket,
-  getWorkspaceAvailability, buildLocalExport, isIncidentHttpsUrl,
+  getWorkspaceAvailability, buildLocalExport, isIncidentHttpsUrl,\n  findRoadworkIncidentDuplicate, classifyRoadworkNoticeStatus, resolveRoadworkAuthority, classifyRoadworkUrgency,
 } from './emergencyCivicResponseEngine';
 import './EmergencyCivicResponseWorkspace.css';
 
-function downloadJson(filename, value) {
-  const url = URL.createObjectURL(new Blob([value], { type: 'application/json' }));
+function downloadFile(filename, value, type = 'application/json;charset=utf-8') {
+  const url = URL.createObjectURL(new Blob([value], { type }));
   const anchor = document.createElement('a'); anchor.href = url; anchor.download = filename;
   document.body.appendChild(anchor); anchor.click(); anchor.remove(); URL.revokeObjectURL(url);
 }
@@ -40,7 +40,7 @@ export default function EmergencyCivicResponseWorkspace({ guide }) {
   const availability = getWorkspaceAvailability({ ...config, notices });
   const taskCount = config.checklistGroups.reduce((count, group) => count + group.items.length, 0);
   const progress = Math.round(checklist.length / taskCount * 100);
-  const visibleNotices = notices.filter((item) => [item.title, item.area, item.authority, item.category].join(' ').toLowerCase().includes(query.toLowerCase()) && (filter === 'all' || item.status === filter));
+  const visibleNotices = notices.filter((item) => [item.title, item.area, item.authority, item.category].join(' ').toLowerCase().includes(query.toLowerCase()) && (filter === 'all' || item.status === filter || (filter === 'stale' && classifySourceFreshness(item.verifiedAt).state === 'stale')));
 
   function updateValue(name, value) { setValues((current) => ({ ...current, [name]: value })); setErrors((current) => ({ ...current, [name]: '' })); setPacket(''); }
   function updateNotice(name, value) { setNoticeValues((current) => ({ ...current, [name]: value })); setNoticeErrors((current) => ({ ...current, [name]: '' })); }
@@ -50,9 +50,9 @@ export default function EmergencyCivicResponseWorkspace({ guide }) {
     const nextErrors = validateIncidentFields(config.reportFields, values);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length) { setPacket(''); setMessage('Review the highlighted fields before preparing a local report.'); return; }
-    const duplicate = findPossibleIncidentDuplicate(values, reports);
+    const duplicate = findRoadworkIncidentDuplicate(values, reports);
     const reference = makeLocalIncidentReference(config.issueId);
-    const record = { ...values, localReference: reference, createdAt: new Date().toISOString(), localStatus: 'Prepared locally', possibleDuplicate: Boolean(duplicate) };
+    const record = { ...values, localReference: reference, createdAt: new Date().toISOString(), localStatus: 'Prepared locally', possibleDuplicate: Boolean(duplicate), duplicateOf: duplicate?.localReference || '' };
     setReports((current) => [...current, record]);
     setPacket(buildLocalIncidentPacket(config, values, checklist, reference, Boolean(duplicate)));
     setMessage(duplicate ? 'A similar local draft exists. Compare them before taking further action.' : 'Local preparation record created. Nothing was submitted.');
@@ -84,8 +84,8 @@ export default function EmergencyCivicResponseWorkspace({ guide }) {
     {tab === 'report' && <section className="ecw-panel"><h3>{config.reportHeading}</h3><p>Use approximate location and non-sensitive details only. Do not approach a hazard to collect evidence.</p><form onSubmit={prepareReport} noValidate><div className="ecw-fields">{config.reportFields.map((field) => <Field key={field.name} field={field} value={values[field.name]} onChange={updateValue} error={errors[field.name]} />)}</div><button type="submit">Prepare local report</button><button type="button" className="ecw-secondary" onClick={() => { setValues({}); setErrors({}); setPacket(''); setMessage('Form cleared.'); }}>Clear form</button></form><p role="status" aria-live="polite">{message}</p></section>}
 
     {tab === 'directory' && <section className="ecw-panel"><div className="ecw-panel-heading"><div><h3>Official notice and source register</h3><p>Only add notices that you can trace to an authority-published source.</p></div><button type="button" className="ecw-secondary" onClick={() => downloadFile(config.exportName + '.json', buildLocalExport(notices))}>Export session JSON</button></div>
-      <div className="ecw-filters"><label>Search notices<input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Notice, area or authority" /></label><label>Notice state<select value={filter} onChange={(event) => setFilter(event.target.value)}><option value="all">All states</option>{['active','suspended','reopened','withdrawn','unverified','unknown'].map((item) => <option key={item}>{item}</option>)}</select></label></div>
-      {visibleNotices.length === 0 ? <p className="ecw-empty" role="status">No verified local notices are available in this session. Do not infer that the service is operating or suspended.</p> : <div className="ecw-notices">{visibleNotices.map((item) => <article key={item.localId || item.id}><span className="ecw-notice-state">{item.status || 'unknown'}</span><h4>{item.title || item.service || 'Untitled notice'}</h4><p>{item.area || item.jurisdiction || 'Area not recorded'} · {item.authority || 'Authority not recorded'}</p><p>{item.summary || item.notes || 'No public summary supplied.'}</p><a href={item.sourceUrl || item.source} target="_blank" rel="noreferrer">Open recorded source</a><small>{classifySourceFreshness(item.verifiedAt).label}</small></article>)}</div>}
+      <div className="ecw-filters"><label>Search notices<input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Notice, area or authority" /></label><label>Notice state<select value={filter} onChange={(event) => setFilter(event.target.value)}><option value="all">All states</option>{['active','suspended','reopened','withdrawn','unverified','unknown','stale'].map((item) => <option key={item}>{item}</option>)}</select></label></div>
+      {visibleNotices.length === 0 ? <p className="ecw-empty" role="status">No verified local notices are available in this session. Do not infer that the service is operating or suspended.</p> : <div className="ecw-notices">{visibleNotices.map((item) => <article key={item.localId || item.id}><span className="ecw-notice-state">{item.status || 'unknown'}</span><h4>{item.title || item.service || 'Untitled notice'}</h4><p>{item.area || item.jurisdiction || 'Area not recorded'} · {item.authority || 'Authority not recorded'}</p><p>{item.summary || item.notes || 'No public summary supplied.'}</p>{isIncidentHttpsUrl(item.sourceUrl || item.source) ? <a href={item.sourceUrl || item.source} target="_blank" rel="noreferrer">Open recorded source</a> : <span>Source URL unavailable or invalid</span>}<small>{classifyRoadworkNoticeStatus(item).label}</small></article>)}</div>}
       <details className="ecw-add-notice"><summary>Add a source-backed notice record (session only)</summary><form onSubmit={addNotice}><div className="ecw-fields">{config.noticeFields.map((field) => <Field key={field.name} field={field} value={noticeValues[field.name]} onChange={updateNotice} error={noticeErrors[field.name]} />)}</div><button type="submit">Add local notice</button></form></details>
     </section>}
 
