@@ -1,4 +1,4 @@
-{
+export default {
   "id": "public-hospital-medical-record-copy-request-guide",
   "title": "Public hospital medical record copy request guide",
   "summary": "A practical, citizen-facing guide to preparing for public hospital medical record copy request, checking the responsible official channel and responding to common delays or information gaps.",
@@ -346,4 +346,4 @@
     ]
   },
   "lastReviewed": "Verify against the current official notice before relying on this guide."
-}
+};
