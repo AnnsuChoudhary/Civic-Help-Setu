@@ -1,5 +1,6 @@
 export default {
   id: '7885',
+  pageComponent: 'FieldGuideWorkspace',
   title: 'Irrigation Canal Blockage Complaint and Authority Finder',
   summary: 'Prepare a location-aware report for a blocked, damaged or obstructed irrigation canal. Identify the state irrigation/water-resources authority and local division, record safe evidence and follow the official complaint acknowledgement and escalation path.',
   focus: 'Do not enter a canal, climb an embankment, remove debris, operate gates or approach a breach or fast-moving water. If flooding or an embankment failure threatens people or property, alert local emergency and district authorities immediately.',
