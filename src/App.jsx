@@ -98,6 +98,7 @@ const SpeechHearingCommunicationFacilityFinder = lazy(() => import('./pages/Spee
 const EssentialMedicineStockoutReferrals = lazy(() => import('./features/essential-medicine-stockout-referrals/EssentialMedicineStockoutReferrals'));
 const LanguagePreferenceSettings = lazy(() => import('./pages/LanguagePreferenceSettings'));
 const DisabilityResearchFellowshipGuide = lazy(() => import('./pages/DisabilityResearchFellowshipGuide'));
+const CommunityHealthClusterReferral = lazy(() => import('./features/community-health-cluster-referral/CommunityHealthClusterReferral'));
 const DisabilityScholarshipFinder = lazy(() => import('./pages/DisabilityScholarshipFinder'));
 const NSOC26GuideCatalogue = lazy(() => import('./pages/NSOC26GuideCatalogue'));
 const HeritageSiteNavigator = lazy(() => import('./features/nsoc26-4883-public-heritage-site-access-navigator/components/HeritageSiteNavigator'));
@@ -1077,6 +1078,7 @@ function AppRoot() {
                             <Route path="/waterlogging" element={<UpFloodResponseBoard />} />
                             <Route path="/stormwater-accountability" element={<StormwaterAccountabilityPage />} />
                             <Route path="/urban-flood-accountability" element={<StormwaterAccountabilityPage />} />
+                            <Route path="/community-health-cluster-referral" element={<CommunityHealthClusterReferral />} />
 
                             {/* Counter journey simulator — public catalogue, evaluable for any citizen */}
                             <Route path="/counter-journey" element={<CounterJourney />} />
