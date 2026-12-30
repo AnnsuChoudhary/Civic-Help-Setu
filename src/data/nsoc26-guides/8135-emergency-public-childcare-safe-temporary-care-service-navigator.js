@@ -1,3 +1,5 @@
+import * as domainRules from '../../features/nsoc26-8135-childcare/domainRules.js';
+import { childcareFixtures } from '../../features/nsoc26-8135-childcare/domainFixtures.js';
 export default {
   id: '8135-emergency-public-childcare-safe-temporary-care-service-navigator',
   title: '[NSOC26][level3][feature] Emergency public childcare and safe temporary care service navigator',
@@ -208,7 +210,41 @@ export default {
   ],
   "exportName": "temporary-childcare-service-enquiry",
   "liveFeedConnected": false,
-  "initialNotices": []
+  "initialNotices": [],
+  "domainWorkflow": {
+    "domainKey":"childcare",
+    "tabLabel":"Temporary care service verification",
+    "title":"Emergency temporary childcare and safe care service navigator",
+    "description":"Review publicly announced temporary care and child-protection support information while checking provider authorisation and safeguarding details.",
+    "boundary":"Only services confirmed by the competent child-protection or district authority may be treated as authorised. Do not submit child names, dates of birth, medical information, school records or case details. This tool does not place a child or make a safeguarding decision.",
+    "formTitle":"Add an authority-published service listing",
+    "recordsHeading":"Local temporary care service register",
+    "searchPlaceholder":"Search district, provider or service type",
+    "draftTitle":"Temporary childcare referral preparation",
+    "exportName":"temporary-childcare-service-register.csv",
+    "draftName":"temporary-childcare-referral-note.txt",
+    "titleField":"providerName","areaField":"district","statusField":"status","sourceField":"sourceUrl","verifiedField":"verifiedAt",
+    "maxAgeDays":30,"initialStatus":"draft",
+    "statuses":["draft","source-check","safeguarding-review","authority-confirmed","published","suspended","withdrawn","unverified"],
+    "transitions":{"draft":["source-check","unverified"],"source-check":["safeguarding-review","unverified"],"safeguarding-review":["authority-confirmed","suspended"],"authority-confirmed":["published","suspended","withdrawn"],"published":["suspended","withdrawn"],"suspended":["source-check","withdrawn"],"unverified":["source-check"],"withdrawn":[]},
+    "metricLabels":{"total":"Service listings","unverified":"Unverified providers","stale":"Stale checks","withdrawn":"Withdrawn"},
+    "duplicateKeys":["district","providerName","serviceType"],
+    "exportFields":["localReference","district","providerName","providerType","authorisation","serviceType","accessibility","sourceUrl","verifiedAt","status"],
+    "fields":[
+      {"name":"district","label":"District / broad service area","type":"text","required":true,"maxLength":100},
+      {"name":"providerName","label":"Publicly named service provider","type":"text","required":true,"maxLength":140},
+      {"name":"providerType","label":"Provider category","type":"select","required":true,"options":["Publicly announced service","Partner service","Government child protection service"]},
+      {"name":"authorisation","label":"Provider authorisation state","type":"select","required":true,"options":["confirmed-by-authority","awaiting-confirmation","unverified","withdrawn"]},
+      {"name":"serviceType","label":"Published service type","type":"text","required":true,"maxLength":120},
+      {"name":"accessibility","label":"Published accessibility information","type":"textarea","required":false,"maxLength":200},
+      {"name":"sourceUrl","label":"Official authority source URL","type":"url","required":true,"maxLength":500},
+      {"name":"verifiedAt","label":"Last checked date","type":"date","required":true},
+      {"name":"status","label":"Local review status","type":"select","required":true,"options":["draft","source-check","safeguarding-review","authority-confirmed","published","suspended","withdrawn","unverified"]}
+    ],
+    "initialRecords":childcareFixtures,
+    "disclaimer":"This workspace does not collect child-level information, does not match or place children and does not submit a referral. Verify every provider with the competent authority."
+  },
+  "domainRules": domainRules
 },
   checklist: [], steps: [], scenarios: [], sourceHints: [],
 };
