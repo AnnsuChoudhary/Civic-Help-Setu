@@ -55,7 +55,7 @@ export default function FieldGuideWorkspace({ guide }) {
       return;
     }
     setPlan(makePlan(guide, values, checked, notes));
-    setMessage('Preparation note created in this browser session. Review it before sharing through an official channel.');
+    setMessage('Preparation note created in this browser session. It has not been submitted to an authority; review it before sharing.');
   }
   function download() {
     if (!plan) return;
