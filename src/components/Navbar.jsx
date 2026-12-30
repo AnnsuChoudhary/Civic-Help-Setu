@@ -617,6 +617,7 @@ const EXPLORE_LINKS = [
   { to: '/mediation-directory', labelKey: 'nav.mediationDirectory', fallback: 'Mediation Directory & Suitability Triage', icon: Scale },
   { to: '/data-quality-lineage', labelKey: 'nav.dataQualityPortal', fallback: 'Public Data Quality & Lineage', icon: Database },
   { to: '/product-safety-workspace', labelKey: 'nav.productSafety', fallback: 'Product Safety & Regulator Routing', icon: ShieldAlert },
+  { to: '/identity-certificate-outage', activeTarget: '/identity-certificate-outage', label: 'Emergency digital identity and certificate service outage recovery guide', icon: IdCard },
   { to: '/consumer-facilitation-directory', labelKey: 'nav.consumerFacilitationDirectory', fallback: 'Consumer Facilitation Directory', icon: Scale },
   { to: '/waterbody-safety-directory', labelKey: 'nav.waterbodySafetyDirectory', fallback: 'Waterbody Safety & Access Notices', icon: Droplets },
   { to: '/community-pond-encroachment', labelKey: 'nav.communityPondEncroachment', fallback: 'Community Pond Encroachment Evidence', icon: Droplets },
