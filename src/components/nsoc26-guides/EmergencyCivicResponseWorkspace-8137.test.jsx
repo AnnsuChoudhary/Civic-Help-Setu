@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import guide from '../../data/nsoc26-guides/8137-emergency-public-food-safety-incident-notice-inspection-authority-tracker.js';
 import { validateIncidentFields, validateNoticeRecord, getWorkspaceAvailability } from './emergencyCivicResponseEngine';
+import { foodSafetyFixtures } from '../../features/nsoc26-8137-food-safety/domainFixtures';
+import * as domainRules from '../../features/nsoc26-8137-food-safety/domainRules';
 const config=guide.workspaceConfig;
 describe('issue #8137 configuration and workflow',()=>{
  it('is registered as a dedicated interactive guide',()=>{expect(guide.pageComponent).toBe('EmergencyCivicResponseWorkspace');expect(config.issueId).toBe(8137);});
