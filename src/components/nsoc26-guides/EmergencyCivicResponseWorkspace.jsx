@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react';
 import {
   validateIncidentFields, validateNoticeRecord, makeLocalIncidentReference,
   classifySourceFreshness, buildLocalIncidentPacket,
-  getWorkspaceAvailability, buildLocalExport, isIncidentHttpsUrl,\n  findRoadworkIncidentDuplicate, classifyRoadworkNoticeStatus, resolveRoadworkAuthority, classifyRoadworkUrgency,
+  getWorkspaceAvailability, buildLocalExport, isIncidentHttpsUrl,
+  findRoadworkIncidentDuplicate, classifyRoadworkNoticeStatus, resolveRoadworkAuthority, classifyRoadworkUrgency,
 } from './emergencyCivicResponseEngine';
 import './EmergencyCivicResponseWorkspace.css';
 
@@ -13,13 +14,13 @@ function downloadFile(filename, value, type = 'application/json;charset=utf-8') 
 }
 
 function Field({ field, value, onChange, error }) {
-  const common = { value: value || '', onChange: (event) => onChange(field.name, event.target.value), maxLength: field.maxLength || 240 };
+  const common = { name: field.name, value: value || '', onChange: (event) => onChange(field.name, event.target.value), maxLength: field.maxLength || 240, required: Boolean(field.required), 'aria-invalid': Boolean(error), 'aria-describedby': error ? field.name + '-error' : undefined };
   return <label className="ecw-field"><span>{field.label}{field.required ? ' *' : ''}</span>
     {field.type === 'select' ? <select {...common}><option value="">Choose an option</option>{field.options.map((option) => <option key={option}>{option}</option>)}</select>
       : field.type === 'textarea' ? <textarea {...common} rows={3} placeholder={field.placeholder || ''} />
         : <input {...common} type={field.type || 'text'} placeholder={field.placeholder || ''} />}
     <small>{String(value || '').length}/{field.maxLength || 240}</small>
-    {error && <small className="ecw-error">{error}</small>}
+    {error && <small id={field.name + '-error'} className="ecw-error" role="alert">{error}</small>}
   </label>;
 }
 
