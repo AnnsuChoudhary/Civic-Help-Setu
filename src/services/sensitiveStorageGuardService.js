@@ -1075,7 +1075,8 @@ export const STORAGE_INVENTORY_ALLOWLIST = {
     classification: STORAGE_DATA_CLASSIFICATIONS.OFFLINE_DRAFT,
     retention: 'Opt-in consent-gated per-scope local storage with bounded retention presets (7–365 days), 7-day deletion grace window, personal/legal holds, and immediate full purge on consent withdrawal',
     consentRequired: true,
-    description: 'Consent-gated complaint reference tracker, evidence checklist state, metadata-only file SHA-256 fingerprints, expiring local review grants, follow-up chronology, and hash-chained audit log (zero raw file bytes, Aadhaar, PAN, IFSC, phone numbers, emails, OTPs, or passwords)'
+    description: 'Consent-gated complaint reference tracker, evidence checklist state, metadata-only file SHA-256 fingerprints, expiring local review grants, follow-up chronology, and hash-chained audit log (zero raw file bytes, Aadhaar, PAN, IFSC, phone numbers, emails, OTPs, or passwords)',
+  },
 
   'chs_msw_facility_compliance_v1': {
     owner: 'Features/MswFacilityComplianceExplorer',
