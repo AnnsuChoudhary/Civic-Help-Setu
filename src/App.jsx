@@ -70,6 +70,7 @@ const ElectricityConnectionNavigatorPage = lazy(() => import('./pages/Electricit
 const PlasticProducerResponsibilityGuidePage = lazy(() => import('./pages/PlasticProducerResponsibilityGuidePage'));
 const AnimalRescueLivestockEvacuation = lazy(() => import('./features/animal-rescue-livestock-evacuation/AnimalRescueLivestockEvacuation'));
 const OneNationOneRationCardPortabilityWorkspace = lazy(() => import('./pages/OneNationOneRationCardPortabilityWorkspace'));
+const SanitationClosureAlternatives = lazy(() => import('./features/sanitation-closure-alternatives/SanitationClosureAlternatives'));
 const RooftopSolarNetMeteringGuidePage = lazy(() => import('./pages/RooftopSolarNetMeteringGuidePage'));
 const LPGConnectionTransferGuidePage = lazy(() => import('./pages/LPGConnectionTransferGuidePage'));
 const LPGDeliverySubsidyGuide = lazy(() => import('./features/lpgDeliverySubsidyGuide/LPGDeliverySubsidyGuide'));
@@ -966,6 +967,7 @@ function AppRoot() {
                             <Route path="/student-support/grievance-portal-assistant" element={<StudentGrievancePortalAssistantPage />} />
                             <Route path="/university-grievance-ombudsperson" element={<UniversityGrievanceOmbudspersonPage />} />
                             <Route path="/student-grievance-tracker" element={<UniversityGrievanceOmbudspersonPage />} />
+                            <Route path="/sanitation-closure-alternatives" element={<SanitationClosureAlternatives />} />
                             <Route path="/services/university-grievance-ombudsperson" element={<UniversityGrievanceOmbudspersonPage />} />
                             <Route path="/government-college-anti-ragging-navigator" element={<GovernmentCollegeAntiRaggingNavigatorPage />} />
                             <Route path="/college-anti-ragging-navigator" element={<GovernmentCollegeAntiRaggingNavigatorPage />} />

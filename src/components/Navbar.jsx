@@ -684,6 +684,7 @@ const EXPLORE_LINKS = [
   { to: '/apprenticeship-profile-correction', label: 'Apprenticeship Profile Correction', icon: BookOpen },
   { to: '/government-iti-trade-change-institute-transfer-guide', label: 'Government ITI Trade Change and Institute Transfer Procedure', icon: School },
   { to: '/citizen-drafts', label: 'Citizen Drafts & Sync', icon: FileText },
+  { to: '/sanitation-closure-alternatives', activeTarget: '/sanitation-closure-alternatives', label: 'Emergency public sanitation facility closure and accessible alternative locator', icon: Accessibility },
   { to: '/provenance', label: 'Data Lineage', icon: GitFork },
   { to: '/learn/civic-rights-escape-room', labelKey: 'nav.civicRightsEscapeRoom', fallback: 'Civic Rights Escape Room', icon: KeyRound },
   { to: '/cyber-safety-escape-room', labelKey: 'nav.cyberSafetyEscapeRoom', fallback: 'Cyber-Safety Escape Room', icon: ShieldAlert },
