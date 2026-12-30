@@ -1,3 +1,5 @@
+import * as domainRules from '../../features/nsoc26-8117-fuel/domainRules.js';
+import { fuelSupplyFixtures } from '../../features/nsoc26-8117-fuel/domainFixtures.js';
 export default {
   id: '8117-emergency-fuel-supply-interruption-essential-service-priority-information-hub',
   title: '[NSOC26][level3][feature] Emergency fuel supply interruption and essential-service priority information hub',
@@ -216,7 +218,43 @@ export default {
   ],
   "exportName": "fuel-supply-notice-enquiry",
   "liveFeedConnected": false,
-  "initialNotices": []
+  "initialNotices": [],
+  "domainWorkflow": {
+    "domainKey":"fuel-priority",
+    "tabLabel":"Fuel interruption and essential-service info",
+    "title":"Emergency fuel supply interruption and essential-service priority information hub",
+    "description":"Review authority-published fuel supply notices and public essential-service priority guidance without publishing stock levels or granting individual entitlement.",
+    "boundary":"No live fuel stock, depot inventory or delivery feed is connected. Priority information is only what an authority publishes; this tool does not grant entitlement, reserve fuel or dispatch supply.",
+    "formTitle":"Add an authority-published fuel service notice",
+    "recordsHeading":"Local fuel supply notice register",
+    "searchPlaceholder":"Search district, fuel type or public service area",
+    "draftTitle":"Fuel supply interruption preparation note",
+    "exportName":"fuel-supply-notice-register.csv",
+    "draftName":"fuel-supply-interruption-note.txt",
+    "titleField":"fuelType","areaField":"publicServiceArea","statusField":"status","sourceField":"sourceUrl","verifiedField":"verifiedAt",
+    "maxAgeDays":7,"initialStatus":"draft",
+    "statuses":["draft","source-check","authority-review","interruption-reported","priority-guidance-published","service-restored","withdrawn","unverified"],
+    "transitions":{"draft":["source-check","unverified"],"source-check":["authority-review","unverified"],"authority-review":["interruption-reported","priority-guidance-published","withdrawn"],"interruption-reported":["priority-guidance-published","service-restored","withdrawn"],"priority-guidance-published":["service-restored","withdrawn"],"service-restored":["withdrawn"],"unverified":["source-check"],"withdrawn":[]},
+    "metricLabels":{"total":"Public notices","stale":"Stale sources","unverified":"Unverified","withdrawn":"Withdrawn","priorityNotices":"Priority notices"},
+    "duplicateKeys":["district","fuelType","publicServiceArea","affectedService","noticeDate"],
+    "exportFields":["localReference","district","fuelType","publicServiceArea","affectedService","priorityGuidance","authority","noticeDate","sourceUrl","verifiedAt","status"],
+    "fields":[
+      {"name":"district","label":"District / broad area","type":"text","required":true,"maxLength":100},
+      {"name":"fuelType","label":"Public fuel service type","type":"select","required":true,"options":["Petrol","Diesel","CNG","LPG","Other public fuel service"]},
+      {"name":"publicServiceArea","label":"Public service area","type":"text","required":true,"maxLength":120},
+      {"name":"affectedService","label":"Essential public service category","type":"select","required":true,"options":["Public bus operations","Emergency service support information","Public utility service","Other essential public service"]},
+      {"name":"priorityGuidance","label":"Priority guidance stated by authority","type":"textarea","required":false,"maxLength":180},
+      {"name":"authority","label":"Issuing authority","type":"text","required":false,"maxLength":120},
+      {"name":"noticeDate","label":"Notice publication date","type":"date","required":true},
+      {"name":"publicSummary","label":"Neutral public service summary","type":"textarea","required":true,"maxLength":240},
+      {"name":"sourceUrl","label":"Official source URL","type":"url","required":false,"maxLength":500},
+      {"name":"verifiedAt","label":"Last checked date","type":"date","required":false},
+      {"name":"status","label":"Local review status","type":"select","required":true,"options":["draft","source-check","authority-review","interruption-reported","priority-guidance-published","service-restored","withdrawn","unverified"]}
+    ],
+    "initialRecords":fuelSupplyFixtures,
+    "disclaimer":"No stock, allocation, entitlement or delivery guarantee is provided. No fuel is reserved or dispatched."
+  },
+  "domainRules": domainRules
 },
   checklist: [], steps: [], scenarios: [], sourceHints: [],
 };
